@@ -1,3 +1,5 @@
+import { V20Creation } from './components/V20Creation';
+import { listV20Characters, newV20SaveKey, parseV20Character } from './lib/v20';
 import {PredatorBenefits} from './components/PredatorBenefits';
 import {powerPrerequisitesMet} from "./lib/powerRequirements";
 import {PdfButton} from './components/PdfButton';
@@ -511,7 +513,8 @@ const App: React.FC = () => {
     }, [nStep,view]);
     const [oCharacter, fnSetCharacter] = useState<Character>(oInitialCharacter);
     const [activeSaveName,setActiveSaveName]=useState<string|null>(null);
-    useEffect(()=>theme.setGame(oCharacter.gameType),[oCharacter.gameType]);
+    const [v20Session, setV20Session] = useState<string | null>(null);
+    useEffect(() => theme.setGame(v20Session ? GameType.Vampire : oCharacter.gameType), [v20Session, oCharacter.gameType]);
     const characterRef=useRef(oCharacter);
     characterRef.current=oCharacter;
     const fnApplyTransaction=(transform:(current:Character)=>Character)=>{
@@ -705,6 +708,8 @@ const App: React.FC = () => {
         URL.revokeObjectURL(url);
     };
 
+    const [, refreshV20Library] = useState(0);
+
     const fnImportJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -713,7 +718,15 @@ const App: React.FC = () => {
         reader.onerror = () => fnShowNotification('Não foi possível ler o arquivo.', 'error');
         reader.onload = (event) => {
             try {
-                const oLoaded = JSON.parse(event.target?.result as string) as Partial<Character>;
+                const oLoaded = JSON.parse(event.target?.result as string);
+                if (oLoaded?.edition === 'v20') {
+                    const imported = parseV20Character(oLoaded);
+                    const key = newV20SaveKey();
+                    localStorage.setItem(key, JSON.stringify(imported));
+                    setView('home');
+                    setV20Session(key);
+                    return;
+                }
                 const normalized=fnNormalizeCharacter(oLoaded);
                 fnSetCharacter(normalized);
                 setActiveSaveName(null);
@@ -1322,8 +1335,23 @@ const App: React.FC = () => {
         }
     };
 
+    let v20Characters: ReturnType<typeof listV20Characters> = [];
+    if (view === 'home' && !v20Session) {
+        try { v20Characters = listV20Characters(localStorage); } catch { /* Storage may be disabled. */ }
+    }
+    if (v20Session) return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+        <V20Creation storageKey={v20Session} onBack={() => setV20Session(null)} />
+    </div>;
+
     if(view==='home')return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <StartScreen draft={draftSummary} onStart={(mode,game,role,scale,template,options)=>{
+        <StartScreen draft={draftSummary} v20Characters={v20Characters} onStartV20={key => setV20Session(key ?? newV20SaveKey())} onDeleteV20={key => {
+            try {
+                localStorage.removeItem(key);
+                refreshV20Library(revision => revision + 1);
+            } catch {
+                fnShowNotification('Não foi possível excluir a ficha V20.', 'error');
+            }
+        }} onStart={(mode,game,role,scale,template,options)=>{
             setActiveSaveName(null);
             const identity=fnGenerateIdentity(sLocale,game);
             if(mode==='npc'){

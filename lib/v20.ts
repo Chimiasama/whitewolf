@@ -1,0 +1,434 @@
+const V20_SAVE_PREFIX = 'whitewolf_v20_character_v1:';
+
+export function newV20SaveKey() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const id = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  return V20_SAVE_PREFIX + id;
+}
+
+export function listV20Characters(storage: Storage) {
+  const characters: { key: string; name: string; complete: boolean }[] = [];
+  for (let i = 0; i < storage.length; i++) {
+    const key = storage.key(i);
+    if (!key?.startsWith(V20_SAVE_PREFIX)) continue;
+    try {
+      const saved = JSON.parse(storage.getItem(key) || 'null');
+      const character = parseV20Character(saved);
+      characters.push({ key, name: character.name, complete: character.complete });
+    } catch { /* A corrupted entry does not hide the other characters. */ }
+  }
+  return characters;
+}
+
+export const attributes = {
+  Físicos: ['Força', 'Destreza', 'Vigor'],
+  Sociais: ['Carisma', 'Manipulação', 'Aparência'],
+  Mentais: ['Percepção', 'Inteligência', 'Raciocínio'],
+} as const;
+
+export const abilities = {
+  Talentos: ['Acuidade', 'Esportes', 'Prontidão', 'Briga', 'Empatia', 'Expressão', 'Intimidação', 'Liderança', 'Manha', 'Lábia'],
+  Perícias: ['Empatia com Animais', 'Ofícios', 'Condução', 'Etiqueta', 'Armas de Fogo', 'Armas Brancas', 'Performance', 'Segurança', 'Furtividade', 'Sobrevivência'],
+  Conhecimentos: ['Acadêmicos', 'Computador', 'Finanças', 'Investigação', 'Direito', 'Medicina', 'Ocultismo', 'Política', 'Ciência', 'Tecnologia'],
+} as const;
+
+export const clans: Record<string, string[]> = {
+  Assamita: ['Rapidez', 'Ofuscação', 'Quietus'],
+  Brujah: ['Rapidez', 'Potência', 'Presença'],
+  Gangrel: ['Animalismo', 'Fortitude', 'Metamorfose'],
+  Giovanni: ['Dominação', 'Necromancia', 'Potência'],
+  Lasombra: ['Dominação', 'Tenebrosidade', 'Potência'],
+  Malkaviano: ['Auspícios', 'Demência', 'Ofuscação'],
+  Nosferatu: ['Animalismo', 'Ofuscação', 'Potência'],
+  Ravnos: ['Animalismo', 'Fortitude', 'Quimerismo'],
+  'Seguidores de Set': ['Ofuscação', 'Presença', 'Serpentis'],
+  Toreador: ['Auspícios', 'Rapidez', 'Presença'],
+  Tremere: ['Auspícios', 'Dominação', 'Taumaturgia'],
+  Tzimisce: ['Animalismo', 'Auspícios', 'Vicissitude'],
+  Ventrue: ['Dominação', 'Fortitude', 'Presença'],
+  Caitiff: [],
+};
+
+export const coreClans = Object.keys(clans);
+Object.assign(clans, {
+  Anda: ['Animalismo', 'Fortitude', 'Metamorfose'],
+  Capadócios: ['Auspícios', 'Fortitude', 'Necromancia'],
+  'Precursores do Ódio': ['Auspícios', 'Fortitude', 'Necromancia'],
+  Lamia: ['Fortitude', 'Necromancia', 'Potência'],
+  Lhiannan: ['Animalismo', 'Ogham', 'Presença'],
+  Ahrimanes: ['Animalismo', 'Presença', 'Spiritus'],
+  'Baali': ['Daimonion', 'Ofuscação', 'Presença'],
+  'Filhas da Cacofonia': ['Fortitude', 'Melpominee', 'Presença'],
+  Gárgulas: ['Fortitude', 'Potência', 'Visceratika'],
+  'Irmãos de Sangue': ['Fortitude', 'Potência', 'Sanguinus'],
+  Kiasyd: ['Dominação', 'Mytherceria', 'Tenebrosidade'],
+  Nagaraja: ['Auspícios', 'Dominação', 'Necromancia'],
+  Salubri: ['Auspícios', 'Fortitude', 'Obeah'],
+  'Salubri antitribu': ['Auspícios', 'Fortitude', 'Valeren'],
+  Samedi: ['Fortitude', 'Ofuscação', 'Tanatose'],
+  'Verdadeiros Brujah': ['Potência', 'Presença', 'Temporis'],
+  'Gangrel urbano': ['Rapidez', 'Ofuscação', 'Metamorfose'],
+  'Assamita feiticeiro': ['Auspícios', 'Quietus', 'Taumaturgia'],
+  'Assamita vizir': ['Auspícios', 'Rapidez', 'Quietus'],
+});
+
+export const disciplines = [...new Set([...Object.values(clans).flat(), 'Bardo'])].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+export const backgrounds = ['Aliados', 'Contatos', 'Domínio', 'Fama', 'Geração', 'Influência', 'Lacaios', 'Mentor', 'Rebanho', 'Recursos', 'Status'];
+
+export const bonusCosts = { Atributos: 5, Habilidades: 2, Disciplinas: 7, Antecedentes: 1, Virtudes: 2, Humanidade: 2, 'Força de Vontade': 1 };
+export const xpCosts = [
+  ['Nova Habilidade', '3'], ['Nova Disciplina', '10'], ['Nova trilha de Necromancia ou Taumaturgia', '7'],
+  ['Atributo', 'Atual × 4'], ['Habilidade', 'Atual × 2'], ['Disciplina de clã', 'Atual × 5'],
+  ['Disciplina de fora do clã', 'Atual × 7'], ['Disciplina de Caitiff', 'Atual × 6'],
+  ['Trilha secundária de Necromancia ou Taumaturgia', 'Atual × 4'], ['Virtude', 'Atual × 2'],
+  ['Humanidade ou Trilha da Sabedoria', 'Atual × 2'], ['Força de Vontade', 'Atual'],
+];
+
+type Ratings = Record<string, number>;
+export type BonusCategory = keyof typeof bonusCosts;
+export type V20XpEntry =
+  | { type: 'award'; points: number; note: string }
+  | { type: 'trait'; category: BonusCategory; name: string; power: string }
+  | { type: 'path'; art: string; name: string }
+  | { type: 'power'; discipline: string; level: number; name: string };
+
+export type V20Character = ReturnType<typeof newV20Character>;
+
+export function newV20Character() {
+  return {
+    gameType: 'Vampire' as const, edition: 'v20' as const, schemaVersion: 2,
+    name: '', concept: '', clan: '', nature: '', demeanor: '', weakness: '', player: '', chronicle: '', sire: '', sect: '', haven: '',
+    attributeOrder: [] as string[], abilityOrder: [] as string[],
+    attributes: {} as Ratings, abilities: {} as Ratings, disciplines: {} as Ratings,
+    backgrounds: {} as Ratings, virtues: {} as Ratings,
+    bonus: {} as Partial<Record<BonusCategory, Ratings>>,
+    qualities: [] as { name: string; cost: number }[],
+    flaws: [] as { name: string; cost: number }[],
+    specialties: {} as Record<string, string>,
+    magic: {} as Record<string, { path: string; ritual: string }>,
+    blood: 0, complete: false, lastStep: 0,
+    morality: '', conviction: false, instinct: false, disciplineFocus: false,
+    xp: [] as V20XpEntry[],
+    play: { blood: null as number | null, willpower: null as number | null, spentBlood: 0, generation: null as number | null, damage: [] as string[], condition: 'Ativo' as string },
+    learnedRituals: [] as { art: string; name: string; level: number }[],
+    extraDiscipline: '',
+    customLineage: { name: '', disciplines: [] as string[] },
+
+  };
+}
+
+export const sum = (ratings: Ratings) => Object.values(ratings).reduce((total, dots) => total + dots, 0);
+export const qualityCost = (character: V20Character) => character.qualities.reduce((total, trait) => total + trait.cost, 0);
+export const flawCredit = (character: V20Character) => character.flaws.reduce((total, trait) => total + trait.cost, 0);
+export function bonusBalance(character: V20Character) {
+  const spent = (Object.keys(bonusCosts) as BonusCategory[]).reduce(
+    (total, category) => total + sum(character.bonus[category] ?? {}) * bonusCosts[category], 0,
+  );
+  return 15 + Math.min(flawCredit(character), 7) - qualityCost(character) - spent;
+}
+
+export const virtueNames = (character: V20Character) => [
+  character.conviction ? 'Convicção' : 'Consciência',
+  character.instinct ? 'Instinto' : 'Autocontrole',
+  'Coragem',
+];
+export const virtueBase = (name: string) => name === 'Convicção' || name === 'Instinto' ? 0 : 1;
+export const hasFlaw = (character: V20Character, name: string) => character.flaws.some(item => item.name === name);
+export const hasQuality = (character: V20Character, name: string) => character.qualities.some(item => item.name === name);
+const lineageDisciplines = (character: V20Character) => character.customLineage.name.trim()
+  ? character.customLineage.disciplines : character.clan === 'Caitiff' ? disciplines : clans[character.clan] ?? [];
+export const clanDisciplines = (character: V20Character) => [...new Set([
+  ...lineageDisciplines(character),
+  ...(hasQuality(character, 'Disciplina Adicional') && disciplines.includes(character.extraDiscipline) ? [character.extraDiscipline] : []),
+])];
+export const creationGeneration = (character: V20Character) => hasFlaw(character, 'Décima Quinta Geração') ? 15
+  : hasFlaw(character, 'Décima Quarta Geração') ? 14 : 13 - (character.backgrounds.Geração ?? 0) - (character.bonus.Antecedentes?.Geração ?? 0);
+
+const appearanceZero = (character: V20Character) => ['Nosferatu', 'Samedi'].includes(character.clan);
+export const attributeBase = (character: V20Character, name: string) =>
+  name === 'Aparência' && (appearanceZero(character) || hasFlaw(character, 'Monstruoso')) ? 0 : 1;
+export function attributeLimit(character: V20Character, name: string, max = 5) {
+  if (name === 'Aparência' && !attributeBase(character, name)) return 0;
+  if (name === 'Aparência' && hasFlaw(character, 'Desfigurado')) return 2;
+  return max;
+}
+export const disciplineLimit = (generation: number, max = 5) => generation === 15 ? 3 : generation === 14 ? 4 : max;
+
+export function bonusGroups(character: V20Character) {
+  const groups = [
+    { category: 'Atributos', names: Object.values(attributes).flat(), ratings: character.attributes, base: (name: string) => attributeBase(character, name), max: 5 },
+    { category: 'Habilidades', names: Object.values(abilities).flat(), ratings: character.abilities, base: () => 0, max: 5 },
+    { category: 'Disciplinas', names: disciplines, ratings: character.disciplines, base: () => 0, max: 5 },
+    { category: 'Antecedentes', names: backgrounds, ratings: character.backgrounds, base: () => 0, max: 5 },
+    { category: 'Virtudes', names: virtueNames(character), ratings: character.virtues, base: virtueBase, max: 5 },
+    { category: 'Humanidade', names: ['Humanidade'], ratings: {}, base: () => Math.min(character.morality ? 5 : 10, virtueNames(character).slice(0, 2).reduce((total, name) => total + virtueBase(name) + (character.virtues[name] ?? 0), 0)), max: character.morality ? 5 : 10 },
+    { category: 'Força de Vontade', names: ['Força de Vontade'], ratings: {}, base: () => 1 + (character.virtues.Coragem ?? 0), max: 10 },
+  ] satisfies { category: BonusCategory; names: readonly string[]; ratings: Ratings; base: (name: string) => number; max: number }[];
+  return groups;
+}
+
+export function ratingTotal(character: V20Character, group: ReturnType<typeof bonusGroups>[number], name: string) {
+  return group.base(name) + ((group.ratings as Ratings)[name] ?? 0) + (character.bonus[group.category]?.[name] ?? 0);
+}
+
+export function creationIssues(character: V20Character) {
+  const issues: string[] = [];
+  if (![character.name, character.concept, character.nature, character.demeanor].every(value => value.trim()) || !Object.prototype.hasOwnProperty.call(clans, character.clan)) issues.push('Preencha nome, conceito, clã, Natureza e Comportamento.');
+  if (['Ventrue', 'Malkaviano', 'Ravnos', 'Tzimisce'].includes(character.clan) && !character.weakness.trim()) issues.push('Registre a fraqueza específica do clã.');
+  for (const [groups, order, ratings, limits, label] of [
+    [attributes, character.attributeOrder, character.attributes, [7, 5, 3], 'Atributos'],
+    [abilities, character.abilityOrder, character.abilities, [13, 9, 5], 'Habilidades'],
+  ] as const) {
+    if (new Set(order).size !== 3 || order.length !== 3 || order.some((group, index) => {
+      const names = (groups as Record<string, readonly string[]>)[group];
+      return !names || names.reduce((total, name) => total + (ratings[name] ?? 0), 0) !== limits[index];
+    })) issues.push(`Complete a prioridade e a distribuição de ${label}.`);
+  }
+  const allowedDisciplines = clanDisciplines(character);
+  if (character.customLineage.name.trim() && new Set(lineageDisciplines(character)).size !== 3) issues.push('Escolha três Disciplinas distintas para a linhagem da crônica.');
+  if (character.morality) {
+    const [conscience, control] = virtueNames(character);
+    if ((character.virtues[conscience] ?? 0) + virtueBase(conscience) < 1 || (character.virtues[control] ?? 0) + virtueBase(control) < 1) issues.push('Distribua pelo menos um ponto em cada Virtude da Trilha.');
+  }
+  const disciplineBudget = character.disciplineFocus ? 4 : 3;
+  const backgroundBudget = character.disciplineFocus ? 0 : 5;
+  if (sum(character.disciplines) !== disciplineBudget || Object.keys(character.disciplines).some(name => character.disciplines[name] && !allowedDisciplines.includes(name))) issues.push(`Distribua os ${disciplineBudget} pontos iniciais em Disciplinas permitidas.`);
+  if (sum(character.backgrounds) !== backgroundBudget) issues.push(`Distribua ${backgroundBudget} pontos iniciais de Antecedentes.`);
+  if (sum(character.virtues) !== 7) issues.push('Distribua os 7 pontos adicionais de Virtudes.');
+  if (bonusBalance(character) !== 0) issues.push('Ajuste as compras até zerar o saldo de pontos de bônus.');
+  if ([...character.qualities, ...character.flaws].some(trait => !trait.name.trim())) issues.push('Preencha o nome de cada Qualidade e Defeito.');
+  for (const group of bonusGroups(character)) {
+    for (const name of group.names) {
+      const max = group.category === 'Atributos' ? attributeLimit(character, name)
+        : group.category === 'Disciplinas' ? disciplineLimit(creationGeneration(character)) : group.max;
+      if (ratingTotal(character, group, name) > max) issues.push(`Ajuste a graduação de ${name}.`);
+    }
+  }
+  const groups = bonusGroups(character);
+  const ratings = (category: BonusCategory, name: string) => ratingTotal(character, groups.find(group => group.category === category)!, name);
+  if (hasQuality(character, 'Líder Nato') && ratings('Atributos', 'Carisma') < 3) issues.push('Líder Nato exige Carisma 3.');
+  if (hasQuality(character, 'Fé Verdadeira') && (character.morality || ratings('Humanidade', 'Humanidade') < 9)) issues.push('Fé Verdadeira exige Humanidade 9.');
+  if (hasQuality(character, 'Imunidade ao Laço de Sangue') && character.clan === 'Tremere') issues.push('Tremere não pode comprar Imunidade ao Laço de Sangue.');
+  if (hasQuality(character, 'Disciplina Adicional') && (character.clan === 'Caitiff' || !disciplines.includes(character.extraDiscipline) || lineageDisciplines(character).includes(character.extraDiscipline))) issues.push('Disciplina Adicional exige uma nova Disciplina e um clã.');
+  if (hasFlaw(character, 'Cabeça Quente') && character.clan === 'Brujah') issues.push('Brujah não pode comprar Cabeça Quente.');
+  if (hasFlaw(character, 'Imagem sem Reflexo') && character.clan === 'Lasombra') issues.push('Lasombra já possui a fraqueza Imagem sem Reflexo.');
+  if (hasFlaw(character, 'Exclusão da Presa') && character.clan === 'Ventrue') issues.push('Ventrue já possui uma restrição alimentar de clã.');
+  if (hasFlaw(character, 'Monstruoso') && appearanceZero(character)) issues.push('Monstruoso não pode ser combinado com Aparência 0 por fraqueza de clã.');
+  if (hasFlaw(character, 'Criança') && (!hasFlaw(character, 'Estatura Baixa') || ratings('Atributos', 'Força') > 2 || ratings('Atributos', 'Vigor') > 2)) issues.push('Criança exige Estatura Baixa e limita Força e Vigor a 2 na criação.');
+  if (creationGeneration(character) > 13) {
+    if (hasFlaw(character, 'Décima Quarta Geração') && hasFlaw(character, 'Décima Quinta Geração')) issues.push('Escolha apenas um Defeito de geração.');
+    if (ratings('Antecedentes', 'Geração') || ratings('Antecedentes', 'Status')) issues.push('Geração e Status ficam indisponíveis na criação de 14ª ou 15ª geração.');
+  }
+  if (character.morality && 1 + (character.virtues.Coragem ?? 0) + (character.bonus['Força de Vontade']?.['Força de Vontade'] ?? 0) < 5) issues.push('Uma Trilha da Sabedoria exige Força de Vontade inicial 5 ou mais.');
+  for (const name of magicArts) {
+    if (ratings('Disciplinas', name) === 0) continue;
+    if (hasQuality(character, 'Resistência a Magia')) issues.push(`Resistência a Magia impede ${name}.`);
+    if (!character.magic[name]?.path.trim()) issues.push(`Registre a trilha primária de ${name}.`);
+    if (!character.magic[name]?.ritual.trim()) issues.push(`Registre o ritual inicial de nível 1 de ${name}.`);
+  }
+  return issues;
+}
+
+export const magicArts = ['Taumaturgia', 'Necromancia'];
+export const healthLevels = ['Escoriado', 'Machucado', 'Ferido', 'Ferido gravemente', 'Espancado', 'Aleijado', 'Incapacitado'];
+export const woundPenalties = [0, 0, 1, 1, 2, 2, 5, 0];
+const bloodLimits = [[50, 10], [40, 8], [30, 6], [20, 4], [15, 3], [14, 2], [13, 1], [12, 1], [11, 1], [10, 1]];
+
+export function generationRules(character: V20Character) {
+  const generation = character.play.generation ?? creationGeneration(character);
+  const [bloodCapacity, bloodPerTurn] = bloodLimits[generation - 4] ?? bloodLimits[9];
+  return { generation, bloodCapacity, bloodPerTurn, traitMax: Math.max(5, 13 - generation) };
+}
+
+export function evaluateXp(character: V20Character) {
+  const groups = bonusGroups(character);
+  const ratings = Object.fromEntries(groups.map(group => [
+    group.category, Object.fromEntries(group.names.map(name => [name, ratingTotal(character, group, name)])),
+  ])) as Record<BonusCategory, Ratings>;
+  const paths: Record<string, Ratings> = {};
+  const powers: { discipline: string; level: number; name: string }[] = [];
+  let balance = 0;
+  const history: { label: string; points: number }[] = [];
+  const { traitMax, generation } = generationRules(character);
+  const clanPowers = clanDisciplines(character);
+  const disciplineMultiplier = (name: string) => character.clan === 'Caitiff' && !character.customLineage.name ? 6 : clanPowers.includes(name) ? 5 : 7;
+
+  for (const entry of character.xp) {
+    if (entry.type === 'award') {
+      if (!Number.isSafeInteger(entry.points) || entry.points < 1 || entry.points > 10000 || !entry.note.trim()) throw new Error('Crédito de XP inválido.');
+      balance += entry.points;
+      history.push({ label: entry.note, points: entry.points });
+      continue;
+    }
+    let cost: number;
+    let label: string;
+    if (entry.type === 'power') {
+      if (!disciplines.includes(entry.discipline) || magicArts.includes(entry.discipline) || !Number.isInteger(entry.level) ||
+        entry.level < 6 || entry.level > ratings.Disciplinas[entry.discipline] || !entry.name.trim()) throw new Error('Escolha um nível avançado já alcançado.');
+      if (powers.some(power => power.discipline === entry.discipline && power.name.toLowerCase() === entry.name.trim().toLowerCase())) throw new Error('Poder avançado já registrado.');
+      cost = (entry.level - 1) * disciplineMultiplier(entry.discipline);
+      powers.push({ discipline: entry.discipline, level: entry.level, name: entry.name.trim() });
+      label = `${entry.discipline} ${entry.level} · ${entry.name.trim()}`;
+    } else if (entry.type === 'path') {
+      const art = ratings.Disciplinas[entry.art] ?? 0;
+      if (!magicArts.includes(entry.art) || !entry.name.trim() || !character.magic[entry.art]?.path.trim() || entry.name.toLowerCase() === character.magic[entry.art].path.trim().toLowerCase()) throw new Error('Escolha uma trilha secundária distinta de uma arte conhecida.');
+      const secondary = paths[entry.art] ??= Object.create(null) as Ratings;
+      const key = Object.keys(secondary).find(name => name.toLowerCase() === entry.name.toLowerCase()) ?? entry.name;
+      const current = Object.prototype.hasOwnProperty.call(secondary, key) ? secondary[key] : 0;
+      const minimum = entry.art === 'Necromancia' ? 3 : 2;
+      if (art < minimum) throw new Error(`A trilha primária precisa chegar ao nível ${minimum}.`);
+      if (entry.art === 'Necromancia' && !current && Object.keys(secondary).length >= 1 && art < 5) throw new Error('A terceira trilha necromântica exige nível 5 na primária.');
+      const max = entry.art === 'Taumaturgia' && art < 5 ? art - 1 : 5;
+      if (current >= max) throw new Error('A trilha secundária atingiu o limite de graduação.');
+      cost = current ? current * 4 : 7;
+      secondary[key] = current + 1;
+      label = `${entry.art} · ${key} ${current + 1}`;
+    } else {
+      const group = groups.find(item => item.category === entry.category && (item.names as readonly string[]).includes(entry.name));
+      if (!group || entry.category === 'Antecedentes') throw new Error('Característica indisponível para compra com XP.');
+      const current = ratings[entry.category][entry.name];
+      const max = entry.category === 'Atributos' ? attributeLimit(character, entry.name, traitMax)
+        : entry.category === 'Disciplinas' ? disciplineLimit(generation, traitMax)
+        : entry.category === 'Habilidades' ? traitMax : entry.category === 'Humanidade' ? 10 : group.max;
+      if (entry.category === 'Disciplinas' && magicArts.includes(entry.name)) {
+        if (hasQuality(character, 'Resistência a Magia')) throw new Error('Resistência a Magia impede esta compra.');
+        if (!character.magic[entry.name]?.path.trim() || !character.magic[entry.name]?.ritual.trim()) throw new Error('Informe a trilha primária e o ritual inicial da Disciplina.');
+      }
+      if (current >= max) throw new Error('Limite de graduação atingido.');
+      const advanced = entry.category === 'Disciplinas' && current >= 5;
+      if (advanced && !entry.power.trim()) throw new Error(entry.name === 'Taumaturgia' ? 'Informe a linha secundária que recebe o ponto.' : 'Informe o poder avançado aprovado pelo Narrador.');
+      if (advanced && entry.name !== 'Taumaturgia' && powers.some(power => power.discipline === entry.name && power.name.toLowerCase() === entry.power.trim().toLowerCase())) throw new Error('Poder avançado já registrado.');
+      const multiplier = disciplineMultiplier(entry.name);
+      const costs = {
+        Atributos: current * 4, Habilidades: current ? current * 2 : 3, Disciplinas: current ? current * multiplier : 10,
+        Virtudes: current * 2, Humanidade: current * 2, 'Força de Vontade': current,
+      };
+      cost = costs[entry.category];
+      ratings[entry.category][entry.name] = current + 1;
+      if (advanced && entry.name === 'Taumaturgia') {
+        const secondary = paths.Taumaturgia ??= Object.create(null) as Ratings;
+        const path = Object.keys(secondary).find(name => name.toLowerCase() === entry.power.trim().toLowerCase()) ?? entry.power.trim();
+        if (path.toLowerCase() === character.magic.Taumaturgia.path.trim().toLowerCase()) throw new Error('A linha primária já atingiu o nível 5.');
+        if ((secondary[path] ?? 0) >= 5) throw new Error('A linha secundária já atingiu o nível 5.');
+        secondary[path] = (secondary[path] ?? 0) + 1;
+      } else if (advanced) powers.push({ discipline: entry.name, level: current + 1, name: entry.power.trim() });
+      label = `${entry.category === 'Humanidade' && character.morality ? character.morality : entry.name} ${current + 1}${advanced ? ` · ${entry.power.trim()}` : ''}`;
+    }
+    if (balance < cost) throw new Error(`Saldo insuficiente para ${label}. Custo de ${cost} XP.`);
+    balance -= cost;
+    history.push({ label, points: -cost });
+  }
+  return { balance, ratings, paths, powers, history };
+}
+
+export function rollStoryteller(dice: number[], difficulty: number, specialty: boolean) {
+  const raw = dice.filter(value => value >= difficulty).length;
+  const ones = dice.filter(value => value === 1).length;
+  const extra = specialty ? dice.filter(value => value === 10).length : 0;
+  return { successes: Math.max(0, raw + extra - ones), botch: raw === 0 && ones > 0 };
+}
+
+function record(input: unknown): Record<string, unknown> {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Dados de ficha V20 inválidos.');
+  return input as Record<string, unknown>;
+}
+function integer(input: unknown, min: number, max: number): number {
+  if (typeof input !== 'number' || !Number.isSafeInteger(input) || input < min || input > max) throw new Error('Valor numérico fora dos limites da ficha V20.');
+  return input;
+}
+function string(input: unknown): string {
+  if (typeof input !== 'string' || input.length > 4000) throw new Error('Campo de texto inválido na ficha V20.');
+  return input;
+}
+function flag(input: unknown): boolean {
+  if (typeof input !== 'boolean') throw new Error('Opção inválida na ficha V20.');
+  return input;
+}
+function list<T>(input: unknown, max: number, parse: (item: unknown) => T): T[] {
+  if (!Array.isArray(input) || input.length > max) throw new Error('Lista inválida na ficha V20.');
+  return input.map(parse);
+}
+function keyed<T>(input: unknown, allowed: readonly string[], parse: (value: unknown, key: string) => T): Record<string, T> {
+  return Object.fromEntries(Object.entries(record(input)).map(([key, value]) => {
+    if (!allowed.includes(key)) throw new Error(`Característica V20 desconhecida: ${key}.`);
+    return [key, parse(value, key)];
+  }));
+}
+
+export function parseV20Character(input: unknown): V20Character {
+  const raw = record(input);
+  if (raw.edition !== 'v20' || raw.gameType !== 'Vampire' || ![1, 2].includes(raw.schemaVersion as number)) throw new Error('Formato de ficha V20 incompatível.');
+  const defaults = newV20Character();
+  const character = { ...defaults };
+  for (const key of ['name', 'concept', 'clan', 'nature', 'demeanor', 'weakness', 'morality', 'extraDiscipline', 'player', 'chronicle', 'sire', 'sect', 'haven'] as const) character[key] = string(raw[key] ?? defaults[key]);
+  for (const key of ['conviction', 'instinct', 'disciplineFocus', 'complete'] as const) character[key] = flag(raw[key] ?? defaults[key]);
+  if (!character.morality && (character.conviction || character.instinct)) throw new Error('Virtudes alternativas exigem uma Trilha.');
+  if (character.clan && !Object.prototype.hasOwnProperty.call(clans, character.clan)) throw new Error('Clã V20 desconhecido.');
+  const attributeNames = Object.values(attributes).flat();
+  const abilityNames = Object.values(abilities).flat();
+  character.attributeOrder = list(raw.attributeOrder, 3, string);
+  character.abilityOrder = list(raw.abilityOrder, 3, string);
+  if (character.attributeOrder.some(name => !(name in attributes)) || character.abilityOrder.some(name => !(name in abilities))) throw new Error('Prioridade V20 inválida.');
+  character.attributes = keyed(raw.attributes, attributeNames, (value, name) => integer(value, 0, 4));
+  character.abilities = keyed(raw.abilities, abilityNames, value => integer(value, 0, 3));
+  character.disciplines = keyed(raw.disciplines, disciplines, value => integer(value, 0, 4));
+  character.backgrounds = keyed(raw.backgrounds, backgrounds, value => integer(value, 0, 5));
+  character.virtues = keyed(raw.virtues, virtueNames(character), (value, name) => integer(value, 0, 5 - virtueBase(name)));
+  character.bonus = keyed(raw.bonus, Object.keys(bonusCosts), (value, name) => {
+    const group = bonusGroups(character).find(item => item.category === name)!;
+    return keyed(value, group.names, dots => integer(dots, 0, group.max));
+  });
+  for (const key of ['qualities', 'flaws'] as const) character[key] = list(raw[key], 100, value => {
+    const trait = record(value);
+    return { name: string(trait.name), cost: integer(trait.cost, 1, 7) };
+  });
+  if (flawCredit(character) > 7) throw new Error('Os Defeitos ultrapassam o limite de 7 pontos de bônus.');
+  character.specialties = keyed(raw.specialties ?? {}, [...attributeNames, ...abilityNames], string);
+  character.magic = keyed(raw.magic, magicArts, value => {
+    const art = record(value);
+    return { path: string(art.path), ritual: string(art.ritual) };
+  });
+  character.blood = integer(raw.blood, 0, 10);
+  character.lastStep = integer(raw.lastStep ?? (character.name ? 5 : 0), 0, 5);
+  const lineage = record(raw.customLineage ?? defaults.customLineage);
+  character.customLineage = { name: string(lineage.name), disciplines: list(lineage.disciplines, 3, value => {
+    const name = string(value);
+    if (!disciplines.includes(name)) throw new Error('Disciplina de linhagem desconhecida.');
+    return name;
+  }) };
+  character.xp = list(raw.xp ?? [], 2000, value => {
+    const entry = record(value);
+    if (entry.type === 'award') return { type: 'award', points: integer(entry.points, 1, 10000), note: string(entry.note) };
+    if (entry.type === 'power') return { type: 'power', discipline: string(entry.discipline), level: integer(entry.level, 6, 9), name: string(entry.name) };
+    if (entry.type === 'path') return { type: 'path', art: string(entry.art), name: string(entry.name) };
+    if (entry.type === 'trait' && typeof entry.category === 'string' && Object.keys(bonusCosts).includes(entry.category)) {
+      return { type: 'trait', category: entry.category as BonusCategory, name: string(entry.name), power: string(entry.power) };
+    }
+    throw new Error('Lançamento de XP não reconhecido.');
+  });
+  const play = record(raw.play ?? defaults.play);
+  const condition = string(play.condition ?? defaults.play.condition);
+  if (!['Ativo', 'Torpor', 'Morte Final'].includes(condition)) throw new Error('Condição de vitalidade desconhecida.');
+  character.play = {
+    condition,
+    blood: play.blood === null ? null : integer(play.blood, 0, 50),
+    willpower: play.willpower === null ? null : integer(play.willpower, 0, 10),
+    spentBlood: integer(play.spentBlood, 0, 10),
+    generation: play.generation === null ? null : integer(play.generation, 4, 13),
+    damage: list(play.damage, 7, value => {
+      const item = string(value);
+      if (!['Contusão', 'Letal', 'Agravado'].includes(item)) throw new Error('Tipo de ferimento desconhecido.');
+      return item;
+    }),
+  };
+  character.learnedRituals = list(raw.learnedRituals ?? [], 100, value => {
+    const ritual = record(value);
+    const art = string(ritual.art);
+    if (!magicArts.includes(art)) throw new Error('Arte ritual desconhecida.');
+    return { art, name: string(ritual.name), level: integer(ritual.level, 1, 5) };
+  });
+  if (raw.schemaVersion === 1 && character.complete && !character.xp.length && creationIssues(character).length) character.complete = false;
+  if (character.complete && creationIssues(character).length) throw new Error('A ficha finalizada contém pendências de criação V20.');
+  if (character.complete || character.xp.length) evaluateXp(character);
+  return character;
+}

@@ -3,6 +3,7 @@ import {advantageReferenceText} from '../data/advantageReferences';
 import {THIN_MERITS,THIN_FLAWS} from '../data/thinBlood';
 import {alternativeBane,hasAlternativeBane} from '../data/alternativeBanes';
 import {jsPDF} from 'jspdf';
+import { evaluateXp, generationRules, healthLevels, V20Character } from './v20';
 import {Capacitor} from '@capacitor/core';
 import {Directory,Filesystem} from '@capacitor/filesystem';
 import {Share} from '@capacitor/share';
@@ -90,15 +91,77 @@ export async function buildCharacterPdf(c:Character,t:Translate){
  for(let page=1;page<=pages;page++){doc.setPage(page);doc.setFontSize(8);doc.setTextColor(90,90,90);doc.text(doc.splitTextToSize(c.name||'Whitewolf',125)[0],18,288);doc.text(`${page} / ${pages}`,192,288,{align:'right'});}
  return {blob:doc.output('blob'),pages,warnings};
 }
+async function deliverPdf(blob: Blob, name: string, suffix: string) {
+ const fileName=`${(name||'personagem').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]+/gi,'-').slice(0,80)||'personagem'}-${suffix}.pdf`;
+ if(Capacitor.isNativePlatform()){
+  const base64=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('Não foi possível preparar o PDF.'));reader.readAsDataURL(blob);});
+  const saved=await Filesystem.writeFile({path:`pdf/${fileName}`,data:base64,directory:Directory.Cache,recursive:true});
+  await Share.share({title:`Ficha - ${name}`,files:[saved.uri],dialogTitle:'Salvar ou compartilhar PDF'});
+ }else{
+  const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=fileName;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }
+ return fileName;
+}
+
 export async function exportCharacterPdf(c:Character,t:Translate){
  const pdf=await buildCharacterPdf(c,t);
- const fileName=`${(c.name||'personagem').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]+/gi,'-').slice(0,80)||'personagem'}-ficha.pdf`;
- if(Capacitor.isNativePlatform()){
-  const base64=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('Não foi possível preparar o PDF.'));reader.readAsDataURL(pdf.blob);});
-  const saved=await Filesystem.writeFile({path:`pdf/${fileName}`,data:base64,directory:Directory.Cache,recursive:true});
-  await Share.share({title:`Ficha - ${c.name}`,files:[saved.uri],dialogTitle:'Salvar ou compartilhar PDF'});
- }else{
-  const url=URL.createObjectURL(pdf.blob),anchor=document.createElement('a');anchor.href=url;anchor.download=fileName;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
- }
+ const fileName=await deliverPdf(pdf.blob,c.name,'ficha');
  return {...pdf,fileName};
+}
+
+export async function exportV20Pdf(character: V20Character) {
+ const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+ doc.addFileToVFS('DejaVuSans.ttf', await font());
+ doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
+ doc.setFont('Reference');
+ doc.setProperties({ title: `Ficha V20 - ${character.name}`, subject: 'Vampiro: A Máscara — 20º Aniversário' });
+ let y = 20;
+ function print(value: string, size = 10) {
+  doc.setFontSize(size);
+  for (const row of doc.splitTextToSize(value, 174) as string[]) {
+   if (y > 276) { doc.addPage(); y = 20; }
+   doc.text(row, 18, y);
+   y += size * .45 + 1;
+  }
+ }
+ const { balance, ratings, history, paths, powers } = evaluateXp(character);
+ const { generation, bloodCapacity, bloodPerTurn } = generationRules(character);
+ const maxWillpower = ratings['Força de Vontade']['Força de Vontade'];
+ print(character.name, 19);
+ print('Vampiro: A Máscara — 20º Aniversário');
+ print(`${character.customLineage.name || character.clan} · ${character.concept} · ${generation}ª geração`);
+ print(`Natureza: ${character.nature} · Comportamento: ${character.demeanor}`);
+ for (const [label, value] of [['Jogador', character.player], ['Crônica', character.chronicle], ['Senhor', character.sire], ['Seita', character.sect], ['Refúgio', character.haven]]) {
+  if (value) print(`${label}: ${value}`);
+ }
+ if (character.weakness) print(`Fraqueza: ${character.weakness}`);
+ print(`Sangue: ${Math.min(character.play.blood ?? character.blood, bloodCapacity)}/${bloodCapacity} · Gasto por turno: ${bloodPerTurn}`);
+ print(`Força de Vontade atual: ${Math.min(character.play.willpower ?? maxWillpower, maxWillpower)}/${maxWillpower}`);
+ for (const [category, traits] of Object.entries(ratings)) {
+  y += 3;
+  print(category === 'Humanidade' && character.morality ? character.morality : category, 13);
+  for (const [name, points] of Object.entries(traits)) {
+   if (!points && category !== 'Atributos') continue;
+   const specialty = points >= 4 ? character.specialties[name] : '';
+   const label = name === 'Humanidade' && character.morality ? character.morality : name;
+   print(`${label}: ${points}${specialty ? ` · ${specialty}` : ''}`);
+  }
+ }
+ for (const item of character.qualities) print(`Qualidade: ${item.name} (${item.cost})`);
+ for (const item of character.flaws) print(`Defeito: ${item.name} (${item.cost})`);
+ for (const [art, magic] of Object.entries(character.magic)) {
+  if (!ratings.Disciplinas[art]) continue;
+  print(`${art} · Trilha primária: ${magic.path}`);
+  if (magic.ritual) print(`Ritual inicial: ${magic.ritual}`);
+  for (const [path, points] of Object.entries(paths[art] ?? {})) print(`${path}: ${points}`);
+ }
+ for (const ritual of character.learnedRituals) print(`${ritual.art} · ${ritual.name} (${ritual.level})`);
+ for (const power of powers) print(`${power.discipline} ${power.level} · ${power.name}`);
+ y += 3;
+ print(`Vitalidade · ${character.play.condition}`, 13);
+ healthLevels.forEach((level, index) => print(`${level}: ${character.play.damage[index] ?? 'Livre'}`));
+ y += 3;
+ print(`Experiência · ${balance} disponíveis`, 13);
+ for (const entry of history) print(`${entry.label} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`);
+ return deliverPdf(doc.output('blob'), character.name, 'v20-ficha');
 }
