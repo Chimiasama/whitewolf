@@ -1,3 +1,5 @@
+import { SF20Creation } from './components/SF20Creation';
+import { fighterKey, listFighters, parseFighter } from './lib/sf20';
 import { M20Creation } from './components/M20Creation';
 import { listMages, mageKey, parseMage } from './lib/m20';
 import { V20Creation } from './components/V20Creation';
@@ -515,6 +517,7 @@ const App: React.FC = () => {
     }, [nStep,view]);
     const [oCharacter, fnSetCharacter] = useState<Character>(oInitialCharacter);
     const [activeSaveName,setActiveSaveName]=useState<string|null>(null);
+    const [sf20Session, setSF20Session] = useState<string | null>(null);
     const [m20Session, setM20Session] = useState<string | null>(null);
     const [v20Session, setV20Session] = useState<string | null>(null);
     useEffect(() => theme.setGame(v20Session ? GameType.Vampire : oCharacter.gameType), [v20Session, oCharacter.gameType]);
@@ -722,6 +725,14 @@ const App: React.FC = () => {
         reader.onload = (event) => {
             try {
                 const oLoaded = JSON.parse(event.target?.result as string);
+                if (oLoaded?.edition === 'sf20') {
+                    const imported = parseFighter(oLoaded);
+                    const key = fighterKey();
+                    localStorage.setItem(key, JSON.stringify(imported));
+                    setView('home');
+                    setSF20Session(key);
+                    return;
+                }
                 if (oLoaded?.edition === 'm20') {
                     const imported = parseMage(oLoaded);
                     const key = mageKey();
@@ -1346,6 +1357,13 @@ const App: React.FC = () => {
         }
     };
 
+    if (sf20Session) return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+        <SF20Creation storageKey={sf20Session} onBack={() => setSF20Session(null)} />
+    </div>;
+    let sf20Characters: ReturnType<typeof listFighters> = [];
+    if (view === 'home' && !m20Session && !v20Session) {
+        try { sf20Characters = listFighters(localStorage); } catch { /* Storage may be disabled. */ }
+    }
     let m20Characters: ReturnType<typeof listMages> = [];
     if (view === 'home' && !m20Session && !v20Session) {
         try { m20Characters = listMages(localStorage); } catch { /* Storage may be disabled. */ }
@@ -1363,7 +1381,14 @@ const App: React.FC = () => {
     </div>;
 
     if(view==='home')return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <StartScreen draft={draftSummary} m20Characters={m20Characters} onStartM20={key => setM20Session(key ?? mageKey())} onDeleteM20={key => {
+        <StartScreen draft={draftSummary} sf20Characters={sf20Characters} onStartSF20={key => setSF20Session(key ?? fighterKey())} onDeleteSF20={key => {
+            try {
+                localStorage.removeItem(key);
+                refreshClassicLibrary(revision => revision + 1);
+            } catch {
+                fnShowNotification('Não foi possível excluir a ficha SF20.', 'error');
+            }
+        }} m20Characters={m20Characters} onStartM20={key => setM20Session(key ?? mageKey())} onDeleteM20={key => {
             try {
                 localStorage.removeItem(key);
                 refreshClassicLibrary(revision => revision + 1);

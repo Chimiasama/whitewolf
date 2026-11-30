@@ -2,6 +2,7 @@ import thinTexts from "../data/thinBloodReferences.json";
 import {advantageReferenceText} from '../data/advantageReferences';
 import {THIN_MERITS,THIN_FLAWS} from '../data/thinBlood';
 import {alternativeBane,hasAlternativeBane} from '../data/alternativeBanes';
+import { advancement as sfXp, cards as sfCards, Fighter, labels as fighterLabels } from './sf20';
 import {jsPDF} from 'jspdf';
 import { advancement, labels as mageLabels, Mage, sphereLabel } from './m20';
 import { evaluateXp, generationRules, healthLevels, V20Character } from './v20';
@@ -208,4 +209,55 @@ export async function exportM20Pdf(mage: Mage) {
  print(`Experiência · ${xp} disponíveis`, 13);
  history.forEach(entry => print(`${entry.name} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`));
  return deliverPdf(doc.output('blob'), mage.name, 'm20-ficha');
+}
+
+
+export async function exportSF20Pdf(fighter: Fighter) {
+ const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+ doc.addFileToVFS('DejaVuSans.ttf', await font());
+ doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
+ doc.setFont('Reference');
+ doc.setProperties({ title: `Ficha SF20 - ${fighter.name}`, subject: 'Street Fighter RPG — 20 Anos' });
+ let y = 20;
+ function print(value: string, size = 10) {
+  doc.setFontSize(size);
+  for (const line of doc.splitTextToSize(value, 174) as string[]) {
+   if (y > 276) { doc.addPage(); y = 20; }
+   doc.text(line, 18, y);
+   y += size * .45 + 1;
+  }
+ }
+ const result = sfXp(fighter);
+ const cards = sfCards(fighter, result);
+ print(fighter.name, 19);
+ print('Street Fighter RPG — 20 Anos');
+ print([fighter.concept, fighter.style, fighter.origin, fighter.element].filter(Boolean).join(' · '));
+ for (const [label, value] of [['Jogador', fighter.player], ['Escola', fighter.school], ['Equipe', fighter.team]]) if (value) print(`${label}: ${value}`);
+ print(`Honra permanente: ${fighter.honor - (fighter.origin === 'Cibernético' ? 2 : 0)} · Glória permanente: ${fighter.glory}`);
+ for (const [category, traits] of Object.entries(result.ratings)) {
+  if (category === 'power') continue;
+  const title = fighterLabels[category as keyof typeof fighterLabels];
+  print(title, 13);
+  for (const [name, dots] of Object.entries(traits)) if (dots) print(`${category === name ? title : name}: ${dots}`);
+ }
+ if (fighter.natural.length) print(`Habilidades naturais: ${fighter.natural.join(', ')}`);
+ if (fighter.implants.length) print(`Áreas cibernéticas: ${fighter.implants.join(', ')}`);
+ if (fighter.notes) print(fighter.notes);
+ if (result.combos.length) {
+  print('Combos', 13);
+  for (const combo of result.combos) print(`${combo.moves.map(id => cards.find(card => card.id === id)?.name ?? id).join(' → ')}${combo.dizzy ? ' · Atordoante' : ''}`);
+ }
+ print(`Experiência · ${result.xp} disponíveis`, 13);
+ for (const entry of result.history) print(`${entry.name} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`);
+ doc.addPage();
+ y = 20;
+ print('Cartas de combate', 17);
+ for (const card of cards) {
+  if (y > 252) { doc.addPage(); y = 20; }
+  print(`${card.name} · p. ${card.page}`, 12);
+  print(`Velocidade ${card.speed} · Dano ${card.damage} · Movimento ${card.movement}`);
+  print(`Custo em jogo: ${card.cost}`);
+  y += 3;
+ }
+ return deliverPdf(doc.output('blob'), fighter.name, 'sf20-ficha');
 }
