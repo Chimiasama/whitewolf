@@ -8,6 +8,9 @@ import { Clan, Tribe, Auspice, GameType } from "../types";
 export function StartScreen({
   onStart,
   onStartV20,
+  onStartM20,
+  onDeleteM20,
+  m20Characters,
   onDeleteV20,
   v20Characters,
   onContinue,
@@ -15,6 +18,9 @@ export function StartScreen({
   onImport,
   draft,
 }: {
+  onStartM20: (key?: string) => void;
+  onDeleteM20: (key: string) => void;
+  m20Characters: { key: string; name: string; complete: boolean }[];
   onStartV20: (key?: string) => void;
   onDeleteV20: (key: string) => void;
   v20Characters: { key: string; name: string; complete: boolean }[];
@@ -32,7 +38,7 @@ export function StartScreen({
   draft: { name: string; gameType: GameType } | null;
 }) {
   const {t}=useI18n();
-  const [v20, setV20] = useState(false);
+  const [classic, setClassic] = useState<'v20' | 'm20' | null>(null);
   const [options,setOptions]=useState<RandomCharacterOptions>({});
   const clans=fnGetClanDetails(t),tribes=fnGetTribeDetails(t),auspices=fnGetAuspiceDetails(t);
   const [template,setTemplate]=useState("");
@@ -87,7 +93,7 @@ export function StartScreen({
           aria-label="Nova criação"
           className="space-y-5 rounded-xl bg-gray-900 p-5"
         >
-          <button className="text-sm underline" onClick={() => { setMode(null); setV20(false); }}>
+          <button className="text-sm underline" onClick={() => { setMode(null); setClassic(null); }}>
             Voltar ao início
           </button>
           <h2 className="text-xl">
@@ -104,10 +110,10 @@ export function StartScreen({
                   type="radio"
                   name="game"
                   aria-label={g.name}
-                  checked={!v20 && game === g.id}
+                  checked={!classic && game === g.id}
                   onChange={() => {
                     setGame(g.id);
-                    setV20(false);
+                    setClassic(null);
                     setRole("");
                     setTemplate("");
                     setOptions({});
@@ -117,7 +123,11 @@ export function StartScreen({
               </label>
             ))}
             {mode === "player" && <label className="rounded border border-gray-600 p-4">
-              <input type="radio" name="game" checked={v20} onChange={() => setV20(true)} /> Vampiro: A Máscara — V20
+              <input type="radio" name="game" checked={classic === "v20"} onChange={() => setClassic("v20")} /> Vampiro: A Máscara — V20
+              <span className="block text-sm text-gray-300">Edição de 20º Aniversário</span>
+            </label>}
+            {mode === "player" && <label className="rounded border border-gray-600 p-4">
+              <input type="radio" name="game" checked={classic === "m20"} onChange={() => setClassic("m20")} /> Mago: A Ascensão — M20
               <span className="block text-sm text-gray-300">Edição de 20º Aniversário</span>
             </label>}
           </fieldset>
@@ -166,7 +176,7 @@ export function StartScreen({
           )}
           <button
             className="rounded-lg bg-red-800 hover:bg-red-700 px-5 py-3"
-            onClick={() => v20 ? onStartV20() : onStart(mode, game, role, scale, template, template ? {} : options)}
+            onClick={() => classic === "m20" ? onStartM20() : classic === "v20" ? onStartV20() : onStart(mode, game, role, scale, template, template ? {} : options)}
           >
             {mode === "player" ? "Começar criação" : "Gerar NPC"}
           </button>
@@ -174,6 +184,17 @@ export function StartScreen({
       )}
       <section className="mt-10 border-t border-gray-700 pt-5">
         <h2 className="text-lg mb-3">Meus personagens</h2>
+        {m20Characters.length > 0 && <ul className="mb-4 grid gap-2 sm:grid-cols-2">
+          {m20Characters.map(character => <li key={character.key} className="flex items-center gap-2">
+            <button className="w-full rounded border border-gray-600 p-3 text-left" onClick={() => onStartM20(character.key)}>
+              <strong>{character.complete ? "Abrir ficha M20" : "Continuar personagem M20"}</strong>
+              <span className="block text-gray-300">{character.name || "Sem nome"}</span>
+            </button>
+            <button className="rounded border border-gray-600 p-2" aria-label={`Excluir ficha M20 de ${character.name || 'personagem sem nome'}`} onClick={() => {
+              if (window.confirm(`Excluir a ficha M20 de ${character.name || 'personagem sem nome'}?`)) onDeleteM20(character.key);
+            }}>Excluir</button>
+          </li>)}
+        </ul>}
         {v20Characters.length > 0 && <ul className="mb-4 grid gap-2 sm:grid-cols-2">
           {v20Characters.map(character => <li key={character.key} className="flex items-center gap-2">
             <button className="w-full rounded border border-gray-600 p-3 text-left" onClick={() => onStartV20(character.key)}>

@@ -3,6 +3,7 @@ import {advantageReferenceText} from '../data/advantageReferences';
 import {THIN_MERITS,THIN_FLAWS} from '../data/thinBlood';
 import {alternativeBane,hasAlternativeBane} from '../data/alternativeBanes';
 import {jsPDF} from 'jspdf';
+import { advancement, labels as mageLabels, Mage, sphereLabel } from './m20';
 import { evaluateXp, generationRules, healthLevels, V20Character } from './v20';
 import {Capacitor} from '@capacitor/core';
 import {Directory,Filesystem} from '@capacitor/filesystem';
@@ -164,4 +165,47 @@ export async function exportV20Pdf(character: V20Character) {
  print(`Experiência · ${balance} disponíveis`, 13);
  for (const entry of history) print(`${entry.label} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`);
  return deliverPdf(doc.output('blob'), character.name, 'v20-ficha');
+}
+
+
+export async function exportM20Pdf(mage: Mage) {
+ const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+ doc.addFileToVFS('DejaVuSans.ttf', await font());
+ doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
+ doc.setFont('Reference');
+ doc.setProperties({ title: `Ficha M20 - ${mage.name}`, subject: 'Mago: A Ascensão — 20º Aniversário' });
+ let y = 20;
+ function print(value: string, size = 10) {
+  doc.setFontSize(size);
+  for (const row of doc.splitTextToSize(value, 174) as string[]) {
+   if (y > 276) { doc.addPage(); y = 20; }
+   doc.text(row, 18, y);
+   y += size * .45 + 1;
+  }
+ }
+ const { ratings, xp, history } = advancement(mage);
+ print(mage.name, 19);
+ print('Mago: A Ascensão — 20º Aniversário');
+ print(`${mage.concept} · ${mage.faction} · ${mage.group}`);
+ print(`Essência: ${mage.essence} · Afinidade: ${sphereLabel(mage, mage.affinity)}`);
+ print(`Natureza: ${mage.nature} · Comportamento: ${mage.demeanor}`);
+ print('Paradoxo inicial: 0');
+ for (const [category, traits] of Object.entries(ratings)) {
+  print(category === 'quintessence' ? 'Quintessência' : mageLabels[category as keyof typeof mageLabels], 13);
+  for (const [name, dots] of Object.entries(traits)) {
+   if (!dots && category !== 'quintessence') continue;
+   const label = category === 'spheres' ? sphereLabel(mage, name) : category === name ? (category === 'quintessence' ? 'Quintessência' : mageLabels[category]) : name;
+   print(`${label}: ${dots}${mage.specialties[name] ? ` · ${mage.specialties[name]}` : ''}`);
+  }
+ }
+ print('Foco', 13);
+ print(`Paradigma: ${mage.paradigm}`);
+ print(`Prática: ${mage.practice}`);
+ mage.instruments.filter(item => item.trim()).forEach(item => print(item));
+ if (mage.notes) print(mage.notes);
+ mage.merits.forEach(item => print(`Qualidade: ${item.name} (${item.cost})`));
+ mage.flaws.forEach(item => print(`Defeito: ${item.name} (${item.cost})`));
+ print(`Experiência · ${xp} disponíveis`, 13);
+ history.forEach(entry => print(`${entry.name} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`));
+ return deliverPdf(doc.output('blob'), mage.name, 'm20-ficha');
 }
