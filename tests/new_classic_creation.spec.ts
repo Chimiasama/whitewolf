@@ -105,7 +105,11 @@ for (const [title, field, option] of [
     await choiceTrigger(page, field).click();
     await choiceOptions(page, field).getByRole('button', { name: `Consultar ${option}`, exact: true }).click();
     await expect(page.getByRole('dialog')).toContainText(option);
+    // Model Escape arriving before focus has moved away from the underlying choice.
+    await choiceTrigger(page, field).focus();
     await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(choiceOptions(page, field)).toBeVisible();
     await chooseClassic(page, field, option);
     await expect(choiceTrigger(page, field)).toContainText(option);
     if (title === otherTitles.changeling2) {

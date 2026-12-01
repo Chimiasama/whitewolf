@@ -1,6 +1,6 @@
 
 import {BookSources} from '../lib/bookReferences';
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from './ui/Button';
 import { useI18n } from '../lib/i18n';
@@ -25,7 +25,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ title: sTitle, onClose: fn
     fnSetTotalCount(nGlobalModalCount);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const previousFocus = document.activeElement as HTMLElement | null;
     const nIdx = nGlobalModalCount;
     modalIndexRef.current=nIdx;
@@ -63,7 +63,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ title: sTitle, onClose: fn
 
   const oPanelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const fnHandleKeyDown = (oEvent: KeyboardEvent) => {
       if(modalIndexRef.current!==nGlobalModalCount-1)return;
       if (oEvent.key === 'Escape') {
@@ -90,9 +90,10 @@ export const InfoModal: React.FC<InfoModalProps> = ({ title: sTitle, onClose: fn
       }
     };
 
-    window.addEventListener('keydown', fnHandleKeyDown);
-    return () => window.removeEventListener('keydown', fnHandleKeyDown);
-  }, [bIsTop, fnOnClose]);
+    // The open dialog gets Escape before controls behind it, even while focus is moving.
+    window.addEventListener('keydown', fnHandleKeyDown, true);
+    return () => window.removeEventListener('keydown', fnHandleKeyDown, true);
+  }, [fnOnClose]);
 
   const oModal = (
     <div 
