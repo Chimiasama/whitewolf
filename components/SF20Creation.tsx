@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { sfMove, sfStyle, sfTrait } from '../data/sf20References';
 import {
@@ -7,19 +8,7 @@ import {
   labels, Maneuver, maneuverLabel, maneuverRemovalBlockers, maneuvers, namesFor, naturalPowers, newFighter, origins, parseFighter, powerCost, prerequisiteManeuvers, skills, styles, sum, techniques, total, unmet, weapons, weaponTechniques, XpEntry,
 } from '../lib/sf20';
 
-const button = 'rounded border border-gray-500 px-3 py-2 disabled:opacity-40';
-const field = 'block w-full min-w-0 rounded border border-gray-600 bg-gray-950 p-2';
 const steps = ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Bônus e Renome', 'Manobras e Combos', 'Revisão'];
-
-function Rating({ name, dots, add, remove, help }: { key?: string; name: string; dots: number; add?: () => void; remove?: () => void; help?: () => void }) {
-  return <div className="flex min-w-0 items-center justify-between gap-2 border-b border-gray-800 py-1">
-    <span className="flex items-center gap-1">{name}{help && <ReferenceButton title={name} open={help} />}</span><div className="flex shrink-0 items-center gap-2">
-      <button className={button} type="button" aria-label={`Diminuir ${name}`} disabled={!remove} onClick={remove}>−</button>
-      <output aria-label={name}>{dots}</output>
-      <button className={button} type="button" aria-label={`Aumentar ${name}`} disabled={!add} onClick={add}>+</button>
-    </div>
-  </div>;
-}
 
 export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
   const [fighter, setFighter] = useState(() => {
@@ -67,7 +56,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
     const available = (category !== 'backgrounds' || allowedBackground(fighter, name)) && left > 0 &&
       shown < creationMax(fighter, category, name, true) && read(category, name) < creationMax(fighter, category, name);
     const change = (delta: number) => update({ [category]: { ...fighter[category], [name]: dots + delta } });
-    return <Rating key={name} name={name} help={() => setReference(sfTrait(name, category))} dots={shown} add={available ? () => change(1) : undefined} remove={dots ? () => change(-1) : undefined} />;
+    return <ClassicRating key={name} name={name} help={() => setReference(sfTrait(name, category))} value={shown} maximum={creationMax(fighter, category, name, true)} add={available ? () => change(1) : undefined} remove={dots ? () => change(-1) : undefined} />;
   }
   function priorities(category: 'attributes' | 'skills') {
     const orderKey = category === 'attributes' ? 'attributeOrder' : 'skillOrder';
@@ -90,7 +79,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       {order.length === 3 && <div className="grid gap-3 lg:grid-cols-3">
         {order.map((key, index) => {
           const left = budget(fighter, category, key, index) - groups[key].reduce((value, name) => value + (fighter[category][name] ?? 0), 0);
-          return <section className="min-w-0 rounded border border-gray-700 p-3" key={key}>
+          return <section className="classic-group" key={key}>
             <h3>{key} · {left} pontos restantes</h3>{groups[key].map(name => allocatedRow(category, name, left))}
           </section>;
         })}
@@ -102,7 +91,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       const dots = fighter.bonus[category]?.[name] ?? 0;
       const value = read(category, name);
       const change = (delta: number) => update({ bonus: { ...fighter.bonus, [category]: { ...fighter.bonus[category], [name]: dots + delta } } });
-      return <Rating key={name} name={display(category, name)} help={() => setReference(sfTrait(name, category))} dots={value}
+      return <ClassicRating key={name} name={display(category, name)} help={() => setReference(sfTrait(name, category))} value={value} maximum={creationMax(fighter, category, name)} marker={category === "health" ? "box" : "dot"}
         add={balance >= bonusCosts[category] && value < creationMax(fighter, category, name) ? () => change(1) : undefined}
         remove={dots ? () => change(-1) : undefined} />;
     });
@@ -235,14 +224,11 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
     </>;
   }
 
-  return <main className="mx-auto max-w-6xl space-y-5 px-4 py-8 text-gray-100">
-    <button type="button" className={button} onClick={onBack}>Voltar à tela inicial</button>
-    <h1 className="font-cinzel text-2xl">Street Fighter RPG — 20 Anos</h1>
-    {!fighter.complete && <nav aria-label="Etapas SF20" className="flex flex-wrap gap-2">
-      {steps.map((name, step) => <button className={`${button} ${fighter.step === step ? 'bg-red-900' : 'bg-gray-900'}`} type="button" key={name} aria-current={fighter.step === step ? 'step' : undefined} onClick={() => update({ step })}>{name}</button>)}
-    </nav>}
-    <section className="space-y-4 rounded-xl border border-gray-800 bg-gray-900 p-4 sm:p-6">
-      <h2 className="text-xl font-semibold">{fighter.complete ? fighter.name : steps[fighter.step]}</h2>
+  return <main className="classic-creator" data-classic-game="fighter">
+    <ClassicHeader game="fighter" title="Street Fighter RPG — 20 Anos" step={fighter.step} steps={steps} navigationLabel="Etapas SF20"
+      complete={fighter.complete} onBack={onBack} selectStep={next => update({step: next})} />
+    <section className="classic-panel space-y-4">
+      <h2 className="classic-section-title">{fighter.complete ? fighter.name : steps[fighter.step]}</h2>
       {!fighter.complete && fighter.step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
           {([['name', 'Nome'], ['concept', 'Conceito'], ['player', 'Jogador'], ['school', 'Escola'], ['team', 'Equipe']] as const).map(([key, label]) => <label key={key}>{label}
@@ -279,7 +265,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       {!fighter.complete && fighter.step === 3 && <>
         {(['backgrounds', 'techniques'] as const).map(category => {
           const left = (category === 'backgrounds' ? 5 : 8) - sum(fighter[category]);
-          return <section key={category}><h3 className="font-semibold">{labels[category]} · {left} pontos restantes</h3>
+          return <section className="classic-summary-card" key={category}><h3 className="font-semibold">{labels[category]} · {left} pontos restantes</h3>
             <div className="grid gap-x-4 sm:grid-cols-2">{(category === 'techniques' ? techniques : namesFor(category).filter(name => allowedBackground(fighter, name))).map(name => allocatedRow(category, name, left))}</div>
           </section>;
         })}
@@ -313,7 +299,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       </>}
       {!fighter.complete && fighter.step === 4 && <>
         <p>Glória e Honra permanentes · {3 - fighter.honor - fighter.glory} pontos restantes</p>
-        {(['honor', 'glory'] as const).map(key => <Rating key={key} name={key === 'honor' ? 'Honra permanente' : 'Glória permanente'} help={() => setReference(sfTrait(key === 'honor' ? 'Honra permanente' : 'Glória permanente'))} dots={fighter[key]}
+        {(['honor', 'glory'] as const).map(key => <ClassicRating key={key} name={key === 'honor' ? 'Honra permanente' : 'Glória permanente'} help={() => setReference(sfTrait(key === 'honor' ? 'Honra permanente' : 'Glória permanente'))} value={fighter[key]} maximum={3}
           add={fighter.honor + fighter.glory < 3 ? () => update({ [key]: fighter[key] + 1 }) : undefined}
           remove={fighter[key] > 0 ? () => update({ [key]: fighter[key] - 1 }) : undefined} />)}
         <p role="status">Saldo de bônus · {balance} {help(sfTrait("Pontos de bônus"))}</p>
@@ -327,20 +313,24 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
         <p className="flex flex-wrap items-center gap-2">{[fighter.concept, fighter.style, fighter.origin, fighter.element].filter(Boolean).join(' · ')}{fighter.style && help(sfStyle(fighter.style))}</p>
         <p>Honra permanente {fighter.honor - (fighter.origin === 'Cibernético' ? 2 : 0)} · Glória permanente {fighter.glory}</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{(Object.keys(labels) as Category[]).filter(category => category !== 'power').map(category =>
-          <section key={category}><h3 className="font-semibold">{labels[category]}</h3><ul>
-            {namesFor(category).filter(name => read(category, name) > 0).map(name => <li className="flex items-center gap-2" key={name}>{display(category, name)} · {read(category, name)}{help(sfTrait(name, category))}</li>)}
+          <section className="classic-summary-card" key={category}><h3 className="font-semibold">{labels[category]}</h3><ul>
+            {namesFor(category).filter(name => read(category, name) > 0).map(name => <li className="flex items-center gap-2" key={name}>{display(category, name)} · {read(category, name)}<ClassicMarkers value={read(category, name)} maximum={xp ? 0 : creationMax(fighter, category, name)} marker={category === "health" ? "box" : "dot"} />{help(sfTrait(name, category))}</li>)}
           </ul></section>)}</div>
         <details><summary>Cartas de combate</summary>
-          <div className="grid gap-2 sm:grid-cols-2">{cards(fighter).map(card => <article className="rounded border border-gray-700 p-3" key={card.id}>
+          <div className="grid gap-2 sm:grid-cols-2">{cards(fighter).map(card => <article className="classic-combat-card" key={card.id}>
             <div className="flex items-center gap-2"><h3 className="font-semibold">{card.name} · p. {card.page}</h3>{help(sfMove(card.id, card.name, card.page))}</div>
-            <p>Velocidade {card.speed} · Dano {card.damage} · Movimento {card.movement}</p><p>Custo · {card.cost}</p>
+            <dl className="classic-combat-stats">
+              <div><dt>Velocidade</dt><dd>{card.speed}</dd></div>
+              <div><dt>Dano</dt><dd>{card.damage}</dd></div>
+              <div><dt>Movimento</dt><dd>{card.movement}</dd></div>
+            </dl><p>Custo · {card.cost}</p>
           </article>)}</div>
         </details>
         {fighter.natural.length > 0 && <p>Habilidades naturais · {fighter.natural.join(', ')}</p>}
         {fighter.implants.length > 0 && <p>Áreas cibernéticas · {fighter.implants.join(', ')}</p>}
         {fighter.notes && <p>{fighter.notes}</p>}
         {!fighter.complete && summary.issues.length > 0 && <ul className="list-disc pl-5 text-amber-200">{summary.issues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
-        {!fighter.complete && <button className={button} type="button" disabled={summary.issues.length > 0} onClick={() => update({ complete: true })}>Finalizar ficha SF20</button>}
+        {!fighter.complete && <button className={`${button} classic-primary`} type="button" disabled={summary.issues.length > 0} onClick={() => update({ complete: true })}>Finalizar ficha SF20</button>}
         {fighter.complete && xp && <>
           <details><summary>Evolução com XP · {xp.xp} disponíveis</summary>
             <form className="my-2 grid items-end gap-2 sm:grid-cols-3" onSubmit={event => { event.preventDefault(); post({ award: xpAmount, note: xpNote }); }}>
@@ -366,9 +356,9 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
         </>}
       </>}
     </section>
-    <footer className="flex flex-wrap gap-2">
+    <footer className="classic-footer">
       {!fighter.complete && fighter.step > 0 && <button className={button} type="button" onClick={() => update({ step: fighter.step - 1 })}>Etapa anterior</button>}
-      {!fighter.complete && fighter.step < 6 && <button className={button} type="button" onClick={() => update({ step: fighter.step + 1 })}>Próxima etapa</button>}
+      {!fighter.complete && fighter.step < 6 && <button className={`${button} classic-primary`} type="button" onClick={() => update({ step: fighter.step + 1 })}>Próxima etapa</button>}
       <button className={button} type="button" onClick={() => {
         const url = URL.createObjectURL(new Blob([JSON.stringify(fighter, null, 2)], { type: 'application/json' }));
         const link = document.createElement('a'); link.href = url; link.download = `${fighter.name.trim() || 'lutador'}-sf20.json`; link.click();

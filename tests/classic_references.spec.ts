@@ -66,3 +66,25 @@ test('M20 consulta Afinidade, Esfera e Arete sem mudar as graduações', async (
   await page.keyboard.press('Escape');
   await expect(page.getByRole('status', { name: 'Forças', exact: true })).toHaveText('1');
 });
+
+for (const [edition, navigation, groupLabels] of [
+  [/Vampiro: A Máscara — V20/, 'Etapas V20', ['Primário · 7 pontos', 'Secundário · 5 pontos', 'Terciário · 3 pontos']],
+  [/Vampiro: A Máscara 2ª edição/, 'Etapas 2ª edição', ['Primário · 7 pontos', 'Secundário · 5 pontos', 'Terciário · 3 pontos']],
+  [/Mago: A Ascensão — M20/, 'Etapas M20', ['Primário · 7 pontos', 'Secundário · 5 pontos', 'Terciário · 3 pontos']],
+  [/Street Fighter RPG — 20 Anos/, 'Etapas SF20', ['Grupo primário', 'Grupo secundário', 'Grupo terciário']],
+] as const) {
+  test(`${navigation} acomoda os marcadores e controles em tela estreita`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await start(page, edition);
+    await page.getByRole('navigation', { name: navigation }).getByRole('button', { name: 'Atributos', exact: true }).click();
+    for (const [index, group] of ['Físicos', 'Sociais', 'Mentais'].entries()) {
+      await page.getByLabel(groupLabels[index], { exact: true }).selectOption(group);
+    }
+    const rating = page.locator('.classic-rating').filter({ has: page.getByRole('status', { name: 'Força', exact: true }) });
+    await expect(rating.locator('[data-filled="true"]')).toHaveCount(1);
+    await rating.getByRole('button', { name: 'Aumentar Força', exact: true }).click();
+    await expect(rating.locator('[data-filled="true"]')).toHaveCount(2);
+    await expect(rating.getByRole('status', { name: 'Força', exact: true })).toHaveText('2');
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+}

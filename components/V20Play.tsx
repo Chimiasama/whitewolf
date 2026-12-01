@@ -1,10 +1,9 @@
+import { ClassicMarkers, classicButton as button, classicField as field } from './ClassicSheetUI';
 import React, { useState } from 'react';
 import { v2FirstRituals, v2Paths } from '../data/v2';
 import { firstRituals, primaryPaths } from '../data/v20';
 import { bonusGroups, BonusCategory, evaluateXp, generationRules, healthLevels, magicArts as v20MagicArts, rollStoryteller, rollSecondEdition, V20Character, V20XpEntry, woundPenalties } from '../lib/v20';
 
-const field = 'w-full rounded border border-gray-600 bg-gray-950 p-2';
-const button = 'rounded border border-gray-500 px-3 py-2 disabled:opacity-40';
 
 export function V20Play({ character, update, help }: { character: V20Character; update: (patch: Partial<V20Character>) => void; help: (name: string) => React.ReactNode }) {
   const secondEdition = character.edition === 'v2';
@@ -103,6 +102,7 @@ export function V20Play({ character, update, help }: { character: V20Character; 
             {[4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(value => <option key={value} value={value}>{value}ª geração</option>)}
           </select></label>
           <p>{generation}ª geração · Sangue {blood}/{bloodCapacity} · Gasto neste turno {spent}/{bloodPerTurn}{help("Pontos de Sangue")}{help("Geração")}</p>
+          <ClassicMarkers value={blood} maximum={bloodCapacity} marker="blood" />
           <div className="flex flex-wrap gap-2">
             <button className={button} disabled={blood <= reservedBlood || spent >= bloodPerTurn} onClick={() => setPlay({ blood: blood - 1, spentBlood: spent + 1 })}>Gastar sangue</button>
             <button className={button} disabled={blood >= bloodCapacity} onClick={() => setPlay({ blood: blood + 1 })}>Recuperar sangue</button>

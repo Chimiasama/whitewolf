@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { v20Reference } from '../data/v20References';
 import { v2Archetypes, v2Derangements, v2FirstRituals, v2Reference } from '../data/v2';
@@ -13,19 +14,6 @@ import {
 
 const identityFields = [['player', 'Jogador'], ['chronicle', 'Crônica'], ['sire', 'Senhor'], ['sect', 'Seita'], ['haven', 'Refúgio']] as const;
 const steps = ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Pontos de bônus', 'Revisão'];
-const field = 'w-full rounded border border-gray-600 bg-gray-950 p-2';
-const button = 'rounded border border-gray-500 px-3 py-2 disabled:opacity-40';
-
-function Dots({ name, value, add, remove, help }: { key?: string; name: string; value: number; add?: () => void; remove?: () => void; help?: () => void }) {
-  return <div className="flex items-center justify-between gap-2 border-b border-gray-800 py-2">
-    <span className="flex items-center gap-1">{name}{help && <ReferenceButton title={name} open={help} />}</span>
-    <div className="flex items-center gap-2">
-      <button type="button" className={button} aria-label={`Diminuir ${name}`} onClick={remove} disabled={!remove}>−</button>
-      <output aria-label={name} className="min-w-5 text-center">{value}</output>
-      <button type="button" className={button} aria-label={`Aumentar ${name}`} onClick={add} disabled={!add}>+</button>
-    </div>
-  </div>;
-}
 
 export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
   const { locale } = useI18n();
@@ -79,7 +67,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         const value = dots + base(name);
         const change = (delta: number) => update({ [key]: { ...ratings, [name]: dots + delta } });
         const limit = key === 'attributes' ? attributeLimit(character, name, max) : max;
-        return <Dots key={name} name={name} value={value} help={() => setReference(referenceFor(name))}
+        return <ClassicRating key={name} name={name} value={value} maximum={limit} help={() => setReference(referenceFor(name))}
           add={remaining > 0 && value < limit ? () => change(1) : undefined}
           remove={dots > 0 ? () => change(-1) : undefined} />;
       })}
@@ -109,7 +97,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
           </label>)}
       </div>
       {order.length === 3 && <div className="grid gap-4 lg:grid-cols-3">
-        {order.map((group, index) => <section key={group} className="rounded border border-gray-700 p-3">
+        {order.map((group, index) => <section key={group} className="classic-group">
           <h3 className="text-lg font-semibold">{group} {secondEdition && help(group)}</h3>
           {distribution(kind, groups[group], budgets[index], isAttributes ? 5 : 3, isAttributes ? name => attributeBase(character, name) : undefined)}
         </section>)}
@@ -142,15 +130,12 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  return <main className="mx-auto max-w-6xl space-y-5 px-4 py-8 text-gray-100">
-    <button type="button" className={button} onClick={onBack}>Voltar à tela inicial</button>
-    <h1 className="font-cinzel text-2xl">Vampiro: A Máscara — {label}</h1>
+  return <main className="classic-creator" data-classic-game="vampire">
+    <ClassicHeader game="vampire" title={`Vampiro: A Máscara — ${label}`} step={step} steps={steps} navigationLabel={`Etapas ${label}`}
+      complete={character.complete} onBack={onBack} selectStep={next => update({lastStep: next})} />
     {storageError && <p role="alert">O navegador não salvou este rascunho. Exporte a ficha para preservar os dados.</p>}
-    {!character.complete && <nav aria-label={`Etapas ${label}`} className="flex flex-wrap gap-2">
-      {steps.map((label, index) => <button key={label} type="button" className={`${button} ${step === index ? 'bg-red-900' : 'bg-gray-900'}`} aria-current={step === index ? 'step' : undefined} onClick={() => update({ lastStep: index })}>{label}</button>)}
-    </nav>}
-    <section className="space-y-4 rounded-xl border border-gray-800 bg-gray-900 p-4 sm:p-6">
-      <h2 className="text-xl font-semibold">{character.complete ? character.name : steps[step]}</h2>
+    <section className="classic-panel space-y-4">
+      <h2 className="classic-section-title">{character.complete ? character.name : steps[step]}</h2>
       {!character.complete && step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
           {([['name', 'Nome'], ['concept', 'Conceito'], ['nature', 'Natureza'], ['demeanor', 'Comportamento']] as const).map(([key, label]) =>
@@ -298,22 +283,22 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
           const change = (delta: number) => update({ bonus: { ...character.bonus, [bonusCategory]: { ...character.bonus[bonusCategory], [name]: extra + delta } } });
           const limit = bonusCategory === 'Atributos' ? attributeLimit(character, name)
             : bonusCategory === 'Disciplinas' ? disciplineLimit(creationGeneration(character)) : group.max;
-          return <Dots key={name} name={name === 'Humanidade' && character.morality ? character.morality : name} value={total} help={() => setReference(referenceFor(name === "Humanidade" && character.morality ? character.morality : name))} add={total < limit && balance >= cost ? () => change(1) : undefined} remove={extra > 0 ? () => change(-1) : undefined} />;
+          return <ClassicRating key={name} name={name === 'Humanidade' && character.morality ? character.morality : name} value={total} maximum={limit} help={() => setReference(referenceFor(name === "Humanidade" && character.morality ? character.morality : name))} add={total < limit && balance >= cost ? () => change(1) : undefined} remove={extra > 0 ? () => change(-1) : undefined} />;
         })}
       </>}
       {(character.complete || step === 5) && <>
         {secondEdition && help("Valores iniciais")}
         <p className="flex flex-wrap items-center gap-2">{[character.customLineage.name.trim() || character.clan, character.concept, `${generation}ª geração`].filter(Boolean).join(' · ')}{character.clan && help(character.clan)}{help('Geração')}{help('Geração · Tabela')}</p>
-        {character.complete && <p className="flex items-center gap-2">Sangue inicial {character.blood} / {bloodCapacity}{help("Pontos de Sangue")}</p>}
+        {character.complete && <p className="flex items-center gap-2">Sangue inicial {character.blood} / {bloodCapacity}<ClassicMarkers value={character.blood} maximum={bloodCapacity} marker="blood" />{help("Pontos de Sangue")}</p>}
         <p className="flex flex-wrap items-center gap-2">Natureza · {character.nature || "—"} {help(character.nature || "Natureza")} / Comportamento · {character.demeanor || "—"} {help(character.demeanor || "Comportamento")}</p>
         {identityFields.some(([key]) => character[key]) && <dl className="flex flex-wrap gap-3">
           {identityFields.filter(([key]) => character[key]).map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{character[key]}</dd></div>)}
         </dl>}
         {character.weakness && <p>Fraqueza · {character.weakness}</p>}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {bonusGroups(character).map(item => <section key={item.category}>
+          {bonusGroups(character).map(item => <section className="classic-summary-card" key={item.category}>
             <h3 className="font-semibold">{item.category === "Humanidade" && character.morality ? character.morality : item.category}</h3>
-            <ul>{item.names.filter(name => item.category === 'Atributos' || displayedRating(item, name) > 0).map(name => <li className="flex items-center gap-2" key={name}>{name === 'Humanidade' && character.morality ? character.morality : name} · {displayedRating(item, name)}{help(name === 'Humanidade' && character.morality ? character.morality : name)}</li>)}</ul>
+            <ul>{item.names.filter(name => item.category === 'Atributos' || displayedRating(item, name) > 0).map(name => <li className="flex items-center gap-2" key={name}>{name === 'Humanidade' && character.morality ? character.morality : name} · {displayedRating(item, name)}<ClassicMarkers value={displayedRating(item, name)} maximum={item.max} />{help(name === 'Humanidade' && character.morality ? character.morality : name)}</li>)}</ul>
           </section>)}
           {!secondEdition && <section><h3 className="font-semibold">Qualidades e Defeitos</h3><ul>
             {character.qualities.map(trait => <li key={trait.name}>{trait.name} · qualidade ({trait.cost}) {help(trait.name)}</li>)}
@@ -349,12 +334,12 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {!character.complete && issues.length > 0 && <ul className="list-disc pl-5 text-amber-200">{issues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
         {character.complete
           ? <button type="button" className={button} disabled={character.xp.length > 0 || character.learnedRituals.length > 0} onClick={() => update({ complete: false, lastStep: 5 })}>Editar criação</button>
-          : <button type="button" className={`${button} bg-red-900`} disabled={issues.length > 0} onClick={() => update({ complete: true, blood: character.blood || Math.floor(Math.random() * 10) + 1 })}>Finalizar ficha</button>}
+          : <button type="button" className={`${button} classic-primary`} disabled={issues.length > 0} onClick={() => update({ complete: true, blood: character.blood || Math.floor(Math.random() * 10) + 1 })}>Finalizar ficha</button>}
       </>}
     </section>
-    <footer className="flex flex-wrap gap-2">
+    <footer className="classic-footer">
       {!character.complete && step > 0 && <button type="button" className={button} onClick={() => update({ lastStep: step - 1 })}>Etapa anterior</button>}
-      {!character.complete && step < steps.length - 1 && <button type="button" className={`${button} bg-red-900`} onClick={() => update({ lastStep: step + 1 })}>Próxima etapa</button>}
+      {!character.complete && step < steps.length - 1 && <button type="button" className={`${button} classic-primary`} onClick={() => update({ lastStep: step + 1 })}>Próxima etapa</button>}
       {character.complete && <button type="button" className={button} disabled={pdfBusy} onClick={async () => {
         setPdfBusy(true);
         setPdfStatus('');

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { m20Reference } from '../data/m20References';
 import { mageArchetypes, mageFlaws, mageMerits } from '../data/m20';
@@ -8,24 +9,11 @@ import {
   Mage, namesFor, newMage, parseMage, primarySkills, secondarySkills, skills, sphereLabel, spheres, sphereSpent, total, XpEntry,
 } from '../lib/m20';
 
-const field = 'block w-full rounded border border-gray-600 bg-gray-950 p-2';
-const button = 'rounded border border-gray-500 px-3 py-2 disabled:opacity-40';
 const steps = ['Identidade', 'Atributos', 'Habilidades', 'Antecedentes e foco', 'Esferas e Arete', 'Pontos de bônus', 'Revisão'];
 const identity = [['name', 'Nome'], ['concept', 'Conceito'], ['nature', 'Natureza'], ['demeanor', 'Comportamento']] as const;
 const backgroundLabel = (mage: Mage, name: string) => name === 'Avatar' && mage.faction === 'União Tecnocrática' ? 'Gênio (Avatar)' : name;
 const display = (mage: Mage, category: Category, name: string) => category === 'spheres' ? sphereLabel(mage, name) :
   category === 'backgrounds' ? backgroundLabel(mage, name) : category === 'quintessence' ? 'Quintessência' : category === name ? labels[category] : name;
-
-function Rating({ name, value, add, remove, increment = 1, help }: { key?: string; name: string; value: number; add?: () => void; remove?: () => void; increment?: number; help?: () => void }) {
-  return <div className="flex min-w-0 items-center justify-between gap-2 border-b border-gray-800 py-1">
-    <span className="flex min-w-0 items-center gap-1 break-words">{name}{help && <ReferenceButton title={name} open={help} />}</span>
-    <div className="flex shrink-0 items-center gap-2">
-      <button className={button} type="button" aria-label={`Diminuir ${name}`} onClick={remove} disabled={!remove}>−{increment > 1 && increment}</button>
-      <output aria-label={name}>{value}</output>
-      <button className={button} type="button" aria-label={`Aumentar ${name}`} onClick={add} disabled={!add}>+{increment > 1 && increment}</button>
-    </div>
-  </div>;
-}
 
 export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
   const [mage, setMage] = useState(() => {
@@ -74,7 +62,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
     const allowed = category !== 'backgrounds' || backgroundAllowed(mage, name);
     const set = (delta: number) => update({ [category]: { ...mage[category], [name]: dots + delta } });
     const nameShown = display(mage, category, name);
-    return <Rating key={name} name={nameShown} value={value} help={() => setReference(m20Reference(nameShown))}
+    return <ClassicRating key={name} name={nameShown} value={value} maximum={maximum} marker={category === "spheres" ? "spark" : "dot"} help={() => setReference(m20Reference(nameShown))}
       add={allowed && left >= cost && value < maximum && total(mage, category, name) < limit(mage, category) ? () => set(1) : undefined}
       remove={dots > 0 ? () => set(-1) : undefined} />;
   }
@@ -100,7 +88,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
       {order.length === 3 && order.every(group => Object.hasOwn(groups, group)) && <div className="grid gap-3 lg:grid-cols-3">
         {order.map((group, index) => {
           const left = budget[index] - groups[group].reduce((value, name) => value + (mage[category][name] ?? 0), 0);
-          return <section className="min-w-0 rounded border border-gray-700 p-3" key={group}>
+          return <section className="classic-group" key={group}>
             <h3 className="font-semibold">{group} · {left} pontos restantes</h3>
             {(category === 'skills' ? primarySkills[group as keyof typeof primarySkills] : groups[group]).map(name => baseRow(category, name, left, category === 'attributes' ? 5 : 3))}
             {category === 'skills' && <details><summary>Habilidades secundárias</summary>
@@ -120,7 +108,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
       const maximum = category === 'skills' && name === 'Do' ? mage.group === 'Irmandade Akáshica' ? 2 : 0 : limit(mage, category);
       const increment = category === 'quintessence' ? 4 : 1;
       const set = (delta: number) => update({ bonus: { ...mage.bonus, [category]: { ...mage.bonus[category], [name]: dots + delta } } });
-      return <Rating key={name} name={display(mage, category, name)} value={value} help={() => setReference(m20Reference(display(mage, category, name)))} increment={increment}
+      return <ClassicRating key={name} name={display(mage, category, name)} value={value} maximum={maximum} marker={category === "spheres" || category === "arete" || category === "quintessence" ? "spark" : "dot"} help={() => setReference(m20Reference(display(mage, category, name)))} increment={increment}
         add={remainingBonus >= cost && value + increment <= maximum && (category !== 'backgrounds' || backgroundAllowed(mage, name)) ? () => set(1) : undefined}
         remove={dots ? () => set(-1) : undefined} />;
     });
@@ -142,14 +130,11 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  return <main className="mx-auto max-w-6xl space-y-5 px-4 py-8 text-gray-100">
-    <button type="button" className={button} onClick={onBack}>Voltar à tela inicial</button>
-    <h1 className="font-cinzel text-2xl">Mago: A Ascensão — M20</h1>
-    {!mage.complete && <nav aria-label="Etapas M20" className="flex flex-wrap gap-2">
-      {steps.map((name, step) => <button className={`${button} ${mage.step === step ? 'bg-indigo-900' : 'bg-gray-900'}`} type="button" key={name} aria-current={mage.step === step ? 'step' : undefined} onClick={() => update({ step })}>{name}</button>)}
-    </nav>}
-    <section className="space-y-4 rounded-xl border border-gray-800 bg-gray-900 p-4 sm:p-6">
-      <h2 className="text-xl font-semibold">{mage.complete ? mage.name : steps[mage.step]}</h2>
+  return <main className="classic-creator" data-classic-game="mage">
+    <ClassicHeader game="mage" title="Mago: A Ascensão — M20" step={mage.step} steps={steps} navigationLabel="Etapas M20"
+      complete={mage.complete} onBack={onBack} selectStep={next => update({step: next})} />
+    <section className="classic-panel space-y-4">
+      <h2 className="classic-section-title">{mage.complete ? mage.name : steps[mage.step]}</h2>
       {!mage.complete && mage.step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
           {identity.map(([key, label]) => <div key={key}><label>{label}<input list={key === "nature" || key === "demeanor" ? "m20-archetypes" : undefined} className={field} maxLength={4000} value={mage[key]} onChange={event => update({ [key]: event.target.value })} /></label>
@@ -255,9 +240,9 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
         <p className="flex flex-wrap items-center gap-2">Natureza · {mage.nature} {help(mage.nature || "Natureza")} / Comportamento · {mage.demeanor} {help(mage.demeanor || "Comportamento")}</p>
         <p className="flex flex-wrap items-center gap-2">Afinidade · {sphereLabel(mage, mage.affinity)} {help("Esfera de Afinidade")} · Paradoxo inicial 0 {help("Paradoxo")}</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {(Object.keys(labels) as Category[]).map(category => <section key={category}>
+          {(Object.keys(labels) as Category[]).map(category => <section className="classic-summary-card" key={category}>
             <h3 className="font-semibold">{category === 'quintessence' ? 'Quintessência' : labels[category]}</h3>
-            <ul>{namesFor(category).filter(name => rating(category, name) > 0 || category === 'quintessence').map(name => <li className="flex items-center gap-2" key={name}>{display(mage, category, name)} · {rating(category, name)} {help(display(mage, category, name))}</li>)}</ul>
+            <ul>{namesFor(category).filter(name => rating(category, name) > 0 || category === 'quintessence').map(name => <li className="flex items-center gap-2" key={name}>{display(mage, category, name)} · {rating(category, name)} <ClassicMarkers value={rating(category, name)} maximum={evolution ? 0 : limit(mage, category)} marker={category === "spheres" || category === "arete" || category === "quintessence" ? "spark" : "dot"} /> {help(display(mage, category, name))}</li>)}</ul>
           </section>)}
         </div>
         <details><summary>Foco e identidade</summary><p>Paradigma · {mage.paradigm}</p><p>Prática · {mage.practice}</p>
@@ -273,7 +258,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
             </label>))}</div>
         </details>}
         {!mage.complete && pending.length > 0 && <ul className="list-disc pl-5 text-amber-200">{pending.map(item => <li key={item}>{item}</li>)}</ul>}
-        {!mage.complete && <button className={`${button} bg-indigo-900`} type="button" disabled={pending.length > 0} onClick={() => update({ complete: true })}>Finalizar ficha M20</button>}
+        {!mage.complete && <button className={`${button} classic-primary`} type="button" disabled={pending.length > 0} onClick={() => update({ complete: true })}>Finalizar ficha M20</button>}
         {mage.complete && evolution && <>
           <details><summary>Evolução com XP · {evolution.xp} disponíveis</summary>
             <form className="my-3 grid items-end gap-2 sm:grid-cols-3" onSubmit={event => { event.preventDefault(); post({ award, note }); }}>
@@ -323,9 +308,9 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
         </>}
       </>}
     </section>
-    <footer className="flex flex-wrap gap-2">
+    <footer className="classic-footer">
       {!mage.complete && mage.step > 0 && <button className={button} type="button" onClick={() => update({ step: mage.step - 1 })}>Etapa anterior</button>}
-      {!mage.complete && mage.step < 6 && <button className={button} type="button" onClick={() => update({ step: mage.step + 1 })}>Próxima etapa</button>}
+      {!mage.complete && mage.step < 6 && <button className={`${button} classic-primary`} type="button" onClick={() => update({ step: mage.step + 1 })}>Próxima etapa</button>}
       <button className={button} type="button" onClick={exportJson}>Exportar ficha M20</button>
       {mage.complete && <button className={button} type="button" disabled={pdfBusy} onClick={async () => {
         setPdfBusy(true);
