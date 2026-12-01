@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { ClassicChoice } from './ClassicChoice';
 import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
+import { useI18n } from '../lib/i18n';
 import { otherReference } from '../data/otherClassicReferences';
 import {
   allowedPowers, allocationLabels, attributeBudget, attributeGroups, baseDots, changelingBackgrounds, changelingCosts,
@@ -16,6 +17,7 @@ const steps = ['Conceito', 'Atributos', 'Habilidades', 'Poderes', 'Vantagens', '
 const unselected = { value: '', label: 'Nenhuma' };
 
 export function OtherClassicCreation({ edition, storageKey, onBack }: { edition: OtherEdition; storageKey: string; onBack: () => void }) {
+  const { locale } = useI18n();
   const [character, setCharacter] = useState<OtherCharacter>(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -54,7 +56,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
   }
 
   function consult(name: string) {
-    const entry = otherReference(edition, name);
+    const entry = otherReference(edition, name, locale);
     return entry ? () => setReference(entry) : undefined;
   }
   function help(name: string) {

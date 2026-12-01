@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 test('cria, salva e reabre um neófito V20 com prioridades e bônus próprios', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
   await page.getByRole('radio', { name: /Vampiro: A Máscara — V20/ }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await page.getByLabel('Nome', { exact: true }).fill('Alice V20');
@@ -118,6 +119,7 @@ test('no celular, preserva a etapa e aplica a fraqueza e a opção de crônica V
   await page.setViewportSize({ width: 360, height: 760 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
   await page.getByRole('radio', { name: /Vampiro: A Máscara — V20/ }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await page.getByLabel('Nome', { exact: true }).fill('Nina V20');

@@ -54,13 +54,19 @@ for edition, base in [('requiem1', [9676, 10049, 10503, 10579, 11034, 11434, 116
 for name, first, stop in [
     ('Daeva', 975, 997), ('Gangrel', 997, 1018), ('Mekhet', 1018, 1045),
     ('Nosferatu', 1045, 1072), ('Ventrue', 1072, 1094),
-    ('Atributo favorecido', 7437, 7447), ('Virtude', 7540, 7547), ('Vício', 7540, 7547),
+    ('Atributo favorecido', 7428, 7448),
 ]:
     add('requiem1', name, first, stop)
 
+for name in ['Virtude', 'Vício']:
+    entries['requiem1'][name] = {
+        'text': layouts['requiem1'].format(7540, 7545, name) + ' ' + layouts['requiem1'].format(7626, 7633, name),
+        'lines': '7540–7544, 7626–7632',
+    }
+
 for name, first, stop in [
-    ('Máscara', 5483, 5495), ('Réquiem', 5489, 5495), ('Pedra de Toque', 5565, 5572),
-    ('Atributo favorecido', 5453, 5463), ('Potência do Sangue', 5500, 5509),
+    ('Máscara', 5762, 5777), ('Réquiem', 5777, 5791), ('Pedra de Toque', 5565, 5572),
+    ('Atributo favorecido', 5452, 5462), ('Potência do Sangue', 5500, 5509),
     ('Méritos', 5508, 5517), ('Disciplinas', 5569, 5581),
 ]:
     add('requiem2', name, first, stop)

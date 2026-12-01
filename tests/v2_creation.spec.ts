@@ -8,6 +8,7 @@ test('cria e reabre um Tremere da segunda edição com Investigação 5 e ritual
   test.setTimeout(60_000);
   await page.goto('/');
   await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
   await page.getByRole('radio', { name: /Vampiro: A Máscara 2ª edição/ }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   const step = (name: string) => page.getByRole('navigation', { name: 'Etapas 2ª edição' }).getByRole('button', { name, exact: true }).click();
@@ -116,6 +117,7 @@ test('consulta os trechos da segunda edição no idioma do app sem mudar a ficha
   await page.setViewportSize({ width: 360, height: 750 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
   await page.getByRole('radio', { name: /Vampiro: A Máscara 2ª edição/ }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   const clan = choiceTrigger(page, 'Clã');

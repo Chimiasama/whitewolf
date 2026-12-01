@@ -12,7 +12,7 @@ def add(name, first, stop):
     entries[name] = {'text': layout.format(first, stop, name), 'lines': f'{first}–{stop - 1}'}
 
 for name, first, stop in [
-    ('Natureza', 1183, 1192), ('Comportamento', 1183, 1192),
+    ('Natureza', 1182, 1183),
     ('Atributos', 1240, 1268), ('Habilidades', 1279, 1283),
     ('Disciplinas', 1302, 1330), ('Antecedentes', 1331, 1352),
     ('Virtudes', 1352, 1362), ('Valores iniciais', 1364, 1372),
@@ -31,6 +31,11 @@ for name, first, stop in [
     ('Caitiff', 1165, 1166),
 ]:
     add(name, first, stop)
+
+entries['Comportamento'] = {
+    'text': layout.format(1183, 1185, 'Comportamento') + ' ' + layout.format(1190, 1191, 'Comportamento'),
+    'lines': '1183–1190',
+}
 
 def index(labels, first, stop, prefix=False):
     found = []

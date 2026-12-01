@@ -4,6 +4,7 @@ async function start(page, game = "Vampiro: A Máscara") {
   await page
     .getByRole("button", { name: "Criar personagem", exact: false })
     .click();
+  await page.getByRole('button', { name: game.split(':')[0], exact: true }).click();
   await page.getByLabel(game, { exact: true }).check();
   await page.getByRole("button", { name: "Começar criação" }).click();
 }

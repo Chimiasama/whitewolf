@@ -48,6 +48,7 @@ test('abre M20 na tela inicial, restringe a afinidade e retoma no celular', asyn
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Mago', exact: true }).click();
   await page.getByRole('radio', { name: /Mago: A Ascensão — M20/ }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await page.getByLabel('Nome', { exact: true }).fill('Nina M20');

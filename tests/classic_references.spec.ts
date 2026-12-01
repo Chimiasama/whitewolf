@@ -4,6 +4,8 @@ import { expect, test, type Page } from '@playwright/test';
 async function start(page: Page, edition: RegExp) {
   await page.goto('/');
   await page.getByRole('button', { name: 'Criar personagem' }).click();
+  const group = edition.source.startsWith('Street') ? 'Street Fighter' : edition.source.startsWith('Mago') ? 'Mago' : 'Vampiro';
+  await page.getByRole('button', { name: group, exact: true }).click();
   await page.getByRole('radio', { name: edition }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
 }
@@ -22,9 +24,9 @@ test('SF20 consulta Shoryuken e estilo sem comprar ou trocar a seleção', async
   await expect(style).toContainText('Karatê Shotokan');
   await page.getByRole('navigation', { name: 'Etapas SF20' }).getByRole('button', { name: 'Manobras e Combos' }).click();
   await page.getByLabel('Buscar manobra').fill('Dragon Punch');
-  const consult = page.getByRole('button', { name: 'Consultar Dragon Punch', exact: true });
+  const consult = page.getByRole('button', { name: 'Consultar Dragon Punch (Shoryuken / Soco do Dragão)', exact: true });
   await consult.click();
-  const dialog = page.getByRole('dialog', { name: 'Dragon Punch', exact: true });
+  const dialog = page.getByRole('dialog', { name: 'Dragon Punch (Shoryuken / Soco do Dragão)', exact: true });
   await expect(dialog).toContainText('Shoryuken');
   await expect(dialog).toContainText('Gouken é o único mestre vivo');
   await expect(dialog).toContainText('que está disparando os projéteis.');

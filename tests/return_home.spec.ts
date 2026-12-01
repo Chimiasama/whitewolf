@@ -4,6 +4,7 @@ async function start(page, game = 'Lobisomem: O Apocalipse') {
   await page.addInitScript(() => localStorage.setItem('whitewolf_locale', 'pt'));
   await page.goto('/');
   await page.getByRole('button', { name: 'Criar personagem', exact: false }).click();
+  await page.getByRole('button', { name: game.split(':')[0], exact: true }).click();
   await page.getByLabel(game, { exact: true }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await page.locator('#char-name').fill('Teste de retorno');
@@ -44,6 +45,7 @@ test('ficha concluída: sair descarta somente rascunho e permite criar outro jog
   expect(await page.evaluate(() => localStorage.getItem('whitewolf_draft_v2'))).toBeNull();
   expect(await page.evaluate(() => localStorage.getItem('whitewolf_save_Ficha pronta'))).not.toBeNull();
   await page.getByRole('button', { name: 'Criar personagem', exact: false }).click();
+  await page.getByRole('button', { name: 'Lobisomem', exact: true }).click();
   await page.getByLabel('Lobisomem: O Apocalipse', { exact: true }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await expect(page.locator('#char-name')).toBeVisible();

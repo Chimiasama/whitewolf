@@ -9,6 +9,7 @@ for (const game of ['Vampiro: A Máscara', 'Lobisomem: O Apocalipse']) {
     await page.setViewportSize({ width: 360, height: 800 });
     await home(page);
     await page.getByRole('button', { name: 'Criar personagem', exact: false }).click();
+    await page.getByRole('button', { name: game.split(':')[0], exact: true }).click();
     await page.getByLabel(game, { exact: true }).check();
     await page.getByRole('button', { name: 'Começar criação' }).click();
     const fields = [

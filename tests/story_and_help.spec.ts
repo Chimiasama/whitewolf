@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 async function start(page,game='Vampiro: A Máscara'){
- await page.goto('/');await page.getByRole('button',{name:'Criar personagem',exact:false}).click();await page.getByLabel(game,{exact:true}).check();await page.getByRole('button',{name:'Começar criação',exact:true}).click();
+ await page.goto('/');await page.getByRole('button',{name:'Criar personagem',exact:false}).click();await page.getByRole('button',{name:game.split(':')[0],exact:true}).click();await page.getByLabel(game,{exact:true}).check();await page.getByRole('button',{name:'Começar criação',exact:true}).click();
 }
 async function ties(page){
  await page.getByRole('button',{name:'Vínculos e recursos',exact:false}).click();await page.getByRole('tab',{name:'Vínculos',exact:true}).click();

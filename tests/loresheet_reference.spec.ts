@@ -34,6 +34,7 @@ test('compra direta de 2 pontos usa orçamento de Vantagens e a consulta funcion
   await page.addInitScript(() => localStorage.setItem('whitewolf_locale', 'pt'));
   await page.goto('/');
   await page.getByRole('button', { name: 'Criar personagem', exact: false }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
   await page.getByLabel('Vampiro: A Máscara', { exact: true }).check();
   await page.getByRole('button', { name: 'Começar criação', exact: true }).click();
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Continuar', exact: true }).click();

@@ -6,6 +6,29 @@ import {RandomCharacterOptions} from '../lib/randomizer';
 import {fnGetClanDetails,fnGetTribeDetails,fnGetAuspiceDetails} from '../constants';
 import {useI18n} from '../lib/i18n';
 import { Clan, Tribe, Auspice, GameType } from "../types";
+type ClassicEdition = OtherEdition | 'v1' | 'v2' | 'v20' | 'm20' | 'sf20';
+type GameChoice = { name: string; subtitle?: string } & ({ game: GameType } | { classic: ClassicEdition });
+
+const fifthEdition: GameChoice[] = [
+  { game: GameType.Vampire, name: 'Vampiro: A Máscara', subtitle: '5ª edição' },
+  { game: GameType.Werewolf, name: 'Lobisomem: O Apocalipse', subtitle: '5ª edição' },
+];
+
+const gameGroups: { title: string; choices: GameChoice[] }[] = [
+  { title: 'Vampiro', choices: [
+    fifthEdition[0],
+    { classic: 'v20', name: 'Vampiro: A Máscara — V20', subtitle: 'Edição de 20º Aniversário' },
+    { classic: 'v2', name: 'Vampiro: A Máscara 2ª edição' },
+    { classic: 'v1', name: 'Vampiro: A Máscara 1ª edição' },
+    { classic: 'requiem2', name: otherTitles.requiem2 },
+    { classic: 'requiem1', name: otherTitles.requiem1 },
+  ] },
+  { title: 'Lobisomem', choices: [fifthEdition[1]] },
+  { title: 'Mago', choices: [{ classic: 'm20', name: 'Mago: A Ascensão — M20', subtitle: 'Edição de 20º Aniversário' }] },
+  { title: 'Changeling', choices: [{ classic: 'changeling2', name: otherTitles.changeling2 }] },
+  { title: 'Street Fighter', choices: [{ classic: 'sf20', name: 'Street Fighter RPG — 20 Anos', subtitle: 'Edição de fãs' }] },
+];
+
 export function StartScreen({
   onStart,
   onStartV20,
@@ -57,7 +80,8 @@ export function StartScreen({
   draft: { name: string; gameType: GameType } | null;
 }) {
   const {t}=useI18n();
-  const [classic, setClassic] = useState<OtherEdition | 'v1' | 'v2' | 'v20' | 'm20' | 'sf20' | null>(null);
+  const [classic, setClassic] = useState<ClassicEdition | null>(null);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [options,setOptions]=useState<RandomCharacterOptions>({});
   const clans=fnGetClanDetails(t),tribes=fnGetTribeDetails(t),auspices=fnGetAuspiceDetails(t);
   const [template,setTemplate]=useState("");
@@ -65,6 +89,28 @@ export function StartScreen({
     [game, setGame] = useState(GameType.Vampire),
     [role, setRole] = useState(""),
     [scale, setScale] = useState("fledgling");
+  function isSelected(choice: GameChoice) {
+    return 'classic' in choice ? classic === choice.classic : !classic && game === choice.game;
+  }
+
+  function editionChoice(choice: GameChoice) {
+    const selected = isSelected(choice);
+    return <label key={choice.name} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 ${selected ? 'border-red-500 bg-red-950/30' : 'border-gray-700 hover:border-gray-500'}`}>
+      <input type="radio" name="game" aria-label={choice.name} className="mt-1" checked={selected} onChange={() => {
+        if ('classic' in choice) {
+          setClassic(choice.classic);
+          return;
+        }
+        setGame(choice.game);
+        setClassic(null);
+        setRole('');
+        setTemplate('');
+        setOptions({});
+      }} />
+      <span>{choice.name}{choice.subtitle && <span className="block text-sm text-gray-300">{choice.subtitle}</span>}</span>
+    </label>;
+  }
+
   return (
     <main className="start-screen max-w-3xl mx-auto w-full px-5 py-12 sm:py-20">
       <div className="mb-6 max-w-xs"><ThemeControl/></div>
@@ -112,59 +158,32 @@ export function StartScreen({
           aria-label="Nova criação"
           className="space-y-5 rounded-xl bg-gray-900 p-5"
         >
-          <button className="text-sm underline" onClick={() => { setMode(null); setClassic(null); }}>
+          <button className="text-sm underline" onClick={() => { setMode(null); setClassic(null); setOpenGroup(null); }}>
             Voltar ao início
           </button>
           <h2 className="text-xl">
             {mode === "player" ? "Criar personagem" : "Criar NPC"}
           </h2>
-          <fieldset className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <legend className="mb-2">Escolha o jogo</legend>
-            {[
-              { id: GameType.Vampire, name: "Vampiro: A Máscara" },
-              { id: GameType.Werewolf, name: "Lobisomem: O Apocalipse" },
-            ].map((g) => (
-              <label key={g.id} className="rounded border border-gray-600 p-4">
-                <input
-                  type="radio"
-                  name="game"
-                  aria-label={g.name}
-                  checked={!classic && game === g.id}
-                  onChange={() => {
-                    setGame(g.id);
-                    setClassic(null);
-                    setRole("");
-                    setTemplate("");
-                    setOptions({});
-                  }}
-                />{" "}
-                {g.name}<span className="block text-sm text-gray-300">5ª edição</span>
-              </label>
-            ))}
-            {mode === "player" && <label className="rounded border border-gray-600 p-4">
-              <input type="radio" name="game" checked={classic === "v20"} onChange={() => setClassic("v20")} /> Vampiro: A Máscara — V20
-              <span className="block text-sm text-gray-300">Edição de 20º Aniversário</span>
-            </label>}
-            {mode === "player" && <label className="rounded border border-gray-600 p-4">
-              <input type="radio" name="game" checked={classic === "v2"} onChange={() => setClassic("v2")} /> Vampiro: A Máscara
-              <span className="block text-sm text-gray-300">2ª edição</span>
-            </label>}
-            {mode === "player" && <label className="rounded border border-gray-600 p-4">
-              <input type="radio" name="game" checked={classic === "v1"} onChange={() => setClassic("v1")} /> Vampiro: A Máscara
-              <span className="block text-sm text-gray-300">1ª edição</span>
-            </label>}
-            {mode === "player" && Object.keys(otherTitles).filter(isOtherEdition).map(edition =>
-              <label key={edition} className="rounded border border-gray-600 p-4">
-                <input type="radio" name="game" checked={classic === edition} onChange={() => setClassic(edition)} /> {otherTitles[edition]}
-              </label>)}
-            {mode === "player" && <label className="rounded border border-gray-600 p-4">
-              <input type="radio" name="game" checked={classic === "m20"} onChange={() => setClassic("m20")} /> Mago: A Ascensão — M20
-              <span className="block text-sm text-gray-300">Edição de 20º Aniversário</span>
-            </label>}
-            {mode === "player" && <label className="rounded border border-gray-600 p-4">
-              <input type="radio" name="game" checked={classic === "sf20"} onChange={() => setClassic("sf20")} /> Street Fighter RPG — 20 Anos
-              <span className="block text-sm text-gray-300">Edição de fãs</span>
-            </label>}
+          <fieldset className={mode === "npc" ? "grid gap-3 sm:grid-cols-2" : "grid gap-2"}>
+            <legend className="mb-2">Escolha o jogo e a edição</legend>
+            {mode === 'npc' ? fifthEdition.map(editionChoice) : gameGroups.map(({ title, choices }, index) => {
+              const expanded = openGroup === title;
+              const selected = choices.find(isSelected);
+              const id = `start-editions-${index}`;
+              return <div key={title} className="rounded-lg border border-gray-700">
+                <button type="button" className="flex w-full items-center justify-between gap-3 p-4 text-left"
+                  aria-expanded={expanded} aria-controls={id} aria-label={title}
+                  onClick={() => setOpenGroup(expanded ? null : title)}>
+                  <span><strong>{title}</strong>{!expanded && selected && <span className="block text-sm text-gray-300">
+                    {selected.name}{selected.subtitle ? ` · ${selected.subtitle}` : ''}
+                  </span>}</span>
+                  <span aria-hidden="true">{expanded ? '▴' : '▾'}</span>
+                </button>
+                <div id={id} role="group" aria-label={`Edições de ${title}`} className="space-y-2 px-3 pb-3" hidden={!expanded}>
+                  {choices.map(editionChoice)}
+                </div>
+              </div>;
+            })}
           </fieldset>
           {mode === "npc" && (
             <>

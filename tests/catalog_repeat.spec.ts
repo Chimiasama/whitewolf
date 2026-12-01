@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 async function start(page,game='Vampiro: A Máscara'){
  await page.addInitScript(()=>localStorage.setItem('whitewolf_locale','pt'));
- await page.goto('/');await page.getByRole('button',{name:'Criar personagem',exact:false}).click();await page.getByLabel(game,{exact:true}).check();await page.getByRole('button',{name:'Começar criação',exact:true}).click();if(page.viewportSize().width<640){for(let i=0;i<4;i++)await page.getByRole('button',{name:'Continuar',exact:true}).click();}else await page.getByRole('button',{name:'Vínculos e recursos',exact:false}).click();
+ await page.goto('/');await page.getByRole('button',{name:'Criar personagem',exact:false}).click();await page.getByRole('button',{name:game.split(':')[0],exact:true}).click();await page.getByLabel(game,{exact:true}).check();await page.getByRole('button',{name:'Começar criação',exact:true}).click();if(page.viewportSize().width<640){for(let i=0;i<4;i++)await page.getByRole('button',{name:'Continuar',exact:true}).click();}else await page.getByRole('button',{name:'Vínculos e recursos',exact:false}).click();
  const picker=page.getByRole('region',{name:'Vantagens',exact:true});await picker.getByRole('button',{name:'Escolher',exact:true}).click();return picker;
 }
 for(const game of ['Vampiro: A Máscara','Lobisomem: O Apocalipse'])test(`Fama não duplica nem desaparece ao selecionar novamente: ${game}`,async({page})=>{

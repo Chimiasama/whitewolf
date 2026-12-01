@@ -1,3 +1,4 @@
+import { sfPortuguese } from '../data/sf20Portuguese';
 import thinTexts from "../data/thinBloodReferences.json";
 import {advantageReferenceText} from '../data/advantageReferences';
 import {THIN_MERITS,THIN_FLAWS} from '../data/thinBlood';
@@ -214,7 +215,7 @@ export async function exportM20Pdf(mage: Mage) {
 }
 
 
-export async function exportSF20Pdf(fighter: Fighter) {
+export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt') {
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
  doc.addFileToVFS('DejaVuSans.ttf', await font());
  doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
@@ -233,7 +234,7 @@ export async function exportSF20Pdf(fighter: Fighter) {
  const cards = sfCards(fighter, result);
  print(fighter.name, 19);
  print('Street Fighter RPG — 20 Anos');
- print([fighter.concept, fighter.style, fighter.origin, fighter.element].filter(Boolean).join(' · '));
+ print([fighter.concept, sfPortuguese(fighter.style, locale), fighter.origin, fighter.element].filter(Boolean).join(' · '));
  for (const [label, value] of [['Jogador', fighter.player], ['Escola', fighter.school], ['Equipe', fighter.team]]) if (value) print(`${label}: ${value}`);
  print(`Honra permanente: ${fighter.honor - (fighter.origin === 'Cibernético' ? 2 : 0)} · Glória permanente: ${fighter.glory}`);
  for (const [category, traits] of Object.entries(result.ratings)) {
@@ -247,16 +248,16 @@ export async function exportSF20Pdf(fighter: Fighter) {
  if (fighter.notes) print(fighter.notes);
  if (result.combos.length) {
   print('Combos', 13);
-  for (const combo of result.combos) print(`${combo.moves.map(id => cards.find(card => card.id === id)?.name ?? id).join(' → ')}${combo.dizzy ? ' · Atordoante' : ''}`);
+  for (const combo of result.combos) print(`${combo.moves.map(id => sfPortuguese(cards.find(card => card.id === id)?.name ?? id, locale)).join(' → ')}${combo.dizzy ? ' · Atordoante' : ''}`);
  }
  print(`Experiência · ${result.xp} disponíveis`, 13);
- for (const entry of result.history) print(`${entry.name} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`);
+ for (const entry of result.history) print(`${sfPortuguese(entry.name, locale)} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`);
  doc.addPage();
  y = 20;
  print('Cartas de combate', 17);
  for (const card of cards) {
   if (y > 252) { doc.addPage(); y = 20; }
-  print(`${card.name} · p. ${card.page}`, 12);
+  print(`${sfPortuguese(card.name, locale)} · p. ${card.page}`, 12);
   print(`Velocidade ${card.speed} · Dano ${card.damage} · Movimento ${card.movement}`);
   print(`Custo em jogo: ${card.cost}`);
   y += 3;

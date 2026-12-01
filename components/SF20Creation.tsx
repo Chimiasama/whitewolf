@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { sfPortuguese } from '../data/sf20Portuguese';
+import { useI18n } from '../lib/i18n';
 import { ClassicChoice } from './ClassicChoice';
 import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
-import { sfMove, sfStyle, sfTrait } from '../data/sf20References';
+import { sfMove as moveReference, sfStyle as styleReference, sfTrait as traitReference } from '../data/sf20References';
 import {
   advancement, Allocated, allowedBackground, attributes, availableBasics, bonusCosts, bonusLeft, budget, byId,
   cards, Category, Combo, comboCost, creation, creationMax, cyberParts, elements, Fighter, grant, hybridLimit, hybridOptions,
@@ -12,6 +14,12 @@ import {
 const steps = ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Bônus e Renome', 'Manobras e Combos', 'Revisão'];
 
 export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
+  const { locale } = useI18n();
+  const localText = (text: string) => sfPortuguese(text, locale);
+  const moveLabel = (move: Maneuver) => localText(maneuverLabel(move));
+  const sfMove = (id: string, title: string, page: number) => moveReference(id, title, page, locale);
+  const sfStyle = (name: string) => styleReference(name, locale);
+  const sfTrait = (name: string, category?: Category) => traitReference(name, category, locale);
   const [fighter, setFighter] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -99,7 +107,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
   }
 
   const ownedOptions = [...availableBasics(fighter), ...owned.map(id => byId[id])];
-  const title = (id: string) => byId[id] ? maneuverLabel(byId[id]) : ownedOptions.find(move => move.id === id)?.name ?? 'Manobra indisponível';
+  const title = (id: string) => byId[id] ? moveLabel(byId[id]) : ownedOptions.find(move => move.id === id)?.name ?? 'Manobra indisponível';
   const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
   function purchase(move: Maneuver) {
@@ -126,16 +134,16 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       {missing.map(requirement => {
         const choices = prerequisiteManeuvers(requirement).filter(candidate => !branch.includes(candidate.id));
         return <li key={requirement} className="space-y-1">
-          {choices.length === 0 ? <span className="text-amber-200">Falta {requirement}.</span> : choices.map(candidate => {
+          {choices.length === 0 ? <span className="text-amber-200">Falta {localText(requirement)}.</span> : choices.map(candidate => {
             const state = purchase(candidate);
             return <div className="rounded border border-gray-800 p-2" key={candidate.id}>
               <div className="flex flex-wrap items-center gap-2">
-                <strong>{maneuverLabel(candidate)}</strong>
-                <ReferenceButton title={`${maneuverLabel(candidate)} para ${maneuverLabel(move)}`} open={() => setReference(sfMove(candidate.id, maneuverLabel(candidate), candidate.page))} />
+                <strong>{moveLabel(candidate)}</strong>
+                <ReferenceButton title={`${moveLabel(candidate)} para ${moveLabel(move)}`} open={() => setReference(sfMove(candidate.id, moveLabel(candidate), candidate.page))} />
                 <span>{state.price === undefined ? 'Indisponível para o estilo.' : `${state.price} ${state.currency}`}</span>
-                <button type="button" className={button} aria-label={`Comprar ${maneuverLabel(candidate)} para ${maneuverLabel(move)}`}
+                <button type="button" className={button} aria-label={`Comprar ${moveLabel(candidate)} para ${moveLabel(move)}`}
                   disabled={state.purchased || state.missing.length > 0 || !state.affordable}
-                  onClick={() => buyManeuver(candidate)}>Comprar {maneuverLabel(candidate)}</button>
+                  onClick={() => buyManeuver(candidate)}>Comprar {moveLabel(candidate)}</button>
               </div>
               {state.purchased && <p>Já selecionada. Revise os requisitos abaixo.</p>}
               {state.price !== undefined && !state.affordable && <p className="text-amber-200">Saldo insuficiente.</p>}
@@ -166,7 +174,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
                 update({ maneuvers: fighter.maneuvers.filter(move => move !== id) });
               }}>Remover {title(id)}</button>}
             </div>
-            {blockers.length > 0 && <p className="text-sm text-amber-200">Necessária para {blockers.join(', ')}.</p>}
+            {blockers.length > 0 && <p className="text-sm text-amber-200">Necessária para {localText(blockers.join(', '))}.</p>}
           </li>;
         })}
       </ul>
@@ -175,7 +183,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       <div className="space-y-2">
         {techniques.map(technique => {
           const matches = maneuvers.filter(move => move.category === technique &&
-            normalize(move.name).includes(normalize(query.trim())) && (!filter || purchase(move).price !== undefined));
+            [move.name, moveLabel(move)].some(name => normalize(name).includes(normalize(query.trim()))) && (!filter || purchase(move).price !== undefined));
           if (query.trim() && matches.length === 0) return null;
           return <details className="rounded border border-gray-700" key={`${technique}-${query.trim()}`} open={Boolean(query.trim())}>
             <summary className="cursor-pointer px-3 py-2 font-semibold">{technique} · {matches.length}</summary>
@@ -183,19 +191,19 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
               {matches.length === 0 && <p className="px-2 text-sm text-gray-300">Nenhuma manobra para este filtro.</p>}
               {matches.map(move => {
                 const { missing, price, purchased, currency, affordable } = purchase(move);
-                return <article aria-label={maneuverLabel(move)} className="space-y-2 border-b border-gray-800 p-2" key={move.id}>
-                  <div className="flex items-center gap-2"><h3 className="font-semibold">{maneuverLabel(move)} · p. {move.page}</h3>{help(sfMove(move.id, maneuverLabel(move), move.page))}</div>
-                  <p className="text-sm text-gray-300">Requisitos · {move.requirements || 'Nenhum'}</p>
+                return <article aria-label={moveLabel(move)} className="space-y-2 border-b border-gray-800 p-2" key={move.id}>
+                  <div className="flex items-center gap-2"><h3 className="font-semibold">{moveLabel(move)} · p. {move.page}</h3>{help(sfMove(move.id, moveLabel(move), move.page))}</div>
+                  <p className="text-sm text-gray-300">Requisitos · {localText(move.requirements || 'Nenhum')}</p>
                   <p className="text-sm">{price === undefined ? 'Indisponível para o estilo.' : `${price} ${currency}`}
                     {purchased && ' · Já selecionada'}{price !== undefined && !affordable && !purchased && ' · Saldo insuficiente'}
                   </p>
                   {price !== undefined && requirements(move, [move.id])}
                   <details className="text-sm"><summary>Dados da carta</summary>
                     <p>Velocidade {move.Velocidade} · Dano {move.Dano} · Movimento {move.Movimento} · Custo em jogo {move.Custo}</p>
-                    <p>{Object.entries(move.costs).map(([style, value]) => `${style} ${value}`).join(' · ')}</p>
+                    <p>{Object.entries(move.costs).map(([style, value]) => `${localText(style)} ${value}`).join(' · ')}</p>
                   </details>
                   <button type="button" className={button} disabled={missing.length > 0 || purchased || !affordable}
-                    onClick={() => buyManeuver(move)}>Comprar {maneuverLabel(move)}</button>
+                    onClick={() => buyManeuver(move)}>Comprar {moveLabel(move)}</button>
                 </article>;
               })}
             </div>
@@ -235,11 +243,11 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
           {([['name', 'Nome'], ['concept', 'Conceito'], ['player', 'Jogador'], ['school', 'Escola'], ['team', 'Equipe']] as const).map(([key, label]) => <label key={key}>{label}
             <input className={field} maxLength={4000} value={fighter[key]} onChange={event => update({ [key]: event.target.value })} />
           </label>)}
-          <ClassicChoice label="Estilo" value={fighter.style} options={styles}
+          <ClassicChoice label="Estilo" value={fighter.style} options={styles.map(name => ({ value: name, label: localText(name) }))}
             onChange={style => { if (style !== fighter.style) update({ style, formerStyle: '' }); }}
             help={name => help(sfStyle(name))} />
           {fighter.style === 'Jeet Kune Dô' && <ClassicChoice label="Estilo anterior (opcional)" value={fighter.formerStyle}
-            options={[{ value: '', label: 'Sem estilo anterior' }, ...styles.filter(style => style !== fighter.style)]}
+            options={[{ value: '', label: 'Sem estilo anterior' }, ...styles.filter(style => style !== fighter.style).map(name => ({ value: name, label: localText(name) }))]}
             onChange={formerStyle => update({ formerStyle })} help={name => help(sfStyle(name))} />}
           <ClassicChoice label="Origem" value={fighter.origin} options={origins} onChange={origin => {
             if (origin === fighter.origin) return;
@@ -272,7 +280,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
           </select></label>
           {fighter.equipment && <p>Técnica usada · {weapons[fighter.equipment][0]}. A ficha gera as cartas se houver graduação nessa Técnica.</p>}
         </details>
-        {fighter.style === 'Jiu Jitsu' && <p>Jiu Jitsu exige Apresamento 2 e Esportes 2 e concede Throw e Breakfall.</p>}
+        {fighter.style === 'Jiu Jitsu' && <p>Jiu Jitsu exige Apresamento 2 e Esportes 2 e concede {localText('Throw')} e {localText('Breakfall')}.</p>}
         {fighter.origin === 'Híbrido Animal' && <fieldset>
           <legend>Manobras básicas do híbrido · escolha {hybridLimit(fighter)}</legend>
           {hybridOptions.map(move => <label className="block" key={move.id}><input type="checkbox" checked={fighter.hybridMoves.includes(move.id)}
@@ -306,7 +314,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       </>}
       {!fighter.complete && fighter.step === 5 && arsenal()}
       {(fighter.complete || fighter.step === 6) && <>
-        <p className="flex flex-wrap items-center gap-2">{[fighter.concept, fighter.style, fighter.origin, fighter.element].filter(Boolean).join(' · ')}{fighter.style && help(sfStyle(fighter.style))}</p>
+        <p className="flex flex-wrap items-center gap-2">{[fighter.concept, localText(fighter.style), fighter.origin, fighter.element].filter(Boolean).join(' · ')}{fighter.style && help(sfStyle(fighter.style))}</p>
         <p>Honra permanente {fighter.honor - (fighter.origin === 'Cibernético' ? 2 : 0)} · Glória permanente {fighter.glory}</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{(Object.keys(labels) as Category[]).filter(category => category !== 'power').map(category =>
           <section className="classic-summary-card" key={category}><h3 className="font-semibold">{labels[category]}</h3><ul>
@@ -314,7 +322,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
           </ul></section>)}</div>
         <details><summary>Cartas de combate</summary>
           <div className="grid gap-2 sm:grid-cols-2">{cards(fighter).map(card => <article className="classic-combat-card" key={card.id}>
-            <div className="flex items-center gap-2"><h3 className="font-semibold">{card.name} · p. {card.page}</h3>{help(sfMove(card.id, card.name, card.page))}</div>
+            <div className="flex items-center gap-2"><h3 className="font-semibold">{localText(card.name)} · p. {card.page}</h3>{help(sfMove(card.id, card.name, card.page))}</div>
             <dl className="classic-combat-stats">
               <div><dt>Velocidade</dt><dd>{card.speed}</dd></div>
               <div><dt>Dano</dt><dd>{card.damage}</dd></div>
@@ -325,7 +333,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
         {fighter.natural.length > 0 && <p>Habilidades naturais · {fighter.natural.join(', ')}</p>}
         {fighter.implants.length > 0 && <p>Áreas cibernéticas · {fighter.implants.join(', ')}</p>}
         {fighter.notes && <p>{fighter.notes}</p>}
-        {!fighter.complete && summary.issues.length > 0 && <ul className="list-disc pl-5 text-amber-200">{summary.issues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
+        {!fighter.complete && summary.issues.length > 0 && <ul className="list-disc pl-5 text-amber-200">{summary.issues.map(issue => <li key={issue}>{localText(issue)}</li>)}</ul>}
         {!fighter.complete && <button className={`${button} classic-primary`} type="button" disabled={summary.issues.length > 0} onClick={() => update({ complete: true })}>Finalizar ficha SF20</button>}
         {fighter.complete && xp && <>
           <details><summary>Evolução com XP · {xp.xp} disponíveis</summary>
@@ -343,7 +351,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
               </select></label>
               <button className={button} disabled={!xpName}>Comprar com XP</button>
             </form>
-            <ul>{xp.history.map((item, index) => <li key={index}>{item.name} · {item.points > 0 ? '+' : ''}{item.points} XP</li>)}</ul>
+            <ul>{xp.history.map((item, index) => <li key={index}>{localText(item.name)} · {item.points > 0 ? '+' : ''}{item.points} XP</li>)}</ul>
             {fighter.xp.length > 0 && <button type="button" className={button} onClick={() => update({ xp: fighter.xp.slice(0, -1) })}>Desfazer último lançamento</button>}
           </details>
           <button className={button} type="button" onClick={() => setCatalogOpen(!catalogOpen)}>{catalogOpen ? 'Fechar arsenal' : 'Abrir arsenal e combos'}</button>
@@ -362,7 +370,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       }}>Exportar ficha SF20</button>
       {fighter.complete && <button className={button} type="button" disabled={pdfBusy} onClick={async () => {
         setPdfBusy(true);
-        try { const { exportSF20Pdf } = await import('../lib/characterPdf'); await exportSF20Pdf(fighter); setStatus('PDF SF20 gerado.'); }
+        try { const { exportSF20Pdf } = await import('../lib/characterPdf'); await exportSF20Pdf(fighter, locale); setStatus('PDF SF20 gerado.'); }
         catch (error) { setStatus((error as Error).message); }
         finally { setPdfBusy(false); }
       }}>Salvar PDF SF20</button>}

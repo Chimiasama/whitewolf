@@ -7,6 +7,7 @@ async function start(page, game = 'Vampiro: A Máscara') {
   });
   await page.goto('/');
   await page.getByRole('button', { name: 'Criar personagem', exact: false }).click();
+  await page.getByRole('button', { name: game.startsWith('Vampiro') ? 'Vampiro' : 'Lobisomem', exact: true }).click();
   await page.getByRole('radio', { name: game, exact: true }).check();
   await page.getByRole('button', { name: 'Começar criação', exact: true }).click();
 }

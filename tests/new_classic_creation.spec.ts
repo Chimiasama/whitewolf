@@ -100,6 +100,9 @@ for (const [title, field, option] of [
   test(`${title} aparece na tela inicial e consulta uma opção de criação`, async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Criar personagem' }).click();
+    await expect(page.getByRole('radio', { name: title, exact: true })).toBeHidden();
+    const group = title.startsWith('Changeling') ? 'Changeling' : 'Vampiro';
+    await page.getByRole('button', { name: group, exact: true }).click();
     await page.getByRole('radio', { name: title, exact: true }).check();
     await page.getByRole('button', { name: 'Começar criação' }).click();
     await choiceTrigger(page, field).click();
@@ -126,11 +129,50 @@ for (const [title, field, option] of [
 test('as tabelas originais de XP e os textos de escolha pertencem às suas edições', async () => {
   const { otherReference } = await import('../data/otherClassicReferences');
   const { v1Reference } = await import('../data/v1');
-  expect(v1Reference('Bon Vivant', 'pt').text).toContain('instant gratification');
-  expect(otherReference('requiem1', 'Experiência')?.text).toMatch(/New dots\s*x\s*5/i);
-  expect(otherReference('requiem2', 'Experiência')?.text).toContain('4 Experiences per dot');
+  expect(v1Reference('Bon Vivant', 'en').text).toContain('instant gratification');
+  expect(otherReference('requiem1', 'Experiência', 'en')?.text).toMatch(/New dots\s*x\s*5/i);
+  expect(otherReference('requiem2', 'Experiência', 'en')?.text).toContain('4 Experiences per dot');
   expect(otherReference('changeling2', 'Experiência')?.text).toContain('Nova Arte 7');
-  expect(otherReference('requiem2', 'Pedra de Toque')?.text).toContain('a place or thing');
+  expect(otherReference('requiem2', 'Pedra de Toque', 'en')?.text).toContain('a place or thing');
   expect(otherReference('requiem2', 'Guru')?.text).toContain('Guru');
   expect(otherReference('changeling2', 'Cortesão')?.text).toContain('Cortesão');
+});
+
+
+test('cada consulta inglesa tem um trecho correspondente em português', async () => {
+  const { default: masquerade } = await import('../data/v1BookExcerpts');
+  const { default: otherBooks } = await import('../data/otherClassicBookExcerpts');
+  const { v1Reference } = await import('../data/v1');
+  const { otherReference } = await import('../data/otherClassicReferences');
+
+  for (const name of Object.keys(masquerade)) {
+    const translated = v1Reference(name, 'pt');
+    expect(translated.language, name).toBe('pt-BR');
+    expect(translated.text, name).not.toBe(v1Reference(name, 'en').text);
+  }
+  for (const edition of ['requiem1', 'requiem2'] as const) {
+    for (const name of Object.keys(otherBooks[edition])) {
+      const translated = otherReference(edition, name, 'pt');
+      expect(translated?.language, `${edition} · ${name}`).toBe('pt-BR');
+      expect(translated?.text, name).not.toBe(otherReference(edition, name, 'en')?.text);
+    }
+  }
+  expect(v1Reference('Comportamento', 'pt').text).toContain('personalidade que finge ter');
+  expect(v1Reference('Natureza', 'pt').text).toContain('quem seu personagem é por dentro');
+  expect(v1Reference('Arquiteto', 'pt').text).toContain('Recupere dois pontos de Força de Vontade');
+  expect(otherReference('requiem1', 'Experiência')?.text).toContain('Atributo · nova graduação × 5');
+  expect(otherReference('requiem2', 'Experiência')?.text).toContain('Atributo · 4 Experiências por ponto');
+});
+
+test('a tela inicial abre somente as edições da família escolhida', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await expect(page.getByRole('radio')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
+  const vampire = page.getByRole('group', { name: 'Edições de Vampiro' });
+  await expect(vampire.getByRole('radio')).toHaveCount(6);
+  await expect(vampire.getByRole('radio', { name: otherTitles.requiem2 })).toBeVisible();
+  await page.getByRole('button', { name: 'Street Fighter', exact: true }).click();
+  await expect(vampire).toBeHidden();
+  await expect(page.getByRole('radio', { name: /Street Fighter RPG/ })).toBeVisible();
 });
