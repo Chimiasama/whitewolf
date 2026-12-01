@@ -112,7 +112,7 @@ export async function exportCharacterPdf(c:Character,t:Translate){
 }
 
 export async function exportV20Pdf(character: V20Character) {
- const edition = character.edition === 'v2' ? '2ª edição' : '20º Aniversário';
+ const edition = character.edition === 'v1' ? '1ª edição' : character.edition === 'v2' ? '2ª edição' : '20º Aniversário';
  const title = `Vampiro: A Máscara — ${edition}`;
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
  doc.addFileToVFS('DejaVuSans.ttf', await font());
@@ -155,7 +155,7 @@ export async function exportV20Pdf(character: V20Character) {
  for (const item of character.flaws) print(`Defeito: ${item.name} (${item.cost})`);
  for (const [art, magic] of Object.entries(character.magic)) {
   if (!ratings.Disciplinas[art]) continue;
-  print(magic.path ? `${art} · Trilha primária: ${magic.path}` : art);
+  print(character.edition !== 'v1' && magic.path ? `${art} · Trilha primária: ${magic.path}` : art);
   if (magic.ritual) print(`Ritual inicial: ${magic.ritual}`);
   for (const [path, points] of Object.entries(paths[art] ?? {})) print(`${path}: ${points}`);
  }

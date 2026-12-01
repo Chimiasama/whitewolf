@@ -1,3 +1,4 @@
+import { isOtherEdition, otherLibrary, otherSaveKey, otherTitles, parseOtherCharacter, type OtherEdition } from './lib/otherClassic';
 import { SF20Creation } from './components/SF20Creation';
 import { fighterKey, listFighters, parseFighter } from './lib/sf20';
 import { M20Creation } from './components/M20Creation';
@@ -33,7 +34,7 @@ import { parseCharacter, finishingIssues, validAttributes, playerIssues, SCHEMA_
 import { W5_TRIBES } from './data/w5';
 import { createNarrativeNpc } from './lib/npc';
 
-import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useCallback, useMemo, useEffect, useRef, Suspense, lazy } from 'react';
 import { Character, Clan, Attribute, Skill, DisciplineDetail, PredatorTypeDetail, AdvantageFlaw, Specialty, DisciplinePower, GameType, Tribe, Auspice, Disciplines } from './types';
 import { fnGetClanDetails, oInitialCharacter, fnGetPredatorTypes, aSkillList, aAttributeList, fnGetDisciplineDetails, fnGetAdvantagesAndFlaws, aMandatorySpecialtySkills, fnGetTribeDetails, fnGetAuspiceDetails, fnGetLoresheets, fnGetRituals, fnGetTalismans, oSkillPaths, oDisciplineCreationPools, VAMPIRE_DISCIPLINES, WEREWOLF_GIFTS, fnTranslateAdvantageFlaw } from './constants';
 import { Card } from './components/ui/Card';
@@ -482,6 +483,10 @@ const Notification: React.FC<{ message: string; type: 'success' | 'error'; onClo
 const gothicBackgroundStyle = {background:'var(--app-bg)'};
 
 // --- APP COMPONENT --- //
+const OtherClassicCreation = lazy(() => import('./components/OtherClassicCreation').then(module => ({
+    default: module.OtherClassicCreation,
+})));
+
 const App: React.FC = () => {
     const { t: fnT, locale: sLocale, setLocale: fnSetLocale } = useI18n();
     const theme=useTheme();
@@ -519,6 +524,7 @@ const App: React.FC = () => {
     const [activeSaveName,setActiveSaveName]=useState<string|null>(null);
     const [sf20Session, setSF20Session] = useState<string | null>(null);
     const [m20Session, setM20Session] = useState<string | null>(null);
+    const [otherSession, setOtherSession] = useState<{ key: string; edition: OtherEdition } | null>(null);
     const [v20Session, setV20Session] = useState<string | null>(null);
     useEffect(() => theme.setGame(v20Session ? GameType.Vampire : oCharacter.gameType), [v20Session, oCharacter.gameType]);
     const characterRef=useRef(oCharacter);
@@ -741,7 +747,15 @@ const App: React.FC = () => {
                     setM20Session(key);
                     return;
                 }
-                if (oLoaded?.edition === 'v20' || oLoaded?.edition === 'v2') {
+                if (isOtherEdition(oLoaded?.edition)) {
+                    const imported = parseOtherCharacter(oLoaded);
+                    const key = otherSaveKey(imported.edition);
+                    localStorage.setItem(key, JSON.stringify(imported));
+                    setView('home');
+                    setOtherSession({ key, edition: imported.edition });
+                    return;
+                }
+                if (oLoaded?.edition === 'v20' || oLoaded?.edition === 'v2' || oLoaded?.edition === 'v1') {
                     const imported = parseV20Character(oLoaded);
                     const key = newV20SaveKey(imported.edition);
                     localStorage.setItem(key, JSON.stringify(imported));
@@ -1372,17 +1386,29 @@ const App: React.FC = () => {
         <M20Creation storageKey={m20Session} onBack={() => setM20Session(null)} />
     </div>;
 
+    if (otherSession) return <div key={otherSession.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+        <Suspense fallback={<p role="status">Carregando ficha…</p>}>
+            <OtherClassicCreation edition={otherSession.edition} storageKey={otherSession.key} onBack={() => setOtherSession(null)} />
+        </Suspense>
+    </div>;
+
     let v20Characters: ReturnType<typeof listV20Characters> = [];
     let v2Characters: typeof v20Characters = [];
+    let v1Characters: typeof v20Characters = [];
+    const otherCharacters: Record<OtherEdition, typeof v20Characters> = { requiem1: [], requiem2: [], changeling2: [] };
     if (view === 'home' && !v20Session) {
-        try { v20Characters = listV20Characters(localStorage); v2Characters = listV20Characters(localStorage, 'v2'); } catch { /* Storage may be disabled. */ }
+        try { v20Characters = listV20Characters(localStorage); v2Characters = listV20Characters(localStorage, 'v2');
+            v1Characters = listV20Characters(localStorage, 'v1');
+            for (const edition of Object.keys(otherTitles).filter(isOtherEdition)) otherCharacters[edition] = otherLibrary(localStorage, edition); } catch { /* Storage may be disabled. */ }
     }
     if (v20Session) return <div key={v20Session} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
         <V20Creation storageKey={v20Session} onBack={() => setV20Session(null)} />
     </div>;
 
     if(view==='home')return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <StartScreen draft={draftSummary} sf20Characters={sf20Characters} onStartSF20={key => setSF20Session(key ?? fighterKey())} onDeleteSF20={key => {
+        <StartScreen draft={draftSummary} v1Characters={v1Characters} otherCharacters={otherCharacters}
+            onStartV1={key => setV20Session(key ?? newV20SaveKey('v1'))}
+            onStartOther={(edition, key) => setOtherSession({ edition, key: key ?? otherSaveKey(edition) })} sf20Characters={sf20Characters} onStartSF20={key => setSF20Session(key ?? fighterKey())} onDeleteSF20={key => {
             try {
                 localStorage.removeItem(key);
                 refreshClassicLibrary(revision => revision + 1);

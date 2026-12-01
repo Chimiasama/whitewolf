@@ -3,6 +3,7 @@ import { ClassicChoice } from './ClassicChoice';
 import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { v20Reference } from '../data/v20References';
+import { v1Archetypes, v1FirstRituals, v1Forms, v1Reference } from '../data/v1';
 import { v2Archetypes, v2Derangements, v2FirstRituals, v2Reference } from '../data/v2';
 import { useI18n } from '../lib/i18n';
 import { V20Play } from './V20Play';
@@ -20,9 +21,10 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   const { locale } = useI18n();
   const edition = vampireSaveEdition(storageKey);
   const label = vampireEditionLabel(edition);
-  const secondEdition = edition === 'v2';
+  const firstEdition = edition === 'v1';
+  const secondEdition = edition !== 'v20';
   const { abilities, backgrounds, bonusCosts, clans, coreClans, disciplines, xpCosts } = vampireRules(edition);
-  const archetypes = secondEdition ? v2Archetypes : v20Archetypes;
+  const archetypes = firstEdition ? v1Archetypes : secondEdition ? v2Archetypes : v20Archetypes;
   const [character, setCharacter] = useState<V20Character>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
@@ -35,7 +37,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   });
   const step = character.lastStep;
   const [reference, setReference] = useState<ReferenceEntry | null>(null);
-  const referenceFor = (name: string) => secondEdition ? v2Reference(name, locale) : v20Reference(name);
+  const referenceFor = (name: string) => firstEdition ? v1Reference(name, locale) : secondEdition ? v2Reference(name, locale) : v20Reference(name);
   const help = (name: string) => <ReferenceButton title={name} open={() => setReference(referenceFor(name))} />;
   const [storageError, setStorageError] = useState(false);
   const [traitType, setTraitType] = useState<'qualities' | 'flaws'>('qualities');
@@ -142,7 +144,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
           {([['name', 'Nome'], ['concept', 'Conceito']] as const).map(([key, label]) =>
             <label key={key}>{label}<input className={field} value={character[key]} onChange={event => update({ [key]: event.target.value })} /></label>)}
           {([['nature', 'Natureza'], ['demeanor', 'Comportamento']] as const).map(([key, label]) =>
-            <ClassicChoice key={key} label={label} fieldReference={label} value={character[key]} options={archetypes}
+            <ClassicChoice key={key} label={label} fieldReference={label} value={character[key]} options={firstEdition ? [{ value: '', label: 'Sem arquétipo' }, ...archetypes] : archetypes}
               onChange={value => update({ [key]: value })} help={help} custom />)}
           <ClassicChoice label="Clã" value={character.clan} options={[
             { value: '', label: 'Escolha o clã' },
@@ -296,13 +298,22 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         </fieldset>}
         {selectedDisciplines.filter(name => magicArts.includes(name)).map(name => {
           const magic = character.magic[name] ?? { path: '', ritual: '' };
+          const forms = magic.path.split('|').filter(Boolean);
+          const dots = (character.disciplines[name] ?? 0) + (character.bonus.Disciplinas?.[name] ?? 0);
           return <fieldset key={name} className="grid gap-3 sm:grid-cols-2">
             <legend>{name} {help(name)}</legend>
             {!secondEdition && <ClassicChoice label="Trilha primária" fieldReference="Trilha primária"
               value={magic.path} options={primaryPaths[name]} onChange={path => update({ magic: { ...character.magic, [name]: { ...magic, path } } })}
               help={help} custom disabled={character.complete} />}
+            {firstEdition && Array.from({ length: Math.max(0, dots - 1) }, (_, index) => <ClassicChoice key={index}
+              label={`Forma de Taumaturgia · ${index + 2}º ponto`} fieldReference="Formas da Taumaturgia"
+              value={forms[index] ?? ''} options={v1Forms.filter(form => !forms.slice(0, index).includes(form))}
+              disabled={character.complete || index > forms.length} help={help} onChange={form => {
+                if (form === forms[index]) return;
+                update({ magic: { ...character.magic, [name]: { ...magic, path: [...forms.slice(0, index), form].join('|') } } });
+              }} />)}
             <ClassicChoice label="Ritual inicial" fieldReference="Ritual inicial" value={magic.ritual}
-              options={secondEdition ? v2FirstRituals : firstRituals[name]} onChange={ritual => update({ magic: { ...character.magic, [name]: { ...magic, ritual } } })}
+              options={firstEdition ? v1FirstRituals : secondEdition ? v2FirstRituals : firstRituals[name]} onChange={ritual => update({ magic: { ...character.magic, [name]: { ...magic, ritual } } })}
               help={help} custom disabled={character.complete} />
           </fieldset>;
         })}

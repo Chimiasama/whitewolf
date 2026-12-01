@@ -1,0 +1,327 @@
+import { changeling2Traits } from '../data/changeling2Traits';
+import React, { useState } from 'react';
+import { ClassicChoice } from './ClassicChoice';
+import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
+import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
+import { otherReference } from '../data/otherClassicReferences';
+import {
+  allowedPowers, allocationLabels, attributeBudget, attributeGroups, baseDots, changelingBackgrounds, changelingCosts,
+  covenants, creationIssues, derived, dotSum, houses, isChangeling, kiths, meritBudget, newOtherCharacter,
+  otherTitles, parseOtherCharacter, purchasedCost, rating, realms, requiemArchetypes, requiemClans, requiemMerits, seelie,
+  seemings, skillBudget, skillGroups, spentBonus, spentMerits, unseelie, vices, virtues,
+  type Allocation, type OtherCharacter, type OtherEdition,
+} from '../lib/otherClassic';
+
+const steps = ['Conceito', 'Atributos', 'Habilidades', 'Poderes', 'Vantagens', 'Revisão'];
+const unselected = { value: '', label: 'Nenhuma' };
+
+export function OtherClassicCreation({ edition, storageKey, onBack }: { edition: OtherEdition; storageKey: string; onBack: () => void }) {
+  const [character, setCharacter] = useState<OtherCharacter>(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        const parsed = parseOtherCharacter(JSON.parse(saved));
+        if (parsed.edition === edition) return parsed;
+      }
+    } catch { /* A new character can still be created if storage is unavailable. */ }
+    return newOtherCharacter(edition);
+  });
+  const [reference, setReference] = useState<ReferenceEntry | null>(null);
+  const [status, setStatus] = useState('');
+  const [bonusKey, setBonusKey] = useState<keyof typeof changelingCosts>('attributes');
+  const [customName, setCustomName] = useState('');
+  const [customDots, setCustomDots] = useState(1);
+  const [traitKind, setTraitKind] = useState<'quality' | 'flaw'>('quality');
+  const changeling = isChangeling(character);
+  const firstRequiem = edition === 'requiem1';
+  const { step, complete } = character;
+  const pending = creationIssues(character);
+  const attr = attributeGroups(character);
+  const skills = skillGroups(character);
+  const allAttributes = Object.values(attr).flat();
+  const allSkills = Object.values(skills).flat();
+  const availableMerits = requiemMerits(edition);
+  const meritLeft = meritBudget(character) - spentMerits(character);
+  const bonusLeft = 15 - spentBonus(character);
+
+  function update(patch: Partial<OtherCharacter>) {
+    const next = { ...character, ...patch };
+    setCharacter(next);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      setStatus('');
+    } catch { setStatus('Não foi possível salvar neste navegador. Exporte a ficha para guardar uma cópia.'); }
+  }
+
+  function consult(name: string) {
+    const entry = otherReference(edition, name);
+    return entry ? () => setReference(entry) : undefined;
+  }
+  function help(name: string) {
+    const open = consult(name);
+    return open && <ReferenceButton title={name} open={open} />;
+  }
+  function choice(label: string, value: string, options: readonly (string | { value: string; label: string })[], onChange: (value: string) => void, custom = false) {
+    return <ClassicChoice label={label} value={value} options={options} onChange={onChange} help={help} fieldReference={label} custom={custom} />;
+  }
+  function allocation(key: Allocation, names: readonly string[], budget: number) {
+    const spent = names.reduce((sum, name) => sum + purchasedCost(character, character[key][name] ?? 0, key === 'attributes'), 0);
+    return <>
+      <p className="text-sm text-gray-300">Pontos disponíveis {budget - spent} / {budget}</p>
+      {names.map(name => {
+        const dots = character[key][name] ?? 0;
+        const value = baseDots(character, key, name) + dots;
+        const max = changeling && key === 'skills' ? 3 : changeling && key === 'attributes' ? baseDots(character, key, name) + 4 : 5;
+        const price = purchasedCost(character, dots + 1, key === 'attributes') - purchasedCost(character, dots, key === 'attributes');
+        const adjust = (delta: number) => update({ [key]: { ...character[key], [name]: dots + delta } });
+        const clan = requiemClans[character.lineage];
+        const outside = key === 'powers' && !changeling && !clan?.disciplines.includes(name);
+        const outsideSpent = outside ? Object.entries<number>(character.powers).filter(([power]) => !clan?.disciplines.includes(power)).reduce((sum, [, dots]) => sum + dots, 0) : 0;
+        return <ClassicRating key={name} name={name} value={value} maximum={max} marker={changeling && (key === 'powers' || key === 'realms') ? 'spark' : 'dot'}
+          help={consult(name)} add={spent + price <= budget && value < max && outsideSpent < 1 ? () => adjust(1) : undefined}
+          remove={dots > 0 ? () => adjust(-1) : undefined} />;
+      })}
+    </>;
+  }
+  function priorities(key: 'attributes' | 'skills') {
+    const groups = key === 'attributes' ? attr : skills;
+    const budgets = key === 'attributes' ? attributeBudget(character) : skillBudget(character);
+    const orderKey = key === 'attributes' ? 'attributeOrder' : 'skillOrder';
+    const order = character[orderKey];
+    return <>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {budgets.map((budget, index) => <label key={index}>{['Primário', 'Secundário', 'Terciário'][index]} · {budget} pontos
+          <select className={field} value={order[index] ?? ''} disabled={index > order.length} onChange={event => {
+            if (event.target.value === order[index]) return;
+            const next = order.slice(0, index);
+            if (event.target.value) next.push(event.target.value);
+            update({ [orderKey]: next, [key]: {} });
+          }}>
+            <option value="">Escolha o grupo</option>
+            {Object.keys(groups).filter(name => !order.slice(0, index).includes(name)).map(name => <option key={name}>{name}</option>)}
+          </select>
+        </label>)}
+      </div>
+      <div className="grid gap-3 lg:grid-cols-3">
+        {order.map((group, index) => groups[group] && <section key={group} className="classic-group">
+          <h3>{group}</h3>{allocation(key, groups[group], budgets[index])}
+        </section>)}
+      </div>
+    </>;
+  }
+
+  const backgroundPowers = allowedPowers(character);
+  const ownedPowers = [...new Set([...backgroundPowers, ...Object.keys(character.powers).filter(name => character.powers[name])])];
+  const purchasedNames = {
+    attributes: allAttributes, skills: allSkills, powers: backgroundPowers, realms, backgrounds: changelingBackgrounds,
+    glamour: ['Glamour'], willpower: ['Força de Vontade'],
+  }[bonusKey];
+  const maximumBonus = bonusKey === 'glamour' || bonusKey === 'willpower' ? 10 : 5;
+  const cost = changelingCosts[bonusKey];
+  const selectedTrait = Object.hasOwn(changeling2Traits, customName) ? changeling2Traits[customName] : undefined;
+  const customDotOptions = changeling ? selectedTrait?.dots ?? [1, 2, 3, 4, 5, 6, 7] : [1, 2, 3, 4, 5];
+  function addCustom() {
+    const name = customName.trim();
+    if (!name || !customDotOptions.includes(customDots)) return;
+    if (changeling) {
+      if (character.traits.some(trait => trait.name.toLowerCase() === name.toLowerCase())) return;
+      if (traitKind === 'quality' && customDots > bonusLeft) return;
+      if (traitKind === 'flaw' && customDots + character.traits.filter(trait => trait.kind === 'flaw').reduce((sum, trait) => sum + trait.dots, 0) > 7) return;
+      update({ traits: [...character.traits, { kind: traitKind, name, dots: customDots }] });
+    } else {
+      if (purchasedCost(character, customDots) > meritLeft || Object.hasOwn(availableMerits, name) ||
+          character.customMerits.some(item => item.name.toLowerCase() === name.toLowerCase())) return;
+      update({ customMerits: [...character.customMerits, { name, dots: customDots }] });
+    }
+    setCustomName('');
+  }
+  function exportSheet() {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(character, null, 2)], { type: 'application/json' }));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `${character.name.trim() || 'personagem'}-${edition}.json`;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return <main className="classic-creator" data-classic-game={changeling ? 'mage' : 'vampire'}>
+    <ClassicHeader game={changeling ? 'mage' : 'vampire'} title={otherTitles[edition]} step={step} steps={steps} navigationLabel="Etapas de criação"
+      complete={complete} onBack={onBack} selectStep={step => update({ step })} />
+    <section className="classic-panel space-y-4">
+      <h2 className="classic-section-title">{complete ? character.name : steps[step]}</h2>
+      {!complete && step === 0 && <>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label>Nome<input className={field} maxLength={4000} value={character.name} onChange={event => update({ name: event.target.value })} /></label>
+          <label>Conceito<input className={field} maxLength={4000} value={character.concept} onChange={event => update({ concept: event.target.value })} /></label>
+          {changeling ? <>
+            {choice('Kith', character.lineage, kiths, lineage => update({ lineage }))}
+            {choice('Aparência', character.seeming, Object.keys(seemings), seeming => update({ seeming }))}
+            {choice('Corte', character.faction, ['Seelie', 'Unseelie'], faction => update({ faction }))}
+            {choice('Casa', character.house, [unselected, ...houses], house => update({ house }))}
+            {choice('Legado Seelie', character.nature, seelie, nature => update({ nature }))}
+            {choice('Legado Unseelie', character.demeanor, unseelie, demeanor => update({ demeanor }))}
+          </> : <>
+            {choice('Clã', character.lineage, Object.keys(requiemClans), lineage => {
+              if (lineage !== character.lineage) update({ lineage, favored: '', powers: {}, ritual: '' });
+            })}
+            {choice('Facção', character.faction, [unselected, ...covenants], faction => {
+              if (faction !== character.faction) {
+                const next = { ...character, faction };
+                update({ faction, powers: Object.fromEntries(Object.entries<number>(character.powers).filter(([name]) => allowedPowers(next).includes(name))), ritual: '' });
+              }
+            })}
+            {choice('Atributo favorecido', character.favored, requiemClans[character.lineage]?.favored ?? [], favored => update({ favored }))}
+            {choice(firstRequiem ? 'Virtude' : 'Máscara', character.nature, firstRequiem ? virtues : requiemArchetypes, nature => update({ nature }), !firstRequiem)}
+            {choice(firstRequiem ? 'Vício' : 'Réquiem', character.demeanor, firstRequiem ? vices : requiemArchetypes, demeanor => update({ demeanor }), !firstRequiem)}
+            {!firstRequiem && <>
+              <label>Pedra de Toque · Humanidade 6 {help('Pedra de Toque')}<input className={field} maxLength={4000} value={character.touchstone} onChange={event => update({ touchstone: event.target.value })} /></label>
+              {character.aspirations.map((value, index) => <label key={index}>Aspiração {index + 1}{index === 2 ? ' · ligação com o mundo mortal' : ''} {index === 0 && help('Aspiração')}
+                <input className={field} maxLength={4000} value={value} onChange={event => update({ aspirations: character.aspirations.map((item, at) => at === index ? event.target.value : item) })} />
+              </label>)}
+            </>}
+          </>}
+        </div>
+        <label>História e detalhes<textarea className={field} maxLength={4000} value={character.notes} onChange={event => update({ notes: event.target.value })} /></label>
+      </>}
+      {!complete && step === 1 && priorities('attributes')}
+      {!complete && step === 2 && <>
+        {priorities('skills')}
+        {!changeling && <fieldset className="classic-group grid gap-3 sm:grid-cols-3"><legend>Especialidades {help('Especialidades')}</legend>
+          {character.specialties.map((item, index) => <div key={index}>
+            <label>Habilidade da especialidade {index + 1}<select className={field} value={item.skill} onChange={event => update({
+              specialties: character.specialties.map((other, at) => at === index ? { ...item, skill: event.target.value } : other),
+            })}><option value="">Escolha</option>{allSkills.filter(name => character.skills[name] > 0 || name === item.skill).map(name => <option key={name}>{name}</option>)}</select></label>
+            <label>Especialidade {index + 1}<input className={field} maxLength={4000} value={item.name} onChange={event => update({
+              specialties: character.specialties.map((other, at) => at === index ? { ...item, name: event.target.value } : other),
+            })} /></label>
+          </div>)}
+        </fieldset>}
+      </>}
+      {!complete && step === 3 && <>
+        <h3>{changeling ? 'Artes' : 'Disciplinas'} {help(changeling ? 'Artes' : 'Disciplinas')}</h3>
+        {!changeling && <p>Dois pontos devem ir para Disciplinas do clã. Disponíveis no clã {requiemClans[character.lineage]?.disciplines.join(', ') || '—'}.</p>}
+        {allocation('powers', ownedPowers, 3)}
+        {changeling ? <><h3>Reinos {help('Reinos')}</h3>{allocation('realms', realms, 5)}</> :
+          (character.powers.Crúac > 0 || character.powers['Feitiçaria Tebana'] > 0) &&
+            <label>Ritual inicial<input className={field} maxLength={4000} value={character.ritual} onChange={event => update({ ritual: event.target.value })} /></label>}
+      </>}
+      {!complete && step === 4 && <>
+        {changeling ? <>
+          <h3>Antecedentes</h3>{allocation('backgrounds', changelingBackgrounds, 5)}
+          <p role="status">Saldo de bônus · {bonusLeft} / 15 {help('Pontos de Bônus')}</p>
+          <label>Comprar pontos<select className={field} value={bonusKey} onChange={event => setBonusKey(event.target.value as typeof bonusKey)}>
+            {(Object.keys(changelingCosts) as (keyof typeof changelingCosts)[]).map(key => <option key={key} value={key}>{allocationLabels[key]} · {changelingCosts[key]} por ponto</option>)}
+          </select></label>
+          {purchasedNames.map(name => {
+            const extra = character.bonus[bonusKey]?.[name] ?? 0;
+            const value = rating(character, bonusKey, name);
+            const adjust = (delta: number) => update({ bonus: { ...character.bonus, [bonusKey]: { ...character.bonus[bonusKey], [name]: extra + delta } } });
+            return <ClassicRating key={name} name={name} value={value} maximum={maximumBonus} help={consult(name)}
+              add={value < maximumBonus && bonusLeft >= cost ? () => adjust(1) : undefined} remove={extra ? () => adjust(-1) : undefined} />;
+          })}
+        </> : <>
+          <p role="status">Pontos de Méritos disponíveis · {meritLeft} / {meritBudget(character)}</p>
+          <ClassicRating name="Potência do Sangue" value={character.potency} maximum={3} marker="blood" help={consult('Potência do Sangue')}
+            add={character.potency < 3 && meritLeft >= (firstRequiem ? 3 : 5) ? () => update({ potency: character.potency + 1 }) : undefined}
+            remove={character.potency > 1 ? () => update({ potency: character.potency - 1 }) : undefined} />
+          {Object.entries(availableMerits).map(([name, dots]) => {
+            const value = character.merits[name] ?? 0;
+            const levels = [0, ...dots];
+            const index = levels.indexOf(value);
+            const next = levels[index + 1];
+            const allowed = name === 'Altar' ? character.faction === 'Círculo da Anciã' && !!character.merits['Status na facção']
+              : name !== 'Status na facção' || !!character.faction;
+            const adjust = (value: number) => update({ merits: { ...character.merits, [name]: value } });
+            return <ClassicRating key={name} name={name} value={value} maximum={dots.at(-1) ?? 0} help={consult(name)}
+              add={allowed && next !== undefined && purchasedCost(character, next) - purchasedCost(character, value) <= meritLeft ? () => adjust(next) : undefined}
+              remove={index > 0 ? () => adjust(levels[index - 1]) : undefined} />;
+          })}
+          {Array.from({ length: character.merits['Pedras de Toque adicionais'] ?? 0 }, (_, index) => (
+            <label key={index}>Pedra de Toque em Humanidade {5 - index}
+              <input className={field} maxLength={4000} value={character.extraTouchstones[index] ?? ''} onChange={event => {
+                const extraTouchstones = Array.from({ length: 5 }, (_, i) => i === index ? event.target.value : character.extraTouchstones[i] ?? '');
+                update({ extraTouchstones });
+              }} />
+            </label>
+          ))}
+        </>}
+        <details className="classic-group"><summary>{changeling ? 'Qualidades e Defeitos' : 'Outros Méritos aprovados pelo Narrador'}</summary>
+          <form className="grid gap-2 sm:grid-cols-4" onSubmit={event => { event.preventDefault(); addCustom(); }}>
+            {changeling && <label>Tipo<select className={field} value={traitKind} onChange={event => { setTraitKind(event.target.value as typeof traitKind); setCustomName(''); setCustomDots(1); }}><option value="quality">Qualidade</option><option value="flaw">Defeito</option></select></label>}
+            {changeling ? choice('Nome do traço', customName, Object.keys(changeling2Traits).filter(name =>
+              changeling2Traits[name].kind === traitKind && !character.traits.some(trait => trait.name === name)), name => {
+                const item = Object.hasOwn(changeling2Traits, name) ? changeling2Traits[name] : undefined;
+                if (item && item.kind !== traitKind) return;
+                setCustomName(name);
+                setCustomDots(item?.dots[0] ?? 1);
+              }, true) : <label>Nome do traço<input className={field} maxLength={4000} value={customName} onChange={event => setCustomName(event.target.value)} required /></label>}
+            <label>Pontos<select aria-label="Pontos" className={field} value={customDots} onChange={event => setCustomDots(Number(event.target.value))}>
+              {customDotOptions.map(value => <option key={value}>{value}</option>)}</select></label>
+            <button className={`${button} self-end`}>Adicionar</button>
+          </form>
+          {(changeling ? character.traits : character.customMerits).map((item, index) => <p className="mt-2" key={item.name}>{item.name} · {item.dots}
+            <button className={button} type="button" onClick={() => changeling
+              ? update({ traits: character.traits.filter((_, at) => at !== index) })
+              : update({ customMerits: character.customMerits.filter((_, at) => at !== index) })}>Remover {item.name}</button>
+          </p>)}
+        </details>
+      </>}
+      {(complete || step === 5) && <>
+        <p>{[character.concept, character.lineage, character.faction, character.seeming, character.house].filter(Boolean).join(' · ')}</p>
+        <p>{[character.nature, character.demeanor, character.touchstone, ...character.extraTouchstones.slice(0, character.merits['Pedras de Toque adicionais'] ?? 0)].filter(Boolean).join(' · ')}</p>
+        {complete && character.vitae !== null && <p>Vitae inicial · {character.vitae} <ClassicMarkers value={character.vitae} maximum={derived(character)['Reserva de Vitae'] ?? 0} marker="blood" /></p>}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <section className="classic-summary-card"><h3>Valores da ficha</h3><ul>{Object.entries(derived(character)).map(([name, value]) => <li key={name}>{name} · {value} {help(name)}</li>)}</ul></section>
+          {([
+            ['attributes', allAttributes], ['skills', allSkills], ['powers', ownedPowers],
+            ...(changeling ? [['realms', realms], ['backgrounds', changelingBackgrounds]] as const : []),
+          ] as readonly (readonly [Allocation, readonly string[]])[]).map(([key, names]) => <section className="classic-summary-card" key={key}>
+            <h3>{key === 'powers' && !changeling ? 'Disciplinas' : allocationLabels[key]}</h3>
+            <ul>{names.filter(name => rating(character, key, name) > 0).map(name => <li key={name}>{name} · {rating(character, key, name)}
+              <ClassicMarkers value={rating(character, key, name)} maximum={5} />{help(name)}
+            </li>)}</ul>
+          </section>)}
+          {!changeling && <section className="classic-summary-card"><h3>Méritos e Especialidades</h3>
+            <ul>{Object.entries(character.merits).filter(([, dots]) => dots).map(([name, dots]) => <li key={name}>{name} · {dots} {help(name)}</li>)}
+              {character.customMerits.map(item => <li key={item.name}>{item.name} · {item.dots}</li>)}
+              {character.specialties.filter(item => item.name).map((item, index) => <li key={index}>{item.skill} · {item.name}</li>)}</ul>
+          </section>}
+        </div>
+        {changeling && !complete && <fieldset className="classic-group grid gap-2 sm:grid-cols-2">
+          <legend>Especialidades {help('Especialidades')}</legend>
+          {([['attributes', allAttributes], ['skills', allSkills]] as const).flatMap(([key, names]) =>
+            names.filter(name => rating(character, key, name) >= 4).map(name =>
+              <label key={name}>{name}
+                <input className={field} maxLength={4000} value={character.changelingSpecialties[name] ?? ''}
+                  onChange={event => update({ changelingSpecialties: { ...character.changelingSpecialties, [name]: event.target.value } })} />
+              </label>))}
+        </fieldset>}
+        {changeling && complete && Object.entries<string>(character.changelingSpecialties).filter(([name, value]) => value.trim() &&
+          rating(character, allAttributes.includes(name) ? 'attributes' : 'skills', name) >= 4).map(([name, value]) =>
+          <p key={name}>{name} · {value}</p>)}
+        {character.aspirations.some(Boolean) && <ul>{character.aspirations.filter(Boolean).map((item, index) => <li key={index}>Aspiração · {item}</li>)}</ul>}
+        {character.traits.map(item => <p key={item.name}>{item.kind === 'quality' ? 'Qualidade' : 'Defeito'} · {item.name} · {item.dots} {help(item.name)}</p>)}
+        {character.ritual && <p>Ritual · {character.ritual}</p>}
+        {character.notes && <p>{character.notes}</p>}
+        <details className="classic-group">
+          <summary>Tabela de experiência</summary>
+          <p>{edition === 'requiem2' ? 'Cinco Batidas equivalem a uma Experiência.' : 'Consulte o custo para aumentar as características nesta edição.'}</p>
+          {help('Experiência')} {edition === 'requiem2' && help('Batidas')}
+        </details>
+        {!complete && pending.length > 0 && <ul className="list-disc pl-5">{pending.map(issue => <li key={issue}>{issue}</li>)}</ul>}
+        {complete ? <button type="button" className={button} onClick={() => update({ complete: false })}>Editar criação</button> :
+          <button type="button" className={`${button} classic-primary`} disabled={pending.length > 0} onClick={() => {
+            const roll = 1 + Math.floor(Math.random() * 10);
+            const vitae = changeling ? null : Math.min(derived(character)['Reserva de Vitae'] ?? 10, roll + (firstRequiem ? 0 : character.merits['Território de caça'] ?? 0));
+            update({ complete: true, vitae: character.vitae ?? vitae });
+          }}>Finalizar ficha</button>}
+      </>}
+    </section>
+    <footer className="classic-footer">
+      {!complete && step > 0 && <button className={button} type="button" onClick={() => update({ step: step - 1 })}>Etapa anterior</button>}
+      {!complete && step < 5 && <button className={`${button} classic-primary`} type="button" onClick={() => update({ step: step + 1 })}>Próxima etapa</button>}
+      <button className={button} type="button" onClick={exportSheet}>Exportar ficha JSON</button>
+    </footer>
+    {status && <p role="status">{status}</p>}
+    {reference && <ReferenceDialog entry={reference} onClose={() => setReference(null)} />}
+  </main>;
+}

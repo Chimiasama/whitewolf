@@ -1,0 +1,132 @@
+import { expect, test } from '@playwright/test';
+import { chooseClassic, choiceOptions, choiceTrigger } from './classic-choice';
+import {
+  allowedPowers, creationIssues, derived, newOtherCharacter, otherTitles, parseOtherCharacter, purchasedCost, spentMerits,
+} from '../lib/otherClassic';
+import { bonusBalance, evaluateXp, creationIssues as masqueradeIssues, newV20Character, vampireRules } from '../lib/v20';
+
+test('Máscara 1ª edição usa custo próprio, arquétipos opcionais e exige as Formas', () => {
+  const sheet = newV20Character('v1');
+  sheet.name = 'Marta';
+  sheet.concept = 'Ocultista';
+  sheet.clan = 'Tremere';
+  sheet.disciplines = { Taumaturgia: 3 };
+  sheet.bonus = { 'Força de Vontade': { 'Força de Vontade': 1 } };
+  expect(vampireRules('v1').bonusCosts['Força de Vontade']).toBe(1);
+  expect(vampireRules('v2').bonusCosts['Força de Vontade']).toBe(2);
+  expect(bonusBalance(sheet)).toBe(14);
+  expect(masqueradeIssues(sheet)).not.toContain('Preencha nome, conceito e clã.');
+  expect(masqueradeIssues(sheet)).toContain('Escolha uma Forma de Taumaturgia distinta para cada graduação a partir da segunda.');
+  sheet.magic.Taumaturgia = { path: 'Gosto do Sangue|Movimento da Mente', ritual: 'Comunicação com o Senhor' };
+  expect(masqueradeIssues(sheet)).not.toContain('Escolha uma Forma de Taumaturgia distinta para cada graduação a partir da segunda.');
+});
+
+test('Máscara 1ª edição desbloqueia Formas distintas e cobra XP pela ordem de aprendizado', () => {
+  const sheet = newV20Character('v1');
+  sheet.clan = 'Tremere';
+  sheet.disciplines = { Taumaturgia: 2 };
+  sheet.magic.Taumaturgia = { path: 'Gosto do Sangue', ritual: 'Comunicação com o Senhor' };
+  sheet.xp = [
+    { type: 'award', points: 20, note: 'Sessão' },
+    { type: 'trait', category: 'Disciplinas', name: 'Taumaturgia', power: 'Movimento da Mente' },
+    { type: 'path', art: 'Taumaturgia', name: 'Gosto do Sangue' },
+    { type: 'path', art: 'Taumaturgia', name: 'Movimento da Mente' },
+  ];
+  expect(evaluateXp(sheet)).toMatchObject({ balance: 9, paths: { Taumaturgia: { 'Gosto do Sangue': 2, 'Movimento da Mente': 2 } } });
+  sheet.xp.push({ type: 'trait', category: 'Disciplinas', name: 'Taumaturgia', power: 'Gosto do Sangue' });
+  expect(() => evaluateXp(sheet)).toThrow('Forma de Taumaturgia ainda desconhecida');
+});
+
+test('Réquiem distingue o quinto ponto, a Potência e a Defesa das duas edições', () => {
+  const first = newOtherCharacter('requiem1');
+  const second = newOtherCharacter('requiem2');
+  first.potency = second.potency = 2;
+  first.merits = second.merits = { Recursos: 2 };
+  first.skills = second.skills = { Esportes: 3 };
+  expect(purchasedCost(first, 4, true)).toBe(5);
+  expect(purchasedCost(second, 4, true)).toBe(4);
+  expect(purchasedCost(first, 5)).toBe(6);
+  expect(purchasedCost(second, 5)).toBe(5);
+  expect(spentMerits(first)).toBe(5);
+  expect(spentMerits(second)).toBe(7);
+  expect(derived(first).Defesa).toBe(1);
+  expect(derived(second).Defesa).toBe(4);
+  second.faction = 'Círculo da Anciã';
+  expect(allowedPowers(second)).not.toContain('Crúac');
+  second.merits['Status na facção'] = 1;
+  expect(allowedPowers(second)).toContain('Crúac');
+});
+
+test('valida e reabre fichas completas das três novas opções', () => {
+  for (const edition of ['requiem1', 'requiem2', 'changeling2'] as const) {
+    const sheet = newOtherCharacter(edition);
+    sheet.name = 'Lia';
+    sheet.concept = 'Pesquisadora';
+    sheet.attributeOrder = ['Mentais', 'Sociais', 'Físicos'];
+    if (edition === 'changeling2') {
+      Object.assign(sheet, {
+        lineage: 'Troll', seeming: 'Grump', faction: 'Seelie', nature: 'Paladino', demeanor: 'Besta',
+        attributes: { Inteligência: 3, Percepção: 3, Raciocínio: 1, Aparência: 2, Manipulação: 3, Força: 1, Destreza: 2 },
+        skillOrder: ['Conhecimentos', 'Perícias', 'Talentos'],
+        skills: { Ciência: 3, Computador: 3, Enigmas: 3, Grimório: 3, Medicina: 1, Direção: 3, Etiqueta: 3, Furtividade: 3, Kenning: 3, Esportes: 2 },
+        powers: { Ardil: 3 }, realms: { Ator: 5 }, backgrounds: { Recursos: 5 },
+        bonus: { glamour: { Glamour: 5 } },
+      });
+      expect(derived(sheet)).toMatchObject({ Glamour: 8, 'Força de Vontade': 5, Banalidade: 5, Vitalidade: 9 });
+    } else {
+      Object.assign(sheet, {
+        lineage: 'Daeva', favored: 'Destreza', nature: edition === 'requiem1' ? 'Caridade' : 'Guru', demeanor: edition === 'requiem1' ? 'Ira' : 'Monstro',
+        touchstone: 'Meus irmãos', aspirations: ['Conhecer a cidade', 'Reencontrar um amigo', 'Dominar a fome'],
+        attributes: { Inteligência: 2, Raciocínio: 2, Determinação: 1, Presença: 2, Manipulação: 2, Força: 2, Vigor: 1 },
+        skillOrder: ['Mentais', 'Sociais', 'Físicas'],
+        skills: { Ciência: 4, Medicina: 4, Investigação: 3, Empatia: 4, Persuasão: 3, Esportes: 4 },
+        powers: { Celeridade: 2, Dominação: 1 },
+        specialties: [{ skill: 'Ciência', name: 'Química' }, { skill: 'Ciência', name: 'Física' }, { skill: 'Medicina', name: 'Primeiros socorros' }],
+        merits: { Recursos: 4, Mentor: 3, ...(edition === 'requiem2' ? { Lacaios: 3 } : {}) },
+      });
+    }
+    expect(creationIssues(sheet)).toEqual([]);
+    sheet.complete = true;
+    expect(parseOtherCharacter(JSON.parse(JSON.stringify(sheet)))).toEqual(sheet);
+  }
+});
+
+for (const [title, field, option] of [
+  ['Vampiro: A Máscara 1ª edição', 'Clã', 'Tremere'],
+  [otherTitles.requiem1, 'Clã', 'Daeva'],
+  [otherTitles.requiem2, 'Clã', 'Mekhet'],
+  [otherTitles.changeling2, 'Kith', 'Sidhe'],
+] as const) {
+  test(`${title} aparece na tela inicial e consulta uma opção de criação`, async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Criar personagem' }).click();
+    await page.getByRole('radio', { name: title, exact: true }).check();
+    await page.getByRole('button', { name: 'Começar criação' }).click();
+    await choiceTrigger(page, field).click();
+    await choiceOptions(page, field).getByRole('button', { name: `Consultar ${option}`, exact: true }).click();
+    await expect(page.getByRole('dialog')).toContainText(option);
+    await page.keyboard.press('Escape');
+    await chooseClassic(page, field, option);
+    await expect(choiceTrigger(page, field)).toContainText(option);
+    if (title === otherTitles.changeling2) {
+      for (let step = 0; step < 4; step++) await page.getByRole('button', { name: 'Próxima etapa' }).click();
+      await page.getByText('Qualidades e Defeitos', { exact: true }).click();
+      await chooseClassic(page, 'Nome do traço', 'Corpo Grande');
+      await expect(page.getByLabel('Pontos', { exact: true })).toHaveValue('4');
+      await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
+      await expect(page.getByRole('button', { name: 'Remover Corpo Grande' })).toBeVisible();
+    }
+  });
+}
+
+test('as tabelas originais de XP e os textos de escolha pertencem às suas edições', async () => {
+  const { otherReference } = await import('../data/otherClassicReferences');
+  const { v1Reference } = await import('../data/v1');
+  expect(v1Reference('Bon Vivant', 'pt').text).toContain('instant gratification');
+  expect(otherReference('requiem1', 'Experiência')?.text).toMatch(/New dots\s*x\s*5/i);
+  expect(otherReference('requiem2', 'Experiência')?.text).toContain('4 Experiences per dot');
+  expect(otherReference('changeling2', 'Experiência')?.text).toContain('Nova Arte 7');
+  expect(otherReference('requiem2', 'Pedra de Toque')?.text).toContain('a place or thing');
+  expect(otherReference('requiem2', 'Guru')?.text).toContain('Guru');
+  expect(otherReference('changeling2', 'Cortesão')?.text).toContain('Cortesão');
+});

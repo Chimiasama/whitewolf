@@ -1,3 +1,4 @@
+import { v1FirstRituals, v1Forms } from '../data/v1';
 import { ClassicMarkers, classicButton as button, classicField as field } from './ClassicSheetUI';
 import React, { useState } from 'react';
 import { v2FirstRituals, v2Paths } from '../data/v2';
@@ -6,7 +7,8 @@ import { bonusGroups, BonusCategory, evaluateXp, generationRules, healthLevels, 
 
 
 export function V20Play({ character, update, help }: { character: V20Character; update: (patch: Partial<V20Character>) => void; help: (name: string) => React.ReactNode }) {
-  const secondEdition = character.edition === 'v2';
+  const firstEdition = character.edition === 'v1';
+  const secondEdition = character.edition !== 'v20';
   const magicArts = secondEdition ? ['Taumaturgia'] : v20MagicArts;
   const damageTypes = secondEdition ? ['Normal', 'Agravado'] : ['Contusão', 'Letal', 'Agravado'];
   const [category, setCategory] = useState<BonusCategory>('Habilidades');
@@ -184,23 +186,36 @@ export function V20Play({ character, update, help }: { character: V20Character; 
           <label>Categoria de XP<select aria-label="Categoria de XP" className={field} value={category} onChange={event => {
             setCategory(event.target.value as BonusCategory); setName(''); setPower(''); setPrimary(''); setInitialRitual('');
           }}>
-            {bonusGroups(character).filter(group => group.category !== 'Antecedentes').map(group => <option key={group.category} value={group.category}>{group.category === 'Humanidade' && character.morality ? character.morality : group.category}</option>)}
+            {bonusGroups(character).filter(group => group.category !== 'Antecedentes' && (!firstEdition || group.category !== 'Humanidade')).map(group => <option key={group.category} value={group.category}>{group.category === 'Humanidade' && character.morality ? character.morality : group.category}</option>)}
           </select></label>
           <label>Característica de XP<select aria-label="Característica de XP" className={field} value={name} onChange={event => { setName(event.target.value); setPower(''); setPrimary(''); setInitialRitual(''); }}>
             <option value="">Escolha</option>{traitChoices.map(key => <option key={key} value={key}>{key === 'Humanidade' && character.morality ? character.morality : key} · {ratings[category][key]}</option>)}
           </select></label>
           {category === 'Disciplinas' && ratings.Disciplinas[name] >= 5 && (!secondEdition || generation < 8) && <label>{!secondEdition && name === 'Taumaturgia' ? 'Linha secundária para o ponto adicional' : 'Poder avançado aprovado'}<input className={field} value={power} required onChange={event => setPower(event.target.value)} /></label>}
+          {firstEdition && category === 'Disciplinas' && name === 'Taumaturgia' && ratings.Disciplinas[name] > 0 && ratings.Disciplinas[name] < 5 &&
+            <label>Nova Forma<select className={field} value={power} required onChange={event => setPower(event.target.value)}>
+              <option value="">Escolha</option>{v1Forms.filter(form => !paths.Taumaturgia?.[form]).map(form => <option key={form}>{form}</option>)}
+            </select></label>}
           {requiresPrimary && <>
             {!secondEdition && <label>Trilha primária da nova Disciplina<input list="v20-xp-primary-paths" className={field} value={primary} required onChange={event => setPrimary(event.target.value)} /></label>}
             <label>Ritual inicial da nova Disciplina<input list="v20-xp-first-rituals" className={field} value={initialRitual} required onChange={event => setInitialRitual(event.target.value)} /></label>
             <datalist id="v20-xp-primary-paths">{primaryPaths[name]?.map(key => <option key={key} value={key} />)}</datalist>
-            <datalist id="v20-xp-first-rituals">{(secondEdition ? v2FirstRituals : firstRituals[name])?.map(key => <option key={key} value={key} />)}</datalist>
+            <datalist id="v20-xp-first-rituals">{(firstEdition ? v1FirstRituals : secondEdition ? v2FirstRituals : firstRituals[name])?.map(key => <option key={key} value={key} />)}</datalist>
           </>}
         </div>
         <button className={button} disabled={!name}>Comprar com XP</button>
         {name && <p>{preview(purchase, primaryChange)}</p>}
       </form>
-      <form className="my-3 space-y-2" onSubmit={event => { event.preventDefault(); if (post(pathEntry)) setPath(''); }}>
+      {firstEdition && Object.keys(paths.Taumaturgia ?? {}).length > 0 && <form className="my-3 space-y-2" onSubmit={event => { event.preventDefault(); if (post(pathEntry)) setPath(''); }}>
+        <h3 className="font-semibold">Formas de Taumaturgia</h3>
+        {Object.entries(paths.Taumaturgia).map(([form, dots]) => <p key={form}>{form} · {dots} {help(form)}</p>)}
+        <label>Forma a evoluir<select className={field} value={path} required onChange={event => setPath(event.target.value)}>
+          <option value="">Escolha</option>{Object.keys(paths.Taumaturgia).filter(form => paths.Taumaturgia[form] < 5).map(form => <option key={form}>{form}</option>)}
+        </select></label>
+        <button className={button} disabled={!path}>Aprender o próximo poder</button>
+        {path && <p>{preview(pathEntry)}</p>}
+      </form>}
+      {!firstEdition && <form className="my-3 space-y-2" onSubmit={event => { event.preventDefault(); if (post(pathEntry)) setPath(''); }}>
         <h3 className="font-semibold">{secondEdition ? "Trilhas de Taumaturgia" : "Trilhas secundárias"} {secondEdition && help("Trilhas de Taumaturgia")}</h3>
         {secondEdition && <p>Aprenda a trilha com um tutor ou texto durante a crônica antes de gastar XP.</p>}
         <div className="grid gap-2 sm:grid-cols-2">
@@ -215,7 +230,7 @@ export function V20Play({ character, update, help }: { character: V20Character; 
         <button className={button} disabled={artRating < (secondEdition ? 1 : art === 'Necromancia' ? 3 : 2)}>Evoluir trilha</button>
         {path.trim() && <p>{preview(pathEntry)}</p>}
         {Object.entries(paths).flatMap(([key, values]) => Object.entries(values).map(([label, dots]) => <p key={`${key}-${label}`}>{key} · {label} {dots} {secondEdition && help(label)}</p>))}
-      </form>
+      </form>}
       {elderDisciplines.length > 0 && <form className="my-3 space-y-2" onSubmit={event => { event.preventDefault(); if (post(alternatePower)) setOtherPower(''); }}>
         <h3 className="font-semibold">Outro poder de um nível já alcançado</h3>
         <div className="grid gap-2 sm:grid-cols-3">
