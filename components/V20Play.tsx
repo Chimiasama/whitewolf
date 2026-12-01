@@ -201,7 +201,7 @@ export function V20Play({ character, update, help }: { character: V20Character; 
         {name && <p>{preview(purchase, primaryChange)}</p>}
       </form>
       <form className="my-3 space-y-2" onSubmit={event => { event.preventDefault(); if (post(pathEntry)) setPath(''); }}>
-        <h3 className="font-semibold">{secondEdition ? "Trilhas de Taumaturgia" : "Trilhas secundárias"}</h3>
+        <h3 className="font-semibold">{secondEdition ? "Trilhas de Taumaturgia" : "Trilhas secundárias"} {secondEdition && help("Trilhas de Taumaturgia")}</h3>
         {secondEdition && <p>Aprenda a trilha com um tutor ou texto durante a crônica antes de gastar XP.</p>}
         <div className="grid gap-2 sm:grid-cols-2">
           <label>Arte mágica<select aria-label="Arte mágica" className={field} value={art} onChange={event => { setArt(event.target.value); setPath(''); }}>

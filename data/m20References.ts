@@ -4,102 +4,14 @@ import { mageFlaws, mageMerits } from './m20';
 import type { ReferenceEntry } from '../components/ClassicReference';
 
 const book = 'Mago: A Ascensão — Edição de 20º Aniversário';
-const notes: Record<string, [string,string]> = {
-  Arete: ['Mede a compreensão da realidade pelo Desperto e forma a parada de dados ao conjurar um efeito. Começa em 1, pode chegar a 3 na criação e limita as graduações iniciais de Esferas.', 'cap. 6, pp. 328–329'],
-  'Força de Vontade': ['Representa determinação e controle. Começa em 5. Pontos temporários podem ser gastos para obter um sucesso automático quando a regra permite ou resistir a determinadas influências.', 'cap. 6, pp. 330–331'],
-  Quintessência: ['Energia primordial usada pelo mago. A quantidade inicial vem do Antecedente Avatar, podendo ser ampliada com bônus. Pode auxiliar efeitos mágicos conforme as regras de conjuração.', 'cap. 6, pp. 331–333 e cap. 10'],
-  Paradoxo: ['Reação da realidade a efeitos que contrariam suas expectativas. Começa em 0. Magia vulgar ou uma falha crítica pode gerar Paradoxo, que pode provocar uma reação posterior.', 'cap. 10, pp. 547–553'],
-  Avatar: ['Manifestação do eu desperto. Sua graduação define a reserva inicial de Quintessência e se relaciona com a capacidade natural do mago de lidar com essa energia. A Tecnocracia também usa o nome Gênio.', 'cap. 6 · Antecedentes'],
-  'Esfera de Afinidade': ['Esfera em que o mago tem afinidade. O primeiro dos seis pontos iniciais vai nela. A afiliação delimita as opções e a evolução nessa Esfera custa menos XP.', 'cap. 6, pp. 250–253'],
-  Correspondência: ['Trata da conexão entre lugares, coisas e pessoas pelo espaço. Permite perceber ou atuar à distância e, em graduações altas, reorganizar relações espaciais.', 'cap. 10, p. 512'],
-  Entropia: ['Trata da probabilidade, do acaso e da deterioração. Permite perceber fragilidades e atuar sobre sorte, desgaste e padrões.', 'cap. 10, p. 514'],
-  Espírito: ['Trata da Umbra, dos espíritos e da separação entre os mundos. Permite perceber, interagir com e eventualmente cruzar essa fronteira.', 'cap. 10, p. 515'],
-  Forças: ['Trata de energias como calor, luz, som, movimento e eletricidade. Sua graduação define quais grandezas e transformações o mago consegue controlar.', 'cap. 10, p. 516'],
-  Matéria: ['Trata da composição e transformação de padrões materiais inanimados.', 'cap. 10, p. 517'],
-  Mente: ['Trata de pensamentos, emoções, percepção e consciência. Seus efeitos vão da percepção mental ao controle e à projeção da mente.', 'cap. 10, p. 519'],
-  Primórdio: ['Trata da Quintessência e dos fundamentos energéticos dos padrões. Permite perceber e trabalhar com energia primordial.', 'cap. 10, p. 520'],
-  Tempo: ['Trata da percepção da passagem do tempo e permite observar ou alterar relações temporais nos níveis apropriados.', 'cap. 10, p. 521'],
-  Vida: ['Trata dos padrões biológicos. Permite perceber, reparar ou transformar organismos conforme a graduação.', 'cap. 10, p. 522'],
-  'Ciência Dimensional': ['Versão opcional de Espírito que estuda outras dimensões pelo paradigma científico tecnocrático.', 'cap. 10, p. 524'],
-  Dados: ['Versão opcional de Correspondência que explica relações de espaço e conexão como fluxos de informação.', 'cap. 10, p. 525'],
-  'Utilidade Primordial': ['Versão opcional de Primórdio que modela Quintessência em termos de valor e investimento energético.', 'cap. 10, p. 526'],
-  Paradigma: ['A crença que explica por que o mago pode mudar a realidade. É a visão de mundo por trás do foco.', 'cap. 10, pp. 565–572'],
-  Prática: ['Método que transforma a crença do mago em ação. A prática orienta como e com quais instrumentos ele trabalha.', 'cap. 10, pp. 572–586'],
-  Instrumentos: ['Ferramentas, ações ou meios que o mago emprega para dar forma a um efeito. A criação exige pelo menos sete instrumentos distintos.', 'cap. 10, pp. 586–600'],
-  Natureza: ['Expressa a motivação íntima do personagem. O arquétipo pode indicar quando ele recupera Força de Vontade por interpretação.', 'cap. 6'],
-  Comportamento: ['Expressa a atitude que o mago mostra aos outros. Pode coincidir com a Natureza ou escondê-la.', 'cap. 6'],
-  Dinâmica: ['Essência voltada a mudança, movimento e transformação.', 'cap. 6, p. 250'],
-  Estática: ['Essência voltada a estabilidade, continuidade e ordem.', 'cap. 6, p. 250'],
-  Investigadora: ['Essência voltada a busca, descoberta e novas possibilidades.', 'cap. 6, p. 250'],
-  Primordial: ['Essência ligada a padrões antigos, profundidade e mistério.', 'cap. 6, p. 250'],
-  Tradições: ['Conselho de grupos Despertos com práticas e afinidades distintas. Escolha o grupo para ver as Esferas permitidas.', 'cap. 5'],
-  'União Tecnocrática': ['Afiliação organizada em Convenções que praticam ciência iluminada. Algumas opções de Esferas e Antecedentes são próprias da União.', 'cap. 5'],
-  'Ofícios Discrepantes': ['Grupos com práticas próprias reunidos no livro como Ofícios. Cada um tem suas opções de Afinidade.', 'cap. 5'],
-  Independentes: ['Categoria de criação com Órfãos e Vazios. Esses grupos podem escolher qualquer Esfera de Afinidade.', 'caps. 5 e 6'],
-};
-const additional: Record<string, string> = {
-  Direção: 'Perícia para conduzir veículos e lidar com condições de direção difíceis.',
-  Computação: 'Conhecimento de computadores e sistemas de informação.',
-  'Cosmologia / Subdimensões': 'Conhecimento da estrutura dos outros mundos e de suas relações com o mundo físico.',
-  'Adestrar Animal': 'Talento para orientar, manejar e treinar animais.',
-  Biotecnologia: 'Perícia especializada em técnicas e equipamentos usados para trabalhar com organismos vivos.',
-  Hipertecnologia: 'Perícia para lidar com equipamentos e métodos científicos avançados do cenário.',
-  'Mochila a Jato': 'Perícia de operação de equipamentos de voo pessoal do cenário.',
-  Pilotar: 'Perícia de condução de aeronaves ou outras embarcações em sua área de treinamento.',
-  Segurança: 'Perícia para avaliar e lidar com sistemas de segurança.',
-  'Conhecimento Cultural': 'Estudo de costumes, valores e práticas de uma cultura.',
-  Demolições: 'Conhecimento de demolições usado na ficção quando uma ação pede essa especialização.',
-  'Farmacopeia / Venenos': 'Conhecimento de substâncias e seus efeitos em organismos.',
-  Navegação: 'Conhecimento de orientação e planejamento de rotas.',
-  'Segredos / Dados TR': 'Conhecimento de informações restritas do cenário, conforme o acesso do personagem.',
-  Hobby: 'Talento especializado em uma atividade de interesse pessoal. Registre o campo em que o personagem se dedica.',
-  Profissão: 'Perícia especializada nas tarefas de determinada profissão.',
-  Especialidade: 'Conhecimento aprofundado em um campo acordado com a mesa.',
-  Aprimoramento: 'Antecedente de modificações cibernéticas ou biotecnológicas. Cada graduação custa o dobro do habitual na criação.',
-  'Arcano / Ocultação': 'Antecedente que dificulta que o mago seja lembrado, localizado ou registrado.',
-  'Armas Secretas': 'Antecedente da União Tecnocrática para personagens que testam invenções experimentais.',
-  'Familiar / Companheiro': 'Aliado não humano com habilidades especiais e relação própria com o mago.',
-  Maravilha: 'Objeto sobrenatural, como um Talismã, Fetiche ou Dispositivo, capaz de produzir seus próprios efeitos.',
-  Requisições: 'Acesso tecnocrático a equipamentos por meio dos canais de suprimento da União.',
-  Servidores: 'Pessoas ou agentes que executam tarefas para o mago.',
-  'Sonhos / Hypercram': 'Permite explorar conhecimentos e Habilidades fora do repertório normal, por mecanismos próprios da afiliação.',
-  Totem: 'Aliado espiritual para um conceito xamânico. Custa dois pontos por graduação na criação.',
-};
-const groupText: Record<string,string> = {
-  'Ordem de Hermes': 'Tradição de alta magia ritual, correspondências simbólicas e formação em ordens.',
-  Verbena: 'Tradição ligada aos ciclos naturais, à vitalidade e à prática da bruxaria.',
-  'Adeptos da Virtualidade': 'Tradição que interpreta a realidade por redes, informação e sistemas digitais.',
-  'Irmandade Akáshica': 'Tradição de disciplina corpo–mente. Tem acesso a Do já na criação, sujeito aos requisitos.',
-  'Coro Celestial': 'Tradição que trabalha a ligação entre fé, harmonia e o aspecto espiritual da realidade.',
-  'Culto do Êxtase': 'Tradição que usa estados alterados e experiências intensas para transcender a percepção comum.',
-  Chakravanti: 'Tradição ligada aos ciclos de vida, morte e mudança.',
-  'Oradores dos Sonhos': 'Tradição ligada ao trabalho com espíritos e ao cuidado de práticas ancestrais.',
-  'Sociedade do Éter': 'Tradição de ciência experimental e invenção, aberta a hipóteses alternativas.',
-  'Engenheiros do Vácuo': 'Convenção dedicada a exploração, proteção e ciência extradimensional.',
-  'Iteração X': 'Convenção dedicada a máquinas, automação e integração entre corpo e tecnologia.',
-  'Nova Ordem Mundial': 'Convenção dedicada a informação, estruturas sociais e influência sobre a mente.',
-  Progenitores: 'Convenção dedicada a ciências biológicas, medicina e engenharia da vida.',
-  Sindicato: 'Convenção dedicada a economia, recursos e gestão do valor.',
-  'Ahl-i-Batin': 'Ofício que valoriza unidade, conexão divina e práticas discretas.',
-  'Bata’a': 'Ofício que trabalha com tradições de vodu e relações com os espíritos.',
-  'Cavaleiros Templários': 'Ofício que expressa sua prática por devoção e ideais de cavalaria.',
-  'Crianças do Conhecimento': 'Ofício de praticantes da alquimia e da transformação.',
-  'Irmãs de Hipólita': 'Ofício que centra sua prática no Sagrado Feminino.',
-  'Kopa Loei': 'Ofício que preserva a relação com a natureza, os ancestrais e as divindades de sua cultura.',
-  Ngoma: 'Ofício de alta magia ritual com raízes africanas.',
-  Taftâni: 'Ofício místico do Oriente Médio associado a prodígios e a práticas de transformação.',
-  'Wu Lung': 'Ofício que orienta sua prática pela ordem celestial e pela sabedoria tradicional.',
-  Órfãos: 'Despertos que desenvolveram a prática fora de uma formação organizada.',
-  Vazios: 'Grupo independente de práticas ecléticas, com afinidade aberta.',
-};
 export function m20Reference(name: string): ReferenceEntry {
   const key = name === 'Gênio (Avatar)' ? 'Avatar' : name;
   const group = Object.values(affiliations).find(items => Object.hasOwn(items, key));
-  if (group) return { title: name, text: groupText[key] ?? 'Grupo Desperto com métodos próprios. A escolha determina quais Esferas podem receber o primeiro ponto da criação.',
-    details: [`Afinidade · ${group[key].join(', ')}`], source: `${book} · caps. 5 e 6` };
-  const note = notes[key] ?? excerpts[key as keyof typeof excerpts];
   const options = mageMerits[key] ?? mageFlaws[key];
-  return { title: name, text: notes[key]?.[0] ?? additional[key] ?? note?.[0] ?? 'Entrada de ficha para registrar a escolha acordada com a mesa.',
-    details: options ? [`Valor · ${options.join(' ou ')} ponto(s)`] : undefined,
-    source: `${book} · ${note?.[1] ?? (options ? 'Apêndice II' : 'cap. 6')}` };
+  const details = group ? [`Afinidade · ${group[key].join(', ')}`]
+    : options ? [`Valor · ${options.join(' ou ')} ponto(s)`] : undefined;
+  const passage = excerpts[key as keyof typeof excerpts];
+  return passage
+    ? { title: name, text: passage[0], details, language: 'pt-BR', source: `${book} · ${passage[1]}` }
+    : { title: name, text: 'Esta opção não tem um trecho identificado no índice do livro.', details, source: 'Ficha do personagem' };
 }

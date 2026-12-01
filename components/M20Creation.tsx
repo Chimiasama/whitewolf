@@ -217,7 +217,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
         </label>)}
       </>}
       {!mage.complete && mage.step === 5 && <>
-        <p role="status">Saldo de bônus · {remainingBonus}</p>
+        <p role="status">Saldo de bônus · {remainingBonus} {help("Pontos de bônus")}</p>
         <details>
           <summary>Qualidades e Defeitos</summary>
           <form className="my-3 grid items-end gap-2 sm:grid-cols-4" onSubmit={event => {

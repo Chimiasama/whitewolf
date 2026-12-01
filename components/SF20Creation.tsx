@@ -260,6 +260,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
             const keep = (values: Record<string, number> = {}) => Object.fromEntries(Object.entries(values).filter(([name]) => allowedBackground({ ...fighter, origin }, name)));
             update({ origin, attributes: {}, element: '', hybridMoves: [], natural: [], implants: [], cyberFocusPhysical: false, backgrounds: keep(fighter.backgrounds), bonus: { ...fighter.bonus, backgrounds: keep(fighter.bonus.backgrounds) } });
           }}>{origins.map(origin => <option key={origin}>{origin}</option>)}</select></label>
+          {fighter.origin !== "Humano" && help(sfTrait(fighter.origin, "backgrounds"))}
           {fighter.origin === 'Elemental' && <label>Elemento<select aria-label="Elemento" className={field} value={fighter.element} onChange={event => update({ element: event.target.value })}>
             <option value="">Escolha</option>{elements.map(element => <option key={element}>{element}</option>)}
           </select></label>}
@@ -315,7 +316,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
         {(['honor', 'glory'] as const).map(key => <Rating key={key} name={key === 'honor' ? 'Honra permanente' : 'Glória permanente'} help={() => setReference(sfTrait(key === 'honor' ? 'Honra permanente' : 'Glória permanente'))} dots={fighter[key]}
           add={fighter.honor + fighter.glory < 3 ? () => update({ [key]: fighter[key] + 1 }) : undefined}
           remove={fighter[key] > 0 ? () => update({ [key]: fighter[key] - 1 }) : undefined} />)}
-        <p role="status">Saldo de bônus · {balance}</p>
+        <p role="status">Saldo de bônus · {balance} {help(sfTrait("Pontos de bônus"))}</p>
         <label>Comprar pontos<select aria-label="Comprar pontos" className={field} value={bonusCategory} onChange={event => setBonusCategory(event.target.value as Category)}>
           {(Object.keys(labels) as Category[]).map(category => <option key={category} value={category}>{labels[category]} · {bonusCosts[category]} bônus por ponto</option>)}
         </select></label>

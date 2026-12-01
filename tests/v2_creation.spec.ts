@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { rollSecondEdition } from '../lib/v20';
+import englishExcerpts from '../data/v2BookExcerpts';
+import portugueseExcerpts from '../data/v2PtBookExcerpts';
 
 test('cria e reabre um Tremere da segunda edição com Investigação 5 e ritual inicial', async ({ page }) => {
   test.setTimeout(60_000);
@@ -106,4 +108,44 @@ test('aplica falha crítica e novas rolagens de especialidade da segunda ediçã
   expect(rollSecondEdition([6, 1], 6, false, () => 2)).toEqual({ successes: 0, botch: false });
   const rerolls = [10, 7];
   expect(rollSecondEdition([10], 6, true, () => rerolls.shift()!)).toEqual({ successes: 3, botch: false });
+});
+
+test('consulta os trechos da segunda edição no idioma do app sem mudar a ficha', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 750 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('radio', { name: /Vampiro: A Máscara 2ª edição/ }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+  const clan = page.getByLabel('Clã', { exact: true });
+  await clan.selectOption('Brujah');
+  await page.getByRole('button', { name: 'Consultar Brujah', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.locator('[lang="pt-BR"]')).toHaveText(portugueseExcerpts.Brujah.text);
+  await expect(dialog.locator('[lang="en"]')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(clan).toHaveValue('Brujah');
+  await page.getByRole('button', { name: 'Vantagens', exact: true }).click();
+  const consult = page.getByRole('button', { name: 'Consultar Rapidez', exact: true });
+  await consult.click();
+  await expect(dialog.locator('[lang="pt-BR"]')).toHaveText(portugueseExcerpts.Rapidez.text);
+  await expect(dialog).toContainText('docs/Vampiro2edPTBR, linhas 11361–11376');
+  await page.keyboard.press('Escape');
+  await expect(consult).toBeFocused();
+  await expect(page.getByRole('status', { name: 'Rapidez', exact: true })).toHaveText('0');
+
+  await page.addInitScript(() => localStorage.setItem('whitewolf_locale', 'en'));
+  await page.reload();
+  await page.getByRole('button', { name: /Continuar personagem Vampiro · 2ª edição/ }).click();
+  await consult.click();
+  await expect(dialog.locator('[lang="en"]')).toHaveText(englishExcerpts.Rapidez.text);
+  await expect(dialog.locator('[lang="pt-BR"]')).toHaveCount(0);
+  await expect(dialog).toContainText('docs/Vampire2ed, lines 10184–10197');
+});
+
+test('todos os verbetes da edição em inglês têm o correspondente do livro em português', () => {
+  expect(Object.keys(portugueseExcerpts).sort()).toEqual(Object.keys(englishExcerpts).sort());
+  const text = portugueseExcerpts.Animalismo.text;
+  expect(text.indexOf('O clã Gangrel')).toBeLessThan(text.indexOf('• Sussurros'));
+  expect(text).toContain('você não pode convocar\n\nanimais de espécies diferentes');
+  expect(text).toContain('Expulsando a Besta');
 });

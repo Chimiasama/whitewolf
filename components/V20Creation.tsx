@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { v20Reference } from '../data/v20References';
-import { v2Archetypes, v2Derangements, v2FirstRituals, v2Reference, v2Weaknesses } from '../data/v2';
+import { v2Archetypes, v2Derangements, v2FirstRituals, v2Reference } from '../data/v2';
+import { useI18n } from '../lib/i18n';
 import { V20Play } from './V20Play';
 import { archetypes as v20Archetypes, firstRituals, flaws, moralPaths, primaryPaths, qualities, traitNotes, weaknesses as v20Weaknesses } from '../data/v20';
 import {
@@ -27,12 +28,12 @@ function Dots({ name, value, add, remove, help }: { key?: string; name: string; 
 }
 
 export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
+  const { locale } = useI18n();
   const edition = vampireSaveEdition(storageKey);
   const label = vampireEditionLabel(edition);
   const secondEdition = edition === 'v2';
   const { abilities, backgrounds, bonusCosts, clans, coreClans, disciplines, xpCosts } = vampireRules(edition);
   const archetypes = secondEdition ? v2Archetypes : v20Archetypes;
-  const weaknesses = secondEdition ? v2Weaknesses : v20Weaknesses;
   const [character, setCharacter] = useState<V20Character>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
@@ -45,7 +46,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   });
   const step = character.lastStep;
   const [reference, setReference] = useState<ReferenceEntry | null>(null);
-  const referenceFor = secondEdition ? v2Reference : v20Reference;
+  const referenceFor = (name: string) => secondEdition ? v2Reference(name, locale) : v20Reference(name);
   const help = (name: string) => <ReferenceButton title={name} open={() => setReference(referenceFor(name))} />;
   const [storageError, setStorageError] = useState(false);
   const [traitType, setTraitType] = useState<'qualities' | 'flaws'>('qualities');
@@ -92,6 +93,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     const orderKey = isAttributes ? 'attributeOrder' : 'abilityOrder';
     const budgets = isAttributes ? [7, 5, 3] : [13, 9, 5];
     return <>
+      {secondEdition && help(isAttributes ? "Atributos" : "Habilidades")}
       <p className="text-gray-300">Escolha a prioridade dos três grupos antes de distribuir os pontos.</p>
       <div className="grid gap-3 sm:grid-cols-3">
         {['Primário', 'Secundário', 'Terciário'].map((label, index) =>
@@ -108,7 +110,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
       </div>
       {order.length === 3 && <div className="grid gap-4 lg:grid-cols-3">
         {order.map((group, index) => <section key={group} className="rounded border border-gray-700 p-3">
-          <h3 className="text-lg font-semibold">{group}</h3>
+          <h3 className="text-lg font-semibold">{group} {secondEdition && help(group)}</h3>
           {distribution(kind, groups[group], budgets[index], isAttributes ? 5 : 3, isAttributes ? name => attributeBase(character, name) : undefined)}
         </section>)}
       </div>}
@@ -169,7 +171,13 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
           </select></label>
           {character.clan && <div className="flex items-center gap-2">{help(character.clan)}<span>Consultar {character.clan}</span></div>}
           {character.clan && <label>{({ Ventrue: 'Restrição alimentar', Malkaviano: 'Perturbação permanente', Ravnos: 'Vício', Tzimisce: 'Terra natal' } as Record<string, string>)[character.clan] ?? 'Notas da fraqueza do clã'}<input list={secondEdition && character.clan === "Malkaviano" ? "v2-derangements" : undefined} className={field} value={character.weakness} onChange={event => update({ weakness: event.target.value })} /></label>}
-          {secondEdition && character.clan === 'Malkaviano' && <datalist id="v2-derangements">{v2Derangements.map(name => <option key={name} value={name} />)}</datalist>}
+          {secondEdition && character.clan === 'Malkaviano' && <>
+            <datalist id="v2-derangements">{v2Derangements.map(name => <option key={name} value={name} />)}</datalist>
+            <div className="flex items-center gap-2">
+              {help("Perturbações")}
+              {v2Derangements.includes(character.weakness) && help(character.weakness)}
+            </div>
+          </>}
         </div>
         <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Dados da ficha</summary>
@@ -186,7 +194,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
           <ul className="grid gap-1 sm:grid-cols-2">{archetypes.map(name => <li key={name} className="flex items-center gap-2">{help(name)}{name}</li>)}</ul>
         </details>
         <datalist id="v20-archetypes">{archetypes.map(name => <option key={name} value={name} />)}</datalist>
-        {weaknesses[character.clan] && <p>{weaknesses[character.clan]}</p>}
+        {!secondEdition && v20Weaknesses[character.clan] && <p>{v20Weaknesses[character.clan]}</p>}
         {!secondEdition && <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Opções de crônica</summary>
           <label className="block">Moralidade<input className={field} list="v20-moral-paths" placeholder="Humanidade" value={character.morality} onChange={event => {
@@ -227,18 +235,19 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {priorities('abilities')}
       </>}
       {!character.complete && step === 3 && <>
-        <h3 className="font-semibold">Disciplinas</h3>
+        <h3 className="font-semibold">Disciplinas {secondEdition && help("Disciplinas")}</h3>
         <p className="text-sm text-gray-300">{secondEdition ? "Cada graduação concede o efeito correspondente da Disciplina. O primeiro ponto em Taumaturgia também concede um ritual de nível 1." : "Cada graduação até 5 concede o efeito correspondente da Disciplina. Taumaturgia e Necromancia têm trilhas próprias."}</p>
         {character.clan ? <>
           {character.clan === 'Caitiff' && <p>Use as Disciplinas aprovadas pelo Narrador.</p>}
           {distribution('disciplines', initialDisciplines, character.disciplineFocus ? 4 : 3, disciplineLimit(creationGeneration(character)))}
         </> : <p>Escolha o clã na etapa Conceito.</p>}
-        <h3 className="font-semibold">Antecedentes</h3>
+        <h3 className="font-semibold">Antecedentes {secondEdition && help("Antecedentes")}</h3>
         {distribution('backgrounds', backgrounds, character.disciplineFocus ? 0 : 5, 5)}
-        <h3 className="font-semibold">Virtudes</h3>
+        <h3 className="font-semibold">Virtudes {secondEdition && help("Virtudes")}</h3>
         {distribution('virtues', virtueNames(character), 7, 5, virtueBase)}
       </>}
       {!character.complete && step === 4 && <>
+        {help("Pontos de bônus")}
         <p role="status">Saldo de bônus <strong>{balance}</strong>{!secondEdition && ` · Defeitos renderam ${Math.min(7, flawCredit(character))} / 7`}</p>
         {!secondEdition && <details>
           <summary className="cursor-pointer font-semibold">Qualidades e Defeitos</summary>
@@ -293,7 +302,8 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         })}
       </>}
       {(character.complete || step === 5) && <>
-        <p className="flex flex-wrap items-center gap-2">{[character.customLineage.name.trim() || character.clan, character.concept, `${generation}ª geração`].filter(Boolean).join(' · ')}{character.clan && help(character.clan)}{help('Geração')}</p>
+        {secondEdition && help("Valores iniciais")}
+        <p className="flex flex-wrap items-center gap-2">{[character.customLineage.name.trim() || character.clan, character.concept, `${generation}ª geração`].filter(Boolean).join(' · ')}{character.clan && help(character.clan)}{help('Geração')}{help('Geração · Tabela')}</p>
         {character.complete && <p className="flex items-center gap-2">Sangue inicial {character.blood} / {bloodCapacity}{help("Pontos de Sangue")}</p>}
         <p className="flex flex-wrap items-center gap-2">Natureza · {character.nature || "—"} {help(character.nature || "Natureza")} / Comportamento · {character.demeanor || "—"} {help(character.demeanor || "Comportamento")}</p>
         {identityFields.some(([key]) => character[key]) && <dl className="flex flex-wrap gap-3">
@@ -311,7 +321,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
           </ul></section>}
         </div>
         {specialtyTraits.length > 0 && <fieldset className="grid gap-3 sm:grid-cols-2">
-          <legend className="font-semibold">Especialidades</legend>
+          <legend className="font-semibold">Especialidades {help("Especialidades")}</legend>
           {specialtyTraits.map(name => <label key={name}>{name}
             <input className={field} value={character.specialties?.[name] ?? ''}
               onChange={event => update({ specialties: { ...character.specialties, [name]: event.target.value } })} />
@@ -324,11 +334,13 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             {!secondEdition && <label>Trilha primária<input list={`v20-paths-${name}`} className={field} readOnly={character.complete} value={magic.path} onChange={event => update({ magic: { ...character.magic, [name]: { ...magic, path: event.target.value } } })} /></label>}
             <label>Ritual inicial<input list={`v20-rituals-${name}`} className={field} readOnly={character.complete} value={magic.ritual} onChange={event => update({ magic: { ...character.magic, [name]: { ...magic, ritual: event.target.value } } })} /></label>
             {!secondEdition && <datalist id={`v20-paths-${name}`}>{primaryPaths[name].map(path => <option key={path} value={path} />)}</datalist>}
-            {secondEdition && magic.ritual && help(magic.ritual)}
+            {magic.ritual && help(magic.ritual)}
+            {!secondEdition && magic.path && help(magic.path)}
             <datalist id={`v20-rituals-${name}`}>{(secondEdition ? v2FirstRituals : firstRituals[name]).map(ritual => <option key={ritual} value={ritual} />)}</datalist>
           </fieldset>;
         })}
         {character.complete && <V20Play character={character} update={update} help={help} />}
+        {help("Experiência")}
         <details><summary className="cursor-pointer font-semibold">Custos de experiência {label}</summary>
           <table className="mt-2 w-full text-left"><thead><tr><th>Característica</th><th>XP</th></tr></thead>
             <tbody>{xpCosts.map(([name, cost]) => <tr key={name} className="border-b border-gray-800"><td className="py-1">{name}</td><td>{cost}</td></tr>)}</tbody>

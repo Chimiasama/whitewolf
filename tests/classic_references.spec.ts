@@ -21,6 +21,8 @@ test('SF20 consulta Shoryuken e estilo sem comprar ou trocar a seleção', async
   await consult.click();
   const dialog = page.getByRole('dialog', { name: 'Dragon Punch', exact: true });
   await expect(dialog).toContainText('Shoryuken');
+  await expect(dialog).toContainText('Gouken é o único mestre vivo');
+  await expect(dialog).toContainText('que está disparando os projéteis.');
   await expect(dialog).toContainText('Pré-requisitos');
   await expect(dialog).toContainText('Street Fighter RPG — 20 Anos · p. 78');
   await page.keyboard.press('Escape');
@@ -41,7 +43,7 @@ test('V20 consulta a Natureza selecionada e explica Geração e Sangue', async (
   await page.keyboard.press('Escape');
   await page.getByRole('navigation', { name: 'Etapas V20' }).getByRole('button', { name: 'Revisão' }).click();
   await page.getByRole('button', { name: 'Consultar Geração', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('gasto por turno');
+  await expect(page.getByRole('dialog')).toContainText('a pureza de seu sangue');
 });
 
 test('M20 consulta Afinidade, Esfera e Arete sem mudar as graduações', async ({ page }) => {
@@ -54,10 +56,10 @@ test('M20 consulta Afinidade, Esfera e Arete sem mudar as graduações', async (
   await page.keyboard.press('Escape');
   await page.getByRole('navigation', { name: 'Etapas M20' }).getByRole('button', { name: 'Esferas e Arete' }).click();
   await page.getByRole('button', { name: 'Consultar Arete', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('parada de dados');
+  await expect(page.getByRole('dialog')).toContainText('Arete, Focos e Instrumentos');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Consultar Forças', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('energias');
+  await expect(page.getByRole('dialog')).toContainText('Ampliando as Tempestades');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('status', { name: 'Forças', exact: true })).toHaveText('1');
 });

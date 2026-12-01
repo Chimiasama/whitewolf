@@ -1,7 +1,7 @@
 import React from 'react';
 import { InfoModal } from './InfoModal';
 
-export type ReferenceEntry = { title: string; text: string; details?: string[]; source: string };
+export type ReferenceEntry = { title: string; text: string; details?: string[]; language?: 'en' | 'pt-BR'; source: string };
 
 export function ReferenceButton({ title, open }: { title: string; open: () => void }) {
   return <button type="button" aria-label={`Consultar ${title}`} title={`Consultar ${title}`}
@@ -11,7 +11,7 @@ export function ReferenceButton({ title, open }: { title: string; open: () => vo
 
 export function ReferenceDialog({ entry, onClose }: { entry: ReferenceEntry; onClose: () => void }) {
   return <InfoModal title={entry.title} onClose={onClose} showBookSources={false}>
-    <p className="whitespace-pre-line leading-relaxed">{entry.text}</p>
+    <p lang={entry.language} className="whitespace-pre-line leading-relaxed">{entry.text}</p>
     {entry.details?.length > 0 && <ul className="mt-4 space-y-1 text-sm text-gray-300">
       {entry.details.map(item => <li key={item}>{item}</li>)}
     </ul>}
