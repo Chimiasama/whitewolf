@@ -3,7 +3,7 @@ import { chooseClassic, choiceOptions, choiceTrigger } from './classic-choice';
 import {
   allowedPowers, creationIssues, derived, newOtherCharacter, otherTitles, parseOtherCharacter, purchasedCost, spentMerits,
 } from '../lib/otherClassic';
-import { bonusBalance, evaluateXp, creationIssues as masqueradeIssues, newV20Character, vampireRules } from '../lib/v20';
+import { bonusBalance, evaluateXp, generationRules, parseV20Character, creationIssues as masqueradeIssues, newV20Character, vampireRules } from '../lib/v20';
 
 test('Máscara 1ª edição usa custo próprio, arquétipos opcionais e exige as Formas', () => {
   const sheet = newV20Character('v1');
@@ -175,9 +175,79 @@ test('a tela inicial abre somente as edições da família escolhida', async ({ 
   await expect(page.getByRole('radio')).toHaveCount(0);
   await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
   const vampire = page.getByRole('group', { name: 'Edições de Vampiro' });
-  await expect(vampire.getByRole('radio')).toHaveCount(6);
+  await expect(vampire.getByRole('radio')).toHaveCount(8);
   await expect(vampire.getByRole('radio', { name: otherTitles.requiem2 })).toBeVisible();
   await page.getByRole('button', { name: 'Street Fighter', exact: true }).click();
   await expect(vampire).toBeHidden();
   await expect(page.getByRole('radio', { name: /Street Fighter RPG/ })).toBeVisible();
+});
+
+
+test('a edição revisada usa as próprias Habilidades, bônus e regras de Taumaturgia', async ({ page }) => {
+  const rules = vampireRules('v3');
+  expect(rules.abilities.Talentos).toContain('Esquiva');
+  expect(rules.abilities.Conhecimentos).toContain('Linguística');
+  expect(rules.abilities.Conhecimentos).not.toContain('Tecnologia');
+  expect(rules.backgrounds).not.toContain('Domínio');
+  expect(rules.bonusCosts).toMatchObject({ Humanidade: 1, 'Força de Vontade': 1 });
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
+  await page.getByRole('radio', { name: 'Vampiro: A Máscara 3ª edição', exact: true }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+  await chooseClassic(page, 'Clã', 'Tremere');
+  await expect(page.getByRole('button', { name: 'Consultar Tremere' })).toHaveCount(0);
+  const steps = page.getByRole('navigation', { name: 'Etapas 3ª edição' });
+  await steps.getByRole('button', { name: 'Vantagens', exact: true }).click();
+  await page.getByRole('button', { name: 'Aumentar Taumaturgia', exact: true }).click();
+  await steps.getByRole('button', { name: 'Revisão', exact: true }).click();
+  await chooseClassic(page, 'Trilha primária', 'Linha do Sangue');
+  await chooseClassic(page, 'Ritual inicial', 'Defesa do Refúgio Sagrado');
+  await expect(choiceTrigger(page, 'Trilha primária')).toContainText('Linha do Sangue');
+  await expect(choiceTrigger(page, 'Ritual inicial')).toContainText('Defesa do Refúgio Sagrado');
+});
+
+
+test('Ébano cria e reabre um Laibon com Legado, Orun, Aye e 14ª geração', async ({ page }) => {
+  const sheet = newV20Character('ebony');
+  Object.assign(sheet, {
+    name: 'Adisa', concept: 'Guardiã', clan: 'Shango', nature: 'Arquiteto', demeanor: 'Juiz',
+    attributeOrder: ['Físicos', 'Mentais', 'Sociais'],
+    attributes: { Força: 3, Destreza: 2, Vigor: 2, Percepção: 3, Inteligência: 2, Carisma: 3 },
+    abilityOrder: ['Conhecimentos', 'Talentos', 'Perícias'],
+    abilities: { Divino: 3, Acadêmicos: 3, Ciência: 3, Ocultismo: 3, Medicina: 1, Briga: 3, Esportes: 3, Esquiva: 3, Sobrevivência: 3, Furtividade: 2 },
+    disciplines: { 'Dur-An-Ki': 2, Rapidez: 2 }, backgrounds: { Artefato: 2, Recursos: 1 },
+    virtues: { Orun: 6, Aye: 4 }, magic: { 'Dur-An-Ki': { path: 'Mau-olhado', ritual: '' } },
+    bonus: { Atributos: { Manipulação: 1 }, Habilidades: { Divino: 2 }, 'Força de Vontade': { 'Força de Vontade': 6 } }, lastStep: 5,
+  });
+  expect(masqueradeIssues(sheet)).toEqual([]);
+  expect(generationRules(sheet)).toMatchObject({ generation: 14, bloodCapacity: 10, bloodPerTurn: 1 });
+  expect(evaluateXp(sheet).ratings.Virtudes).toMatchObject({ Orun: 6, Aye: 4, Coragem: 3 });
+  expect(evaluateXp(sheet).ratings).not.toHaveProperty('Humanidade');
+  expect(masqueradeIssues({ ...sheet, bonus: { ...sheet.bonus, Virtudes: { Orun: 1 } } })).toContain('Orun e Aye somados não podem exceder 10 na criação.');
+  expect(parseV20Character({ ...sheet, complete: true })).toMatchObject({ edition: 'ebony', complete: true });
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
+  await page.getByRole('radio', { name: 'Vampiros do Reino de Ébano', exact: true }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+  await chooseClassic(page, 'Legado', 'Shango');
+  const steps = page.getByRole('navigation', { name: 'Etapas Reino de Ébano' });
+  await steps.getByRole('button', { name: 'Vantagens', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Aumentar Dur-An-Ki' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Aumentar Orun' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Aumentar Artefato' })).toBeVisible();
+
+  await page.evaluate(saved => {
+    const key = Object.keys(localStorage).find(key => key.startsWith('whitewolf_ebony_character_v1:'))!;
+    localStorage.setItem(key, JSON.stringify({ ...saved, complete: true, blood: 7 }));
+  }, sheet);
+  await page.reload();
+  await page.getByRole('button', { name: /Abrir ficha Vampiros do Reino de Ébano.*Adisa/ }).click();
+  await expect(page.getByRole('heading', { name: 'Adisa' })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: /Orun · 6/ })).toBeVisible();
+  await page.getByText('Em jogo', { exact: true }).click();
+  await expect(page.getByText(/14ª geração · Sangue 7\/10/)).toBeVisible();
 });

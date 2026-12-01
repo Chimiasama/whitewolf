@@ -755,7 +755,7 @@ const App: React.FC = () => {
                     setOtherSession({ key, edition: imported.edition });
                     return;
                 }
-                if (oLoaded?.edition === 'v20' || oLoaded?.edition === 'v2' || oLoaded?.edition === 'v1') {
+                if (oLoaded?.edition === 'v20' || oLoaded?.edition === 'ebony' || oLoaded?.edition === 'v3' || oLoaded?.edition === 'v2' || oLoaded?.edition === 'v1') {
                     const imported = parseV20Character(oLoaded);
                     const key = newV20SaveKey(imported.edition);
                     localStorage.setItem(key, JSON.stringify(imported));
@@ -1393,11 +1393,15 @@ const App: React.FC = () => {
     </div>;
 
     let v20Characters: ReturnType<typeof listV20Characters> = [];
+    let ebonyCharacters: typeof v20Characters = [];
+    let v3Characters: typeof v20Characters = [];
     let v2Characters: typeof v20Characters = [];
     let v1Characters: typeof v20Characters = [];
     const otherCharacters: Record<OtherEdition, typeof v20Characters> = { requiem1: [], requiem2: [], changeling2: [] };
     if (view === 'home' && !v20Session) {
         try { v20Characters = listV20Characters(localStorage); v2Characters = listV20Characters(localStorage, 'v2');
+            ebonyCharacters = listV20Characters(localStorage, 'ebony');
+            v3Characters = listV20Characters(localStorage, 'v3');
             v1Characters = listV20Characters(localStorage, 'v1');
             for (const edition of Object.keys(otherTitles).filter(isOtherEdition)) otherCharacters[edition] = otherLibrary(localStorage, edition); } catch { /* Storage may be disabled. */ }
     }
@@ -1407,6 +1411,8 @@ const App: React.FC = () => {
 
     if(view==='home')return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
         <StartScreen draft={draftSummary} v1Characters={v1Characters} otherCharacters={otherCharacters}
+            ebonyCharacters={ebonyCharacters} onStartEbony={key => setV20Session(key ?? newV20SaveKey('ebony'))}
+            v3Characters={v3Characters} onStartV3={key => setV20Session(key ?? newV20SaveKey('v3'))}
             onStartV1={key => setV20Session(key ?? newV20SaveKey('v1'))}
             onStartOther={(edition, key) => setOtherSession({ edition, key: key ?? otherSaveKey(edition) })} sf20Characters={sf20Characters} onStartSF20={key => setSF20Session(key ?? fighterKey())} onDeleteSF20={key => {
             try {

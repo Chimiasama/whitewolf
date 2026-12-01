@@ -113,8 +113,8 @@ export async function exportCharacterPdf(c:Character,t:Translate){
 }
 
 export async function exportV20Pdf(character: V20Character) {
- const edition = character.edition === 'v1' ? '1ª edição' : character.edition === 'v2' ? '2ª edição' : '20º Aniversário';
- const title = `Vampiro: A Máscara — ${edition}`;
+ const edition = character.edition === 'v1' ? '1ª edição' : character.edition === 'v2' ? '2ª edição' : character.edition === 'v3' ? '3ª edição' : character.edition === 'ebony' ? 'Reino de Ébano' : '20º Aniversário';
+ const title = character.edition === 'ebony' ? 'Vampiros do Reino de Ébano' : `Vampiro: A Máscara — ${edition}`;
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
  doc.addFileToVFS('DejaVuSans.ttf', await font());
  doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');

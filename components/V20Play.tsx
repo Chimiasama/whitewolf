@@ -8,7 +8,7 @@ import { bonusGroups, BonusCategory, evaluateXp, generationRules, healthLevels, 
 
 export function V20Play({ character, update, help }: { character: V20Character; update: (patch: Partial<V20Character>) => void; help: (name: string) => React.ReactNode }) {
   const firstEdition = character.edition === 'v1';
-  const secondEdition = character.edition !== 'v20';
+  const secondEdition = character.edition === 'v1' || character.edition === 'v2';
   const magicArts = secondEdition ? ['Taumaturgia'] : v20MagicArts;
   const damageTypes = secondEdition ? ['Normal', 'Agravado'] : ['Contusão', 'Letal', 'Agravado'];
   const [category, setCategory] = useState<BonusCategory>('Habilidades');
@@ -91,7 +91,7 @@ export function V20Play({ character, update, help }: { character: V20Character; 
       <summary className="cursor-pointer font-semibold">Em jogo</summary>
       <div className="mt-3 grid gap-4 md:grid-cols-2">
         <section className="space-y-2">
-          <label>Geração em jogo<select aria-label="Geração em jogo" className={field} value={character.play.generation ?? ''} onChange={event => {
+          <label>Geração em jogo<select aria-label="Geração em jogo" disabled={character.edition === 'ebony' && character.flaws.some(trait => trait.name === 'Geração Fixa')} className={field} value={character.play.generation ?? ''} onChange={event => {
             const next = { ...character.play, generation: event.target.value ? Number(event.target.value) : null };
             try {
               const rules = generationRules({ ...character, play: next });
