@@ -160,6 +160,11 @@ test('cada consulta inglesa tem um trecho correspondente em português', async (
   expect(v1Reference('Comportamento', 'pt').text).toContain('personalidade que finge ter');
   expect(v1Reference('Natureza', 'pt').text).toContain('quem seu personagem é por dentro');
   expect(v1Reference('Arquiteto', 'pt').text).toContain('Recupere dois pontos de Força de Vontade');
+  for (const name of ['Empatia com Animais', 'Condução', 'Esquiva', 'Manha', 'Armas Brancas', 'Linguística']) {
+    expect(v1Reference(name, 'pt').text).toMatch(new RegExp(`^${name}:`));
+  }
+  expect(v1Reference('Empatia com Animais', 'pt').text).toContain('Treinar um cão-guia');
+  expect(v1Reference('Empatia com Animais', 'en').text).toContain('Animal Ken');
   expect(otherReference('requiem1', 'Experiência')?.text).toContain('Atributo · nova graduação × 5');
   expect(otherReference('requiem2', 'Experiência')?.text).toContain('Atributo · 4 Experiências por ponto');
 });
