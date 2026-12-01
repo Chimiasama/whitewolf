@@ -10,11 +10,12 @@ interface InfoModalProps {
   onClose: () => void;
   children: React.ReactNode;
   sourceKey?: string;
+  showBookSources?: boolean;
 }
 
 let nGlobalModalCount = 0;
 
-export const InfoModal: React.FC<InfoModalProps> = ({ title: sTitle, onClose: fnOnClose, children: oChildren, sourceKey }) => {
+export const InfoModal: React.FC<InfoModalProps> = ({ title: sTitle, onClose: fnOnClose, children: oChildren, sourceKey, showBookSources = true }) => {
   const { t: fnT } = useI18n();
   const [nMyIndex, fnSetMyIndex] = useState(0);
   const modalIndexRef=useRef(0);
@@ -125,7 +126,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ title: sTitle, onClose: fn
         </header>
         <main className={`p-6 ${bIsTop ? 'overflow-y-auto' : 'overflow-y-hidden'}`}>
           {oChildren}
-          <BookSources title={sTitle} sourceKey={sourceKey}/>
+          {showBookSources && <BookSources title={sTitle} sourceKey={sourceKey}/>}
         </main>
       </div>
     </div>

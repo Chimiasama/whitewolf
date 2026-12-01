@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
+import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
+import { sfMove, sfStyle, sfTrait } from '../data/sf20References';
 import {
   advancement, Allocated, allowedBackground, attributes, availableBasics, bonusCosts, bonusLeft, budget, byId,
   cards, Category, Combo, comboCost, creation, creationMax, cyberParts, elements, Fighter, grant, hybridLimit, hybridOptions,
-  labels, maneuverLabel, maneuvers, namesFor, naturalPowers, newFighter, origins, parseFighter, powerCost, skills, styles, sum, techniques, total, unmet, weapons, weaponTechniques, XpEntry,
+  labels, Maneuver, maneuverLabel, maneuverRemovalBlockers, maneuvers, namesFor, naturalPowers, newFighter, origins, parseFighter, powerCost, prerequisiteManeuvers, skills, styles, sum, techniques, total, unmet, weapons, weaponTechniques, XpEntry,
 } from '../lib/sf20';
 
 const button = 'rounded border border-gray-500 px-3 py-2 disabled:opacity-40';
 const field = 'block w-full min-w-0 rounded border border-gray-600 bg-gray-950 p-2';
 const steps = ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Bônus e Renome', 'Manobras e Combos', 'Revisão'];
 
-function Rating({ name, dots, add, remove }: { key?: string; name: string; dots: number; add?: () => void; remove?: () => void }) {
+function Rating({ name, dots, add, remove, help }: { key?: string; name: string; dots: number; add?: () => void; remove?: () => void; help?: () => void }) {
   return <div className="flex min-w-0 items-center justify-between gap-2 border-b border-gray-800 py-1">
-    <span>{name}</span><div className="flex shrink-0 items-center gap-2">
+    <span className="flex items-center gap-1">{name}{help && <ReferenceButton title={name} open={help} />}</span><div className="flex shrink-0 items-center gap-2">
       <button className={button} type="button" aria-label={`Diminuir ${name}`} disabled={!remove} onClick={remove}>−</button>
       <output aria-label={name}>{dots}</output>
       <button className={button} type="button" aria-label={`Aumentar ${name}`} disabled={!add} onClick={add}>+</button>
@@ -27,8 +29,9 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
     } catch { return newFighter(); }
   });
   const [bonusCategory, setBonusCategory] = useState<Category>('attributes');
+  const [reference, setReference] = useState<ReferenceEntry | null>(null);
+  const help = (entry: ReferenceEntry) => <ReferenceButton title={entry.title} open={() => setReference(entry)} />;
   const [query, setQuery] = useState('');
-  const [technique, setTechnique] = useState('');
   const [filter, setFilter] = useState(true);
   const [combo, setCombo] = useState<Combo>({ moves: ['', ''], dizzy: false });
   const [status, setStatus] = useState('');
@@ -64,7 +67,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
     const available = (category !== 'backgrounds' || allowedBackground(fighter, name)) && left > 0 &&
       shown < creationMax(fighter, category, name, true) && read(category, name) < creationMax(fighter, category, name);
     const change = (delta: number) => update({ [category]: { ...fighter[category], [name]: dots + delta } });
-    return <Rating key={name} name={name} dots={shown} add={available ? () => change(1) : undefined} remove={dots ? () => change(-1) : undefined} />;
+    return <Rating key={name} name={name} help={() => setReference(sfTrait(name, category))} dots={shown} add={available ? () => change(1) : undefined} remove={dots ? () => change(-1) : undefined} />;
   }
   function priorities(category: 'attributes' | 'skills') {
     const orderKey = category === 'attributes' ? 'attributeOrder' : 'skillOrder';
@@ -99,7 +102,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       const dots = fighter.bonus[category]?.[name] ?? 0;
       const value = read(category, name);
       const change = (delta: number) => update({ bonus: { ...fighter.bonus, [category]: { ...fighter.bonus[category], [name]: dots + delta } } });
-      return <Rating key={name} name={display(category, name)} dots={value}
+      return <Rating key={name} name={display(category, name)} help={() => setReference(sfTrait(name, category))} dots={value}
         add={balance >= bonusCosts[category] && value < creationMax(fighter, category, name) ? () => change(1) : undefined}
         remove={dots ? () => change(-1) : undefined} />;
     });
@@ -109,6 +112,51 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
   const title = (id: string) => byId[id] ? maneuverLabel(byId[id]) : ownedOptions.find(move => move.id === id)?.name ?? 'Manobra indisponível';
   const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
+  function purchase(move: Maneuver) {
+    const cost = fighter.style ? powerCost(fighter, move, read) : undefined;
+    const missing = unmet(fighter, move, owned, read);
+    const price = cost === undefined ? undefined : cost * (fighter.complete ? 4 : 1);
+    const purchased = owned.includes(move.id) || fighter.maneuvers.includes(move.id);
+    const currency = fighter.complete ? 'XP' : 'PP';
+    const funds = fighter.complete ? xp?.xp ?? 0 : summary.powerLeft;
+    return { price, missing, purchased, currency, affordable: price !== undefined && price <= funds };
+  }
+
+  function buyManeuver(move: Maneuver) {
+    const { missing, purchased, affordable } = purchase(move);
+    if (missing.length || purchased || !affordable) return;
+    if (fighter.complete) post({ maneuver: move.id });
+    else update({ maneuvers: [...fighter.maneuvers, move.id] });
+  }
+
+  function requirements(move: Maneuver, branch: string[]) {
+    const { missing } = purchase(move);
+    if (!missing.length) return null;
+    return <ul className="space-y-1 border-l border-gray-700 pl-3 text-sm">
+      {missing.map(requirement => {
+        const choices = prerequisiteManeuvers(requirement).filter(candidate => !branch.includes(candidate.id));
+        return <li key={requirement} className="space-y-1">
+          {choices.length === 0 ? <span className="text-amber-200">Falta {requirement}.</span> : choices.map(candidate => {
+            const state = purchase(candidate);
+            return <div className="rounded border border-gray-800 p-2" key={candidate.id}>
+              <div className="flex flex-wrap items-center gap-2">
+                <strong>{maneuverLabel(candidate)}</strong>
+                <ReferenceButton title={`${maneuverLabel(candidate)} para ${maneuverLabel(move)}`} open={() => setReference(sfMove(candidate.id, maneuverLabel(candidate), candidate.page))} />
+                <span>{state.price === undefined ? 'Indisponível para o estilo.' : `${state.price} ${state.currency}`}</span>
+                <button type="button" className={button} aria-label={`Comprar ${maneuverLabel(candidate)} para ${maneuverLabel(move)}`}
+                  disabled={state.purchased || state.missing.length > 0 || !state.affordable}
+                  onClick={() => buyManeuver(candidate)}>Comprar {maneuverLabel(candidate)}</button>
+              </div>
+              {state.purchased && <p>Já selecionada. Revise os requisitos abaixo.</p>}
+              {state.price !== undefined && !state.affordable && <p className="text-amber-200">Saldo insuficiente.</p>}
+              {requirements(candidate, [...branch, candidate.id])}
+            </div>;
+          })}
+        </li>;
+      })}
+    </ul>;
+  }
+
   function arsenal() {
     const comboPrice = comboCost(combo) * (fighter.complete ? 4 : 1);
     const comboList = xp?.combos ?? fighter.combos;
@@ -117,40 +165,55 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
     return <>
       <p role="status">{fighter.complete ? `${xp?.xp} XP disponíveis` : `${summary.powerLeft} Pontos de Poder disponíveis`}</p>
       <ul className="grid gap-1 sm:grid-cols-2">
-        {[...new Set([...owned, ...fighter.maneuvers])].map(id => <li className="flex items-center gap-2" key={id}>
-          {title(id)}{!owned.includes(id) && ' · revisar pré-requisitos'}
-          {!fighter.complete && fighter.maneuvers.includes(id) && <button type="button" className={button} onClick={() => update({ maneuvers: fighter.maneuvers.filter(move => move !== id) })}>Remover {title(id)}</button>}
-        </li>)}
+        {[...new Set([...owned, ...fighter.maneuvers])].map(id => {
+          const removable = !fighter.complete && fighter.maneuvers.includes(id);
+          const blockers = removable ? maneuverRemovalBlockers(fighter, id) : [];
+          return <li className="space-y-1" key={id}>
+            <div className="flex flex-wrap items-center gap-2">
+              {title(id)}{byId[id] && help(sfMove(id, title(id), byId[id].page))}{!owned.includes(id) && ' · revisar pré-requisitos'}
+              {removable && <button type="button" className={button} disabled={blockers.length > 0} onClick={() => {
+                if (maneuverRemovalBlockers(fighter, id).length) return;
+                update({ maneuvers: fighter.maneuvers.filter(move => move !== id) });
+              }}>Remover {title(id)}</button>}
+            </div>
+            {blockers.length > 0 && <p className="text-sm text-amber-200">Necessária para {blockers.join(', ')}.</p>}
+          </li>;
+        })}
       </ul>
-      <div className="grid gap-2 sm:grid-cols-2">
-        <label>Buscar manobra<input className={field} value={query} onChange={event => setQuery(event.target.value)} /></label>
-        <label>Técnica da manobra<select aria-label="Técnica da manobra" className={field} value={technique} onChange={event => setTechnique(event.target.value)}>
-          <option value="">Todas</option>{techniques.map(name => <option key={name}>{name}</option>)}
-        </select></label>
-      </div>
+      <label>Buscar manobra<input className={field} value={query} onChange={event => setQuery(event.target.value)} /></label>
       <label><input type="checkbox" checked={filter} onChange={event => setFilter(event.target.checked)} /> Mostrar apenas manobras disponíveis para o estilo</label>
-      <div className="max-h-[28rem] overflow-auto rounded border border-gray-700 p-2">
-        {maneuvers.filter(move => (!technique || move.category === technique) && normalize(move.name).includes(normalize(query))).map(move => {
-          const cost = fighter.style ? powerCost(fighter, move, read) : undefined;
-          if (filter && cost === undefined) return null;
-          const missing = unmet(fighter, move, owned, read);
-          const price = cost === undefined ? undefined : cost * (fighter.complete ? 4 : 1);
-          const unit = fighter.complete ? 'XP' : 'PP';
-          return <article className="border-b border-gray-800 p-2" key={move.id}>
-            <h3 className="font-semibold">{maneuverLabel(move)} · {move.category} · p. {move.page}</h3>
-            <p className="text-sm text-gray-300">Requisitos · {move.requirements || 'Nenhum'}</p>
-            <p className="text-sm">{missing.length > 0 && <span className="text-amber-200">Falta {missing.join(', ')}. </span>}{price === undefined ? 'Indisponível para o estilo.' : `${price} ${unit}`}</p>
-            <details className="text-sm"><summary>Dados da carta</summary>
-              <p>Velocidade {move.Velocidade} · Dano {move.Dano} · Movimento {move.Movimento} · Custo em jogo {move.Custo}</p>
-              <p>{Object.entries(move.costs).map(([style, value]) => `${style} ${value}`).join(' · ')}</p>
-            </details>
-            <button type="button" className={button} disabled={price === undefined || missing.length > 0 || owned.includes(move.id) || fighter.maneuvers.includes(move.id) || price > (fighter.complete ? xp?.xp ?? 0 : summary.powerLeft)}
-              onClick={() => fighter.complete ? post({ maneuver: move.id }) : update({ maneuvers: [...fighter.maneuvers, move.id] })}>Comprar {maneuverLabel(move)}</button>
-          </article>;
+      <div className="space-y-2">
+        {techniques.map(technique => {
+          const matches = maneuvers.filter(move => move.category === technique &&
+            normalize(move.name).includes(normalize(query.trim())) && (!filter || purchase(move).price !== undefined));
+          if (query.trim() && matches.length === 0) return null;
+          return <details className="rounded border border-gray-700" key={`${technique}-${query.trim()}`} open={Boolean(query.trim())}>
+            <summary className="cursor-pointer px-3 py-2 font-semibold">{technique} · {matches.length}</summary>
+            <div className="space-y-2 p-2">
+              {matches.length === 0 && <p className="px-2 text-sm text-gray-300">Nenhuma manobra para este filtro.</p>}
+              {matches.map(move => {
+                const { missing, price, purchased, currency, affordable } = purchase(move);
+                return <article aria-label={maneuverLabel(move)} className="space-y-2 border-b border-gray-800 p-2" key={move.id}>
+                  <div className="flex items-center gap-2"><h3 className="font-semibold">{maneuverLabel(move)} · p. {move.page}</h3>{help(sfMove(move.id, maneuverLabel(move), move.page))}</div>
+                  <p className="text-sm text-gray-300">Requisitos · {move.requirements || 'Nenhum'}</p>
+                  <p className="text-sm">{price === undefined ? 'Indisponível para o estilo.' : `${price} ${currency}`}
+                    {purchased && ' · Já selecionada'}{price !== undefined && !affordable && !purchased && ' · Saldo insuficiente'}
+                  </p>
+                  {price !== undefined && requirements(move, [move.id])}
+                  <details className="text-sm"><summary>Dados da carta</summary>
+                    <p>Velocidade {move.Velocidade} · Dano {move.Dano} · Movimento {move.Movimento} · Custo em jogo {move.Custo}</p>
+                    <p>{Object.entries(move.costs).map(([style, value]) => `${style} ${value}`).join(' · ')}</p>
+                  </details>
+                  <button type="button" className={button} disabled={missing.length > 0 || purchased || !affordable}
+                    onClick={() => buyManeuver(move)}>Comprar {maneuverLabel(move)}</button>
+                </article>;
+              })}
+            </div>
+          </details>;
         })}
       </div>
       <fieldset className="space-y-2 rounded border border-gray-700 p-3">
-        <legend className="font-semibold">Combos</legend>
+        <legend className="font-semibold">Combos {help(sfTrait("Combos"))}</legend>
         <p className="text-sm">A segunda e a terceira manobras recebem +2 de Velocidade quando executadas na sequência.</p>
         <label><input type="checkbox" checked={combo.moves.length === 3} onChange={event => setCombo({ ...combo, moves: event.target.checked ? [...combo.moves, ''] : combo.moves.slice(0, 2) })} /> Três manobras</label>
         <div className="grid gap-2 sm:grid-cols-3">{combo.moves.map((id, index) => <label key={index}>Manobra {index + 1}
@@ -185,9 +248,10 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
           {([['name', 'Nome'], ['concept', 'Conceito'], ['player', 'Jogador'], ['school', 'Escola'], ['team', 'Equipe']] as const).map(([key, label]) => <label key={key}>{label}
             <input className={field} maxLength={4000} value={fighter[key]} onChange={event => update({ [key]: event.target.value })} />
           </label>)}
-          <label>Estilo<select aria-label="Estilo" className={field} value={fighter.style} onChange={event => update({ style: event.target.value, formerStyle: '' })}>
+          <label><span>Estilo</span><select aria-label="Estilo" className={field} value={fighter.style} onChange={event => update({ style: event.target.value, formerStyle: '' })}>
             <option value="">Escolha</option>{styles.map(style => <option key={style}>{style}</option>)}
           </select></label>
+          {fighter.style && <div className="flex items-center gap-2">{help(sfStyle(fighter.style))}<span>Consultar {fighter.style}</span></div>}
           {fighter.style === 'Jeet Kune Dô' && <label>Estilo anterior (opcional)<select aria-label="Estilo anterior" className={field} value={fighter.formerStyle} onChange={event => update({ formerStyle: event.target.value })}>
             <option value="">Sem estilo anterior</option>{styles.filter(style => style !== fighter.style).map(style => <option key={style}>{style}</option>)}
           </select></label>}
@@ -201,10 +265,16 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
           </select></label>}
           {fighter.origin === 'Cibernético' && <label>Ponto adicional de Atributo<select aria-label="Ponto adicional de Atributo" className={field} value={fighter.cyborgGroup} onChange={event => update({ cyborgGroup: event.target.value, attributes: {} })}><option>Físicos</option><option>Mentais</option></select></label>}
         </div>
+        <details><summary>Consultar estilos</summary><ul className="grid gap-1 sm:grid-cols-2">
+          {styles.map(name => <li key={name} className="flex items-center gap-2">{help(sfStyle(name))}{name}</li>)}
+        </ul></details>
         <label className="block">História, equipamentos e detalhes da origem<textarea className={field} maxLength={4000} value={fighter.notes} onChange={event => update({ notes: event.target.value })} /></label>
       </>}
       {!fighter.complete && fighter.step === 1 && priorities('attributes')}
-      {!fighter.complete && fighter.step === 2 && priorities('skills')}
+      {!fighter.complete && fighter.step === 2 && <>
+        <p className="text-sm text-gray-300">Distribuição inicial até 3 por Habilidade. Use Bônus e Renome para comprar o 4º e o 5º pontos.</p>
+        {priorities('skills')}
+      </>}
       {!fighter.complete && fighter.step === 3 && <>
         {(['backgrounds', 'techniques'] as const).map(category => {
           const left = (category === 'backgrounds' ? 5 : 8) - sum(fighter[category]);
@@ -242,7 +312,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       </>}
       {!fighter.complete && fighter.step === 4 && <>
         <p>Glória e Honra permanentes · {3 - fighter.honor - fighter.glory} pontos restantes</p>
-        {(['honor', 'glory'] as const).map(key => <Rating key={key} name={key === 'honor' ? 'Honra permanente' : 'Glória permanente'} dots={fighter[key]}
+        {(['honor', 'glory'] as const).map(key => <Rating key={key} name={key === 'honor' ? 'Honra permanente' : 'Glória permanente'} help={() => setReference(sfTrait(key === 'honor' ? 'Honra permanente' : 'Glória permanente'))} dots={fighter[key]}
           add={fighter.honor + fighter.glory < 3 ? () => update({ [key]: fighter[key] + 1 }) : undefined}
           remove={fighter[key] > 0 ? () => update({ [key]: fighter[key] - 1 }) : undefined} />)}
         <p role="status">Saldo de bônus · {balance}</p>
@@ -253,15 +323,15 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       </>}
       {!fighter.complete && fighter.step === 5 && arsenal()}
       {(fighter.complete || fighter.step === 6) && <>
-        <p>{[fighter.concept, fighter.style, fighter.origin, fighter.element].filter(Boolean).join(' · ')}</p>
+        <p className="flex flex-wrap items-center gap-2">{[fighter.concept, fighter.style, fighter.origin, fighter.element].filter(Boolean).join(' · ')}{fighter.style && help(sfStyle(fighter.style))}</p>
         <p>Honra permanente {fighter.honor - (fighter.origin === 'Cibernético' ? 2 : 0)} · Glória permanente {fighter.glory}</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{(Object.keys(labels) as Category[]).filter(category => category !== 'power').map(category =>
           <section key={category}><h3 className="font-semibold">{labels[category]}</h3><ul>
-            {namesFor(category).filter(name => read(category, name) > 0).map(name => <li key={name}>{display(category, name)} · {read(category, name)}</li>)}
+            {namesFor(category).filter(name => read(category, name) > 0).map(name => <li className="flex items-center gap-2" key={name}>{display(category, name)} · {read(category, name)}{help(sfTrait(name, category))}</li>)}
           </ul></section>)}</div>
         <details><summary>Cartas de combate</summary>
           <div className="grid gap-2 sm:grid-cols-2">{cards(fighter).map(card => <article className="rounded border border-gray-700 p-3" key={card.id}>
-            <h3 className="font-semibold">{card.name} · p. {card.page}</h3>
+            <div className="flex items-center gap-2"><h3 className="font-semibold">{card.name} · p. {card.page}</h3>{help(sfMove(card.id, card.name, card.page))}</div>
             <p>Velocidade {card.speed} · Dano {card.damage} · Movimento {card.movement}</p><p>Custo · {card.cost}</p>
           </article>)}</div>
         </details>
@@ -311,5 +381,6 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       }}>Salvar PDF SF20</button>}
     </footer>
     {status && <p role="status">{status}</p>}
+    {reference && <ReferenceDialog entry={reference} onClose={() => setReference(null)} />}
   </main>;
 }

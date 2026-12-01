@@ -31,7 +31,7 @@ export const labels = { attributes: 'Atributos', skills: 'Habilidades', backgrou
 export type Category = keyof typeof bonusCosts;
 export type Allocated = 'attributes' | 'skills' | 'backgrounds' | 'techniques';
 type Ratings = Record<string, number>;
-export type Maneuver = { id: string; name: string; category: string; page: number; line: number; requirements: string; costs: Record<string, number>; Custo: string; Velocidade: string; Dano: string; Movimento: string };
+export type Maneuver = { id: string; name: string; category: string; page: number; line: number; requirements: string; rules: string; costs: Record<string, number>; Custo: string; Velocidade: string; Dano: string; Movimento: string };
 export const maneuvers: Maneuver[] = entries;
 export type Combo = { moves: string[]; dizzy: boolean };
 export type XpEntry = { award: number; note: string } | { category: Exclude<Category, 'power' | 'renown'>; name: string } | { maneuver: string } | { combo: Combo };
@@ -168,6 +168,25 @@ export function unmet(fighter: Fighter, move: Maneuver, acquired: string[], read
   });
 }
 
+export function prerequisiteManeuvers(requirement: string) {
+  const key = canonicalMove(requirement);
+  return maneuvers.filter(move => norm(move.name) === key);
+}
+
+export function maneuverRemovalBlockers(fighter: Fighter, id: string) {
+  const owned = [...freeMoves(fighter), ...fighter.maneuvers];
+  const remaining = owned.filter(move => move !== id);
+  const dependents = fighter.maneuvers.filter(move => move !== id && byId[move]).filter(move => {
+    const before = unmet(fighter, byId[move], owned);
+    return unmet(fighter, byId[move], remaining).some(requirement => !before.includes(requirement));
+  }).map(move => maneuverLabel(byId[move]));
+  const combos = fighter.combos.filter(combo => combo.moves.includes(id)).map(combo => {
+    const names = combo.moves.map(move => byId[move]?.name ?? basic.find(item => item.id === move)?.name ?? move);
+    return `Combo ${names.join(' → ')}`;
+  });
+  return [...dependents, ...combos];
+}
+
 function validateCombo(combo: Combo, owned: string[]) {
   return [2, 3].includes(combo.moves.length) && combo.moves.every(move => owned.includes(move));
 }
@@ -203,17 +222,35 @@ export function creation(fighter: Fighter) {
     }
   }
   const acquired = freeMoves(fighter);
+  const pending = new Set<string>();
   let spent = 0;
   for (const id of fighter.maneuvers) {
     const move = byId[id];
     const cost = move && powerCost(fighter, move);
-    if (!move || cost === undefined || acquired.includes(id) || unmet(fighter, move, acquired).length) issues.push(`Revise a compra de ${move ? maneuverLabel(move) : 'manobra'}.`);
-    else { spent += cost; acquired.push(id); }
+    if (!move || cost === undefined || acquired.includes(id) || pending.has(id)) {
+      issues.push(`Revise a compra de ${move ? maneuverLabel(move) : 'manobra'}.`);
+      continue;
+    }
+    spent += cost;
+    pending.add(id);
   }
+  // Older drafts may have lost a prerequisite and re-add it after the dependent maneuver.
+  // Resolve the dependency graph while retaining the cost of each selected maneuver.
+  let changed = true;
+  while (changed && pending.size > 0) {
+    changed = false;
+    for (const id of pending) {
+      if (unmet(fighter, byId[id], acquired).length) continue;
+      pending.delete(id);
+      acquired.push(id);
+      changed = true;
+    }
+  }
+  for (const id of pending) issues.push(`Revise a compra de ${maneuverLabel(byId[id])}.`);
   const owned = [...availableBasics(fighter).map(move => move.id), ...acquired];
   for (const combo of fighter.combos) {
     if (!validateCombo(combo, owned)) issues.push('Revise as manobras do combo.');
-    else spent += comboCost(combo);
+    spent += comboCost(combo);
   }
   if (spent > total(fighter, 'power', 'power')) issues.push('Pontos de Poder insuficientes.');
   return { issues: [...new Set(issues)], powerLeft: total(fighter, 'power', 'power') - spent, acquired };

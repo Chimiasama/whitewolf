@@ -741,9 +741,9 @@ const App: React.FC = () => {
                     setM20Session(key);
                     return;
                 }
-                if (oLoaded?.edition === 'v20') {
+                if (oLoaded?.edition === 'v20' || oLoaded?.edition === 'v2') {
                     const imported = parseV20Character(oLoaded);
-                    const key = newV20SaveKey();
+                    const key = newV20SaveKey(imported.edition);
                     localStorage.setItem(key, JSON.stringify(imported));
                     setView('home');
                     setV20Session(key);
@@ -1373,10 +1373,11 @@ const App: React.FC = () => {
     </div>;
 
     let v20Characters: ReturnType<typeof listV20Characters> = [];
+    let v2Characters: typeof v20Characters = [];
     if (view === 'home' && !v20Session) {
-        try { v20Characters = listV20Characters(localStorage); } catch { /* Storage may be disabled. */ }
+        try { v20Characters = listV20Characters(localStorage); v2Characters = listV20Characters(localStorage, 'v2'); } catch { /* Storage may be disabled. */ }
     }
-    if (v20Session) return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+    if (v20Session) return <div key={v20Session} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
         <V20Creation storageKey={v20Session} onBack={() => setV20Session(null)} />
     </div>;
 
@@ -1395,12 +1396,12 @@ const App: React.FC = () => {
             } catch {
                 fnShowNotification('Não foi possível excluir a ficha M20.', 'error');
             }
-        }} v20Characters={v20Characters} onStartV20={key => setV20Session(key ?? newV20SaveKey())} onDeleteV20={key => {
+        }} v2Characters={v2Characters} onStartV2={key => setV20Session(key ?? newV20SaveKey('v2'))} v20Characters={v20Characters} onStartV20={key => setV20Session(key ?? newV20SaveKey())} onDeleteV20={key => {
             try {
                 localStorage.removeItem(key);
                 refreshClassicLibrary(revision => revision + 1);
             } catch {
-                fnShowNotification('Não foi possível excluir a ficha V20.', 'error');
+                fnShowNotification('Não foi possível excluir a ficha de Vampiro.', 'error');
             }
         }} onStart={(mode,game,role,scale,template,options)=>{
             setActiveSaveName(null);

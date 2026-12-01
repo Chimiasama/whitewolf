@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
+import { v2FirstRituals, v2Paths } from '../data/v2';
 import { firstRituals, primaryPaths } from '../data/v20';
-import { bonusGroups, BonusCategory, evaluateXp, generationRules, healthLevels, magicArts, rollStoryteller, V20Character, V20XpEntry, woundPenalties } from '../lib/v20';
+import { bonusGroups, BonusCategory, evaluateXp, generationRules, healthLevels, magicArts as v20MagicArts, rollStoryteller, rollSecondEdition, V20Character, V20XpEntry, woundPenalties } from '../lib/v20';
 
 const field = 'w-full rounded border border-gray-600 bg-gray-950 p-2';
 const button = 'rounded border border-gray-500 px-3 py-2 disabled:opacity-40';
 
-export function V20Play({ character, update }: { character: V20Character; update: (patch: Partial<V20Character>) => void }) {
+export function V20Play({ character, update, help }: { character: V20Character; update: (patch: Partial<V20Character>) => void; help: (name: string) => React.ReactNode }) {
+  const secondEdition = character.edition === 'v2';
+  const magicArts = secondEdition ? ['Taumaturgia'] : v20MagicArts;
+  const damageTypes = secondEdition ? ['Normal', 'Agravado'] : ['Contusão', 'Letal', 'Agravado'];
   const [category, setCategory] = useState<BonusCategory>('Habilidades');
   const [name, setName] = useState('');
   const [power, setPower] = useState('');
@@ -29,7 +33,7 @@ export function V20Play({ character, update }: { character: V20Character; update
   const [specialty, setSpecialty] = useState(false);
   const [applyWounds, setApplyWounds] = useState(true);
   const [roll, setRoll] = useState('');
-  const [damage, setDamage] = useState('Letal');
+  const [damage, setDamage] = useState(secondEdition ? 'Normal' : 'Letal');
 
   const { balance, ratings, paths, powers, history } = evaluateXp(character);
   const { generation, bloodCapacity, bloodPerTurn } = generationRules(character);
@@ -48,7 +52,7 @@ export function V20Play({ character, update }: { character: V20Character; update
   const knownArts = magicArts.filter(key => ratings.Disciplinas[key] > 0);
   const ritualArt = knownArts.includes(chosenRitualArt) ? chosenRitualArt : knownArts[0];
   const ritualArtRating = ratings.Disciplinas[ritualArt] ?? 0;
-  const requiresPrimary = category === 'Disciplinas' && magicArts.includes(name) && (!character.magic[name]?.path.trim() || !character.magic[name]?.ritual.trim());
+  const requiresPrimary = category === 'Disciplinas' && magicArts.includes(name) && ((!secondEdition && !character.magic[name]?.path.trim()) || !character.magic[name]?.ritual.trim());
 
   function setPlay(patch: Partial<V20Character['play']>) {
     update({ play: { ...character.play, ...patch } });
@@ -71,13 +75,13 @@ export function V20Play({ character, update }: { character: V20Character; update
     }
   }
 
-  const primaryChange = requiresPrimary && primary.trim() && initialRitual.trim()
+  const primaryChange = requiresPrimary && (secondEdition || primary.trim()) && initialRitual.trim()
     ? { magic: { ...character.magic, [name]: { path: primary.trim(), ritual: initialRitual.trim() } } } : undefined;
   const preview = (entry: V20XpEntry, patch?: Partial<V20Character>) => {
     try { return `${purchaseState(entry, patch).cost} XP`; }
     catch (failure) { return (failure as Error).message; }
   };
-  const elderDisciplines = Object.keys(ratings.Disciplinas).filter(key => ratings.Disciplinas[key] >= 6 && !magicArts.includes(key));
+  const elderDisciplines = secondEdition ? [] : Object.keys(ratings.Disciplinas).filter(key => ratings.Disciplinas[key] >= 6 && !magicArts.includes(key));
   const alternatePower: V20XpEntry = { type: 'power', discipline: otherDiscipline, level: otherLevel, name: otherPower.trim() };
   const pathEntry: V20XpEntry = { type: 'path', art, name: path.trim() };
 
@@ -98,7 +102,7 @@ export function V20Play({ character, update }: { character: V20Character; update
             <option value="">Geração da criação</option>
             {[4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(value => <option key={value} value={value}>{value}ª geração</option>)}
           </select></label>
-          <p>{generation}ª geração · Sangue {blood}/{bloodCapacity} · Gasto neste turno {spent}/{bloodPerTurn}</p>
+          <p>{generation}ª geração · Sangue {blood}/{bloodCapacity} · Gasto neste turno {spent}/{bloodPerTurn}{help("Pontos de Sangue")}{help("Geração")}</p>
           <div className="flex flex-wrap gap-2">
             <button className={button} disabled={blood <= reservedBlood || spent >= bloodPerTurn} onClick={() => setPlay({ blood: blood - 1, spentBlood: spent + 1 })}>Gastar sangue</button>
             <button className={button} disabled={blood >= bloodCapacity} onClick={() => setPlay({ blood: blood + 1 })}>Recuperar sangue</button>
@@ -108,14 +112,14 @@ export function V20Play({ character, update }: { character: V20Character; update
             <p>{reservedBlood} últimos pontos reservados à manutenção. Disponíveis para poderes e cura {Math.max(blood - reservedBlood, 0)}.</p>
             <button className={button} disabled={blood === 0} onClick={() => setPlay({ blood: blood - 1 })}>Gastar sangue para manutenção</button>
           </div>}
-          <p>Força de Vontade atual {willpower}/{maxWillpower}</p>
+          <p>Força de Vontade atual {willpower}/{maxWillpower}{help("Força de Vontade")}</p>
           <div className="flex flex-wrap gap-2">
             <button className={button} disabled={willpower === 0} onClick={() => setPlay({ willpower: willpower - 1 })}>Gastar Força de Vontade</button>
             <button className={button} disabled={willpower >= maxWillpower} onClick={() => setPlay({ willpower: willpower + 1 })}>Recuperar Força de Vontade</button>
           </div>
         </section>
         <section>
-          <h3 className="font-semibold">Vitalidade</h3>
+          <h3 className="font-semibold">Vitalidade {help("Vitalidade")}</h3>
           <label>Condição em jogo<select aria-label="Condição em jogo" className={field} value={character.play.condition} onChange={event => setPlay({ condition: event.target.value })}>
             {['Ativo', 'Torpor', 'Morte Final'].map(key => <option key={key}>{key}</option>)}
           </select></label>
@@ -124,10 +128,10 @@ export function V20Play({ character, update }: { character: V20Character; update
           </ol>
           <div className="flex flex-wrap gap-2">
             <select aria-label="Tipo de dano" className="rounded bg-gray-950 p-2" value={damage} onChange={event => setDamage(event.target.value)}>
-              {['Contusão', 'Letal', 'Agravado'].map(type => <option key={type}>{type}</option>)}
+              {damageTypes.map(type => <option key={type}>{type}</option>)}
             </select>
             <button className={button} disabled={wounds >= 7} onClick={() => {
-              const severity = ['Agravado', 'Letal', 'Contusão'];
+              const severity = [...damageTypes].reverse();
               setPlay({ damage: [...character.play.damage, damage].sort((a, b) => severity.indexOf(a) - severity.indexOf(b)) });
             }}>Marcar ferimento</button>
             <button className={button} disabled={!wounds} onClick={() => setPlay({ damage: character.play.damage.slice(0, -1) })}>Curar ferimento menos grave</button>
@@ -152,14 +156,17 @@ export function V20Play({ character, update }: { character: V20Character; update
         <label><input type="checkbox" disabled={!canSpecialize} checked={Boolean(canSpecialize && specialty)} onChange={event => setSpecialty(event.target.checked)} /> Aplicar Especialidade</label>
       </div>
       <button className={`${button} mt-2`} disabled={pool === 0 || character.play.condition !== 'Ativo' || wounds === 7 && applyWounds} onClick={() => {
-        const dice = Array.from({ length: pool }, () => Math.floor(Math.random() * 10) + 1);
-        const result = rollStoryteller(dice, difficulty, Boolean(canSpecialize && specialty));
+        const rollDie = () => Math.floor(Math.random() * 10) + 1;
+        const dice = Array.from({ length: pool }, rollDie);
+        const useSpecialty = Boolean(canSpecialize && specialty);
+        const result = secondEdition ? rollSecondEdition(dice, difficulty, useSpecialty, rollDie) : rollStoryteller(dice, difficulty, useSpecialty);
         setRoll(`${dice.join(', ')} · ${result.botch ? 'Falha crítica' : `${result.successes} sucesso(s)`}`);
       }}>Rolar {pool}d10</button>
       {roll && <p role="status">{roll}</p>}
     </details>
     <details className="rounded border border-gray-700 p-3">
       <summary className="cursor-pointer font-semibold">Evolução com XP · {balance} disponíveis</summary>
+      {secondEdition && <p className="mt-2 text-sm text-gray-300">Cada Característica pode subir um ponto por história, conforme o que o personagem teve oportunidade de aprender.</p>}
       <form className="my-3 grid items-end gap-2 sm:grid-cols-3" onSubmit={event => {
         event.preventDefault();
         if (post({ type: 'award', points: award, note: note.trim() })) setNote('');
@@ -182,29 +189,32 @@ export function V20Play({ character, update }: { character: V20Character; update
           <label>Característica de XP<select aria-label="Característica de XP" className={field} value={name} onChange={event => { setName(event.target.value); setPower(''); setPrimary(''); setInitialRitual(''); }}>
             <option value="">Escolha</option>{traitChoices.map(key => <option key={key} value={key}>{key === 'Humanidade' && character.morality ? character.morality : key} · {ratings[category][key]}</option>)}
           </select></label>
-          {category === 'Disciplinas' && ratings.Disciplinas[name] >= 5 && <label>{name === 'Taumaturgia' ? 'Linha secundária para o ponto adicional' : 'Poder avançado aprovado'}<input className={field} value={power} required onChange={event => setPower(event.target.value)} /></label>}
+          {category === 'Disciplinas' && ratings.Disciplinas[name] >= 5 && (!secondEdition || generation < 8) && <label>{!secondEdition && name === 'Taumaturgia' ? 'Linha secundária para o ponto adicional' : 'Poder avançado aprovado'}<input className={field} value={power} required onChange={event => setPower(event.target.value)} /></label>}
           {requiresPrimary && <>
-            <label>Trilha primária da nova Disciplina<input list="v20-xp-primary-paths" className={field} value={primary} required onChange={event => setPrimary(event.target.value)} /></label>
+            {!secondEdition && <label>Trilha primária da nova Disciplina<input list="v20-xp-primary-paths" className={field} value={primary} required onChange={event => setPrimary(event.target.value)} /></label>}
             <label>Ritual inicial da nova Disciplina<input list="v20-xp-first-rituals" className={field} value={initialRitual} required onChange={event => setInitialRitual(event.target.value)} /></label>
             <datalist id="v20-xp-primary-paths">{primaryPaths[name]?.map(key => <option key={key} value={key} />)}</datalist>
-            <datalist id="v20-xp-first-rituals">{firstRituals[name]?.map(key => <option key={key} value={key} />)}</datalist>
+            <datalist id="v20-xp-first-rituals">{(secondEdition ? v2FirstRituals : firstRituals[name])?.map(key => <option key={key} value={key} />)}</datalist>
           </>}
         </div>
         <button className={button} disabled={!name}>Comprar com XP</button>
         {name && <p>{preview(purchase, primaryChange)}</p>}
       </form>
       <form className="my-3 space-y-2" onSubmit={event => { event.preventDefault(); if (post(pathEntry)) setPath(''); }}>
-        <h3 className="font-semibold">Trilhas secundárias</h3>
+        <h3 className="font-semibold">{secondEdition ? "Trilhas de Taumaturgia" : "Trilhas secundárias"}</h3>
+        {secondEdition && <p>Aprenda a trilha com um tutor ou texto durante a crônica antes de gastar XP.</p>}
         <div className="grid gap-2 sm:grid-cols-2">
           <label>Arte mágica<select aria-label="Arte mágica" className={field} value={art} onChange={event => { setArt(event.target.value); setPath(''); }}>
             {magicArts.map(key => <option key={key}>{key}</option>)}
           </select></label>
-          <label>Trilha secundária<input list="v20-xp-secondary-paths" className={field} value={path} required onChange={event => setPath(event.target.value)} /></label>
+          {secondEdition ? <label>Trilha<select aria-label="Trilha" className={field} value={path} required onChange={event => setPath(event.target.value)}>
+            <option value="">Escolha</option>{v2Paths.map(key => <option key={key}>{key}</option>)}
+          </select></label> : <label>Trilha secundária<input list="v20-xp-secondary-paths" className={field} value={path} required onChange={event => setPath(event.target.value)} /></label>}
         </div>
         <datalist id="v20-xp-secondary-paths">{primaryPaths[art]?.filter(key => key !== character.magic[art]?.path).map(key => <option key={key} value={key} />)}</datalist>
-        <button className={button} disabled={artRating < (art === 'Necromancia' ? 3 : 2)}>Evoluir trilha</button>
+        <button className={button} disabled={artRating < (secondEdition ? 1 : art === 'Necromancia' ? 3 : 2)}>Evoluir trilha</button>
         {path.trim() && <p>{preview(pathEntry)}</p>}
-        {Object.entries(paths).flatMap(([key, values]) => Object.entries(values).map(([label, dots]) => <p key={`${key}-${label}`}>{key} · {label} {dots}</p>))}
+        {Object.entries(paths).flatMap(([key, values]) => Object.entries(values).map(([label, dots]) => <p key={`${key}-${label}`}>{key} · {label} {dots} {secondEdition && help(label)}</p>))}
       </form>
       {elderDisciplines.length > 0 && <form className="my-3 space-y-2" onSubmit={event => { event.preventDefault(); if (post(alternatePower)) setOtherPower(''); }}>
         <h3 className="font-semibold">Outro poder de um nível já alcançado</h3>
@@ -220,7 +230,7 @@ export function V20Play({ character, update }: { character: V20Character; update
         <button className={button} disabled={!otherDiscipline}>Comprar poder alternativo</button>
         {otherPower.trim() && <p>{preview(alternatePower)}</p>}
       </form>}
-      {powers.map(power => <p key={`${power.discipline}-${power.level}-${power.name}`}>{power.discipline} {power.level} · {power.name}</p>)}
+      {powers.map(power => <p key={`${power.discipline}-${power.level}-${power.name}`}>{power.discipline} {power.level} · {power.name}{help(power.name)}</p>)}
       <ol aria-label="Histórico de XP" className="list-disc space-y-1 pl-5">
         {history.map((item, index) => <li key={index}>{item.label} · {item.points > 0 ? '+' : ''}{item.points} XP</li>)}
       </ol>
@@ -254,7 +264,7 @@ export function V20Play({ character, update }: { character: V20Character; update
         <button className={button}>Registrar ritual</button>
       </form>
       {character.learnedRituals.map((item, index) => <p key={`${item.art}-${item.name}`} className="flex items-center gap-2">
-        {item.art} · {item.name} {item.level}
+        {item.art} · {item.name} {item.level}{help(item.name)}
         <button className={button} onClick={() => update({ learnedRituals: character.learnedRituals.filter((_, i) => i !== index) })}>Remover ritual</button>
       </p>)}
     </details>}

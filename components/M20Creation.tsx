@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
+import { m20Reference } from '../data/m20References';
 import { mageArchetypes, mageFlaws, mageMerits } from '../data/m20';
 import {
   advancement, affiliations, attributes, backgroundAllowed, backgroundCost, backgrounds, backgroundsWithXp, backgroundSpent,
@@ -14,9 +16,9 @@ const backgroundLabel = (mage: Mage, name: string) => name === 'Avatar' && mage.
 const display = (mage: Mage, category: Category, name: string) => category === 'spheres' ? sphereLabel(mage, name) :
   category === 'backgrounds' ? backgroundLabel(mage, name) : category === 'quintessence' ? 'Quintessência' : category === name ? labels[category] : name;
 
-function Rating({ name, value, add, remove, increment = 1 }: { key?: string; name: string; value: number; add?: () => void; remove?: () => void; increment?: number }) {
+function Rating({ name, value, add, remove, increment = 1, help }: { key?: string; name: string; value: number; add?: () => void; remove?: () => void; increment?: number; help?: () => void }) {
   return <div className="flex min-w-0 items-center justify-between gap-2 border-b border-gray-800 py-1">
-    <span className="min-w-0 break-words">{name}</span>
+    <span className="flex min-w-0 items-center gap-1 break-words">{name}{help && <ReferenceButton title={name} open={help} />}</span>
     <div className="flex shrink-0 items-center gap-2">
       <button className={button} type="button" aria-label={`Diminuir ${name}`} onClick={remove} disabled={!remove}>−{increment > 1 && increment}</button>
       <output aria-label={name}>{value}</output>
@@ -32,6 +34,8 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
       return saved ? parseMage(JSON.parse(saved)) : newMage();
     } catch { return newMage(); }
   });
+  const [reference, setReference] = useState<ReferenceEntry | null>(null);
+  const help = (name: string) => <ReferenceButton title={name} open={() => setReference(m20Reference(name))} />;
   const [bonusCategory, setBonusCategory] = useState<Category>('attributes');
   const [traitType, setTraitType] = useState<'merits' | 'flaws'>('merits');
   const [catalogTrait, setCatalogTrait] = useState('');
@@ -70,7 +74,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
     const allowed = category !== 'backgrounds' || backgroundAllowed(mage, name);
     const set = (delta: number) => update({ [category]: { ...mage[category], [name]: dots + delta } });
     const nameShown = display(mage, category, name);
-    return <Rating key={name} name={nameShown} value={value}
+    return <Rating key={name} name={nameShown} value={value} help={() => setReference(m20Reference(nameShown))}
       add={allowed && left >= cost && value < maximum && total(mage, category, name) < limit(mage, category) ? () => set(1) : undefined}
       remove={dots > 0 ? () => set(-1) : undefined} />;
   }
@@ -116,7 +120,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
       const maximum = category === 'skills' && name === 'Do' ? mage.group === 'Irmandade Akáshica' ? 2 : 0 : limit(mage, category);
       const increment = category === 'quintessence' ? 4 : 1;
       const set = (delta: number) => update({ bonus: { ...mage.bonus, [category]: { ...mage.bonus[category], [name]: dots + delta } } });
-      return <Rating key={name} name={display(mage, category, name)} value={value} increment={increment}
+      return <Rating key={name} name={display(mage, category, name)} value={value} help={() => setReference(m20Reference(display(mage, category, name)))} increment={increment}
         add={remainingBonus >= cost && value + increment <= maximum && (category !== 'backgrounds' || backgroundAllowed(mage, name)) ? () => set(1) : undefined}
         remove={dots ? () => set(-1) : undefined} />;
     });
@@ -148,7 +152,9 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
       <h2 className="text-xl font-semibold">{mage.complete ? mage.name : steps[mage.step]}</h2>
       {!mage.complete && mage.step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
-          {identity.map(([key, label]) => <label key={key}>{label}<input list={key === "nature" || key === "demeanor" ? "m20-archetypes" : undefined} className={field} maxLength={4000} value={mage[key]} onChange={event => update({ [key]: event.target.value })} /></label>)}
+          {identity.map(([key, label]) => <div key={key}><label>{label}<input list={key === "nature" || key === "demeanor" ? "m20-archetypes" : undefined} className={field} maxLength={4000} value={mage[key]} onChange={event => update({ [key]: event.target.value })} /></label>
+            {(key === 'nature' || key === 'demeanor') && <div className="mt-1 flex items-center gap-2">{help(label)}{mage[key].trim() && help(mage[key].trim())}</div>}
+          </div>)}
           <label>Essência<select className={field} aria-label="Essência" value={mage.essence} onChange={event => update({ essence: event.target.value })}>
             <option value="">Escolha</option>{essences.map(name => <option key={name}>{name}</option>)}
           </select></label>
@@ -170,14 +176,21 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
             <option value="">Escolha</option>{eligibleAffinity(mage).map(name => <option value={name} key={name}>{sphereLabel(mage, name)}</option>)}
           </select></label>
         </div>
+        <div className="flex flex-wrap gap-3">{[mage.essence, mage.faction, mage.group, 'Esfera de Afinidade', mage.affinity && sphereLabel(mage, mage.affinity)].filter(Boolean).map((name, index) => <span key={index} className="flex items-center gap-1">{help(name)}{name}</span>)}</div>
+        <details><summary>Consultar arquétipos</summary><ul className="grid gap-1 sm:grid-cols-2">
+          {mageArchetypes.map(name => <li key={name} className="flex items-center gap-2">{help(name)}{name}</li>)}
+        </ul></details>
         <datalist id="m20-archetypes">{mageArchetypes.map(name => <option key={name} value={name} />)}</datalist>
         <label className="block">História, Avatar e motivação<textarea className={field} maxLength={4000} value={mage.notes} onChange={event => update({ notes: event.target.value })} /></label>
       </>}
       {!mage.complete && mage.step === 1 && priorities('attributes')}
-      {!mage.complete && mage.step === 2 && priorities('skills')}
+      {!mage.complete && mage.step === 2 && <>
+        <p className="text-sm text-gray-300">Distribuição inicial até 3 por Habilidade. Use Pontos de bônus para comprar o 4º e o 5º pontos, respeitando as restrições da Habilidade.</p>
+        {priorities('skills')}
+      </>}
       {!mage.complete && mage.step === 3 && <>
         <fieldset className="grid gap-3 sm:grid-cols-2">
-          <legend className="font-semibold">Foco</legend>
+          <legend className="font-semibold">Foco {help("Paradigma")} {help("Prática")} {help("Instrumentos")}</legend>
           <label>Paradigma<textarea className={field} maxLength={4000} value={mage.paradigm} onChange={event => update({ paradigm: event.target.value })} /></label>
           <label>Prática<textarea className={field} maxLength={4000} value={mage.practice} onChange={event => update({ practice: event.target.value })} /></label>
           {mage.instruments.map((instrument, index) => <label key={index}>Instrumento {index + 1}
@@ -224,6 +237,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
             </select></label>
             <label>Nome do traço<input readOnly={Boolean(catalogTrait)} required maxLength={4000} className={field} value={traitName} onChange={event => setTraitName(event.target.value)} /></label>
             <label>Valor<select aria-label="Valor" className={field} value={traitCost} onChange={event => setTraitCost(Number(event.target.value))}>{traitCosts.map(value => <option key={value}>{value}</option>)}</select></label>
+            {catalogTrait && help(catalogTrait)}
             <button className={button}>Adicionar</button>
           </form>
           <p>Defeitos creditam até 7 pontos ao saldo, mesmo que seus valores somem mais.</p>
@@ -237,20 +251,20 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
         <div className="grid gap-x-4 sm:grid-cols-2">{bonusRows(bonusCategory)}</div>
       </>}
       {(mage.complete || mage.step === 6) && <>
-        <p>{[mage.concept, mage.group, mage.essence].filter(Boolean).join(' · ')}</p>
-        <p>Natureza · {mage.nature} / Comportamento · {mage.demeanor}</p>
-        <p>Afinidade · {sphereLabel(mage, mage.affinity)} · Paradoxo inicial 0</p>
+        <p className="flex flex-wrap items-center gap-2">{[mage.concept, mage.group, mage.essence].filter(Boolean).join(' · ')}{mage.group && help(mage.group)}{mage.essence && help(mage.essence)}</p>
+        <p className="flex flex-wrap items-center gap-2">Natureza · {mage.nature} {help(mage.nature || "Natureza")} / Comportamento · {mage.demeanor} {help(mage.demeanor || "Comportamento")}</p>
+        <p className="flex flex-wrap items-center gap-2">Afinidade · {sphereLabel(mage, mage.affinity)} {help("Esfera de Afinidade")} · Paradoxo inicial 0 {help("Paradoxo")}</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {(Object.keys(labels) as Category[]).map(category => <section key={category}>
             <h3 className="font-semibold">{category === 'quintessence' ? 'Quintessência' : labels[category]}</h3>
-            <ul>{namesFor(category).filter(name => rating(category, name) > 0 || category === 'quintessence').map(name => <li key={name}>{display(mage, category, name)} · {rating(category, name)}</li>)}</ul>
+            <ul>{namesFor(category).filter(name => rating(category, name) > 0 || category === 'quintessence').map(name => <li className="flex items-center gap-2" key={name}>{display(mage, category, name)} · {rating(category, name)} {help(display(mage, category, name))}</li>)}</ul>
           </section>)}
         </div>
         <details><summary>Foco e identidade</summary><p>Paradigma · {mage.paradigm}</p><p>Prática · {mage.practice}</p>
           <ul>{mage.instruments.filter(item => item.trim()).map((item, index) => <li key={index}>{item}</li>)}</ul><p>{mage.notes}</p>
         </details>
         {(['merits','flaws'] as const).map(type => mage[type].length > 0 && <div key={type}><h3>{type === 'merits' ? 'Qualidades' : 'Defeitos'}</h3>
-          <ul>{mage[type].map((item, index) => <li key={index}>{item.name} · {item.cost}</li>)}</ul></div>)}
+          <ul>{mage[type].map((item, index) => <li key={index}>{item.name} · {item.cost} {help(item.name)}</li>)}</ul></div>)}
         {(['attributes', 'skills'] as const).some(category => namesFor(category).some(name => rating(category, name) >= 4)) && <details>
           <summary>Especialidades</summary>
           <div className="grid gap-2 sm:grid-cols-2">{(['attributes', 'skills'] as const).flatMap(category => namesFor(category)
@@ -324,5 +338,6 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
       }}>Salvar PDF M20</button>}
     </footer>
     {status && <p role="status">{status}</p>}
+    {reference && <ReferenceDialog entry={reference} onClose={() => setReference(null)} />}
   </main>;
 }

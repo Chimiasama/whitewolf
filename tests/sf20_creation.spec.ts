@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { advancement, budget, cards, creation, freeMoves, grant, maneuvers, newFighter, parseFighter, powerCost, styles, unmet } from '../lib/sf20';
+import { advancement, budget, cards, creation, freeMoves, grant, maneuverRemovalBlockers, maneuvers, newFighter, parseFighter, powerCost, styles, unmet } from '../lib/sf20';
 
 const move = (name: string) => maneuvers.find(item => item.name === name)!;
 
@@ -99,4 +99,59 @@ test('SF20 registra equipamento e calcula cartas com a Técnica correspondente',
   expect(creation(armed).issues).toEqual([]);
   expect(cards(armed).find(card => card.name === 'Katana · Jab')).toMatchObject({ speed: '7', damage: '7', movement: '2' });
   expect(creation({ ...fighter, equipment: 'Katana' }).issues).toContain('Distribua pelo menos um ponto na Técnica do equipamento escolhido.');
+});
+
+
+test('compra requisitos dentro do Dragon Punch e protege a cadeia e os combos', async ({ page }) => {
+  const draft = { ...fixture(), step: 5, maneuvers: [], combos: [] };
+  await page.goto('/');
+  await page.locator('input[accept=".json"]').setInputFiles({ name: 'lia-sf20.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(draft)) });
+  await expect(page.getByRole('button', { name: 'Comprar Dragon Punch', exact: true })).toBeHidden();
+  await page.getByText(/^Soco · \d+$/).click();
+  const dragon = page.getByRole('article', { name: 'Dragon Punch', exact: true });
+  await expect(dragon).toBeVisible();
+  await page.getByLabel('Buscar manobra').fill('Dragon Punch');
+  const buyDragon = dragon.getByRole('button', { name: 'Comprar Dragon Punch', exact: true });
+  await expect(buyDragon).toBeDisabled();
+  await dragon.getByRole('button', { name: 'Comprar Jump para Dragon Punch' }).click();
+  await expect(page.getByText('7 Pontos de Poder disponíveis', { exact: true })).toBeVisible();
+  await dragon.getByRole('button', { name: 'Comprar Power Uppercut para Dragon Punch' }).click();
+  await expect(page.getByText('6 Pontos de Poder disponíveis', { exact: true })).toBeVisible();
+  await buyDragon.click();
+  await expect(page.getByText('2 Pontos de Poder disponíveis', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Remover Jump', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Remover Power Uppercut', exact: true })).toBeDisabled();
+  await page.getByLabel('Manobra 1', { exact: true }).selectOption('jab');
+  await page.getByLabel('Manobra 2', { exact: true }).selectOption(move('Dragon Punch').id);
+  await page.getByRole('button', { name: 'Comprar combo · 1 PP' }).click();
+  await expect(page.getByRole('button', { name: 'Remover Dragon Punch', exact: true })).toBeDisabled();
+  await page.getByRole('button', { name: 'Remover combo', exact: true }).click();
+  await page.getByRole('button', { name: 'Remover Dragon Punch', exact: true }).click();
+  await page.getByRole('button', { name: 'Remover Jump', exact: true }).click();
+  await page.getByRole('button', { name: 'Remover Power Uppercut', exact: true }).click();
+  await expect(page.getByText('8 Pontos de Poder disponíveis', { exact: true })).toBeVisible();
+});
+
+test('reservas e dependências permanecem consistentes ao reparar um rascunho antigo', () => {
+  const fighter = fixture();
+  const jump = move('Jump').id;
+  const dragon = move('Dragon Punch').id;
+  expect(maneuverRemovalBlockers(fighter, jump)).toEqual(['Dragon Punch']);
+  expect(maneuverRemovalBlockers(fighter, dragon)).toEqual(['Combo Soco Jab → Dragon Punch']);
+  const oldDraft = { ...fighter, maneuvers: fighter.maneuvers.filter(id => id !== jump) };
+  expect(creation(oldDraft).powerLeft).toBe(1);
+  expect(creation(oldDraft).acquired).not.toContain(dragon);
+  expect(creation({ ...oldDraft, maneuvers: [...oldDraft.maneuvers, jump] }).issues).toEqual([]);
+});
+
+test('SF20 aceita Investigação 5 pela etapa de bônus e rejeita 5 na distribuição inicial', () => {
+  const fighter = fixture();
+  const draft = {
+    ...fighter,
+    skills: { ...fighter.skills, Arena: 1, Investigação: 3 },
+    bonus: { ...fighter.bonus, health: {}, skills: { Investigação: 2 }, chi: { chi: 2 } },
+  };
+  expect(creation(draft).issues).toEqual([]);
+  expect(advancement(draft).ratings.skills.Investigação).toBe(5);
+  expect(creation({ ...draft, skills: { ...draft.skills, Investigação: 5 } }).issues).toContain('Revise a distribuição inicial de Investigação.');
 });

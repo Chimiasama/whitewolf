@@ -8,6 +8,8 @@ import { Clan, Tribe, Auspice, GameType } from "../types";
 export function StartScreen({
   onStart,
   onStartV20,
+  onStartV2,
+  v2Characters,
   onStartM20,
   onStartSF20,
   onDeleteSF20,
@@ -27,6 +29,8 @@ export function StartScreen({
   onStartM20: (key?: string) => void;
   onDeleteM20: (key: string) => void;
   m20Characters: { key: string; name: string; complete: boolean }[];
+  onStartV2: (key?: string) => void;
+  v2Characters: { key: string; name: string; complete: boolean }[];
   onStartV20: (key?: string) => void;
   onDeleteV20: (key: string) => void;
   v20Characters: { key: string; name: string; complete: boolean }[];
@@ -44,7 +48,7 @@ export function StartScreen({
   draft: { name: string; gameType: GameType } | null;
 }) {
   const {t}=useI18n();
-  const [classic, setClassic] = useState<'v20' | 'm20' | 'sf20' | null>(null);
+  const [classic, setClassic] = useState<'v2' | 'v20' | 'm20' | 'sf20' | null>(null);
   const [options,setOptions]=useState<RandomCharacterOptions>({});
   const clans=fnGetClanDetails(t),tribes=fnGetTribeDetails(t),auspices=fnGetAuspiceDetails(t);
   const [template,setTemplate]=useState("");
@@ -133,6 +137,10 @@ export function StartScreen({
               <span className="block text-sm text-gray-300">Edição de 20º Aniversário</span>
             </label>}
             {mode === "player" && <label className="rounded border border-gray-600 p-4">
+              <input type="radio" name="game" checked={classic === "v2"} onChange={() => setClassic("v2")} /> Vampiro: A Máscara
+              <span className="block text-sm text-gray-300">2ª edição</span>
+            </label>}
+            {mode === "player" && <label className="rounded border border-gray-600 p-4">
               <input type="radio" name="game" checked={classic === "m20"} onChange={() => setClassic("m20")} /> Mago: A Ascensão — M20
               <span className="block text-sm text-gray-300">Edição de 20º Aniversário</span>
             </label>}
@@ -186,7 +194,7 @@ export function StartScreen({
           )}
           <button
             className="rounded-lg bg-red-800 hover:bg-red-700 px-5 py-3"
-            onClick={() => classic === "sf20" ? onStartSF20() : classic === "m20" ? onStartM20() : classic === "v20" ? onStartV20() : onStart(mode, game, role, scale, template, template ? {} : options)}
+            onClick={() => classic === "sf20" ? onStartSF20() : classic === "m20" ? onStartM20() : classic === "v2" ? onStartV2() : classic === "v20" ? onStartV20() : onStart(mode, game, role, scale, template, template ? {} : options)}
           >
             {mode === "player" ? "Começar criação" : "Gerar NPC"}
           </button>
@@ -197,6 +205,7 @@ export function StartScreen({
         {[
           { edition: 'SF20', characters: sf20Characters, open: onStartSF20, remove: onDeleteSF20 },
           { edition: 'M20', characters: m20Characters, open: onStartM20, remove: onDeleteM20 },
+          { edition: 'Vampiro · 2ª edição', characters: v2Characters, open: onStartV2, remove: onDeleteV20 },
           { edition: 'V20', characters: v20Characters, open: onStartV20, remove: onDeleteV20 },
         ].map(({ edition, characters, open, remove }) => characters.length > 0 && <ul key={edition} className="mb-4 grid gap-2 sm:grid-cols-2">
           {characters.map(character => <li key={character.key} className="flex items-center gap-2">

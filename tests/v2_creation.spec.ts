@@ -1,0 +1,109 @@
+import { expect, test } from '@playwright/test';
+import { rollSecondEdition } from '../lib/v20';
+
+test('cria e reabre um Tremere da segunda edição com Investigação 5 e ritual inicial', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('radio', { name: /Vampiro: A Máscara 2ª edição/ }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+  const step = (name: string) => page.getByRole('navigation', { name: 'Etapas 2ª edição' }).getByRole('button', { name, exact: true }).click();
+  const increase = (name: string) => page.getByRole('button', { name: `Aumentar ${name}`, exact: true });
+  const add = async (name: string, dots: number) => {
+    for (let i = 0; i < dots; i++) await increase(name).click();
+  };
+  const clan = page.getByLabel('Clã', { exact: true });
+  await expect(clan.getByRole('option')).toHaveCount(9);
+  await clan.selectOption('Caitiff');
+  await step('Vantagens');
+  await expect(increase('Taumaturgia')).toBeVisible();
+  await expect(increase('Rapidez')).toBeVisible();
+  await expect(increase('Necromancia')).toHaveCount(0);
+  await step('Conceito');
+  await clan.selectOption('Malkaviano');
+  await step('Vantagens');
+  await expect(increase('Dominação')).toBeVisible();
+  await expect(increase('Demência')).toHaveCount(0);
+  await step('Conceito');
+  await clan.selectOption('Tremere');
+  await page.getByLabel('Nome', { exact: true }).fill('Íris 2e');
+  await page.getByLabel('Conceito', { exact: true }).fill('Investigadora');
+  await page.getByLabel('Natureza', { exact: true }).fill('Sobrevivente');
+  await page.getByLabel('Comportamento', { exact: true }).fill('Rebelde');
+
+  await step('Atributos');
+  await page.getByLabel('Primário · 7 pontos').selectOption('Mentais');
+  await page.getByLabel('Secundário · 5 pontos').selectOption('Sociais');
+  await page.getByLabel('Terciário · 3 pontos').selectOption('Físicos');
+  for (const [name, dots] of [['Percepção', 4], ['Inteligência', 3], ['Carisma', 3], ['Aparência', 2], ['Força', 3]] as const) await add(name, dots);
+
+  await step('Habilidades');
+  await page.getByLabel('Primário · 13 pontos').selectOption('Conhecimentos');
+  await page.getByLabel('Secundário · 9 pontos').selectOption('Talentos');
+  await page.getByLabel('Terciário · 5 pontos').selectOption('Perícias');
+  await add('Investigação', 3);
+  await expect(increase('Investigação')).toBeDisabled();
+  for (const [name, dots] of [
+    ['Burocracia', 3], ['Linguística', 3], ['Direito', 3], ['Ocultismo', 1],
+    ['Briga', 3], ['Esquiva', 3], ['Interpretação', 3], ['Música', 3], ['Reparos', 2],
+  ] as const) await add(name, dots);
+
+  await step('Vantagens');
+  for (const [name, dots] of [['Taumaturgia', 3], ['Geração', 5], ['Consciência', 3], ['Autocontrole', 2], ['Coragem', 2]] as const) await add(name, dots);
+  await page.getByRole('button', { name: 'Consultar Taumaturgia', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('Manipulação + Sobrevivência');
+  await page.keyboard.press('Escape');
+
+  await step('Pontos de bônus');
+  const category = page.getByLabel('Comprar pontos');
+  await category.selectOption('Habilidades');
+  await add('Investigação', 2);
+  await expect(increase('Investigação')).toBeDisabled();
+  await category.selectOption('Força de Vontade');
+  await add('Força de Vontade', 1);
+  await expect(page.getByRole('status').filter({ hasText: 'Saldo de bônus' })).toContainText('9');
+  await category.selectOption('Humanidade');
+  await add('Humanidade', 2);
+  await expect(page.getByRole('status').filter({ hasText: 'Saldo de bônus' })).toContainText('7');
+  await category.selectOption('Disciplinas');
+  await add('Rapidez', 1);
+  await step('Revisão');
+  await expect(page.getByText('Trilha primária', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Finalizar ficha' })).toBeDisabled();
+  await page.getByLabel('Ritual inicial', { exact: true }).fill('Defesa do Refúgio Sagrado');
+  await page.getByRole('button', { name: 'Finalizar ficha' }).click();
+  await expect(page.getByRole('listitem').filter({ hasText: /^Investigação · 5$/ })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: /^Humanidade · 9$/ })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: /^Força de Vontade · 4$/ })).toBeVisible();
+  await expect(page.getByText(/Sangue inicial (10|[1-9]) \/ 15/)).toBeVisible();
+
+  await page.getByText('Evolução com XP · 0 disponíveis').click();
+  await page.getByLabel('XP recebido').fill('7');
+  await page.getByLabel('Origem do XP').fill('Primeira sessão');
+  await page.getByRole('button', { name: 'Registrar XP' }).click();
+  await page.getByLabel('Trilha', { exact: true }).selectOption('Movimento da Mente');
+  await page.getByRole('button', { name: 'Evoluir trilha' }).click();
+  await expect(page.getByText('Taumaturgia · Movimento da Mente 1 · -7 XP')).toBeVisible();
+
+  const pdf = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Salvar PDF 2ª edição' }).click();
+  expect((await pdf).suggestedFilename()).toMatch(/v2-ficha.*\.pdf$/);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Exportar ficha 2ª edição' }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/-v2\.json$/);
+  await page.getByRole('button', { name: 'Voltar à tela inicial' }).click();
+  await page.reload();
+  await page.getByRole('button', { name: /Abrir ficha Vampiro · 2ª edição.*Íris 2e/ }).click();
+  await expect(page.getByRole('heading', { name: 'Íris 2e' })).toBeVisible();
+  await page.getByRole('button', { name: 'Voltar à tela inicial' }).click();
+  await page.locator('input[accept=".json"]').setInputFiles((await file.path())!);
+  await expect(page.getByRole('heading', { name: 'Vampiro: A Máscara — 2ª edição' })).toBeVisible();
+});
+
+test('aplica falha crítica e novas rolagens de especialidade da segunda edição', () => {
+  expect(rollSecondEdition([6, 1, 1], 6, false, () => 2)).toEqual({ successes: 0, botch: true });
+  expect(rollSecondEdition([6, 1], 6, false, () => 2)).toEqual({ successes: 0, botch: false });
+  const rerolls = [10, 7];
+  expect(rollSecondEdition([10], 6, true, () => rerolls.shift()!)).toEqual({ successes: 3, botch: false });
+});

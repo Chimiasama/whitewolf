@@ -112,11 +112,13 @@ export async function exportCharacterPdf(c:Character,t:Translate){
 }
 
 export async function exportV20Pdf(character: V20Character) {
+ const edition = character.edition === 'v2' ? '2ª edição' : '20º Aniversário';
+ const title = `Vampiro: A Máscara — ${edition}`;
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
  doc.addFileToVFS('DejaVuSans.ttf', await font());
  doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
  doc.setFont('Reference');
- doc.setProperties({ title: `Ficha V20 - ${character.name}`, subject: 'Vampiro: A Máscara — 20º Aniversário' });
+ doc.setProperties({ title: `Ficha ${edition} - ${character.name}`, subject: title });
  let y = 20;
  function print(value: string, size = 10) {
   doc.setFontSize(size);
@@ -130,7 +132,7 @@ export async function exportV20Pdf(character: V20Character) {
  const { generation, bloodCapacity, bloodPerTurn } = generationRules(character);
  const maxWillpower = ratings['Força de Vontade']['Força de Vontade'];
  print(character.name, 19);
- print('Vampiro: A Máscara — 20º Aniversário');
+ print(title);
  print(`${character.customLineage.name || character.clan} · ${character.concept} · ${generation}ª geração`);
  print(`Natureza: ${character.nature} · Comportamento: ${character.demeanor}`);
  for (const [label, value] of [['Jogador', character.player], ['Crônica', character.chronicle], ['Senhor', character.sire], ['Seita', character.sect], ['Refúgio', character.haven]]) {
@@ -153,7 +155,7 @@ export async function exportV20Pdf(character: V20Character) {
  for (const item of character.flaws) print(`Defeito: ${item.name} (${item.cost})`);
  for (const [art, magic] of Object.entries(character.magic)) {
   if (!ratings.Disciplinas[art]) continue;
-  print(`${art} · Trilha primária: ${magic.path}`);
+  print(magic.path ? `${art} · Trilha primária: ${magic.path}` : art);
   if (magic.ritual) print(`Ritual inicial: ${magic.ritual}`);
   for (const [path, points] of Object.entries(paths[art] ?? {})) print(`${path}: ${points}`);
  }
@@ -165,7 +167,7 @@ export async function exportV20Pdf(character: V20Character) {
  y += 3;
  print(`Experiência · ${balance} disponíveis`, 13);
  for (const entry of history) print(`${entry.label} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`);
- return deliverPdf(doc.output('blob'), character.name, 'v20-ficha');
+ return deliverPdf(doc.output('blob'), character.name, `${character.edition}-ficha`);
 }
 
 
