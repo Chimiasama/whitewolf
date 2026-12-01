@@ -1,6 +1,6 @@
 import { chooseClassic, choiceOptions, choiceTrigger } from './classic-choice';
 import { expect, test } from '@playwright/test';
-import { rollSecondEdition } from '../lib/v20';
+import { bonusBalance, parseV20Character, rollSecondEdition } from '../lib/v20';
 import englishExcerpts from '../data/v2BookExcerpts';
 import portugueseExcerpts from '../data/v2PtBookExcerpts';
 
@@ -65,10 +65,10 @@ test('cria e reabre um Tremere da segunda edição com Investigação 5 e ritual
   await add('Investigação', 2);
   await expect(increase('Investigação')).toBeDisabled();
   await category.selectOption('Força de Vontade');
-  await add('Força de Vontade', 1);
+  await add('Força de Vontade', 2);
   await expect(page.getByRole('status').filter({ hasText: 'Saldo de bônus' })).toContainText('9');
   await category.selectOption('Humanidade');
-  await add('Humanidade', 2);
+  await add('Humanidade', 1);
   await expect(page.getByRole('status').filter({ hasText: 'Saldo de bônus' })).toContainText('7');
   await category.selectOption('Disciplinas');
   await add('Rapidez', 1);
@@ -78,8 +78,8 @@ test('cria e reabre um Tremere da segunda edição com Investigação 5 e ritual
   await chooseClassic(page, 'Ritual inicial', 'Defesa do Refúgio Sagrado');
   await page.getByRole('button', { name: 'Finalizar ficha' }).click();
   await expect(page.getByRole('listitem').filter({ hasText: /^Investigação · 5$/ })).toBeVisible();
-  await expect(page.getByRole('listitem').filter({ hasText: /^Humanidade · 9$/ })).toBeVisible();
-  await expect(page.getByRole('listitem').filter({ hasText: /^Força de Vontade · 4$/ })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: /^Humanidade · 8$/ })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: /^Força de Vontade · 5$/ })).toBeVisible();
   await expect(page.getByText(/Sangue inicial (10|[1-9]) \/ 15/)).toBeVisible();
 
   await page.getByText('Evolução com XP · 0 disponíveis').click();
@@ -89,6 +89,15 @@ test('cria e reabre um Tremere da segunda edição com Investigação 5 e ritual
   await page.getByLabel('Trilha', { exact: true }).selectOption('Movimento da Mente');
   await page.getByRole('button', { name: 'Evoluir trilha' }).click();
   await expect(page.getByText('Taumaturgia · Movimento da Mente 1 · -7 XP')).toBeVisible();
+
+  const saved = await page.evaluate(() => {
+    const key = Object.keys(localStorage).find(key => key.startsWith('whitewolf_v2_character_v1:'))!;
+    return JSON.parse(localStorage.getItem(key)!);
+  });
+  const legacy = { ...saved, bonus: { ...saved.bonus, Humanidade: { Humanidade: 2 }, 'Força de Vontade': { 'Força de Vontade': 1 } } };
+  expect(bonusBalance(saved)).toBe(0);
+  expect(bonusBalance(legacy)).toBe(-1);
+  expect(parseV20Character(legacy)).toMatchObject({ complete: true, bonus: legacy.bonus, xp: legacy.xp });
 
   const pdf = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Salvar PDF 2ª edição' }).click();

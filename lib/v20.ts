@@ -95,7 +95,7 @@ const v20Rules = { abilities, clans, coreClans, disciplines, backgrounds, bonusC
 const v2Rules = {
   abilities: v2Abilities, clans: v2Clans, coreClans: Object.keys(v2Clans), disciplines: v2Disciplines,
   backgrounds: backgrounds.filter(name => name !== 'Domínio'),
-  bonusCosts: { ...bonusCosts, Humanidade: 1, 'Força de Vontade': 2 },
+  bonusCosts,
   xpCosts: xpCosts.map(([name, cost]) => [
     name.replace(' de Necromancia ou Taumaturgia', ' de Taumaturgia').replace('Trilha secundária', 'Trilha').replace(' ou Trilha da Sabedoria', ''),
     cost,
@@ -103,7 +103,7 @@ const v2Rules = {
 };
 const v1Rules = {
   ...v2Rules,
-  bonusCosts: { ...v2Rules.bonusCosts, 'Força de Vontade': 1 },
+  bonusCosts: { ...bonusCosts, Humanidade: 1 },
   xpCosts: [
     ['Nova Habilidade', '3'], ['Nova Disciplina', '7'], ['Força de Vontade', 'Atual'],
     ['Virtude', 'Atual'], ['Habilidade', 'Atual × 2'], ['Disciplina de clã', 'Atual × 3'],
@@ -205,6 +205,8 @@ export function ratingTotal(character: V20Character, group: ReturnType<typeof bo
   return group.base(name) + ((group.ratings as Ratings)[name] ?? 0) + (character.bonus[group.category]?.[name] ?? 0);
 }
 
+const bonusBalanceIssue = 'Ajuste as compras até zerar o saldo de pontos de bônus.';
+
 export function creationIssues(character: V20Character) {
   const { abilities, clans } = vampireRules(character.edition);
   const issues: string[] = [];
@@ -230,7 +232,7 @@ export function creationIssues(character: V20Character) {
   if (sum(character.disciplines) !== disciplineBudget || Object.keys(character.disciplines).some(name => character.disciplines[name] && !allowedDisciplines.includes(name))) issues.push(`Distribua os ${disciplineBudget} pontos iniciais em Disciplinas permitidas.`);
   if (sum(character.backgrounds) !== backgroundBudget) issues.push(`Distribua ${backgroundBudget} pontos iniciais de Antecedentes.`);
   if (sum(character.virtues) !== 7) issues.push('Distribua os 7 pontos adicionais de Virtudes.');
-  if (bonusBalance(character) !== 0) issues.push('Ajuste as compras até zerar o saldo de pontos de bônus.');
+  if (bonusBalance(character) !== 0) issues.push(bonusBalanceIssue);
   if ([...character.qualities, ...character.flaws].some(trait => !trait.name.trim())) issues.push('Preencha o nome de cada Qualidade e Defeito.');
   for (const group of bonusGroups(character)) {
     for (const name of group.names) {
@@ -505,8 +507,17 @@ export function parseV20Character(input: unknown): V20Character {
     if (!magicArts.includes(art) || (raw.edition !== 'v20' && art !== 'Taumaturgia')) throw new Error('Arte ritual desconhecida.');
     return { art, name: string(ritual.name), level: integer(ritual.level, 1, 5) };
   });
-  if (raw.schemaVersion === 1 && character.complete && !character.xp.length && creationIssues(character).length) character.complete = false;
-  if (character.complete && creationIssues(character).length) throw new Error('A ficha finalizada contém pendências de criação.');
+  if (character.complete) {
+    let issues = creationIssues(character);
+    if (character.edition === 'v2') {
+      // Preserve completed sheets that balanced under the previously published prices.
+      const oldBalance = bonusBalance(character) + (character.bonus.Humanidade?.Humanidade ?? 0)
+        - (character.bonus['Força de Vontade']?.['Força de Vontade'] ?? 0);
+      if (oldBalance === 0) issues = issues.filter(issue => issue !== bonusBalanceIssue);
+    }
+    if (issues.length && raw.schemaVersion === 1 && !character.xp.length) character.complete = false;
+    else if (issues.length) throw new Error('A ficha finalizada contém pendências de criação.');
+  }
   if (character.complete || character.xp.length) evaluateXp(character);
   return character;
 }

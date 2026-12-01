@@ -53,5 +53,8 @@ export function v2Reference(name: string, locale: 'pt' | 'en' = 'pt'): Reference
   };
   const source = english ? 'Vampire: The Masquerade · Second Edition · docs/Vampire2ed, lines'
     : 'Vampiro: A Máscara · 2ª edição · docs/Vampiro2edPTBR, linhas';
-  return { title: name, text: excerpt.text, language, source: `${source} ${excerpt.lines}` };
+  const details = name === 'Pontos de bônus' ? [english
+    ? 'Costs used by the app: Humanity 2 freebie points per dot, Willpower 1 per dot.'
+    : 'Custos usados no aplicativo: Humanidade 2 pontos de bônus por ponto, Força de Vontade 1 por ponto.'] : undefined;
+  return { title: name, text: excerpt.text, language, details, source: `${source} ${excerpt.lines}` };
 }

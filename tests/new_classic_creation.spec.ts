@@ -13,7 +13,7 @@ test('Máscara 1ª edição usa custo próprio, arquétipos opcionais e exige as
   sheet.disciplines = { Taumaturgia: 3 };
   sheet.bonus = { 'Força de Vontade': { 'Força de Vontade': 1 } };
   expect(vampireRules('v1').bonusCosts['Força de Vontade']).toBe(1);
-  expect(vampireRules('v2').bonusCosts['Força de Vontade']).toBe(2);
+  expect(vampireRules('v2').bonusCosts).toMatchObject({ Humanidade: 2, 'Força de Vontade': 1 });
   expect(bonusBalance(sheet)).toBe(14);
   expect(masqueradeIssues(sheet)).not.toContain('Preencha nome, conceito e clã.');
   expect(masqueradeIssues(sheet)).toContain('Escolha uma Forma de Taumaturgia distinta para cada graduação a partir da segunda.');
