@@ -4,13 +4,15 @@ import re
 import unicodedata
 from pathlib import Path
 
+from book_reference_layout import BookLayout
+
 root = Path(__file__).resolve().parents[1]
 lines = (root / "docs/Street Fighter RPG 20 Anos").read_text().splitlines()
 entries = {}
-footer = re.compile(r"\s*(?:\d+|(?:\d+\s+)?Capítulo \d+:.*|Street Fighter[: ].*\d+)\s*", re.I)
+layout = BookLayout(lines, 'sf20')
 
 def add(name, first, end):
-    text = "\n".join(line for line in lines[first - 1:end - 1] if not footer.fullmatch(line)).strip()
+    text = layout.format(first, end, lines[first - 1].strip())
     if text:
         entries[name] = [text, f"linhas {first}–{end - 1}"]
 

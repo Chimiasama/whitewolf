@@ -23,6 +23,9 @@ test('SF20 consulta Shoryuken e estilo sem comprar ou trocar a seleção', async
   await expect(dialog).toContainText('Shoryuken');
   await expect(dialog).toContainText('Gouken é o único mestre vivo');
   await expect(dialog).toContainText('que está disparando os projéteis.');
+  const system = dialog.locator('p').filter({ hasText: /^Sistema:/ });
+  expect(await system.textContent()).not.toContain('\n');
+  await expect(dialog.locator('p').filter({ hasText: /^Dano:/ })).toHaveText('Dano: +6');
   await expect(dialog).toContainText('Pré-requisitos');
   await expect(dialog).toContainText('Street Fighter RPG — 20 Anos · p. 78');
   await page.keyboard.press('Escape');

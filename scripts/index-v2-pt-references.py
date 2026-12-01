@@ -1,25 +1,22 @@
 """Extract the Portuguese Vampire second-edition passages used by the sheet."""
 import json
-import re
 from pathlib import Path
+
+from book_reference_layout import BookLayout
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs/Vampiro2edPTBR"
 # splitlines() treats U+0085 in the PDF transcription as a line break.
 LINES = SOURCE.read_text(encoding="utf-8").split("\n")
 entries = {}
-PUNCTUATION = str.maketrans({"\x91": "‘", "\x92": "’", "\x93": "“", "\x94": "”", "\x95": "•", "\x96": "–", "\x97": "—", "\x85": "…"})
-FOOTER = re.compile(r"\s*(?:Capítulo (?:Sete: Características|Oito: Sistemas)|(?:\d+\s+)?b\s+(?:VAMPIRO: A Máscara|\d+))\s*", re.I)
-
+layout = BookLayout(LINES, 'v2-pt')
 
 def add(name, *ranges):
     if name in entries:
         raise ValueError(f"Duplicate entry: {name}")
     passages = []
     for start, stop in ranges:
-        passage = "\n".join(
-            line for line in LINES[start - 1:stop - 1] if not FOOTER.fullmatch(line)
-        ).strip().translate(PUNCTUATION)
+        passage = layout.format(start, stop, name)
         if not passage:
             raise ValueError(f"Empty entry: {name}")
         passages.append(passage)
@@ -68,7 +65,9 @@ group(10868, [
 ])
 # The PDF paste places the introduction between two columns of Animalism powers.
 add("Disciplinas", (10874, 10875), (10928, 10961))
-add("Animalismo", (10961, 10982), (10875, 10928), (10983, 11131))
+animalism_ranges = [(10961, 10982), (10875, 10928), (10983, 11131)]
+add("Animalismo", *animalism_ranges)
+entries["Animalismo"]["text"] = layout.format_ranges(animalism_ranges, "Animalismo")
 group(12255, [
     ("Auspícios", 11131), ("Rapidez", 11361), ("Dominação", 11377), ("Fortitude", 11556),
     ("Ofuscação", 11574), ("Potência", 11704), ("Presença", 11718), ("Metamorfose", 11900),

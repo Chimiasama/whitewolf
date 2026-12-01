@@ -11,7 +11,14 @@ export function ReferenceButton({ title, open }: { title: string; open: () => vo
 
 export function ReferenceDialog({ entry, onClose }: { entry: ReferenceEntry; onClose: () => void }) {
   return <InfoModal title={entry.title} onClose={onClose} showBookSources={false}>
-    <p lang={entry.language} className="whitespace-pre-line leading-relaxed">{entry.text}</p>
+    <div lang={entry.language} className="space-y-3 leading-relaxed">
+      {entry.text.split(/\n{2,}/).map((paragraph, index) => (
+        <React.Fragment key={index}>
+          {index > 0 && '\n\n'}
+          <p className="whitespace-pre-wrap break-words">{paragraph}</p>
+        </React.Fragment>
+      ))}
+    </div>
     {entry.details?.length > 0 && <ul className="mt-4 space-y-1 text-sm text-gray-300">
       {entry.details.map(item => <li key={item}>{item}</li>)}
     </ul>}

@@ -3,21 +3,22 @@ import json
 import re
 from pathlib import Path
 
+from book_reference_layout import BookLayout
+
 ROOT = Path(__file__).resolve().parents[1]
 LINES = (ROOT / "docs/Vampire2ed").read_text(encoding="utf-8").splitlines()
 entries = {}
+layout = BookLayout(LINES, 'v2-en')
 
 
-def extract(first, end):
-    text = "\n".join(LINES[first - 1:end - 1]).strip()
-    # Exclude repeating PDF footers. Keep the spelling and line breaks of the transcription.
-    return re.sub(r"(?m)^Vampire The Masquerade 2nd edition[ \t]*\n\d+[ \t]*(?:\n|$)", "", text).strip()
+def extract(first, end, title=''):
+    return layout.format(first, end, title)
 
 
 def add(name, first, end):
     if name in entries:
         raise ValueError(f"Duplicate entry: {name}")
-    entries[name] = {"text": extract(first, end), "lines": f"{first}–{end - 1}"}
+    entries[name] = {"text": extract(first, end, name), "lines": f"{first}–{end - 1}"}
 
 
 def group(first, end, names):

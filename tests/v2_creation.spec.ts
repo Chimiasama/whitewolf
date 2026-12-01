@@ -120,7 +120,12 @@ test('consulta os trechos da segunda edição no idioma do app sem mudar a ficha
   await clan.selectOption('Brujah');
   await page.getByRole('button', { name: 'Consultar Brujah', exact: true }).click();
   const dialog = page.getByRole('dialog');
-  await expect(dialog.locator('[lang="pt-BR"]')).toHaveText(portugueseExcerpts.Brujah.text);
+  const description = dialog.locator('[lang="pt-BR"]');
+  await expect(description).toHaveText(portugueseExcerpts.Brujah.text);
+  const refuge = description.locator('p').filter({ hasText: /^Refúgio:/ });
+  await expect(refuge).toContainText('freqüentemente expulsando os infelizes');
+  await expect(refuge).not.toContainText('127');
+  expect(await refuge.textContent()).not.toContain('\n');
   await expect(dialog.locator('[lang="en"]')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(clan).toHaveValue('Brujah');
@@ -146,6 +151,12 @@ test('todos os verbetes da edição em inglês têm o correspondente do livro em
   expect(Object.keys(portugueseExcerpts).sort()).toEqual(Object.keys(englishExcerpts).sort());
   const text = portugueseExcerpts.Animalismo.text;
   expect(text.indexOf('O clã Gangrel')).toBeLessThan(text.indexOf('• Sussurros'));
-  expect(text).toContain('você não pode convocar\n\nanimais de espécies diferentes');
+  expect(text).toContain('você não pode convocar animais de espécies diferentes');
   expect(text).toContain('Expulsando a Besta');
+});
+
+test('mantém as linhas da tabela de gerações e os hífens das palavras compostas', () => {
+  expect(portugueseExcerpts['Geração · Tabela'].text).toContain('Quarta 9 50 10\nQuinta 8 40 8');
+  expect(portugueseExcerpts.Brujah.text).toContain('submetendo-as à Dominação');
+  expect(portugueseExcerpts.Brujah.text).toContain('São os vampiros mais incontroláveis da Família.');
 });

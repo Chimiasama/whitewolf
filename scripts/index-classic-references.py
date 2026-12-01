@@ -3,18 +3,18 @@ import json
 import re
 from pathlib import Path
 
+from book_reference_layout import BookLayout
+
 ROOT = Path(__file__).resolve().parents[1]
 contents = {edition: (ROOT / 'docs' / file).read_text().splitlines() for edition, file in
             {'v20': 'Vampiro20AnosPTBR', 'm20': 'Mago20AnosPTBR'}.items()}
 references = {edition: {} for edition in contents}
 
-def excerpt(lines):
-    return "\n".join(line.rstrip() for line in lines
-                     if not re.fullmatch(r"\s*(?:\d+|\d*\s*CAPÍTULO [^:]+:.*|\d*\s*VAMPIRO: A MÁSCARA.*|\d+\s+Capítulo [^:]+:.*)\s*", line)).strip()
+layouts = {edition: BookLayout(lines, edition) for edition, lines in contents.items()}
 
 def record(edition, key, start, stop, chapter, *additional_ranges):
     ranges = [(start, stop), *additional_ranges]
-    text = "\n\n".join(excerpt(contents[edition][first - 1:last - 1]) for first, last in ranges)
+    text = "\n\n".join(layouts[edition].format(first, last, key) for first, last in ranges)
     if text:
         source = ", ".join(f"{first}–{last - 1}" for first, last in ranges)
         references[edition][key] = [text, f"{chapter} · linhas {source}"]
