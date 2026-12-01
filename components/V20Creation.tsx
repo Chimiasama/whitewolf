@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ClassicChoice } from './ClassicChoice';
 import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { v20Reference } from '../data/v20References';
@@ -138,31 +139,24 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
       <h2 className="classic-section-title">{character.complete ? character.name : steps[step]}</h2>
       {!character.complete && step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
-          {([['name', 'Nome'], ['concept', 'Conceito'], ['nature', 'Natureza'], ['demeanor', 'Comportamento']] as const).map(([key, label]) =>
-            <div key={key}><label>{label}<input list={key === "nature" || key === "demeanor" ? "v20-archetypes" : undefined} className={field} value={character[key]} onChange={event => update({ [key]: event.target.value })} /></label>
-              {(key === 'nature' || key === 'demeanor') && <div className="mt-1 flex items-center gap-2">{help(label)}{character[key].trim() && help(character[key].trim())}</div>}
-            </div>)}
-          <label>Clã<select aria-label="Clã" className={field} value={character.clan} onChange={event => {
-            const clan = event.target.value;
+          {([['name', 'Nome'], ['concept', 'Conceito']] as const).map(([key, label]) =>
+            <label key={key}>{label}<input className={field} value={character[key]} onChange={event => update({ [key]: event.target.value })} /></label>)}
+          {([['nature', 'Natureza'], ['demeanor', 'Comportamento']] as const).map(([key, label]) =>
+            <ClassicChoice key={key} label={label} fieldReference={label} value={character[key]} options={archetypes}
+              onChange={value => update({ [key]: value })} help={help} custom />)}
+          <ClassicChoice label="Clã" value={character.clan} options={[
+            { value: '', label: 'Escolha o clã' },
+            ...Object.keys(clans).map(name => ({ value: name, label: name, group: coreClans.includes(name) ? 'Clãs principais' : 'Linhagens e variantes' })),
+          ]} onChange={clan => {
+            if (clan === character.clan) return;
             update({ clan, disciplines: {}, customLineage: { name: "", disciplines: [] }, weakness: '', attributes: { ...character.attributes, 'Aparência': ['Nosferatu', 'Samedi'].includes(clan) ? 0 : character.attributes['Aparência'] ?? 0 } });
-          }}>
-            <option value="">Escolha o clã</option>
-            <optgroup label="Clãs principais">
-              {coreClans.map(name => <option key={name}>{name}</option>)}
-            </optgroup>
-            {!secondEdition && <optgroup label="Linhagens e variantes">
-              {Object.keys(clans).filter(name => !coreClans.includes(name)).map(name => <option key={name}>{name}</option>)}
-            </optgroup>}
-          </select></label>
-          {character.clan && <div className="flex items-center gap-2">{help(character.clan)}<span>Consultar {character.clan}</span></div>}
-          {character.clan && <label>{({ Ventrue: 'Restrição alimentar', Malkaviano: 'Perturbação permanente', Ravnos: 'Vício', Tzimisce: 'Terra natal' } as Record<string, string>)[character.clan] ?? 'Notas da fraqueza do clã'}<input list={secondEdition && character.clan === "Malkaviano" ? "v2-derangements" : undefined} className={field} value={character.weakness} onChange={event => update({ weakness: event.target.value })} /></label>}
-          {secondEdition && character.clan === 'Malkaviano' && <>
-            <datalist id="v2-derangements">{v2Derangements.map(name => <option key={name} value={name} />)}</datalist>
-            <div className="flex items-center gap-2">
-              {help("Perturbações")}
-              {v2Derangements.includes(character.weakness) && help(character.weakness)}
-            </div>
-          </>}
+          }} help={help} />
+          {secondEdition && character.clan === 'Malkaviano'
+            ? <ClassicChoice label="Perturbação permanente" fieldReference="Perturbações" value={character.weakness}
+              options={v2Derangements} onChange={weakness => update({ weakness })} help={help} custom />
+            : character.clan && <label>{({ Ventrue: 'Restrição alimentar', Malkaviano: 'Perturbação permanente', Ravnos: 'Vício', Tzimisce: 'Terra natal' } as Record<string, string>)[character.clan] ?? 'Notas da fraqueza do clã'}
+              <input className={field} value={character.weakness} onChange={event => update({ weakness: event.target.value })} />
+            </label>}
         </div>
         <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Dados da ficha</summary>
@@ -172,24 +166,16 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             </label>)}
           </div>
         </details>
-        <details><summary>{secondEdition ? "Consultar clãs" : "Consultar clãs e linhagens"}</summary>
-          <ul className="grid gap-1 sm:grid-cols-2">{Object.keys(clans).map(name => <li key={name} className="flex items-center gap-2">{help(name)}{name}</li>)}</ul>
-        </details>
-        <details><summary>Consultar arquétipos</summary>
-          <ul className="grid gap-1 sm:grid-cols-2">{archetypes.map(name => <li key={name} className="flex items-center gap-2">{help(name)}{name}</li>)}</ul>
-        </details>
-        <datalist id="v20-archetypes">{archetypes.map(name => <option key={name} value={name} />)}</datalist>
         {!secondEdition && v20Weaknesses[character.clan] && <p>{v20Weaknesses[character.clan]}</p>}
         {!secondEdition && <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Opções de crônica</summary>
-          <label className="block">Moralidade<input className={field} list="v20-moral-paths" placeholder="Humanidade" value={character.morality} onChange={event => {
-            const morality = event.target.value;
-            const patch: Partial<V20Character> = { morality, bonus: { ...character.bonus, Humanidade: {} } };
-            if (!morality && (character.conviction || character.instinct)) Object.assign(patch, { conviction: false, instinct: false, virtues: {}, bonus: { ...patch.bonus, Virtudes: {} } });
-            update(patch);
-          }} /></label>
-          {help(character.morality || "Trilha da Sabedoria")}
-          <datalist id="v20-moral-paths">{moralPaths.map(name => <option key={name} value={name} />)}</datalist>
+          <ClassicChoice label="Moralidade" fieldReference="Trilha da Sabedoria" placeholder="Humanidade"
+            value={character.morality} options={[{ value: '', label: 'Humanidade' }, ...moralPaths]} onChange={morality => {
+              if (morality === character.morality) return;
+              const patch: Partial<V20Character> = { morality, bonus: { ...character.bonus, Humanidade: {} } };
+              if (!morality && (character.conviction || character.instinct)) Object.assign(patch, { conviction: false, instinct: false, virtues: {}, bonus: { ...patch.bonus, Virtudes: {} } });
+              update(patch);
+            }} help={help} custom />
           {character.morality && <fieldset className="flex flex-wrap gap-3">
             <legend>Virtudes exigidas pela Trilha</legend>
             <label><input type="checkbox" checked={character.conviction} onChange={event => update({ conviction: event.target.checked, virtues: {}, bonus: { ...character.bonus, Virtudes: {}, Humanidade: {} } })} /> Convicção</label>
@@ -201,16 +187,15 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             ...(Boolean(character.customLineage.name.trim()) !== Boolean(event.target.value.trim()) ? { disciplines: {} } : {}),
           })} /></label>
           {character.customLineage.name.trim() && <div className="grid gap-2 sm:grid-cols-3">
-            {[0, 1, 2].map(index => <label key={index}>Disciplina da linhagem {index + 1}
-              <select aria-label={`Disciplina da linhagem ${index + 1}`} className={field} value={character.customLineage.disciplines[index] ?? ''} disabled={index > character.customLineage.disciplines.length} onChange={event => {
+            {[0, 1, 2].map(index => <ClassicChoice key={index} label={`Disciplina da linhagem ${index + 1}`}
+              value={character.customLineage.disciplines[index] ?? ''} disabled={index > character.customLineage.disciplines.length}
+              options={[{ value: '', label: 'Escolha' }, ...disciplines.filter(name => !character.customLineage.disciplines.slice(0, index).includes(name))]}
+              onChange={name => {
+                if (name === (character.customLineage.disciplines[index] ?? '')) return;
                 const selected = character.customLineage.disciplines.slice(0, index);
-                if (event.target.value) selected.push(event.target.value);
+                if (name) selected.push(name);
                 update({ customLineage: { ...character.customLineage, disciplines: selected }, disciplines: {} });
-              }}>
-                <option value="">Escolha</option>
-                {disciplines.filter(name => !character.customLineage.disciplines.slice(0, index).includes(name)).map(name => <option key={name}>{name}</option>)}
-              </select>
-            </label>)}
+              }} help={help} />)}
           </div>}
         </details>}
       </>}
@@ -246,18 +231,17 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             setTraitName(''); setCatalogTrait(''); setTraitCost(1);
           }}>
             <label>Tipo<select aria-label="Tipo" className={field} value={traitType} onChange={event => { setTraitType(event.target.value as typeof traitType); setCatalogTrait(''); setTraitName(''); setTraitCost(1); }}><option value="qualities">Qualidade</option><option value="flaws">Defeito</option></select></label>
-            <label>Catálogo V20<select aria-label="Catálogo V20" className={field} value={catalogTrait} onChange={event => {
-              const selected = catalog.find(([name]) => name === event.target.value);
-              setCatalogTrait(event.target.value);
+            <ClassicChoice label="Catálogo V20" value={catalogTrait} options={[
+              { value: '', label: 'Entrada personalizada' },
+              ...catalog.map(([name, ...costs]) => ({ value: name, label: `${name} · ${costs.join('/')}` })),
+            ]} onChange={value => {
+              const selected = catalog.find(([name]) => name === value);
+              setCatalogTrait(value);
               setTraitName(selected?.[0] ?? '');
               setTraitCost(selected?.[1] ?? 1);
-            }}>
-              <option value="">Entrada personalizada</option>
-              {catalog.map(([name, ...costs]) => <option key={name} value={name}>{name} · {costs.join('/')}</option>)}
-            </select></label>
+            }} help={help} />
             <label>Nome<input className={field} readOnly={Boolean(catalogTrait)} value={traitName} onChange={event => setTraitName(event.target.value)} required /></label>
             <label>Pontos<select aria-label="Pontos" className={field} value={traitCost} onChange={event => setTraitCost(Number(event.target.value))}>{costChoices.map(value => <option key={value}>{value}</option>)}</select></label>
-            {currentTrait && help(currentTrait[0])}
             <button className={button} disabled={traitType === 'flaws' ? flawCredit(character) + traitCost > 7 : balance < traitCost}>Adicionar</button>
           </form>
           {(['qualities', 'flaws'] as const).flatMap(key => character[key].map((trait, index) =>
@@ -266,12 +250,10 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
               <button type="button" className={button} onClick={() => update({ [key]: character[key].filter((_, i) => i !== index) })}>Remover {trait.name}</button>
             </div>))}
         </details>}
-        {hasQuality(character, 'Disciplina Adicional') && <label className="block">Disciplina Adicional
-          <select aria-label="Disciplina Adicional" className={field} value={character.extraDiscipline} onChange={event => update({ extraDiscipline: event.target.value })}>
-            <option value="">Escolha</option>
-            {disciplines.filter(name => !clanDisciplines({ ...character, extraDiscipline: '' }).includes(name)).map(name => <option key={name}>{name}</option>)}
-          </select>
-        </label>}
+        {hasQuality(character, 'Disciplina Adicional') && <ClassicChoice label="Disciplina Adicional"
+          value={character.extraDiscipline} options={[{ value: '', label: 'Escolha' },
+            ...disciplines.filter(name => !clanDisciplines({ ...character, extraDiscipline: '' }).includes(name))]}
+          onChange={extraDiscipline => update({ extraDiscipline })} help={help} />}
         <label className="block">Comprar pontos<select aria-label="Comprar pontos" className={field} value={bonusCategory} onChange={event => setBonusCategory(event.target.value as typeof bonusCategory)}>
           {Object.entries(bonusCosts).map(([category, cost]) => <option key={category} value={category}>{category === 'Humanidade' && character.morality ? character.morality : category} · {cost} por ponto</option>)}
         </select></label>
@@ -315,13 +297,13 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {selectedDisciplines.filter(name => magicArts.includes(name)).map(name => {
           const magic = character.magic[name] ?? { path: '', ritual: '' };
           return <fieldset key={name} className="grid gap-3 sm:grid-cols-2">
-            <legend>{name} {help(name)} {!secondEdition && help("Trilha primária")} {help("Ritual inicial")}</legend>
-            {!secondEdition && <label>Trilha primária<input list={`v20-paths-${name}`} className={field} readOnly={character.complete} value={magic.path} onChange={event => update({ magic: { ...character.magic, [name]: { ...magic, path: event.target.value } } })} /></label>}
-            <label>Ritual inicial<input list={`v20-rituals-${name}`} className={field} readOnly={character.complete} value={magic.ritual} onChange={event => update({ magic: { ...character.magic, [name]: { ...magic, ritual: event.target.value } } })} /></label>
-            {!secondEdition && <datalist id={`v20-paths-${name}`}>{primaryPaths[name].map(path => <option key={path} value={path} />)}</datalist>}
-            {magic.ritual && help(magic.ritual)}
-            {!secondEdition && magic.path && help(magic.path)}
-            <datalist id={`v20-rituals-${name}`}>{(secondEdition ? v2FirstRituals : firstRituals[name]).map(ritual => <option key={ritual} value={ritual} />)}</datalist>
+            <legend>{name} {help(name)}</legend>
+            {!secondEdition && <ClassicChoice label="Trilha primária" fieldReference="Trilha primária"
+              value={magic.path} options={primaryPaths[name]} onChange={path => update({ magic: { ...character.magic, [name]: { ...magic, path } } })}
+              help={help} custom disabled={character.complete} />}
+            <ClassicChoice label="Ritual inicial" fieldReference="Ritual inicial" value={magic.ritual}
+              options={secondEdition ? v2FirstRituals : firstRituals[name]} onChange={ritual => update({ magic: { ...character.magic, [name]: { ...magic, ritual } } })}
+              help={help} custom disabled={character.complete} />
           </fieldset>;
         })}
         {character.complete && <V20Play character={character} update={update} help={help} />}

@@ -1,3 +1,4 @@
+import { chooseClassic, choiceOptions, choiceTrigger } from './classic-choice';
 import { expect, test } from '@playwright/test';
 import { advancement, balance, eligibleAffinity, issues, newMage, parseMage, sphereSpent, total } from '../lib/m20';
 
@@ -50,11 +51,11 @@ test('abre M20 na tela inicial, restringe a afinidade e retoma no celular', asyn
   await page.getByRole('radio', { name: /Mago: A Ascensão — M20/ }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await page.getByLabel('Nome', { exact: true }).fill('Nina M20');
-  await page.getByLabel('Afiliação', { exact: true }).selectOption('Tradições');
-  await page.getByLabel('Grupo', { exact: true }).selectOption('Ordem de Hermes');
-  const affinity = page.getByLabel('Esfera de Afinidade', { exact: true });
-  await expect(affinity.locator('option')).toHaveText(['Escolha', 'Forças']);
-  await affinity.selectOption('Forças');
+  await chooseClassic(page, 'Afiliação', 'Tradições');
+  await chooseClassic(page, 'Grupo', 'Ordem de Hermes');
+  await choiceTrigger(page, 'Esfera de Afinidade').click();
+  await expect(choiceOptions(page, 'Esfera de Afinidade').locator('li')).toHaveCount(1);
+  await chooseClassic(page, 'Esfera de Afinidade', 'Forças');
   await page.getByRole('navigation', { name: 'Etapas M20' }).getByRole('button', { name: 'Esferas e Arete' }).click();
   await expect(page.getByRole('status', { name: 'Forças', exact: true })).toHaveText('1');
   await expect(page.getByRole('button', { name: 'Aumentar Forças' })).toBeDisabled();

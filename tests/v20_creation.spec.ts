@@ -1,3 +1,4 @@
+import { chooseClassic } from './classic-choice';
 import { expect, test } from '@playwright/test';
 
 test('cria, salva e reabre um neófito V20 com prioridades e bônus próprios', async ({ page }) => {
@@ -7,9 +8,9 @@ test('cria, salva e reabre um neófito V20 com prioridades e bônus próprios', 
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await page.getByLabel('Nome', { exact: true }).fill('Alice V20');
   await page.getByLabel('Conceito', { exact: true }).fill('Investigadora');
-  await page.getByLabel('Natureza', { exact: true }).fill('Sobrevivente');
-  await page.getByLabel('Comportamento', { exact: true }).fill('Rebelde');
-  await page.getByLabel('Clã', { exact: true }).selectOption('Brujah');
+  await chooseClassic(page, 'Natureza', 'Sobrevivente');
+  await chooseClassic(page, 'Comportamento', 'Rebelde');
+  await chooseClassic(page, 'Clã', 'Brujah');
   const step = (name: string) => page.getByRole('navigation', { name: 'Etapas V20' }).getByRole('button', { name, exact: true }).click();
   const add = async (name: string, dots: number) => {
     for (let i = 0; i < dots; i++) await page.getByRole('button', { name: `Aumentar ${name}`, exact: true }).click();
@@ -120,7 +121,7 @@ test('no celular, preserva a etapa e aplica a fraqueza e a opção de crônica V
   await page.getByRole('radio', { name: /Vampiro: A Máscara — V20/ }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await page.getByLabel('Nome', { exact: true }).fill('Nina V20');
-  await page.getByLabel('Clã', { exact: true }).selectOption('Nosferatu');
+  await chooseClassic(page, 'Clã', 'Nosferatu');
   await page.getByText('Opções de crônica', { exact: true }).click();
   await page.getByLabel('4 Disciplinas e 0 Antecedentes iniciais').check();
   const step = (name: string) => page.getByRole('navigation', { name: 'Etapas V20' }).getByRole('button', { name, exact: true }).click();

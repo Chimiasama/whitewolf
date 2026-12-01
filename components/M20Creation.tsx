@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ClassicChoice } from './ClassicChoice';
 import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { m20Reference } from '../data/m20References';
@@ -137,35 +138,25 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
       <h2 className="classic-section-title">{mage.complete ? mage.name : steps[mage.step]}</h2>
       {!mage.complete && mage.step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
-          {identity.map(([key, label]) => <div key={key}><label>{label}<input list={key === "nature" || key === "demeanor" ? "m20-archetypes" : undefined} className={field} maxLength={4000} value={mage[key]} onChange={event => update({ [key]: event.target.value })} /></label>
-            {(key === 'nature' || key === 'demeanor') && <div className="mt-1 flex items-center gap-2">{help(label)}{mage[key].trim() && help(mage[key].trim())}</div>}
-          </div>)}
-          <label>Essência<select className={field} aria-label="Essência" value={mage.essence} onChange={event => update({ essence: event.target.value })}>
-            <option value="">Escolha</option>{essences.map(name => <option key={name}>{name}</option>)}
-          </select></label>
-          <label>Afiliação<select className={field} aria-label="Afiliação" value={mage.faction} onChange={event => {
-            const faction = event.target.value;
+          {identity.map(([key, label]) => key === 'nature' || key === 'demeanor'
+            ? <ClassicChoice key={key} label={label} fieldReference={label} value={mage[key]} options={mageArchetypes}
+              onChange={value => update({ [key]: value })} help={help} custom />
+            : <label key={key}>{label}<input className={field} maxLength={4000} value={mage[key]} onChange={event => update({ [key]: event.target.value })} /></label>)}
+          <ClassicChoice label="Essência" value={mage.essence} options={essences} onChange={essence => update({ essence })} help={help} />
+          <ClassicChoice label="Afiliação" value={mage.faction} options={Object.keys(affiliations)} onChange={faction => {
+            if (faction === mage.faction) return;
             const next = { ...mage, faction, group: '', affinity: '', alternatives: [], spheres: {} };
             const filter = (values: Record<string, number> = {}) => Object.fromEntries(Object.entries(values).filter(([name]) => backgroundAllowed(next, name)));
             update({ faction, group: '', affinity: '', alternatives: [], spheres: {}, backgrounds: filter(mage.backgrounds), bonus: { ...mage.bonus, backgrounds: filter(mage.bonus.backgrounds) } });
-          }}>
-            <option value="">Escolha</option>{Object.keys(affiliations).map(name => <option key={name}>{name}</option>)}
-          </select></label>
-          <label>Grupo<select className={field} aria-label="Grupo" value={mage.group} disabled={!mage.faction} onChange={event => {
-            const group = event.target.value;
+          }} help={help} />
+          <ClassicChoice label="Grupo" value={mage.group} disabled={!mage.faction} options={Object.keys(affiliations[mage.faction] ?? {})} onChange={group => {
+            if (group === mage.group) return;
             update({ group, affinity: '', alternatives: mage.alternatives.filter(sphere => canUseVariant({ ...mage, group }, sphere)) });
-          }}>
-            <option value="">Escolha</option>{Object.keys(affiliations[mage.faction] ?? {}).map(name => <option key={name}>{name}</option>)}
-          </select></label>
-          <label>Esfera de Afinidade<select className={field} aria-label="Esfera de Afinidade" disabled={!mage.group} value={mage.affinity} onChange={event => update({ affinity: event.target.value })}>
-            <option value="">Escolha</option>{eligibleAffinity(mage).map(name => <option value={name} key={name}>{sphereLabel(mage, name)}</option>)}
-          </select></label>
+          }} help={help} />
+          <ClassicChoice label="Esfera de Afinidade" fieldReference="Esfera de Afinidade" value={mage.affinity} disabled={!mage.group}
+            options={eligibleAffinity(mage).map(value => ({ value, label: sphereLabel(mage, value), reference: sphereLabel(mage, value) }))}
+            onChange={affinity => update({ affinity })} help={help} />
         </div>
-        <div className="flex flex-wrap gap-3">{[mage.essence, mage.faction, mage.group, 'Esfera de Afinidade', mage.affinity && sphereLabel(mage, mage.affinity)].filter(Boolean).map((name, index) => <span key={index} className="flex items-center gap-1">{help(name)}{name}</span>)}</div>
-        <details><summary>Consultar arquétipos</summary><ul className="grid gap-1 sm:grid-cols-2">
-          {mageArchetypes.map(name => <li key={name} className="flex items-center gap-2">{help(name)}{name}</li>)}
-        </ul></details>
-        <datalist id="m20-archetypes">{mageArchetypes.map(name => <option key={name} value={name} />)}</datalist>
         <label className="block">História, Avatar e motivação<textarea className={field} maxLength={4000} value={mage.notes} onChange={event => update({ notes: event.target.value })} /></label>
       </>}
       {!mage.complete && mage.step === 1 && priorities('attributes')}
@@ -197,9 +188,10 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
         <div className="grid gap-x-4 sm:grid-cols-2">
           {spheres.map(name => baseRow('spheres', name, mage.affinity ? 6 - sphereSpent(mage) : 0, limit(mage, 'spheres')))}
         </div>
-        {spheres.filter(name => canUseVariant(mage, name)).map(name => <label className="block" key={name}>
-          <input type="checkbox" checked={mage.alternatives.includes(name)} onChange={event => update({ alternatives: event.target.checked ? [...mage.alternatives, name] : mage.alternatives.filter(item => item !== name) })} /> Usar a versão alternativa de {name}
-        </label>)}
+        {spheres.filter(name => canUseVariant(mage, name)).map(name => <div className="flex items-center gap-2" key={name}>
+          <label><input type="checkbox" checked={mage.alternatives.includes(name)} onChange={event => update({ alternatives: event.target.checked ? [...mage.alternatives, name] : mage.alternatives.filter(item => item !== name) })} /> Usar a versão alternativa de {name}</label>
+          {help(sphereLabel({ ...mage, alternatives: [name] }, name))}
+        </div>)}
       </>}
       {!mage.complete && mage.step === 5 && <>
         <p role="status">Saldo de bônus · {remainingBonus} {help("Pontos de bônus")}</p>
@@ -214,15 +206,10 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
             setTraitCost(1);
           }}>
             <label>Tipo<select aria-label="Tipo" className={field} value={traitType} onChange={event => { setTraitType(event.target.value as typeof traitType); setTraitName(''); setCatalogTrait(''); setTraitCost(1); }}><option value="merits">Qualidade</option><option value="flaws">Defeito</option></select></label>
-            <label>Catálogo M20<select aria-label="Catálogo M20" className={field} value={catalogTrait} onChange={event => {
-              const name = event.target.value;
-              setCatalogTrait(name); setTraitName(name); setTraitCost(catalog[name]?.[0] ?? 1);
-            }}><option value="">Entrada personalizada</option>
-              {Object.keys(catalog).map(name => <option key={name}>{name}</option>)}
-            </select></label>
+            <ClassicChoice label="Catálogo M20" value={catalogTrait} options={[{ value: '', label: 'Entrada personalizada' }, ...Object.keys(catalog)]}
+              onChange={name => { setCatalogTrait(name); setTraitName(name); setTraitCost(catalog[name]?.[0] ?? 1); }} help={help} />
             <label>Nome do traço<input readOnly={Boolean(catalogTrait)} required maxLength={4000} className={field} value={traitName} onChange={event => setTraitName(event.target.value)} /></label>
             <label>Valor<select aria-label="Valor" className={field} value={traitCost} onChange={event => setTraitCost(Number(event.target.value))}>{traitCosts.map(value => <option key={value}>{value}</option>)}</select></label>
-            {catalogTrait && help(catalogTrait)}
             <button className={button}>Adicionar</button>
           </form>
           <p>Defeitos creditam até 7 pontos ao saldo, mesmo que seus valores somem mais.</p>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ClassicChoice } from './ClassicChoice';
 import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { sfMove, sfStyle, sfTrait } from '../data/sf20References';
@@ -205,11 +206,11 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
         <legend className="font-semibold">Combos {help(sfTrait("Combos"))}</legend>
         <p className="text-sm">A segunda e a terceira manobras recebem +2 de Velocidade quando executadas na sequência.</p>
         <label><input type="checkbox" checked={combo.moves.length === 3} onChange={event => setCombo({ ...combo, moves: event.target.checked ? [...combo.moves, ''] : combo.moves.slice(0, 2) })} /> Três manobras</label>
-        <div className="grid gap-2 sm:grid-cols-3">{combo.moves.map((id, index) => <label key={index}>Manobra {index + 1}
-          <select className={field} aria-label={`Manobra ${index + 1}`} value={id} onChange={event => setCombo({ ...combo, moves: combo.moves.map((value, i) => i === index ? event.target.value : value) })}>
-            <option value="">Escolha</option>{ownedOptions.map(move => <option key={move.id} value={move.id}>{title(move.id)}</option>)}
-          </select>
-        </label>)}</div>
+        <div className="grid gap-2 sm:grid-cols-3">{combo.moves.map((id, index) =>
+          <ClassicChoice key={index} label={`Manobra ${index + 1}`} value={id}
+            options={[{ value: '', label: 'Escolha' }, ...ownedOptions.map(move => ({ value: move.id, label: title(move.id) }))]}
+            onChange={selected => setCombo({ ...combo, moves: combo.moves.map((value, i) => i === index ? selected : value) })}
+            help={id => help(sfMove(id, title(id), byId[id]?.page ?? 0))} />)}</div>
         <label className="block"><input type="checkbox" checked={combo.dizzy} onChange={event => setCombo({ ...combo, dizzy: event.target.checked })} /> Atordoante</label>
         <button className={button} type="button" disabled={!canBuildCombo} onClick={() => {
           if (fighter.complete) post({ combo });
@@ -234,27 +235,22 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
           {([['name', 'Nome'], ['concept', 'Conceito'], ['player', 'Jogador'], ['school', 'Escola'], ['team', 'Equipe']] as const).map(([key, label]) => <label key={key}>{label}
             <input className={field} maxLength={4000} value={fighter[key]} onChange={event => update({ [key]: event.target.value })} />
           </label>)}
-          <label><span>Estilo</span><select aria-label="Estilo" className={field} value={fighter.style} onChange={event => update({ style: event.target.value, formerStyle: '' })}>
-            <option value="">Escolha</option>{styles.map(style => <option key={style}>{style}</option>)}
-          </select></label>
-          {fighter.style && <div className="flex items-center gap-2">{help(sfStyle(fighter.style))}<span>Consultar {fighter.style}</span></div>}
-          {fighter.style === 'Jeet Kune Dô' && <label>Estilo anterior (opcional)<select aria-label="Estilo anterior" className={field} value={fighter.formerStyle} onChange={event => update({ formerStyle: event.target.value })}>
-            <option value="">Sem estilo anterior</option>{styles.filter(style => style !== fighter.style).map(style => <option key={style}>{style}</option>)}
-          </select></label>}
-          <label>Origem<select aria-label="Origem" className={field} value={fighter.origin} onChange={event => {
-            const origin = event.target.value;
+          <ClassicChoice label="Estilo" value={fighter.style} options={styles}
+            onChange={style => { if (style !== fighter.style) update({ style, formerStyle: '' }); }}
+            help={name => help(sfStyle(name))} />
+          {fighter.style === 'Jeet Kune Dô' && <ClassicChoice label="Estilo anterior (opcional)" value={fighter.formerStyle}
+            options={[{ value: '', label: 'Sem estilo anterior' }, ...styles.filter(style => style !== fighter.style)]}
+            onChange={formerStyle => update({ formerStyle })} help={name => help(sfStyle(name))} />}
+          <ClassicChoice label="Origem" value={fighter.origin} options={origins} onChange={origin => {
+            if (origin === fighter.origin) return;
             const keep = (values: Record<string, number> = {}) => Object.fromEntries(Object.entries(values).filter(([name]) => allowedBackground({ ...fighter, origin }, name)));
             update({ origin, attributes: {}, element: '', hybridMoves: [], natural: [], implants: [], cyberFocusPhysical: false, backgrounds: keep(fighter.backgrounds), bonus: { ...fighter.bonus, backgrounds: keep(fighter.bonus.backgrounds) } });
-          }}>{origins.map(origin => <option key={origin}>{origin}</option>)}</select></label>
-          {fighter.origin !== "Humano" && help(sfTrait(fighter.origin, "backgrounds"))}
+          }} help={name => name === 'Humano' ? null : help(sfTrait(name, "backgrounds"))} />
           {fighter.origin === 'Elemental' && <label>Elemento<select aria-label="Elemento" className={field} value={fighter.element} onChange={event => update({ element: event.target.value })}>
             <option value="">Escolha</option>{elements.map(element => <option key={element}>{element}</option>)}
           </select></label>}
           {fighter.origin === 'Cibernético' && <label>Ponto adicional de Atributo<select aria-label="Ponto adicional de Atributo" className={field} value={fighter.cyborgGroup} onChange={event => update({ cyborgGroup: event.target.value, attributes: {} })}><option>Físicos</option><option>Mentais</option></select></label>}
         </div>
-        <details><summary>Consultar estilos</summary><ul className="grid gap-1 sm:grid-cols-2">
-          {styles.map(name => <li key={name} className="flex items-center gap-2">{help(sfStyle(name))}{name}</li>)}
-        </ul></details>
         <label className="block">História, equipamentos e detalhes da origem<textarea className={field} maxLength={4000} value={fighter.notes} onChange={event => update({ notes: event.target.value })} /></label>
       </>}
       {!fighter.complete && fighter.step === 1 && priorities('attributes')}

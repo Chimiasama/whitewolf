@@ -1,3 +1,4 @@
+import { chooseClassic } from './classic-choice';
 import { expect, test } from '@playwright/test';
 import { advancement, budget, cards, creation, freeMoves, grant, maneuverRemovalBlockers, maneuvers, newFighter, parseFighter, powerCost, styles, unmet } from '../lib/sf20';
 
@@ -64,7 +65,7 @@ test('abre Street Fighter na tela inicial e retoma a criação no celular', asyn
   await page.getByRole('radio', { name: /Street Fighter RPG — 20 Anos/ }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await page.getByLabel('Nome', { exact: true }).fill('Lia SF20');
-  await page.getByLabel('Estilo', { exact: true }).selectOption('Karatê Shotokan');
+  await chooseClassic(page, 'Estilo', 'Karatê Shotokan');
   await page.getByRole('navigation', { name: 'Etapas SF20' }).getByRole('button', { name: 'Manobras e Combos' }).click();
   await page.getByLabel('Buscar manobra').fill('Dragon Punch');
   await expect(page.getByRole('button', { name: 'Comprar Dragon Punch', exact: true })).toBeDisabled();
@@ -121,8 +122,8 @@ test('compra requisitos dentro do Dragon Punch e protege a cadeia e os combos', 
   await expect(page.getByText('2 Pontos de Poder disponíveis', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Remover Jump', exact: true })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Remover Power Uppercut', exact: true })).toBeDisabled();
-  await page.getByLabel('Manobra 1', { exact: true }).selectOption('jab');
-  await page.getByLabel('Manobra 2', { exact: true }).selectOption(move('Dragon Punch').id);
+  await chooseClassic(page, 'Manobra 1', 'Soco Jab');
+  await chooseClassic(page, 'Manobra 2', 'Dragon Punch');
   await page.getByRole('button', { name: 'Comprar combo · 1 PP' }).click();
   await expect(page.getByRole('button', { name: 'Remover Dragon Punch', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Remover combo', exact: true }).click();

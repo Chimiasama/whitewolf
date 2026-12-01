@@ -1,3 +1,4 @@
+import { chooseClassic, choiceOptions, choiceTrigger } from './classic-choice';
 import { expect, test, type Page } from '@playwright/test';
 
 async function start(page: Page, edition: RegExp) {
@@ -10,11 +11,15 @@ async function start(page: Page, edition: RegExp) {
 test('SF20 consulta Shoryuken e estilo sem comprar ou trocar a seleção', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 750 });
   await start(page, /Street Fighter RPG — 20 Anos/);
-  await page.getByLabel('Estilo', { exact: true }).selectOption('Karatê Shotokan');
-  await page.getByRole('button', { name: 'Consultar Karatê Shotokan' }).click();
+  const style = choiceTrigger(page, 'Estilo');
+  await style.click();
+  await choiceOptions(page, 'Estilo').getByRole('button', { name: 'Consultar Karatê Shotokan', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Chi inicial 3');
   await page.keyboard.press('Escape');
-  await expect(page.getByLabel('Estilo', { exact: true })).toHaveValue('Karatê Shotokan');
+  await expect(style).toContainText('Escolha');
+  await expect(style).toHaveAttribute('aria-expanded', 'true');
+  await chooseClassic(page, 'Estilo', 'Karatê Shotokan');
+  await expect(style).toContainText('Karatê Shotokan');
   await page.getByRole('navigation', { name: 'Etapas SF20' }).getByRole('button', { name: 'Manobras e Combos' }).click();
   await page.getByLabel('Buscar manobra').fill('Dragon Punch');
   const consult = page.getByRole('button', { name: 'Consultar Dragon Punch', exact: true });
@@ -35,12 +40,29 @@ test('SF20 consulta Shoryuken e estilo sem comprar ou trocar a seleção', async
 
 test('V20 consulta a Natureza selecionada e explica Geração e Sangue', async ({ page }) => {
   await start(page, /Vampiro: A Máscara — V20/);
-  await page.getByLabel('Natureza', { exact: true }).fill('Arquiteto');
-  await page.getByRole('button', { name: 'Consultar Arquiteto', exact: true }).click();
+  const nature = choiceTrigger(page, 'Natureza');
+  await nature.click();
+  const consultArchetype = choiceOptions(page, 'Natureza').getByRole('button', { name: 'Consultar Arquiteto', exact: true });
+  await consultArchetype.click();
   await expect(page.getByRole('dialog')).toContainText('valor duradouro');
   await page.keyboard.press('Escape');
-  await expect(page.getByLabel('Natureza', { exact: true })).toHaveValue('Arquiteto');
-  await page.getByLabel('Clã', { exact: true }).selectOption('Seguidores de Set');
+  await expect(consultArchetype).toBeFocused();
+  await expect(nature).toContainText('Escolha');
+  await chooseClassic(page, 'Natureza', 'Arquiteto');
+  await chooseClassic(page, 'Comportamento', 'Bon Vivant');
+  await expect(nature).toContainText('Arquiteto');
+  const demeanor = choiceTrigger(page, 'Comportamento');
+  await expect(demeanor).toContainText('Bon Vivant');
+  await demeanor.click();
+  const demeanorOptions = choiceOptions(page, 'Comportamento');
+  await demeanorOptions.getByRole('button', { name: 'Usar texto personalizado' }).click();
+  const custom = demeanorOptions.getByLabel('Texto personalizado');
+  await expect(custom).toBeFocused();
+  await custom.fill('Observador');
+  await demeanorOptions.getByRole('button', { name: 'Concluir', exact: true }).click();
+  await expect(demeanor).toContainText('Observador');
+  await expect(nature).toContainText('Arquiteto');
+  await chooseClassic(page, 'Clã', 'Seguidores de Set');
   await page.getByRole('button', { name: 'Consultar Seguidores de Set' }).click();
   await expect(page.getByRole('dialog')).toContainText('Serpentis');
   await page.keyboard.press('Escape');
@@ -51,9 +73,9 @@ test('V20 consulta a Natureza selecionada e explica Geração e Sangue', async (
 
 test('M20 consulta Afinidade, Esfera e Arete sem mudar as graduações', async ({ page }) => {
   await start(page, /Mago: A Ascensão — M20/);
-  await page.getByLabel('Afiliação', { exact: true }).selectOption('Tradições');
-  await page.getByLabel('Grupo', { exact: true }).selectOption('Ordem de Hermes');
-  await page.getByLabel('Esfera de Afinidade', { exact: true }).selectOption('Forças');
+  await chooseClassic(page, 'Afiliação', 'Tradições');
+  await chooseClassic(page, 'Grupo', 'Ordem de Hermes');
+  await chooseClassic(page, 'Esfera de Afinidade', 'Forças');
   await page.getByRole('button', { name: 'Consultar Ordem de Hermes' }).click();
   await expect(page.getByRole('dialog')).toContainText('Afinidade · Forças');
   await page.keyboard.press('Escape');

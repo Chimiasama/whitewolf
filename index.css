@@ -555,3 +555,20 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   .classic-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .classic-rating-label { flex-basis: 6rem; }
 }
+
+.classic-choice { min-width: 0; }
+.classic-choice-heading, .classic-choice-trigger, .classic-choice-row { display: flex; align-items: center; gap: .45rem; }
+.classic-choice-heading { min-height: 2rem; color: var(--sheet-muted); font-weight: 550; }
+.classic-choice-trigger > button, .classic-choice-row > button:first-child { display: flex; justify-content: space-between; align-items: center; gap: .5rem; text-align: left; }
+.classic-choice-trigger > button:first-child { flex: 1; min-width: 0; min-height: 2.75rem; }
+.classic-choice-trigger > button:first-child > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.classic-choice-trigger > button:disabled { opacity: .5; }
+.classic-choice-drawer { margin-top: .35rem; border: 1px solid var(--sheet-edge); border-radius: .65rem; background: var(--sheet-deep); }
+.classic-choice-drawer > ul { max-height: 19rem; overflow: auto; padding: .25rem; }
+.classic-choice-group { padding: .55rem .65rem .2rem; font-size: .8125rem; color: var(--sheet-muted); }
+.classic-choice-row { padding: .12rem .2rem; }
+.classic-choice-row > button:first-child { flex: 1; min-height: 2.6rem; min-width: 0; padding: .35rem .55rem; border-radius: .4rem; overflow-wrap: anywhere; }
+.classic-choice-row > button:first-child:hover, .classic-choice-row > [aria-pressed="true"] { background: color-mix(in srgb, var(--sheet-accent) 16%, var(--sheet-deep)); }
+.classic-choice-row > button:first-child > span { color: var(--sheet-accent); }
+.classic-choice-custom { display: flex; align-items: end; flex-wrap: wrap; gap: .45rem; padding: .55rem; border-top: 1px solid var(--sheet-edge); }
+.classic-choice-custom label { flex: 1 1 10rem; }

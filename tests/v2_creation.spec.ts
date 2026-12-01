@@ -1,3 +1,4 @@
+import { chooseClassic, choiceOptions, choiceTrigger } from './classic-choice';
 import { expect, test } from '@playwright/test';
 import { rollSecondEdition } from '../lib/v20';
 import englishExcerpts from '../data/v2BookExcerpts';
@@ -14,24 +15,25 @@ test('cria e reabre um Tremere da segunda edição com Investigação 5 e ritual
   const add = async (name: string, dots: number) => {
     for (let i = 0; i < dots; i++) await increase(name).click();
   };
-  const clan = page.getByLabel('Clã', { exact: true });
-  await expect(clan.getByRole('option')).toHaveCount(9);
-  await clan.selectOption('Caitiff');
+  const clan = choiceTrigger(page, 'Clã');
+  await clan.click();
+  await expect(choiceOptions(page, 'Clã').locator('li')).toHaveCount(9);
+  await chooseClassic(page, 'Clã', 'Caitiff');
   await step('Vantagens');
   await expect(increase('Taumaturgia')).toBeVisible();
   await expect(increase('Rapidez')).toBeVisible();
   await expect(increase('Necromancia')).toHaveCount(0);
   await step('Conceito');
-  await clan.selectOption('Malkaviano');
+  await chooseClassic(page, 'Clã', 'Malkaviano');
   await step('Vantagens');
   await expect(increase('Dominação')).toBeVisible();
   await expect(increase('Demência')).toHaveCount(0);
   await step('Conceito');
-  await clan.selectOption('Tremere');
+  await chooseClassic(page, 'Clã', 'Tremere');
   await page.getByLabel('Nome', { exact: true }).fill('Íris 2e');
   await page.getByLabel('Conceito', { exact: true }).fill('Investigadora');
-  await page.getByLabel('Natureza', { exact: true }).fill('Sobrevivente');
-  await page.getByLabel('Comportamento', { exact: true }).fill('Rebelde');
+  await chooseClassic(page, 'Natureza', 'Sobrevivente');
+  await chooseClassic(page, 'Comportamento', 'Rebelde');
 
   await step('Atributos');
   await page.getByLabel('Primário · 7 pontos').selectOption('Mentais');
@@ -72,7 +74,7 @@ test('cria e reabre um Tremere da segunda edição com Investigação 5 e ritual
   await step('Revisão');
   await expect(page.getByText('Trilha primária', { exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Finalizar ficha' })).toBeDisabled();
-  await page.getByLabel('Ritual inicial', { exact: true }).fill('Defesa do Refúgio Sagrado');
+  await chooseClassic(page, 'Ritual inicial', 'Defesa do Refúgio Sagrado');
   await page.getByRole('button', { name: 'Finalizar ficha' }).click();
   await expect(page.getByRole('listitem').filter({ hasText: /^Investigação · 5$/ })).toBeVisible();
   await expect(page.getByRole('listitem').filter({ hasText: /^Humanidade · 9$/ })).toBeVisible();
@@ -116,9 +118,10 @@ test('consulta os trechos da segunda edição no idioma do app sem mudar a ficha
   await page.getByRole('button', { name: 'Criar personagem' }).click();
   await page.getByRole('radio', { name: /Vampiro: A Máscara 2ª edição/ }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
-  const clan = page.getByLabel('Clã', { exact: true });
-  await clan.selectOption('Brujah');
-  await page.getByRole('button', { name: 'Consultar Brujah', exact: true }).click();
+  const clan = choiceTrigger(page, 'Clã');
+  await clan.click();
+  const brujahHelp = choiceOptions(page, 'Clã').getByRole('button', { name: 'Consultar Brujah', exact: true });
+  await brujahHelp.click();
   const dialog = page.getByRole('dialog');
   const description = dialog.locator('[lang="pt-BR"]');
   await expect(description).toHaveText(portugueseExcerpts.Brujah.text);
@@ -128,7 +131,10 @@ test('consulta os trechos da segunda edição no idioma do app sem mudar a ficha
   expect(await refuge.textContent()).not.toContain('\n');
   await expect(dialog.locator('[lang="en"]')).toHaveCount(0);
   await page.keyboard.press('Escape');
-  await expect(clan).toHaveValue('Brujah');
+  await expect(brujahHelp).toBeFocused();
+  await expect(clan).toContainText('Escolha o clã');
+  await chooseClassic(page, 'Clã', 'Brujah');
+  await expect(clan).toContainText('Brujah');
   await page.getByRole('button', { name: 'Vantagens', exact: true }).click();
   const consult = page.getByRole('button', { name: 'Consultar Rapidez', exact: true });
   await consult.click();
