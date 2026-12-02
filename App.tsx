@@ -1,3 +1,4 @@
+import { orientLibrary, orientSaveKey, parseOrient } from './lib/orient';
 import { isOtherEdition, otherLibrary, otherSaveKey, otherTitles, parseOtherCharacter, type OtherEdition } from './lib/otherClassic';
 import { SF20Creation } from './components/SF20Creation';
 import { fighterKey, listFighters, parseFighter } from './lib/sf20';
@@ -483,6 +484,7 @@ const Notification: React.FC<{ message: string; type: 'success' | 'error'; onClo
 const gothicBackgroundStyle = {background:'var(--app-bg)'};
 
 // --- APP COMPONENT --- //
+const OrientCreation = lazy(() => import('./components/OrientCreation').then(module => ({ default: module.OrientCreation })));
 const OtherClassicCreation = lazy(() => import('./components/OtherClassicCreation').then(module => ({
     default: module.OtherClassicCreation,
 })));
@@ -524,6 +526,7 @@ const App: React.FC = () => {
     const [activeSaveName,setActiveSaveName]=useState<string|null>(null);
     const [sf20Session, setSF20Session] = useState<string | null>(null);
     const [m20Session, setM20Session] = useState<string | null>(null);
+    const [orientSession, setOrientSession] = useState<string | null>(null);
     const [otherSession, setOtherSession] = useState<{ key: string; edition: OtherEdition } | null>(null);
     const [v20Session, setV20Session] = useState<string | null>(null);
     useEffect(() => theme.setGame(v20Session ? GameType.Vampire : oCharacter.gameType), [v20Session, oCharacter.gameType]);
@@ -745,6 +748,14 @@ const App: React.FC = () => {
                     localStorage.setItem(key, JSON.stringify(imported));
                     setView('home');
                     setM20Session(key);
+                    return;
+                }
+                if (oLoaded?.edition === 'orient') {
+                    const imported = parseOrient(oLoaded);
+                    const key = orientSaveKey();
+                    localStorage.setItem(key, JSON.stringify(imported));
+                    setView('home');
+                    setOrientSession(key);
                     return;
                 }
                 if (isOtherEdition(oLoaded?.edition)) {
@@ -1386,6 +1397,12 @@ const App: React.FC = () => {
         <M20Creation storageKey={m20Session} onBack={() => setM20Session(null)} />
     </div>;
 
+    if (orientSession) return <div key={orientSession} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+        <Suspense fallback={<p role="status">Carregando ficha…</p>}>
+            <OrientCreation storageKey={orientSession} onBack={() => setOrientSession(null)} />
+        </Suspense>
+    </div>;
+
     if (otherSession) return <div key={otherSession.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
         <Suspense fallback={<p role="status">Carregando ficha…</p>}>
             <OtherClassicCreation edition={otherSession.edition} storageKey={otherSession.key} onBack={() => setOtherSession(null)} />
@@ -1393,6 +1410,7 @@ const App: React.FC = () => {
     </div>;
 
     let v20Characters: ReturnType<typeof listV20Characters> = [];
+    let orientCharacters: typeof v20Characters = [];
     let ebonyCharacters: typeof v20Characters = [];
     let v3Characters: typeof v20Characters = [];
     let v2Characters: typeof v20Characters = [];
@@ -1400,6 +1418,7 @@ const App: React.FC = () => {
     const otherCharacters: Record<OtherEdition, typeof v20Characters> = { requiem1: [], requiem2: [], changeling2: [] };
     if (view === 'home' && !v20Session) {
         try { v20Characters = listV20Characters(localStorage); v2Characters = listV20Characters(localStorage, 'v2');
+            orientCharacters = orientLibrary(localStorage);
             ebonyCharacters = listV20Characters(localStorage, 'ebony');
             v3Characters = listV20Characters(localStorage, 'v3');
             v1Characters = listV20Characters(localStorage, 'v1');
@@ -1411,6 +1430,7 @@ const App: React.FC = () => {
 
     if(view==='home')return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
         <StartScreen draft={draftSummary} v1Characters={v1Characters} otherCharacters={otherCharacters}
+            orientCharacters={orientCharacters} onStartOrient={key => setOrientSession(key ?? orientSaveKey())}
             ebonyCharacters={ebonyCharacters} onStartEbony={key => setV20Session(key ?? newV20SaveKey('ebony'))}
             v3Characters={v3Characters} onStartV3={key => setV20Session(key ?? newV20SaveKey('v3'))}
             onStartV1={key => setV20Session(key ?? newV20SaveKey('v1'))}

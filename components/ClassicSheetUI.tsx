@@ -63,3 +63,28 @@ export function ClassicRating({ name, value, maximum, add, remove, increment = 1
     </div>
   </div>;
 }
+
+export function SheetIdentity({ fields }: { fields: readonly (readonly [string, React.ReactNode, React.ReactNode?])[] }) {
+  return <dl className="classic-sheet-identity">
+    {fields.filter(([, value]) => value !== '' && value !== undefined && value !== null && value !== false).map(([label, value, help]) =>
+      <div key={label}><dt>{label}</dt><dd>{value}{help}</dd></div>
+    )}
+  </dl>;
+}
+
+export function SheetTraitColumns({ title, groups, render }: {
+  key?: React.Key;
+  title: string;
+  groups: Record<string, readonly string[]>;
+  render: (name: string) => React.ReactNode;
+}) {
+  return <section aria-label={title} className="classic-sheet-traits">
+    <h3>{title}</h3>
+    <div className="classic-sheet-columns">
+      {Object.entries(groups).map(([group, names]) => <section key={group} className="classic-summary-card" aria-label={group}>
+        <h4>{group}</h4>
+        <ul>{names.map(render)}</ul>
+      </section>)}
+    </div>
+  </section>;
+}

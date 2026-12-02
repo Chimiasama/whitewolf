@@ -572,3 +572,21 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 .classic-choice-row > button:first-child > span { color: var(--sheet-accent); }
 .classic-choice-custom { display: flex; align-items: end; flex-wrap: wrap; gap: .45rem; padding: .55rem; border-top: 1px solid var(--sheet-edge); }
 .classic-choice-custom label { flex: 1 1 10rem; }
+
+.classic-sheet-identity {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .85rem 1.25rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--sheet-border, #4b5563);
+  border-radius: .75rem;
+}
+.classic-sheet-identity dt { color: #cbd5e1; font-size: .8rem; }
+.classic-sheet-identity dd { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; overflow-wrap: anywhere; }
+.classic-sheet-traits > h3 { font-weight: 600; margin-bottom: .45rem; }
+.classic-sheet-columns { display: grid; gap: .75rem; }
+.classic-sheet-columns > section { min-width: 0; }
+.classic-sheet-columns h4 { color: var(--sheet-accent, var(--accent, #f28d9b)); margin-bottom: .4rem; font-weight: 600; }
+@media (min-width: 640px) {
+  .classic-sheet-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

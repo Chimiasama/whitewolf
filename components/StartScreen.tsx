@@ -1,3 +1,4 @@
+import { orientTitle } from '../lib/orient';
 import { isOtherEdition, otherTitles, type OtherEdition } from '../lib/otherClassic';
 import {ThemeControl} from '../lib/theme';
 import React, { useState } from "react";
@@ -6,7 +7,7 @@ import {RandomCharacterOptions} from '../lib/randomizer';
 import {fnGetClanDetails,fnGetTribeDetails,fnGetAuspiceDetails} from '../constants';
 import {useI18n} from '../lib/i18n';
 import { Clan, Tribe, Auspice, GameType } from "../types";
-type ClassicEdition = OtherEdition | 'ebony' | 'v3' | 'v1' | 'v2' | 'v20' | 'm20' | 'sf20';
+type ClassicEdition = OtherEdition | 'orient' | 'ebony' | 'v3' | 'v1' | 'v2' | 'v20' | 'm20' | 'sf20';
 type GameChoice = { name: string; subtitle?: string } & ({ game: GameType } | { classic: ClassicEdition });
 
 const fifthEdition: GameChoice[] = [
@@ -21,6 +22,7 @@ const gameGroups: { title: string; choices: GameChoice[] }[] = [
     { classic: 'v3', name: 'Vampiro: A Máscara 3ª edição' },
     { classic: 'v2', name: 'Vampiro: A Máscara 2ª edição' },
     { classic: 'v1', name: 'Vampiro: A Máscara 1ª edição' },
+    { classic: 'orient', name: orientTitle },
     { classic: 'ebony', name: 'Vampiros do Reino de Ébano' },
     { classic: 'requiem2', name: otherTitles.requiem2 },
     { classic: 'requiem1', name: otherTitles.requiem1 },
@@ -37,6 +39,8 @@ export function StartScreen({
   onStartV2,
   onStartV3,
   onStartEbony,
+  onStartOrient,
+  orientCharacters,
   ebonyCharacters,
   v3Characters,
   onStartV1,
@@ -67,6 +71,8 @@ export function StartScreen({
   onStartM20: (key?: string) => void;
   onDeleteM20: (key: string) => void;
   m20Characters: { key: string; name: string; complete: boolean }[];
+  onStartOrient: (key?: string) => void;
+  orientCharacters: { key: string; name: string; complete: boolean }[];
   onStartEbony: (key?: string) => void;
   ebonyCharacters: { key: string; name: string; complete: boolean }[];
   onStartV3: (key?: string) => void;
@@ -240,7 +246,7 @@ export function StartScreen({
           )}
           <button
             className="rounded-lg bg-red-800 hover:bg-red-700 px-5 py-3"
-            onClick={() => isOtherEdition(classic) ? onStartOther(classic) : classic === "v1" ? onStartV1() : classic === "sf20" ? onStartSF20() : classic === "m20" ? onStartM20() : classic === "ebony" ? onStartEbony() : classic === "v3" ? onStartV3() : classic === "v2" ? onStartV2() : classic === "v20" ? onStartV20() : onStart(mode, game, role, scale, template, template ? {} : options)}
+            onClick={() => classic === "orient" ? onStartOrient() : isOtherEdition(classic) ? onStartOther(classic) : classic === "v1" ? onStartV1() : classic === "sf20" ? onStartSF20() : classic === "m20" ? onStartM20() : classic === "ebony" ? onStartEbony() : classic === "v3" ? onStartV3() : classic === "v2" ? onStartV2() : classic === "v20" ? onStartV20() : onStart(mode, game, role, scale, template, template ? {} : options)}
           >
             {mode === "player" ? "Começar criação" : "Gerar NPC"}
           </button>
@@ -257,6 +263,7 @@ export function StartScreen({
           { edition: 'Vampiro · 1ª edição', characters: v1Characters, open: onStartV1, remove: onDeleteV20 },
           { edition: 'Vampiro · 2ª edição', characters: v2Characters, open: onStartV2, remove: onDeleteV20 },
           { edition: 'Vampiro · 3ª edição', characters: v3Characters, open: onStartV3, remove: onDeleteV20 },
+          { edition: orientTitle, characters: orientCharacters, open: onStartOrient, remove: onDeleteV20 },
           { edition: 'Vampiros do Reino de Ébano', characters: ebonyCharacters, open: onStartEbony, remove: onDeleteV20 },
           { edition: 'V20', characters: v20Characters, open: onStartV20, remove: onDeleteV20 },
         ].map(({ edition, characters, open, remove }) => characters.length > 0 && <ul key={edition} className="mb-4 grid gap-2 sm:grid-cols-2">
