@@ -1,6 +1,6 @@
 import { chooseClassic } from './classic-choice';
 import { expect, test } from '@playwright/test';
-import { advancement, budget, cards, creation, freeMoves, grant, maneuverRemovalBlockers, maneuvers, newFighter, parseFighter, powerCost, styles, unmet } from '../lib/sf20';
+import { advancement, bonusLeft, budget, cards, changeOrigin, creation, cyberParts, elementalAbsorption, freeMoves, grant, maneuverRemovalBlockers, maneuvers, newFighter, parseFighter, powerCost, reconcileOriginTraits, startingHonor, styles, total, unmet } from '../lib/sf20';
 
 const move = (name: string) => maneuvers.find(item => item.name === name)!;
 
@@ -156,4 +156,54 @@ test('SF20 aceita Investigação 5 pela etapa de bônus e rejeita 5 na distribui
   expect(creation(draft).issues).toEqual([]);
   expect(advancement(draft).ratings.skills.Investigação).toBe(5);
   expect(creation({ ...draft, skills: { ...draft.skills, Investigação: 5 } }).issues).toContain('Revise a distribuição inicial de Investigação.');
+});
+
+
+test('trocar origem devolve pontos pagos e aplica apenas os bônus da nova origem', () => {
+  const human = { ...fixture(), backgrounds: { Mascote: 2, Recursos: 3 }, bonus: { backgrounds: { Mascote: 1 } } };
+  const hybrid = changeOrigin(human, 'Híbrido Animal');
+  expect(hybrid.backgrounds).toEqual({ Mascote: 1, Recursos: 3 });
+  expect(bonusLeft(hybrid)).toBe(15);
+  expect(total(hybrid, 'backgrounds', 'Mascote')).toBe(3);
+  expect(total(hybrid, 'techniques', 'Esportes')).toBe(total(human, 'techniques', 'Esportes') + 1);
+  expect(total(hybrid, 'skills', 'Condução')).toBe(1);
+  expect(hybrid.attributes.Força).toBe(human.attributes.Força);
+  const normal = changeOrigin(hybrid, 'Humano');
+  expect(total(normal, 'backgrounds', 'Mascote')).toBe(1);
+  expect(total(normal, 'techniques', 'Esportes')).toBe(total(human, 'techniques', 'Esportes'));
+
+  const cyborg = changeOrigin(human, 'Cibernético');
+  expect(budget(cyborg, 'attributes', 'Físicos', 0)).toBe(8);
+  expect(budget(cyborg, 'attributes', 'Sociais', 2)).toBe(2);
+  expect(cyborg.attributes.Carisma).toBe(2);
+  expect(total(cyborg, 'skills', 'Intimidação')).toBe(5);
+  expect(total(cyborg, 'skills', 'Interrogação')).toBe(1);
+  expect(total(cyborg, 'health', 'health')).toBe(12);
+  expect(startingHonor(cyborg)).toBe(human.honor - 2);
+  expect(reconcileOriginTraits({ ...cyborg, backgrounds: { Cibernético: 5 } }).implants).toEqual(cyberParts);
+  expect(elementalAbsorption({ ...changeOrigin(cyborg, 'Elemental'), element: 'Ar', backgrounds: { Elemental: 1 } }))
+    .toEqual(['ar ou manobras aéreas', 'fogo']);
+  expect(changeOrigin({ ...human, style: 'Ler Drit' }, 'Elemental').style).toBe('');
+});
+
+test('a troca de origem recalcula Mascote na ficha durante a criação', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Street Fighter', exact: true }).click();
+  await page.getByRole('radio', { name: /Street Fighter RPG — 20 Anos/ }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+  const steps = page.getByRole('navigation', { name: 'Etapas SF20' });
+  await steps.getByRole('button', { name: 'Vantagens', exact: true }).click();
+  const add = page.getByRole('button', { name: 'Aumentar Mascote', exact: true });
+  await add.click();
+  await add.click();
+  await steps.getByRole('button', { name: 'Conceito', exact: true }).click();
+  await chooseClassic(page, 'Origem', 'Híbrido Animal');
+  await steps.getByRole('button', { name: 'Vantagens', exact: true }).click();
+  await expect(page.getByRole('status', { name: 'Mascote', exact: true })).toHaveText('2');
+  await expect(page.getByText('Antecedentes · 5 pontos restantes', { exact: true })).toBeVisible();
+  await steps.getByRole('button', { name: 'Conceito', exact: true }).click();
+  await chooseClassic(page, 'Origem', 'Humano');
+  await steps.getByRole('button', { name: 'Vantagens', exact: true }).click();
+  await expect(page.getByRole('status', { name: 'Mascote', exact: true })).toHaveText('0');
 });

@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { sfPortuguese } from '../data/sf20Portuguese';
 import { useI18n } from '../lib/i18n';
 import { ClassicChoice } from './ClassicChoice';
-import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
+import { SheetIdentity, SheetTraitColumns, ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { sfMove as moveReference, sfStyle as styleReference, sfTrait as traitReference } from '../data/sf20References';
 import {
   advancement, Allocated, allowedBackground, attributes, availableBasics, bonusCosts, bonusLeft, budget, byId,
-  cards, Category, Combo, comboCost, creation, creationMax, cyberParts, elements, Fighter, grant, hybridLimit, hybridOptions,
-  labels, Maneuver, maneuverLabel, maneuverRemovalBlockers, maneuvers, namesFor, naturalPowers, newFighter, origins, parseFighter, powerCost, prerequisiteManeuvers, skills, styles, sum, techniques, total, unmet, weapons, weaponTechniques, XpEntry,
+  cards, Category, Combo, comboCost, changeOrigin, creation, creationMax, cyberParts, elementalAbsorption, elements, Fighter, grant, hybridLimit, hybridOptions,
+  labels, Maneuver, maneuverLabel, maneuverRemovalBlockers, maneuvers, namesFor, naturalPowers, newFighter, origins, parseFighter, powerCost, prerequisiteManeuvers, reconcileOriginTraits, skills, startingHonor, styles, sum, techniques, total, unmet, weapons, weaponTechniques, XpEntry,
 } from '../lib/sf20';
 
 const steps = ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Bônus e Renome', 'Manobras e Combos', 'Revisão'];
@@ -46,9 +46,12 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
   const read = (category: Category, name: string) => xp?.ratings[category][name] ?? total(fighter, category, name);
   const display = (category: Category, name: string) => category === name ? labels[category] : name;
   const balance = bonusLeft(fighter);
+  const absorption = elementalAbsorption(fighter);
+  const availableStyles = styles.filter(name => fighter.origin !== 'Elemental' || name !== 'Ler Drit');
 
   function update(patch: Partial<Fighter>) {
-    const next = { ...fighter, ...patch };
+    const updated = { ...fighter, ...patch };
+    const next = patch.backgrounds || patch.bonus?.backgrounds ? reconcileOriginTraits(updated) : updated;
     setFighter(next);
     try { localStorage.setItem(storageKey, JSON.stringify(next)); setStatus(''); }
     catch { setStatus('O navegador não salvou a ficha. Exporte o JSON para preservar as escolhas.'); }
@@ -243,21 +246,17 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
           {([['name', 'Nome'], ['concept', 'Conceito'], ['player', 'Jogador'], ['school', 'Escola'], ['team', 'Equipe']] as const).map(([key, label]) => <label key={key}>{label}
             <input className={field} maxLength={4000} value={fighter[key]} onChange={event => update({ [key]: event.target.value })} />
           </label>)}
-          <ClassicChoice label="Estilo" value={fighter.style} options={styles.map(name => ({ value: name, label: localText(name) }))}
+          <ClassicChoice label="Estilo" value={fighter.style} options={availableStyles.map(name => ({ value: name, label: localText(name) }))}
             onChange={style => { if (style !== fighter.style) update({ style, formerStyle: '' }); }}
             help={name => help(sfStyle(name))} />
           {fighter.style === 'Jeet Kune Dô' && <ClassicChoice label="Estilo anterior (opcional)" value={fighter.formerStyle}
-            options={[{ value: '', label: 'Sem estilo anterior' }, ...styles.filter(style => style !== fighter.style).map(name => ({ value: name, label: localText(name) }))]}
+            options={[{ value: '', label: 'Sem estilo anterior' }, ...availableStyles.filter(style => style !== fighter.style).map(name => ({ value: name, label: localText(name) }))]}
             onChange={formerStyle => update({ formerStyle })} help={name => help(sfStyle(name))} />}
-          <ClassicChoice label="Origem" value={fighter.origin} options={origins} onChange={origin => {
-            if (origin === fighter.origin) return;
-            const keep = (values: Record<string, number> = {}) => Object.fromEntries(Object.entries(values).filter(([name]) => allowedBackground({ ...fighter, origin }, name)));
-            update({ origin, attributes: {}, element: '', hybridMoves: [], natural: [], implants: [], cyberFocusPhysical: false, backgrounds: keep(fighter.backgrounds), bonus: { ...fighter.bonus, backgrounds: keep(fighter.bonus.backgrounds) } });
-          }} help={name => name === 'Humano' ? null : help(sfTrait(name, "backgrounds"))} />
+          <ClassicChoice label="Origem" value={fighter.origin} options={origins} onChange={origin => update(changeOrigin(fighter, origin))} help={name => name === 'Humano' ? null : help(sfTrait(name, "backgrounds"))} />
           {fighter.origin === 'Elemental' && <label>Elemento<select aria-label="Elemento" className={field} value={fighter.element} onChange={event => update({ element: event.target.value })}>
             <option value="">Escolha</option>{elements.map(element => <option key={element}>{element}</option>)}
           </select></label>}
-          {fighter.origin === 'Cibernético' && <label>Ponto adicional de Atributo<select aria-label="Ponto adicional de Atributo" className={field} value={fighter.cyborgGroup} onChange={event => update({ cyborgGroup: event.target.value, attributes: {} })}><option>Físicos</option><option>Mentais</option></select></label>}
+          {fighter.origin === 'Cibernético' && <label>Ponto adicional de Atributo<select aria-label="Ponto adicional de Atributo" className={field} value={fighter.cyborgGroup} onChange={event => update(changeOrigin(fighter, fighter.origin, event.target.value))}><option>Físicos</option><option>Mentais</option></select></label>}
         </div>
         <label className="block">História, equipamentos e detalhes da origem<textarea className={field} maxLength={4000} value={fighter.notes} onChange={event => update({ notes: event.target.value })} /></label>
       </>}
@@ -296,14 +295,14 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
         {fighter.origin === 'Cibernético' && <fieldset>
           <legend>Áreas aprimoradas</legend>
           {cyberParts.map(name => <label className="block" key={name}><input type="checkbox" checked={fighter.implants.includes(name)}
-            disabled={!fighter.implants.includes(name) && fighter.implants.length >= (read('backgrounds', 'Cibernético') === 5 ? 6 : read('backgrounds', 'Cibernético'))}
+            disabled={read('backgrounds', 'Cibernético') === 5 || (!fighter.implants.includes(name) && fighter.implants.length >= read('backgrounds', 'Cibernético'))}
             onChange={event => update({ implants: event.target.checked ? [...fighter.implants, name] : fighter.implants.filter(item => item !== name) })} /> {name}</label>)}
           <label><input type="checkbox" checked={fighter.cyberFocusPhysical} onChange={event => update({ cyberFocusPhysical: event.target.checked })} /> Usar Atributos Físicos nas cartas de Foco cibernético</label>
         </fieldset>}
       </>}
       {!fighter.complete && fighter.step === 4 && <>
         <p>Glória e Honra permanentes · {3 - fighter.honor - fighter.glory} pontos restantes</p>
-        {(['honor', 'glory'] as const).map(key => <ClassicRating key={key} name={key === 'honor' ? 'Honra permanente' : 'Glória permanente'} help={() => setReference(sfTrait(key === 'honor' ? 'Honra permanente' : 'Glória permanente'))} value={fighter[key]} maximum={3}
+        {(['honor', 'glory'] as const).map(key => <ClassicRating key={key} name={key === 'honor' ? 'Honra permanente' : 'Glória permanente'} help={() => setReference(sfTrait(key === 'honor' ? 'Honra permanente' : 'Glória permanente'))} value={key === 'honor' ? startingHonor(fighter) : fighter.glory} maximum={3}
           add={fighter.honor + fighter.glory < 3 ? () => update({ [key]: fighter[key] + 1 }) : undefined}
           remove={fighter[key] > 0 ? () => update({ [key]: fighter[key] - 1 }) : undefined} />)}
         <p role="status">Saldo de bônus · {balance} {help(sfTrait("Pontos de bônus"))}</p>
@@ -314,9 +313,19 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       </>}
       {!fighter.complete && fighter.step === 5 && arsenal()}
       {(fighter.complete || fighter.step === 6) && <>
-        <p className="flex flex-wrap items-center gap-2">{[fighter.concept, localText(fighter.style), fighter.origin, fighter.element].filter(Boolean).join(' · ')}{fighter.style && help(sfStyle(fighter.style))}</p>
-        <p>Honra permanente {fighter.honor - (fighter.origin === 'Cibernético' ? 2 : 0)} · Glória permanente {fighter.glory}</p>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{(Object.keys(labels) as Category[]).filter(category => category !== 'power').map(category =>
+        <SheetIdentity fields={[
+          ['Conceito', fighter.concept], ['Estilo', localText(fighter.style), fighter.style && help(sfStyle(fighter.style))],
+          ['Origem', fighter.origin, fighter.origin !== 'Humano' && help(sfTrait(fighter.origin, 'backgrounds'))],
+          ['Elemento', fighter.element], ['Jogador', fighter.player], ['Escola', fighter.school], ['Equipe', fighter.team],
+        ]} />
+        {absorption && <p>Absorção elemental · +1 contra {absorption[0]} · −1 contra {absorption[1]}</p>}
+        <p>Honra permanente {startingHonor(fighter)} · Glória permanente {fighter.glory}</p>
+        {(['attributes', 'skills'] as const).map(category =>
+          <SheetTraitColumns key={category} title={labels[category]} groups={category === 'attributes' ? attributes : skills}
+            render={name => (category === 'attributes' || read(category, name) > 0) && <li className="flex items-center gap-2" key={name}>
+              {name} · {read(category, name)}<ClassicMarkers value={read(category, name)} maximum={xp ? 0 : creationMax(fighter, category, name)} />{help(sfTrait(name, category))}
+            </li>} />)}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{(Object.keys(labels) as Category[]).filter(category => !['power', 'attributes', 'skills'].includes(category)).map(category =>
           <section className="classic-summary-card" key={category}><h3 className="font-semibold">{labels[category]}</h3><ul>
             {namesFor(category).filter(name => read(category, name) > 0).map(name => <li className="flex items-center gap-2" key={name}>{display(category, name)} · {read(category, name)}<ClassicMarkers value={read(category, name)} maximum={xp ? 0 : creationMax(fighter, category, name)} marker={category === "health" ? "box" : "dot"} />{help(sfTrait(name, category))}</li>)}
           </ul></section>)}</div>

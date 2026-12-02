@@ -1,3 +1,5 @@
+import { RitualHelp } from './RitualReference';
+import { W5GiftReference } from './W5GiftReference';
 import {ThinBloodReference} from "./ThinBloodReference";
 import {BookSources} from "../lib/bookReferences";
 import {AdvantageReference} from './AdvantageReference';
@@ -370,8 +372,8 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
        {oCharacter.profile!=='npc' && <ul className="text-amber-200">{playerIssues(oCharacter).map((issue,i)=><li key={i}>{issue}</li>)}</ul>}
        {oCharacter.clan==='thinblood' && <section className="space-y-3"><h3>Sangue-Ralo</h3>{([['thinMerits',THIN_MERITS,'Qualidades'],['thinFlaws',THIN_FLAWS,'Defeitos']] as const).map(([key,names,title])=><div key={key}><h4>{title}</h4><ul className="space-y-2">{(oCharacter[key]||[]).map(id=><li key={id}><HelpLabel title={names[id]} sourceKey={`${key==='thinMerits'?'thinmerit':'thinflaw'}:${id}`} content={<ThinBloodReference category={key} id={id}/>}>{names[id]}</HelpLabel></li>)}</ul></div>)}<p>Maldição herdada: {oCharacter.thinCurse||'—'}</p></section>}
        {oCharacter.narrative && <dl>{Object.entries(oCharacter.narrative).map(([key,value])=><div key={key}><dt className="font-bold text-amber-200">{{role:'Papel',motivation:'Motivação',secret:'Segredo',relationship:'Vínculo',hook:'Gancho'}[key]}</dt><dd>{value}</dd></div>)}</dl>}
-       {bIsWerewolf && <section className="mt-3"><h3>Dons de W5</h3><ul>{(oCharacter.gifts||[]).map(g=>{const d=W5_GIFTS.find(x=>x.id===g.id);return <li key={g.id}>{d?.name} ({d?.english}) — {d?.reference}</li>})}</ul><h3>Ritos</h3><ul>{oCharacter.rituals.map(r=><li key={r.id}>{r.name} — {r.description}</li>)}</ul></section>}
-       {!bIsWerewolf&&oCharacter.rituals.length>0&&<section className="mt-3"><h3>Rituais de Sangue</h3><ul>{oCharacter.rituals.map(r=><li key={r.id}>{r.name} — {r.description}</li>)}</ul></section>}
+       {bIsWerewolf && <section className="mt-3"><h3>Dons de W5</h3><ul>{(oCharacter.gifts||[]).map(g=>{const d=W5_GIFTS.find(x=>x.id===g.id);return <li key={g.id}><HelpLabel title={d?.name ?? g.id} content={<W5GiftReference id={g.id} />}>{d?.name ?? g.id}</HelpLabel></li>})}</ul><h3>Ritos</h3><ul>{oCharacter.rituals.map(r=><li key={r.id}>{r.name} — {r.description}</li>)}</ul></section>}
+       {!bIsWerewolf&&oCharacter.rituals.length>0&&<section className="mt-3"><h3>Rituais e Cerimônias</h3><ul>{oCharacter.rituals.map(r=><li key={r.id}><RitualHelp ritual={r} /></li>)}</ul></section>}
        <PdfButton character={oCharacter} label="Imprimir / salvar PDF"/>
       </aside>
       <div className="flex justify-between items-center bg-black/40 p-4 rounded-xl border border-gray-800 shadow-lg backdrop-blur-sm">
@@ -409,6 +411,7 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
                         <div><strong className={sThemeAccentClass}>{fnT('steps.auspice')}:</strong> {oAuspiceDetail?.name || fnT('common.unknown')}</div>
                       </>
                   )}
+                  {oCharacter.chronicle?.faction && <div><strong className={sThemeAccentClass}>Seita ou facção:</strong> {oCharacter.chronicle.faction}</div>}
                   <div className="md:col-span-3"><strong className={sThemeAccentClass}>{fnT('characterSheet.concept')}:</strong> {oCharacter.concept}</div>
                   <div className="md:col-span-3"><strong className={sThemeAccentClass}>{fnT('characterSheet.ambition')}:</strong> {oCharacter.ambition}</div>
                   <div className="md:col-span-3"><strong className={sThemeAccentClass}>{fnT('characterSheet.desire')}:</strong> {oCharacter.desire}</div>

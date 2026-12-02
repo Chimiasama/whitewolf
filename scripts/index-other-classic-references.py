@@ -13,6 +13,30 @@ sources = {
 layouts = {edition: BookLayout((ROOT / 'docs' / file).read_text().split('\n'), edition) for edition, file in sources.items()}
 entries = {edition: {} for edition in sources}
 
+# These folios are isolated decimal lines in the sequential page run of the PT-BR source.
+changeling = layouts['changeling2']
+next_page = 77
+for index in range(7430, 16973):
+    if changeling.lines[index] == str(next_page):
+        changeling.removed.add(index)
+        next_page += 1
+assert next_page == 178
+for index, line in enumerate(changeling.lines):
+    if line.startswith(''):
+        level = len(line) - len(line.lstrip(''))
+        changeling.lines[index] = '•' * level + ' ' + line[level:].lstrip()
+
+requiem = layouts['requiem1']
+for index in range(len(requiem.lines) - 2):
+    first, middle, last = requiem.lines[index:index + 3]
+    if re.fullmatch(r'character \d{2,3}', first, re.I) and middle.casefold() == 'chapter two':
+        requiem.removed.update((index, index + 1))
+    if (first.casefold() == 'character' and (
+        middle.casefold() == 'chapter two' and re.fullmatch(r'\d{2,3}', last)
+        or re.fullmatch(r'\d{2,3}', middle) and last.casefold() == 'chapter two'
+    )):
+        requiem.removed.update(range(index, index + 3))
+
 def add(edition, key, first, stop):
     entries[edition][key] = {
         'text': layouts[edition].format(first, stop, key),
@@ -21,7 +45,7 @@ def add(edition, key, first, stop):
 
 for edition, starts, stop in [
     ('requiem1', [
-        ('Disciplinas', 7447), ('Potência do Sangue', 7468), ('Méritos', 7491),
+        ('Disciplinas', 7448), ('Potência do Sangue', 7468), ('Méritos', 7491),
     ], 7511),
     ('requiem2', [
         ('Disciplinas', 5569), ('Potência do Sangue', 5640), ('Méritos', 5645),
@@ -33,14 +57,14 @@ for edition, starts, stop in [
     ('changeling2', [
         ('Ator', 16907), ('Natureza', 16919), ('Fada', 16930), ('Objetos', 16942),
         ('Cena', 16952), ('Tempo', 16962),
-    ], 16978),
+    ], 16974),
     ('changeling2', [
         ('Boggan', 7227), ('Eshu', 7435), ('Nocker', 7611), ('Pooka', 7824), ('Redcap', 8036),
         ('Satyr', 8251), ('Sidhe', 8436), ('Sluagh', 8612), ('Troll', 8797),
     ], 8972),
     ('changeling2', [
         ('Dougal', 9044), ('Eiluned', 9143), ('Fiona', 9211), ('Gwydion', 9307), ('Liam', 9385),
-    ], 9486),
+    ], 9457),
 ]:
     for (name, first), (_, end) in zip(starts, starts[1:] + [(None, stop)]):
         add(edition, name, first, end)
@@ -76,16 +100,21 @@ for name, first, stop in [
     ('Pedras de Toque adicionais', 8543, 8551), ('Crúac', 11742, 11789), ('Feitiçaria Tebana', 11789, 11823),
 ]:
     add('requiem2', name, first, stop)
-for edition, first, stop in [('requiem1', 7385, 7433), ('requiem2', 5463, 5483)]:
-    for name in ['Movimento Cartiano', 'Círculo da Anciã', 'Invictus', 'Lancea et Sanctum', 'Ordo Dracul', 'Facção']:
+covenants = ['Movimento Cartiano', 'Círculo da Anciã', 'Invictus', 'Lancea et Sanctum', 'Ordo Dracul']
+for edition, start, boundaries in [
+    ('requiem1', 7386, [7411, 7415, 7420, 7424, 7426, 7428]),
+    ('requiem2', 5462, [5472, 5474, 5476, 5478, 5480, 5482]),
+]:
+    add(edition, 'Facção', start, boundaries[-1])
+    for name, first, stop in zip(covenants, boundaries, boundaries[1:]):
         add(edition, name, first, stop)
 for name, first, stop in [
     ('Aparência', 7135, 7149), ('Childling', 7137, 7141), ('Wilder', 7141, 7145), ('Grump', 7145, 7149),
-    ('Legado Seelie', 10229, 10256), ('Legado Unseelie', 10256, 10282), ('Pontos de Bônus', 9938, 9968),
-    ('Artes', 15163, 15240), ('Reinos', 16887, 16907), ('Qualidades e Defeitos', 9961, 9980),
+    ('Legado Seelie', 10229, 10256), ('Legado Unseelie', 10256, 10282), ('Pontos de Bônus', 9931, 9957),
+    ('Artes', 15163, 15240), ('Reinos', 16887, 16907), ('Qualidades e Defeitos', 9957, 9976),
     ('Quimera', 12739, 12820), ('Contatos', 12820, 12849), ('Sonhadores', 12849, 12869),
     ('Propriedades', 12869, 12899), ('Mentor', 12899, 12924), ('Recordação', 12924, 12960),
-    ('Recursos', 12960, 12990), ('Acompanhantes', 12990, 13014), ('Título', 13014, 13039), ('Tesouros', 13039, 13080),
+    ('Recursos', 12960, 12990), ('Acompanhantes', 12990, 13014), ('Título', 13014, 13039), ('Tesouros', 13039, 13118),
 ]:
     add('changeling2', name, first, stop)
 # Réquiem 2 includes its own descriptions of the common mortal Traits.
@@ -111,20 +140,26 @@ index_headings('requiem2', 5798, 6001, dict(zip(
 )))
 for edition, ranges in {
     'requiem1': [('Experiência', 7609, 7623), ('Atributos', 7306, 7325), ('Habilidades', 7325, 7347),
-        ('Crúac', 12352, 12425), ('Feitiçaria Tebana', 12663, 12713), ('Espiral do Sangue', 13049, 13069),
+        ('Crúac', 12352, 12489), ('Feitiçaria Tebana', 12663, 12713), ('Espiral do Sangue', 13049, 13069),
         ('Espiral das Maldições', 13069, 13096), ('Espiral da Besta', 13096, 13123), ('Humanidade', 7522, 7540),
         ('Rebanho', 8423, 8434), ('Status na facção', 8434, 8505)],
     'requiem2': [('Experiência', 5662, 5681), ('Batidas', 5681, 5700), ('Pedra de Toque', 6001, 6031),
-        ('Humanidade', 5521, 5527), ('Vitae inicial', 6717, 6729), ('Aspiração', 5360, 5394),
+        ('Humanidade', 5521, 5527), ('Vitae', 7016, 7039), ('Vitae inicial', 6717, 6729), ('Aspiração', 5360, 5394),
         ('Espiral do Ascendente', 12270, 12330), ('Espiral da Serpe', 12360, 12420), ('Espiral do Voivoda', 12482, 12543),
         ('Sentidos Aguçados', 8039, 8055), ('Altar', 8055, 8069), ('Sonhos Premonitórios', 8207, 8227),
         ('Território de caça', 8252, 8275), ('Refúgio', 8275, 8291), ('Rebanho', 8291, 8301),
         ('Aliados', 8849, 8877), ('Contatos', 8927, 8947), ('Mentor', 9106, 9134), ('Recursos', 9209, 9232),
-        ('Lacaios', 9232, 9265), ('Status na facção', 9291, 9327)],
-    'changeling2': [('Experiência', 24940, 24963), ('Especialidades', 11651, 11687), ('Glamour', 13263, 13283), ('Banalidade', 13348, 13370)],
+        ('Lacaios', 9232, 9252), ('Status na facção', 9291, 9327)],
+    'changeling2': [('Experiência', 24940, 24963), ('Especialidades', 11651, 11683), ('Força de Vontade', 13167, 13263), ('Glamour', 13263, 13348), ('Banalidade', 13348, 13473), ('Vitalidade', 13473, 13513)],
 }.items():
     for name, begin, end in ranges:
         add(edition, name, begin, end)
+
+entries['requiem2']['Força de Vontade'] = {
+    'text': layouts['requiem2'].format(5517, 5521, 'Willpower')
+        + '\n\n' + layouts['requiem2'].format(13256, 13261, 'Willpower'),
+    'lines': '5517–5520, 13256–13260',
+}
 
 # Keep the printed tables legible in the reference dialog.
 for edition, begin, end in [('requiem1', 7609, 7621), ('changeling2', 24940, 24951)]:

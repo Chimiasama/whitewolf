@@ -1840,107 +1840,107 @@ export const W5_RITES = [
   {
     "id": "w5-rite-abjuration",
     "name": "Rito de Abjuração",
-    "description": "Rite of Abjuration — W5, docs/Werewolf5ed:L12322. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Abjuration — W5, docs/Werewolf5ed:L12322. Purifica uma pessoa, lugar ou objeto. Expulsa espíritos que estejam possuindo o alvo e pode remover as propriedades sobrenaturais de um talismã."
   },
   {
     "id": "w5-rite-rage",
     "name": "Rito de Fúria",
-    "description": "Rite of Rage — W5, docs/Werewolf5ed:L12347. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Rage — W5, docs/Werewolf5ed:L12347. Eleva a Fúria da matilha antes de ela enfrentar perigo."
   },
   {
     "id": "w5-rite-tranquility",
     "name": "Rito de Tranquilidade",
-    "description": "Rite of Tranquility — W5, docs/Werewolf5ed:L12367. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Tranquility — W5, docs/Werewolf5ed:L12367. Reduz a Fúria dos Garou para que possam conviver com humanos, participar de encontros ou realizar outros ritos."
   },
   {
     "id": "w5-rite-contrition",
     "name": "Rito de Contrição",
-    "description": "Rite of Contrition — W5, docs/Werewolf5ed:L12383. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Contrition — W5, docs/Werewolf5ed:L12383. Formaliza uma reparação a um espírito ofendido ou ajuda a livrar o Garou do estado de desalento."
   },
   {
     "id": "w5-rite-the-forgetful-record",
     "name": "Rito de Registro Esquecido",
-    "description": "Rite of the Forgetful Record — W5, docs/Werewolf5ed:L12406. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of the Forgetful Record — W5, docs/Werewolf5ed:L12406. Convoca espíritos para apagar ou comprometer registros materiais e digitais que liguem os Garou a um incidente."
   },
   {
     "id": "w5-rite-the-living-caern",
     "name": "Rito de Caern Vivo",
-    "description": "Rite of the Living Caern — W5, docs/Werewolf5ed:L12431. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of the Living Caern — W5, docs/Werewolf5ed:L12431. Revitaliza um caern, renova o vínculo dos participantes com ele e fortalece sua conexão com a Umbra."
   },
   {
     "id": "w5-rite-shadow-passage",
     "name": "Rito de Passagem das Sombras",
-    "description": "Rite of Shadow Passage — W5, docs/Werewolf5ed:L12454. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Shadow Passage — W5, docs/Werewolf5ed:L12454. Abre temporariamente uma passagem entre o mundo físico e a Umbra para a matilha."
   },
   {
     "id": "w5-rite-dedication",
     "name": "Rito de Dedicação",
-    "description": "Rite of Dedication — W5, docs/Werewolf5ed:L12478. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Dedication — W5, docs/Werewolf5ed:L12478. Vincula espiritualmente suas roupas ao Garou. Elas desaparecem durante uma transformação incompatível e voltam quando ele pode vesti-las."
   },
   {
     "id": "w5-rite-kinseeking",
     "name": "Rito de Busca de Parentes",
-    "description": "Rite of Kinseeking — W5, docs/Werewolf5ed:L12508. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Kinseeking — W5, docs/Werewolf5ed:L12508. Ajuda a localizar um Garou que está prestes a passar pela Primeira Mudança ou a descobrir sua natureza."
   },
   {
     "id": "w5-rite-spirit-summoning",
     "name": "Rito de Invocação de Espíritos",
-    "description": "Rite of Spirit Summoning — W5, docs/Werewolf5ed:L12529. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Spirit Summoning — W5, docs/Werewolf5ed:L12529. Traz um espírito ausente ao encontro do mestre do rito. O espírito não fica obrigado a obedecer."
   },
   {
     "id": "w5-rite-binding",
     "name": "Rito de Aprisionamento",
-    "description": "Rite of Binding — W5, docs/Werewolf5ed:L12556. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Binding — W5, docs/Werewolf5ed:L12556. Vincula um espírito a um objeto, lugar ou pessoa. Espíritos mais poderosos são mais difíceis de vincular."
   },
   {
     "id": "w5-rite-shame",
     "name": "Rito de Vergonha",
-    "description": "Rite of Shame — W5, docs/Werewolf5ed:L12582. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Shame — W5, docs/Werewolf5ed:L12582. Agrava o desalento e rebaixa a posição do Garou alvo diante da comunidade."
   },
   {
     "id": "w5-rite-patronage",
     "name": "Rito de Patronato",
-    "description": "Rite of Patronage — W5, docs/Werewolf5ed:L12606. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Patronage — W5, docs/Werewolf5ed:L12606. Permite à matilha adotar como patrono um dos espíritos patronos das tribos de seus membros."
   },
   {
     "id": "w5-rite-celebration",
     "name": "Rito de Celebração",
-    "description": "Rite of Celebration — W5, docs/Werewolf5ed:L12643. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Celebration — W5, docs/Werewolf5ed:L12643. Celebra uma conquista da matilha em uma festividade conduzida pelo mestre do rito."
   },
   {
     "id": "w5-rite-caern-building",
     "name": "Rito de Construção de Caern",
-    "description": "Rite of Caern Building — W5, docs/Werewolf5ed:L12666. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Caern Building — W5, docs/Werewolf5ed:L12666. Desperta um caern adormecido ou permite reivindicar um caern hostil. A realização costuma mobilizar um septo inteiro."
   },
   {
     "id": "w5-rite-the-wolf-reborn",
     "name": "Rito de Lobo Renascido",
-    "description": "Rite of the Wolf Reborn — W5, docs/Werewolf5ed:L12701. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of the Wolf Reborn — W5, docs/Werewolf5ed:L12701. Permite à matilha canalizar sua Fúria para despertar o Lobo num companheiro que o perdeu."
   },
   {
     "id": "w5-rite-the-whispering-field",
     "name": "Rito de Campo Sussurrante",
-    "description": "Rite of the Whispering Field — W5, docs/Werewolf5ed:L12718. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of the Whispering Field — W5, docs/Werewolf5ed:L12718. Sintoniza os participantes com os arredores do caern para facilitar a percepção de intrusos."
   },
   {
     "id": "w5-rite-the-shrouded-glen",
     "name": "Rito de Clareira Oculta",
-    "description": "Rite of the Shrouded Glen — W5, docs/Werewolf5ed:L12740. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of the Shrouded Glen — W5, docs/Werewolf5ed:L12740. Desvia a atenção de visitantes comuns para proteger o caern de descobertas casuais."
   },
   {
     "id": "w5-rite-passage",
     "name": "Rito de Passagem",
-    "description": "Rite of Passage — W5, docs/Werewolf5ed:L12768. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Passage — W5, docs/Werewolf5ed:L12768. Marca a passagem de um Parente para a condição de Garou após uma tarefa que demonstre coragem, honra e sabedoria."
   },
   {
     "id": "w5-rite-accomplishment",
     "name": "Rito de Realização",
-    "description": "Rite of Accomplishment — W5, docs/Werewolf5ed:L12792. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of Accomplishment — W5, docs/Werewolf5ed:L12792. Reconhece publicamente as provações e os feitos que levaram um Garou à sua posição atual."
   },
   {
     "id": "w5-rite-the-winter-wolf",
     "name": "Rito de Lobo do Inverno",
-    "description": "Rite of the Winter Wolf — W5, docs/Werewolf5ed:L12818. Conferir condições, parada e efeitos no livro."
+    "description": "Rite of the Winter Wolf — W5, docs/Werewolf5ed:L12818. Cerimônia solene de despedida para um Garou idoso ou ferido que não consegue mais combater ao lado da matilha."
   }
 ];
 

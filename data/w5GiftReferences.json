@@ -1,0 +1,1579 @@
+{
+  "native-catfeet": {
+    "line": 9614,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Free",
+      "Pool": "None (Wits + Survival to activate reflexively)",
+      "Duration": "One scene"
+    },
+    "description": "The Garou gains supernatural balance and agility, together with an ability to survive falls from great height. Narrow, slippery, or moving surfaces provide little difficulty, and the werewolf can traverse them with equal ease. A cat-spirit grants this Gift.",
+    "system": "The Garou automatically succeeds in any attempt to keep their balance on any surface, so long as that surface can support their weight. They become immune to falling damage from heights of up to ten times their Honor in meters. If surprised, the Garou can activate this Gift reflexively with a Wits + Survival test at Difficulty 3. This Gift can be used in any form."
+  },
+  "native-eyes-of-the-owl": {
+    "line": 9632,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "Their eyes glowing an ominous yellow, the werewolf gains the ability to see in complete darkness. An owl- or cat-spirit grants this Gift.",
+    "system": "The user can see in any natural darkness without penalty. If the darkness is of supernatural origin, they gain their Wisdom as bonus dice on any attempt to resist it, if resistance is possible."
+  },
+  "native-hares-leap": {
+    "line": 9647,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Strength + Glory",
+      "Duration": "—"
+    },
+    "description": "The Garou can leap great distances, horizontally and vertically. This Gift is granted by a leaping animal spirit, such as a hare-, frog-, or kangaroo-spirit.",
+    "system": "The player tests Strength + Glory and leaps three meters horizontally or two meters vertically for every success on the test."
+  },
+  "native-penumbral-senses": {
+    "line": 9659,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Free",
+      "Pool": "Intelligence + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "The Garou’s senses become attuned to both the physical realm and the Umbra at once, enabling them to perceive both worlds simultaneously without penalty. A pattern spider grants this Gift.",
+    "system": "The player tests Intelligence + Wisdom against the Difficulty of the local Gauntlet (usually 2–5). If successful, the Garou can perceive and interact with denizens of both aspects of existence without penalty, at the Storyteller’s discretion. Although this ability doesn’t make them visible to physical entities if used from the Umbra, it does alert some spirits to their presence if used in the physical world."
+  },
+  "native-raging-strike": {
+    "line": 9677,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One attack"
+    },
+    "description": "The Garou channels their Rage directly into their blows. A dire wolf-spirit grants this Gift.",
+    "system": "The player makes a Rage Check to gain bonus dice equal to their Glory on a single Brawl attack."
+  },
+  "native-staredown": {
+    "line": 9687,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Charisma + Honor vs Composure + Resolve",
+      "Duration": "One scene"
+    },
+    "description": "With an unyielding gaze, the Garou establishes themselves as an apex predator, causing humans or animals to cower or submit. Other supernatural creatures are less likely to yield, but even they can be shaken by the burning eyes of a werewolf. A legendary wolf-spirit grants this Gift.",
+    "system": "This Gift can be used on any single human or animal, within two meters, with whom the Garou can establish eye contact. The Gift succeeds automatically on mundane humans and animals and causes the target to get out of the werewolf’s way while averting their eyes, if not outright groveling. Supernatural creatures and humans aware of the Garou and their powers are unaffected unless the player wins a Charisma + Honor vs Composure + Resolve test. A subject can be targeted by this Gift only once per scene, and the Gift cannot be used during a physical conflict. This Gift can be used in any form."
+  },
+  "native-sharpened-senses": {
+    "line": 9711,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The werewolf heightens their senses to a level combining the most sensitive traits of wolf and human. In homid and glabro forms, they gain the senses of a wolf, whereas other senses while in crinos, hispo, or lupus sharpen to that of a human. A wolf-spirit grants this Gift.",
+    "system": "Upon activating this Gift, the Difficulty of all Awareness tests made by the player are lowered by the character’s Wisdom, to a minimum of 2. This Gift can be used in any form."
+  },
+  "native-spirit-of-the-fray": {
+    "line": 9727,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "One Rage Check per additional opponent",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One attack"
+    },
+    "description": "Moving like a blur of fur, claws, and muscle, the Garou is able to attack multiple opponents within reach. A wolverine- or badger-spirit grants this Gift.",
+    "system": "The Gift allows the Garou to attack additional opponents, within reach, up to the character’s Glory, without penalty. Make a single attack roll and apply it to every opponent engaged and covered by the Rage expenditure (see cost). Any additional bonus to the attack applies to all opponents."
+  },
+  "native-thwarting-the-arrow": {
+    "line": 9742,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "Combining their nature as a tool-using human with the unpredictable nuances of spirit, the Garou exerts dominance over incoming projectiles — spears, arrows, and even bullets — causing them to waver in flight, reluctant to harm the user. A Weaver vector-spirit grants this Gift.",
+    "system": "The Garou gains their Honor as bonus dice to all tests to avoid projectile weapons. This Gift can be used only in crinos form."
+  },
+  "native-body-shift": {
+    "line": 9757,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "Stamina + Glory",
+      "Duration": "One scene"
+    },
+    "description": "The Garou is able to use fine-tuned shapeshifting to change the very nature of their physical body, becoming lither, stronger, or more dense at will, without changing form completely. The Gift is granted by a water-spirit.",
+    "system": "The player tests Stamina + Glory at a Difficulty of 2. Each success in the margin allows them to redistribute a single dot from one Physical Attribute to another. No Attribute can drop below 0 or exceed 5 dots through use of this Gift. At the Storyteller’s discretion, this Gift can also allow the user to contort their body to fit into spaces too tight for a normal body to traverse, such as common air ducts or water pipes. In this case, the Difficulty is based on the dimensions of the target space."
+  },
+  "native-jam-technology": {
+    "line": 9776,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Resolve + Honor",
+      "Duration": "One scene"
+    },
+    "description": "As creatures of inherent volatility, Garou who learn this Gift can extend the energies of the Wyld that exist within themselves to wreak havoc on the minute laws of order that govern technology — any device reliant on electronics or moving parts — to the point where they stop working. Computers freeze, cars won’t start, and cameras show only static. The effect is only temporary, and equipment resumes operation once the duration expires. A Wyld spirit of discord grants this Gift.",
+    "system": "The Garou beseeches the spirit for a turn and their player tests Resolve + Honor against the table below: Device Complexity Level Difficulty Computers (including mobile phones) 2 Electronics (including cameras) 3 Electrical or combustion engines (cars, trains, etc.) 4 Firearms and other chemical reactions (explosives, fire, etc.) 5 Strictly mechanical devices (winch, bicycle, mechanical lock) 6+ All equipment within 20 meters with a Difficulty matching or falling below (see table) the number of successes rolled stops functioning for the duration of the Gift. Note that it is entirely possible to overshoot the target, taking out a far wider range of devices than what was intended, but such are the vagaries of the Wyld."
+  },
+  "native-tongue-of-the-beasts": {
+    "line": 9810,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Manipulation + Wisdom, Charisma + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "The Garou has learned one of the secret tongues of the animal world and may communicate with — and even command — wild animals. A lion- or moose-spirit grants this Gift.",
+    "system": "The werewolf can speak freely with any animal, understanding them as if they would a person, limited by the animal’s perspective and mind. The animals might not generally be inclined to help the Garou but can be convinced to yield information with a Manipulation + Wisdom test or convinced to perform a task or service with Charisma + Wisdom. Difficulties range from 2 (asking a racoon where the factory dumps its trash) to 5 (having a pet stick insect sacrifice itself by shorting out an old circuit box). In general, the further from mammals the animal is and the more dire the information or service, the higher the Difficulty."
+  },
+  "ragabash-blissful-ignorance": {
+    "line": 9834,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "By standing completely still, the Garou can render themselves invisible to all observers, including monitoring devices and most spirits. A chameleon-spirit grants this gift.",
+    "system": "The Garou becomes practically invisible, so long as they remain still and silent. Any attempt to spot them is done at a Difficulty of 2 + the Gift user’s Wisdom. Any movement breaks the effect, and attempts to use the Gift for ambush are subject to the normal ambush rules, as the target has a chance to spot the attacker before the attack lands. (Test Wits + Awareness against the attacker’s Composure + Stealth.)"
+  },
+  "ragabash-crows-laughter": {
+    "line": 9852,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Manipulation + Honor vs Composure + Insight",
+      "Duration": "One scene or until resisted."
+    },
+    "description": "The werewolf spreads their jaws wide and directs a laugh of such derision at their target that the subject must exert all their will not to lose their temper. Whatever insecurities the target harbors rise to the fore, and self-control crumbles in their desire to shut the heckler up. Garou can use the Gift to distract a foe by drawing their attention, or as a desperate means to embolden packmates or other allies. A crow-spirit grants this Gift.",
+    "system": "The Gift must target a subject within sight and hearing of the user. The ragabash attacks the target in a Gift vs Composure + Insight conflict to cause superficial Willpower damage. A target successfully subjected to this Gift must then direct their attention and attacks at the user, unless they spend a point of Willpower to resist this urge. This Gift can also be used in homid form."
+  },
+  "ragabash-gremlins": {
+    "line": 9873,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Charisma + Glory",
+      "Duration": "One scene or permanent"
+    },
+    "description": "By intimidating the spirit within a technological device, the Garou can cause that device to malfunction or break down permanently. A havoc-spirit grants this Gift.",
+    "system": "The user targets a device in sight and within five meters and tests Charisma + Glory against the Difficulty of the device (below). A win means that the device is rendered unusable for the rest of the scene; a critical win renders the device completely inoperable and beyond repair. This Gift can also be used in lupus form.\n\nDevice complexity | Difficulty\nComputers (including mobile phones) | 2\nElectronics (including cameras) | 3\nElectrical or combustion engines (cars, trains, etc.) | 4\nFirearms and other chemical reactions (explosives, fire, etc.) | 5\nStrictly mechanical devices (winch, bicycle, mechanical lock) | 6+"
+  },
+  "ragabash-spiders-song": {
+    "line": 9897,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Resolve + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "By listening to the vibrations of the Weaver’s web, the werewolf can eavesdrop on any kind of long-distance verbal communication, whether sent by airborne signal or through a wired connection. The Garou must be aware that a conversation is happening to listen in on it, though they don’t need to know the identities of all the participants. A spider-spirit grants this Gift.",
+    "system": "The Garou’s player makes a Resolve + Wisdom test, with the number of successes indicating how much of the conversation they manage to catch. A single success yields only a few scattered words, whereas five or more (or a critical win) allows the user to hear every word, and possibly even identify who’s on the other end of the exchange. For conversations via landlines, the werewolf must place their ear against a telephone wire or cord; to listen in on cell phone discussions, they need only see one of the devices being used. Any encryption increases the Difficulty by 1 or more. This Gift can also be used in homid form."
+  },
+  "ragabash-blur-of-the-milky-eye": {
+    "line": 9923,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The werewolf’s form becomes a shimmering, indistinct blur, as though seen through a thick mist or a skewed lens, even in broad daylight. The Garou does not become invisible, but the Gift makes spotting or attempting to land a physical attack on them much harder. A chameleon-spirit grants this Gift.",
+    "system": "The ragabash gains their Wisdom bonus to all Stealth tests, as well as to defensive tests against physical attacks for the rest of the scene. The Gift lapses as soon as the user interacts directly with a subject, such as attacking them or engaging them in conversation."
+  },
+  "ragabash-open-seal": {
+    "line": 9940,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Manipulation + Honor",
+      "Duration": "—"
+    },
+    "description": "The werewolf coaxes a spirit to open a physically locked or barred lid, door, or seal. Electronic locks present progressively higher Difficulties, as do devices sealed by mystical means. A raccoon-spirit grants this Gift.",
+    "system": "Purely mechanical locks or bars open automatically when this Gift is employed. Electronic or supernatural devices require a Manipulation + Honor test versus a Difficulty set by the Storyteller (2 for a regular electronic lock, 5 for a sorcerously augmented fingerprint scanner). Some extremely advanced locks might even be beyond this Gift’s ability to open, at the Storyteller’s discretion. This Gift can also be used in homid form."
+  },
+  "ragabash-pulse-of-the-prey": {
+    "line": 9958,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Intelligence + Wisdom",
+      "Duration": "One session"
+    },
+    "description": "The werewolf can home in on anyone and track that individual, as long as the user knows the target’s name and face. Targets actively hiding are harder to track, but even they can be found, given enough time and effort. A dog-spirit grants this Gift.",
+    "system": "No roll is required to track a human who isn’t in hiding. Tracking a supernatural creature, or a human who is actively hiding, requires an Intelligence + WisCHAPTER\n\nSIX: GIFTS , R ITES, AND GEAR\n\ndom test against Intelligence + Streetwise (for urban hiding places) or Intelligence + Survival (in rural areas). The Difficulty rises if a target has supernatural ways to conceal themselves. The time required depends both on the distance to the target and the result of the roll. The higher the margin, the quicker the target can be located. This Gift can also be used in lupus form."
+  },
+  "ragabash-scent-of-running-water": {
+    "line": 9981,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "Free / 1 Willpower",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "Use of this Gift lets the Garou make themselves impossible to track via mundane means while also making supernatural tracking harder. A fox-spirit grants this Gift.",
+    "system": "Subsequent to the Gift’s activation, the Garou leaves no physical evidence of their passing (footprints, disturbed vegetation, DNA traces, etc.). The Garou also gains their Wisdom as a bonus to any test to avoid supernatural tracking. Activating this Gift is free for its user, but by spending a Willpower the player can extend the Gift’s effects to their character’s pack for one scene. This Gift can also be used in lupus form."
+  },
+  "ragabash-lunas-blessing": {
+    "line": 9999,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Rage Check + 1 Willpower",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "One night"
+    },
+    "description": "By howling a prayer to Luna while she’s visible in the sky, Garou can convince her to temporarily rescind her silver curse. Until the next sunrise, as long as the user can see the moon in the sky, the Garou is no longer vulnerable to silver, and the lunar metal is treated like any other. A Lune grants this Gift.",
+    "system": "To activate this Gift, the moon must be visible to the Garou. Once activated, by a beseeching howl directed at Luna, treat silver damage up to the Wisdom of the user (per damage source) as Superficial."
+  },
+  "ragabash-thieving-talons-of-the-magpie": {
+    "line": 10015,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Intelligence + Honor",
+      "Duration": "One turn for each Willpower spent"
+    },
+    "description": "The Garou can steal the supernatural powers — werewolf Gifts, the blood-curses of vampires, or other equivalents — of others for their own use. While in the user’s possession, these same powers are unavailable to the original owner. A magpie-spirit grants this Gift.",
+    "system": "This Gift can target a supernatural power or ability of anyone in sight of the user, who needs only to have witnessed the power in use by the subject. The ability must be one learned by, not inherent to, the target. (A Garou’s Gift can be stolen, but their ability to shapeshift cannot, for example.) The player tests Intelligence + Honor against the rating of the power: the Rank of a Gift or appropriate value for another supernatural target. (If no rating exists, the Storyteller should assign an appropriate Difficulty.) On a success, the target loses the power, and any effects derived from it expire immediately. Starting with the next turn, the werewolf is able to use the power as if it was a Gift possessed by them, substituting Honor for any non-Garou Trait required. At the start of each turn thereafter, a Willpower point must be spent or the power returns to the original owner."
+  },
+  "ragabash-the-thousand-forms": {
+    "line": 10043,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 or more Rage Checks",
+      "Action": "Minor",
+      "Pool": "Dexterity + Glory",
+      "Duration": "One scene"
+    },
+    "description": "This Gift allows the Garou to transcend the limitations of their werewolf nature and assume the shape of any mundane animal, ranging in size from a chicken to a grizzly bear. The Garou gains the senses of the animal they transform into, but the user is subject to the same limitations in regard to communication as when assuming the lupus form. A Wyld-spirit grants this Gift.",
+    "system": "The player tests Dexterity + Glory. If the shape desired is particularly large, small, or exotic, the Difficulty may increase by 1 or more at the Storyteller’s discretion. Upon a failure, the user can repeat the attempt by making another Rage check and adding successes to the previous test. The Gift user keeps their Mental Attributes, but their other pools depend on the shape assumed. (For examples, see animals on p. 291.) This Gift can be used in any form."
+  },
+  "ragabash-whelp-body": {
+    "line": 10065,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Resolve + Honor vs Stamina + Occult",
+      "Duration": "One story"
+    },
+    "description": "This terrible curse causes a foe’s body to shrivel and weaken, their arms shaking with effort and their legs buckling beneath them. Only those who have enough knowledge of the spirits involved are able to mount an effective defense against the effects. Use of this Gift on fellow Garou is considered a dire affront, and duels have been fought to the death for less. A disease-spirit grants this Gift.",
+    "system": "This Gift can target anyone within five meters and in sight of the user, whose player must test Resolve + Honor against Stamina + Occult of the target. For each success in the margin, the target loses a single dot from one of their Physical Attributes (to a minimum of zero) as their bodies are ravaged by a withering spiritual affliction. The effects persist for the rest of the story, though they can sometimes become permanent, at the Storyteller’s discretion."
+  },
+  "theurge-ensnare-spirit": {
+    "line": 10092,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Wits + Honor vs Power",
+      "Duration": "One scene"
+    },
+    "description": "Invoking mandates given by Gaia in times of legend, the Garou halts a spirit in its tracks, as well as weakening its defenses against further Gifts. A Weaver-spirit of law grants this Gift.",
+    "system": "The spirit must be present and in the same realm (physical or spiritual) as the user. The target spirit is subject to a two-dice penalty in any attempt it might make to resist or that the user might make to bargain with it or command it (including the use of Command Spirit). The spirit is also forced to stay where it is, unless it breaks free on a Power test (subject to the two-dice penalty) against the Wits + Honor of the user. This Gift cannot be used on an already hostile spirit, and any attempt to harm the spirit causes the Gift to lapse."
+  },
+  "theurge-mothers-touch": {
+    "line": 10114,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Intelligence + Glory",
+      "Duration": "—"
+    },
+    "description": "The theurge channels spiritual power through their hands to heal the wounds of any other living creature. This Gift may not heal the user, spirits, or the undead. A bear-spirit grants this Gift.",
+    "system": "Make a Gift test. The subject heals Superficial physical damage equal to the number of successes. If the number of successes exceeds the subject’s current Rage, a single level of Aggravated damage can be healed in place of a Superficial one. This Gift can be used in any form."
+  },
+  "theurge-shadow-sense": {
+    "line": 10129,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Free",
+      "Pool": "Wits + Wisdom",
+      "Duration": "One turn"
+    },
+    "description": "This Gift allows the user to sense the supernatural world around them and pierce supernatural deceptions. It does not automatically allow a Garou to detect intent or allegiance, however, and much of what they see will be colored by their own preconceptions. A raven-spirit grants this Gift.",
+    "system": "On a successful Wits + Wisdom test, this Gift alerts the Garou if supernatural elements or creatures are nearby, though it does not specify their exact location or identity. The Difficulty for the test is 2, but it can be modified by powers that allow supernatural creatures to conceal their presence, such as the vampiric ability to elude observation."
+  },
+  "theurge-sight-from-beyond": {
+    "line": 10148,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower or free",
+      "Action": "Full or free",
+      "Pool": "Intelligence + Wisdom",
+      "Duration": "—"
+    },
+    "description": "The wielder of this Gift receives prophetic visions — glimpses of the Umbral landscape, the future, or the past, sometimes as dreams and other times in waking moments. The visions are rarely clear and appear dreamlike or symbolic, but they can warn of immediate danger or act as beacons in the face of difficult choices. A dream-spirit grants this Gift.",
+    "system": "The prophetic visions can come unbidden, in which case the Storyteller decides when and how they manifest. If desired, the Storyteller can have the player test Intelligence + Wisdom to reveal clues about the story or warn about danger in some degree and clarity determined by the number of successes. Once per scene, a player may also try to provoke these visions intentionally by spending a point of Willpower. A similar test is then made, with the Storyteller revealing clues to clarity and extent based on the number of successes."
+  },
+  "theurge-banish-spirit": {
+    "line": 10172,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage",
+      "Action": "Full",
+      "Pool": "Resolve + Glory vs Power",
+      "Duration": "One scene"
+    },
+    "description": "Invoking their role as spiritual guardian, the Garou looses their Rage upon a spirit possessing an object or person and attempts to drive it back into the Spirit Wilds. An Incarna avatar grants this Gift.",
+    "system": "The spirit must be present and in the same realm (physical or spiritual) as the user. On a successful Resolve + Glory vs Power test, the spirit is forced to abandon the object or person possessed and retreat fully into the Umbra. Upon leaving, a malevolent spirit can cause its Power minus the margin on the Gift test as Aggravated damage to its possessed subject. Once banished, most spirits cannot inhabit another subject for the entire scene, though some can, at the Storyteller’s discretion. If used in the Umbra, this Gift will instead force the spirit to retreat or flee."
+  },
+  "theurge-grasp-from-beyond": {
+    "line": 10194,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1–3 Willpower",
+      "Action": "Free",
+      "Pool": "Resolve + Wisdom",
+      "Duration": "—"
+    },
+    "description": "This Gift allows the user to bring objects in and out of the Umbra, assuming they have a physical form to begin with, even if they aren’t Dedicated to the user. (See Rite of Dedication, p. 183) A magpie-, beaver-, or possum-spirit grants this Gift.",
+    "system": "As part of crossing the Gauntlet (see p. 230) or while peering into the physical world from the Umbra, the user grips the physical object firmly and pulls it into the Spirit Wilds — or out, making a Resolve + Wisdom test against the local Gauntlet. Failing the test means the object remains where it is, though the user is unaffected. Willpower cost depends on the size of the object, with a small item (a book or laptop) requiring a single point, and a large one (a car or tent) requiring three."
+  },
+  "theurge-mindspeak": {
+    "line": 10214,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Resolve + Wisdom",
+      "Duration": "One scene or until contact is broken."
+    },
+    "description": "The werewolf may send and receive thoughts to a single subject, establishing two-way communication if desired. A dream-spirit grants this Gift.",
+    "system": "The user concentrates and sends a mental message to the chosen subject. If the user hasn’t met the subject in person, the target must be in line of sight. If the subject is known to the user but not present, a Resolve + Wisdom test is required to establish contact. (Difficulty depends on the distance and whether the user is familiar with the subject’s location. A subject relaxing at home is a 2, whereas a subject hidden on another continent is 5.) Once contact is established, thoughts can travel in both directions, so long as both participants are willing. This Gift cannot be used to read the mind of a subject; only thoughts intended for the other party can be sensed. Any major distraction, such as either party being harmed, breaks the connection. This Gift can be used in any form."
+  },
+  "theurge-umbral-tether": {
+    "line": 10238,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "Until exiting the Umbra"
+    },
+    "description": "Entering the Umbra is always perilous, not least because of its shifting spiritual geography, which one moment corresponds to the physical world and the next appears as something else altogether. This Gift allows the user to find their way back to their entry point by creating a silvery thread that connects them to the point where they first crossed the Gauntlet. A pigeon-spirit grants this Gift.",
+    "system": "The user must activate this Gift as they enter the Umbra. From then until they exit the Umbra, they can always find their way back by following the silver cord, which can be seen only by the user. They also gain their Wisdom as bonus dice to any attempt to navigate the Spirit Wilds, as the tether helps them avoid going in circles or retracing their steps. This Gift can be used in any form."
+  },
+  "theurge-command-spirit": {
+    "line": 10261,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Charisma + Honor vs Power",
+      "Duration": "One scene"
+    },
+    "description": "This Gift allows the werewolf to dominate a spirit by issuing commands that must be obeyed. The Gift does not allow a Garou to summon spirits at will, however. Most spirits take offense at being subjected to this Gift, and clever spirits often try to subvert the intent by twisting the word of the command to their benefit — or to the misfortune of the user. An Incarna avatar grants this Gift.",
+    "system": "The spirit must be present and in the same realm (physical or spiritual) as the user. For each command, the player must defeat the spirit in a Charisma + Honor vs Power test. Spirits cannot be ordered to inflict harm on themselves or anything that they are bound to or possessing, and neither can they be ordered to depart from a bound or possessed object or creature."
+  },
+  "theurge-drain-spirit": {
+    "line": 10284,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage",
+      "Action": "Full",
+      "Pool": "Resolve + Glory vs Power",
+      "Duration": "—"
+    },
+    "description": "The Garou is able to suck the essence out of a spirit, draining it like a leech to fuel the user’s own mental reserves. Most werewolves are unwilling to use this power except as a last resort against already antagonistic spirits, but some unscrupulous spirit-talkers have fallen into the callous habit of treating every spirit as a potential battery. Needless to say, use of this Gift will permanently antagonize the spirit subjected to it. A leech- or lamprey-spirit grants this Gift.",
+    "system": "The spirit must be present and in the same realm (physical or spiritual) as the user. By the player’s engaging in a Resolve + Glory vs Power test, the werewolf can restore a point of Superficial Willpower damage for each success in the margin, damaging the spirit by an equal amount. Failing the contest causes a point of Aggravated Willpower damage to the user. A spirit can be affected by this Gift only once per scene."
+  },
+  "theurge-feral-regression": {
+    "line": 10307,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage",
+      "Action": "Full",
+      "Pool": "Intelligence + Glory vs Resolve + Occult",
+      "Duration": "One story"
+    },
+    "description": "By channeling the power of the Wyld into a subject, the Garou devolves their target’s mind to that of an animal. Usage of this Gift on other Garou is considered a heinous violation, and reprisals are usually quick and dire. Only those who have enough knowledge of the spirits involved are able to mount a significant defense against the effects. Various Wyld gafflings teach this Gift.",
+    "system": "The Gift can target anyone within sight of the user, whose player must test Intelligence + Glory against Resolve + Occult of the target. For each success in the margin, the target loses a single dot from one of their Mental Attributes, though no Attribute can go below 0. The effects persist for the rest of the story, though they can sometimes become permanent, at the Storyteller’s discretion."
+  },
+  "theurge-living-ward": {
+    "line": 10328,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Resolve + Honor vs Power",
+      "Duration": "One scene unless lowered earlier"
+    },
+    "description": "By concentrating, the Garou can turn themselves into a ward against spirits, repelling all but the most powerful Umbral entities. They cannot perform other actions as long as they maintain this ward, however, and upholding it for any length of time takes a heavy toll on their mind. A legendary wolf-spirit grants this Gift.",
+    "system": "As long as the user concentrates, no spirit can come within three meters of the living ward without defeating the werewolf’s player in a Power vs Resolve + Honor test. If the Garou using this Gift fails in this contest, they must immediately lower their ward or spend Willpower equal to the amount by which they failed the contest."
+  },
+  "philodox-ancestral-conviction": {
+    "line": 10349,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The Philodox taps into the conviction of the Garou as a people, imbuing their words with weight and credibility. A legendary wolf-spirit grants this gift.",
+    "system": "The Garou gains their Honor as bonus dice on Persuasion Skill tests versus other Garou. This Gift can be used in any form."
+  },
+  "philodox-gaias-candor": {
+    "line": 10362,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Charisma + Glory vs Composure + Subterfuge",
+      "Duration": "One question"
+    },
+    "description": "The Gift’s user looms over the subject and asks a question, their voice infused with threat and the promise of swift punishment. By the subject’s scent, the user can tell whether the subject believes their own answer or not. (Note that the victim can still decline to answer.) A truth-spirit grants this Gift.",
+    "system": "No test is required for a human unaware of the Garou or their powers. Another supernatural creature or a human with previous experience of the Garou can attempt to resist the effect, in which case the user’s player must win a Charisma + Glory test against Composure + Subterfuge."
+  },
+  "philodox-porcupines-reprisal": {
+    "line": 10380,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "—"
+    },
+    "description": "Damage sustained in close combat by the Garou redounds on their assailant, administering instant justice. A hedgehog-spirit grants this Gift.",
+    "system": "Upon receiving damage from a brawl or melee attack, the user can make a Rage Check to immediately deal Superficial damage equal to their Glory on the attacker. The damage cannot exceed the amount sustained in the original attack."
+  },
+  "philodox-sense-the-true-form": {
+    "line": 10394,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Free",
+      "Pool": "Wits + Wisdom",
+      "Duration": "—"
+    },
+    "description": "The Garou is able to smell the true nature of anyone they meet, literally sniffing out an individual’s true form and detecting anything that isn’t a mundane human. Unless they’ve met the creature type before, they might not be able to recognize the scent, though. A vulture-spirit grants this Gift.",
+    "system": "The player makes a Wits + Wisdom test against a Difficulty depending on the creature faced: Detecting a fellow Garou is Difficulty 2, Kin before their First Change is 3, whereas something almost indistinguishable from a mundane human, such as a sorcerer, might be Difficulty\n\n5. Vampires lie somewhere between Difficulty 2 and 4, depending on whether they are actively masquerading as mortal and their general level of monstrosity. This Gift can be used in any form."
+  },
+  "philodox-beasts-fealty": {
+    "line": 10416,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Charisma + Honor",
+      "Duration": "Until lapsed"
+    },
+    "description": "The Garou’s authority extends into the realm of ordinary beasts, so that they can command the loyalty of any single animal. The animal follows their commands unconditionally. A lion- or falcon-spirit grants this Gift.",
+    "system": "The Garou targets one animal within line of sight, and the player rolls Charisma + Honor against Difficulty\n\n3. If successful, the user is able to communicate with and issue commands to the animal, and the animal obeys unto death. The power lasts until the Garou releases the animal from its obligation to them or until the animal dies. This Gift can hold sway over only one animal at a time."
+  },
+  "philodox-command-the-gathering": {
+    "line": 10434,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One scene or until effect is broken or lapses"
+    },
+    "description": "The Gift user’s words take on a deific quality, and their magnetism draws the attention of people and beings within hearing and viewing distance. This effect includes animals and people who don’t speak the same language, so care must be taken to not draw unwanted attention. A bird-of-paradise–spirit, or another attention-grabbing animal spirit, can teach this Gift.",
+    "system": "Once active, the Gift makes the user the focus of attention for everyone within hearing or line of sight, and the player can add the character’s Glory as dice bonus to any public speech or presentation involving Persuasion or Performance. Mundane humans and animals are drawn toward the user, and it’s impossible to use this Gift and retain any semblance of discretion. Physical altercation in the presence of the user breaks the effect, and the Gift can’t be used while the werewolf is engaged in a physical conflict or outright combat."
+  },
+  "philodox-fangs-of-judgment": {
+    "line": 10459,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Resolve + Honor",
+      "Duration": "Until the death of the selected enemy or the sentence is revoked"
+    },
+    "description": "The Gift’s user passes sentence on an enemy, declaring their life forfeit. Members of the user’s pack find their claws and fangs sharpened against the designated enemy, the better to send them to an early grave. Any number of predator-spirits grant this Gift.",
+    "system": "The Gift’s user selects a visible subject who has previously caused harm to a member of their pack, and the player makes a Resolve + Honor test at Difficulty 3. If successful, the pack’s natural weapons gain +1 damage against the designated target. Only one enemy can be marked by a single Garou, and the effects aren’t cumulative if targeted by other Garou with the same Gift. The Gift lasts until that enemy is dead or the sentence is revoked, but the latter can be done only in the presence of the subject."
+  },
+  "philodox-scent-of-the-past": {
+    "line": 10481,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Intelligence + Wisdom",
+      "Duration": "One turn"
+    },
+    "description": "By inhaling the scent of an object or place, the Garou can catch glimpses of events that occurred in the target’s vicinity. More dramatic events leave stronger scents, and picking out details and minor occurrences calls for great skill. A crow-spirit or another animal-spirit that thrives in multiple environments, witnessing many events, can grant this Gift.",
+    "system": "Make an Intelligence + Wisdom test against a Difficulty depending on the information sought. Sensing the circumstances of a duel fought last week with a specific weapon is Difficulty 2, but gaining information on the members of a covert meeting in a park years ago approaches Difficulty 6 or higher. Each point of margin on the roll allows the user to gain progressively more detailed information. This Gift can also be used in lupus form."
+  },
+  "philodox-geas": {
+    "line": 10504,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Manipulation + Glory vs Composure + Resolve",
+      "Duration": "Until completion of the act, the scene ends, or the geas is lifted"
+    },
+    "description": "The Garou is able to issue an inviolable command to a single person, forcing them to perform an act of the Gift user’s choice. The Gift does not allow for the extraction of information in any way, however, and acts that go against the nature or self-preservation of the victim are often resisted. Weaver-spirits and spirits that observe rigid hierarchies grant this Gift.",
+    "system": "The Garou must issue the order vocally and in the presence of the subject. Other supernatural creatures and humans familiar with the Garou can resist (see pool above), as can anyone if the command goes against their nature or would cause harm to those the subject loves. An order that would directly harm the victim, such as shooting themselves or stepping into a fire, automatically fails, as do commands that demand the impossible. Until the target completes the act or the Garou releases them from the geas, the target attempts to accomplish the act for the rest of the scene."
+  },
+  "philodox-oathbreakers-bane": {
+    "line": 10530,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "Indefinitely or until oath is broken"
+    },
+    "description": "The Garou can bind another person to a promise and become supernaturally attuned to its upholding. The moment it’s broken, they user knows. An elephant-spirit or snake-spirit grants this Gift.",
+    "system": "The subject must make the oath in person to the user. The oath must be something that the taker both understands and accepts. It can be as succinct or detailed as the Gift’s user wants, but the promise remains in effect while both the oath forger and the oath taker remember it. Thus, it isn’t uncommon for the forger to seek out the taker to remind them of their promise. The Garou immediately senses the oath being broken, no matter the distance or time passed. Thereafter, any attempt by the user to track the oath breaker gives the player bonus dice equal to the Garou’s Honor."
+  },
+  "philodox-strength-of-purpose": {
+    "line": 10551,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "Honor",
+      "Duration": "—"
+    },
+    "description": "Finding strength from their responsibility as Gaia’s protectors, the Gift’s user can replenish their reserves of mental fortitude from their Rage. A stone- or fire-spirit grants this Gift.",
+    "system": "The Garou’s player rolls one die for each point of Honor the character possesses, healing one point of Superficial Willpower damage for each success, or one of Aggravated Willpower damage for two successes. This Gift can be used only once per session and can be used in any form."
+  },
+  "philodox-take-the-true-form": {
+    "line": 10567,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Manipulation + Honor vs Stamina + Resolve",
+      "Duration": "Margin number of turns or the user changes form"
+    },
+    "description": "The Garou forces a shapeshifting creature to return to its “natural” form. This includes Garou, some vampires, and other, stranger creatures with the ability to change form. A river-spirit grants this Gift, washing away adornment and deception.",
+    "system": "The Garou commands the subject to return to their natural form, and the player tests Manipulation + Honor against the target’s Stamina + Resolve. On a win, the subject returns to their normal form, following their usual rules, and are then unable to change shape for a number of turns equal to the margin. This Gift can be used in homid or lupus form, and the Gift ceases to be active if the user changes form during its effect."
+  },
+  "galliard-animal-magnetism": {
+    "line": 10599,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "At once repellent and attractive, the werewolf exudes a feral aura that draws the attention of humans to them. A peacock-spirit or a spirit associated with attraction (emotional or otherwise) grants this Gift.",
+    "system": "The Garou’s player gains their Glory as bonus dice on Social Skill tests versus human subjects. This Gift can also be used in homid form."
+  },
+  "galliard-call-the-ridden": {
+    "line": 10621,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Minor",
+      "Pool": "Composure + Honor vs Resolve + Insight",
+      "Duration": "One scene"
+    },
+    "description": "This Gift attracts creatures possessed by spirits and can lure them into traps or simply flush them from hiding. Any spirit with the ability to possess can teach this Gift.",
+    "system": "The Garou’s player makes a Gift test against the Resolve + Insight of any possessed creatures within earshot of the call. The possessed that fail to resist make every effort to reach the source of the call, as long as doing so presents no obvious hazard to their physical wellbeing (such as walking through toxic runoff or jumping unaided into a deep chasm)."
+  },
+  "galliard-eyes-of-the-cobra": {
+    "line": 10637,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Willpower",
+      "Action": "Minor",
+      "Pool": "Charisma + Glory vs Composure + Resolve",
+      "Duration": "One scene or until effect is broken, such as by the victim reaching the user"
+    },
+    "description": "Locking eyes with a subject, the Garou can draw the victim toward them through sheer force of personality. A snake-spirit grants this Gift.",
+    "system": "As long as the user keeps eye contact with a victim, the victim moves toward the Garou, as if in a trance, performing no other action until they are within arm’s reach, at which point the effect ends. Other supernatural creatures and humans aware of the Garou and their powers can attempt to resist the user’s Charisma + Glory with Composure + Resolve, but once under the effect of the Gift they are unable to look away. Catching the eye of someone actively attempting to avoid the Gift user’s gaze requires a contest of the user’s Resolve + Intimidation vs the target’s Wits + Awareness. Any attempt at violence against the victim breaks the effect, as do other life-threatening situations, and the victim can attempt to avoid attacks as normal."
+  },
+  "galliard-howl-of-assembly": {
+    "line": 10657,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "Charisma + Honor",
+      "Duration": "—"
+    },
+    "description": "The Garou sends their howl far beyond the normal range of sound and imbues it with great emotion, stirring the hearts of fellow werewolves. Those who heed the call find their resolve hardened. A song-spirit or the spirit of an animal known for its unique call grants this Gift.",
+    "system": "The Garou’s player tests Charisma + Honor against a Difficulty of 2. If successful, other Garou who hear the howl and join the presence of the Gift’s user heal a point of Willpower. For each success in the margin, the sound reaches an additional 100 meters. A character can be affected by this Gift only once per session. This Gift can also be used in Lupus form."
+  },
+  "galliard-song-of-rage": {
+    "line": 10675,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Charisma + Glory",
+      "Duration": "—"
+    },
+    "description": "The Garou sings a song of past grievances, current peril, and future pain, giving voice to the anguish of Gaia and stoking the Rage in their packmates.",
+    "system": "Make a Gift test at Difficulty 3. If successful, all other members of the user’s pack within earshot gain a point of Rage, or two points on a critical win. A character can be affected by this Gift only once per session."
+  },
+  "galliard-song-of-serenity": {
+    "line": 10688,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Composure + Honor",
+      "Duration": "One scene or until effect is broken, such as by the victim reaching the user"
+    },
+    "description": "The Garou sings a mellifluous song, calling to mind peaceful times and loved ones, soothing the raging fire in the hearts of the pack.",
+    "system": "Make a Gift test at Difficulty 3. If successful, all members of the user’s pack within earshot lose a point of Rage, or two points on a critical win, to a minimum of 1. Pack members in frenzy can make a Composure + Resolve test at Difficulty 3 to snap out of the frenzy and leave Crinos form as normal (see p. 139). A character can be affected by this Gift only once per scene."
+  },
+  "galliard-song-of-valor": {
+    "line": 10703,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Charisma + Honor",
+      "Duration": "One scene"
+    },
+    "description": "By singing of the heroic deeds of ancient Garou, the Gift’s user inspires their packmates. Those who listen feel a surge of power within them, as if encouraged by Gaia to follow in the footsteps of legendary werewolves.",
+    "system": "Make a Gift test at Difficulty 3. If successful, all members of the user’s pack within earshot are inspired to greater deeds. When their players spend Willpower to reroll dice, they may reroll any number in a pool, rather than just three (Brutal results still cannot be rerolled, see p. 133). This Gift can be used only once per session."
+  },
+  "galliard-song-of-inspiration": {
+    "line": 10719,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Manipulation + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "The Garou sings a ballad celebrating the creative use of a specific knowledge or aptitude. Members of the pack attempting feats in that field find their abilities enhanced beyond their usual levels.",
+    "system": "The Garou’s player chooses a Social or Mental Skill and makes a Gift test at a Difficulty 3, or 2 if the user themselves possesses the Skill at 2 or more dots. On a win, other members of the pack gain a bonus die for tests of that Skill. A critical win on the Gift test yields a twodice bonus instead."
+  },
+  "galliard-against-the-odds": {
+    "line": 10736,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Glory",
+      "Duration": "—"
+    },
+    "description": "Summoning inner strength at the brink of defeat, the Garou emboldens their pack and turns the tables in the darkest of hours. A warthog- or badger-spirit grants this Gift.",
+    "system": "The player rolls a pool equal to the Garou’s Glory. Each success enables each member of the pack (including the Gift user) to restore one level of Superficial Willpower damage. This Gift can be used only once per story."
+  },
+  "galliard-break-the-shackles": {
+    "line": 10751,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Resolve + Glory",
+      "Duration": "—"
+    },
+    "description": "A Garou can use this gift to cut through supernatural coercion or outright mind control, severing the chains that bind another person’s mind. Any winged spirit may grant this Gift, as may spirits associated with Gorgon.",
+    "system": "The Gift’s user looks into the eyes of the subject and lets out a short, sharp roar, and the player makes a Gift test. The Difficulty depends on the type of effect controlling the subject and the power of the creature behind it, but the default is 3. The Storyteller can allow the subject to add their Resolve to the Gift test pool if they are actively trying to resist the effect themselves."
+  },
+  "galliard-defy-death": {
+    "line": 10768,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "Free",
+      "Action": "Free",
+      "Pool": "Honor",
+      "Duration": "—"
+    },
+    "description": "Like Garou of legend, the Gift’s user is able to cheat death, their body rapidly healing as they dance at the brink of defeat. A wolf- or bear-spirit grants this Gift.",
+    "system": "If their Health is fully depleted by Aggravated damage, the Garou’s player immediately rolls a pool equal to the character’s Honor. Each success enables them to heal one level of Health damage. This Gift can be used only once per session. This Gift can be used in any form."
+  },
+  "galliard-dreamwalk": {
+    "line": 10785,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full scene",
+      "Pool": "Wits + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "The Garou can have a spirit enter another’s dreams via strange pathways through the depths of the Umbra, changing those dreams or simply participating in their cryptic narrative. The Gift can be used to leave messages, to unnerve the dreamer, or to gain a better understanding of a stranger’s mind. A dream-spirit grants this Gift.",
+    "system": "The Gift user’s player makes a Gift test against a Difficulty set by the Storyteller, depending on what they’re trying to accomplish: 2 to simply observe, 3 to leave a message, and up to 4 or more to completely alter the dreamscape to affect the dreamer in some way. If used to unnerve or otherwise frighten the dreamer, the dreamer regains no Willpower through natural means for the rest of the session and loses an additional Willpower point for each success in the margin.\n\nThe Gift can be used as long as the user knows the subject’s location, though extreme distances (such as cross-continent) add 1 to the Difficulty. This Gift can be used in any form."
+  },
+  "ahroun-halt-the-cowards-flight": {
+    "line": 10819,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Resolve + Honor vs Composure + Survival",
+      "Duration": "One scene"
+    },
+    "description": "The Garou is able to slow a fleeing target by making their legs buckle, footing soften, and tires slip. A bog-spirit grants this Gift.",
+    "system": "The Garou emits a fearsome howl directed at a visible target fleeing from them or a member of their pack and still within 50 meters. A victim of this Gift has their movement speed reduced to walking pace as long as they try to escape the user. Airborne targets are pulled toward the ground. The Gift succeeds automatically on mundane people, vehicles, and animals. Supernatural victims, such as a vampire or another werewolf, must be bested in a Resolve + Honor vs Composure + Survival test. (At the Storyteller’s discretion, extremely motivated or otherwise prepared humans can resist in a similar manner.)"
+  },
+  "ahroun-rapid-shift": {
+    "line": 10839,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "Free (Shift cost still applies)",
+      "Action": "Free",
+      "Pool": "Dexterity + Glory",
+      "Duration": "—"
+    },
+    "description": "The werewolf is able to shapeshift in the blink of an eye. Doing so comes at a risk, though, as Garou can sustain serious bodily damage if this attempt fails. Any Gaian spirit grants this Gift.",
+    "system": "The user shapeshifts, and the player makes a Gift test against the Difficulty of the form: 1 for homid and lupus, 2 for glabro and hispo, and 3 for crinos. On a win, the minor action penalty for the shift is disregarded. If the test fails, the user takes Superficial damage equal to the margin of failure, though the shift dice penalty is still voided. This Gift can be used in any form."
+  },
+  "ahroun-razor-claws": {
+    "line": 10857,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "Free / 1 Rage Check",
+      "Action": "Free / minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The Garou’s natural claws grow supernaturally sharp and vicious, enabling them to deal even greater damage to their enemies. The spirit of a predatory animal grants this Gift.",
+    "system": "This Gift is free and instantaneous while in crinos form. Add half the Garou’s Glory (round up) to the damage of their claw attacks. If their current form doesn’t have claws, it gains a claw attack with half Glory damage as the fingernails elongate and harden."
+  },
+  "ahroun-sense-danger": {
+    "line": 10872,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "—",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "—"
+    },
+    "description": "The Garou becomes supernaturally alert to danger and is able to respond to sudden threats, such as ambush, with uncanny speed. The spirit of a prey animal grants this Gift.",
+    "system": "The Garou’s player adds the user’s Wisdom to any attempt to detect traps, ambushes, or surprise attacks. Add these dice only when failing would result in immediate danger to the Gift user, not when actively searching an area. This Gift can be used in any form."
+  },
+  "ahroun-primal-anger": {
+    "line": 10888,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "—",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "—"
+    },
+    "description": "Used as a last-ditch resort, this Gift allows the Garou to fuel their Rage with the substance of their own body, consuming flesh, blood, and bone as fuel for their supernatural fury. A legendary wolf-spirit grants this gift.",
+    "system": "Activating this Gift inflicts a single level of Aggravated damage, which feels to the victim like an existential burning. In exchange, the Garou gains Rage equal to the number of successes on a straight Glory test. This Gift can be used only once per session."
+  },
+  "ahroun-snarl-of-challenge": {
+    "line": 10903,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "Charisma + Honor vs Composure + Insight",
+      "Duration": "One scene"
+    },
+    "description": "The Garou issues a challenge to all their foes, steeling themselves for opponents’ attacks. A bear-spirit grants this Gift.",
+    "system": "The Garou’s player makes a Gift test against all enemies within earshot and line of sight. Make only one roll for the Garou, whereas each enemy resists with their Composure + Insight. Subjects who fail to resist suffer a two-dice penalty to attack anyone other than a user of this Gift. The user gains additional Health levels equal to their Honor if at least one enemy succumbs to the effects. These Health levels absorb one point of Superficial damage each but do not protect against Aggravated damage."
+  },
+  "ahroun-true-fear": {
+    "line": 10921,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Charisma + Glory vs Composure + Resolve",
+      "Duration": "One scene"
+    },
+    "description": "The werewolf strikes terror into one foe by baring teeth or claws, howling, or simply looming ominously over them and growling. Spirits of fear teach this Gift.",
+    "system": "This Gift can be used on a single target within five meters and succeeds automatically against mundane people and animals, whereas supernatural creatures and humans aware of the Garou and their powers must be bested in a Charisma + Glory vs Composure + Resolve test. A subject affected by this Gift is either frozen with fear or struck with such terror that they do anything to escape the presence of the werewolf. Supernatural creatures can shake off the effect after one turn by spending a point of Willpower."
+  },
+  "ahroun-wind-claws": {
+    "line": 10942,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "Free / 1 Willpower",
+      "Action": "Free / minor",
+      "Pool": "Wits + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "The Garou’s claws become momentarily incorporeal, enabling them to ignore all forms of armor worn by any target. A wind-spirit grants this Gift.",
+    "system": "This Gift is free and instantaneous while in crinos form. Attacks from the Garou’s claws ignore mundane armor or damage reduction by an amount equal to the user’s Wisdom. Supernatural armor is ignored at the Storyteller’s discretion and might require a Wits + Wisdom test at suitable Difficulty to ignore. This test should be performed only once, and the result applies for the rest of the scene."
+  },
+  "ahroun-closing-the-gap": {
+    "line": 10960,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "None",
+      "Duration": "One turn"
+    },
+    "description": "Either through the aid of spirits or by skillfully skirting the Umbra, the user immediately crosses a distance to bring the fight to their foes. A grasshopper- or mantisspirit grants this Gift.",
+    "system": "The Garou instantly moves to within melee range of an enemy within line of sight, crossing an intervening distance of up to three meters per point of Glory while being able to perform an attack during the same turn. (Note that it must still be possible for the user to physically traverse the distance — no moving through cliff faces or imprisoning bars.) The user counts as being already engaged at the beginning of the turn for the purpose of combat priority."
+  },
+  "ahroun-kiss-of-helios": {
+    "line": 10979,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "Calling upon the sun-spirit Helios, the werewolf is infused with a supernatural heat and becomes almost immune to fire and other heat-based damage. A sun ray– spirit grants this Gift.",
+    "system": "The werewolf takes no damage from fire and other similar heat sources for the duration of this Gift, and reduces damage from stronger sources by an amount of their Glory per turn. In addition, anyone striking the user with their bare flesh sustains Superficial damage equal to the user’s Glory, as the attacker is seared by the smoldering skin of the werewolf."
+  },
+  "ahroun-lunas-armor": {
+    "line": 10996,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Minor",
+      "Pool": "None",
+      "Duration": "One scene"
+    },
+    "description": "Clad in a silvery mist, the werewolf gains protection against harm caused by fire and silver. A Lune grants this Gift.",
+    "system": "Whenever the werewolf sustains (normally Aggravated) damage from fire or silver, an amount equal to their Honor is turned to Superficial damage instead (though it is not subsequently halved)."
+  },
+  "ahroun-silver-claws": {
+    "line": 11010,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "Free / 1 Willpower",
+      "Action": "Free / minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "In an agonizing transformation, the Garou’s natural claws turn into silver, enabling them to deal lasting damage to other Garou. A spite-spirit or elemental spirit of silver grants this Gift.",
+    "system": "This Gift is free and instantaneous while in crinos form. The Garou’s claw attacks deal Aggravated damage to other Garou. If their current form doesn’t have claws, it also gains a +0 damage claw attack as the fingernails elongate, harden, and gain a silver coating. The silver claws cause a point of Aggravated damage per turn, per the normal silver rules, and the user must make a Resolve + Honor test at Difficulty 3 each turn to maintain this Gift, as the silver-induced agony can become unbearable."
+  },
+  "blackfuries-curse-of-aeolus": {
+    "line": 11032,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Resolve + Glory",
+      "Duration": "One scene"
+    },
+    "description": "The Garou calls up a thick, eerie fog that obscures vision and unnerves their opponents. A fog-spirit grants this Gift.",
+    "system": "The user’s player makes a Resolve + Glory test against Difficulty 2. Each success in the margin allows the user to cover an area roughly the size of a house with fog. Everyone in the fog suffers a two-dice penalty to Awareness and Firearms tests. This Gift can be used in any form."
+  },
+  "blackfuries-coup-de-grace": {
+    "line": 11050,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "Next brawl- or melee attack, or the scene ends"
+    },
+    "description": "The Garou summons all their strength and skill to perform a decisive blow intended to end an enemy in one strike. Any spirit associated with pride grants this Gift.",
+    "system": "The Garou focuses their attention on an enemy, spending a full turn while summoning their strength. The user’s next brawl or melee attack adds their Glory to the damage rating, but only if doing so would reduce the target’s physical Health to zero. In either case, the effect lapses after the attack."
+  },
+  "blackfuries-kalis-scar": {
+    "line": 11065,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "A night and a day"
+    },
+    "description": "The wounds inflicted by the Garou’s claws and fangs become ragged and festering, and the damage cannot be healed by any means while the Gift is active. Furthermore, the smell of the diseased open wound allows the victim to be tracked by the user, should the victim escape. A rot-spirit grants this Gift.",
+    "system": "For the duration of the Gift, any damage inflicted by the claws or fangs of the user cannot be healed or mended by any means, including Gifts or other supernatural abilities. In addition, the user’s player receives bonus dice equal to the character’s Glory on any attempt to track or find the victim while the Gift is in effect. (In rare cases a Storyteller can allow extremely powerful foes to resist the user’s Stamina + Glory with an appropriate pool, such as Power, and negate the effect after a turn.)"
+  },
+  "blackfuries-wasp-talons": {
+    "line": 11086,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "—",
+      "Action": "Full",
+      "Pool": "Dexterity + Glory",
+      "Duration": "—"
+    },
+    "description": "The Garou can fire their claws like darts, inflicting damage on a faraway foe as if they’d been face to face. Doing so also leaves the Garou’s hands or paws a bloody mess, as well as without claws until the self-inflicted wound is healed. A wasp-spirit grants this Gift.",
+    "system": "The user makes a ranged attack with Dexterity + Glory and receives any damage modifiers to their claws. (If their current form doesn’t have claws, it also gains a +0 damage claw attack during the use of this Gift only.) They also sustain a level of Superficial damage from their claws being rent from their paws and are unable to use claw attacks until that damage has been healed or regenerated."
+  },
+  "blackfuries-gorgons-visage": {
+    "line": 11110,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Charisma + Glory vs Wits + Occult",
+      "Duration": "One scene"
+    },
+    "description": "This hideous Gift of legend paralyzes any who glimpse the face of the Garou. Victims are frozen in place; though not literally turned to stone, they are unable to defend themselves and completely at the mercy of the user. An avatar of Gorgon grants this Gift.",
+    "system": "The user makes a Charisma + Glory test against Wits + Occult of anyone not averting their eyes. Victims who fail to resist become completely paralyzed for the rest of the scene, though supernatural creatures may break free after a turn of paralysis by spending a dot of Willpower. A victim that breaks free cannot be paralyzed again for the reminder of the scene. Note that the effect is slow enough to give onlookers a chance to look away, though foolish subjects or those attempting to harm the user might brave it anyway."
+  },
+  "bonegnawers-odious-aroma": {
+    "line": 11138,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "Amplifying their natural odor, the Garou emits a stench strong enough to deter all but the most determined subjects. A skunk-spirit grants this Gift.",
+    "system": "Anyone and anything with a sense of smell, except other Bone Gnawers, must spend a Willpower and succeed on a Composure + Survival test against the user’s Stamina + Honor or be forced to stop short of reaching the user. This Gift applies outside combat only, though many physical conflicts have been avoided thanks to it. This Gift can be used in any form."
+  },
+  "bonegnawers-face-in-the-crowd": {
+    "line": 11155,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "Blink and they’re gone. The Garou can obscure their presence in a crowd and seemingly disappear after an innocuous change in their appearance. A roach-spirit grants this Gift.",
+    "system": "Once per scene, when ducking into a crowd, the Garou can activate this Gift to attempt to lose any pursuers. Doing so adds their Honor to the Difficulty of any attempt to spot them or follow them for as long as they’re in the crowd. This Gift can be used only in homid form or (amid dogs or wolves) lupus form."
+  },
+  "bonegnawers-streets-tell-stories": {
+    "line": 11172,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Resolve + Honor",
+      "Duration": "One scene"
+    },
+    "description": "By touching their ear to the ground, the Garou can listen to any and all conversations occurring on a single street or alongside it. A city-spirit grants this Gift.",
+    "system": "The Garou puts their ear to the street, and the player makes a Gift test at a Difficulty set by the Storyteller, depending on the number of people on (or adjacent to) the street and the distance to the conversation sought. (Listening in on a conversation occurring on the sidewalk two blocks away on an otherwise empty street would be 2, whereas picking up a conversation on the 50th floor during rush hour would approach 5.) If successful, the Garou can hear everything said as if they were standing next to the speaker, but only actual speech from a living person can be heard, so ambient sounds or the other side of a phone conversation, for example, cannot be heard. This Gift can be used in any form."
+  },
+  "bonegnawers-a-thousand-eyes": {
+    "line": 11195,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Wits + Honor",
+      "Duration": "One scene"
+    },
+    "description": "Closing their own eyes and concentrating, the Garou can see through the eyes of any animal nearby, as long as the creature is at least the size of a cockroach. An ant-spirit grants this Gift.",
+    "system": "The Garou closes their eyes, and the player makes a Gift test at a Difficulty set by the Storyteller, depending on the number of animals in the vicinity and what the Gift user is searching for. (Scouting the layout of a farm would be 2, whereas finding a specific scientist in an urban medical center would approach 5.) Some supernatural creatures are able to detect the supernatural intrusion and the animal acting as eyes, and if that animal is killed while the Gift is in use (intentionally or through happenstance) the user suffers a level of Aggravated Willpower damage from the mental shock."
+  },
+  "bonegnawers-between-the-cracks": {
+    "line": 11218,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "One turn"
+    },
+    "description": "In the blink of an eye, the Garou can disappear into any crack, so long as the crack is at least a hand’s breadth long, and reappear from another crack just out of sight or distant enough to elude pursuit. A spirit of shadow, decay, or ruin grants this Gift.",
+    "system": "The Garou can escape into a crack (a fissure resulting from wear or damage, not just any gap) in the landscape or a building and reappear from another crack a turn later, as long as they can reach the crack, both cracks are at least a hand’s breadth long, and the cracks are both visible to the user and within ten meters per Honor of the user. The Storyteller ultimately decides on the availability of suitable entries and exits, and the Garou is unable to use this Gift if no exit is to be found within range."
+  },
+  "childrenofgaia-brothers-scent": {
+    "line": 11242,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The werewolf can fit in with any crowd of their choice, no matter the user’s appearance. Those who have no reason to suspect the Garou’s presence simply overlook them, whereas more suspicious subjects find it harder to detect the impostor. An avatar of Unicorn grants this Gift.",
+    "system": "As long as the user is in a form suitable for the target gathering, the Garou’s presence amid a group of strangers (such as a high-society club, a tight-knit criminal gang, or an unfamiliar caern) goes unnoticed, unless the subjects are actively looking for a trespasser. In that case the Gift’s user gains their Wisdom as a bonus to Subterfuge or Performance attempts to remain undercover. This Gift doesn’t prevent them being noticed thanks to unfitting behavior, such as stripping naked in the aforementioned club, but as long as the pretense is maintained, the Garou is treated as belonging to the group. Note that anyone who knows the user by sight will recognize them, for better or worse. This Gift can be used only in homid form unless the gathering is a Garou one."
+  },
+  "childrenofgaia-calm-the-furious-beast": {
+    "line": 11273,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Composure + Wisdom",
+      "Duration": "—"
+    },
+    "description": "The user can calm a raging enemy or help a fellow Garou in the grip of frenzy to resist their savage impulses. A legendary wolf-spirit grants this Gift.",
+    "system": "The player spends a Willpower point and makes a Composure + Wisdom test against the current Rage of a target in frenzy, or a Difficulty of 3 in the case of other supernatural creatures. If the user is successful, the target is brought out of frenzy, reverting to their natural form (if Garou), per the normal rules for leaving Crinos form. This Gift can be used in any form."
+  },
+  "childrenofgaia-reveal-trauma": {
+    "line": 11291,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Intelligence + Wisdom",
+      "Duration": "—"
+    },
+    "description": "The Garou can diagnose a living creature, a spirit, or even a device, and gain insight into what ails the target. The Gift doesn’t provide the ability to fix the trauma, but knowledge is the first step toward any cure. A spirit of suffering grants this Gift.",
+    "system": "The player makes a Gift test against a Difficulty depending on the subject: 2 for a living creature, 3 for a spirit, and 4 for a machine or device. (An unwilling subject can attempt to resist, rather than applying a set Difficulty, by using their Composure + Subterfuge.) On a win, the user gains some awareness of the greatest current injury or trauma suffered by the target. It can be physical, supernatural, or even mental. Any attempt by the user to heal or repair the harm gains a two-dice bonus. This Gift can be used in any form."
+  },
+  "childrenofgaia-lifes-presence": {
+    "line": 11314,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Composure + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "The Gift’s user becomes attuned to the sense of life around them, gaining awareness of everything living in their immediate vicinity. Although the Gift doesn’t yield detailed information, it allows the werewolf to scout opposition or spot an ambush. A spirit of the soil grants this Gift.",
+    "system": "The user automatically becomes aware of all mundane life — plant, animal, and human — as well as any (living) supernatural entities in an area roughly equal to a two-story home. Supernatural entities that use powers to conceal themselves can be found only on a Composure + Wisdom test at a Difficulty depending on the creature and ability used, and spirits are not sensed at all unless they are possessing a living body. Vampires and other undead are not detected unless they feign life, in which case a Gift test at Difficulty 3 can pierce the ruse."
+  },
+  "childrenofgaia-share-the-pain": {
+    "line": 11336,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Rage Check",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The Garou is able to shoulder part of the physical harm suffered by another member of their pack. Their body or mind takes on the burden of a packmate. A bee-spirit grants this Gift.",
+    "system": "The Garou chooses a number of pack members equal to their Wisdom. Any time one of these members suffers physical damage of any kind, the damage is halved and the Gift’s user suffers the other half as either Health or Willpower damage. Any defensive Gifts active on the user apply as normal."
+  },
+  "galestalkers-camouflage": {
+    "line": 11354,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "Free / 1 Willpower",
+      "Action": "Free / Full",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The Garou can blend in with the wilderness, appearing like a pile of leaves, a grass-strewn patch of land, or a lichen-covered pile of rocks, the better to prepare an ambush or evade pursuers. A deer-spirit grants this Gift.",
+    "system": "Any attempt to spot the werewolf with sight alone has the Difficulty increased by the Gift user’s Honor. By spending a Willpower and a full turn, the Gift user can extend its effect to members of their pack within reach. The Gift lapses should the user make any movement or sound. This Gift can be used in any form."
+  },
+  "galestalkers-lacerating-wind": {
+    "line": 11373,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Resolve + Honor vs Stamina + Survival or Dexterity",
+      "Duration": "Margin"
+    },
+    "description": "The werewolf calls forth a bitterly cold wind and directs it at their enemies. The wind chills its victims to the bone, making them slow and sluggish, and those caught unawares might find themselves thrown to the ground or off ledges. An avatar of North Wind grants this Gift.",
+    "system": "The Garou can target a group of foes within a few meters of one another, at a range of 20 meters. Anyone failing to resist the Gift test suffers a two-dice penalty to physical attack pools. The wind can also be used to unbalance a target, but only against someone unprepared for the gust and against a single target only. In this case, the opponent is thrown to the ground (or off whatever they were standing on) if they fail to resist with Dexterity + Athletics, rather than suffer the dice penalty from chilling."
+  },
+  "galestalkers-chill-cloak": {
+    "line": 11396,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "Free / 1 Willpower",
+      "Action": "Free / Full",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The werewolf is able to mask their body heat and other emissions, making them hard to detect, if not outright invisible, to modern surveillance. An alligator-spirit, or another cold-blooded predator spirit, grants this Gift.",
+    "system": "Add the Gift user’s Honor to any Stealth, Survival, or Larceny attempt to avoid detection by electronic surveillance, including infrared cameras, movement detectors, and light-based sensors. Ordinary cameras can still spot them, assuming a living person is watching the feed, and outright mechanical devices (such as tripwires) are unaffected. By spending a Willpower and a full turn, the Gift user can extend its effect to members of their pack within reach."
+  },
+  "galestalkers-blood-of-the-wastes": {
+    "line": 11419,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "Free",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "—"
+    },
+    "description": "The Garou becomes one with the elements, able to survive in the most barren tundra or deadly blizzard. The spirit of a hardy, hibernating, or brumating animal grants this Gift, such as a bear- or turtle-spirit.",
+    "system": "The user is immune to anything but the most extreme environmental conditions and able to survive for long stretches of time or travel without shelter. The user’s player is able to add their Honor to any Survival test to find food or water. The user is resistant to environmental penalties, reducing them by the user’s Honor rating. This Gift can be used in any form."
+  },
+  "galestalkers-claws-of-frozen-death": {
+    "line": 11436,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "Free / 1 Rage",
+      "Action": "Free / minor",
+      "Pool": "Wits + Honor vs Stamina + Survival",
+      "Duration": "One scene"
+    },
+    "description": "The claws of the werewolf become coated in frost, which sends a deathly chill into the bones of anyone the user wounds. While affected, the victim becomes sluggish, making further attacks easier to land. An ice- or winterspirit grants this Gift.",
+    "system": "This Gift is free and instantaneous while the user is in crinos form. The first time a target sustains damage from the Garou’s claws while this Gift is active, the player makes a Wits + Honor test against the Stamina + Survival of the target. On a win, the target becomes chilled, receiving a two-dice penalty to defend or dodge future physical attacks."
+  },
+  "ghostcouncil-augur": {
+    "line": 11458,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Intelligence + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "By gazing into a reflective surface, the Garou is able to view another area remotely, as long as a reflective surface is also present at that location. A water-spirit or a spirit associated with knowledge grants this Gift.",
+    "system": "The Garou’s player makes an Intelligence + Wisdom test at a Difficulty set by the Storyteller, depending on the distance and nature of the desired location. (A nearby bus stop blessed with both a mirror and an adjacent puddle might be 2, whereas a cave on the other side of the earth might require 6 to find the single water drop from which to spy.) The Garou can only see, not hear or smell, what goes on at the observed location, and if those who are spied upon have supernatural means to detect intruders, they might well become aware of the surveillance. This Gift can be used in any form."
+  },
+  "ghostcouncil-blackout": {
+    "line": 11480,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "This Gift allows the Garou to extinguish light sources around them, making darkness their ally. The spirit of a nocturnal animal or a spirit associated with darkness grants this Gift.",
+    "system": "The Gift user can extinguish one light source in line of sight per dot of Wisdom. Anyone lacking night vision or additional light sources is subject to a one- to three-dice penalty (depending on ambient light) to all sight-reliant tests. This Gift can be used in any form."
+  },
+  "ghostcouncil-serpents-coil": {
+    "line": 11496,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "Wits + Wisdom",
+      "Duration": "One scene or until ended or destroyed"
+    },
+    "description": "The Garou calls forth a fog-like serpent that can wrap around enemies and hold them in place. The coil of the serpent is 10 meters in length and can be divided among lesser enemies, should the user so choose. A constrictor snake-spirit grants this Gift.",
+    "system": "By summoning an environmental fog, the user can perform grappling attacks against distant targets up to 10 meters away. Additional “coils” can be created by the player’s splitting of the dice pool, thus enabling the user to engage multiple opponents (see p. 125). The mist uses the Garou’s Wits + Wisdom to grapple. The serpents share three health levels and use their owner’s Wits + Wisdom to avoid and endure attacks, though they can be harmed only by fire or supernatural attacks able to damage incorporeal targets."
+  },
+  "ghostcouncil-hands-of-the-earth": {
+    "line": 11517,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Resolve + Wisdom, Wits + Wisdom",
+      "Duration": "Up to one scene"
+    },
+    "description": "With this Gift the werewolf is able to manipulate objects at a distance, lifting, pulling, and throwing them with the help of spirits. An earth- or stone-spirit grants this Gift.",
+    "system": "The Garou must concentrate for a full turn to use this Gift and can do nothing else while using it. The object chosen can be moved freely, but heavy objects require a Resolve + Wisdom test instead of Strength (see “Feats of Strength,” p. 130). Lighter objects can be thrown, using Wits + Wisdom as a ranged attack pool. The Gift can be used on any object the Garou can see, but for every 10 meters past the initial 10 any Difficulties increase by 1."
+  },
+  "ghostcouncil-shrouded-aspect": {
+    "line": 11541,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "A number of turns (or roughly ten seconds in a longer scene) equal to the Wisdom of the user."
+    },
+    "description": "Beyond concealment, the Garou is able to become completely invisible, both to the eyes of onlookers and to cameras, though only in the visible light spectrum. (Infrared cameras still detect them, for example.) A smoke-spirit grants this Gift.",
+    "system": "The Garou cannot be detected by sight or conventional camera. The Garou can move no faster than walking pace while this Gift is active, as any sudden movement causes the effect to lapse. Attempts to ambush a target while using this Gift are foiled if the target can win a Wits + Awareness test against the Gift user’s Wits + Wisdom."
+  },
+  "andarilhosdoasfalto-skinbind": {
+    "line": 11567,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full / minor",
+      "Pool": "—",
+      "Duration": "Indefinitely"
+    },
+    "description": "The Garou is able to use their own skin as a mystic container, storing objects within it in the form of temporary tattoos or brands. A moth-spirit or a spirit associated with writing or drawing grants this Gift.",
+    "system": "The Garou can transform any mundane item into a tattoo-like image of itself, etched on their own skin. The item cannot be larger than what the user could carry in their own hands, as the Garou still feels its weight mystically while the item is tattooed upon them. Storing an item takes a full turn (at which point the Willpower is spent), but retrieving it counts as a minor action. The Garou can store a number of objects up to their Wisdom rating. Non-mundane items can be stored in this way at the Storyteller’s discretion, and carrying them in one’s skin may produce unpredictable side effects. This Gift can be used in any form."
+  },
+  "andarilhosdoasfalto-energize": {
+    "line": 11592,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1+ Rage Checks",
+      "Action": "Full",
+      "Pool": "Resolve + Wisdom",
+      "Duration": "One scene / Margin number of turns"
+    },
+    "description": "By channeling their own Rage into it the Garou is able to power any functional device as if it was plugged in or fuelled up. While this does not allow them to repair a completely wrecked machine, they can push even damaged equipment to work, if only for a few moments.",
+    "system": "Powering functional equipment, such as a laptop or a car, requires a Rage check, and more checks can be called for depending on the size of the machine at the Storyteller’s discretion. If the machine is damaged a Resolve + Wisdom test at a Difficulty depending on the level of damage must be made, and the machine will operate for a number of turns equal to the successes in the margin. Note that this Gift does not provide any expertise on how to operate the target device, though."
+  },
+  "andarilhosdoasfalto-control-machine": {
+    "line": 11614,
+    "fields": {
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Manipulation + Wisdom",
+      "Duration": "Up to one scene"
+    },
+    "description": "The werewolf is able to issue simple commands to the minor spirits resident in most machines, enabling the Garou to gain momentary control of many devices. A machine-spirit grants this Gift.",
+    "system": "The Garou’s player makes a Manipulation + Wisdom test and targets any device, electronic or mechanical, within the user’s line of sight and 10 meters. (A mechanical device should contain some form of mechanism to qualify: A bicycle would be an allowed target, whereas a wheelbarrow would not.) The Gift cannot be used to issue commands that would harm the device. The Difficulty depends on the complexity of the command and the size of the target, and that Difficulty increases if the device is asked to do something contrary to its main purpose, such as asking a lock (designed to bar entry) to open. The Difficulty is never below 3, in any case, as this Gift is notoriously complicated, and many Garou would rather just smash the device than converse with it."
+  },
+  "andarilhosdoasfalto-doppelganger": {
+    "line": 11639,
+    "fields": {
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Manipulation + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "The Garou may take on, or at least approach, the likeness of any other specific humanoid or wolf. The Gift does not allow the copying of manners, however, and few human-born Garou master the art of changing their scent to the degree that they can fool real wolves or wolf-born, making this a dangerous Gift to employ among fellow werewolves. A shadow- or mockingbird-spirit grants this Gift.",
+    "system": "The Gift user must know the subject being copied by face. The user’s player makes a Manipulation + Wisdom test at Difficulty 3. Each success in the margin provides an additional dice bonus to subsequent attempts to pass as the copied subject (usually involving Performance or Subterfuge), as the user’s own appearance changes to match that of the impersonated individual. At the Storyteller’s discretion, this bonus is halved if the subject copied is a wolf or wolf-born and other wolfborn are present. This Gift can be used in any form."
+  },
+  "andarilhosdoasfalto-recover-memory": {
+    "line": 11662,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Intelligence + Wisdom",
+      "Duration": "—"
+    },
+    "description": "By summoning the spiritual residue of a damaged or destroyed book or other information-storing object, the Garou is able to perceive some of the information lost. Skilled users of this Gift are even able to read information from advanced digital media, though making sense of it is another matter. A data-spirit grants this Gift.",
+    "system": "The Garou using this Gift must be able to see, touch, and smell the target object. The object can be in any state — anything from a partially de-magnetized floppy disk to the remains of a burnt book is fair game — though the worse the state of the object and the greater the amount of time it has spent in that condition, the greater the Difficulty to the Intelligence + Wisdom test. Sensing old images from a sloppily reformatted memory stick might be Difficulty 2, whereas the contents of a 17th-century diary burned to tatters is 5 or more. Also, note that the Gift doesn’t automatically bestow the ability to understand the information gleaned, and additional tests (such as Intelligence + Technology to understand the purpose of a piece of computer code) might be required. This Gift can be used in any form."
+  },
+  "hartwardens-sacred-boundary": {
+    "line": 11692,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "Free",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "A day or a night or until broken (see above)"
+    },
+    "description": "This Gift allows a werewolf to quickly mark a boundary (by using sacred water from a caern, blood, or their own urine), across which any trespass becomes known to the user. Young Garou sometimes irreverently call this Gift “Tracking Tape.” A dog-spirit grants this Gift.",
+    "system": "Applying a suitable material, the user marks a boundary either between two objects or in a circle. The length of this boundary is limited to 10 meters per dot of Glory Renown of the user. All movement over this boundary becomes known to the user as if glimpsed, no matter the user’s location, so long as the boundary is active. Any supernatural concealment requires a Wits + Glory test to notice, with a Difficulty depending on the power and nature of the trespasser. The boundary remains active for a day and a night or until the objects anchoring it are moved or destroyed. A Gift user can have only one boundary active at any given time. This Gift can be used in any form."
+  },
+  "hartwardens-blessed-brew": {
+    "line": 11718,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "Up to one session"
+    },
+    "description": "The Garou can infuse a beverage with spiritual power, enabling it to embolden and strengthen the mental fortitude of those who drink it. A hearth- or herb-spirit grants this Gift.",
+    "system": "Anyone who drinks the equivalent of a glass of a liquid affected by this Gift receives the following benefit: For the next test to resist any kind fear or hostile supernatural mental ability, add a number of dice equal to the Glory of the Gift user. The Gift user can infuse the equivalent of a single bottle of liquid, enough for an entire pack, and the brew and its effect remain active until used or the session ends. This Gift can be used only once per session and can be used in any form."
+  },
+  "hartwardens-territorial-dominance": {
+    "line": 11740,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "—",
+      "Pool": "—",
+      "Duration": "A number of nights equal to the user’s Glory"
+    },
+    "description": "While on their own marked territory, the Garou is strengthened, drawing power from the land. They are required to defend this territory, however, as any scars on it are reflected into the user’s spirit. A lion- or other feral cat-spirit grants this Gift.",
+    "system": "The user marks spots on the border of a territory (by using water from a caern, blood, or their own urine), tying their spirit to the land. They can mark a territory only while the full moon is shining, and the territory’s size is unlimited so long as the Garou is able to mark at least five spots along its circumference in a single night. While in this territory, the Garou’s player gains a bonus die on all physical tests. However, any damage to the territory imparts Willpower damage on the user, the extent of which is determined by the Storyteller. (The Storyteller ultimately decides what constitutes damage and its effects. A tree cut down might yield only a single Superficial Willpower damage, whereas a catastrophic oil spill would cause multiple levels of Aggravated damage.) If the territory is already damaged, the Garou can sustain Willpower damage just by using the Gift in the first place, so most werewolves avoid using it except in unspoiled areas that they know well."
+  },
+  "hartwardens-balors-gaze": {
+    "line": 11770,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Charisma + Glory vs Composure + Occult",
+      "Duration": "One scene"
+    },
+    "description": "One of the werewolf’s eyes glows a livid red, and all enemies caught by their gaze are stricken with terrible agony. A pain-spirit or a spirit of age or time grants this Gift.",
+    "system": "A single subject falling under the gaze of the Gift’s user must resist the user’s Charisma + Glory vs the target’s Composure + Occult or have their body wracked with horrible pains and gain a 2-dice penalty to all tests for the rest of the scene. Only one subject can be affected by the Gift user at any given time."
+  },
+  "hartwardens-the-living-wood": {
+    "line": 11785,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Manipulation + Glory",
+      "Duration": "One scene"
+    },
+    "description": "The Garou calls upon the trees and plants to rise and aid them. Nearby trees move and attempt to protect the Garou, and branches and vines restrain, block, and even fight those attempting to harm the user. A Glade Child grants this Gift.",
+    "system": "Anyone trying to harm the Gift’s user is subject to a grapple attack from nearby trees and plants (at a maximum of one retaliation per turn). If trees are nearby, their pool is the user’s Manipulation + Glory. If only bushes or other, smaller plants are present, their pool is reduced to the user’s Glory only. If no plants of suitable size are present, the Gift does nothing. At the Storyteller’s discretion, other effects such as dice pool penalties are also possible, depending on the flora and foliage, and the Gift is sometimes used as part of Rites involving the growing of plants or trees."
+  },
+  "redtalons-hidden-killer": {
+    "line": 11812,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "—"
+    },
+    "description": "The werewolf is able to mask their kills or those of their pack by removing any incriminating causes of death and other tracks that could lead an investigator to them. A beetle- or spider-spirit grants this Gift.",
+    "system": "The werewolf spends a scene licking the wounds of the slain, as well as any areas where traces of their presence lingers. The injuries of the victim supernaturally close, and they appear to have died from no discernible cause. (Modern medicine would likely chalk up the deaths to heart failure, though large losses of blood can make them appear mysteriously exsanguinated, an irony not lost on urban Garou looking to throw shade on the local leeches.) Mundane attempts to secure crime scene evidence such as DNA also automatically fail, but investigators familiar with Garou can make attempts normally, albeit with a dice penalty equal to the Gift user’s Honor."
+  },
+  "redtalons-render-down": {
+    "line": 11835,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Resolve + Honor",
+      "Duration": "—"
+    },
+    "description": "In a matter of seconds, the werewolf is able to corrode, rot, or otherwise cause any inert material they touch to decay, as if left exposed to the elements for decades. An insect-spirit or a spirit associated with carrion grants this Gift.",
+    "system": "The werewolf must touch the intended object. The user’s player makes a Resolve + Honor test at a Difficulty depending on the object’s size and material. Natural substances, such as wood or stone, are more resistant, whereas artificial substances (especially plastics) are easier to destroy. Alloys are likewise more susceptible to this power than pure metals. Difficulties thus range from 2, for something like a handgun, up to 5 for a carved stone pillar. The size limit for the power is roughly one ton, or an average car, and the effect applies to an entire object. (It cannot be used to corrode a hole in a door, but an attempt can be made to affect the entire door.) The process takes a few minutes, during which the user must stay in contact with the object, making it hard to use in physical combat unless grappling the subject."
+  },
+  "redtalons-gaias-embrace": {
+    "line": 11864,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "Up to one scene"
+    },
+    "description": "Nothing can stay in the air for long, as the Garou turns the very pull of the earth against their foes. Anything flying in their vicinity struggles to stay aloft, and even bullets fly crooked, their path skewed by erratic shifts in gravity. A rock-spirit or mountain-spirit grants this Gift.",
+    "system": "Anything that flies at an altitude of less than 50 meters and within a 100-meter radius of the werewolf must immediately land or risk crash landing. (Difficulty to stay aloft is 1 + the Gift user’s Honor) This effect also applies to helicopters, drones, or other craft passing through the area. Projectiles and thrown objects are also affected by the pull, suffering an attack dice penalty equal to the user’s Honor if their trajectory enters or leaves the zone. Anything standing on the ground is unaffected, though leaps and other acrobatics also suffer a similar penalty. Upholding this effect requires the Gift user’s full attention, and the effect lapses as soon as they perform another action or use another Gift."
+  },
+  "redtalons-quicksand": {
+    "line": 11890,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Intelligence + Honor",
+      "Duration": "One scene"
+    },
+    "description": "The werewolf is able to turn the ground into a sticky morass that catches foes and prevents their escape or taking evasive action. An earth elemental grants this Gift.",
+    "system": "The Gift user targets an area on the ground, roughly five meters in diameter, within line of sight and ten meters. The user’s player makes a Gift test at a Difficulty of 2. (Increase Difficulty by 1 for each additional ten meters of distance.) All within the area suffer a 2-dice penalty to their physical defense pools and cannot move faster than slow walking pace while within the Gift’s range, as the ground turns into a sucking bog. Note that the Gift can be used only while on natural ground and has no effect indoors or on paved surfaces."
+  },
+  "redtalons-shield-of-the-wyld": {
+    "line": 11911,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The Garou is able to wrap themselves in the ever-changing energies of the Wyld, causing them to interfere with weapons and other implements of the Weaver. The werewolf gains a limited immunity to most kinds of mundane weapons. A Serpentine grants this Gift.",
+    "system": "While active, this Gift allows the user to ignore a number of physical damage levels equal to their Honor each turn, as long as that damage is caused by mundane weapons. Natural weapons, such as claws and fangs, remain unaffected, as does silver and attacks of a spiritual or otherwise supernatural nature, such as with most talismans. While this Gift is active, the user is unable to use any kind of tool or technological device."
+  },
+  "shadowlords-fatal-flaw": {
+    "line": 11933,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Intelligence + Glory vs Composure + Subterfuge",
+      "Duration": "—"
+    },
+    "description": "The Garou observes their target intently, and with the spying spirit discerns a weakness in their prey. This can be either a supernatural flaw, such as the werewolves’ own vulnerability to silver or, lacking that, a weak spot compromising the foe’s defense. A termite-spirit grants this Gift.",
+    "system": "The Garou using this Gift must spend a full turn (or equivalent) studying their target, during which they can do nothing else. Upon the player’s successful Intelligence + Glory test against the target’s Composure + Subterfuge, the user learns of one way to deal Aggravated physical damage to the subject that they did not already know. (Do not count unique sources of damage, such as named weapons and the like.) If they already know of all the target’s anathema, they gain a one-die bonus to attacks as they discern a minor weakness, such as “a tendency to lead with the left.” This Gift can be used in any form."
+  },
+  "shadowlords-icy-chill-of-despair": {
+    "line": 11957,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The Garou appears to grow larger and more imposing, becoming a terrible, shadowy version of themselves, and everyone around the werewolf has their hearts numbed by crippling hopelessness. A Stormcrow grants this Gift.",
+    "system": "While this Gift is active, the Garou gains their Glory as bonus for all Intimidation tests, and everyone apart from their packmates within 10 meters is unable to use Willpower to reroll dice or to regain Willpower except through mystical means."
+  },
+  "shadowlords-dire-distraction": {
+    "line": 11976,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Composure + Glory vs Wits + Occult (or Wisdom)",
+      "Duration": "One action"
+    },
+    "description": "The werewolf is able to produce a distraction accurate enough to make the simplest task hard and a hard challenge insurmountable. A shadow-spirit grants this Gift.",
+    "system": "The target loses a number of dice from their pool equal to the Gift user’s Glory on their next action, as long as that action takes a turn or less. Use of this Gift is almost invisible, and because the distraction is spiritual in nature, the Gift user isn’t implicated unless their player fails a test of the character’s Composure + Glory against the Wits + Occult (or Wisdom, if the target is Garou) of the subject. Make this test only if it’s relevant who performed the distraction, though. A subject can be affected by this Gift only once per scene. This Gift can be used in any form."
+  },
+  "shadowlords-thunderclap": {
+    "line": 12000,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Rage Check",
+      "Action": "Full",
+      "Pool": "Strength + Glory vs Stamina + Wits",
+      "Duration": "One turn / one scene"
+    },
+    "description": "The Garou slams their hands together, creating a mighty thunderclap that stuns those who hear it. An Incarna of Thunder grants this Gift.",
+    "system": "The user’s player makes a test of the character’s Strength + Glory against the Stamina + Wits of everyone within 20 meters, knocking to the ground anyone who fails to resist. Those who succeed in resisting still suffer a two-dice penalty to any action other than defend for the next turn, unless their test was a critical win."
+  },
+  "shadowlords-under-the-gun": {
+    "line": 12017,
+    "fields": {
+      "Renown": "Glory",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "One day per dot of Glory of the user"
+    },
+    "description": "The Garou curses a subject, making them supernaturally easy to hit with projectiles. While the spiritual doom is in effect, bullets (as well as arrows, hurled knives, and any other missile weapons) are strangely attracted to the target. A raven-spirit grants this Gift.",
+    "system": "The Garou using this Gift needs only to touch the target to activate it. (If used in combat, the user must first succeed with a brawl attack.) While the Gift is in effect, the victim gains no benefit from any Gifts that would protect them from projectile weapons, and any ranged attack against them gains a two-dice bonus. The curse lasts for one day per dot of Glory of the user but can be removed before that by performing a Rite of Abjuration (p. 180). This Gift can be used in any form."
+  },
+  "silentstriders-fetch-bounty": {
+    "line": 12039,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Wits + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "With the aid of local spirits, the Garou is able to locate any mundane object they seek, receiving guidance by scent to the nearest instance of the item. Although the Gift locates only nonliving objects, it can be useful whenever the Garou is in need of food, a vehicle, or a new set of clothes. A magpie-spirit grants this Gift.",
+    "system": "The werewolf decides on an item, and the player makes a Wits + Wisdom test at a Difficulty depending on the rarity of the item with regard to the area and how specific they want to be. Finding “a car” might be Difficulty 2, whereas locating “a ’75 Chevrolet Corvette” approaches 4 or 5 and might require hours of travel. Of course, if the object isn’t available in the area, the Gift automatically fails, as do attempts to locate too specific an object, such as a car of a certain color. (In general, no adjectives can be used in the search, nor can things such as license plates or serial numbers.) What constitutes an “area” is intentionally loose, as it depends more on the amount of clutter than on a set geographical area. It might be a single neighborhood in New York but several square kilometers of forest. This Gift can be used in any form."
+  },
+  "silentstriders-speech-of-the-world": {
+    "line": 12067,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "Intelligence + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "The Garou may speak and read any living language they encounter, though they probably speak it with an obvious accent. Given time, they are also able to understand some parts of dead languages, though the user is unable to pierce any intentional code or other form of obfuscation. A parrot-spirit grants this Gift.",
+    "system": "Upon the werewolf’s encountering a language they do not normally speak, the player can make an Intelligence + Wisdom test against a Difficulty based on how common the language is. (Chinese or any variant of Arabic, for example, would be 2, a tablet written in an obscure dialect of Sumerian 4, and runes etched by unknown hand before the dawn of humankind 5 and beyond.) This Gift can be used in any form (though intelligible speech is possible only in homid or glabro)."
+  },
+  "silentstriders-whispered-passage": {
+    "line": 12089,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "Everything seems to fall silent around the werewolf using this Gift, as their movements become completely silent and other noises around them are muffled to almost nothing. A cat-spirit grants this Gift.",
+    "system": "Any natural noise made by the werewolf becomes undetectable, and sounds in a 10-meter radius are muted. Detecting the Gift’s user by sound alone becomes impossible, and any attempt to notice sounds made by anyone within the area of effect suffers a penalty equal to the Wisdom of the user. This Gift can be used in any form."
+  },
+  "silentstriders-burrow": {
+    "line": 12107,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Rage check",
+      "Action": "Full",
+      "Pool": "Strength + Wisdom",
+      "Duration": "One scene"
+    },
+    "description": "The werewolf is able to tunnel rapidly through earth, either to bypass obstacles or barriers, or to seek temporary shelter from pursuers or hazardous conditions. The tunnels can be used by all members of the user’s pack, as long as they stick close together. A mole-spirit grants this Gift.",
+    "system": "To burrow into earth, the Gift’s user must make a Strength + Wisdom test at a Difficulty depending on the relative hardness of the ground. (Soft soil is 2, whereas hard-packed rocky earth is 4.) Each use of the Gift digs a tunnel two meters long, plus two meters for each success in the margin, and takes a turn for each two meters. The maximum distance is 20 meters, but additional uses of this Gift can dig progressively longer tunnels. No matter their length, the tunnels are inherently unstable and last for only one scene."
+  },
+  "silentstriders-the-golden-path": {
+    "line": 12134,
+    "fields": {
+      "Renown": "Wisdom",
+      "Cost": "1 Willpower",
+      "Action": "Full",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The werewolf is able to sense the safest path over or through a hazardous area, such as a minefield or winding unfamiliar streets, by following the guidance of local spirits. This Gift does not provide a way if none exists but can tip the scales in the favor of the Garou and their pack. An ant-spirit grants this Gift.",
+    "system": "Upon activating this test, the Garou’s player can add the character’s Wisdom to any test involved in navigating an area containing static danger or obstacles. It can help them avoid mines, tripwires, cameras, or unstable terrain, or to navigate a maze, though it does not provide this bonus when attempting to avoid guards or other conscious entities. If the Gift’s user can communicate with their packmates, it can provide this bonus to them as well. This Gift can be used in any form."
+  },
+  "silverfangs-pack-instinct": {
+    "line": 12159,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "Free / 1 Willpower",
+      "Action": "Free",
+      "Pool": "Composure + Honor",
+      "Duration": "One scene"
+    },
+    "description": "The Garou gains an instinctive knowledge of the physical and mental status, as well as the rough location, of each of the pack’s members. A bee- or other hive insect-spirit grants this Gift.",
+    "system": "The Gift user always has a general sense of the physical and mental wellbeing of their pack members. If they spend a Willpower and make a Composure + Honor test at Difficulty 2, they are able to get precise information about a single member, such as their current Health value and where the subject is, as long as they are within a 10-kilometer radius of the user. This Gift can be used in any form."
+  },
+  "silverfangs-the-silver-compact": {
+    "line": 12179,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Minor",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "Many spirits are still bound by old compacts to now-legendary Garou. The Gift user can invoke such a compact and receive protection from hostile spirits that would otherwise do them harm. An avatar of Falcon grants this Gift.",
+    "system": "While this Gift is active, spirits and possessed entities avoid attacking the Gift user if they are able to attack other foes. This Gift also allows the user to ignore their Honor’s worth of Health or Willpower damage caused by spirits and possessed creatures each turn. This Gift can be used in any form."
+  },
+  "silverfangs-blood-of-the-pack": {
+    "line": 12197,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One turn"
+    },
+    "description": "The Garou becomes a conduit for Rage, linking the fury of its members to one another and letting them all share in one another’s reserves of Rage. A wasp-spirit grants this Gift.",
+    "system": "While this Gift is active, members of the pack can make Rage checks for one another. The total number of Rage checks that can be made in this way is equal to the Gift user’s Honor. Blood of the Pack cannot be used if Unity of the Pack (see below) has been used in the same scene. This Gift can be used in any form."
+  },
+  "silverfangs-unity-of-the-pack": {
+    "line": 12214,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Willpower",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One turn"
+    },
+    "description": "The Garou becomes a unifying locus of intent, allowing Pack members to take on one another’s mental load and to bolster one another’s inner fortitude. Any familial spirit grants this Gift.",
+    "system": "While this Gift is active, members of the pack can spend Willpower for one another. The total number of Willpower that can be spent in this way is equal to the Gift user’s Honor. Unity of the Pack cannot be used if Blood of the Pack has been used in the same scene. This Gift can be used in any form."
+  },
+  "silverfangs-lunas-avenger": {
+    "line": 12232,
+    "fields": {
+      "Renown": "Honor",
+      "Cost": "1 Rage Check",
+      "Action": "Free",
+      "Pool": "—",
+      "Duration": "One scene"
+    },
+    "description": "The Garou becomes increasingly emboldened as their pack suffers damage and casualties, enabling them to protect the injured and avenge the fallen. A Lune grants this Gift.",
+    "system": "While this Gift is active, the Garou’s player gains a bonus on all physical combat attack and defense tests of one die for each member of the pack who is Impaired, and two bonus dice for each member on the verge of death (their Health tracker filled with Aggravated damage). This dice bonus cannot exceed the Gift user’s Honor."
+  },
+  "blackfuries-halt-the-cowards-flight": "ahroun-halt-the-cowards-flight",
+  "blackfuries-porcupines-reprisal": "philodox-porcupines-reprisal",
+  "blackfuries-break-the-shackles": "galliard-break-the-shackles",
+  "blackfuries-drain-spirit": "theurge-drain-spirit",
+  "blackfuries-whelp-body": "ragabash-whelp-body",
+  "bonegnawers-blissful-ignorance": "ragabash-blissful-ignorance",
+  "bonegnawers-rapid-shift": "ahroun-rapid-shift",
+  "bonegnawers-sight-from-beyond": "theurge-sight-from-beyond",
+  "bonegnawers-scent-of-the-past": "philodox-scent-of-the-past",
+  "bonegnawers-defy-death": "galliard-defy-death",
+  "childrenofgaia-mothers-touch": "theurge-mothers-touch",
+  "childrenofgaia-sense-the-true-form": "philodox-sense-the-true-form",
+  "childrenofgaia-song-of-serenity": "galliard-song-of-serenity",
+  "childrenofgaia-open-seal": "ragabash-open-seal",
+  "childrenofgaia-lunas-armor": "ahroun-lunas-armor",
+  "galestalkers-ensnare-spirit": "theurge-ensnare-spirit",
+  "galestalkers-call-the-ridden": "galliard-call-the-ridden",
+  "galestalkers-pulse-of-the-prey": "ragabash-pulse-of-the-prey",
+  "galestalkers-wind-claws": "ahroun-wind-claws",
+  "galestalkers-oathbreakers-bane": "philodox-oathbreakers-bane",
+  "ghostcouncil-sense-danger": "ahroun-sense-danger",
+  "ghostcouncil-mindspeak": "theurge-mindspeak",
+  "ghostcouncil-dreamwalk": "galliard-dreamwalk",
+  "ghostcouncil-take-the-true-form": "philodox-take-the-true-form",
+  "ghostcouncil-thieving-talons-of-the-magpie": "ragabash-thieving-talons-of-the-magpie",
+  "andarilhosdoasfalto-animal-magnetism": "galliard-animal-magnetism",
+  "andarilhosdoasfalto-gaias-candor": "philodox-gaias-candor",
+  "andarilhosdoasfalto-spiders-song": "ragabash-spiders-song",
+  "andarilhosdoasfalto-grasp-from-beyond": "theurge-grasp-from-beyond",
+  "andarilhosdoasfalto-snarl-of-challenge": "ahroun-snarl-of-challenge",
+  "hartwardens-crows-laughter": "ragabash-crows-laughter",
+  "hartwardens-beasts-fealty": "philodox-beasts-fealty",
+  "hartwardens-song-of-inspiration": "galliard-song-of-inspiration",
+  "hartwardens-kiss-of-helios": "ahroun-kiss-of-helios",
+  "hartwardens-living-ward": "theurge-living-ward",
+  "redtalons-razor-claws": "ahroun-razor-claws",
+  "redtalons-song-of-rage": "galliard-song-of-rage",
+  "redtalons-fangs-of-judgment": "philodox-fangs-of-judgment",
+  "redtalons-feral-regression": "theurge-feral-regression",
+  "redtalons-the-thousand-forms": "ragabash-the-thousand-forms",
+  "shadowlords-shadow-sense": "theurge-shadow-sense",
+  "shadowlords-blur-of-the-milky-eye": "ragabash-blur-of-the-milky-eye",
+  "shadowlords-eyes-of-the-cobra": "galliard-eyes-of-the-cobra",
+  "shadowlords-true-fear": "ahroun-true-fear",
+  "shadowlords-geas": "philodox-geas",
+  "silentstriders-scent-of-running-water": "ragabash-scent-of-running-water",
+  "silentstriders-umbral-tether": "theurge-umbral-tether",
+  "silentstriders-against-the-odds": "galliard-against-the-odds",
+  "silentstriders-closing-the-gap": "ahroun-closing-the-gap",
+  "silentstriders-strength-of-purpose": "philodox-strength-of-purpose",
+  "silverfangs-howl-of-assembly": "galliard-howl-of-assembly",
+  "silverfangs-command-the-gathering": "philodox-command-the-gathering",
+  "silverfangs-command-spirit": "theurge-command-spirit",
+  "silverfangs-lunas-blessing": "ragabash-lunas-blessing",
+  "silverfangs-silver-claws": "ahroun-silver-claws"
+}

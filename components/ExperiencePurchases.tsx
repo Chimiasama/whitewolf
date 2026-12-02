@@ -1,3 +1,6 @@
+import { RitualHelp } from './RitualReference';
+import { W5GiftReference } from './W5GiftReference';
+import { HelpLabel } from './HelpLabel';
 import {OBLIVION_CEREMONIES} from '../data/oblivionCeremonies';
 import React, { useState } from "react";
 import { Attribute, Character, Clan, GameType, Skill } from "../types";
@@ -150,6 +153,9 @@ export function ExperiencePurchases({
   const selected = options.some((o) => o.id === key)
     ? key
     : options[0]?.id || "";
+  const ritual = kind === 'ritual' ? BLOOD_RITUALS.find(item => item.id === selected)
+    : kind === 'ceremony' ? OBLIVION_CEREMONIES.find(item => item.id === selected) : undefined;
+  const gift = kind === 'gift' ? W5_GIFTS.find(item => item.id === selected) : undefined;
   const [sheetId, sheetLevel] = selected.split(":");
   const request: PurchaseRequest = {
     kind,
@@ -310,6 +316,8 @@ export function ExperiencePurchases({
             </select>
           </label>
         </div>
+        {ritual && <RitualHelp ritual={ritual} />}
+        {gift && <HelpLabel title={gift.name} content={<W5GiftReference id={gift.id} />}>{gift.name}</HelpLabel>}
         {["discipline", "formula"].includes(kind) && (
           <label className="block">
             {kind === "formula"

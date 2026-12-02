@@ -6,6 +6,17 @@ from book_reference_layout import BookLayout
 root = Path(__file__).resolve().parents[1]
 lines = (root / 'docs/Vampire1ed').read_text().split('\n')
 layout = BookLayout(lines, 'v1')
+# Standalone folios and damaged running headers verified against this transcription.
+page_lines = (1259, 1285, 1301, 1355, 1366, 1670, 1716, 1788, 1868,
+              1911, 1943, 1965, 1999, 2193, 2250, 2353, 2377, 2411, 2457,
+              2498, 2519, 2538, 2650, 2751, 2763, 2806, 2834, 2922)
+layout.removed.update(line - 1 for line in page_lines)
+for index, line in enumerate(layout.lines):
+    if line.startswith(('Book One: The Becoming', 'Book Two: The Hunger')) or line in (
+        'Chapter Three: Character', 'Chapter Four: Traits', 'Gangrel', 'Malkavian Book Two: The Hunger 70', 'o.~~m~-', "• IO!:I I -el'",
+    ):
+        layout.removed.add(index)
+layout.lines[2835] = layout.lines[2835].replace('ftrst', 'first').replace('butoften', 'but often')
 entries = {}
 
 def add(name, first, stop):
@@ -55,8 +66,8 @@ def index(labels, first, stop, prefix=False):
 
 index('Interpretação=Acting|Prontidão=Alertness|Esportes=Athletics|Briga=BrawI|Esquiva=Dodge|Empatia=Empathy|Intimidação=Intimidation|Liderança=Leadership|Manha=Streetwise|Lábia=Subterfuge|Empatia com Animais=Animal Ken|Condução=Drive|Etiqueta=Etiquette|Armas de Fogo=Firearms|Armas Brancas=Melee|Música=Music|Reparos=Repair|Segurança=Security|Furtividade=Stealth|Sobrevivência=Survival|Burocracia=Bureaucracy|Computador=Computer|Finanças=Finance|Investigação=Investigation|Direito=Law|Linguística=Linguistics|Medicina=Medicine|Ocultismo=Occult|Política=Politics|Ciência=Science', 2050, 2370, True)
 for name, start, stop in [
-    ('Brujah', 1635, 1669), ('Gangrel', 1669, 1691), ('Malkaviano', 1691, 1714),
-    ('Nosferatu', 1714, 1770), ('Toreador', 1770, 1802), ('Tremere', 1802, 1852), ('Ventrue', 1852, 1878),
+    ('Brujah', 1633, 1663), ('Gangrel', 1663, 1689), ('Malkaviano', 1689, 1714),
+    ('Nosferatu', 1714, 1770), ('Toreador', 1770, 1802), ('Tremere', 1802, 1852), ('Ventrue', 1852, 1888),
     ('Animalismo', 2381, 2494), ('Auspícios', 2494, 2556), ('Rapidez', 2556, 2577),
     ('Dominação', 2577, 2668), ('Fortitude', 2668, 2686), ('Ofuscação', 2686, 2746),
     ('Potência', 2746, 2750), ('Presença', 2750, 2804), ('Metamorfose', 2804, 2832),

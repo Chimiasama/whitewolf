@@ -1,19 +1,20 @@
+import { revisedEbonyReference } from '../data/revisedEbonyReferences';
 import { ebonyFlaws, ebonyPaths, ebonyQualities } from '../data/ebony';
-import { v3Archetypes, v3FirstRituals, v3Flaws, v3MoralPaths, v3PrimaryPaths, v3Qualities } from '../data/v3';
+import { v3Archetypes, v3FirstRituals, v3Flaws, v3PrimaryPaths, v3Qualities } from '../data/v3';
 import React, { useState } from 'react';
 import { ClassicChoice } from './ClassicChoice';
-import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
+import { SheetIdentity, SheetTraitColumns, ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { v20Reference } from '../data/v20References';
 import { v1Archetypes, v1FirstRituals, v1Forms, v1Reference } from '../data/v1';
 import { v2Archetypes, v2Derangements, v2FirstRituals, v2Reference } from '../data/v2';
 import { useI18n } from '../lib/i18n';
 import { V20Play } from './V20Play';
-import { archetypes as v20Archetypes, firstRituals, flaws, moralPaths, primaryPaths, qualities, traitNotes, weaknesses as v20Weaknesses } from '../data/v20';
+import { archetypes as v20Archetypes, firstRituals, flaws, primaryPaths, qualities, traitNotes, weaknesses as v20Weaknesses } from '../data/v20';
 import {
   attributeBase, attributeLimit, attributes, bonusBalance, bonusGroups,
   clanDisciplines, creationGeneration, creationIssues, backgroundBudgetFor, disciplineBudgetFor, disciplineLimitFor, evaluateXp, flawCredit, generationRules, hasQuality, magicArts, newV20Character,
-  parseV20Character, ratingTotal, V20Character, virtueBase, virtueLimit, virtueNames, vampireRules, vampireEditionLabel, vampireSaveEdition,
+  parseV20Character, ratingTotal, moralPathOptions, selectMoralPath, V20Character, virtueBase, virtueLimit, virtueNames, vampireRules, vampireEditionLabel, vampireSaveEdition,
 } from '../lib/v20';
 
 const identityFields = [['player', 'Jogador'], ['chronicle', 'Crônica'], ['sire', 'Senhor'], ['sect', 'Seita'], ['haven', 'Refúgio']] as const;
@@ -41,9 +42,15 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   });
   const step = character.lastStep;
   const [reference, setReference] = useState<ReferenceEntry | null>(null);
-  const referenceFor = (name: string) => firstEdition ? v1Reference(name, locale) : secondEdition ? v2Reference(name, locale) : v20Reference(name);
-  const consult = (name: string) => revised ? undefined : () => setReference(referenceFor(name));
-  const help = (name: string) => revised ? null : <ReferenceButton title={name} open={consult(name)!} />;
+  const consult = (name: string) => {
+    const entry = edition === 'v3' || edition === 'ebony' ? revisedEbonyReference(edition, name)
+      : firstEdition ? v1Reference(name, locale) : secondEdition ? v2Reference(name, locale) : v20Reference(name);
+    return entry ? () => setReference(entry) : undefined;
+  };
+  const help = (name: string) => {
+    const open = consult(name);
+    return open ? <ReferenceButton title={name} open={open} /> : null;
+  };
   const [storageError, setStorageError] = useState(false);
   const [traitType, setTraitType] = useState<'qualities' | 'flaws'>('qualities');
   const [traitName, setTraitName] = useState('');
@@ -91,7 +98,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     const orderKey = isAttributes ? 'attributeOrder' : 'abilityOrder';
     const budgets = isAttributes ? [7, 5, 3] : [13, 9, 5];
     return <>
-      {secondEdition && help(isAttributes ? "Atributos" : "Habilidades")}
+      {(secondEdition || revised) && help(isAttributes ? "Atributos" : "Habilidades")}
       <p className="text-gray-300">Escolha a prioridade dos três grupos antes de distribuir os pontos.</p>
       <div className="grid gap-3 sm:grid-cols-3">
         {['Primário', 'Secundário', 'Terciário'].map((label, index) =>
@@ -108,7 +115,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
       </div>
       {order.length === 3 && <div className="grid gap-4 lg:grid-cols-3">
         {order.map((group, index) => <section key={group} className="classic-group">
-          <h3 className="text-lg font-semibold">{group} {secondEdition && help(group)}</h3>
+          <h3 className="text-lg font-semibold">{group} {(secondEdition || revised) && help(group)}</h3>
           {distribution(kind, groups[group], budgets[index], isAttributes ? 5 : 3, isAttributes ? name => attributeBase(character, name) : undefined)}
         </section>)}
       </div>}
@@ -157,7 +164,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
           {([['nature', 'Natureza'], ['demeanor', 'Comportamento']] as const).map(([key, label]) =>
             <ClassicChoice key={key} label={label} fieldReference={label} value={character[key]} options={firstEdition ? [{ value: '', label: 'Sem arquétipo' }, ...archetypes] : archetypes}
               onChange={value => update({ [key]: value })} help={help} custom />)}
-          <ClassicChoice label={ebony ? "Legado" : "Clã"} value={character.clan} options={[
+          <ClassicChoice label={ebony ? "Legado" : "Clã"} fieldReference={ebony ? "Legado" : undefined} value={character.clan} options={[
             { value: '', label: ebony ? 'Escolha o legado' : 'Escolha o clã' },
             ...Object.keys(clans).map(name => ({ value: name, label: name, group: coreClans.includes(name) ? (ebony ? 'Legados principais' : 'Clãs principais') : (ebony ? 'Opções do apêndice' : 'Linhagens e variantes') })),
           ]} onChange={clan => {
@@ -183,21 +190,9 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {!secondEdition && !ebony && <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Opções de crônica</summary>
           <ClassicChoice label="Moralidade" fieldReference="Trilha da Sabedoria" placeholder="Humanidade"
-            value={character.morality} options={[{ value: '', label: 'Humanidade' }, ...(revised ? Object.keys(v3MoralPaths) : moralPaths)]} onChange={morality => {
-              if (morality === character.morality) return;
-              const patch: Partial<V20Character> = { morality, bonus: { ...character.bonus, Humanidade: {} } };
-              if (revised) Object.assign(patch, {
-                conviction: v3MoralPaths[morality]?.conviction ?? false, instinct: v3MoralPaths[morality]?.instinct ?? false,
-                virtues: {}, bonus: { ...patch.bonus, Virtudes: {} },
-              });
-              if (!morality && (character.conviction || character.instinct)) Object.assign(patch, { conviction: false, instinct: false, virtues: {}, bonus: { ...patch.bonus, Virtudes: {} } });
-              update(patch);
-            }} help={help} custom={!revised} />
-          {!revised && character.morality && <fieldset className="flex flex-wrap gap-3">
-            <legend>Virtudes exigidas pela Trilha</legend>
-            <label><input type="checkbox" checked={character.conviction} onChange={event => update({ conviction: event.target.checked, virtues: {}, bonus: { ...character.bonus, Virtudes: {}, Humanidade: {} } })} /> Convicção</label>
-            <label><input type="checkbox" checked={character.instinct} onChange={event => update({ instinct: event.target.checked, virtues: {}, bonus: { ...character.bonus, Virtudes: {}, Humanidade: {} } })} /> Instinto</label>
-          </fieldset>}
+            value={character.morality} options={[{ value: '', label: 'Humanidade' }, ...Object.keys(moralPathOptions(edition))]}
+            onChange={morality => update(selectMoralPath(character, morality))} help={help} />
+          <p className="text-sm text-gray-300">Virtudes · {virtueNames(character).join(', ')}</p>
           {!revised && <><label className="block"><input type="checkbox" checked={character.disciplineFocus} onChange={event => update({ disciplineFocus: event.target.checked, disciplines: {}, backgrounds: {} })} /> 4 Disciplinas e 0 Antecedentes iniciais</label>
           <label className="block">Linhagem da crônica<input className={field} value={character.customLineage.name} onChange={event => update({
             customLineage: { ...character.customLineage, name: event.target.value },
@@ -222,15 +217,15 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {priorities('abilities')}
       </>}
       {!character.complete && step === 3 && <>
-        <h3 className="font-semibold">Disciplinas {secondEdition && help("Disciplinas")}</h3>
+        <h3 className="font-semibold">Disciplinas {(secondEdition || revised) && help("Disciplinas")}</h3>
         <p className="text-sm text-gray-300">{secondEdition ? "Cada graduação concede o efeito correspondente da Disciplina. O primeiro ponto em Taumaturgia também concede um ritual de nível 1." : "Cada graduação até 5 concede o efeito correspondente da Disciplina. Taumaturgia e Necromancia têm trilhas próprias."}</p>
         {character.clan ? <>
           {character.clan === 'Caitiff' && <p>Use as Disciplinas aprovadas pelo Narrador.</p>}
           {distribution('disciplines', initialDisciplines, disciplineBudgetFor(character), disciplineLimitFor(character))}
         </> : <p>{ebony ? 'Escolha o legado na etapa Conceito.' : 'Escolha o clã na etapa Conceito.'}</p>}
-        <h3 className="font-semibold">Antecedentes {secondEdition && help("Antecedentes")}</h3>
+        <h3 className="font-semibold">Antecedentes {(secondEdition || revised) && help("Antecedentes")}</h3>
         {distribution('backgrounds', backgrounds, backgroundBudgetFor(character), 5)}
-        <h3 className="font-semibold">Virtudes {secondEdition && help("Virtudes")}</h3>
+        <h3 className="font-semibold">Virtudes {(secondEdition || revised) && help("Virtudes")}</h3>
         {ebony
           ? <><p>Coragem inicial 3. Orun limita a quantidade de dados usados em testes de Disciplina.</p>
             {distribution('virtues', ['Orun', 'Aye'], 10, 9)}</>
@@ -289,18 +284,27 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         })}
       </>}
       {(character.complete || step === 5) && <>
-        {secondEdition && help("Valores iniciais")}
-        <p className="flex flex-wrap items-center gap-2">{[character.customLineage.name.trim() || character.clan, character.concept, `${generation}ª geração`].filter(Boolean).join(' · ')}{character.clan && help(character.clan)}{help('Geração')}{help('Geração · Tabela')}</p>
+        {(secondEdition || revised) && help("Valores iniciais")}
+        <SheetIdentity fields={[
+          ['Conceito', character.concept], [ebony ? 'Legado' : 'Clã', character.customLineage.name.trim() || character.clan, character.clan && help(character.clan)],
+          ['Geração', `${generation}ª`, <>{help('Geração')}{help('Geração · Tabela')}</>],
+          ['Natureza', character.nature, help(character.nature || 'Natureza')],
+          ['Comportamento', character.demeanor, help(character.demeanor || 'Comportamento')],
+          ['Moralidade', character.morality || (ebony ? 'Orun e Aye' : 'Humanidade'), character.morality && help(character.morality)],
+          ...identityFields.map(([key, label]) => [label, character[key]] as const), ['Fraqueza', character.weakness],
+        ]} />
         {character.complete && <p className="flex items-center gap-2">Sangue inicial {character.blood} / {bloodCapacity}<ClassicMarkers value={character.blood} maximum={bloodCapacity} marker="blood" />{help("Pontos de Sangue")}</p>}
-        <p className="flex flex-wrap items-center gap-2">Natureza · {character.nature || "—"} {help(character.nature || "Natureza")} / Comportamento · {character.demeanor || "—"} {help(character.demeanor || "Comportamento")}</p>
-        {identityFields.some(([key]) => character[key]) && <dl className="flex flex-wrap gap-3">
-          {identityFields.filter(([key]) => character[key]).map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{character[key]}</dd></div>)}
-        </dl>}
-        {character.weakness && <p>Fraqueza · {character.weakness}</p>}
+        {(['Atributos', 'Habilidades'] as const).map(category => {
+          const item = bonusGroups(character).find(group => group.category === category)!;
+          return <SheetTraitColumns key={category} title={category} groups={category === 'Atributos' ? attributes : abilities}
+            render={name => (category === 'Atributos' || displayedRating(item, name) > 0) && <li className="flex items-center gap-2" key={name}>
+              {name} · {displayedRating(item, name)}<ClassicMarkers value={displayedRating(item, name)} maximum={item.max} />{help(name)}
+            </li>} />;
+        })}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {bonusGroups(character).map(item => <section className="classic-summary-card" key={item.category}>
+          {bonusGroups(character).filter(item => item.category !== 'Atributos' && item.category !== 'Habilidades').map(item => <section className="classic-summary-card" key={item.category}>
             <h3 className="font-semibold">{item.category === "Humanidade" && character.morality ? character.morality : item.category}</h3>
-            <ul>{item.names.filter(name => item.category === 'Atributos' || displayedRating(item, name) > 0).map(name => <li className="flex items-center gap-2" key={name}>{name === 'Humanidade' && character.morality ? character.morality : name} · {displayedRating(item, name)}<ClassicMarkers value={displayedRating(item, name)} maximum={item.max} />{help(name === 'Humanidade' && character.morality ? character.morality : name)}</li>)}</ul>
+            <ul>{item.names.filter(name => displayedRating(item, name) > 0).map(name => <li className="flex items-center gap-2" key={name}>{name === 'Humanidade' && character.morality ? character.morality : name} · {displayedRating(item, name)}<ClassicMarkers value={displayedRating(item, name)} maximum={item.max} />{help(name === 'Humanidade' && character.morality ? character.morality : name)}</li>)}</ul>
           </section>)}
           {!secondEdition && <section><h3 className="font-semibold">Qualidades e Defeitos</h3><ul>
             {character.qualities.map(trait => <li key={trait.name}>{trait.name} · qualidade ({trait.cost}) {help(trait.name)}</li>)}

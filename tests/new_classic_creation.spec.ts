@@ -57,7 +57,7 @@ test('Réquiem distingue o quinto ponto, a Potência e a Defesa das duas ediçõ
   expect(allowedPowers(second)).toContain('Crúac');
 });
 
-test('valida e reabre fichas completas das três novas opções', () => {
+test('valida, reabre e exporta as fichas de Réquiem e Changeling', async ({ page }, testInfo) => {
   for (const edition of ['requiem1', 'requiem2', 'changeling2'] as const) {
     const sheet = newOtherCharacter(edition);
     sheet.name = 'Lia';
@@ -88,6 +88,18 @@ test('valida e reabre fichas completas das três novas opções', () => {
     expect(creationIssues(sheet)).toEqual([]);
     sheet.complete = true;
     expect(parseOtherCharacter(JSON.parse(JSON.stringify(sheet)))).toEqual(sheet);
+    await page.goto('/');
+    await page.evaluate(saved => {
+      localStorage.setItem(`whitewolf_${saved.edition}_character_v1:pdf-layout`, JSON.stringify(saved));
+    }, sheet);
+    await page.reload();
+    await page.getByRole('button', { name: `Abrir ficha ${otherTitles[edition]} Lia` }).click();
+    const pending = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Salvar PDF', exact: true }).click();
+    const download = await pending;
+    expect(download.suggestedFilename()).toBe(`Lia-${edition}-ficha.pdf`);
+    await download.saveAs(testInfo.outputPath(`${edition}.pdf`));
+    await page.evaluate(saved => localStorage.removeItem(`whitewolf_${saved}_character_v1:pdf-layout`), edition);
   }
 });
 
@@ -197,7 +209,10 @@ test('a edição revisada usa as próprias Habilidades, bônus e regras de Tauma
   await page.getByRole('radio', { name: 'Vampiro: A Máscara 3ª edição', exact: true }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await chooseClassic(page, 'Clã', 'Tremere');
-  await expect(page.getByRole('button', { name: 'Consultar Tremere' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Consultar Tremere', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('Feiticeiros');
+  await expect(page.getByRole('dialog').locator('[lang="pt-BR"]')).toBeVisible();
+  await page.keyboard.press('Escape');
   const steps = page.getByRole('navigation', { name: 'Etapas 3ª edição' });
   await steps.getByRole('button', { name: 'Vantagens', exact: true }).click();
   await page.getByRole('button', { name: 'Aumentar Taumaturgia', exact: true }).click();
@@ -234,6 +249,11 @@ test('Ébano cria e reabre um Laibon com Legado, Orun, Aye e 14ª geração', as
   await page.getByRole('radio', { name: 'Vampiros do Reino de Ébano', exact: true }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await chooseClassic(page, 'Legado', 'Shango');
+  await page.getByRole('button', { name: 'Consultar Shango', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('guerreiros temíveis');
+  await expect(page.getByRole('dialog')).toContainText('Disciplinas do Legado');
+  await expect(page.getByRole('dialog')).not.toContainText('Vampiiross do Reeiino');
+  await page.keyboard.press('Escape');
   const steps = page.getByRole('navigation', { name: 'Etapas Reino de Ébano' });
   await steps.getByRole('button', { name: 'Vantagens', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Aumentar Dur-An-Ki' })).toBeVisible();
@@ -250,4 +270,55 @@ test('Ébano cria e reabre um Laibon com Legado, Orun, Aye e 14ª geração', as
   await expect(page.getByRole('listitem').filter({ hasText: /Orun · 6/ })).toBeVisible();
   await page.getByText('Em jogo', { exact: true }).click();
   await expect(page.getByText(/14ª geração · Sangue 7\/10/)).toBeVisible();
+});
+
+
+test('V20 define as Virtudes da Trilha automaticamente', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
+  await page.getByRole('radio', { name: /Vampiro: A Máscara — V20/ }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+  await page.getByText('Opções de crônica', { exact: true }).click();
+  for (const [path, virtues] of [
+    ['Trilha de Caim', 'Convicção, Instinto, Coragem'],
+    ['Trilha do Sangue', 'Convicção, Autocontrole, Coragem'],
+    ['Trilha da Harmonia', 'Consciência, Instinto, Coragem'],
+    ['Humanidade', 'Consciência, Autocontrole, Coragem'],
+  ] as const) {
+    await chooseClassic(page, 'Moralidade', path);
+    await expect(page.getByText(`Virtudes · ${virtues}`, { exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole('checkbox', { name: 'Instinto', exact: true })).toHaveCount(0);
+});
+
+test('a ficha agrupa Atributos e Habilidades em colunas e empilha no celular', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 900 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
+  await page.getByRole('radio', { name: /Vampiro: A Máscara — V20/ }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+  await page.getByLabel('Conceito', { exact: true }).fill('Investigadora');
+  await chooseClassic(page, 'Clã', 'Tremere');
+  await page.getByRole('navigation', { name: 'Etapas V20' }).getByRole('button', { name: 'Revisão', exact: true }).click();
+  const attributes = page.getByRole('region', { name: 'Atributos', exact: true });
+  const physical = attributes.getByRole('region', { name: 'Físicos', exact: true });
+  const social = attributes.getByRole('region', { name: 'Sociais', exact: true });
+  const mental = attributes.getByRole('region', { name: 'Mentais', exact: true });
+  const [left, center, right] = await Promise.all([physical.boundingBox(), social.boundingBox(), mental.boundingBox()]);
+  expect(left!.x).toBeLessThan(center!.x);
+  expect(center!.x).toBeLessThan(right!.x);
+  expect(left!.y).toBe(right!.y);
+  const identity = page.locator('.classic-sheet-identity');
+  await expect(identity).toContainText('Investigadora');
+  await expect(identity).toContainText('Tremere');
+  expect((await identity.boundingBox())!.y).toBeLessThan(left!.y);
+  const abilities = page.getByRole('region', { name: 'Habilidades', exact: true });
+  for (const name of ['Talentos', 'Perícias', 'Conhecimentos']) {
+    await expect(abilities.getByRole('region', { name, exact: true })).toBeVisible();
+  }
+  await page.setViewportSize({ width: 360, height: 740 });
+  expect((await physical.boundingBox())!.y).toBeLessThan((await social.boundingBox())!.y);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });

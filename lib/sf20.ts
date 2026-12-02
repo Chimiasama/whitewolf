@@ -113,6 +113,20 @@ export function creationMax(fighter: Fighter, category: Category, name: string, 
 }
 export const bonusLeft = (fighter: Fighter) => 15 - (Object.keys(bonusCosts) as Category[]).reduce((value, category) => value + sum(fighter.bonus[category] ?? {}) * bonusCosts[category], 0);
 
+export function startingHonor(fighter: Fighter) {
+  return fighter.honor - (fighter.origin === 'Cibernético' ? 2 : 0);
+}
+
+export function elementalAbsorption(fighter: Fighter) {
+  if (fighter.origin !== 'Elemental' || total(fighter, 'backgrounds', 'Elemental') < 1) return undefined;
+  return ({
+    Água: ['água', 'terra'],
+    Ar: ['ar ou manobras aéreas', 'fogo'],
+    Fogo: ['fogo', 'água'],
+    Terra: ['terra ou manobras que derrubam', 'ar'],
+  } as Record<string, [string, string]>)[fighter.element];
+}
+
 const basicTuple = [
   ['jab', 'Soco Jab', 'Soco', '+2', '-1', '+0'], ['strong', 'Soco Strong', 'Soco', '+0', '+1', '+0'], ['fierce', 'Soco Fierce', 'Soco', '-1', '+3', '-1'],
   ['short', 'Chute Short', 'Chute', '+1', '+0', '+0'], ['forward', 'Chute Forward', 'Chute', '+0', '+2', '-1'], ['roundhouse', 'Chute Roundhouse', 'Chute', '-2', '+4', '-1'],
@@ -131,6 +145,12 @@ export const availableBasics = (fighter: Fighter) => basic.filter(move => move.c
 export const freeMoves = (fighter: Fighter) => fighter.style === 'Jiu Jitsu' ? maneuvers.filter(move => ['Throw', 'Breakfall'].includes(move.name)).map(move => move.id) : [];
 export const comboCost = (combo: Combo) => combo.moves.length - 1 + Number(combo.dizzy);
 
+function cyberFocusAvailable(fighter: Fighter, move: Maneuver, level: number) {
+  const requirement = /(?:^|,\s*)Foco\s+(•+)/.exec(move.requirements)?.[1].length ?? 0;
+  return fighter.origin === 'Cibernético' && move.category === 'Foco' && level >= Math.max(1, requirement)
+    && Object.keys(move.costs).some(name => !styleKey(name).startsWith('elemental') && styleKey(name) !== 'hibridoanimal');
+}
+
 export function powerCost(fighter: Fighter, move: Maneuver, read = (category: Category, name: string) => total(fighter, category, name)) {
   const costs = Object.entries(move.costs).map(([name, cost]) => [styleKey(name), cost] as const);
   const other = costs.find(([name]) => name === 'outros' || name === 'qualquerestilo')?.[1];
@@ -142,8 +162,7 @@ export function powerCost(fighter: Fighter, move: Maneuver, read = (category: Ca
   if (other !== undefined && !allowed.some(([name]) => name === styleKey(fighter.style))) allowed.push(['outros', other]);
   const highest = Math.max(...costs.map(([, cost]) => cost));
   const focusRank = /(?:^|,\s*)Foco\s+(•+)/.exec(move.requirements)?.[1].length ?? 0;
-  const cyber = move.category === 'Foco' && read('backgrounds', 'Cibernético') >= Math.max(1, focusRank) &&
-    !costs.every(([name]) => name.startsWith('elemental') || name === 'hibridoanimal');
+  const cyber = cyberFocusAvailable(fighter, move, read('backgrounds', 'Cibernético'));
   if (cyber && (!allowed.length || read('techniques', 'Foco') < focusRank)) return highest;
   if (allowed.length) return Math.min(...allowed.map(([, cost]) => cost));
   if (fighter.style === 'Jeet Kune Dô' && !costs.every(([name]) => name.startsWith('elemental') || name === 'hibridoanimal')) return highest + 1;
@@ -160,7 +179,7 @@ export function unmet(fighter: Fighter, move: Maneuver, acquired: string[], read
         return read('backgrounds', 'Elemental') < level || Boolean(required && required !== 'qualquer' && required !== fighter.element);
       }
       if (name === 'Força') return read('attributes', name) < level;
-      if (name === 'Foco' && move.category === 'Foco' && read('backgrounds', 'Cibernético') >= level) return false;
+      if (name === 'Foco' && cyberFocusAvailable(fighter, move, read('backgrounds', 'Cibernético'))) return false;
       return read('techniques', name) < level;
     }
     if (norm(value) === 'bite') return !availableBasics(fighter).some(item => item.id === 'bite');
@@ -196,6 +215,7 @@ export function creation(fighter: Fighter) {
   if (!fighter.name.trim() || !fighter.concept.trim() || !styles.includes(fighter.style)) issues.push('Preencha nome, conceito e estilo.');
   if (fighter.formerStyle && (fighter.style !== 'Jeet Kune Dô' || fighter.formerStyle === fighter.style)) issues.push('Estilo anterior indisponível.');
   if (fighter.origin !== 'Humano' && total(fighter, 'backgrounds', fighter.origin) < 1) issues.push('Compre o Antecedente Único escolhido.');
+  if (fighter.origin === 'Elemental' && [fighter.style, fighter.formerStyle].includes('Ler Drit')) issues.push('Elementalistas não podem praticar Ler Drit.');
   if (fighter.origin === 'Elemental' && !elements.includes(fighter.element)) issues.push('Escolha o elemento.');
   if (fighter.origin === 'Híbrido Animal' && fighter.hybridMoves.length !== hybridLimit(fighter)) issues.push('Escolha as manobras básicas do híbrido.');
   if (fighter.natural.length && (fighter.origin !== 'Híbrido Animal' || total(fighter, 'backgrounds', 'Híbrido Animal') < 4)) issues.push('Habilidades naturais usam o perfil Híbrido Animal 4 ou 5.');
@@ -256,6 +276,65 @@ export function creation(fighter: Fighter) {
   return { issues: [...new Set(issues)], powerLeft: total(fighter, 'power', 'power') - spent, acquired };
 }
 
+export function reconcileOriginTraits(fighter: Fighter): Fighter {
+  const hybridMoves = fighter.origin === 'Híbrido Animal' ? fighter.hybridMoves.slice(0, hybridLimit(fighter)) : [];
+  const natural = fighter.origin === 'Híbrido Animal' && total(fighter, 'backgrounds', 'Híbrido Animal') >= 4 ? fighter.natural : [];
+  const cyber = fighter.origin === 'Cibernético' ? total(fighter, 'backgrounds', 'Cibernético') : 0;
+  const implants = cyber === 5 ? [...cyberParts] : fighter.implants.slice(0, cyber);
+  return { ...fighter, hybridMoves, natural, implants };
+}
+
+export function changeOrigin(fighter: Fighter, origin: string, cyborgGroup = fighter.cyborgGroup): Fighter {
+  if (origin === fighter.origin && cyborgGroup === fighter.cyborgGroup) return fighter;
+  const changed = origin !== fighter.origin;
+  let next = { ...fighter, origin, cyborgGroup, bonus: { ...fighter.bonus } };
+  if (changed) {
+    const keep = (ratings: Ratings = {}) => Object.fromEntries(Object.entries(ratings).filter(([name]) => allowedBackground(next, name)));
+    next = {
+      ...next, element: '', ...(origin === 'Elemental' && next.style === 'Ler Drit' ? { style: '' } : {}),
+      ...(origin === 'Elemental' && next.formerStyle === 'Ler Drit' ? { formerStyle: '' } : {}), cyberFocusPhysical: false, hybridMoves: [], natural: [], implants: [],
+      backgrounds: keep(fighter.backgrounds), bonus: { ...fighter.bonus, backgrounds: keep(fighter.bonus.backgrounds) },
+    };
+    if (origin === 'Híbrido Animal') {
+      // The two granted dots replace paid dots already assigned to the same trait.
+      const paid = next.bonus.backgrounds!;
+      const refund = Math.min(2, paid.Mascote ?? 0);
+      if (refund) paid.Mascote -= refund;
+      if (next.backgrounds.Mascote) next.backgrounds.Mascote = Math.max(0, next.backgrounds.Mascote - (2 - refund));
+    }
+  }
+  for (const category of ['attributes', 'skills', 'backgrounds', 'techniques'] as const) {
+    const allocations = { ...next[category] };
+    const bonuses = { ...next.bonus[category] };
+    for (const name of Object.keys(allocations)) {
+      allocations[name] = Math.min(allocations[name], Math.max(0, creationMax(next, category, name, true) - grant(next, category, name)));
+    }
+    if (category === 'attributes') {
+      const order = origin === 'Híbrido Animal' ? Object.keys(attributes) : next.attributeOrder;
+      order.forEach((group, index) => {
+        const names = attributes[group as keyof typeof attributes];
+        let excess = names.reduce((sum, name) => sum + (allocations[name] ?? 0), 0) - budget(next, category, group, index);
+        for (const name of [...names].reverse()) {
+          if (excess <= 0) break;
+          const refund = Math.min(excess, allocations[name] ?? 0);
+          if (refund) allocations[name] -= refund;
+          excess -= refund;
+        }
+      });
+    }
+    for (const name of Object.keys(bonuses)) {
+      bonuses[name] = Math.min(bonuses[name], Math.max(0, creationMax(next, category, name) - grant(next, category, name) - (allocations[name] ?? 0)));
+    }
+    next = { ...next, [category]: allocations, bonus: { ...next.bonus, [category]: bonuses } };
+  }
+  next = reconcileOriginTraits(next);
+  const previous = new Set(creation(fighter).acquired);
+  const current = new Set(creation(next).acquired);
+  const maneuvers = next.maneuvers.filter(id => !previous.has(id) || current.has(id));
+  const owned = [...availableBasics(next).map(move => move.id), ...freeMoves(next), ...maneuvers];
+  return { ...next, maneuvers, combos: next.combos.filter(combo => validateCombo(combo, owned)) };
+}
+
 export function advancement(fighter: Fighter) {
   const ratings = Object.fromEntries((Object.keys(labels) as Category[]).map(category => [category, Object.fromEntries(namesFor(category).map(name => [name, total(fighter, category, name)]))])) as Record<Category, Ratings>;
   const acquired = [...creation(fighter).acquired];
@@ -294,7 +373,7 @@ export function advancement(fighter: Fighter) {
       const highAttribute = fighter.origin !== 'Cibernético' && current >= 5;
       const skillPenalty = fighter.origin === 'Híbrido Animal' && ['Manha', 'Lábia', 'Condução', 'Segurança', 'Computador', 'Interrogação', 'Arena', 'Investigação'].includes(name) ||
         fighter.origin === 'Cibernético' && ['Manha', 'Investigação'].includes(name);
-      cost = ({ attributes: current * (cyborgSocial || highAttribute ? 6 : 4), skills: current ? current * (current >= 5 ? 4 : skillPenalty ? 3 : 2) : 3,
+      cost = ({ attributes: current * (cyborgSocial || highAttribute ? 6 : 4), skills: current ? current * (skillPenalty ? 3 : current >= 5 ? 4 : 2) : 3,
         backgrounds: current || 2, techniques: current ? current * (current >= 5 ? 5 : 3) : 3,
         chi: current, willpower: current, health: 4 })[category];
       ratings[category][name]++;
@@ -311,9 +390,11 @@ export function cards(fighter: Fighter, result = advancement(fighter)) {
   const { ratings, acquired } = result;
   const deck = [...availableBasics(fighter), ...acquired.map(id => byId[id])].map(move => {
     const focus = move.category === 'Foco';
-    const mental = focus && !(fighter.origin === 'Cibernético' && fighter.cyberFocusPhysical);
+    const special = byId[move.id];
+    const cyber = special && cyberFocusAvailable(fighter, special, ratings.backgrounds.Cibernético);
+    const mental = focus && !(cyber && fighter.cyberFocusPhysical);
     const technique = move.category === 'Híbrido Animal' ? ratings.backgrounds[move.category] :
-      focus && fighter.origin === 'Cibernético' ? Math.max(ratings.techniques.Foco, ratings.backgrounds.Cibernético) : ratings.techniques[move.category] ?? 0;
+      cyber ? Math.max(ratings.techniques.Foco, ratings.backgrounds.Cibernético) : ratings.techniques[move.category] ?? 0;
     const convert = (modifier: string, base: number) => {
       if (/^[+-]\d+$/.test(modifier)) return String(base + Number(modifier));
       return ({ Um: '1', Dois: '2', Nenhum: '—', Nenhuma: '—' } as Record<string, string>)[modifier] ?? modifier;
@@ -322,7 +403,8 @@ export function cards(fighter: Fighter, result = advancement(fighter)) {
       id: move.id, name: byId[move.id] ? maneuverLabel(byId[move.id]) : move.name, page: move.page,
       speed: convert(move.Velocidade, ratings.attributes[mental ? 'Raciocínio' : 'Destreza']),
       damage: convert(move.Dano, ratings.attributes[mental ? 'Inteligência' : 'Força'] + technique),
-      movement: convert(move.Movimento, ratings.techniques.Esportes), cost: move.Custo,
+      movement: convert(move.Movimento, ratings.techniques.Esportes),
+      cost: cyber ? move.Custo.replace(/(\d+) Chi\b/, '$1 Chi ou $1 Saúde') : move.Custo,
     };
   });
   const weapon = weapons[fighter.equipment];
@@ -419,7 +501,8 @@ export function parseFighter(input: unknown) {
   });
   if (fighter.complete && creation(fighter).issues.length || !fighter.complete && fighter.xp.length) throw new Error('A ficha não atende às regras de criação SF20.');
   if (fighter.complete) advancement(fighter);
-  return fighter;
+  return fighter.origin === 'Cibernético' && total(fighter, 'backgrounds', 'Cibernético') === 5
+    ? { ...fighter, implants: [...cyberParts] } : fighter;
 }
 
 export function listFighters(storage: Storage) {

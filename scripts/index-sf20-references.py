@@ -41,11 +41,22 @@ named('Técnicas|Soco|Chute|Bloqueio|Foco|Outras Técnicas|Apresamento|Esportes'
 named('Força de Vontade|Chi|Saúde', 4829, 4900)
 for name, first, end in [
     ('Renome temporário', 3150, 3188), ('Honra', 3188, 3227), ('Glória', 3290, 3316),
-    ('Cibernético', 3984, 4310), ('Elemental', 4310, 4428), ('Pontos de Poder', 7409, 7456),
+    ('Pontos de Poder', 7409, 7456),
     ('Pontos de bônus', 1831, 1839),
     ('Combos', 12071, 12173), ('Movimentos comuns', 7190, 7320),
 ]:
     add(name, first, end)
+
+# The PDF transcription interleaves the columns on pages 44 and 45.
+# Restore reading order: the cyborg section ends with extra limbs, and the
+# elemental section runs from its introduction through the combat style lists.
+for name, ranges in {
+    'Cibernético': [(3984, 4272), (4324, 4335)],
+    'Elemental': [(4335, 4377), (4274, 4324), (4379, 4428)],
+}.items():
+    text = layout.format_ranges(ranges, name)
+    citations = ', '.join(f'{first}–{end - 1}' for first, end in ranges)
+    entries[name] = [text, f'linhas {citations}']
 
 # Each maneuver is keyed by the same prerequisite line used by the numeric catalog.
 first = lines.index("MANOBRAS BRASILEIRAS")

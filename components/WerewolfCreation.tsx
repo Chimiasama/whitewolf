@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Character } from "../types";
 import { W5_GIFTS, W5_TRIBES, W5_RITES, w5GiftIdentity } from "../data/w5";
 import { CreationTabs } from "./CreationTabs";
+import { W5GiftReference } from "./W5GiftReference";
+import { W5RiteReference } from "./W5RiteReference";
 import { CatalogPicker } from "./CatalogPicker";
 export function WerewolfCreation({
   character: c,
@@ -84,7 +86,7 @@ export function WerewolfCreation({
                 id: r.id,
                 name: r.name,
                 summary: "Rito de W5",
-                details: r.description,
+                details: <W5RiteReference id={r.id} />,
               }))}
               onToggle={(id) =>
                 onChange(
@@ -125,7 +127,7 @@ export function WerewolfCreation({
                   <>
                     <p>{g.english}</p>
                     <p>Renome total mínimo: {g.totalRenown}</p>
-                    <p>Referência: {g.reference}</p>
+                    <W5GiftReference id={g.id} />
                   </>
                 ),
               }))}

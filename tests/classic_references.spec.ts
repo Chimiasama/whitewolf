@@ -112,3 +112,24 @@ for (const [edition, navigation, groupLabels] of [
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 }
+
+
+test('SF20 restaura a ordem das colunas dos antecedentes Cibernético e Elemental', async ({ page }) => {
+  await start(page, /Street Fighter RPG — 20 Anos/);
+  await choiceTrigger(page, 'Origem').click();
+  const origins = choiceOptions(page, 'Origem');
+  await origins.getByRole('button', { name: 'Consultar Cibernético', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('MEMBROS EXTRAS');
+  await expect(dialog).toContainText('Ciborgues começam com Honra negativa');
+  await expect(dialog).not.toContainText('ANTECEDENTE ELEMENTAL');
+  await page.keyboard.press('Escape');
+
+  await origins.getByRole('button', { name: 'Consultar Elemental', exact: true }).click();
+  const text = await dialog.locator('[lang="pt-BR"]').innerText();
+  expect(text).toMatch(/^ELEMENTALISTA/);
+  expect(text.indexOf('TRABALHANDO COM O ANTECEDENTE ELEMENTAL')).toBeGreaterThan(text.indexOf('NOVO ANTECEDENTE: ELEMENTAL'));
+  expect(text).toContain('BÔNUS DE ABSORÇÃO');
+  expect(text).toContain('MANOBRAS ESPECIAIS ELEMENTAIS');
+  expect(text).not.toContain('MEMBROS EXTRAS');
+});

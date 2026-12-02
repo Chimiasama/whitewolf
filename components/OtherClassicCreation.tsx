@@ -1,7 +1,7 @@
 import { changeling2Traits } from '../data/changeling2Traits';
 import React, { useState } from 'react';
 import { ClassicChoice } from './ClassicChoice';
-import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
+import { SheetIdentity, SheetTraitColumns, ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { useI18n } from '../lib/i18n';
 import { otherReference } from '../data/otherClassicReferences';
@@ -30,6 +30,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
   });
   const [reference, setReference] = useState<ReferenceEntry | null>(null);
   const [status, setStatus] = useState('');
+  const [pdfBusy, setPdfBusy] = useState(false);
   const [bonusKey, setBonusKey] = useState<keyof typeof changelingCosts>('attributes');
   const [customName, setCustomName] = useState('');
   const [customDots, setCustomDots] = useState(1);
@@ -268,13 +269,26 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         </details>
       </>}
       {(complete || step === 5) && <>
-        <p>{[character.concept, character.lineage, character.faction, character.seeming, character.house].filter(Boolean).join(' · ')}</p>
-        <p>{[character.nature, character.demeanor, character.touchstone, ...character.extraTouchstones.slice(0, character.merits['Pedras de Toque adicionais'] ?? 0)].filter(Boolean).join(' · ')}</p>
+        <SheetIdentity fields={[
+          ['Conceito', character.concept], [changeling ? 'Kith' : 'Clã', character.lineage, help(character.lineage)],
+          [changeling ? 'Corte' : 'Facção', character.faction, help(character.faction)],
+          ['Aparência', character.seeming, help(character.seeming)], ['Casa', character.house, help(character.house)],
+          [changeling ? 'Legado Seelie' : firstRequiem ? 'Virtude' : 'Máscara', character.nature, help(character.nature)],
+          [changeling ? 'Legado Unseelie' : firstRequiem ? 'Vício' : 'Réquiem', character.demeanor, help(character.demeanor)],
+          ['Pedra de Toque', character.touchstone],
+          ...character.extraTouchstones.slice(0, character.merits['Pedras de Toque adicionais'] ?? 0)
+            .map((value, index) => [`Pedra de Toque · Humanidade ${5 - index}`, value] as const),
+        ]} />
+        {(['attributes', 'skills'] as const).map(key =>
+          <SheetTraitColumns key={key} title={allocationLabels[key]} groups={key === 'attributes' ? attr : skills}
+            render={name => (key === 'attributes' || rating(character, key, name) > 0) && <li className="flex items-center gap-2" key={name}>
+              {name} · {rating(character, key, name)}<ClassicMarkers value={rating(character, key, name)} maximum={5} />{help(name)}
+            </li>} />)}
         {complete && character.vitae !== null && <p>Vitae inicial · {character.vitae} <ClassicMarkers value={character.vitae} maximum={derived(character)['Reserva de Vitae'] ?? 0} marker="blood" /></p>}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <section className="classic-summary-card"><h3>Valores da ficha</h3><ul>{Object.entries(derived(character)).map(([name, value]) => <li key={name}>{name} · {value} {help(name)}</li>)}</ul></section>
           {([
-            ['attributes', allAttributes], ['skills', allSkills], ['powers', ownedPowers],
+            ['powers', ownedPowers],
             ...(changeling ? [['realms', realms], ['backgrounds', changelingBackgrounds]] as const : []),
           ] as readonly (readonly [Allocation, readonly string[]])[]).map(([key, names]) => <section className="classic-summary-card" key={key}>
             <h3>{key === 'powers' && !changeling ? 'Disciplinas' : allocationLabels[key]}</h3>
@@ -322,6 +336,16 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       {!complete && step > 0 && <button className={button} type="button" onClick={() => update({ step: step - 1 })}>Etapa anterior</button>}
       {!complete && step < 5 && <button className={`${button} classic-primary`} type="button" onClick={() => update({ step: step + 1 })}>Próxima etapa</button>}
       <button className={button} type="button" onClick={exportSheet}>Exportar ficha JSON</button>
+      {complete && <button className={button} type="button" disabled={pdfBusy} onClick={async () => {
+        setPdfBusy(true);
+        try {
+          const { exportOtherClassicPdf } = await import('../lib/characterPdf');
+          await exportOtherClassicPdf(character);
+          setStatus('');
+        } catch (error) {
+          setStatus(error instanceof Error ? error.message : 'Não foi possível preparar o PDF.');
+        } finally { setPdfBusy(false); }
+      }}>{pdfBusy ? 'Preparando PDF…' : 'Salvar PDF'}</button>}
     </footer>
     {status && <p role="status">{status}</p>}
     {reference && <ReferenceDialog entry={reference} onClose={() => setReference(null)} />}

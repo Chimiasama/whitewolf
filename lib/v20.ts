@@ -1,3 +1,4 @@
+import { v20MoralPaths } from '../data/v20';
 import { ebonyAppendix, ebonyLegacies, ebonyPaths } from '../data/ebony';
 import { v3FirstRituals, v3MoralPaths, v3PrimaryPaths } from '../data/v3';
 import { v1Forms } from '../data/v1';
@@ -188,6 +189,23 @@ export const virtueNames = (character: V20Character) => character.edition === 'e
   character.instinct ? 'Instinto' : 'Autocontrole',
   'Coragem',
 ];
+export function moralPathOptions(edition: VampireEdition): Record<string, { conviction: boolean; instinct: boolean }> {
+  return edition === 'v3' ? v3MoralPaths : edition === 'v20' ? v20MoralPaths : {};
+}
+
+export function selectMoralPath(character: V20Character, morality: string): Partial<V20Character> {
+  const paths = moralPathOptions(character.edition);
+  const selected = Object.hasOwn(paths, morality) ? paths[morality] : { conviction: false, instinct: false };
+  const next = { ...character, ...selected, morality };
+  const names = virtueNames(next);
+  const retainVirtues = (ratings: Ratings) => Object.fromEntries(Object.entries(ratings).filter(([name]) => names.includes(name)));
+  return {
+    morality, ...selected, virtues: retainVirtues(character.virtues),
+    bonus: { ...character.bonus, Virtudes: retainVirtues(character.bonus.Virtudes ?? {}),
+      ...(morality === character.morality ? {} : { Humanidade: {} }) },
+  };
+}
+
 export const virtueBase = (name: string, character?: V20Character) =>
   character?.edition === 'ebony' ? name === 'Coragem' ? 3 : 0 : ['Convicção', 'Instinto', 'Orun', 'Aye'].includes(name) ? 0 : 1;
 export const virtueLimit = (name: string, character: V20Character) =>
@@ -596,6 +614,9 @@ export function parseV20Character(input: unknown): V20Character {
     }
     if (issues.length && raw.schemaVersion === 1 && !character.xp.length) character.complete = false;
     else if (issues.length) throw new Error('A ficha finalizada contém pendências de criação.');
+  }
+  if (!character.complete && !character.xp.length && Object.hasOwn(moralPathOptions(character.edition), character.morality)) {
+    Object.assign(character, selectMoralPath(character, character.morality));
   }
   if (character.complete || character.xp.length) evaluateXp(character);
   return character;

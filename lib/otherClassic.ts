@@ -33,9 +33,9 @@ const requiemAttributes = {
   Mentais: ['Inteligência', 'Raciocínio', 'Determinação'],
 };
 const requiemSkills = {
-  Mentais: ['Acadêmicos', 'Computador', 'Ofícios', 'Investigação', 'Medicina', 'Ocultismo', 'Política', 'Ciência'],
   Físicas: ['Esportes', 'Briga', 'Condução', 'Armas de Fogo', 'Furto', 'Furtividade', 'Sobrevivência', 'Armamento'],
   Sociais: ['Empatia com Animais', 'Empatia', 'Expressão', 'Intimidação', 'Persuasão', 'Socialização', 'Manha', 'Lábia'],
+  Mentais: ['Acadêmicos', 'Computador', 'Ofícios', 'Investigação', 'Medicina', 'Ocultismo', 'Política', 'Ciência'],
 };
 const changelingSkills = {
   Talentos: ['Prontidão', 'Esportes', 'Briga', 'Esquiva', 'Empatia', 'Intimidação', 'Kenning', 'Persuasão', 'Manha', 'Lábia'],

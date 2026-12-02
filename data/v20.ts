@@ -36,11 +36,22 @@ export const firstRituals: Record<string, string[]> = {
   Necromancia: ['Chamado dos Mortos Famintos', 'Farol Misterioso'],
 };
 
-export const moralPaths = [
-  'Trilha do Sangue', 'Trilha dos Ossos', 'Trilha de Caim', 'Trilha de Cátari', 'Trilha da Morte e da Alma',
-  'Trilha do Coração Ferino', 'Trilha da Harmonia', 'Trilha do Acordo Honrado', 'Trilha do Poder e da Voz Interior',
-  'Trilha da Metamorfose', 'Trilha da Noite', 'Trilha do Paradoxo', 'Trilha da Redenção', 'Trilha de Tífon',
-];
+export const v20MoralPaths = {
+  'Trilha do Sangue': { conviction: true, instinct: false },
+  'Trilha dos Ossos': { conviction: true, instinct: false },
+  'Trilha de Caim': { conviction: true, instinct: true },
+  'Trilha de Cátari': { conviction: true, instinct: true },
+  'Trilha da Morte e da Alma': { conviction: true, instinct: false },
+  'Trilha do Coração Ferino': { conviction: true, instinct: true },
+  'Trilha da Harmonia': { conviction: false, instinct: true },
+  'Trilha do Acordo Honrado': { conviction: false, instinct: false },
+  'Trilha de Lilith': { conviction: true, instinct: true },
+  'Trilha do Poder e da Voz Interior': { conviction: true, instinct: true },
+  'Trilha da Metamorfose': { conviction: true, instinct: true },
+  'Trilha da Noite': { conviction: true, instinct: true },
+  'Trilha do Paradoxo': { conviction: true, instinct: false },
+  'Trilha de Tífon': { conviction: true, instinct: false },
+};
 
 type CatalogTrait = readonly [name: string, ...costs: number[]];
 export const qualities: CatalogTrait[] = [

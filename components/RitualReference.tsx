@@ -1,6 +1,45 @@
-import {cleanBookText} from '../lib/bookReferences';
 import React from 'react';
-import {NECROMANTIC_POWERS} from '../data/expandedPowers';
-export function RitualReference({ritual:r,ceremony=false}:{ritual:{name:string;level:number;description:string;prerequisite?:string;fullText?:boolean};ceremony?:boolean}){
- return <div className="space-y-3"><p>{cleanBookText(r.description)}</p><p>Nível {r.level} · Aprendizado: {r.level*3} XP.</p>{r.prerequisite&&<p>Poder obrigatório: {NECROMANTIC_POWERS.find(p=>p.id===r.prerequisite)?.name||r.prerequisite}.</p>}<p>{ceremony?'Regra geral de Cerimônias: teste de Determinação + Oblívio, dificuldade nível + 1; um Checagem de Sangue e cinco minutos por nível, salvo exceções. Cults of the Blood Gods, pp. 208–214.':'Regra geral de Rituais de Sangue: teste de Inteligência + Feitiçaria de Sangue, dificuldade nível + 1; um Checagem de Sangue e cinco minutos por nível, salvo exceções. V5, pp. 275–282.'}</p>{!r.fullText&&<p>Ingredientes, alvos, duração e exceções dependem do ritual. O resumo apresenta o efeito e a referência; a conjuração é resolvida na mesa.</p>}</div>;
+import { NECROMANTIC_POWERS } from '../data/expandedPowers';
+import { v5RitualReference, v5RitualRules } from '../data/v5RitualReference';
+import { BLOOD_RITUALS } from '../data/bloodRituals';
+import { OBLIVION_CEREMONIES } from '../data/oblivionCeremonies';
+import { HelpLabel } from './HelpLabel';
+import { useI18n } from '../lib/i18n';
+
+type Ritual = {
+  id: string;
+  level: number;
+  description: string;
+  prerequisite?: string;
+};
+
+export function RitualReference({ ritual, ceremony = false }: { ritual: Ritual; ceremony?: boolean }) {
+  const { locale } = useI18n();
+  const pt = locale === 'pt';
+  const entry = v5RitualReference(ritual.id, locale);
+  const rules = v5RitualReference(v5RitualRules(ritual.id, ceremony), locale);
+  const prerequisite = NECROMANTIC_POWERS.find(power => power.id === ritual.prerequisite);
+  return <div className="space-y-3">
+    <p>{pt ? 'Nível' : 'Level'} {ritual.level} · {pt ? 'Aprendizado' : 'Learning'} {ritual.level * 3} XP</p>
+    {ritual.prerequisite && <p>{pt ? 'Poder obrigatório' : 'Required power'}: {prerequisite?.name ?? ritual.prerequisite}</p>}
+    <p className="whitespace-pre-line">{entry?.text ?? ritual.description}</p>
+    {entry && <a className="underline" href={entry.sourceUrl} target="_blank" rel="noreferrer">
+      {entry.source}{entry.community && (pt ? ' · Conteúdo comunitário' : ' · Community content')}
+    </a>}
+    {rules && <details>
+      <summary className="cursor-pointer font-semibold">
+        {pt ? 'Regras de conjuração' : 'Casting rules'}
+      </summary>
+      <p className="whitespace-pre-line">{rules.text}</p>
+    </details>}
+  </div>;
+}
+
+export function RitualHelp({ ritual }: { ritual: { id: string; name: string; description: string } }) {
+  const ceremony = OBLIVION_CEREMONIES.find(entry => entry.id === ritual.id);
+  const catalogEntry = ceremony ?? BLOOD_RITUALS.find(entry => entry.id === ritual.id);
+  const content = catalogEntry
+    ? <RitualReference ritual={catalogEntry} ceremony={!!ceremony} />
+    : <p>{ritual.description}</p>;
+  return <HelpLabel title={ritual.name} content={content}>{ritual.name}</HelpLabel>;
 }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ClassicChoice } from './ClassicChoice';
-import { ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
+import { SheetIdentity, SheetTraitColumns, ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { m20Reference } from '../data/m20References';
 import { mageArchetypes, mageFlaws, mageMerits } from '../data/m20';
@@ -223,11 +223,20 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
         <div className="grid gap-x-4 sm:grid-cols-2">{bonusRows(bonusCategory)}</div>
       </>}
       {(mage.complete || mage.step === 6) && <>
-        <p className="flex flex-wrap items-center gap-2">{[mage.concept, mage.group, mage.essence].filter(Boolean).join(' · ')}{mage.group && help(mage.group)}{mage.essence && help(mage.essence)}</p>
-        <p className="flex flex-wrap items-center gap-2">Natureza · {mage.nature} {help(mage.nature || "Natureza")} / Comportamento · {mage.demeanor} {help(mage.demeanor || "Comportamento")}</p>
-        <p className="flex flex-wrap items-center gap-2">Afinidade · {sphereLabel(mage, mage.affinity)} {help("Esfera de Afinidade")} · Paradoxo inicial 0 {help("Paradoxo")}</p>
+        <SheetIdentity fields={[
+          ['Conceito', mage.concept], ['Facção', mage.faction], ['Afiliação', mage.group, help(mage.group)],
+          ['Essência', mage.essence, help(mage.essence)], ['Natureza', mage.nature, help(mage.nature || 'Natureza')],
+          ['Comportamento', mage.demeanor, help(mage.demeanor || 'Comportamento')],
+          ['Afinidade', sphereLabel(mage, mage.affinity), help('Esfera de Afinidade')],
+          ['Paradoxo inicial', 0, help('Paradoxo')],
+        ]} />
+        {(['attributes', 'skills'] as const).map(category =>
+          <SheetTraitColumns key={category} title={labels[category]} groups={category === 'attributes' ? attributes : skills}
+            render={name => (category === 'attributes' || rating(category, name) > 0) && <li className="flex items-center gap-2" key={name}>
+              {name} · {rating(category, name)} <ClassicMarkers value={rating(category, name)} maximum={evolution ? 0 : limit(mage, category)} /> {help(name)}
+            </li>} />)}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {(Object.keys(labels) as Category[]).map(category => <section className="classic-summary-card" key={category}>
+          {(Object.keys(labels) as Category[]).filter(category => category !== 'attributes' && category !== 'skills').map(category => <section className="classic-summary-card" key={category}>
             <h3 className="font-semibold">{category === 'quintessence' ? 'Quintessência' : labels[category]}</h3>
             <ul>{namesFor(category).filter(name => rating(category, name) > 0 || category === 'quintessence').map(name => <li className="flex items-center gap-2" key={name}>{display(mage, category, name)} · {rating(category, name)} <ClassicMarkers value={rating(category, name)} maximum={evolution ? 0 : limit(mage, category)} marker={category === "spheres" || category === "arete" || category === "quintessence" ? "spark" : "dot"} /> {help(display(mage, category, name))}</li>)}</ul>
           </section>)}

@@ -1,4 +1,6 @@
 import type { ReferenceEntry } from '../components/ClassicReference';
+import { orientRestoredDisciplines } from './orientRestoredDisciplines';
+import { orientDisciplines } from './orientDisciplineReferences';
 import { v2Reference } from './v2';
 import { v20Reference } from './v20References';
 
@@ -34,8 +36,8 @@ const traits: Record<string, string> = {
   'Shintai da Carne': 'Os dons Yang inquietantes dos “dragões de jade”.',
   'Shintai da Chama-Fantasma': 'Conjuração da chama do tempo das sombras do mundo espiritual.',
   Equilíbrio: 'Manutenção de um equilíbrio harmonioso entre o Yin e o Yang, o Hun e o P’o.',
-  'Prana Yang': 'Sintonia do corpo com seu Yang interior.',
-  'Prana Yin': 'Sintonia do corpo com seu Yin interior.',
+  'Prana Yang': 'Sintonia do corpo com seu Yang interior. A graduação da Disciplina é limitada pelo menor valor entre Destreza e Vigor. Seus poderes exigem que o vampiro possa se movimentar.',
+  'Prana Yin': 'Sintonia do corpo com seu Yin interior. A graduação da Disciplina é limitada pelo menor valor entre Percepção e Vigor.',
   Trama: 'Manipulação do Chi no ambiente.',
   Cultivo: 'O P’o precisa ser compreendido e controlado.',
   'Chi’iu Muh': 'Os segredos verdadeiros do terceiro olho.',
@@ -85,6 +87,14 @@ const traits: Record<string, string> = {
 };
 export function orientReference(title: string): ReferenceEntry | undefined {
   const text = identity[title] ?? traits[title];
+  const discipline = Object.hasOwn(orientDisciplines, title) ? orientDisciplines[title] : undefined;
+  const restored = Object.hasOwn(orientRestoredDisciplines, title) ? orientRestoredDisciplines[title] : undefined;
+  if (discipline) return {
+    title, language: 'pt-BR',
+    text: restored ?? [text, ...discipline.levels.map((level, index) => `${discipline.levels.length === 1 ? 'Níveis 1 a 5' : `Nível ${index + 1}`} — ${level}`)].join('\n\n'),
+    source: `Vampiros do Oriente · Forças na Terra, pp. ${discipline.pages} · ${restored ? 'texto restaurado do OCR' : 'resumo em PT-BR'}`,
+    sourceUrl: `https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiros%20do%20Oriente%20PTBR#L${discipline.lines}`,
+  };
   if (text) return { title, text, language: 'pt-BR', source: 'Vampiros do Oriente · Criação de personagem e Forças na Terra · trechos revisados e complementos de regras' };
   const secondEdition = v2Reference(title);
   if (secondEdition.source !== 'Ficha do personagem') return secondEdition;
