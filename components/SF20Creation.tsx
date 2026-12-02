@@ -90,9 +90,10 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       </div>}
       {order.length === 3 && <div className="grid gap-3 lg:grid-cols-3">
         {order.map((key, index) => {
-          const left = budget(fighter, category, key, index) - groups[key].reduce((value, name) => value + (fighter[category][name] ?? 0), 0);
+          const available = budget(fighter, category, key, index);
+          const left = available - groups[key].reduce((value, name) => value + (fighter[category][name] ?? 0), 0);
           return <section className="classic-group" key={key}>
-            <h3>{key} · {left} pontos restantes</h3>{groups[key].map(name => allocatedRow(category, name, left))}
+            <h3>{key}</h3><p className="classic-budget" role="status"><strong>{available - left} de {available} gastos</strong><span>{left} disponíveis</span></p>{groups[key].map(name => allocatedRow(category, name, left))}
           </section>;
         })}
       </div>}
@@ -164,7 +165,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
     const canBuildCombo = combo.moves.every(id => ownedOptions.some(move => move.id === id)) &&
       (fighter.complete ? (xp?.xp ?? 0) >= comboPrice : summary.powerLeft >= comboPrice && fighter.combos.length < 20);
     return <>
-      <p role="status">{fighter.complete ? `${xp?.xp} XP disponíveis` : `${summary.powerLeft} Pontos de Poder disponíveis`}</p>
+      <p className="classic-budget" role="status">{fighter.complete ? `${xp?.xp} XP disponíveis` : `${summary.powerLeft} Pontos de Poder disponíveis`}</p>
       <ul className="grid gap-1 sm:grid-cols-2">
         {[...new Set([...owned, ...fighter.maneuvers])].map(id => {
           const removable = !fighter.complete && fighter.maneuvers.includes(id);
@@ -196,7 +197,14 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
                 const { missing, price, purchased, currency, affordable } = purchase(move);
                 return <article aria-label={moveLabel(move)} className="space-y-2 border-b border-gray-800 p-2" key={move.id}>
                   <div className="flex items-center gap-2"><h3 className="font-semibold">{moveLabel(move)} · p. {move.page}</h3>{help(sfMove(move.id, moveLabel(move), move.page))}</div>
-                  <p className="text-sm text-gray-300">Requisitos · {localText(move.requirements || 'Nenhum')}</p>
+                  <ul className="classic-requirements" aria-label="Requisitos">
+                    {move.requirements.split(',').map(part => part.trim()).filter(Boolean).map(requirement => {
+                      const pending = missing.includes(requirement);
+                      return <li key={requirement} data-pending={pending}>
+                        <span>{localText(requirement)}</span><strong>{pending ? 'Falta cumprir' : 'Cumprido'}</strong>
+                      </li>;
+                    })}
+                  </ul>
                   <p className="text-sm">{price === undefined ? 'Indisponível para o estilo.' : `${price} ${currency}`}
                     {purchased && ' · Já selecionada'}{price !== undefined && !affordable && !purchased && ' · Saldo insuficiente'}
                   </p>
@@ -238,7 +246,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
 
   return <main className="classic-creator" data-classic-game="fighter">
     <ClassicHeader game="fighter" title="Street Fighter RPG — 20 Anos" step={fighter.step} steps={steps} navigationLabel="Etapas SF20"
-      complete={fighter.complete} onBack={onBack} selectStep={next => update({step: next})} />
+      statuses={['', '', '', '', `${balance} bônus disponíveis`, `${summary.powerLeft} PP disponíveis`, summary.issues.length ? `${summary.issues.length} a revisar` : 'Pronta para finalizar']} complete={fighter.complete} onBack={onBack} selectStep={next => update({step: next})} />
     <section className="classic-panel space-y-4">
       <h2 className="classic-section-title">{fighter.complete ? fighter.name : steps[fighter.step]}</h2>
       {!fighter.complete && fighter.step === 0 && <>
@@ -305,7 +313,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
         {(['honor', 'glory'] as const).map(key => <ClassicRating key={key} name={key === 'honor' ? 'Honra permanente' : 'Glória permanente'} help={() => setReference(sfTrait(key === 'honor' ? 'Honra permanente' : 'Glória permanente'))} value={key === 'honor' ? startingHonor(fighter) : fighter.glory} maximum={3}
           add={fighter.honor + fighter.glory < 3 ? () => update({ [key]: fighter[key] + 1 }) : undefined}
           remove={fighter[key] > 0 ? () => update({ [key]: fighter[key] - 1 }) : undefined} />)}
-        <p role="status">Saldo de bônus · {balance} {help(sfTrait("Pontos de bônus"))}</p>
+        <p className="classic-budget" role="status">Saldo de bônus · {balance} {help(sfTrait("Pontos de bônus"))}</p>
         <label>Comprar pontos<select aria-label="Comprar pontos" className={field} value={bonusCategory} onChange={event => setBonusCategory(event.target.value as Category)}>
           {(Object.keys(labels) as Category[]).map(category => <option key={category} value={category}>{labels[category]} · {bonusCosts[category]} bônus por ponto</option>)}
         </select></label>

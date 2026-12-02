@@ -90,7 +90,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {order.map((group, index) => {
           const left = budget[index] - groups[group].reduce((value, name) => value + (mage[category][name] ?? 0), 0);
           return <section className="classic-group" key={group}>
-            <h3 className="font-semibold">{group} · {left} pontos restantes</h3>
+            <h3 className="font-semibold">{group}</h3><p className="classic-budget" role="status"><strong>{budget[index] - left} de {budget[index]} gastos</strong><span>{left} disponíveis</span></p>
             {(category === 'skills' ? primarySkills[group as keyof typeof primarySkills] : groups[group]).map(name => baseRow(category, name, left, category === 'attributes' ? 5 : 3))}
             {category === 'skills' && <details><summary>Habilidades secundárias</summary>
               {secondarySkills[group as keyof typeof secondarySkills].filter(name => name !== 'Do' || mage.group === 'Irmandade Akáshica' || mage.skills.Do).map(name => baseRow(category, name, left, name === 'Do' ? mage.group === 'Irmandade Akáshica' ? 2 : 0 : 3))}
@@ -133,7 +133,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
 
   return <main className="classic-creator" data-classic-game="mage">
     <ClassicHeader game="mage" title="Mago: A Ascensão — M20" step={mage.step} steps={steps} navigationLabel="Etapas M20"
-      complete={mage.complete} onBack={onBack} selectStep={next => update({step: next})} />
+      statuses={['', '', '', '', '', `${remainingBonus} bônus disponíveis`, pending.length ? `${pending.length} a revisar` : 'Pronta para finalizar']} complete={mage.complete} onBack={onBack} selectStep={next => update({step: next})} />
     <section className="classic-panel space-y-4">
       <h2 className="classic-section-title">{mage.complete ? mage.name : steps[mage.step]}</h2>
       {!mage.complete && mage.step === 0 && <>
@@ -147,7 +147,17 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
             if (faction === mage.faction) return;
             const next = { ...mage, faction, group: '', affinity: '', alternatives: [], spheres: {} };
             const filter = (values: Record<string, number> = {}) => Object.fromEntries(Object.entries(values).filter(([name]) => backgroundAllowed(next, name)));
-            update({ faction, group: '', affinity: '', alternatives: [], spheres: {}, backgrounds: filter(mage.backgrounds), bonus: { ...mage.bonus, backgrounds: filter(mage.bonus.backgrounds) } });
+            const backgrounds = filter(mage.backgrounds);
+            const bonusBackgrounds = filter(mage.bonus.backgrounds);
+            const removed = [
+              mage.group && `grupo ${mage.group}`, mage.affinity && `afinidade ${mage.affinity}`,
+              ...Object.entries<number>(mage.spheres).filter(([, dots]) => dots > 0).map(([name, dots]) => `${name} (${dots} pontos iniciais)`),
+              ...mage.alternatives.map(name => `variante de ${name}`),
+              ...new Set([...Object.keys(mage.backgrounds).filter(name => mage.backgrounds[name] && !Object.hasOwn(backgrounds, name)),
+                ...Object.keys(mage.bonus.backgrounds ?? {}).filter(name => mage.bonus.backgrounds?.[name] && !Object.hasOwn(bonusBackgrounds, name))]),
+            ].filter(Boolean);
+            if (removed.length && !window.confirm(`Trocar a afiliação para ${faction} remove estas escolhas: ${removed.join(', ')}. Confirmar troca?`)) return;
+            update({ faction, group: '', affinity: '', alternatives: [], spheres: {}, backgrounds, bonus: { ...mage.bonus, backgrounds: bonusBackgrounds } });
           }} help={help} />
           <ClassicChoice label="Grupo" value={mage.group} disabled={!mage.faction} options={Object.keys(affiliations[mage.faction] ?? {})} onChange={group => {
             if (group === mage.group) return;
@@ -194,7 +204,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
         </div>)}
       </>}
       {!mage.complete && mage.step === 5 && <>
-        <p role="status">Saldo de bônus · {remainingBonus} {help("Pontos de bônus")}</p>
+        <p className="classic-budget" role="status">Saldo de bônus · {remainingBonus} {help("Pontos de bônus")}</p>
         <details>
           <summary>Qualidades e Defeitos</summary>
           <form className="my-3 grid items-end gap-2 sm:grid-cols-4" onSubmit={event => {

@@ -681,3 +681,31 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   .ww-game-drawer [role="group"]:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .55rem; }
   .ww-game-drawer [role="group"] > label { margin: 0; }
 }
+
+.classic-choice-search { padding: .4rem .65rem; }
+.classic-choice-search input { margin-top: 0; }
+.classic-steps button > strong { min-width: 0; font-weight: 650; text-align: left; }
+.classic-steps small, .classic-mobile-progress small { display: block; color: var(--sheet-muted); font-weight: 400; font-size: .72rem; }
+.classic-mobile-progress { display: none; }
+.classic-budget { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem .7rem; border-radius: .55rem; background: var(--sheet-deep); color: var(--sheet-muted); font-size: .82rem; }
+.classic-budget strong { color: var(--sheet-accent); }
+.classic-issues button { min-height: 2.75rem; text-align: left; text-decoration: underline; text-underline-offset: .2em; }
+.classic-rating-label > span { min-width: 0; overflow-wrap: anywhere; }
+.classic-requirement-state { color: var(--sheet-accent); font-size: .82rem; font-weight: 650; }
+@media (max-width: 639px) {
+  .classic-mobile-progress {
+    position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: .5rem;
+    margin-top: .6rem; padding: .45rem; border: 1px solid var(--sheet-edge); border-radius: .7rem; background: var(--sheet-deep);
+  }
+  .classic-mobile-progress > span { flex: 1; min-width: 0; padding-inline: .25rem; font-size: .83rem; overflow-wrap: anywhere; }
+  .classic-mobile-progress button { min-height: 2.75rem; padding-inline: .65rem; border: 1px solid var(--sheet-edge); border-radius: .55rem; }
+  .classic-mobile-progress button:last-child:not(:disabled) { background: var(--sheet-accent); color: #19131a; font-weight: 700; }
+  .classic-mobile-progress button:disabled { opacity: .45; }
+  .classic-creator :is(.classic-section-title, .classic-panel, [data-issue-target]) { scroll-margin-top: 6rem; }
+  .classic-rating-controls > button { min-width: 2.75rem; min-height: 2.75rem; }
+}
+.classic-requirements:empty { display: none; }
+.classic-requirements { display: grid; gap: .3rem; font-size: .82rem; }
+.classic-requirements li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; border-radius: .45rem; padding: .3rem .5rem; background: var(--sheet-deep); }
+.classic-requirements strong { color: var(--sheet-accent); }
+.classic-requirements [data-pending="true"] strong { color: #f5d38d; }

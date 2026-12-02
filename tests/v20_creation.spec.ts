@@ -128,8 +128,8 @@ test('no celular, preserva a etapa e aplica a fraqueza e a opção de crônica V
   await page.getByLabel('4 Disciplinas e 0 Antecedentes iniciais').check();
   const step = (name: string) => page.getByRole('navigation', { name: 'Etapas V20' }).getByRole('button', { name, exact: true }).click();
   await step('Vantagens');
-  await expect(page.getByText('Pontos disponíveis 4 / 4', { exact: true })).toBeVisible();
-  await expect(page.getByText('Pontos disponíveis 0 / 0', { exact: true })).toBeVisible();
+  await expect(page.getByText('0 de 4 gastos', { exact: true })).toBeVisible();
+  await expect(page.getByText('0 de 0 gastos', { exact: true })).toBeVisible();
   await step('Atributos');
   await page.getByLabel('Primário · 7 pontos').selectOption('Sociais');
   await page.getByLabel('Secundário · 5 pontos').selectOption('Físicos');
@@ -142,4 +142,30 @@ test('no celular, preserva a etapa e aplica a fraqueza e a opção de crônica V
   await page.getByRole('button', { name: /Continuar personagem V20.*Nina V20/ }).click();
   await expect(page.getByRole('heading', { name: 'Atributos', exact: true })).toBeVisible();
   await expect(page.getByLabel('Primário · 7 pontos')).toHaveValue('Sociais');
+});
+
+test('V20 mantém a busca ao consultar e leva a pendência à distribuição no celular', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem' }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
+  await page.getByRole('radio', { name: /Vampiro: A Máscara — V20/ }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+  await page.getByRole('button', { name: 'Clã', exact: true }).click();
+  const search = page.getByRole('searchbox', { name: 'Buscar opções de Clã' });
+  await search.fill('nosferatu');
+  const options = page.getByRole('group', { name: 'Opções de Clã' });
+  await expect(options.getByRole('button', { name: 'Brujah', exact: true })).toHaveCount(0);
+  await options.getByRole('button', { name: 'Consultar Nosferatu', exact: true }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(search).toHaveValue('nosferatu');
+  await options.getByRole('button', { name: 'Nosferatu', exact: true }).click();
+  const steps = page.getByRole('navigation', { name: 'Etapas V20' });
+  await steps.getByRole('button', { name: 'Revisão', exact: true }).click();
+  await page.getByRole('button', { name: /prioridade e a distribuição de Atributos/ }).click();
+  await expect(steps.getByRole('button', { name: 'Atributos', exact: true })).toHaveAttribute('aria-current', 'step');
+  await expect(page.locator('[data-issue-target="priorities"]')).toBeFocused();
+  await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+  await expect(steps.getByRole('button', { name: 'Habilidades', exact: true })).toHaveAttribute('aria-current', 'step');
 });

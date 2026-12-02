@@ -10,10 +10,24 @@ type Marker = 'dot' | 'blood' | 'spark' | 'box';
 export const classicField = 'classic-field';
 export const classicButton = 'classic-button';
 
-export function ClassicHeader({ game, title, step, steps, navigationLabel, complete, onBack, selectStep }: {
+export function ClassicHeader({ game, title, step, steps, navigationLabel, complete, onBack, selectStep, statuses }: {
   game: Game; title: string; step: number; steps: string[]; navigationLabel: string;
-  complete: boolean; onBack: () => void; selectStep: (step: number) => void;
+  complete: boolean; statuses?: readonly string[]; onBack: () => void; selectStep: (step: number) => void;
 }) {
+  const stepStatusId = React.useId();
+  function navigate(index: number) {
+    selectStep(index);
+    requestAnimationFrame(() => {
+      const title = document.querySelector<HTMLElement>('.classic-creator .classic-section-title, .classic-creator .classic-panel > h2');
+      if (!title) {
+        document.querySelector('.classic-creator .classic-panel')?.scrollIntoView({ block: 'start' });
+        return;
+      }
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+      title.scrollIntoView({ block: 'start' });
+    });
+  }
   return <>
     <header className="classic-header">
       <div className="classic-header-top">
@@ -31,10 +45,16 @@ export function ClassicHeader({ game, title, step, steps, navigationLabel, compl
       </div>
     </header>
     {!complete && <nav aria-label={navigationLabel} className="classic-steps">
-      {steps.map((name, index) => <button type="button" key={name} aria-current={index === step ? 'step' : undefined} onClick={() => selectStep(index)}>
-        <span aria-hidden="true">{index + 1}</span>{name}
+      {steps.map((name, index) => <button type="button" key={name} aria-current={index === step ? 'step' : undefined} onClick={() => navigate(index)} aria-describedby={statuses?.[index] ? `${stepStatusId}-${index}` : undefined}>
+        <span aria-hidden="true">{index + 1}</span>
+        <strong>{name}{statuses?.[index] && <small aria-hidden="true" id={`${stepStatusId}-${index}`}>{statuses[index]}</small>}</strong>
       </button>)}
     </nav>}
+    {!complete && <div className="classic-mobile-progress">
+      <span><strong>{steps[step]}</strong><small>{statuses?.[step] || `Etapa ${step + 1} de ${steps.length}`}</small></span>
+      <button type="button" disabled={step === 0} onClick={() => navigate(step - 1)} aria-label="Voltar uma etapa">←</button>
+      <button type="button" disabled={step === steps.length - 1} onClick={() => navigate(step + 1)}>Continuar</button>
+    </div>}
   </>;
 }
 

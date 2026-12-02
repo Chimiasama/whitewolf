@@ -13,7 +13,7 @@ import { V20Play } from './V20Play';
 import { archetypes as v20Archetypes, firstRituals, flaws, primaryPaths, qualities, traitNotes, weaknesses as v20Weaknesses } from '../data/v20';
 import {
   attributeBase, attributeLimit, attributes, bonusBalance, bonusGroups,
-  clanDisciplines, creationGeneration, creationIssues, backgroundBudgetFor, disciplineBudgetFor, disciplineLimitFor, evaluateXp, flawCredit, generationRules, hasQuality, magicArts, newV20Character,
+  clanDisciplines, creationGeneration, creationIssueDetails, backgroundBudgetFor, disciplineBudgetFor, disciplineLimitFor, evaluateXp, flawCredit, generationRules, hasQuality, magicArts, newV20Character,
   parseV20Character, ratingTotal, moralPathOptions, selectMoralPath, V20Character, virtueBase, virtueLimit, virtueNames, vampireRules, vampireEditionLabel, vampireSaveEdition,
 } from '../lib/v20';
 
@@ -78,7 +78,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     const ratings = character[key];
     const remaining = budget - names.reduce((total, name) => total + (ratings[name] ?? 0), 0);
     return <>
-      <p className="text-sm text-gray-300">Pontos disponíveis {remaining} / {budget}</p>
+      <p className="classic-budget" role="status"><strong>{budget - remaining} de {budget} gastos</strong><span>{remaining} disponíveis</span></p>
       {names.map(name => {
         const dots = ratings[name] ?? 0;
         const value = dots + base(name);
@@ -99,7 +99,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     const budgets = isAttributes ? [7, 5, 3] : [13, 9, 5];
     return <>
       {(secondEdition || revised) && help(isAttributes ? "Atributos" : "Habilidades")}
-      <p className="text-gray-300">Escolha a prioridade dos três grupos antes de distribuir os pontos.</p>
+      <p data-issue-target="priorities" className="text-gray-300">Escolha a prioridade dos três grupos antes de distribuir os pontos.</p>
       <div className="grid gap-3 sm:grid-cols-3">
         {['Primário', 'Secundário', 'Terciário'].map((label, index) =>
           <label key={label}>{label} · {budgets[index]} pontos
@@ -122,8 +122,33 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     </>;
   }
 
-  const issues = creationIssues(character);
   const balance = bonusBalance(character);
+  const issues = creationIssueDetails(character);
+  const allocationStatus = (order: readonly string[], ratings: Record<string, number>, budget: number) => {
+    if (order.length < 3) return 'Defina as prioridades';
+    const remaining = budget - Object.values(ratings).reduce((total, value) => total + value, 0);
+    return remaining > 0 ? `Faltam ${remaining} pontos` : remaining < 0 ? 'Revise os pontos' : 'Distribuição completa';
+  };
+  const stepStatuses = [
+    issues.some(issue => issue.step === 0) ? 'Há escolhas pendentes' : 'Concluída',
+    allocationStatus(character.attributeOrder, character.attributes, 15),
+    allocationStatus(character.abilityOrder, character.abilities, 27),
+    issues.some(issue => issue.step === 3) ? 'Há pontos pendentes' : 'Concluída',
+    balance > 0 ? `${balance} disponíveis` : issues.some(issue => issue.step === 4) ? 'Revise as escolhas' : 'Concluída',
+    issues.length ? `${issues.length} a revisar` : 'Pronta para finalizar',
+  ];
+  function goToIssue(issue: (typeof issues)[number]) {
+    update({ lastStep: issue.step });
+    requestAnimationFrame(() => {
+      const target = (issue.target && document.querySelector<HTMLElement>(`[data-issue-target="${issue.target}"]`))
+        || document.querySelector<HTMLElement>('.classic-section-title');
+      if (!target) return;
+      if (target.closest('details')) target.closest('details')!.open = true;
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    });
+  }
   const group = bonusGroups(character).find(item => item.category === bonusCategory)!;
   const initialDisciplines = clanDisciplines(character).filter(Boolean);
   const catalog = ebony ? traitType === 'qualities'
@@ -153,10 +178,10 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
 
   return <main className="classic-creator" data-classic-game="vampire">
     <ClassicHeader game="vampire" title={ebony ? 'Vampiros do Reino de Ébano' : `Vampiro: A Máscara — ${label}`} step={step} steps={steps} navigationLabel={`Etapas ${label}`}
-      complete={character.complete} onBack={onBack} selectStep={next => update({lastStep: next})} />
+      statuses={stepStatuses} complete={character.complete} onBack={onBack} selectStep={next => update({lastStep: next})} />
     {storageError && <p role="alert">O navegador não salvou este rascunho. Exporte a ficha para preservar os dados.</p>}
     <section className="classic-panel space-y-4">
-      <h2 className="classic-section-title">{character.complete ? character.name : steps[step]}</h2>
+      <h2 className="classic-section-title" data-issue-target={step === 0 ? 'identity' : undefined}>{character.complete ? character.name : steps[step]}</h2>
       {!character.complete && step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
           {([['name', 'Nome'], ['concept', 'Conceito']] as const).map(([key, label]) =>
@@ -171,12 +196,12 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             if (clan === character.clan) return;
             update({ clan, disciplines: {}, customLineage: { name: "", disciplines: [] }, weakness: '', attributes: { ...character.attributes, 'Aparência': ['Nosferatu', 'Samedi'].includes(clan) ? 0 : character.attributes['Aparência'] ?? 0 } });
           }} help={help} />
-          {secondEdition && character.clan === 'Malkaviano'
+          <div data-issue-target="weakness">{secondEdition && character.clan === 'Malkaviano'
             ? <ClassicChoice label="Perturbação permanente" fieldReference="Perturbações" value={character.weakness}
               options={v2Derangements} onChange={weakness => update({ weakness })} help={help} custom />
             : character.clan && <label>{({ Ventrue: 'Restrição alimentar', Malkaviano: 'Perturbação permanente', Ravnos: 'Vício', Tzimisce: 'Terra natal' } as Record<string, string>)[character.clan] ?? 'Notas da fraqueza do clã'}
               <input className={field} value={character.weakness} onChange={event => update({ weakness: event.target.value })} />
-            </label>}
+            </label>}</div>
         </div>
         <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Dados da ficha</summary>
@@ -189,12 +214,13 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {edition === 'v20' && v20Weaknesses[character.clan] && <p>{v20Weaknesses[character.clan]}</p>}
         {!secondEdition && !ebony && <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Opções de crônica</summary>
+          <span data-issue-target="morality" />
           <ClassicChoice label="Moralidade" fieldReference="Trilha da Sabedoria" placeholder="Humanidade"
             value={character.morality} options={[{ value: '', label: 'Humanidade' }, ...Object.keys(moralPathOptions(edition))]}
             onChange={morality => update(selectMoralPath(character, morality))} help={help} />
           <p className="text-sm text-gray-300">Virtudes · {virtueNames(character).join(', ')}</p>
           {!revised && <><label className="block"><input type="checkbox" checked={character.disciplineFocus} onChange={event => update({ disciplineFocus: event.target.checked, disciplines: {}, backgrounds: {} })} /> 4 Disciplinas e 0 Antecedentes iniciais</label>
-          <label className="block">Linhagem da crônica<input className={field} value={character.customLineage.name} onChange={event => update({
+          <label className="block" data-issue-target="lineage">Linhagem da crônica<input className={field} value={character.customLineage.name} onChange={event => update({
             customLineage: { ...character.customLineage, name: event.target.value },
             ...(Boolean(character.customLineage.name.trim()) !== Boolean(event.target.value.trim()) ? { disciplines: {} } : {}),
           })} /></label>
@@ -217,15 +243,15 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {priorities('abilities')}
       </>}
       {!character.complete && step === 3 && <>
-        <h3 className="font-semibold">Disciplinas {(secondEdition || revised) && help("Disciplinas")}</h3>
+        <h3 className="font-semibold" data-issue-target="disciplines">Disciplinas {(secondEdition || revised) && help("Disciplinas")}</h3>
         <p className="text-sm text-gray-300">{secondEdition ? "Cada graduação concede o efeito correspondente da Disciplina. O primeiro ponto em Taumaturgia também concede um ritual de nível 1." : "Cada graduação até 5 concede o efeito correspondente da Disciplina. Taumaturgia e Necromancia têm trilhas próprias."}</p>
         {character.clan ? <>
           {character.clan === 'Caitiff' && <p>Use as Disciplinas aprovadas pelo Narrador.</p>}
           {distribution('disciplines', initialDisciplines, disciplineBudgetFor(character), disciplineLimitFor(character))}
         </> : <p>{ebony ? 'Escolha o legado na etapa Conceito.' : 'Escolha o clã na etapa Conceito.'}</p>}
-        <h3 className="font-semibold">Antecedentes {(secondEdition || revised) && help("Antecedentes")}</h3>
+        <h3 className="font-semibold" data-issue-target="backgrounds">Antecedentes {(secondEdition || revised) && help("Antecedentes")}</h3>
         {distribution('backgrounds', backgrounds, backgroundBudgetFor(character), 5)}
-        <h3 className="font-semibold">Virtudes {(secondEdition || revised) && help("Virtudes")}</h3>
+        <h3 className="font-semibold" data-issue-target="virtues">Virtudes {(secondEdition || revised) && help("Virtudes")}</h3>
         {ebony
           ? <><p>Coragem inicial 3. Orun limita a quantidade de dados usados em testes de Disciplina.</p>
             {distribution('virtues', ['Orun', 'Aye'], 10, 9)}</>
@@ -233,7 +259,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
       </>}
       {!character.complete && step === 4 && <>
         {help("Pontos de bônus")}
-        <p role="status">Saldo de bônus <strong>{balance}</strong>{!secondEdition && ` · Defeitos renderam ${Math.min(7, flawCredit(character))} / 7`}</p>
+        <p className="classic-budget" role="status">Saldo de bônus <strong>{balance}</strong>{!secondEdition && ` · Defeitos renderam ${Math.min(7, flawCredit(character))} / 7`}</p>
         {!secondEdition && <details>
           <summary className="cursor-pointer font-semibold">Qualidades e Defeitos</summary>
           {!revised && currentTrait && traitNotes[currentTrait[0]] && <p className="my-2 text-sm text-gray-300">{traitNotes[currentTrait[0]]}</p>}
@@ -272,6 +298,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         <label className="block">Comprar pontos<select aria-label="Comprar pontos" className={field} value={bonusCategory} onChange={event => setBonusCategory(event.target.value as typeof bonusCategory)}>
           {Object.entries(bonusCosts).filter(([category]) => !ebony || category !== 'Humanidade').map(([category, cost]) => <option key={category} value={category}>{category === 'Humanidade' && character.morality ? character.morality : category} · {cost} por ponto</option>)}
         </select></label>
+        <p className="classic-budget"><strong>Custo por ponto</strong><span>{bonusCosts[bonusCategory]} bônus</span></p>
         {bonusCategory === 'Disciplinas' && <p>Compras de fora do clã estão sujeitas à aprovação do Narrador.</p>}
         {group.names.filter(name => !ebony || !['Orun', 'Aye'].includes(name)).map(name => {
           const extra = character.bonus[bonusCategory]?.[name] ?? 0;
@@ -318,6 +345,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
               onChange={event => update({ specialties: { ...character.specialties, [name]: event.target.value } })} />
           </label>)}
         </fieldset>}
+        <span data-issue-target="magic" />
         {selectedDisciplines.filter(name => magicArts.includes(name)).map(name => {
           const magic = character.magic[name] ?? { path: '', ritual: '' };
           const forms = magic.path.split('|').filter(Boolean);
@@ -349,7 +377,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             <tbody>{xpCosts.map(([name, cost]) => <tr key={name} className="border-b border-gray-800"><td className="py-1">{name}</td><td>{cost}</td></tr>)}</tbody>
           </table>
         </details>
-        {!character.complete && issues.length > 0 && <ul className="list-disc pl-5 text-amber-200">{issues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
+        {!character.complete && issues.length > 0 && <ul className="classic-issues space-y-1 text-amber-200">{issues.map(issue => <li key={issue.message}><button type="button" onClick={() => goToIssue(issue)}>{issue.message} →</button></li>)}</ul>}
         {character.complete
           ? <button type="button" className={button} disabled={character.xp.length > 0 || character.learnedRituals.length > 0} onClick={() => update({ complete: false, lastStep: 5 })}>Editar criação</button>
           : <button type="button" className={`${button} classic-primary`} disabled={issues.length > 0} onClick={() => update({ complete: true, blood: character.blood || Math.floor(Math.random() * 10) + 1 })}>Finalizar ficha</button>}

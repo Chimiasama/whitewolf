@@ -316,7 +316,7 @@ const PointAllocator: React.FC<PointAllocatorProps> = ({
 
     return (
         <div className="space-y-2">
-            <p className="mb-4 text-sm text-gray-300" role="status">{remainingSummary?`Falta distribuir: ${remainingSummary}`:'Distribuição preenchida'}</p>
+            <p className="mb-4 rounded-lg border border-gray-700 p-3 text-sm text-gray-300" role="status">{remainingSummary?`Falta distribuir: ${remainingSummary}`:'Distribuição preenchida'}</p>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 {Object.entries(oGroups).map(([sGroupName, aGroupItems]) => (
                     <div key={sGroupName} className={Object.keys(oGroups).length === 1 ? "lg:col-span-3" : ""}>
@@ -1499,6 +1499,7 @@ const App: React.FC = () => {
             <main className="app-main flex-grow p-4 md:p-8 max-w-6xl mx-auto w-full min-w-0">
                 {view==='creator'&&<StepIndicator
                     completedSteps={aSteps.map((_,i)=>i+1).filter(step=>step<REVIEW_STEP&&allIssues.every(issue=>issueDestination(issue,oCharacter).step!==step))}
+                    pendingCounts={aSteps.map((_, i) => allIssues.filter(issue => issueDestination(issue, oCharacter).step === i + 1).length)}
                     currentStep={nStep}
                     totalSteps={aSteps.length}
                     steps={aSteps}
@@ -1511,7 +1512,7 @@ const App: React.FC = () => {
                   <p className="mt-2">{oCharacter.concept}</p>
                   <p className="mt-2 text-sm">Toque em uma habilidade para testar. Os dados de Fome ou Fúria vêm da ficha.</p>
                   <div className="mt-4 flex flex-wrap gap-3"><button type="button" className="min-h-11 rounded border border-gray-600 px-4 py-2" onClick={()=>{setView('creator');fnSetStep(1);}}>Editar personagem</button><PdfButton character={oCharacter}/></div>
-                </section>:<div className="mb-5 mt-4 flex flex-wrap justify-between gap-2 text-sm text-gray-400"><p>Etapa {nStep} de {aSteps.length} · {aSteps[nStep-1]?.label}</p><p role="status">{saveStatus}</p>{oCharacter.creationCompletedAt&&<button type="button" className="min-h-11 rounded border px-3" onClick={()=>{setView('sheet');fnSetStep(REVIEW_STEP);}}>Voltar à ficha</button>}</div>}
+                </section>:<div className="mb-5 mt-4 flex flex-wrap justify-between gap-2 text-sm text-gray-400"><p>Etapa {nStep} de {aSteps.length} · {aSteps[nStep-1]?.label}{aValidationIssues.length > 0 && nStep < REVIEW_STEP ? ` · ${aValidationIssues.length} a revisar` : ''}</p><p role="status">{saveStatus}</p>{oCharacter.creationCompletedAt&&<button type="button" className="min-h-11 rounded border px-3" onClick={()=>{setView('sheet');fnSetStep(REVIEW_STEP);}}>Voltar à ficha</button>}</div>}
                 {view==='creator'&&nStep===REVIEW_STEP&&<section aria-label="Revisão da criação" className="mb-6 rounded-xl border border-gray-600 p-5 bg-gray-900">
                     <h2 className="text-xl">{allIssues.length?`Faltam ${allIssues.length} escolhas`:oCharacter.creationCompletedAt?'Ficha em jogo':oCharacter.profile==='npc'?'NPC pronto para revisão do Narrador':'Escolhas de criação preenchidas'}</h2>
                     <p className="mt-2 text-sm text-gray-300">{oCharacter.profile==='npc'?'Confira a coerência da ficha com a sua história.':'Confira os detalhes e as regras antes de concluir. Você pode salvar um rascunho a qualquer momento.'}</p>

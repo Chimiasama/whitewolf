@@ -261,11 +261,14 @@ export function ratingTotal(character: V20Character, group: ReturnType<typeof bo
 
 const bonusBalanceIssue = 'Ajuste as compras até zerar o saldo de pontos de bônus.';
 
-export function creationIssues(character: V20Character) {
+export function creationIssueDetails(character: V20Character) {
   const { abilities, clans } = vampireRules(character.edition);
-  const issues: string[] = [];
-  if (![character.name, character.concept, ...(character.edition === 'v1' ? [] : [character.nature, character.demeanor])].every(value => value.trim()) || !Object.prototype.hasOwnProperty.call(clans, character.clan)) issues.push(character.edition === 'v1' ? 'Preencha nome, conceito e clã.' : 'Preencha nome, conceito, clã, Natureza e Comportamento.');
-  if (['Ventrue', 'Malkaviano', 'Ravnos', 'Tzimisce'].includes(character.clan) && !character.weakness.trim()) issues.push('Registre a fraqueza específica do clã.');
+  const issues: { message: string; step: number; target?: string }[] = [];
+  function report(message: string, step = 4, target?: string) {
+    issues.push({ message, step, target });
+  }
+  if (![character.name, character.concept, ...(character.edition === 'v1' ? [] : [character.nature, character.demeanor])].every(value => value.trim()) || !Object.prototype.hasOwnProperty.call(clans, character.clan)) report(character.edition === 'v1' ? 'Preencha nome, conceito e clã.' : 'Preencha nome, conceito, clã, Natureza e Comportamento.', 0, 'identity');
+  if (['Ventrue', 'Malkaviano', 'Ravnos', 'Tzimisce'].includes(character.clan) && !character.weakness.trim()) report('Registre a fraqueza específica do clã.', 0, 'weakness');
   for (const [groups, order, ratings, limits, label] of [
     [attributes, character.attributeOrder, character.attributes, [7, 5, 3], 'Atributos'],
     [abilities, character.abilityOrder, character.abilities, [13, 9, 5], 'Habilidades'],
@@ -273,87 +276,91 @@ export function creationIssues(character: V20Character) {
     if (new Set(order).size !== 3 || order.length !== 3 || order.some((group, index) => {
       const names = (groups as Record<string, readonly string[]>)[group];
       return !names || names.reduce((total, name) => total + (ratings[name] ?? 0), 0) !== limits[index];
-    })) issues.push(`Complete a prioridade e a distribuição de ${label}.`);
+    })) report(`Complete a prioridade e a distribuição de ${label}.`, label === 'Atributos' ? 1 : 2, 'priorities');
   }
   const allowedDisciplines = clanDisciplines(character);
-  if (character.customLineage.name.trim() && new Set(lineageDisciplines(character)).size !== 3) issues.push('Escolha três Disciplinas distintas para a linhagem da crônica.');
+  if (character.customLineage.name.trim() && new Set(lineageDisciplines(character)).size !== 3) report('Escolha três Disciplinas distintas para a linhagem da crônica.', 0, 'lineage');
   if (character.edition === 'v3') {
     if (character.clan === 'Caitiff' && ((character.backgrounds.Status ?? 0) || (character.bonus.Antecedentes?.Status ?? 0))) {
-      issues.push('Caitiff não pode comprar Status durante a criação.');
+      report('Caitiff não pode comprar Status durante a criação.');
     }
     const path = Object.hasOwn(v3MoralPaths, character.morality) ? v3MoralPaths[character.morality] : undefined;
     if (character.morality && (!path || path.conviction !== character.conviction || path.instinct !== character.instinct)) {
-      issues.push('Escolha uma Trilha da Sabedoria da 3ª edição com as Virtudes correspondentes.');
+      report('Escolha uma Trilha da Sabedoria da 3ª edição com as Virtudes correspondentes.', 0, 'morality');
     }
   }
   if (character.morality) {
     const [conscience, control] = virtueNames(character);
-    if ((character.virtues[conscience] ?? 0) + virtueBase(conscience) < 1 || (character.virtues[control] ?? 0) + virtueBase(control) < 1) issues.push('Distribua pelo menos um ponto em cada Virtude da Trilha.');
+    if ((character.virtues[conscience] ?? 0) + virtueBase(conscience) < 1 || (character.virtues[control] ?? 0) + virtueBase(control) < 1) report('Distribua pelo menos um ponto em cada Virtude da Trilha.', 3, 'virtues');
   }
   const disciplineBudget = disciplineBudgetFor(character);
   const backgroundBudget = backgroundBudgetFor(character);
-  if (sum(character.disciplines) !== disciplineBudget || Object.keys(character.disciplines).some(name => character.disciplines[name] && !allowedDisciplines.includes(name))) issues.push(`Distribua os ${disciplineBudget} pontos iniciais em Disciplinas permitidas.`);
-  if (sum(character.backgrounds) !== backgroundBudget) issues.push(`Distribua ${backgroundBudget} pontos iniciais de Antecedentes.`);
+  if (sum(character.disciplines) !== disciplineBudget || Object.keys(character.disciplines).some(name => character.disciplines[name] && !allowedDisciplines.includes(name))) report(`Distribua os ${disciplineBudget} pontos iniciais em Disciplinas permitidas.`, 3, 'disciplines');
+  if (sum(character.backgrounds) !== backgroundBudget) report(`Distribua ${backgroundBudget} pontos iniciais de Antecedentes.`, 3, 'backgrounds');
   if (character.edition === 'ebony') {
     if ((character.virtues.Orun ?? 0) < 1 || (character.virtues.Aye ?? 0) < 1 || sum(character.virtues) !== 10 || character.virtues.Coragem) {
-      issues.push('Distribua 10 pontos entre Orun e Aye, com pelo menos 1 em cada.');
+      report('Distribua 10 pontos entre Orun e Aye, com pelo menos 1 em cada.', 3, 'virtues');
     }
     if ((character.bonus.Virtudes?.Orun ?? 0) + (character.bonus.Virtudes?.Aye ?? 0) > 0) {
-      issues.push('Orun e Aye somados não podem exceder 10 na criação.');
+      report('Orun e Aye somados não podem exceder 10 na criação.');
     }
-    if (hasFlaw(character, 'Abraço Corrompido') && creationGeneration(character) >= 14) issues.push('Abraço Corrompido exige 13ª geração ou mais antiga.');
-    if (hasFlaw(character, 'Geração Fixa') && creationGeneration(character) < 12) issues.push('Geração Fixa exige 12ª geração ou mais recente.');
+    if (hasFlaw(character, 'Abraço Corrompido') && creationGeneration(character) >= 14) report('Abraço Corrompido exige 13ª geração ou mais antiga.');
+    if (hasFlaw(character, 'Geração Fixa') && creationGeneration(character) < 12) report('Geração Fixa exige 12ª geração ou mais recente.');
     if (hasFlaw(character, 'Abraço Infeliz') && (sum(character.disciplines) + sum(character.bonus.Disciplinas ?? {}) > 7 ||
-      (character.backgrounds.Status ?? 0) || (character.bonus.Antecedentes?.Status ?? 0))) issues.push('Abraço Infeliz permite até 7 pontos em Disciplinas e impede Status inicial.');
-    if (character.flaws.some(trait => ['Décima Quarta Geração', 'Décima Quinta Geração'].includes(trait.name))) issues.push('A geração inicial dos Laibon é definida pelo Antecedente Geração.');
-    if (hasQuality(character, 'Dia Estranho') && creationGeneration(character) < 13) issues.push('Dia Estranho exige 13ª ou 14ª geração.');
+      (character.backgrounds.Status ?? 0) || (character.bonus.Antecedentes?.Status ?? 0))) report('Abraço Infeliz permite até 7 pontos em Disciplinas e impede Status inicial.');
+    if (character.flaws.some(trait => ['Décima Quarta Geração', 'Décima Quinta Geração'].includes(trait.name))) report('A geração inicial dos Laibon é definida pelo Antecedente Geração.');
+    if (hasQuality(character, 'Dia Estranho') && creationGeneration(character) < 13) report('Dia Estranho exige 13ª ou 14ª geração.');
     const thinBlood = character.flaws.find(trait => trait.name === 'Sangue Fraco');
-    if (thinBlood && thinBlood.cost !== (creationGeneration(character) === 14 ? 2 : 4)) issues.push('Revise o custo de Sangue Fraco conforme a geração.');
-  } else if (sum(character.virtues) !== 7) issues.push('Distribua os 7 pontos adicionais de Virtudes.');
-  if (bonusBalance(character) !== 0) issues.push(bonusBalanceIssue);
-  if ([...character.qualities, ...character.flaws].some(trait => !trait.name.trim())) issues.push('Preencha o nome de cada Qualidade e Defeito.');
+    if (thinBlood && thinBlood.cost !== (creationGeneration(character) === 14 ? 2 : 4)) report('Revise o custo de Sangue Fraco conforme a geração.');
+  } else if (sum(character.virtues) !== 7) report('Distribua os 7 pontos adicionais de Virtudes.', 3, 'virtues');
+  if (bonusBalance(character) !== 0) report(bonusBalanceIssue);
+  if ([...character.qualities, ...character.flaws].some(trait => !trait.name.trim())) report('Preencha o nome de cada Qualidade e Defeito.');
   for (const group of bonusGroups(character)) {
     for (const name of group.names) {
       const max = group.category === 'Atributos' ? attributeLimit(character, name)
         : group.category === 'Disciplinas' ? disciplineLimitFor(character) : group.category === 'Virtudes' ? virtueLimit(name, character) : group.max;
-      if (ratingTotal(character, group, name) > max) issues.push(`Ajuste a graduação de ${name}.`);
+      if (ratingTotal(character, group, name) > max) report(`Ajuste a graduação de ${name}.`);
     }
   }
   const groups = bonusGroups(character);
   const ratings = (category: BonusCategory, name: string) => ratingTotal(character, groups.find(group => group.category === category)!, name);
-  if (hasQuality(character, 'Líder Nato') && ratings('Atributos', 'Carisma') < 3) issues.push('Líder Nato exige Carisma 3.');
-  if (hasQuality(character, 'Fé Verdadeira') && (character.edition === 'ebony' || character.morality || ratings('Humanidade', 'Humanidade') < 9)) issues.push('Fé Verdadeira exige Humanidade 9.');
-  if (hasQuality(character, 'Imunidade ao Laço de Sangue') && character.clan === 'Tremere') issues.push('Tremere não pode comprar Imunidade ao Laço de Sangue.');
-  if (hasQuality(character, 'Disciplina Adicional') && (character.clan === 'Caitiff' || !disciplines.includes(character.extraDiscipline) || lineageDisciplines(character).includes(character.extraDiscipline))) issues.push('Disciplina Adicional exige uma nova Disciplina e um clã.');
-  if (hasFlaw(character, 'Cabeça Quente') && character.clan === 'Brujah') issues.push('Brujah não pode comprar Cabeça Quente.');
-  if (hasFlaw(character, 'Imagem sem Reflexo') && character.clan === 'Lasombra') issues.push('Lasombra já possui a fraqueza Imagem sem Reflexo.');
-  if (hasFlaw(character, 'Exclusão da Presa') && character.clan === 'Ventrue') issues.push('Ventrue já possui uma restrição alimentar de clã.');
-  if (hasFlaw(character, 'Monstruoso') && appearanceZero(character)) issues.push('Monstruoso não pode ser combinado com Aparência 0 por fraqueza de clã.');
-  if (hasFlaw(character, 'Criança') && (!hasFlaw(character, 'Estatura Baixa') || ratings('Atributos', 'Força') > 2 || ratings('Atributos', 'Vigor') > 2)) issues.push('Criança exige Estatura Baixa e limita Força e Vigor a 2 na criação.');
+  if (hasQuality(character, 'Líder Nato') && ratings('Atributos', 'Carisma') < 3) report('Líder Nato exige Carisma 3.');
+  if (hasQuality(character, 'Fé Verdadeira') && (character.edition === 'ebony' || character.morality || ratings('Humanidade', 'Humanidade') < 9)) report('Fé Verdadeira exige Humanidade 9.');
+  if (hasQuality(character, 'Imunidade ao Laço de Sangue') && character.clan === 'Tremere') report('Tremere não pode comprar Imunidade ao Laço de Sangue.');
+  if (hasQuality(character, 'Disciplina Adicional') && (character.clan === 'Caitiff' || !disciplines.includes(character.extraDiscipline) || lineageDisciplines(character).includes(character.extraDiscipline))) report('Disciplina Adicional exige uma nova Disciplina e um clã.');
+  if (hasFlaw(character, 'Cabeça Quente') && character.clan === 'Brujah') report('Brujah não pode comprar Cabeça Quente.');
+  if (hasFlaw(character, 'Imagem sem Reflexo') && character.clan === 'Lasombra') report('Lasombra já possui a fraqueza Imagem sem Reflexo.');
+  if (hasFlaw(character, 'Exclusão da Presa') && character.clan === 'Ventrue') report('Ventrue já possui uma restrição alimentar de clã.');
+  if (hasFlaw(character, 'Monstruoso') && appearanceZero(character)) report('Monstruoso não pode ser combinado com Aparência 0 por fraqueza de clã.');
+  if (hasFlaw(character, 'Criança') && (!hasFlaw(character, 'Estatura Baixa') || ratings('Atributos', 'Força') > 2 || ratings('Atributos', 'Vigor') > 2)) report('Criança exige Estatura Baixa e limita Força e Vigor a 2 na criação.');
   if (character.edition !== 'ebony' && creationGeneration(character) > 13) {
-    if (hasFlaw(character, 'Décima Quarta Geração') && hasFlaw(character, 'Décima Quinta Geração')) issues.push('Escolha apenas um Defeito de geração.');
-    if (ratings('Antecedentes', 'Geração') || ratings('Antecedentes', 'Status')) issues.push('Geração e Status ficam indisponíveis na criação de 14ª ou 15ª geração.');
+    if (hasFlaw(character, 'Décima Quarta Geração') && hasFlaw(character, 'Décima Quinta Geração')) report('Escolha apenas um Defeito de geração.');
+    if (ratings('Antecedentes', 'Geração') || ratings('Antecedentes', 'Status')) report('Geração e Status ficam indisponíveis na criação de 14ª ou 15ª geração.');
   }
-  if (character.morality && 1 + (character.virtues.Coragem ?? 0) + (character.bonus['Força de Vontade']?.['Força de Vontade'] ?? 0) < 5) issues.push('Uma Trilha da Sabedoria exige Força de Vontade inicial 5 ou mais.');
+  if (character.morality && 1 + (character.virtues.Coragem ?? 0) + (character.bonus['Força de Vontade']?.['Força de Vontade'] ?? 0) < 5) report('Uma Trilha da Sabedoria exige Força de Vontade inicial 5 ou mais.');
   if (character.edition === 'ebony' && ratings('Disciplinas', 'Dur-An-Ki') > 0 &&
-      !ebonyPaths.includes(character.magic['Dur-An-Ki']?.path ?? '')) issues.push('Escolha a linha primária de Dur-An-Ki.');
+      !ebonyPaths.includes(character.magic['Dur-An-Ki']?.path ?? '')) report('Escolha a linha primária de Dur-An-Ki.', 5, 'magic');
   for (const name of magicArts) {
     if (ratings('Disciplinas', name) === 0) continue;
-    if (hasQuality(character, 'Resistência a Magia') && (character.edition !== 'v3' || name === 'Taumaturgia')) issues.push(`Resistência a Magia impede ${name}.`);
-    if (character.edition === 'v20' && !character.magic[name]?.path.trim()) issues.push(`Registre a trilha primária de ${name}.`);
+    if (hasQuality(character, 'Resistência a Magia') && (character.edition !== 'v3' || name === 'Taumaturgia')) report(`Resistência a Magia impede ${name}.`);
+    if (character.edition === 'v20' && !character.magic[name]?.path.trim()) report(`Registre a trilha primária de ${name}.`, 5, 'magic');
     if (character.edition === 'v3' || character.edition === 'ebony') {
-      if (!v3PrimaryPaths[name]?.includes(character.magic[name]?.path ?? '')) issues.push(`Escolha a linha primária de ${name}.`);
-      if (!v3FirstRituals[name]?.includes(character.magic[name]?.ritual ?? '')) issues.push(`Escolha um ritual inicial de ${name}.`);
+      if (!v3PrimaryPaths[name]?.includes(character.magic[name]?.path ?? '')) report(`Escolha a linha primária de ${name}.`, 5, 'magic');
+      if (!v3FirstRituals[name]?.includes(character.magic[name]?.ritual ?? '')) report(`Escolha um ritual inicial de ${name}.`, 5, 'magic');
     }
     if (character.edition === 'v1') {
       const forms = character.magic[name]?.path.split('|').filter(Boolean).slice(0, ratings('Disciplinas', name) - 1) ?? [];
       if (forms.length !== ratings('Disciplinas', name) - 1 || new Set(forms).size !== forms.length || forms.some(form => !v1Forms.includes(form))) {
-        issues.push('Escolha uma Forma de Taumaturgia distinta para cada graduação a partir da segunda.');
+        report('Escolha uma Forma de Taumaturgia distinta para cada graduação a partir da segunda.', 5, 'magic');
       }
     }
-    if (!character.magic[name]?.ritual.trim()) issues.push(`Registre o ritual inicial de nível 1 de ${name}.`);
+    if (!character.magic[name]?.ritual.trim()) report(`Registre o ritual inicial de nível 1 de ${name}.`, 5, 'magic');
   }
   return issues;
+}
+
+export function creationIssues(character: V20Character) {
+  return creationIssueDetails(character).map(issue => issue.message);
 }
 
 export const magicArts = ['Taumaturgia', 'Necromancia'];

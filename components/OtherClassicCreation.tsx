@@ -70,7 +70,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
   function allocation(key: Allocation, names: readonly string[], budget: number) {
     const spent = names.reduce((sum, name) => sum + purchasedCost(character, character[key][name] ?? 0, key === 'attributes'), 0);
     return <>
-      <p className="text-sm text-gray-300">Pontos disponíveis {budget - spent} / {budget}</p>
+      <p className="classic-budget" role="status"><strong>{spent} de {budget} gastos</strong><span>{budget - spent} disponíveis</span></p>
       {names.map(name => {
         const dots = character[key][name] ?? 0;
         const value = baseDots(character, key, name) + dots;

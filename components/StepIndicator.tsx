@@ -7,6 +7,7 @@ interface Step {
 
 interface StepIndicatorProps {
   completedSteps?: number[];
+  pendingCounts?: readonly number[];
   currentStep: number;
   totalSteps: number;
   steps: Step[];
@@ -16,12 +17,14 @@ interface StepIndicatorProps {
 
 export const StepIndicator: React.FC<StepIndicatorProps> = ({
     completedSteps: aCompletedSteps = [],
+    pendingCounts = [],
     currentStep: nCurrentStep,
     totalSteps: nTotalSteps,
     steps: aSteps,
     isWerewolf = false,
     onStepClick: fnOnStepClick
 }) => {
+  const statusId = React.useId();
   return (
     <div className="creation-progress hidden sm:block w-full mb-2 overflow-hidden pb-0">
       <ol className="grid w-full" style={{ gridTemplateColumns: `repeat(${aSteps.length}, minmax(0, 1fr))` }}>
@@ -38,11 +41,12 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
               } ${bIsCompleted ? (isWerewolf ? "after:border-emerald-800" : "after:border-red-800") : "after:border-gray-800"}`}
             >
               <button
+                aria-describedby={pendingCounts[nIndex] > 0 ? `${statusId}-${nIndex}` : undefined}
                 aria-current={bIsCurrent ? "step" : undefined}
                 onClick={() => fnOnStepClick?.(nStepNumber)}
                 className="relative z-10 flex min-w-0 max-w-full flex-col items-center justify-start focus:outline-none transition-all cursor-pointer hover:opacity-80"
               >
-                <span
+                <span aria-hidden="true"
                   className={`flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full shrink-0 transition-all duration-300
                     ${bIsCurrent ? (isWerewolf ? "bg-emerald-700 border-2 border-emerald-500 text-white shadow-[0_0_15px_rgba(16,185,129,0.4)] font-bold scale-110" : "bg-red-700 border-2 border-red-500 text-white shadow-[0_0_15px_rgba(220,38,38,0.4)] font-bold scale-110") : ""}
                     ${bIsCompleted ? (isWerewolf ? "bg-emerald-950/60 border-2 border-emerald-800/80 text-emerald-300" : "bg-red-950/60 border-2 border-red-800/80 text-red-200") : ""}
@@ -53,6 +57,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                   ) : nStepNumber}
                 </span>
                 <span className={`mt-2 w-full max-w-[4.5rem] sm:max-w-24 px-0.5 text-[10px] sm:text-xs uppercase tracking-wide sm:tracking-wider text-center leading-tight break-words transition-colors duration-300 ${bIsCurrent ? (isWerewolf ? 'text-emerald-400 font-bold' : 'text-red-400 font-bold') : 'text-gray-500'}`}>{oStep.label}</span>
+                {pendingCounts[nIndex] > 0 && <small id={`${statusId}-${nIndex}`} aria-hidden="true" className="mt-1 text-xs text-gray-300">{pendingCounts[nIndex]} a revisar</small>}
               </button>
             </li>
           );

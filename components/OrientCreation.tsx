@@ -85,7 +85,7 @@ export function OrientCreation({ storageKey, onBack }: { storageKey: string; onB
       }}>Redistribuir {groupLabels[group].toLowerCase()}</button>}
       <div className="grid gap-3 md:grid-cols-3">{entries.map(([label, names]) => {
         const { used, limit } = orientPool(c, group, label, names);
-        return <section key={label} className="classic-summary-card"><h3>{label} · {used}/{limit}</h3>{names.map(name => row(group, name, 'base'))}</section>;
+        return <section key={label} className="classic-summary-card"><h3>{label}</h3><p className="classic-budget" role="status"><strong>{used} de {limit} gastos</strong><span>{limit - used} disponíveis</span></p>{names.map(name => row(group, name, 'base'))}</section>;
       })}</div>
       {group === 'skills' && orientRating(c, 'skills', 'Artes Marciais') > 0 && martialStyle()}
     </>;
