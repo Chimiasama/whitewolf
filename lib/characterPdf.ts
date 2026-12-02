@@ -1,3 +1,4 @@
+import { orientAttributes, orientBackgrounds, orientBalance, orientCatalog, orientPowers, orientRating, orientSkills, orientTitle, type OrientCharacter, type OrientGroup } from './orient';
 import { allocationLabels, attributeGroups, changelingBackgrounds, derived, isChangeling, otherTitles, rating, realms, skillGroups, type Allocation, type OtherCharacter } from './otherClassic';
 import { sfPortuguese } from '../data/sf20Portuguese';
 import thinTexts from "../data/thinBloodReferences.json";
@@ -32,6 +33,71 @@ async function font(){
 const labels:Record<string,string>={faction:'Seita ou facção',group:'Grupo',territory:'Território',haven:'Refúgio',caern:'Caern',patron:'Espírito patrono',publicMask:'Máscara pública',sireRelationship:'Relação com o Senhor',debts:'Dívidas e favores',resonance:'Ressonância',spiritRelations:'Relações com espíritos',personalTaboo:'Tabu pessoal',haranoTriggers:'Gatilhos de Harano',haugloskTriggers:'Gatilhos de Hauglosk',name:'Nome',kind:'Tipo',clan:'Clã',tribe:'Tribo',role:'Papel',feeling:'O que sinto',theirFeeling:'O que sente por mim',notes:'Notas',location:'Localização',description:'Descrição',guardian:'Guardião',spirits:'Espíritos',caretakers:'Responsáveis',rites:'Ritos',threats:'Ameaças',agreements:'Acordos',tone:'Tom',lines:'Linhas',veils:'Véus',tools:'Ferramentas',motivation:'Motivação',secret:'Segredo',relationship:'Vínculo',hook:'Gancho'};
 type SheetColumn = { title?: string; rows: readonly string[] };
 
+type SheetColor = [number, number, number];
+const sheetColors = {
+ vampire: [115, 42, 62], werewolf: [35, 88, 73], mage: [76, 64, 131],
+ changeling: [36, 91, 104], fighter: [132, 69, 37],
+} satisfies Record<string, SheetColor>;
+
+function sheetCover(doc: jsPDF, name: string, title: string, color: SheetColor, portrait?: string) {
+ const image = portrait ? doc.getImageProperties(portrait) : undefined;
+ const portraitWidth = 28;
+ const textWidth = image ? 134 : 168;
+ doc.setFontSize(22);
+ const fullName = name.trim() || 'Personagem sem nome';
+ const nameLines = doc.splitTextToSize(fullName, textWidth) as string[];
+ const visible = nameLines.slice(0, 3);
+ if (nameLines.length > visible.length) visible[visible.length - 1] = '…';
+ doc.setFontSize(9);
+ const subtitle = doc.splitTextToSize(title, textWidth) as string[];
+ const height = Math.max(image ? 46 : 39, 26 + visible.length * 9 + subtitle.length * 4.5);
+ doc.setFillColor(249, 245, 239);
+ doc.roundedRect(14, 13, 182, height, 3, 3, 'F');
+ doc.setFillColor(...color);
+ doc.rect(14, 13, 182, 1.2, 'F');
+ doc.setTextColor(...color);
+ doc.text('WHITEWOLF  /  FICHA DE PERSONAGEM', 21, 23);
+ doc.setFontSize(22);
+ visible.forEach((row, i) => doc.text(row, 21, 35 + i * 9));
+ doc.setFontSize(9);
+ subtitle.forEach((row, i) => doc.text(row, 21, 35 + visible.length * 9 + i * 4.5));
+ if (image && portrait) {
+  const scale = Math.min(portraitWidth / image.width, 33 / image.height);
+  const width = image.width * scale, imageHeight = image.height * scale;
+  doc.addImage(portrait, 189 - width, 17 + (height - 8 - imageHeight) / 2, width, imageHeight);
+ }
+ doc.setTextColor(25, 25, 25);
+ return 13 + height + 8;
+}
+
+function sheetFooter(doc: jsPDF, name: string, color: SheetColor) {
+ const pages = doc.getNumberOfPages();
+ for (let page = 1; page <= pages; page++) {
+  doc.setPage(page);
+  doc.setDrawColor(...color);
+  doc.setLineWidth(.25);
+  doc.line(18, 282, 192, 282);
+  doc.setTextColor(...color);
+  doc.setFontSize(8);
+  doc.text(doc.splitTextToSize(name ? `WHITEWOLF  /  ${name}` : 'WHITEWOLF', 138)[0], 18, 288);
+  doc.text(`${page} / ${pages}`, 192, 288, {align:'right'});
+ }
+ return pages;
+}
+
+function sheetHeading(doc: jsPDF, title: string, y: number, color: SheetColor) {
+ doc.setFontSize(12);
+ const lines = doc.splitTextToSize(title, 174) as string[];
+ if (y + lines.length * 6 + 9 > 276) { doc.addPage(); y = 20; }
+ doc.setTextColor(...color);
+ lines.forEach((line, index) => doc.text(line, 18, y + index * 6));
+ y += (lines.length - 1) * 6;
+ doc.setDrawColor(215, 205, 207);
+ doc.line(18, y + 2, 192, y + 2);
+ doc.setTextColor(25, 25, 25);
+ return y + 9;
+}
+
 function pdfColumns(doc: jsPDF, start: number, columns: readonly SheetColumn[]): number {
  const width = (174 - (columns.length - 1) * 5) / columns.length;
  doc.setFontSize(9);
@@ -43,18 +109,29 @@ function pdfColumns(doc: jsPDF, start: number, columns: readonly SheetColumn[]):
   if (row === 0 || y === 20) {
    columns.forEach(({ title }, index) => {
     if (!title) return;
-    doc.setFillColor(236, 237, 242);
+    doc.setFillColor(242, 235, 233);
     doc.roundedRect(18 + index * (width + 5), y - 4, width, 6, 1, 1, 'F');
-    doc.setTextColor(47, 37, 54);
+    doc.setTextColor(73, 53, 66);
     doc.text(title, 20 + index * (width + 5), y);
    });
    if (columns.some(column => column.title)) y += 7;
   }
+  if (row % 2 === 0 && tallest > 1) { doc.setFillColor(250, 248, 246); doc.rect(18, y - 3.25, 174, 4.5, 'F'); }
   doc.setTextColor(25, 25, 25);
   entries.forEach((lines, index) => {
-   if (lines[row]) doc.text(lines[row], 20 + index * (width + 5), y);
+   const text = lines[row];
+   if (!text) return;
+   const x = 20 + index * (width + 5);
+   doc.text(text, x, y);
+   const grade = columns[index].title && /: ([0-5])$/.exec(text);
+   if (grade && doc.getTextWidth(text) < width - 15) {
+    doc.setDrawColor(157, 127, 137);
+    doc.setFillColor(115, 66, 83);
+    doc.setLineWidth(.17);
+    for (let dot = 0; dot < 5; dot++) doc.circle(x + width - 13 + dot * 2.3, y - 1.1, .66, dot < Number(grade[1]) ? 'F' : 'S');
+   }
   });
-  y += 5;
+  y += 4.5;
  }
  return y + 4;
 }
@@ -80,16 +157,22 @@ export async function buildCharacterPdf(c:Character,t:Translate){
  doc.setProperties({title:`Ficha - ${c.name||'Personagem'}`,subject:'Ficha de personagem e referências',creator:'Whitewolf'});
  const wolf=c.gameType===GameType.Werewolf,clans=fnGetClanDetails(t),tribes=fnGetTribeDetails(t),auspices=fnGetAuspiceDetails(t),disciplines=fnGetDisciplineDetails(t);
  const warnings:string[]=[];let y=20;
+ const color = wolf ? sheetColors.werewolf : sheetColors.vampire;
  const newPage=()=>{doc.addPage();y=20;};
  const room=(height:number)=>{if(y+height>276)newPage();};
  const line=(text:string,size=10)=>{doc.setFontSize(size);doc.setTextColor(25,25,25);const rows=doc.splitTextToSize(String(text).replace(/\t/g,'  '),174) as string[];for(const row of rows){room(size*.45+1);doc.text(row,18,y);y+=size*.45+1;}y+=1;};
- const heading=(text:string)=>{room(18);y+=3;line(text,14);doc.setDrawColor(165,165,165);doc.line(18,y-1,192,y-1);y+=3;};
+ const heading=(text:string)=>{y=sheetHeading(doc,text,y+3,color);};
  const field=(name:string,value:unknown)=>{if(value!==undefined&&value!==null&&String(value).trim())line(`${name}: ${value}`);};
  const fields=(values:object|undefined)=>{for(const [key,value] of Object.entries(values||{}))if(key!=='id')field(labels[key]||key,value);};
  const sources=(title:string,sourceKey?:string)=>{for(const ref of getBookReferences(title,sourceKey,c.gameType||GameType.Vampire))if(ref.pages)line(`${ref.book} - p. ${ref.pages}${ref.pagination==='pdf'?' do PDF':''}${ref.language==='pt-BR'?' (pt-BR)':' (inglês)'}`,8);};
  const grid=(items:{name:string;value:number}[],columns=3)=>{const rows=Math.ceil(items.length/columns),width=174/columns;room(rows*6+3);doc.setFontSize(9);doc.setTextColor(25,25,25);for(let col=0;col<columns;col++)for(let row=0;row<rows;row++){const item=items[col*rows+row];if(item)doc.text(`${item.name}: ${item.value}`,18+col*width,y+row*6);}y+=rows*6+3;};
- line(c.name||'Personagem sem nome',20);
- line(wolf?'Lobisomem: O Apocalipse - 5ª edição':'Vampiro: A Máscara - 5ª edição',10);
+ const editionTitle = wolf ? 'Lobisomem: O Apocalipse — 5ª edição' : 'Vampiro: A Máscara — 5ª edição';
+ try {
+  y = sheetCover(doc, c.name, editionTitle, color, c.portraitUrl);
+ } catch {
+  warnings.push('O retrato não pôde ser incorporado.');
+  y = sheetCover(doc, c.name, editionTitle, color);
+ }
  y = pdfIdentity(doc, y, [
   ['Conceito', c.concept], [wolf ? 'Tribo' : 'Clã', wolf ? (c.tribe ? tribes[c.tribe]?.name : undefined) : (c.clan ? clans[c.clan]?.name : undefined)],
   [wolf ? 'Mentor' : 'Senhor', wolf ? c.mentor : c.sire],
@@ -114,8 +197,8 @@ export async function buildCharacterPdf(c:Character,t:Translate){
  heading('Condição atual');field(wolf?'Fúria':'Fome',wolf?c.rage:c.hunger);
  for(const key of ['health','willpower'] as const){if(c.npcTemplate?.kind==='spirit'&&key==='willpower')continue;const damage=characterDamage(c,key);field(key==='health'?'Vitalidade':'Força de Vontade',`${trackRemaining(c,key)}/${trackCapacity(c,key)} livres; ${damage.superficial} superficial, ${damage.aggravated} agravado`);}
  if(wolf){field('Harano',c.harano);field('Hauglosk',c.hauglosk);}
- newPage();heading('História, Convicções e Pilares');
- if(c.portraitUrl){try{room(64);const image=doc.getImageProperties(c.portraitUrl);const scale=Math.min(65/image.width,55/image.height);doc.addImage(c.portraitUrl,18,y,image.width*scale,image.height*scale);y+=image.height*scale+7;}catch{warnings.push('O retrato não pôde ser incorporado.');line('Retrato indisponível neste PDF.');}}
+ if(y>55)newPage();
+ heading('História, Convicções e Pilares');
  field('Ambição',c.ambition);field('Desejo',c.desire);
  if(c.convictions?.length){heading('Convicções');for(const conviction of c.convictions){field('Convicção',conviction.belief);field('Pilar associado',conviction.touchstone);}}
  if(c.touchstoneLinks?.length){heading('Pilares');for(const link of c.touchstoneLinks){field('Nome',link.name);field('Vínculo',link.relationship);}}
@@ -144,8 +227,7 @@ export async function buildCharacterPdf(c:Character,t:Translate){
  if(c.clan){heading(`Clã - ${clans[c.clan]?.name||c.clan}`);const alternate=hasAlternativeBane(c)?alternativeBane(c):null;field('Maldição',c.baneVariant==='alternative'&&alternate?`${alternate.name}: ${alternate.summary}`:clans[c.clan]?.bane);if(alternate&&c.flaws.some(f=>['twicecursed','twice-cursed'].includes(f.id)))field('Maldição adicional',`${alternate.name}: ${alternate.summary}`);field('Compulsão',clans[c.clan]?.compulsion);}
  if(c.resourceChoices&&Object.keys(c.resourceChoices).length){heading('Detalhes dos recursos');for(const [key,value] of Object.entries(c.resourceChoices))field([...c.advantages,...c.flaws].find(a=>a.id===key)?.name||key,value);}
  if(c.experience?.length){heading('Experiência');for(const entry of c.experience)line(`${entry.date} - ${entry.kind==='earned'?'Ganho':'Gasto'}: ${entry.amount} XP - ${entry.note}`);}
- const pages=doc.getNumberOfPages();
- for(let page=1;page<=pages;page++){doc.setPage(page);doc.setFontSize(8);doc.setTextColor(90,90,90);doc.text(doc.splitTextToSize(c.name||'Whitewolf',125)[0],18,288);doc.text(`${page} / ${pages}`,192,288,{align:'right'});}
+ const pages=sheetFooter(doc,c.name,color);
  return {blob:doc.output('blob'),pages,warnings};
 }
 async function deliverPdf(blob: Blob, name: string, suffix: string) {
@@ -176,6 +258,7 @@ export async function exportV20Pdf(character: V20Character) {
  doc.setProperties({ title: `Ficha ${edition} - ${character.name}`, subject: title });
  let y = 20;
  function print(value: string, size = 10) {
+  if (size >= 13) { y = sheetHeading(doc, value, y + 2, color); return; }
   doc.setFontSize(size);
   for (const row of doc.splitTextToSize(value, 174) as string[]) {
    if (y > 276) { doc.addPage(); y = 20; }
@@ -186,8 +269,8 @@ export async function exportV20Pdf(character: V20Character) {
  const { balance, ratings, history, paths, powers } = evaluateXp(character);
  const { generation, bloodCapacity, bloodPerTurn } = generationRules(character);
  const maxWillpower = ratings['Força de Vontade']['Força de Vontade'];
- print(character.name, 19);
- print(title);
+ const color = sheetColors.vampire;
+ y = sheetCover(doc, character.name, title, color);
  y = pdfIdentity(doc, y, [
   ['Conceito', character.concept], [character.edition === 'ebony' ? 'Legado' : 'Clã', character.customLineage.name || character.clan],
   ['Geração', `${generation}ª`], ['Natureza', character.nature], ['Comportamento', character.demeanor], ['Moralidade', character.morality],
@@ -231,6 +314,7 @@ export async function exportV20Pdf(character: V20Character) {
  y += 3;
  print(`Experiência · ${balance} disponíveis`, 13);
  for (const entry of history) print(`${entry.label} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`);
+ sheetFooter(doc, character.name, color);
  return deliverPdf(doc.output('blob'), character.name, `${character.edition}-ficha`);
 }
 
@@ -243,6 +327,7 @@ export async function exportM20Pdf(mage: Mage) {
  doc.setProperties({ title: `Ficha M20 - ${mage.name}`, subject: 'Mago: A Ascensão — 20º Aniversário' });
  let y = 20;
  function print(value: string, size = 10) {
+  if (size >= 13) { y = sheetHeading(doc, value, y + 2, color); return; }
   doc.setFontSize(size);
   for (const row of doc.splitTextToSize(value, 174) as string[]) {
    if (y > 276) { doc.addPage(); y = 20; }
@@ -251,8 +336,8 @@ export async function exportM20Pdf(mage: Mage) {
   }
  }
  const { ratings, xp, history } = advancement(mage);
- print(mage.name, 19);
- print('Mago: A Ascensão — 20º Aniversário');
+ const color = sheetColors.mage;
+ y = sheetCover(doc, mage.name, 'Mago: A Ascensão — 20º Aniversário', color);
  y = pdfIdentity(doc, y, [
   ['Conceito', mage.concept], ['Facção', mage.faction], ['Afiliação', mage.group], ['Essência', mage.essence],
   ['Afinidade', sphereLabel(mage, mage.affinity)], ['Natureza', mage.nature], ['Comportamento', mage.demeanor], ['Paradoxo inicial', 0],
@@ -283,6 +368,7 @@ export async function exportM20Pdf(mage: Mage) {
  mage.flaws.forEach(item => print(`Defeito: ${item.name} (${item.cost})`));
  print(`Experiência · ${xp} disponíveis`, 13);
  history.forEach(entry => print(`${entry.name} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`));
+ sheetFooter(doc, mage.name, color);
  return deliverPdf(doc.output('blob'), mage.name, 'm20-ficha');
 }
 
@@ -295,6 +381,7 @@ export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt'
  doc.setProperties({ title: `Ficha SF20 - ${fighter.name}`, subject: 'Street Fighter RPG — 20 Anos' });
  let y = 20;
  function print(value: string, size = 10) {
+  if (size >= 13) { y = sheetHeading(doc, value, y + 2, color); return; }
   doc.setFontSize(size);
   for (const line of doc.splitTextToSize(value, 174) as string[]) {
    if (y > 276) { doc.addPage(); y = 20; }
@@ -304,8 +391,8 @@ export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt'
  }
  const result = sfXp(fighter);
  const cards = sfCards(fighter, result);
- print(fighter.name, 19);
- print('Street Fighter RPG — 20 Anos');
+ const color = sheetColors.fighter;
+ y = sheetCover(doc, fighter.name, 'Street Fighter RPG — 20 Anos', color);
  y = pdfIdentity(doc, y, [
   ['Conceito', fighter.concept], ['Estilo', sfPortuguese(fighter.style, locale)], ['Origem', fighter.origin], ['Elemento', fighter.element],
   ['Jogador', fighter.player], ['Escola', fighter.school], ['Equipe', fighter.team],
@@ -345,6 +432,7 @@ export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt'
   print(`Custo em jogo: ${card.cost}`);
   y += 3;
  }
+ sheetFooter(doc, fighter.name, color);
  return deliverPdf(doc.output('blob'), fighter.name, 'sf20-ficha');
 }
 
@@ -358,6 +446,7 @@ export async function exportOtherClassicPdf(character: OtherCharacter) {
  doc.setProperties({ title: `Ficha - ${character.name}`, subject: title });
  let y = 20;
  function print(text: string, size = 10) {
+  if (size >= 13) { y = sheetHeading(doc, text, y + 2, color); return; }
   doc.setFontSize(size);
   for (const row of doc.splitTextToSize(text, 174) as string[]) {
    if (y > 276) { doc.addPage(); y = 20; }
@@ -365,8 +454,8 @@ export async function exportOtherClassicPdf(character: OtherCharacter) {
    y += size * .45 + 1;
   }
  }
- print(character.name, 19);
- print(title);
+ const color = changeling ? sheetColors.changeling : sheetColors.vampire;
+ y = sheetCover(doc, character.name, title, color);
  y = pdfIdentity(doc, y, [
   ['Conceito', character.concept], [changeling ? 'Kith' : 'Clã', character.lineage],
   [changeling ? 'Corte' : 'Facção', character.faction], ['Aparência', character.seeming], ['Casa', character.house],
@@ -401,5 +490,54 @@ export async function exportOtherClassicPdf(character: OtherCharacter) {
  for (const item of character.aspirations) if (item) print(`Aspiração: ${item}`);
  if (character.ritual) print(`Ritual: ${character.ritual}`);
  if (character.notes) print(character.notes);
+ sheetFooter(doc, character.name, color);
  return deliverPdf(doc.output('blob'), character.name, `${character.edition}-ficha`);
+}
+
+
+export async function exportOrientPdf(character: OrientCharacter) {
+ const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+ doc.addFileToVFS('DejaVuSans.ttf', await font());
+ doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
+ doc.setFont('Reference');
+ doc.setProperties({ title: `Ficha - ${character.name}`, subject: orientTitle, creator: 'Whitewolf' });
+ const color = sheetColors.vampire;
+ let y = sheetCover(doc, character.name, orientTitle, color);
+ y = pdfIdentity(doc, y, [
+  ['Conceito', character.concept], ['Corte', character.court], ['Wu', character.wu],
+  ['Direção', character.direction], ['Darma', character.dharma], ['Nível de Darma', 1],
+  ['Natureza Hun', character.nature], ['Comportamento', character.demeanor], ['Natureza P’o', character.poNature],
+  ['Equilíbrio do Chi', orientBalance(character)], ['Estilo de Artes Marciais', orientRating(character, 'skills', 'Artes Marciais') ? character.martialStyle : ''],
+ ]);
+ const trait = (group: OrientGroup) => (name: string) => {
+  const value = orientRating(character, group, name);
+  return value > 0 ? `${name}: ${value}` : undefined;
+ };
+ for (const [group, title, groups] of [
+  ['attributes', 'Atributos', orientAttributes],
+  ['skills', 'Habilidades', orientSkills],
+  ['powers', 'Disciplinas', orientPowers],
+ ] as const) {
+  y = sheetHeading(doc, title, y, color);
+  y = pdfTraits(doc, y, groups, trait(group));
+ }
+ y = sheetHeading(doc, 'Vantagens e virtudes', y, color);
+ y = pdfColumns(doc, y, [
+  {title:'Antecedentes', rows:orientBackgrounds.flatMap(name => trait('backgrounds')(name) ?? [])},
+  {title:'Virtudes do Chi', rows:orientCatalog.chi.flatMap(name => trait('chi')(name) ?? [])},
+  {title:'Virtudes da Alma', rows:orientCatalog.soul.flatMap(name => trait('soul')(name) ?? [])},
+ ]);
+ const sections: [string, readonly string[]][] = [
+  ['Forma demoníaca', character.demonForm],
+  ['Ritos', character.rites.map(rite => `${rite.name} · Nível ${rite.level}`)],
+  ['Qualidades e Defeitos', character.traits.map(item => `${item.name} · ${item.cost} pontos`)],
+  ['Anotações', character.notes ? [character.notes] : []],
+ ];
+ for (const [title, rows] of sections) {
+  if (rows.length === 0) continue;
+  y = sheetHeading(doc, title, y, color);
+  y = pdfColumns(doc, y, [{rows}]);
+ }
+ sheetFooter(doc, character.name, color);
+ return deliverPdf(doc.output('blob'), character.name, 'oriente-ficha');
 }

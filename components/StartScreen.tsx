@@ -15,8 +15,8 @@ const fifthEdition: GameChoice[] = [
   { game: GameType.Werewolf, name: 'Lobisomem: O Apocalipse', subtitle: '5ª edição' },
 ];
 
-const gameGroups: { title: string; choices: GameChoice[] }[] = [
-  { title: 'Vampiro', choices: [
+const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
+  { title: 'Vampiro', art: 'vampire', choices: [
     fifthEdition[0],
     { classic: 'v20', name: 'Vampiro: A Máscara — V20', subtitle: 'Edição de 20º Aniversário' },
     { classic: 'v3', name: 'Vampiro: A Máscara 3ª edição' },
@@ -27,10 +27,10 @@ const gameGroups: { title: string; choices: GameChoice[] }[] = [
     { classic: 'requiem2', name: otherTitles.requiem2 },
     { classic: 'requiem1', name: otherTitles.requiem1 },
   ] },
-  { title: 'Lobisomem', choices: [fifthEdition[1]] },
-  { title: 'Mago', choices: [{ classic: 'm20', name: 'Mago: A Ascensão — M20', subtitle: 'Edição de 20º Aniversário' }] },
-  { title: 'Changeling', choices: [{ classic: 'changeling2', name: otherTitles.changeling2 }] },
-  { title: 'Street Fighter', choices: [{ classic: 'sf20', name: 'Street Fighter RPG — 20 Anos', subtitle: 'Edição de fãs' }] },
+  { title: 'Lobisomem', art: 'werewolf', choices: [fifthEdition[1]] },
+  { title: 'Mago', art: 'mage', choices: [{ classic: 'm20', name: 'Mago: A Ascensão — M20', subtitle: 'Edição de 20º Aniversário' }] },
+  { title: 'Changeling', art: 'changeling', choices: [{ classic: 'changeling2', name: otherTitles.changeling2 }] },
+  { title: 'Street Fighter', art: 'fighter', choices: [{ classic: 'sf20', name: 'Street Fighter RPG — 20 Anos', subtitle: 'Edição de fãs' }] },
 ];
 
 export function StartScreen({
@@ -128,18 +128,21 @@ export function StartScreen({
   }
 
   return (
-    <main className="start-screen max-w-3xl mx-auto w-full px-5 py-12 sm:py-20">
-      <div className="mb-6 max-w-xs"><ThemeControl/></div>
-      <h1 className="text-3xl sm:text-4xl font-cinzel text-gray-100">
-        Personagens do Mundo das Trevas
-      </h1>
-      <p className="mt-4 mb-8 text-gray-300">
-        Crie uma história. Escolha as regras no seu ritmo.
-      </p>
+    <main className="start-screen ww-home mx-auto w-full" data-choosing={mode !== null}>
+      <div className="ww-home-toolbar">
+        <span className="ww-home-brand">Whitewolf</span>
+        <div className="max-w-xs"><ThemeControl/></div>
+      </div>
+      <section className="ww-home-hero" aria-labelledby="home-title">
+        <div className="ww-hero-copy">
+          <h1 id="home-title"><span>Personagens do</span> <span>Mundo das Trevas</span></h1>
+          <p>Crie, consulte as regras e leve a ficha para a mesa.</p>
+        </div>
+      </section>
       {!mode ? (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="ww-home-actions grid gap-4 sm:grid-cols-2">
           <button
-            className="rounded-xl border border-red-700 bg-gray-900 p-6 text-left"
+            className="ww-home-action ww-home-action--primary"
             onClick={() => setMode("player")}
           >
             <strong className="block text-xl">Criar personagem</strong>
@@ -148,7 +151,7 @@ export function StartScreen({
             </span>
           </button>
           <button
-            className="rounded-xl border border-emerald-700 bg-gray-900 p-6 text-left"
+            className="ww-home-action"
             onClick={() => setMode("npc")}
           >
             <strong className="block text-xl">Criar NPC</strong>
@@ -172,7 +175,7 @@ export function StartScreen({
       ) : (
         <section
           aria-label="Nova criação"
-          className="space-y-5 rounded-xl bg-gray-900 p-5"
+          className="ww-game-picker space-y-5"
         >
           <button className="text-sm underline" onClick={() => { setMode(null); setClassic(null); setOpenGroup(null); }}>
             Voltar ao início
@@ -180,14 +183,14 @@ export function StartScreen({
           <h2 className="text-xl">
             {mode === "player" ? "Criar personagem" : "Criar NPC"}
           </h2>
-          <fieldset className={mode === "npc" ? "grid gap-3 sm:grid-cols-2" : "grid gap-2"}>
+          <fieldset className={mode === "npc" ? "grid gap-3 sm:grid-cols-2" : "ww-game-grid grid gap-3"}>
             <legend className="mb-2">Escolha o jogo e a edição</legend>
-            {mode === 'npc' ? fifthEdition.map(editionChoice) : gameGroups.map(({ title, choices }, index) => {
+            {mode === 'npc' ? fifthEdition.map(editionChoice) : gameGroups.map(({ title, art, choices }, index) => {
               const expanded = openGroup === title;
               const selected = choices.find(isSelected);
               const id = `start-editions-${index}`;
-              return <div key={title} className="rounded-lg border border-gray-700">
-                <button type="button" className="flex w-full items-center justify-between gap-3 p-4 text-left"
+              return <div key={title} className="ww-game-drawer" data-game-art={art}>
+                <button type="button" className="ww-game-drawer-trigger"
                   aria-expanded={expanded} aria-controls={id} aria-label={title}
                   onClick={() => setOpenGroup(expanded ? null : title)}>
                   <span><strong>{title}</strong>{!expanded && selected && <span className="block text-sm text-gray-300">
@@ -252,7 +255,7 @@ export function StartScreen({
           </button>
         </section>
       )}
-      <section className="mt-10 border-t border-gray-700 pt-5">
+      <section className="ww-home-library">
         <h2 className="text-lg mb-3">Meus personagens</h2>
         {[
           { edition: 'SF20', characters: sf20Characters, open: onStartSF20, remove: onDeleteSF20 },

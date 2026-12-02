@@ -146,7 +146,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  return <main className="classic-creator" data-classic-game={changeling ? 'mage' : 'vampire'}>
+  return <main className="classic-creator" data-classic-game={changeling ? 'changeling' : 'vampire'}>
     <ClassicHeader game={changeling ? 'mage' : 'vampire'} title={otherTitles[edition]} step={step} steps={steps} navigationLabel="Etapas de criação"
       complete={complete} onBack={onBack} selectStep={step => update({ step })} />
     <section className="classic-panel space-y-4">

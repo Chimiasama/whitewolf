@@ -1471,7 +1471,7 @@ const App: React.FC = () => {
 
     return (
         <BookReferenceScope.Provider value={oCharacter.gameType}>
-        <div ref={workspaceRef} className="app-workspace min-h-screen clean-creation w-full text-white font-sans selection:bg-red-900 selection:text-white flex flex-col" style={gothicBackgroundStyle}>
+        <div ref={workspaceRef} data-ww-game={oCharacter.gameType===GameType.Werewolf ? "werewolf" : "vampire"} className="app-workspace min-h-screen clean-creation w-full text-white font-sans selection:bg-red-900 selection:text-white flex flex-col" style={gothicBackgroundStyle}>
             <header ref={headerRef} className="app-header bg-black border-b border-red-900 sticky top-0 z-50">
                 <div className="app-header-inner max-w-7xl mx-auto">
                     <button type="button" aria-label="Voltar à tela inicial" className="app-brand" onClick={requestHome}>

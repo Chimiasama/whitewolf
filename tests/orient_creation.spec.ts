@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { changeOrientRating, newOrient, orientBonusLeft, orientCost, orientIssues, orientRating, parseOrient } from '../lib/orient';
 
@@ -17,7 +18,7 @@ test('aplica custos próprios, limites e dependências do Oriente', () => {
   expect(() => parseOrient({ ...demon, base: { ...demon.base, backgrounds: { 'Geração': 1 } } })).toThrow();
 });
 
-test('cria, consulta, salva e reabre um Kuei-jin pela tela inicial', async ({ page }) => {
+test('cria, consulta, salva e reabre um Kuei-jin pela tela inicial', async ({ page }, info) => {
   await page.goto('/');
   await page.getByRole('button', { name: /^Criar personagem/ }).click();
   await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
@@ -64,4 +65,9 @@ test('cria, consulta, salva e reabre um Kuei-jin pela tela inicial', async ({ pa
   await expect(page.getByRole('region', { name: 'Atributos' }).getByRole('heading', { name: 'Mentais' })).toBeVisible();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Exportar JSON' }).click()]);
   expect(download.suggestedFilename()).toBe('Lótus da Noite-oriente.json');
+  const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Exportar PDF' }).click()]);
+  expect(pdf.suggestedFilename()).toBe('Lotus-da-Noite-oriente-ficha.pdf');
+  const target = info.outputPath('oriente.pdf');
+  await pdf.saveAs(target);
+  expect((await readFile(target)).subarray(0, 5).toString()).toBe('%PDF-');
 });
