@@ -1,3 +1,4 @@
+import { w2Title } from '../lib/w2';
 import { orientTitle } from '../lib/orient';
 import { isOtherEdition, otherTitles, type OtherEdition } from '../lib/otherClassic';
 import {ThemeControl} from '../lib/theme';
@@ -7,7 +8,7 @@ import {RandomCharacterOptions} from '../lib/randomizer';
 import {fnGetClanDetails,fnGetTribeDetails,fnGetAuspiceDetails} from '../constants';
 import {useI18n} from '../lib/i18n';
 import { Clan, Tribe, Auspice, GameType } from "../types";
-type ClassicEdition = OtherEdition | 'orient' | 'ebony' | 'v3' | 'v1' | 'v2' | 'v20' | 'm20' | 'sf20';
+type ClassicEdition = OtherEdition | 'w2' | 'orient' | 'ebony' | 'v3' | 'v1' | 'v2' | 'v20' | 'm20' | 'sf20';
 type GameChoice = { name: string; subtitle?: string } & ({ game: GameType } | { classic: ClassicEdition });
 
 const fifthEdition: GameChoice[] = [
@@ -24,11 +25,13 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
     { classic: 'v1', name: 'Vampiro: A Máscara 1ª edição' },
     { classic: 'orient', name: orientTitle },
     { classic: 'ebony', name: 'Vampiros do Reino de Ébano' },
+  ] },
+  { title: 'Crônicas das Trevas', art: 'vampire', choices: [
+    { classic: 'darkness1', name: otherTitles.darkness1, subtitle: 'Personagem humano' },
     { classic: 'requiem2', name: otherTitles.requiem2 },
     { classic: 'requiem1', name: otherTitles.requiem1 },
   ] },
-  { title: 'Crônicas das Trevas', art: 'vampire', choices: [{ classic: 'darkness1', name: otherTitles.darkness1, subtitle: 'Personagem humano' }] },
-  { title: 'Lobisomem', art: 'werewolf', choices: [fifthEdition[1]] },
+  { title: 'Lobisomem', art: 'werewolf', choices: [fifthEdition[1], { classic: 'w2', name: w2Title }] },
   { title: 'Mago', art: 'mage', choices: [{ classic: 'm20', name: 'Mago: A Ascensão — M20', subtitle: 'Edição de 20º Aniversário' }] },
   { title: 'Changeling', art: 'changeling', choices: [{ classic: 'changeling2', name: otherTitles.changeling2 }] },
   { title: 'Street Fighter', art: 'fighter', choices: [{ classic: 'sf20', name: 'Street Fighter RPG — 20 Anos', subtitle: 'Edição de fãs' }] },
@@ -41,6 +44,8 @@ export function StartScreen({
   onStartV3,
   onStartEbony,
   onStartOrient,
+  onStartW2,
+  w2Characters,
   orientCharacters,
   ebonyCharacters,
   v3Characters,
@@ -72,6 +77,8 @@ export function StartScreen({
   onStartM20: (key?: string) => void;
   onDeleteM20: (key: string) => void;
   m20Characters: { key: string; name: string; complete: boolean }[];
+  onStartW2: (key?: string) => void;
+  w2Characters: { key: string; name: string; complete: boolean }[];
   onStartOrient: (key?: string) => void;
   orientCharacters: { key: string; name: string; complete: boolean }[];
   onStartEbony: (key?: string) => void;
@@ -250,7 +257,7 @@ export function StartScreen({
           )}
           <button
             className="rounded-lg bg-red-800 hover:bg-red-700 px-5 py-3"
-            onClick={() => classic === "orient" ? onStartOrient() : isOtherEdition(classic) ? onStartOther(classic) : classic === "v1" ? onStartV1() : classic === "sf20" ? onStartSF20() : classic === "m20" ? onStartM20() : classic === "ebony" ? onStartEbony() : classic === "v3" ? onStartV3() : classic === "v2" ? onStartV2() : classic === "v20" ? onStartV20() : onStart(mode, game, role, scale, template, template ? {} : options)}
+            onClick={() => classic === "w2" ? onStartW2() : classic === "orient" ? onStartOrient() : isOtherEdition(classic) ? onStartOther(classic) : classic === "v1" ? onStartV1() : classic === "sf20" ? onStartSF20() : classic === "m20" ? onStartM20() : classic === "ebony" ? onStartEbony() : classic === "v3" ? onStartV3() : classic === "v2" ? onStartV2() : classic === "v20" ? onStartV20() : onStart(mode, game, role, scale, template, template ? {} : options)}
           >
             {mode === "player" ? "Começar criação" : "Gerar NPC"}
           </button>
@@ -267,6 +274,7 @@ export function StartScreen({
           { edition: 'Vampiro · 1ª edição', characters: v1Characters, open: onStartV1, remove: onDeleteV20 },
           { edition: 'Vampiro · 2ª edição', characters: v2Characters, open: onStartV2, remove: onDeleteV20 },
           { edition: 'Vampiro · 3ª edição', characters: v3Characters, open: onStartV3, remove: onDeleteV20 },
+          { edition: w2Title, characters: w2Characters, open: onStartW2, remove: onDeleteV20 },
           { edition: orientTitle, characters: orientCharacters, open: onStartOrient, remove: onDeleteV20 },
           { edition: 'Vampiros do Reino de Ébano', characters: ebonyCharacters, open: onStartEbony, remove: onDeleteV20 },
           { edition: 'V20', characters: v20Characters, open: onStartV20, remove: onDeleteV20 },

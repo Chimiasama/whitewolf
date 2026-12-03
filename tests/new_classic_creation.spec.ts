@@ -103,17 +103,16 @@ test('valida, reabre e exporta as fichas de Réquiem e Changeling', async ({ pag
   }
 });
 
-for (const [title, field, option] of [
-  ['Vampiro: A Máscara 1ª edição', 'Clã', 'Tremere'],
-  [otherTitles.requiem1, 'Clã', 'Daeva'],
-  [otherTitles.requiem2, 'Clã', 'Mekhet'],
-  [otherTitles.changeling2, 'Kith', 'Sidhe'],
+for (const [group, title, field, option] of [
+  ['Vampiro', 'Vampiro: A Máscara 1ª edição', 'Clã', 'Tremere'],
+  ['Crônicas das Trevas', otherTitles.requiem1, 'Clã', 'Daeva'],
+  ['Crônicas das Trevas', otherTitles.requiem2, 'Clã', 'Mekhet'],
+  ['Changeling', otherTitles.changeling2, 'Kith', 'Sidhe'],
 ] as const) {
   test(`${title} aparece na tela inicial e consulta uma opção de criação`, async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Criar personagem' }).click();
     await expect(page.getByRole('radio', { name: title, exact: true })).toBeHidden();
-    const group = title.startsWith('Changeling') ? 'Changeling' : 'Vampiro';
     await page.getByRole('button', { name: group, exact: true }).click();
     await page.getByRole('radio', { name: title, exact: true }).check();
     await page.getByRole('button', { name: 'Começar criação' }).click();
@@ -187,10 +186,17 @@ test('a tela inicial abre somente as edições da família escolhida', async ({ 
   await expect(page.getByRole('radio')).toHaveCount(0);
   await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
   const vampire = page.getByRole('group', { name: 'Edições de Vampiro' });
-  await expect(vampire.getByRole('radio')).toHaveCount(9);
-  await expect(vampire.getByRole('radio', { name: otherTitles.requiem2 })).toBeVisible();
-  await page.getByRole('button', { name: 'Street Fighter', exact: true }).click();
+  await expect(vampire.getByRole('radio')).toHaveCount(7);
+  await expect(vampire.getByRole('radio', { name: /Réquiem/ })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Crônicas das Trevas', exact: true }).click();
   await expect(vampire).toBeHidden();
+  const darkness = page.getByRole('group', { name: 'Edições de Crônicas das Trevas' });
+  await expect(darkness.getByRole('radio')).toHaveCount(3);
+  for (const edition of ['darkness1', 'requiem1', 'requiem2'] as const) {
+    await expect(darkness.getByRole('radio', { name: otherTitles[edition] })).toBeVisible();
+  }
+  await page.getByRole('button', { name: 'Street Fighter', exact: true }).click();
+  await expect(darkness).toBeHidden();
   await expect(page.getByRole('radio', { name: /Street Fighter RPG/ })).toBeVisible();
 });
 

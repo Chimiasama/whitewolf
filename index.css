@@ -373,6 +373,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 }
 :is(:root:not([data-theme]), [data-theme="vampire"]) .classic-creator[data-classic-game="mage"] { --sheet-accent: #bcb1ff; }
 :is(:root:not([data-theme]), [data-theme="vampire"]) .classic-creator[data-classic-game="fighter"] { --sheet-accent: #ffc28c; }
+:is(:root:not([data-theme]), [data-theme="vampire"]) .classic-creator[data-classic-game="werewolf"] { --sheet-accent: #a7e4bf; }
 .clean-creation .classic-header {
   overflow: visible;
   border: 1px solid var(--sheet-edge);

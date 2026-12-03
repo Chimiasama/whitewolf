@@ -1,3 +1,4 @@
+import { backgrounds as w2Backgrounds, chosenGifts, gifts as w2Gifts, renownNames, stats as w2Stats, traitGroups as w2Groups, vitalities, w2Rating, w2Renown, w2Title, type W2Character } from './w2';
 import { darkness1Label } from '../data/darkness1Labels';
 import { w5GiftReference } from '../data/w5GiftReference';
 import { w5RiteReference } from '../data/w5RiteReference';
@@ -547,4 +548,54 @@ export async function exportOrientPdf(character: OrientCharacter) {
  }
  sheetFooter(doc, character.name, color);
  return deliverPdf(doc.output('blob'), character.name, 'oriente-ficha');
+}
+
+export async function exportW2Pdf(character: W2Character) {
+ const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+ doc.addFileToVFS('DejaVuSans.ttf', await font());
+ doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
+ doc.setFont('Reference');
+ doc.setProperties({ title: `Ficha - ${character.name}`, subject: w2Title });
+ const color = sheetColors.werewolf;
+ let y = sheetCover(doc, character.name, w2Title, color);
+ y = pdfIdentity(doc, y, [
+  ['Conceito', character.concept], ['Raça', character.race], ['Augúrio', character.auspice], ['Tribo', character.tribe],
+  ['Gênero', character.gender], ['Matilha', character.pack], ['Aparência', character.appearance], ['Posto', '1 · Cliath'],
+ ]);
+ for (const [key, title] of [['attributes', 'Atributos'], ['skills', 'Habilidades']] as const) {
+  y = sheetHeading(doc, title, y + 2, color);
+  y = pdfTraits(doc, y, w2Groups[key], name => {
+   const value = w2Rating(character, key, name);
+   const specialty = value >= 4 && character.specialties[name];
+   return value ? `${name} · ${value}${specialty ? ` · ${specialty}` : ''}` : undefined;
+  });
+ }
+ y = sheetHeading(doc, 'Características Garou', y + 2, color);
+ y = pdfIdentity(doc, y, [
+  ...w2Stats.map(name => [name, w2Rating(character, name, name)] as const),
+  ...renownNames.map((name, i) => [name, w2Renown(character)[i]] as const),
+ ]);
+ const gear = [
+  ...character.rituals.map(name => ['Ritual', name] as const),
+  ...character.fetishes.map(name => ['Fetiche', name.slice(10)] as const),
+  ['Totem da matilha', character.totem.slice(8)] as const,
+ ];
+ y = sheetHeading(doc, 'Vantagens', y + 2, color);
+ y = pdfIdentity(doc, y, [
+  ...w2Backgrounds.filter(name => w2Rating(character, 'backgrounds', name)).map(name => [name, w2Rating(character, 'backgrounds', name)] as const),
+  ...chosenGifts(character).map(id => ['Dom', w2Gifts.find(gift => gift.id === id)?.name] as const),
+  ...gear, ['Deformidades', [...character.deformities, character.customDeformity].filter(Boolean).join(', ')],
+ ]);
+ y = sheetHeading(doc, 'Vitalidade e anotações', y + 2, color);
+ y = pdfIdentity(doc, y, vitalities.map((name, index) => [name, ['0', '−1', '−1', '−2', '−2', '−5', '—'][index]] as const));
+ if (character.notes) {
+  doc.setFontSize(10);
+  for (const row of doc.splitTextToSize(character.notes, 174) as string[]) {
+   if (y > 276) { doc.addPage(); y = 20; }
+   doc.text(row, 18, y);
+   y += 5.5;
+  }
+ }
+ sheetFooter(doc, character.name, color);
+ return deliverPdf(doc.output('blob'), character.name, 'w2-ficha');
 }
