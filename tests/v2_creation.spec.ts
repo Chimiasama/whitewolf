@@ -1,6 +1,6 @@
 import { chooseClassic, choiceOptions, choiceTrigger } from './classic-choice';
 import { expect, test } from '@playwright/test';
-import { bonusBalance, parseV20Character, rollSecondEdition } from '../lib/v20';
+import { bonusBalance, parseV20Character, rollRevisedEdition, rollSecondEdition } from '../lib/v20';
 import englishExcerpts from '../data/v2BookExcerpts';
 import portugueseExcerpts from '../data/v2PtBookExcerpts';
 
@@ -176,4 +176,12 @@ test('mantém as linhas da tabela de gerações e os hífens das palavras compos
   expect(portugueseExcerpts['Geração · Tabela'].text).toContain('Quarta 9 50 10\nQuinta 8 40 8');
   expect(portugueseExcerpts.Brujah.text).toContain('submetendo-as à Dominação');
   expect(portugueseExcerpts.Brujah.text).toContain('São os vampiros mais incontroláveis da Família.');
+});
+
+test('a terceira edição relança os 10 da especialização e mantém o critério de falha crítica da Revisada', () => {
+  const extras = [10, 7];
+  const dice = [10, 8];
+  expect(rollRevisedEdition(dice, 6, true, () => extras.shift()!)).toEqual({ successes: 4, botch: false });
+  expect(dice).toEqual([10, 8, 10, 7]);
+  expect(rollRevisedEdition([6, 1, 1], 6, false, () => 2)).toEqual({ successes: 0, botch: false });
 });

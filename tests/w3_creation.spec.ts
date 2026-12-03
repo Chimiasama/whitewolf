@@ -6,6 +6,9 @@ import { attributeCap, backgroundAllowed, checkW2, fetishLevel, formRating, garo
 test('a Revisada usa os catálogos, restrições e ajustes da própria edição', () => {
   const c = Object.assign(newW2Character('w3'), { race: 'Impuro', tribe: 'Cria de Fenris', deformities: ['Couro Duro', 'Sistema Imunológico Fraco'] });
   expect(attributeCap(c, 'Aparência')).toBe(1);
+  expect(w2Reference('Impuro', 'w3')?.text).toContain('infringiram a Litania');
+  expect(w2Reference('Impuro', 'w3')?.text).not.toContain('infrin- giram');
+  expect(w2Reference('Impuro', 'w3')?.text).toContain('Parentes resignados mas dedicados');
   expect(garouVitalities(c)).not.toContain('Escoriado');
   expect(formRating(c, 'Forma Crinos', 'Manipulação')).toBe(0);
   expect(formRating({ ...c, attributes: { Manipulação: 3 } }, 'Forma Glabro', 'Manipulação')).toBe(2);
@@ -59,9 +62,35 @@ test('abre Revisada, consulta Dom próprio, reabre a ficha e salva PDF', async (
   await page.locator('input[type=file]').first().setInputFiles({
     name: 'stuart.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(c)),
   });
+  await expect(page.getByLabel('Especialização de Rituais', { exact: true })).toHaveCount(0);
+  await expect(page.getByLabel('Especialização de Percepção', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Especialização de Ofícios', { exact: true })).toBeVisible();
+  await page.getByLabel('Exemplos para Percepção', { exact: true }).selectOption('Atento a Detalhes');
+  const specialty = page.getByLabel('Especialização de Percepção', { exact: true });
+  await expect(specialty).toHaveValue('Atento a Detalhes');
+  const specialtyField = page.locator('fieldset').filter({ has: specialty }).locator('div.space-y-1').filter({ has: specialty });
+  await specialtyField.getByRole('button', { name: 'Sortear exemplo', exact: true }).click();
+  await expect(specialty).not.toHaveValue('Atento a Detalhes');
+  await specialty.fill('Leitura de rastros');
+  await expect(specialty).toHaveValue('Leitura de rastros');
   await page.getByRole('button', { name: 'Finalizar ficha' }).click();
   await page.getByRole('button', { name: 'Voltar à tela inicial' }).click();
   await page.getByRole('button', { name: /Abrir ficha Lobisomem.*3ª edição revisada.*Stuart/ }).click();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Salvar PDF' }).click()]);
   expect(download.suggestedFilename()).toBe('Stuart-w3-ficha.pdf');
+});
+
+test('a Revisada separa as graduações e restaura a consulta de experiência', () => {
+  const rules = garouRules('w3');
+  for (const name of [...Object.values(rules.groups).flatMap(group => Object.values(group).flat()),
+    ...rules.backgrounds.filter(name => name !== 'Totem')]) {
+    const paragraphs = w2Reference(name, 'w3')?.text.split('\n\n') ?? [];
+    expect(paragraphs[0], name).not.toMatch(/^•/);
+    expect(paragraphs.filter(p => /^•/.test(p)).map(p => p.match(/^•+/)?.[0].length), name).toEqual([1, 2, 3, 4, 5]);
+  }
+  const xp = w2Reference('Experiência', 'w3')?.text ?? '';
+  expect(xp).toMatch(/Fim de cada capítulo[\s\S]*Heroísmo[\s\S]*Final de cada história[\s\S]*Sabedoria[\s\S]*Como usar os pontos de experiência/);
+  expect(xp).toContain('dois XP por ponto de Totem');
+  expect(w2Reference('Ritos', 'w3')?.text).toContain('••••• O personagem conhece cinco níveis de rituais.');
+  expect(w2Reference('Rituais', 'w3')?.text).toContain('••••• Catedrático: Você é capaz de criar rituais originais.');
 });

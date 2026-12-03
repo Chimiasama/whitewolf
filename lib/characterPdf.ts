@@ -568,7 +568,7 @@ export async function exportW2Pdf(character: W2Character) {
   y = sheetHeading(doc, title, y + 2, color);
   y = pdfTraits(doc, y, w2Groups[key], name => {
    const value = w2Rating(character, key, name);
-   const specialty = value >= (character.edition === 'w3' && key === 'skills' ? 1 : 4) && character.specialties[name];
+   const specialty = value >= 4 && character.specialties[name];
    return value ? `${name} · ${value}${specialty ? ` · ${specialty}` : ''}` : undefined;
   });
  }

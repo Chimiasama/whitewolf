@@ -492,12 +492,19 @@ export function rollStoryteller(dice: number[], difficulty: number, specialty: b
   return { successes: Math.max(0, raw + extra - ones), botch: raw === 0 && ones > 0 };
 }
 
-export function rollSecondEdition(dice: number[], difficulty: number, specialty: boolean, rollDie: () => number) {
-  if (specialty) {
-    for (let index = 0; index < dice.length; index++) {
-      if (dice[index] === 10) dice.push(rollDie());
-    }
+function rerollTens(dice: number[], rollDie: () => number) {
+  for (let index = 0; index < dice.length; index++) {
+    if (dice[index] === 10) dice.push(rollDie());
   }
+}
+
+export function rollRevisedEdition(dice: number[], difficulty: number, specialty: boolean, rollDie: () => number) {
+  if (specialty) rerollTens(dice, rollDie);
+  return rollStoryteller(dice, difficulty, false);
+}
+
+export function rollSecondEdition(dice: number[], difficulty: number, specialty: boolean, rollDie: () => number) {
+  if (specialty) rerollTens(dice, rollDie);
   const successes = dice.filter(value => value >= difficulty).length - dice.filter(value => value === 1).length;
   return { successes: Math.max(0, successes), botch: successes < 0 };
 }

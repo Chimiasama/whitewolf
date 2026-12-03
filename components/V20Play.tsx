@@ -3,7 +3,7 @@ import { ClassicMarkers, classicButton as button, classicField as field } from '
 import React, { useState } from 'react';
 import { v2FirstRituals, v2Paths } from '../data/v2';
 import { firstRituals, primaryPaths } from '../data/v20';
-import { bonusGroups, BonusCategory, evaluateXp, generationRules, healthLevels, magicArts as v20MagicArts, rollStoryteller, rollSecondEdition, V20Character, V20XpEntry, woundPenalties } from '../lib/v20';
+import { bonusGroups, BonusCategory, evaluateXp, generationRules, healthLevels, magicArts as v20MagicArts, rollStoryteller, rollRevisedEdition, rollSecondEdition, V20Character, V20XpEntry, woundPenalties } from '../lib/v20';
 
 
 export function V20Play({ character, update, help }: { character: V20Character; update: (patch: Partial<V20Character>) => void; help: (name: string) => React.ReactNode }) {
@@ -161,7 +161,9 @@ export function V20Play({ character, update, help }: { character: V20Character; 
         const rollDie = () => Math.floor(Math.random() * 10) + 1;
         const dice = Array.from({ length: pool }, rollDie);
         const useSpecialty = Boolean(canSpecialize && specialty);
-        const result = secondEdition ? rollSecondEdition(dice, difficulty, useSpecialty, rollDie) : rollStoryteller(dice, difficulty, useSpecialty);
+        const result = secondEdition ? rollSecondEdition(dice, difficulty, useSpecialty, rollDie)
+          : character.edition === 'v3' ? rollRevisedEdition(dice, difficulty, useSpecialty, rollDie)
+          : rollStoryteller(dice, difficulty, useSpecialty);
         setRoll(`${dice.join(', ')} · ${result.botch ? 'Falha crítica' : `${result.successes} sucesso(s)`}`);
       }}>Rolar {pool}d10</button>
       {roll && <p role="status">{roll}</p>}

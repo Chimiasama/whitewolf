@@ -1,3 +1,5 @@
+import { ClassicSpecialtyField } from './ClassicSpecialtyField';
+import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useState } from 'react';
 import { ClassicChoice } from './ClassicChoice';
 import { SheetIdentity, SheetTraitColumns, ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
@@ -141,7 +143,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
           {identity.map(([key, label]) => key === 'nature' || key === 'demeanor'
             ? <ClassicChoice key={key} label={label} fieldReference={label} value={mage[key]} options={mageArchetypes}
               onChange={value => update({ [key]: value })} help={help} custom />
-            : <label key={key}>{label}<input className={field} maxLength={4000} value={mage[key]} onChange={event => update({ [key]: event.target.value })} /></label>)}
+            : <ClassicIdentityField key={key} setting="m20" kind={key} label={label} value={mage[key]} onChange={value => update({ [key]: value })} />)}
           <ClassicChoice label="Essência" value={mage.essence} options={essences} onChange={essence => update({ essence })} help={help} />
           <ClassicChoice label="Afiliação" value={mage.faction} options={Object.keys(affiliations)} onChange={faction => {
             if (faction === mage.faction) return;
@@ -259,9 +261,9 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {(['attributes', 'skills'] as const).some(category => namesFor(category).some(name => rating(category, name) >= 4)) && <details>
           <summary>Especialidades</summary>
           <div className="grid gap-2 sm:grid-cols-2">{(['attributes', 'skills'] as const).flatMap(category => namesFor(category)
-            .filter(name => rating(category, name) >= 4).map(name => <label key={name}>Especialidade em {name}
-              <input className={field} maxLength={4000} value={mage.specialties[name] ?? ''} onChange={event => update({ specialties: { ...mage.specialties, [name]: event.target.value } })} />
-            </label>))}</div>
+            .filter(name => rating(category, name) >= 4).map(name => <ClassicSpecialtyField key={name}
+              trait={name} value={mage.specialties[name] ?? ''} bookText={m20Reference(name).text}
+              onChange={value => update({ specialties: { ...mage.specialties, [name]: value } })} />))}</div>
         </details>}
         {!mage.complete && pending.length > 0 && <ul className="list-disc pl-5 text-amber-200">{pending.map(item => <li key={item}>{item}</li>)}</ul>}
         {!mage.complete && <button className={`${button} classic-primary`} type="button" disabled={pending.length > 0} onClick={() => update({ complete: true })}>Finalizar ficha M20</button>}

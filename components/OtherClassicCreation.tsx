@@ -1,3 +1,5 @@
+import { ClassicSpecialtyField } from './ClassicSpecialtyField';
+import { ClassicIdentityField } from './ClassicIdentityField';
 import { darkness1Label } from '../data/darkness1Labels';
 import { changeling2Traits } from '../data/changeling2Traits';
 import React, { useState } from 'react';
@@ -60,6 +62,11 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       setStatus('');
     } catch { setStatus('Não foi possível salvar neste navegador. Exporte a ficha para guardar uma cópia.'); }
   }
+
+  const specialtyTraits = changeling ? [
+    ...allAttributes.filter(name => rating(character, 'attributes', name) >= 4),
+    ...allSkills.filter(name => rating(character, 'skills', name) >= 4),
+  ] : [];
 
   function consult(name: string) {
     const entry = otherReference(edition, name, locale);
@@ -158,8 +165,9 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       <h2 className="classic-section-title">{complete ? character.name : steps[step]}</h2>
       {!complete && step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
-          <label>Nome<input className={field} maxLength={4000} value={character.name} onChange={event => update({ name: event.target.value })} /></label>
-          <label>Conceito<input className={field} maxLength={4000} value={character.concept} onChange={event => update({ concept: event.target.value })} /></label>
+          {([['name', 'Nome'], ['concept', 'Conceito']] as const).map(([key, label]) =>
+            <ClassicIdentityField key={key} setting={changeling ? 'changeling' : mortal ? 'mortal' : 'requiem'}
+              kind={key} label={label} value={character[key]} onChange={value => update({ [key]: value })} />)}
           {changeling ? <>
             {choice('Kith', character.lineage, kiths, lineage => update({ lineage }))}
             {choice('Aparência', character.seeming, Object.keys(seemings), seeming => update({ seeming }))}
@@ -328,18 +336,14 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
               {character.specialties.filter(item => item.name).map((item, index) => <li key={index}>{label(item.skill)} · {item.name}</li>)}</ul>
           </section>}
         </div>
-        {changeling && !complete && <fieldset className="classic-group grid gap-2 sm:grid-cols-2">
+        {!complete && specialtyTraits.length > 0 && <fieldset className="classic-group grid gap-2 sm:grid-cols-2">
           <legend>Especialidades {help('Especialidades')}</legend>
-          {([['attributes', allAttributes], ['skills', allSkills]] as const).flatMap(([key, names]) =>
-            names.filter(name => rating(character, key, name) >= 4).map(name =>
-              <label key={name}>{name}
-                <input className={field} maxLength={4000} value={character.changelingSpecialties[name] ?? ''}
-                  onChange={event => update({ changelingSpecialties: { ...character.changelingSpecialties, [name]: event.target.value } })} />
-              </label>))}
+          {specialtyTraits.map(name => <ClassicSpecialtyField key={name} trait={name} bookText={otherReference(edition, name, locale)?.text}
+            value={character.changelingSpecialties[name] ?? ''}
+            onChange={value => update({ changelingSpecialties: { ...character.changelingSpecialties, [name]: value } })} />)}
         </fieldset>}
-        {changeling && complete && Object.entries<string>(character.changelingSpecialties).filter(([name, value]) => value.trim() &&
-          rating(character, allAttributes.includes(name) ? 'attributes' : 'skills', name) >= 4).map(([name, value]) =>
-          <p key={name}>{name} · {value}</p>)}
+        {complete && specialtyTraits.filter(name => character.changelingSpecialties[name]?.trim()).map(name =>
+          <p key={name}>{name} · {character.changelingSpecialties[name]}</p>)}
         {character.aspirations.some(Boolean) && <ul>{character.aspirations.filter(Boolean).map((item, index) => <li key={index}>Aspiração · {item}</li>)}</ul>}
         {character.traits.map(item => <p key={item.name}>{item.kind === 'quality' ? 'Qualidade' : 'Defeito'} · {item.name} · {item.dots} {help(item.name)}</p>)}
         {character.ritual && <p>Ritual · {character.ritual}</p>}

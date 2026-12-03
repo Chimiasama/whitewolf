@@ -1,3 +1,5 @@
+import { ClassicSpecialtyField } from './ClassicSpecialtyField';
+import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useState } from 'react';
 import { ClassicChoice } from './ClassicChoice';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
@@ -34,7 +36,7 @@ export function W2Creation({ edition = 'w2', storageKey, onBack }: { edition?: G
   const { attributes } = traitGroups;
   const allTraits = Object.entries(traitGroups).flatMap(([key, groups]) =>
     Object.values(groups).flat().map(name => ({ key: key as keyof typeof traitGroups, name })));
-  const specialtyMinimum = (key: keyof typeof traitGroups) => edition === 'w3' && key === 'skills' ? 1 : 4;
+  const specialtyTraits = allTraits.filter(({ key, name }) => w2Rating(c, key, name) >= 4);
   const bonusLeft = 15 - spentW2Bonus(c);
   const pending = checkW2(c);
   const currentGifts = chosenGifts(c);
@@ -76,6 +78,8 @@ export function W2Creation({ edition = 'w2', storageKey, onBack }: { edition?: G
     });
   }
   function identityInput(label: string, key: 'name' | 'concept' | 'pack' | 'appearance' | 'notes' | 'customDeformity') {
+    if (key === 'name' || key === 'concept') return <ClassicIdentityField setting={c.race === 'Lupino' ? 'garouLupus' : 'garou'}
+      kind={key} label={label} value={c[key]} onChange={value => update({ [key]: value })} />;
     return <label>{label}<input className={field} value={c[key]} maxLength={4000} onChange={event => update({ [key]: event.target.value })} /></label>;
   }
   function traitAllocation(key: keyof typeof traitGroups) {
@@ -290,12 +294,13 @@ export function W2Creation({ edition = 'w2', storageKey, onBack }: { edition?: G
           groups={traitGroups[key]} render={name => {
             const value = w2Rating(c, key, name);
             return value > 0 && <li key={name}>{name} · {value} <ClassicMarkers value={value} maximum={5} />{help(name)}
-              {value >= specialtyMinimum(key) && c.specialties[name] && <small>{c.specialties[name]}</small>}</li>;
+              {value >= 4 && c.specialties[name] && <small>{c.specialties[name]}</small>}</li>;
           }} />)}
-        {!c.complete && <fieldset className="classic-group grid gap-2 sm:grid-cols-2"><legend>Especializações opcionais · o bônus de especialização começa na graduação 4</legend>
-          {allTraits.filter(({ key, name }) => w2Rating(c, key, name) >= specialtyMinimum(key)).map(({ name }) => <label key={name}>Especialização de {name}
-            <input className={field} maxLength={4000} value={c.specialties[name] ?? ''} onChange={event =>
-              update({ specialties: { ...c.specialties, [name]: event.target.value } })} /></label>)}
+        {!c.complete && specialtyTraits.length > 0 && <fieldset className="classic-group grid gap-2 sm:grid-cols-2">
+          <legend>Especializações · 4 ou mais pontos</legend>
+          {specialtyTraits.map(({ name }) => <ClassicSpecialtyField key={name} trait={name}
+            bookText={w2Reference(name, edition)?.text} value={c.specialties[name] ?? ''}
+            onChange={value => update({ specialties: { ...c.specialties, [name]: value } })} />)}
         </fieldset>}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <section className="classic-summary-card"><h3>Valores da ficha</h3>

@@ -1,3 +1,5 @@
+import { ClassicSpecialtyField } from './ClassicSpecialtyField';
+import { ClassicIdentityField } from './ClassicIdentityField';
 import { revisedEbonyReference } from '../data/revisedEbonyReferences';
 import { ebonyFlaws, ebonyPaths, ebonyQualities } from '../data/ebony';
 import { v3Archetypes, v3FirstRituals, v3Flaws, v3PrimaryPaths, v3Qualities } from '../data/v3';
@@ -42,9 +44,10 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   });
   const step = character.lastStep;
   const [reference, setReference] = useState<ReferenceEntry | null>(null);
-  const consult = (name: string) => {
-    const entry = edition === 'v3' || edition === 'ebony' ? revisedEbonyReference(edition, name)
+  const referenceFor = (name: string) => edition === 'v3' || edition === 'ebony' ? revisedEbonyReference(edition, name)
       : firstEdition ? v1Reference(name, locale) : secondEdition ? v2Reference(name, locale) : v20Reference(name);
+  const consult = (name: string) => {
+    const entry = referenceFor(name);
     return entry ? () => setReference(entry) : undefined;
   };
   const help = (name: string) => {
@@ -185,7 +188,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
       {!character.complete && step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
           {([['name', 'Nome'], ['concept', 'Conceito']] as const).map(([key, label]) =>
-            <label key={key}>{label}<input className={field} value={character[key]} onChange={event => update({ [key]: event.target.value })} /></label>)}
+            <ClassicIdentityField key={key} setting={ebony ? 'ebony' : 'masquerade'} kind={key} label={label} value={character[key]} onChange={value => update({ [key]: value })} />)}
           {([['nature', 'Natureza'], ['demeanor', 'Comportamento']] as const).map(([key, label]) =>
             <ClassicChoice key={key} label={label} fieldReference={label} value={character[key]} options={firstEdition ? [{ value: '', label: 'Sem arquétipo' }, ...archetypes] : archetypes}
               onChange={value => update({ [key]: value })} help={help} custom />)}
@@ -340,10 +343,10 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         </div>
         {specialtyTraits.length > 0 && <fieldset className="grid gap-3 sm:grid-cols-2">
           <legend className="font-semibold">Especialidades {help("Especialidades")}</legend>
-          {specialtyTraits.map(name => <label key={name}>{name}
-            <input className={field} value={character.specialties?.[name] ?? ''}
-              onChange={event => update({ specialties: { ...character.specialties, [name]: event.target.value } })} />
-          </label>)}
+          {specialtyTraits.map(name => <ClassicSpecialtyField key={name} trait={name}
+            bookText={referenceFor(name)?.text || (ebony ? revisedEbonyReference('v3', name)?.text : '')}
+            value={character.specialties?.[name] ?? ''}
+            onChange={value => update({ specialties: { ...character.specialties, [name]: value } })} />)}
         </fieldset>}
         <span data-issue-target="magic" />
         {selectedDisciplines.filter(name => magicArts.includes(name)).map(name => {

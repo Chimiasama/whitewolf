@@ -273,10 +273,10 @@ DATA.en.contexts.werewolf.push(...[["defending a threatened river", "defending a
 
 const getRandomGender = (): Gender => Math.random() > 0.5 ? 'male' : 'female';
 
-const generateName = (sLocale: string = 'en', gender?: Gender, gameType: GameType = GameType.Vampire): string => {
+const generateName = (sLocale: string = 'en', gender?: Gender, gameType: GameType = GameType.Vampire, includeTitle = true): string => {
     const selectedGender = gender || getRandomGender();
     const oData = DATA[sLocale as keyof typeof DATA] || DATA.en;
-    const bHasTitle = Math.random() < 0.20;
+    const bHasTitle = includeTitle && Math.random() < 0.20;
     
     let sTitle = "";
     if (bHasTitle) {
@@ -342,7 +342,7 @@ const generateConcept = (sLocale: string = 'en', gender?: Gender, gameType: Game
     };
 };
 
-export const fnGenerateName = (locale='en',gender?:Gender,game=GameType.Vampire,current='') => freshGenerated(`name:${locale}:${game}`,()=>generateName(locale,gender,game),current);
+export const fnGenerateName = (locale='en',gender?:Gender,game=GameType.Vampire,current='',includeTitle=true) => freshGenerated(`name:${locale}:${game}:${includeTitle}`,()=>generateName(locale,gender,game,includeTitle),current);
 export const fnGenerateConcept = (locale='en',gender?:Gender,game=GameType.Vampire,current='') => {
     let result=generateConcept(locale,gender,game);
     const concept=freshGenerated(`concept:${locale}:${game}`,()=>{result=generateConcept(locale,gender,game);return result.concept;},current);

@@ -1,0 +1,57 @@
+Durante uma história, os personagens aprendem muitas lições. Algumas são gerais, como “ao caçar, fique contra o vento” ou “sempre tranque as portas do carro”. Outras têm mais a ver com a história, como “o Vigia matou a irmã na Primeira Mudança dele” ou “a seita do norte acha que somos intrometidos arrogantes”. Embora sejam experiências valiosas de aprendizado, essas lições geralmente não precisam ser escritas nas fichas. O jogador só precisa tê-las em mente ao jogar.
+
+Algumas vezes, entretanto, os jogadores aprendem coisas que podem ser registradas. Essa forma de aprendizado é demonstrada com o uso de pontos de experiência. Ao final de uma sessão, o Narrador confere pontos a cada personagem. Os jogadores registram quantos ganharam e podem gastá-los para aumentar Características.
+
+Como conferir pontos de experiência
+
+O Narrador deve chegar a um equilíbrio delicado. Se der pouco, os jogadores ficarão frustrados com a curva de aprendizado de seus personagens. Se der demais, os personagens ficarão mais poderosos que qualquer coisa que o Narrador possa lançar contra eles. Esse equilíbrio varia com a periodicidade da crônica. Siga as diretrizes a seguir e experimente até encontrar o equilíbrio certo.
+
+Fim de cada capítulo
+
+Dê a cada personagem, ao fim de cada capítulo (sessão de jogo), entre um e cinco pontos. Quer a matilha tenha sucesso ou fracasse, todos os que aparecerem ganham um ponto.
+
+• Um ponto — Automático: cada personagem ganha um ponto após cada sessão.
+
+• Um ponto — Curva de aprendizado: peça a cada jogador para descrever o que seu personagem aprendeu durante a sessão. Se ele tiver aprendido alguma coisa, conceda o ponto.
+
+• Um ponto — Atuação: conceda um ponto por uma interpretação excepcional. Geralmente, este prêmio vai para um único jogador na sessão, mas sinta-se à vontade para recompensar várias atuações excelentes de uma vez.
+
+• Um ponto — Conceito: conceda este ponto se o jogador tiver feito um bom trabalho interpretando o conceito do personagem. Isso pode ter sido bom ou ruim para a matilha. O Narrador decide se o jogador merece o ponto.
+
+• Um ponto — Heroísmo: quando um personagem arrisca a própria vida ou recebe um ferimento grave pelos outros, conceda um ponto se ele sobreviver. Exemplos incluem usar o próprio corpo para proteger companheiros caídos de uma saraivada de balas de prata ou sofrer ferimentos agravados lutando com um Maldito para que a matilha possa escapar. Uma briga de rua ou estraçalhar um bandido armado não basta. O prêmio é para ações que vão além do necessário. Enfiar-se numa Colmeia ou postar-se diante de uma locomotiva em movimento, por exemplo, é imprudência.
+
+Final de cada história
+
+Ao final de uma história, o Narrador pode conceder de um a três pontos adicionais a cada personagem.
+
+• Um ponto — Sucesso: se a matilha alcançou sua missão ou objetivo, todos ganham um ponto. Uma vitória parcial pode justificar o ponto mesmo se a missão não tiver sido concluída.
+
+• Um ponto — Perigo: se o personagem passou por grandes apuros, teve a vida, a saúde ou a alma ameaçadas e sobreviveu, ganha um ponto.
+
+• Um ponto — Sabedoria: conceda um ponto se o jogador mostrou grande engenhosidade ou esperteza, ou apresentou o plano sagaz que permitiu a vitória da matilha.
+
+O Narrador pode criar novas categorias de prêmios se quiser que os personagens se desenvolvam mais rapidamente.
+
+Como usar os pontos de experiência
+
+Os custos variam em função da Característica. Muitos deles são calculados multiplicando o nível atual pelo valor da Tabela de Experiência. Os Dons usam o nível do próprio Dom. Aumentar Armas Brancas de 2 para 3 custa quatro pontos. Aprender um Dom de nível quatro do próprio augúrio custa doze. Comprar uma Habilidade que o personagem ainda não possui custa três pontos. Uma Característica só pode ser elevada em um ponto por história.
+
+Antecedentes
+
+Com exceção de Totem, os Antecedentes aumentam ou diminuem com os acontecimentos do jogo. Um personagem pode elevar Contatos ao estabelecer relações importantes na cidade ou perdê-los ao se afastar de suas fontes. O Narrador registra as mudanças e pode estabelecer tarefas para o personagem cumprir, mesmo sem o jogador saber quais são. Para ganhar Recursos, por exemplo, o personagem pode precisar fazer investimentos arriscados. As mudanças normalmente são graduais, mas grandes sucessos ou fracassos podem alterar a pontuação em mais de um ponto por vez.
+
+Qualquer membro da matilha pode contribuir com XP para fortalecer o Totem. Muitos totens percebem quais membros são mais generosos e devotados. A interpretação ainda deve explicar como a matilha fortalece seu Totem. O livro-base menciona três XP neste trecho e dois na descrição do Antecedente. O Werewolf Storytellers Handbook esclarece que o custo correto é de dois XP por ponto de Totem.
+
+Como adquirir Fúria
+
+Pontos de experiência podem aumentar a Fúria permanente. Como o fogo, a Fúria pode ser benéfica e perigosa. Elevar seu nível dá mais Fúria para usar, mas também aumenta as chances de frenesi. Perder membros da matilha, conduzir ritos num caern de Fúria ou ver a terra ser modificada e envenenada são ocasiões em que esse aumento pode fazer sentido na história.
+
+Como adquirir Gnose
+
+O jogador pode aumentar a Gnose permanente com experiência. Ao ampliar sua sintonia com o mundo espiritual, o personagem terá mais Gnose para usar e achará mais fácil percorrer atalhos. Demandas Umbrais, uma visão num caern ou o estudo sob a tutela de um Theurge podem justificar esse aumento.
+
+Como adquirir Força de Vontade
+
+Apesar de relativamente barata, a Força de Vontade permanente é mais difícil de adquirir no decurso de uma aventura. O Narrador pode oferecer oportunidades específicas para aumentá-la, como o fim de uma demanda rigorosa ou o momento em que o Garou enfrenta seu maior medo e não deixa a desejar.
+
+Assim como a vitória alenta a confiança, a derrota abala a fé que o personagem tem em si mesmo. Uma falha crítica num teste de Força de Vontade custa um ponto permanente. Essa perda não se aplica a testes de Força de Vontade feitos para ativar um Dom.

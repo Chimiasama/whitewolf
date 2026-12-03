@@ -1,3 +1,4 @@
+import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useEffect, useState } from 'react';
 import { ClassicHeader, ClassicMarkers, ClassicRating, SheetIdentity, SheetTraitColumns } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
@@ -49,7 +50,9 @@ export function OrientCreation({ storageKey, onBack }: { storageKey: string; onB
     return open && <ReferenceButton title={name} open={open} />;
   }
   function textField(key: 'name' | 'concept' | 'court' | 'wu', label: string) {
-    return <label key={key} className="grid gap-1">{label}<input className="classic-field" maxLength={120} value={c[key]} onChange={event => update({ [key]: event.target.value })} /></label>;
+    if (key === 'name' || key === 'concept') return <ClassicIdentityField setting="orient" kind={key}
+      label={label} value={c[key]} maxLength={120} onChange={value => update({ [key]: value })} />;
+    return <label className="grid gap-1">{label}<input className="classic-field" maxLength={120} value={c[key]} onChange={event => update({ [key]: event.target.value })} /></label>;
   }
   function choice(key: keyof typeof orientChoices) {
     return <details key={key} className="classic-summary-card">

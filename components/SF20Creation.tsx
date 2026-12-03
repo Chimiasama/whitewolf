@@ -1,3 +1,4 @@
+import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useState } from 'react';
 import { sfPortuguese } from '../data/sf20Portuguese';
 import { useI18n } from '../lib/i18n';
@@ -251,9 +252,9 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       <h2 className="classic-section-title">{fighter.complete ? fighter.name : steps[fighter.step]}</h2>
       {!fighter.complete && fighter.step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
-          {([['name', 'Nome'], ['concept', 'Conceito'], ['player', 'Jogador'], ['school', 'Escola'], ['team', 'Equipe']] as const).map(([key, label]) => <label key={key}>{label}
-            <input className={field} maxLength={4000} value={fighter[key]} onChange={event => update({ [key]: event.target.value })} />
-          </label>)}
+          {([['name', 'Nome'], ['concept', 'Conceito'], ['player', 'Jogador'], ['school', 'Escola'], ['team', 'Equipe']] as const).map(([key, label]) => key === 'name' || key === 'concept'
+            ? <ClassicIdentityField key={key} setting="sf20" kind={key} label={label} value={fighter[key]} onChange={value => update({ [key]: value })} />
+            : <label key={key}>{label}<input className={field} maxLength={4000} value={fighter[key]} onChange={event => update({ [key]: event.target.value })} /></label>)}
           <ClassicChoice label="Estilo" value={fighter.style} options={availableStyles.map(name => ({ value: name, label: localText(name) }))}
             onChange={style => { if (style !== fighter.style) update({ style, formerStyle: '' }); }}
             help={name => help(sfStyle(name))} />

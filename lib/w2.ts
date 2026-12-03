@@ -79,23 +79,19 @@ export function garouRules(edition: GarouEdition) {
     : { ...w2Catalog, tribes, groups: traitGroups, backgrounds, deformities, restricted: lupineRestricted,
         forms: formModifiers, riteBackground: 'Rituais', riteSkill: 'Ritos' };
 }
-const revisedRestorations: Record<string, { url: string; restore: (text: string) => string }> = {
+const revisedRestorations: Record<string, { url: string; restore?: (text: string) => string }> = {
   'Ritmos Ósseos': {
     url: 'https://cityofhopemush.net/index.php/Minor_Rites#Bone_Rhythms',
-    restore: text => text,
   },
   'Hominídeo/Mestre do Fogo': {
     url: 'https://www.wyrmfoe.com/25/gift-master-of-fire/',
     restore: text => text.split('Sistema:')[0].trimEnd() + '\n\nSistema: Gaste um ponto de Gnose. Até o fim da cena, o Garou sofre dano por contusão em vez de dano agravado quando atingido pelo fogo.',
   },
-  Performance: {
-    url: 'https://cityofhopemush.net/index.php/Abilities#Performance',
-    restore: text => 'Esta Perícia cobre apresentações como canto, interpretação ou música. Ela mede tanto a técnica do personagem quanto sua capacidade de prender a atenção do público.\n\n' + text,
-  },
-  Furtividade: {
-    url: 'https://www.scribd.com/doc/48703883/Werewolf-the-Apocalypse-Revised-Edition',
-    restore: text => text.replace(/^faz uso de abrigos e sombras\./, 'Furtividade mede a capacidade de passar sem ser visto ou ouvido, aproveitando abrigos e sombras.'),
-  },
+  Performance: { url: 'https://es.scribd.com/document/24493923/Abilities-Skills' },
+  Furtividade: { url: 'https://es.scribd.com/document/24493923/Abilities-Skills' },
+  'Armas Brancas': { url: 'https://es.scribd.com/document/24493923/Abilities-Skills' },
+  Ritos: { url: 'https://whitewolf.fandom.com/wiki/Rite_(WTA)' },
+  'Experiência': { url: 'https://ru.scribd.com/document/258081242/Werewolf-the-Apocalypse-Storytellers-Handbook-1' },
 };
 
 export function w2Reference(id: string, edition: GarouEdition = 'w2'): ReferenceEntry | undefined {
@@ -104,7 +100,7 @@ export function w2Reference(id: string, edition: GarouEdition = 'w2'): Reference
   const entry = gift ?? ritualsByName.get(id) ?? (Object.hasOwn(references, id) ? references[id] : undefined);
   if (!entry) return;
   const restoration = edition === 'w3' && Object.hasOwn(revisedRestorations, id) ? revisedRestorations[id] : undefined;
-  const text = restoration?.restore(entry.text) ?? entry.text;
+  const text = restoration?.restore?.(entry.text) ?? entry.text;
   const linked = gift && /^Como (?:o |no |a |os? Nível )/i.test(gift.text)
     ? gifts.find(other => giftKey(other.name) === giftKey(gift.name) && !/^Como (?:o |no |a |os? Nível )/i.test(other.text)) : undefined;
   return {
