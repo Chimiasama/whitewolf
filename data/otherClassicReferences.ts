@@ -1,3 +1,7 @@
+import darkness1Excerpts from './darkness1BookExcerpts.json' with { type: 'json' };
+import darkness1ScannedExcerpts from './darkness1ScannedExcerpts.json' with { type: 'json' };
+import { darkness1Label } from './darkness1Labels';
+import { darkness1Merits } from './darkness1Merits';
 import { requiem1ReferenceNote } from './requiem1ReferenceNotes';
 import excerpts from './otherClassicBookExcerpts';
 import requiem1Pt from '../docs/traducoes/requiem-1.json' with { type: 'json' };
@@ -5,7 +9,7 @@ import requiem2Pt from '../docs/traducoes/requiem-2.json' with { type: 'json' };
 import { otherTitles, type OtherEdition } from '../lib/otherClassic';
 import type { ReferenceEntry } from '../components/ClassicReference';
 
-const files: Record<OtherEdition, string> = {
+const files: Record<Exclude<OtherEdition, 'darkness1'>, string> = {
   requiem1: 'Vampire the Requem 1ed', requiem2: 'Vampire the Requiem 2ed', changeling2: 'Changeling2edPTBR',
 };
 const translations = { requiem1: requiem1Pt, requiem2: requiem2Pt };
@@ -24,13 +28,19 @@ const requiemDefense: Record<'requiem1' | 'requiem2', Note> = {
   requiem2: ['A Defesa básica soma Esportes ao menor valor entre Destreza e Raciocínio. Disciplinas como Celeridade podem aumentá-la.', 'Base Defense adds Athletics to the lower of Dexterity and Wits. Disciplines such as Celerity can increase it.'],
 };
 
+// The PDF text layer omits page 101. Its Virtues were transcribed from the supplied image.
+const baseExcerpts: Record<string, { title: string; text: string; pages: string }> = {
+  ...darkness1Excerpts,
+  ...darkness1ScannedExcerpts,
+};
+
 function derivedNote(edition: OtherEdition, title: string, locale: 'pt' | 'en'): ReferenceEntry | undefined {
   const changeling: Record<string, Note> = {
     'Força de Vontade': ['Mede a determinação do changeling. O valor inicial depende da Aparência feérica escolhida.', 'Measures the changeling’s determination. Its starting value depends on the character’s Seeming.'],
     Vitalidade: ['Registra os ferimentos e a condição do personagem. O número padrão de níveis pode ser afetado pelo Kith, como no caso dos Trolls.', 'Tracks the character’s injuries and condition. A Kith such as Troll can change the default number of levels.'],
   };
   const notes = edition === 'changeling2' ? changeling : requiemDerived;
-  const text = title === 'Defesa' && edition !== 'changeling2' ? requiemDefense[edition] : Object.hasOwn(notes, title) ? notes[title] : undefined;
+  const text = title === 'Defesa' && edition !== 'changeling2' ? requiemDefense[edition === 'darkness1' ? 'requiem1' : edition] : Object.hasOwn(notes, title) ? notes[title] : undefined;
   if (!text) return;
   const book = edition === 'requiem1' ? 'World of Darkness Rulebook (2004) e Vampiro: O Réquiem, 1ª edição' : otherTitles[edition];
   return { title, text: text[locale === 'pt' ? 0 : 1], language: locale === 'pt' || edition === 'changeling2' ? 'pt-BR' : 'en',
@@ -38,6 +48,36 @@ function derivedNote(edition: OtherEdition, title: string, locale: 'pt' | 'en'):
 }
 
 export function otherReference(edition: OtherEdition, name: string, locale: 'pt' | 'en' = 'pt'): ReferenceEntry | undefined {
+  const baseMerit = (edition === 'darkness1' || edition === 'requiem1') && Object.hasOwn(darkness1Merits, name) && darkness1Merits[name];
+  const requiemOverrides = ['Lacaios', 'Moralidade', 'Experiência'];
+  if (locale === 'pt' && (edition === 'darkness1' || (edition === 'requiem1' && !(baseMerit && baseMerit.mortal) && !requiemOverrides.includes(name))) &&
+      Object.hasOwn(baseExcerpts, name)) {
+    const excerpt = baseExcerpts[name];
+    if (name === 'Força de Vontade') {
+      const effort = darkness1Excerpts['Esforço heróico'];
+      return { title: excerpt.title, text: `${excerpt.text}\n\n${effort.title}\n\n${effort.text}`, language: 'pt-BR',
+        source: `O Mundo das Trevas · pp. ${excerpt.pages} e ${effort.pages}` };
+    }
+    return { title: excerpt.title, text: excerpt.text, language: 'pt-BR', source: `O Mundo das Trevas · p. ${excerpt.pages}` };
+  }
+  if (edition === 'darkness1') {
+    const entry = derivedNote(edition, name, locale) ?? requiem1ReferenceNote(name, locale);
+    if (entry && !['Humanidade', 'Vitae', 'Reserva de Vitae'].includes(name)) return locale === 'pt' ? { ...entry, title: darkness1Label(name) } : entry;
+    if (name === 'Especialidades') return {
+      title: name, text: locale === 'pt' ? 'Escolha três Especialidades para Habilidades que o personagem possui. É possível concentrar todas na mesma Habilidade, desde que sejam distintas.' : 'Choose three distinct Specialties for Skills the character has, all in the same Skill if desired.',
+      language: locale === 'pt' ? 'pt-BR' : 'en', source: 'World of Darkness Rulebook (2004) · p. 34',
+    };
+    if (name === 'Moralidade') return { title: name, text: locale === 'pt' ? 'Humanos começam com Moralidade 7.' : 'Mortals begin with Morality 7.', source: 'World of Darkness Rulebook (2004) · p. 34' };
+    if (name === 'Experiência') return { title: name, text: locale === 'pt' ? 'Atributo: nova graduação × 5. Habilidade: nova graduação × 3. Especialidade: 3. Mérito: nova graduação × 2. Moralidade: nova graduação × 3.' : 'Attribute: new rating × 5. Skill: new rating × 3. Specialty: 3. Merit: new rating × 2. Morality: new rating × 3.', source: 'World of Darkness Rulebook (2004) · criação de personagem' };
+  }
+  if (edition === 'darkness1' || (baseMerit && !baseMerit.mortal && !Object.hasOwn(requiem1Pt, name) && !requiem1ReferenceNote(name, locale))) {
+    if (!baseMerit) return;
+    const requirements = baseMerit.requires?.map(group => group.map(([trait, level]) => `${trait} ${level}`).join(' + ')).join(locale === 'pt' ? ' ou ' : ' or ');
+    const text = `${locale === 'pt' ? 'Graduações disponíveis' : 'Available ratings'} · ${baseMerit.dots.join(', ')}.`
+      + (baseMerit.mortal ? (locale === 'pt' ? ' Exclusivo de mortais.' : ' Mortals only.') : '')
+      + (requirements ? ` ${locale === 'pt' ? 'Pré-requisitos' : 'Prerequisites'} · ${requirements}.` : '');
+    return { title: name, text, language: locale === 'pt' ? 'pt-BR' : 'en', source: 'World of Darkness Rulebook (2004) · pp. 108–117' };
+  }
   const translated = locale === 'pt' && edition !== 'changeling2';
   const source: (typeof excerpts)[string] = translated ? translations[edition] : excerpts[edition];
   if (!Object.hasOwn(source, name)) {

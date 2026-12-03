@@ -1,3 +1,4 @@
+import { FifthEditionReference } from './components/FifthEditionReference';
 import { orientLibrary, orientSaveKey, parseOrient } from './lib/orient';
 import { isOtherEdition, otherLibrary, otherSaveKey, otherTitles, parseOtherCharacter, type OtherEdition } from './lib/otherClassic';
 import { SF20Creation } from './components/SF20Creation';
@@ -17,7 +18,6 @@ import {HelpLabel} from './components/HelpLabel';
 import {DisciplineReference} from './components/DisciplineReference';
 import {HuntingReference} from './components/HuntingReference';
 import {generateStoryIdea} from './data/storyIdeas';
-import {TRAIT_HELP} from './data/traitHelp';
 import {withNpcTemplate} from './lib/npcTemplates';
 import {BloodRitualPicker} from './components/BloodRitualPicker';
 import {useTheme,ThemeControl,MoonGlyph} from './lib/theme';
@@ -328,7 +328,7 @@ const PointAllocator: React.FC<PointAllocatorProps> = ({
                                 const nValue = oValues[sItem] || nBaseValue;
                                 return (
                                 <div key={sItem} className="relative group">
-                                    <HelpLabel block title={oItemNames[sItem]||sItem} content={TRAIT_HELP[sItem]}><button
+                                    <HelpLabel block title={oItemNames[sItem]||sItem} content={<FifthEditionReference id={sItem}/>}><button
                                         onClick={() => fnHandleItemInteraction(sItem)}
                                         className={`
                                             w-full flex justify-between items-center p-2 rounded-md border transition-all duration-200
@@ -366,7 +366,7 @@ const PointAllocator: React.FC<PointAllocatorProps> = ({
                                     {sActiveItem === sItem && (
                                         <InfoModal title={sTranslationPrefix ? oItemNames[sItem] : sItem} onClose={() => fnSetActiveItem(null)}>
                                             <div className="space-y-6">
-                                                {TRAIT_HELP[sItem]&&<p>{TRAIT_HELP[sItem]}</p>}
+                                                <details><summary>Consultar descrição</summary><FifthEditionReference id={sItem}/></details>
                                                 <div className="flex justify-center gap-3 flex-wrap">
                                                     {DOTS_ARRAY_6.map((nVal) => {
                                                         const nCount = oPoolUsage.available[nVal] || 0;
@@ -1415,7 +1415,7 @@ const App: React.FC = () => {
     let v3Characters: typeof v20Characters = [];
     let v2Characters: typeof v20Characters = [];
     let v1Characters: typeof v20Characters = [];
-    const otherCharacters: Record<OtherEdition, typeof v20Characters> = { requiem1: [], requiem2: [], changeling2: [] };
+    const otherCharacters: Record<OtherEdition, typeof v20Characters> = { darkness1: [], requiem1: [], requiem2: [], changeling2: [] };
     if (view === 'home' && !v20Session) {
         try { v20Characters = listV20Characters(localStorage); v2Characters = listV20Characters(localStorage, 'v2');
             orientCharacters = orientLibrary(localStorage);

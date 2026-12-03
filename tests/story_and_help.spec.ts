@@ -51,12 +51,12 @@ test('segurar atributo abre consulta sem escolher pontos; movimento cancela o ge
  await page.setViewportSize({width:390,height:844});await start(page);await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();
  const target=page.locator('[data-help-label="Força"]').first();await target.scrollIntoViewIfNeeded();const box=await target.boundingBox();const before=(await draft(page)).attributes;
  await page.mouse.move(box.x+10,box.y+10);await page.mouse.down();await page.waitForTimeout(650);await page.mouse.up();
- const dialog=page.getByRole('dialog',{name:'Força',exact:true});await expect(dialog).toContainText('potência muscular');await expect(dialog.getByRole('button',{name:/^[0-5]/})).toHaveCount(0);expect((await draft(page)).attributes).toEqual(before);
+ const dialog=page.getByRole('dialog',{name:'Força',exact:true});await expect(dialog).toContainText('250 kg');await expect(dialog.getByRole('button',{name:/^[0-5]/})).toHaveCount(0);expect((await draft(page)).attributes).toEqual(before);
  await page.keyboard.press('Escape');
  const b=await target.boundingBox();await page.mouse.move(b.x+10,b.y+10);await page.mouse.down();await page.mouse.move(b.x+30,b.y+30);await page.waitForTimeout(650);await page.mouse.move(2,2);await page.mouse.up();await expect(page.getByRole('dialog',{name:'Força',exact:true})).toHaveCount(0);
  expect((await draft(page)).attributes).toEqual(before);
  await target.dispatchEvent('contextmenu');await target.locator('button').dispatchEvent('click');
- await expect(page.getByRole('dialog',{name:'Força',exact:true})).toContainText('potência muscular');
+ await expect(page.getByRole('dialog',{name:'Força',exact:true})).toContainText('250 kg');
  await expect(page.getByRole('dialog')).toHaveCount(1);expect((await draft(page)).attributes).toEqual(before);
 });
 test('todos os predadores têm consulta de caçada com fontes e distinção comunitária',async({page})=>{

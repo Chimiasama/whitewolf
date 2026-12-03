@@ -37,7 +37,7 @@ test('Réquiem 1 tem consultas individuais de características, Virtudes, Vício
     expect(otherReference('requiem1', name, 'en')?.language, name).toBe('en');
   }
   expect(otherReference('requiem1', 'Localização do refúgio')?.text).toContain('testes de caça');
-  expect(otherReference('requiem1', 'Defesa')?.text).not.toContain('Esportes');
+  expect(otherReference('requiem1', 'Defesa')?.text).toContain('idêntica a sua Destreza ou a seu Raciocínio, o que for menor');
   expect(otherReference('requiem2', 'Defesa')?.text).toContain('Esportes');
 });
 
@@ -207,4 +207,36 @@ test('a biblioteca V5 exibe ingredientes, sistema e fonte no verbete', async ({ 
   await expect(detail).toContainText('Um cálice de prata');
   await expect(detail).toContainText('Laços de Sangue');
   await expect(detail.getByRole('link', { name: 'Vampire: The Masquerade, 5th Edition' })).toHaveAttribute('href', /Vapire5edenglish#L18469$/);
+});
+
+test('consultas da quinta edição usam passagens por jogo e as maldições têm verbetes bilíngues', async () => {
+  const { Attribute, Skill, GameType } = await import('../types');
+  const { ALTERNATIVE_BANES } = await import('../data/alternativeBanes');
+  const { fifthEditionTrait, fifthEditionBane } = await import('../data/fifthEditionReferences');
+  for (const id of [...Object.values(Attribute), ...Object.values(Skill)]) {
+    for (const game of [GameType.Vampire, GameType.Werewolf]) {
+      const pt = fifthEditionTrait(id, game, 'pt');
+      const en = fifthEditionTrait(id, game, 'en');
+      expect(pt?.text.length, id).toBeGreaterThan(150);
+      expect(pt?.text, id).not.toBe(en?.text);
+      expect(pt?.url, id).toMatch(/#L\d+$/);
+    }
+  }
+  for (const bane of ALTERNATIVE_BANES) {
+    expect(fifthEditionBane(bane.clan, 'pt')?.text.length, bane.clan).toBeGreaterThan(bane.summary.length);
+    expect(fifthEditionBane(bane.clan, 'en')?.text.length, bane.clan).toBeGreaterThan(300);
+  }
+});
+
+test('as consultas PT-BR conservam os limites corrigidos e o efeito crítico do ritual', async () => {
+  const { v1Reference } = await import('../data/v1');
+  const { v5RitualReference } = await import('../data/v5RitualReference');
+  for (const clan of ['Brujah', 'Gangrel', 'Malkaviano', 'Ventrue']) {
+    const range = (entry: ReturnType<typeof v1Reference>) => entry.source.match(/\d+–\d+$/)?.[0];
+    expect(range(v1Reference(clan, 'pt')), clan).toBe(range(v1Reference(clan, 'en')));
+  }
+  expect(v1Reference('Gangrel', 'pt').text).not.toContain('da loucura vem');
+  expect(v1Reference('Malkaviano', 'pt').text).toContain('da loucura vem');
+  expect(orientReference('Artefato Mágico')?.text).toContain('um total de cinco níveis');
+  expect(v5RitualReference('v5-pg-douse-the-fear', 'pt')?.text).toContain('dispensado de fazer testes de frenesi de terror');
 });

@@ -27,6 +27,7 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
     { classic: 'requiem2', name: otherTitles.requiem2 },
     { classic: 'requiem1', name: otherTitles.requiem1 },
   ] },
+  { title: 'Crônicas das Trevas', art: 'vampire', choices: [{ classic: 'darkness1', name: otherTitles.darkness1, subtitle: 'Personagem humano' }] },
   { title: 'Lobisomem', art: 'werewolf', choices: [fifthEdition[1]] },
   { title: 'Mago', art: 'mage', choices: [{ classic: 'm20', name: 'Mago: A Ascensão — M20', subtitle: 'Edição de 20º Aniversário' }] },
   { title: 'Changeling', art: 'changeling', choices: [{ classic: 'changeling2', name: otherTitles.changeling2 }] },

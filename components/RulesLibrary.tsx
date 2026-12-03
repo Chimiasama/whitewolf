@@ -1,6 +1,6 @@
+import { FifthEditionReference } from './FifthEditionReference';
 import {PredatorBenefits} from './PredatorBenefits';
 import {AdvantageReference} from './AdvantageReference';
-import {cleanBookText} from '../lib/bookReferences';
 import React,{useState} from 'react';
 import {Character,GameType,Attribute,Skill} from '../types';
 import {fnGetDisciplineDetails,fnGetPredatorTypes,fnGetAdvantagesAndFlaws} from '../constants';
@@ -8,7 +8,6 @@ import {BLOOD_RITUALS} from '../data/bloodRituals';
 import {OBLIVION_CEREMONIES} from '../data/oblivionCeremonies';
 import {W5_GIFTS,W5_RITES,w5GiftIdentity} from '../data/w5';
 import {ALTERNATIVE_BANES} from '../data/alternativeBanes';
-import {TRAIT_HELP} from '../data/traitHelp';
 import {useI18n} from '../lib/i18n';
 import {InfoModal} from './InfoModal';
 import {HelpLabel} from './HelpLabel';
@@ -24,7 +23,7 @@ export function RulesLibrary({character:c}:{character:Character}){
  const categories=[['attributes','Atributos'],['skills','Habilidades'],...(wolf?[['gifts','Dons'],['rites','Ritos']]:[['disciplines','Disciplinas e fórmulas'],['rituals','Rituais de Sangue'],['ceremonies','Cerimônias'],['predators','Caçada e predadores'],['banes','Maldições de clã']]),['benefits','Méritos e Defeitos']];
  let entries:{id:string;name:string;search?:string;content:React.ReactNode}[]=[];
  if(open){
- if(category==='attributes'||category==='skills')entries=Object.values(category==='attributes'?Attribute:Skill).map(id=>({id,name:t(category+'.list.'+id),content:<p>{TRAIT_HELP[id]}</p>}));
+ if(category==='attributes'||category==='skills')entries=Object.values(category==='attributes'?Attribute:Skill).map(id=>({id,name:t(category+'.list.'+id),content:<FifthEditionReference id={id}/>}));
  else if(category==='disciplines')entries=Object.entries(fnGetDisciplineDetails(t)).map(([id,d])=>({id,name:d.name,search:d.description,content:<DisciplineReference discipline={d}/>}));
  else if(category==='rituals')entries=BLOOD_RITUALS.map(r=>({id:r.id,name:r.name+' · nível '+r.level,search:r.english,content:<RitualReference ritual={r}/>}));
  else if(category==='ceremonies')entries=OBLIVION_CEREMONIES.map(r=>({id:r.id,name:r.name+' · nível '+r.level,search:r.english,content:<RitualReference ritual={r} ceremony/>}));
@@ -32,7 +31,7 @@ export function RulesLibrary({character:c}:{character:Character}){
  else if(category==='gifts'){const ids=new Set<string>();entries=W5_GIFTS.filter(g=>{const key=w5GiftIdentity(g.id);if(ids.has(key))return false;ids.add(key);return true;}).map(g=>({id:g.id,name:g.name,search:g.english,content:<><W5GiftReference id={g.id}/><h3 className="font-bold">Acessos</h3><ul>{W5_GIFTS.filter(x=>w5GiftIdentity(x.id)===w5GiftIdentity(g.id)).map(x=><li key={x.id}>{x.origin==='native'?'Nativo':x.owner} · Renome total {x.totalRenown}</li>)}</ul></>}));}
  else if(category==='rites')entries=[...W5_RITES,...socialRiteNames.map(r=>({id:r.id,name:r[locale]}))]
    .map(r=>({id:r.id,name:r.name,content:<W5RiteReference id={r.id}/>}));
- else if(category==='banes')entries=ALTERNATIVE_BANES.map(b=>({id:b.clan,name:b.name+' · '+(fnGetClanName(b.clan)),search:b.english,content:<><p>{b.summary}</p><p>{cleanBookText(b.reference)}</p><p>A variante substitui a padrão quando adotada pela crônica. O Defeito Twice-Cursed (2 pontos, Players Guide p. 121) conserva a padrão e acrescenta a variante do mesmo clã.</p></>}));
+ else if(category==='banes')entries=ALTERNATIVE_BANES.map(b=>({id:b.clan,name:b.name+' · '+(fnGetClanName(b.clan)),search:b.english,content:<><FifthEditionReference id={b.clan} bane/><p>A variante substitui a padrão quando adotada pela crônica. O Defeito Duas Vezes Amaldiçoado (2 pontos, Guia do Jogador, p. 121) conserva a padrão e acrescenta a variante do mesmo clã.</p></>}));
  else entries=fnGetAdvantagesAndFlaws(t,c.gameType).map(a=>({id:a.id,name:a.name,content:<><AdvantageReference item={a} game={c.gameType}/><p>{a.type==='flaw'?'Defeito':'Vantagem'} · {(a.levels||[a.cost]).join(' / ')} pontos.</p></>}));
  }
  function fnGetClanName(id:string){const label=t('clans.'+id+'.name');return label.startsWith('clans.')?id:label;}

@@ -149,7 +149,7 @@
   },
   "philodox-gaias-candor": {
     "description": "O usuário do Dom se aproxima do assunto e faz uma pergunta, sua voz infundida em ameaça e a promessa de punição rápida. Pelo cheiro do sujeito, o usuário pode dizer se o sujeito acredita em sua própria resposta ou não. (Note que a vítima ainda pode recusar-se a responder.) Um espírito da verdade concede este dom.",
-    "system": "Nenhum teste é necessário para um humano que desconhece o Garou ou seus poderes. Outra criatura sobrenatural ou humana com experiência anterior do Garou pode tentar resistir ao efeito, caso em que o jogador do usuário deve ganhar um teste Carisma + Glória contra Autocontrole + Subterfuge."
+    "system": "Nenhum teste é necessário para um humano que desconhece o Garou ou seus poderes. Outra criatura sobrenatural ou humana com experiência anterior do Garou pode tentar resistir ao efeito, caso em que o jogador do usuário deve ganhar um teste Carisma + Glória contra Autocontrole + Subterfúgio."
   },
   "philodox-porcupines-reprisal": {
     "description": "Danos sofridos em combate próximo pelos Garou refazem o seu agressor, administrando justiça instantânea. Um ouriço-espírito concede este Dom.",
@@ -353,7 +353,7 @@
   },
   "galestalkers-lacerating-wind": {
     "description": "O lobisomem chama um vento amargamente frio e dirige-o aos seus inimigos. O vento arrepia suas vítimas até o osso, tornando-as lentas e lentas, e aqueles apanhados inconscientes podem encontrar-se jogados no chão ou fora de bordas. Um avatar do vento norte concede este Dom.",
-    "system": "Os Garou podem atingir um grupo de inimigos a poucos metros um do outro, a uma distância de 20 metros. Quem não resistir ao teste de Dom sofre uma penalidade de dois-dice para piscinas de ataque físico. O vento também pode ser usado para desequilibrar um alvo, mas apenas contra alguém despreparado para a rajada e contra um único alvo. Neste caso, o oponente é jogado no chão (ou fora do que quer que eles estavam em pé) se eles não conseguem resistir com Destreza + Esportes, em vez de sofrer a penalidade dos dados de refrigeração."
+    "system": "Os Garou podem atingir um grupo de inimigos a poucos metros um do outro, a uma distância de 20 metros. Quem não resistir ao teste de Dom sofre uma penalidade de dois dados para paradas de ataque físico. O vento também pode ser usado para desequilibrar um alvo, mas apenas contra alguém despreparado para a rajada e contra um único alvo. Neste caso, o oponente é jogado no chão (ou fora do que quer que eles estavam em pé) se eles não conseguem resistir com Destreza + Esportes, em vez de sofrer a penalidade dos dados de refrigeração."
   },
   "galestalkers-chill-cloak": {
     "description": "O lobisomem é capaz de mascarar seu calor corporal e outras emissões, tornando-os difíceis de detectar, se não totalmente invisíveis, para a vigilância moderna. Um espírito jacaré, ou outro espírito predador de sangue frio, concede este Dom.",
@@ -365,7 +365,7 @@
   },
   "galestalkers-claws-of-frozen-death": {
     "description": "As garras do lobisomem tornam-se revestidas de geada, o que provoca um frio mortal nos ossos de qualquer um que o usuário machuque. Embora afetada, a vítima torna-se lenta, tornando mais ataques mais fáceis de pousar. Um espírito de gelo ou inverno concede este Dom.",
-    "system": "este Dom é gratuito e instantâneo enquanto o usuário está na forma crinos. A primeira vez que um alvo sustenta danos das garras do Garou enquanto este Dom está ativo, o jogador faz um teste Raciocínio + Honra contra o Vigor + Sobrevivência do alvo. Em caso de vitória, o alvo fica frio, recebendo uma penalidade de dois-dice para defender ou esquivar-se de futuros ataques físicos."
+    "system": "este Dom é gratuito e instantâneo enquanto o usuário está na forma crinos. A primeira vez que um alvo sustenta danos das garras do Garou enquanto este Dom está ativo, o jogador faz um teste Raciocínio + Honra contra o Vigor + Sobrevivência do alvo. Em caso de vitória, o alvo fica frio, recebendo uma penalidade de dois dados para defender ou esquivar-se de futuros ataques físicos."
   },
   "ghostcouncil-augur": {
     "description": "Ao olhar para uma superfície reflexiva, o Garou é capaz de visualizar outra área remotamente, desde que uma superfície reflexiva também esteja presente nesse local. Um espírito-água ou um espírito associado com o conhecimento concede este dom.",
@@ -401,7 +401,7 @@
   },
   "andarilhosdoasfalto-doppelganger": {
     "description": "O Garou pode assumir, ou pelo menos aproximar-se, a semelhança de qualquer outro humanóide ou lobo específico. O Dom não permite a cópia de maneiras, no entanto, e poucos humanos-nascidos Garou dominar a arte de mudar o seu cheiro para o grau de que eles podem enganar lobos reais ou lobo-nascido, tornando este um dom perigoso para empregar entre os lobisomens companheiros. Uma sombra ou espírito de pássaro-bomba concede este dom.",
-    "system": "O usuário do Dom deve saber o assunto sendo copiado pela face. O jogador do usuário faz um teste de Manipulação + Sabedoria na Dificuldade 3. Cada sucesso na margem fornece um bônus adicional de dados para as tentativas subsequentes de passar como o assunto copiado (geralmente envolvendo Performance ou Subterfuge), como a aparência do próprio usuário muda para coincidir com a do indivíduo representado. A critério do Narrador, este bónus é reduzido para metade se o sujeito copiado for um lobo ou nascido no lobo e outros nascidos no lobo estiverem presentes. este Dom pode ser usado em qualquer forma."
+    "system": "O usuário do Dom deve saber o assunto sendo copiado pela face. O jogador do usuário faz um teste de Manipulação + Sabedoria na Dificuldade 3. Cada sucesso na margem fornece um bônus adicional de dados para as tentativas subsequentes de passar como o assunto copiado (geralmente envolvendo Performance ou Subterfúgio), como a aparência do próprio usuário muda para coincidir com a do indivíduo representado. A critério do Narrador, este bónus é reduzido para metade se o sujeito copiado for um lobo ou nascido no lobo e outros nascidos no lobo estiverem presentes. este Dom pode ser usado em qualquer forma."
   },
   "andarilhosdoasfalto-recover-memory": {
     "description": "Ao convocar o resíduo espiritual de um livro danificado ou destruído ou outro objeto de armazenamento de informações, o Garou é capaz de perceber algumas das informações perdidas. Usuários habilidosos deste Dom são até mesmo capazes de ler informações de mídia digital avançada, embora fazer sentido dele é outra questão. Um espírito de dados concede este Dom.",
@@ -441,7 +441,7 @@
   },
   "redtalons-quicksand": {
     "description": "O lobisomem é capaz de transformar o chão em um lamaçal pegajoso que pega inimigos e impede sua fuga ou tomar ação evasiva. Uma terra elementar concede este Dom.",
-    "system": "O usuário do Dom visa uma área no chão, cerca de cinco metros de diâmetro, dentro da linha de visão e dez metros. O jogador do usuário faz um teste Dom em uma dificuldade de 2. (aumente dificuldade por 1 para cada dez metros de distância adicional.) Todos dentro da área sofrem uma penalidade de 2-dice para suas piscinas de defesa física e não pode mover-se mais rápido do que ritmo lento enquanto dentro do alcance do Dom, como o chão se transforma em um brejo de sucção. Note que o Dom só pode ser usado em solo natural e não tem efeito dentro de casa ou em superfícies pavimentadas."
+    "system": "O usuário do Dom visa uma área no chão, cerca de cinco metros de diâmetro, dentro da linha de visão e dez metros. O jogador do usuário faz um teste Dom em uma dificuldade de 2. (aumente dificuldade por 1 para cada dez metros de distância adicional.) Todos dentro da área sofrem uma penalidade de dois dados para suas paradas de defesa física e não pode mover-se mais rápido do que ritmo lento enquanto dentro do alcance do Dom, como o chão se transforma em um brejo de sucção. Note que o Dom só pode ser usado em solo natural e não tem efeito dentro de casa ou em superfícies pavimentadas."
   },
   "redtalons-shield-of-the-wyld": {
     "description": "O Garou é capaz de se envolver nas energias em constante mudança do Wyld, fazendo com que eles interfiram com as armas e outros instrumentos do Weaver. O lobisomem ganha imunidade limitada à maioria dos tipos de armas mundanas. Uma Serpentina concede este Dom.",
@@ -449,7 +449,7 @@
   },
   "shadowlords-fatal-flaw": {
     "description": "O Garou observa seu alvo atentamente, e com o espírito espionador percebe uma fraqueza em sua presa. Isto pode ser uma falha sobrenatural, como a vulnerabilidade dos lobisomens à prata ou, sem isso, um ponto fraco comprometendo a defesa do inimigo. Um cupins-espírito concede este dom.",
-    "system": "O Garou usando este Dom deve gastar um turno completo (ou equivalente) estudando seu alvo, durante o qual eles não podem fazer mais nada. Após o sucesso do jogador Inteligência + Glória teste contra a Autocontrole + Subterfuge do alvo, o usuário aprende de uma maneira de lidar com danos físicos agravados ao assunto que eles ainda não conheciam. (Não conte fontes únicas de danos, tais como armas nomeadas e similares.) Se eles já sabem de todo o anátema do alvo, eles ganham um bônus de uma só vez para ataques como eles discernir uma fraqueza menor, como “uma tendência para levar com a esquerda.” este Dom pode ser usado em qualquer forma."
+    "system": "O Garou usando este Dom deve gastar um turno completo (ou equivalente) estudando seu alvo, durante o qual eles não podem fazer mais nada. Após o sucesso do jogador Inteligência + Glória teste contra a Autocontrole + Subterfúgio do alvo, o usuário aprende de uma maneira de lidar com danos físicos agravados ao assunto que eles ainda não conheciam. (Não conte fontes únicas de danos, tais como armas nomeadas e similares.) Se eles já sabem de todo o anátema do alvo, eles ganham um bônus de uma só vez para ataques como eles discernir uma fraqueza menor, como “uma tendência para levar com a esquerda.” este Dom pode ser usado em qualquer forma."
   },
   "shadowlords-icy-chill-of-despair": {
     "description": "O Garou parece ficar maior e mais imponente, tornando-se uma versão terrível e sombria de si mesmo, e todos ao redor do lobisomem têm seus corações entorpecidos pela desesperança. Um Stormcrow concede este Dom.",

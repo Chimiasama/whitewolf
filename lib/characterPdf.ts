@@ -1,5 +1,10 @@
+import { darkness1Label } from '../data/darkness1Labels';
+import { w5GiftReference } from '../data/w5GiftReference';
+import { w5RiteReference } from '../data/w5RiteReference';
+import { v5RitualReference } from '../data/v5RitualReference';
+import { fifthEditionBane } from '../data/fifthEditionReferences';
 import { orientAttributes, orientBackgrounds, orientBalance, orientCatalog, orientPowers, orientRating, orientSkills, orientTitle, type OrientCharacter, type OrientGroup } from './orient';
-import { allocationLabels, attributeGroups, changelingBackgrounds, derived, isChangeling, otherTitles, rating, realms, skillGroups, type Allocation, type OtherCharacter } from './otherClassic';
+import { allocationLabels, attributeGroups, changelingBackgrounds, derived, isChangeling, usesDarkness1, otherTitles, rating, realms, skillGroups, type Allocation, type OtherCharacter } from './otherClassic';
 import { sfPortuguese } from '../data/sf20Portuguese';
 import thinTexts from "../data/thinBloodReferences.json";
 import {advantageReferenceText} from '../data/advantageReferences';
@@ -151,7 +156,7 @@ function pdfTraits(doc: jsPDF, y: number, groups: Record<string, readonly string
  })));
 }
 
-export async function buildCharacterPdf(c:Character,t:Translate){
+export async function buildCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt'){
  const doc=new jsPDF({unit:'mm',format:'a4',compress:true});
  doc.addFileToVFS('DejaVuSans.ttf',await font());doc.addFont('DejaVuSans.ttf','Reference','normal');doc.setFont('Reference');
  doc.setProperties({title:`Ficha - ${c.name||'Personagem'}`,subject:'Ficha de personagem e referências',creator:'Whitewolf'});
@@ -210,21 +215,21 @@ export async function buildCharacterPdf(c:Character,t:Translate){
  if(c.caernRecord){heading('Registro do caern');fields(c.caernRecord);}
  if(c.sessionZero&&Object.values(c.sessionZero).some(Boolean)){heading('Acordos da mesa');fields(c.sessionZero);}
  newPage();heading(wolf?'Dons, Ritos e referências':'Disciplinas, poderes e referências');
- if(wolf){for(const gift of c.gifts||[]){const detail=W5_GIFTS.find(g=>g.id===gift.id);heading(detail?.name||gift.id);if(detail){line(detail.summary);line(detail.reference,8);sources(detail.name);}}}
+ if(wolf){for(const gift of c.gifts||[]){const detail=W5_GIFTS.find(g=>g.id===gift.id);heading(detail?.name||gift.id);const entry=w5GiftReference(gift.id,locale);if(entry){line(entry.description);for(const [label,value] of entry.fields)field(label,value);field(locale==='pt'?'Sistema':'System',entry.system);}if(detail)sources(detail.name);}}
  else for(const [key,dots] of Object.entries(c.disciplines).filter(([,n])=>n>0)){
   const detail=disciplines[key];heading(`${detail?.name||key} - nível ${dots}`);if(detail?.description)line(detail.description);
   const ids=c.disciplinePowers[key]||[];
   if(!ids.length)line('Nenhum poder selecionado nesta Disciplina.');
   for(const id of ids){const power=detail?.powers.find(p=>p.id===id);heading(power?`${power.name} - nível ${power.level}`:id);if(power){line(power.description);field('Sistema',power.system);field('Custo',power.cost);sources(power.name,`power:${key}:${id}`);}}
  }
- for(const [title,items] of [['Ritos / rituais',c.rituals],['Talismãs',c.talismans]] as const)if(items.length){heading(title);for(const item of items){heading(item.name);line(item.description);sources(item.name);}}
+ for(const [title,items] of [['Ritos / rituais',c.rituals],['Talismãs',c.talismans]] as const)if(items.length){heading(title);for(const item of items){heading(item.name);const entry=wolf?w5RiteReference(item.id,locale):v5RitualReference(item.id,locale);line(entry?.text??item.description);sources(item.name);}}
  if(c.predatorType){const predator=fnGetPredatorTypes(t).find(p=>p.id===c.predatorType);if(predator){heading(`Tipo de predador - ${predator.name}`);line(predator.description);sources(predator.name,`predator:${predator.id}`);}}
  for(const title of ['Vantagens','Defeitos'] as const){const items=title==='Vantagens'?c.advantages:c.flaws;if(items.length){heading(`${title} - descrição`);for(const item of items){heading(`${item.name} - ${item.cost} pontos`);line(advantageReferenceText(item,c.gameType));sources(item.name,`${wolf?"wolfadvantage":"advantage"}:${item.id}`);}}}
  if(c.clan==='thinblood')for(const [key,names,prefix] of [['thinMerits',THIN_MERITS,'thinmerit'],['thinFlaws',THIN_FLAWS,'thinflaw']] as const)for(const id of c[key]||[]){heading(names[id]||id);line(thinTexts[key][id]||'');line('Sem custo no orçamento comum; cada Defeito compensa uma Qualidade.');sources(names[id]||id,`${prefix}:${id}`);}
  const loresheets=fnGetLoresheets(t);
  for(const selected of c.loresheets){const sheet=loresheets.find(s=>s.id===selected.id);const level=sheet?.levels.find(l=>l.level===selected.level);heading(`${sheet?.name||selected.id} - ${selected.level} ${selected.level===1?"ponto":"pontos"}`);if(level){line(level.name);if(sheet)line(sheet.description);line(level.description);field('Sistema',level.system);}if(sheet)sources(sheet.name,`loresheet:${sheet.id}`);}
  if(c.npcTemplate){heading('Capacidades do NPC');field('Paradas excepcionais',c.npcTemplate.exceptional);field('Poderes e capacidades',c.npcTemplate.abilities);}
- if(c.clan){heading(`Clã - ${clans[c.clan]?.name||c.clan}`);const alternate=hasAlternativeBane(c)?alternativeBane(c):null;field('Maldição',c.baneVariant==='alternative'&&alternate?`${alternate.name}: ${alternate.summary}`:clans[c.clan]?.bane);if(alternate&&c.flaws.some(f=>['twicecursed','twice-cursed'].includes(f.id)))field('Maldição adicional',`${alternate.name}: ${alternate.summary}`);field('Compulsão',clans[c.clan]?.compulsion);}
+ if(c.clan){heading(`Clã - ${clans[c.clan]?.name||c.clan}`);const alternate=hasAlternativeBane(c)?alternativeBane(c):null;field('Maldição',c.baneVariant==='alternative'&&alternate?`${alternate.name}: ${fifthEditionBane(alternate.clan, locale)?.text ?? alternate.summary}`:clans[c.clan]?.bane);if(alternate&&c.flaws.some(f=>['twicecursed','twice-cursed'].includes(f.id)))field('Maldição adicional',`${alternate.name}: ${fifthEditionBane(alternate.clan, locale)?.text ?? alternate.summary}`);field('Compulsão',clans[c.clan]?.compulsion);}
  if(c.resourceChoices&&Object.keys(c.resourceChoices).length){heading('Detalhes dos recursos');for(const [key,value] of Object.entries(c.resourceChoices))field([...c.advantages,...c.flaws].find(a=>a.id===key)?.name||key,value);}
  if(c.experience?.length){heading('Experiência');for(const entry of c.experience)line(`${entry.date} - ${entry.kind==='earned'?'Ganho':'Gasto'}: ${entry.amount} XP - ${entry.note}`);}
  const pages=sheetFooter(doc,c.name,color);
@@ -242,8 +247,8 @@ async function deliverPdf(blob: Blob, name: string, suffix: string) {
  return fileName;
 }
 
-export async function exportCharacterPdf(c:Character,t:Translate){
- const pdf=await buildCharacterPdf(c,t);
+export async function exportCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt'){
+ const pdf=await buildCharacterPdf(c,t,locale);
  const fileName=await deliverPdf(pdf.blob,c.name,'ficha');
  return {...pdf,fileName};
 }
@@ -438,6 +443,7 @@ export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt'
 
 export async function exportOtherClassicPdf(character: OtherCharacter) {
  const title = otherTitles[character.edition];
+ const label = (name: string) => usesDarkness1(character) && (character.edition === 'darkness1' || name !== 'Lacaios') ? darkness1Label(name) : name;
  const changeling = isChangeling(character);
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
  doc.addFileToVFS('DejaVuSans.ttf', await font());
@@ -459,8 +465,8 @@ export async function exportOtherClassicPdf(character: OtherCharacter) {
  y = pdfIdentity(doc, y, [
   ['Conceito', character.concept], [changeling ? 'Kith' : 'Clã', character.lineage],
   [changeling ? 'Corte' : 'Facção', character.faction], ['Aparência', character.seeming], ['Casa', character.house],
-  [changeling ? 'Legado Seelie' : character.edition === 'requiem1' ? 'Virtude' : 'Máscara', character.nature],
-  [changeling ? 'Legado Unseelie' : character.edition === 'requiem1' ? 'Vício' : 'Réquiem', character.demeanor],
+  [changeling ? 'Legado Seelie' : usesDarkness1(character) ? 'Virtude' : 'Máscara', character.nature],
+  [changeling ? 'Legado Unseelie' : usesDarkness1(character) ? 'Vício' : 'Réquiem', character.demeanor],
   ['Pedra de Toque', character.touchstone],
   ...character.extraTouchstones.slice(0, character.merits['Pedras de Toque adicionais'] ?? 0)
    .map((value, index) => [`Pedra de Toque · Humanidade ${5 - index}`, value] as const),
@@ -470,7 +476,7 @@ export async function exportOtherClassicPdf(character: OtherCharacter) {
   y = pdfTraits(doc, y, groups, name => {
    const dots = rating(character, key, name);
    const specialty = dots >= 4 ? character.changelingSpecialties[name] : '';
-   return key === 'attributes' || dots ? `${name}: ${dots}${specialty ? ` · ${specialty}` : ''}` : undefined;
+   return key === 'attributes' || dots ? `${label(name)}: ${dots}${specialty ? ` · ${specialty}` : ''}` : undefined;
   });
  }
  print('Valores da ficha', 13);
@@ -483,10 +489,11 @@ export async function exportOtherClassicPdf(character: OtherCharacter) {
   const rows = names.filter(name => rating(character, key, name) > 0).map(name => `${name}: ${rating(character, key, name)}`);
   if (rows.length) { print(groupTitle, 13); rows.forEach(row => print(row)); }
  }
- for (const [name, dots] of Object.entries(character.merits)) if (dots) print(`Mérito: ${name} (${dots})`);
+ for (const [name, dots] of Object.entries(character.merits)) if (dots) print(`Mérito: ${label(name)} (${dots})`);
+ for (const language of character.meritLanguages) print(`Idioma: ${language || 'a especificar'} (1)`);
  for (const item of character.customMerits) print(`Mérito: ${item.name} (${item.dots})`);
  for (const item of character.traits) print(`${item.kind === 'quality' ? 'Qualidade' : 'Defeito'}: ${item.name} (${item.dots})`);
- for (const item of character.specialties) if (item.name) print(`Especialidade: ${item.skill} · ${item.name}`);
+ for (const item of character.specialties) if (item.name) print(`Especialidade: ${label(item.skill)} · ${item.name}`);
  for (const item of character.aspirations) if (item) print(`Aspiração: ${item}`);
  if (character.ritual) print(`Ritual: ${character.ritual}`);
  if (character.notes) print(character.notes);

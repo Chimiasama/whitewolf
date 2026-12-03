@@ -65,14 +65,12 @@ const traits: Record<string, string> = {
   'Natureza P’o': 'A Natureza P’o é a personalidade do Demônio do personagem — o que os Kin-jin chamam de Besta.',
   Horóscopo: 'Você recebeu augúrios particularmente auspiciosos — ou agourentos. Principalmente no Quincunx, tais presságios são encarados com muita seriedade.',
   'Talismã de Jade': 'Você foi abençoado com um talismã que armazena Chi.',
-  'Artefato Mágico': 'Você possui um ou mais artefatos criados em alguma Era anterior. Esses artefatos místicos podem ser armas, joias ou outras relíquias místicas.',
   Nushi: 'Na maioria dos casos, esse Antecedente não se aplica diretamente ao personagem, mas ao wu como um todo. Os personagens recebem a homenagem de um espírito Yin ou Yang dos mundos espirituais.',
   Ritos: 'O Antecedente Ritos indica quantos níveis de ritos um personagem conhece no começo da crônica. Um personagem pode conhecer muitos ritos pequenos ou um rito grande.',
   Rituais: 'Você não pode realizar um rito de um nível maior do que seu nível no Conhecimento Rituais.',
   Acrobacia: 'Você é um acrobata treinado que conhece os truques da ginástica extravagante.\n\nCada ponto que você possui nessa Perícia permite que você ignore a perda de um Nível de Vitalidade por dano em quedas.',
   'Ofícios': 'Os Kuei-jin adoram a estética, e as criações do artesanato que sejam práticas e belas são muito estimadas por eles.',
   'Artes Marciais': 'Os personagens que tiveram treinamento em artes marciais podem usar essa Perícia para substituir o Talento Briga.\n\nDurante a criação do personagem, a Perícia Artes Marciais custa dois pontos de Perícia por ponto desejado. Se a Perícia for aumentada com pontos de bônus, cada ponto adicional comprado custa três pontos de bônus.',
-  Meditação: 'Um instrumento essencial para a busca Dármica, essa Perícia permite que você entre em transe, acalme-se e encontre a paz interior.',
   Atuação: 'A Perícia Atuação indica algum nível de domínio de uma forma particular de arte: música, drama, pintura, dança ou alguma outra coisa.',
   Predição: 'Você é excepcionalmente habilidoso nas práticas formais e informais de previsão do futuro e interpretação de augúrios.',
   Tortura: 'Os mandarins Cataios valorizam a verdade, e alguns Kuei-jin conhecem os tipos de maldades engenhosas e algumas crueldades suficientemente brutais para fazer um Tolo dizer a verdade.',
@@ -85,7 +83,23 @@ const traits: Record<string, string> = {
   Analfabeto: 'Você não sabe ler nem escrever. Não importa quantos pontos de Linguística possua, sua aptidão é apenas para falar em todas as línguas.',
   'Ancestrais Vingativos': 'Seus ancestrais não aprovam o que você se tornou e procuram toda e qualquer oportunidade para fazer com que você saiba disso.',
 };
+const restoredTraits: Record<string, { line: number; text: string }> = {
+  'Artefato Mágico': { line: 6535, text: `Você possui um ou mais artefatos criados em alguma Era anterior. Esses artefatos místicos podem ser armas, joias ou outras relíquias místicas. Os artefatos podem ter sido oferecidos por mentores ou mandarins, ou, o que é improvável, você pode simplesmente tê-los encontrado ou roubado. Quanto maior seu índice neste Antecedente, mais poderoso é o artefato, ou mais poderosos são os artefatos. Veja o Capítulo Oito para alguns exemplos.
+
+• Você possui um artefato de Nível Um.
+•• Você possui um artefato de Nível Dois ou dois artefatos de Nível Um.
+••• Você possui um ou mais artefatos com um total de três níveis.
+•••• Você possui um ou mais artefatos com um total de quatro níveis.
+••••• Você possui um ou mais artefatos com um total de cinco níveis.` },
+  Meditação: { line: 4864, text: `Às vezes, quem procura respostas senta-se e medita. Assumindo a posição de lótus, bane todos os pensamentos que o distraem (uma façanha em si) e leva suas percepções a perspectivas extraordinárias. Sabe-se de ascetas mortais que meditam até sua pele rachar e seus estômagos ficarem vazios. Os vampiros têm menos paciência e disciplina. Mesmo assim, um Kuei-jin treinado é capaz de meditar profundamente por noites ou mesmo semanas antes que a fome atravesse sua concentração. Nesse estado de transe, ele pode controlar diversos poderes da alma ou simplesmente chegar à beira da iluminação. Quanto mais longa a meditação, maior o potencial de percepção.` },
+};
+
 export function orientReference(title: string): ReferenceEntry | undefined {
+  if (Object.hasOwn(restoredTraits, title)) {
+    const entry = restoredTraits[title];
+    return { title, text: entry.text, language: 'pt-BR', source: 'Vampiros do Oriente · texto restaurado do OCR',
+      sourceUrl: `https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiros%20do%20Oriente%20PTBR#L${entry.line}` };
+  }
   const text = identity[title] ?? traits[title];
   const discipline = Object.hasOwn(orientDisciplines, title) ? orientDisciplines[title] : undefined;
   const restored = Object.hasOwn(orientRestoredDisciplines, title) ? orientRestoredDisciplines[title] : undefined;

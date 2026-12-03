@@ -57,20 +57,12 @@ const virtueNotes: Record<string, Note> = {
   Orgulho: ['Colocar o próprio status ou senso de superioridade acima de outras considerações.', 'Putting personal status or superiority above other considerations.'],
   Preguiça: ['Evitar esforço ou responsabilidade mesmo quando agir é importante.', 'Avoiding effort or responsibility even when action matters.'],
 };
-const havenNotes: Record<string, Note> = {
-  'Localização do refúgio': ['Cada ponto dá um dado adicional aos testes de caça do personagem que controla o refúgio e de quem ele deixa entrar. Refúgios sem pontos em Localização ficam em lugares isolados e não dão esse benefício.', 'Each dot gives one bonus die to hunting checks for the character who controls the haven and anyone permitted to use it. A haven with no Location dots is isolated and provides no benefit.'],
-  'Tamanho do refúgio': ['Um ponto equivale a 1–2 cômodos, dois a 3–4, três a 5–8 ou a um recinto amplo, quatro a 9–15 e cinco a uma propriedade ou rede de túneis com inúmeros espaços. Sem pontos, o espaço comporta pouco mais que o dono e um acompanhante.', 'One dot is 1–2 rooms, two is 3–4, three is 5–8 or a large enclosure, four is 9–15, and five is an estate or network of tunnels with countless spaces. Without dots, there is little room beyond the owner and a companion.'],
-  'Segurança do refúgio': ['Cada ponto subtrai um dado das tentativas de entrada sem autorização e dá +1 à Iniciativa de quem está dentro contra intrusos.', 'Each dot subtracts one die from attempts to intrude and gives those inside +1 Initiative against intruders.'],
-};
-
 export function requiem1ReferenceNote(title: string, locale: 'pt' | 'en'): ReferenceEntry | undefined {
-  const catalog = [havenNotes, virtueNotes, mortalTraits].find(values => Object.hasOwn(values, title));
+  const catalog = [virtueNotes, mortalTraits].find(values => Object.hasOwn(values, title));
   if (!catalog) return;
   const [pt, en] = catalog[title];
-  const source = catalog === havenNotes ? 'Vampiro: O Réquiem, 1ª edição · Refúgio, pp. 100–101'
-    : catalog === virtueNotes ? 'World of Darkness Rulebook (2004) · Virtues and Vices, pp. 100–105'
+  const source = catalog === virtueNotes ? 'World of Darkness Rulebook (2004) · Virtues and Vices, pp. 100–105'
     : 'World of Darkness Rulebook (2004) · Attributes, Skills and Merits';
   const note = locale === 'pt' ? 'consulta resumida' : 'reference summary';
-  return { title, text: locale === 'pt' ? pt : en, language: locale === 'pt' ? 'pt-BR' : 'en', source: `${source} · ${note}`,
-    sourceUrl: catalog === havenNotes ? 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampire%20the%20Requem%201ed#L8266' : undefined };
+  return { title, text: locale === 'pt' ? pt : en, language: locale === 'pt' ? 'pt-BR' : 'en', source: `${source} · ${note}` };
 }

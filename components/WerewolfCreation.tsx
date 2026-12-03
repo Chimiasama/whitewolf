@@ -125,7 +125,6 @@ export function WerewolfCreation({
                     : undefined,
                 details: (
                   <>
-                    <p>{g.english}</p>
                     <p>Renome total mínimo: {g.totalRenown}</p>
                     <W5GiftReference id={g.id} />
                   </>

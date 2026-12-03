@@ -1,3 +1,4 @@
+import { darkness1Label } from '../data/darkness1Labels';
 import { changeling2Traits } from '../data/changeling2Traits';
 import React, { useState } from 'react';
 import { ClassicChoice } from './ClassicChoice';
@@ -7,13 +8,13 @@ import { useI18n } from '../lib/i18n';
 import { otherReference } from '../data/otherClassicReferences';
 import {
   allowedPowers, allocationLabels, attributeBudget, attributeGroups, baseDots, changelingBackgrounds, changelingCosts,
-  covenants, creationIssues, derived, dotSum, houses, isChangeling, kiths, meritBudget, newOtherCharacter,
+  covenants, creationIssues, customMeritAllowed, derived, dotSum, houses, isChangeling, isMortal, kiths, meritBudget, meritRequirement, newOtherCharacter, usesDarkness1,
   otherTitles, parseOtherCharacter, purchasedCost, rating, realms, requiemArchetypes, requiemClans, requiemMerits, seelie,
   seemings, skillBudget, skillGroups, spentBonus, spentMerits, unseelie, vices, virtues,
   type Allocation, type OtherCharacter, type OtherEdition,
 } from '../lib/otherClassic';
 
-const steps = ['Conceito', 'Atributos', 'Habilidades', 'Poderes', 'Vantagens', 'Revisão'];
+const supernaturalSteps = ['Conceito', 'Atributos', 'Habilidades', 'Poderes', 'Vantagens', 'Revisão'];
 const unselected = { value: '', label: 'Nenhuma' };
 
 export function OtherClassicCreation({ edition, storageKey, onBack }: { edition: OtherEdition; storageKey: string; onBack: () => void }) {
@@ -36,7 +37,11 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
   const [customDots, setCustomDots] = useState(1);
   const [traitKind, setTraitKind] = useState<'quality' | 'flaw'>('quality');
   const changeling = isChangeling(character);
-  const firstRequiem = edition === 'requiem1';
+  const mortal = isMortal(character);
+  const firstRequiem = usesDarkness1(character);
+  const label = (name: string) => firstRequiem && locale === 'pt' && (mortal || name !== 'Lacaios') ? darkness1Label(name) : name;
+  const steps = mortal ? ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Revisão'] : supernaturalSteps;
+  const reviewStep = steps.length - 1;
   const { step, complete } = character;
   const pending = creationIssues(character);
   const attr = attributeGroups(character);
@@ -62,7 +67,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
   }
   function help(name: string) {
     const open = consult(name);
-    return open && <ReferenceButton title={name} open={open} />;
+    return open && <ReferenceButton title={label(name)} open={open} />;
   }
   function choice(label: string, value: string, options: readonly (string | { value: string; label: string })[], onChange: (value: string) => void, custom = false) {
     return <ClassicChoice label={label} value={value} options={options} onChange={onChange} help={help} fieldReference={label} custom={custom} />;
@@ -80,7 +85,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         const clan = requiemClans[character.lineage];
         const outside = key === 'powers' && !changeling && !clan?.disciplines.includes(name);
         const outsideSpent = outside ? Object.entries<number>(character.powers).filter(([power]) => !clan?.disciplines.includes(power)).reduce((sum, [, dots]) => sum + dots, 0) : 0;
-        return <ClassicRating key={name} name={name} value={value} maximum={max} marker={changeling && (key === 'powers' || key === 'realms') ? 'spark' : 'dot'}
+        return <ClassicRating key={name} name={label(name)} value={value} maximum={max} marker={changeling && (key === 'powers' || key === 'realms') ? 'spark' : 'dot'}
           help={consult(name)} add={spent + price <= budget && value < max && outsideSpent < 1 ? () => adjust(1) : undefined}
           remove={dots > 0 ? () => adjust(-1) : undefined} />;
       })}
@@ -132,7 +137,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       if (traitKind === 'flaw' && customDots + character.traits.filter(trait => trait.kind === 'flaw').reduce((sum, trait) => sum + trait.dots, 0) > 7) return;
       update({ traits: [...character.traits, { kind: traitKind, name, dots: customDots }] });
     } else {
-      if (purchasedCost(character, customDots) > meritLeft || Object.hasOwn(availableMerits, name) ||
+      if (purchasedCost(character, customDots) > meritLeft || !customMeritAllowed(character, name) ||
           character.customMerits.some(item => item.name.toLowerCase() === name.toLowerCase())) return;
       update({ customMerits: [...character.customMerits, { name, dots: customDots }] });
     }
@@ -163,6 +168,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             {choice('Legado Seelie', character.nature, seelie, nature => update({ nature }))}
             {choice('Legado Unseelie', character.demeanor, unseelie, demeanor => update({ demeanor }))}
           </> : <>
+            {!mortal && <>
             {choice('Clã', character.lineage, Object.keys(requiemClans), lineage => {
               if (lineage !== character.lineage) update({ lineage, favored: '', powers: {}, ritual: '' });
             })}
@@ -173,6 +179,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
               }
             })}
             {choice('Atributo favorecido', character.favored, requiemClans[character.lineage]?.favored ?? [], favored => update({ favored }))}
+            </>}
             {choice(firstRequiem ? 'Virtude' : 'Máscara', character.nature, firstRequiem ? virtues : requiemArchetypes, nature => update({ nature }), !firstRequiem)}
             {choice(firstRequiem ? 'Vício' : 'Réquiem', character.demeanor, firstRequiem ? vices : requiemArchetypes, demeanor => update({ demeanor }), !firstRequiem)}
             {!firstRequiem && <>
@@ -188,18 +195,18 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       {!complete && step === 1 && priorities('attributes')}
       {!complete && step === 2 && <>
         {priorities('skills')}
-        {!changeling && <fieldset className="classic-group grid gap-3 sm:grid-cols-3"><legend>Especialidades {help('Especialidades')}</legend>
+        {!changeling && <fieldset className="classic-group grid gap-3 sm:grid-cols-3"><legend>{label('Especialidades')} {help('Especialidades')}</legend>
           {character.specialties.map((item, index) => <div key={index}>
             <label>Habilidade da especialidade {index + 1}<select className={field} value={item.skill} onChange={event => update({
               specialties: character.specialties.map((other, at) => at === index ? { ...item, skill: event.target.value } : other),
-            })}><option value="">Escolha</option>{allSkills.filter(name => character.skills[name] > 0 || name === item.skill).map(name => <option key={name}>{name}</option>)}</select></label>
+            })}><option value="">Escolha</option>{allSkills.filter(name => character.skills[name] > 0 || name === item.skill).map(name => <option key={name} value={name}>{label(name)}</option>)}</select></label>
             <label>Especialidade {index + 1}<input className={field} maxLength={4000} value={item.name} onChange={event => update({
               specialties: character.specialties.map((other, at) => at === index ? { ...item, name: event.target.value } : other),
             })} /></label>
           </div>)}
         </fieldset>}
       </>}
-      {!complete && step === 3 && <>
+      {!complete && !mortal && step === 3 && <>
         <h3>{changeling ? 'Artes' : 'Disciplinas'} {help(changeling ? 'Artes' : 'Disciplinas')}</h3>
         {!changeling && <p>Dois pontos devem ir para Disciplinas do clã. Disponíveis no clã {requiemClans[character.lineage]?.disciplines.join(', ') || '—'}.</p>}
         {allocation('powers', ownedPowers, 3)}
@@ -207,7 +214,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
           (character.powers.Crúac > 0 || character.powers['Feitiçaria Tebana'] > 0) &&
             <label>Ritual inicial<input className={field} maxLength={4000} value={character.ritual} onChange={event => update({ ritual: event.target.value })} /></label>}
       </>}
-      {!complete && step === 4 && <>
+      {!complete && step === (mortal ? 3 : 4) && <>
         {changeling ? <>
           <h3>Antecedentes</h3>{allocation('backgrounds', changelingBackgrounds, 5)}
           <p role="status">Saldo de bônus · {bonusLeft} / 15 {help('Pontos de Bônus')}</p>
@@ -223,21 +230,39 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
           })}
         </> : <>
           <p role="status">Pontos de Méritos disponíveis · {meritLeft} / {meritBudget(character)}</p>
-          <ClassicRating name="Potência do Sangue" value={character.potency} maximum={3} marker="blood" help={consult('Potência do Sangue')}
+          {!mortal && <ClassicRating name="Potência do Sangue" value={character.potency} maximum={3} marker="blood" help={consult('Potência do Sangue')}
             add={character.potency < 3 && meritLeft >= (firstRequiem ? 3 : 5) ? () => update({ potency: character.potency + 1 }) : undefined}
-            remove={character.potency > 1 ? () => update({ potency: character.potency - 1 }) : undefined} />
+            remove={character.potency > 1 ? () => update({ potency: character.potency - 1 }) : undefined} />}
           {Object.entries(availableMerits).map(([name, dots]) => {
             const value = character.merits[name] ?? 0;
             const levels = [0, ...dots];
             const index = levels.indexOf(value);
             const next = levels[index + 1];
+            const requirement = meritRequirement(character, name);
             const allowed = name === 'Altar' ? character.faction === 'Círculo da Anciã' && !!character.merits['Status na facção']
               : name !== 'Status na facção' || !!character.faction;
             const adjust = (value: number) => update({ merits: { ...character.merits, [name]: value } });
-            return <ClassicRating key={name} name={name} value={value} maximum={dots.at(-1) ?? 0} help={consult(name)}
-              add={allowed && next !== undefined && purchasedCost(character, next) - purchasedCost(character, value) <= meritLeft ? () => adjust(next) : undefined}
-              remove={index > 0 ? () => adjust(levels[index - 1]) : undefined} />;
+            return <div key={name}><ClassicRating name={label(name)} value={value} maximum={dots.at(-1) ?? 0} help={consult(name)}
+              add={!requirement && allowed && next !== undefined && purchasedCost(character, next) - purchasedCost(character, value) <= meritLeft ? () => adjust(next) : undefined}
+              remove={index > 0 ? () => adjust(levels[index - 1]) : undefined} />
+              {requirement && <p className="text-xs text-gray-300">Exige {requirement}.</p>}</div>;
           })}
+          {firstRequiem && <fieldset className="classic-group">
+            <legend>{label('Idioma')} {help('Idioma')}</legend>
+            {character.meritLanguages.map((language, index) => <div key={index} className="flex items-end gap-2">
+              <label className="flex-1">Idioma adicional {index + 1}
+                <input className={field} value={language} maxLength={4000} onChange={event => update({
+                  meritLanguages: character.meritLanguages.map((value, at) => at === index ? event.target.value : value),
+                })} />
+              </label>
+              <button type="button" className={button} onClick={() => update({
+                meritLanguages: character.meritLanguages.filter((_, at) => at !== index),
+              })}>Remover idioma {index + 1}</button>
+            </div>)}
+            <button type="button" className={button} disabled={meritLeft < 1} onClick={() => update({
+              meritLanguages: [...character.meritLanguages, ''],
+            })}>Adicionar idioma · 1 ponto</button>
+          </fieldset>}
           {Array.from({ length: character.merits['Pedras de Toque adicionais'] ?? 0 }, (_, index) => (
             <label key={index}>Pedra de Toque em Humanidade {5 - index}
               <input className={field} maxLength={4000} value={character.extraTouchstones[index] ?? ''} onChange={event => {
@@ -268,7 +293,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
           </p>)}
         </details>
       </>}
-      {(complete || step === 5) && <>
+      {(complete || step === reviewStep) && <>
         <SheetIdentity fields={[
           ['Conceito', character.concept], [changeling ? 'Kith' : 'Clã', character.lineage, help(character.lineage)],
           [changeling ? 'Corte' : 'Facção', character.faction, help(character.faction)],
@@ -282,13 +307,13 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         {(['attributes', 'skills'] as const).map(key =>
           <SheetTraitColumns key={key} title={allocationLabels[key]} groups={key === 'attributes' ? attr : skills}
             render={name => (key === 'attributes' || rating(character, key, name) > 0) && <li className="flex items-center gap-2" key={name}>
-              {name} · {rating(character, key, name)}<ClassicMarkers value={rating(character, key, name)} maximum={5} />{help(name)}
+              {label(name)} · {rating(character, key, name)}<ClassicMarkers value={rating(character, key, name)} maximum={5} />{help(name)}
             </li>} />)}
         {complete && character.vitae !== null && <p>Vitae inicial · {character.vitae} <ClassicMarkers value={character.vitae} maximum={derived(character)['Reserva de Vitae'] ?? 0} marker="blood" /></p>}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <section className="classic-summary-card"><h3>Valores da ficha</h3><ul>{Object.entries(derived(character)).map(([name, value]) => <li key={name}>{name} · {value} {help(name)}</li>)}</ul></section>
           {([
-            ['powers', ownedPowers],
+            ...(!mortal ? [['powers', ownedPowers]] as const : []),
             ...(changeling ? [['realms', realms], ['backgrounds', changelingBackgrounds]] as const : []),
           ] as readonly (readonly [Allocation, readonly string[]])[]).map(([key, names]) => <section className="classic-summary-card" key={key}>
             <h3>{key === 'powers' && !changeling ? 'Disciplinas' : allocationLabels[key]}</h3>
@@ -296,10 +321,11 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
               <ClassicMarkers value={rating(character, key, name)} maximum={5} />{help(name)}
             </li>)}</ul>
           </section>)}
-          {!changeling && <section className="classic-summary-card"><h3>Méritos e Especialidades</h3>
-            <ul>{Object.entries(character.merits).filter(([, dots]) => dots).map(([name, dots]) => <li key={name}>{name} · {dots} {help(name)}</li>)}
+          {!changeling && <section className="classic-summary-card"><h3>{firstRequiem ? 'Vantagens' : 'Méritos'} e {label('Especialidades')}</h3>
+            <ul>{Object.entries(character.merits).filter(([, dots]) => dots).map(([name, dots]) => <li key={name}>{label(name)} · {dots} {help(name)}</li>)}
+              {character.meritLanguages.map((language, index) => <li key={index}>{language || 'Idioma a especificar'} · 1 {index === 0 && help('Idioma')}</li>)}
               {character.customMerits.map(item => <li key={item.name}>{item.name} · {item.dots}</li>)}
-              {character.specialties.filter(item => item.name).map((item, index) => <li key={index}>{item.skill} · {item.name}</li>)}</ul>
+              {character.specialties.filter(item => item.name).map((item, index) => <li key={index}>{label(item.skill)} · {item.name}</li>)}</ul>
           </section>}
         </div>
         {changeling && !complete && <fieldset className="classic-group grid gap-2 sm:grid-cols-2">
@@ -327,14 +353,14 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         {complete ? <button type="button" className={button} onClick={() => update({ complete: false })}>Editar criação</button> :
           <button type="button" className={`${button} classic-primary`} disabled={pending.length > 0} onClick={() => {
             const roll = 1 + Math.floor(Math.random() * 10);
-            const vitae = changeling ? null : Math.min(derived(character)['Reserva de Vitae'] ?? 10, roll + (firstRequiem ? 0 : character.merits['Território de caça'] ?? 0));
+            const vitae = changeling || mortal ? null : Math.min(derived(character)['Reserva de Vitae'] ?? 10, roll + (firstRequiem ? 0 : character.merits['Território de caça'] ?? 0));
             update({ complete: true, vitae: character.vitae ?? vitae });
           }}>Finalizar ficha</button>}
       </>}
     </section>
     <footer className="classic-footer">
       {!complete && step > 0 && <button className={button} type="button" onClick={() => update({ step: step - 1 })}>Etapa anterior</button>}
-      {!complete && step < 5 && <button className={`${button} classic-primary`} type="button" onClick={() => update({ step: step + 1 })}>Próxima etapa</button>}
+      {!complete && step < reviewStep && <button className={`${button} classic-primary`} type="button" onClick={() => update({ step: step + 1 })}>Próxima etapa</button>}
       <button className={button} type="button" onClick={exportSheet}>Exportar ficha JSON</button>
       {complete && <button className={button} type="button" disabled={pdfBusy} onClick={async () => {
         setPdfBusy(true);

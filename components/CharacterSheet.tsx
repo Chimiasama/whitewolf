@@ -1,3 +1,5 @@
+import { W5RiteReference } from './W5RiteReference';
+import { FifthEditionReference } from './FifthEditionReference';
 import { RitualHelp } from './RitualReference';
 import { W5GiftReference } from './W5GiftReference';
 import {ThinBloodReference} from "./ThinBloodReference";
@@ -9,7 +11,6 @@ import {trackRemaining} from '../lib/damage';
 import {HelpLabel} from './HelpLabel';
 import {HuntingReference} from './HuntingReference';
 import {DisciplineReference} from './DisciplineReference';
-import {TRAIT_HELP} from '../data/traitHelp';
 import {hasAlternativeBane} from '../data/alternativeBanes';
 import {DamageTracker} from './DamageTracker';
 import {NpcSheet} from './NpcSheet';
@@ -104,7 +105,7 @@ const AttributeGroup: React.FC<{title: string, attributes: Attribute[], values: 
             <ul>
                 {aAttributes.map(sAttr => (
                     <li key={sAttr} className="flex justify-between items-center mb-1">
-                        <HelpLabel onActivate={quickRoll?()=>quickRoll({kind:'attributes',attribute:sAttr}):undefined} title={fnT(`attributes.list.${sAttr}`)} content={TRAIT_HELP[sAttr]}>{fnT(`attributes.list.${sAttr}`)}</HelpLabel>
+                        <HelpLabel onActivate={quickRoll?()=>quickRoll({kind:'attributes',attribute:sAttr}):undefined} title={fnT(`attributes.list.${sAttr}`)} content={<FifthEditionReference id={sAttr}/>}>{fnT(`attributes.list.${sAttr}`)}</HelpLabel>
                         <div className="flex items-center">
                             {[...Array(5)].map((_, nI) => (
                                 isWerewolf ? (
@@ -180,7 +181,7 @@ const SkillGroup: React.FC<{title: string, skills: Skill[], values: Record<Skill
                     if (oValues[sSkill] >= 0) {
                         return (
                             <li key={sSkill} className="flex justify-between items-center mb-1">
-                                <span><HelpLabel onActivate={quickRoll?()=>quickRoll({kind:'skill',skill:sSkill}):undefined} title={fnT(`skills.list.${sSkill}`)} content={TRAIT_HELP[sSkill]}>{fnT(`skills.list.${sSkill}`)}</HelpLabel> {sSkillSpecialties && <span className="text-xs text-gray-400">({sSkillSpecialties})</span>}</span>
+                                <span><HelpLabel onActivate={quickRoll?()=>quickRoll({kind:'skill',skill:sSkill}):undefined} title={fnT(`skills.list.${sSkill}`)} content={<FifthEditionReference id={sSkill}/>}>{fnT(`skills.list.${sSkill}`)}</HelpLabel> {sSkillSpecialties && <span className="text-xs text-gray-400">({sSkillSpecialties})</span>}</span>
                                 <div className="flex items-center">
                                     {[...Array(5)].map((_, nI) => (
                                         isWerewolf ? (
@@ -363,7 +364,7 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
     <div className="space-y-8">
       {modeControls}
       {damagePanel}
-      {hasAlternativeBane(oCharacter)&&alternativeBane(oCharacter)&&<aside className="border rounded p-4"><strong>{alternativeBane(oCharacter).name}</strong><p>{alternativeBane(oCharacter).summary}</p></aside>}
+      {hasAlternativeBane(oCharacter)&&alternativeBane(oCharacter)&&<aside className="border rounded p-4"><HelpLabel title={alternativeBane(oCharacter).name} content={<FifthEditionReference id={alternativeBane(oCharacter).clan} bane/>}>{alternativeBane(oCharacter).name}</HelpLabel></aside>}
       <StorySummary character={oCharacter}/>
       {oCharacter.resourceChoices&&<dl className="border rounded p-4">{Object.entries(oCharacter.resourceChoices).filter(([key])=>[...oCharacter.advantages,...oCharacter.flaws].some(a=>a.id===key)).map(([key,value])=><div key={key}><dt>{[...oCharacter.advantages,...oCharacter.flaws].find(a=>a.id===key)?.name}</dt><dd>{value}</dd></div>)}</dl>}
       <LegacyLoresheets character={oCharacter}/>
@@ -372,7 +373,7 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
        {oCharacter.profile!=='npc' && <ul className="text-amber-200">{playerIssues(oCharacter).map((issue,i)=><li key={i}>{issue}</li>)}</ul>}
        {oCharacter.clan==='thinblood' && <section className="space-y-3"><h3>Sangue-Ralo</h3>{([['thinMerits',THIN_MERITS,'Qualidades'],['thinFlaws',THIN_FLAWS,'Defeitos']] as const).map(([key,names,title])=><div key={key}><h4>{title}</h4><ul className="space-y-2">{(oCharacter[key]||[]).map(id=><li key={id}><HelpLabel title={names[id]} sourceKey={`${key==='thinMerits'?'thinmerit':'thinflaw'}:${id}`} content={<ThinBloodReference category={key} id={id}/>}>{names[id]}</HelpLabel></li>)}</ul></div>)}<p>Maldição herdada: {oCharacter.thinCurse||'—'}</p></section>}
        {oCharacter.narrative && <dl>{Object.entries(oCharacter.narrative).map(([key,value])=><div key={key}><dt className="font-bold text-amber-200">{{role:'Papel',motivation:'Motivação',secret:'Segredo',relationship:'Vínculo',hook:'Gancho'}[key]}</dt><dd>{value}</dd></div>)}</dl>}
-       {bIsWerewolf && <section className="mt-3"><h3>Dons de W5</h3><ul>{(oCharacter.gifts||[]).map(g=>{const d=W5_GIFTS.find(x=>x.id===g.id);return <li key={g.id}><HelpLabel title={d?.name ?? g.id} content={<W5GiftReference id={g.id} />}>{d?.name ?? g.id}</HelpLabel></li>})}</ul><h3>Ritos</h3><ul>{oCharacter.rituals.map(r=><li key={r.id}>{r.name} — {r.description}</li>)}</ul></section>}
+       {bIsWerewolf && <section className="mt-3"><h3>Dons de W5</h3><ul>{(oCharacter.gifts||[]).map(g=>{const d=W5_GIFTS.find(x=>x.id===g.id);return <li key={g.id}><HelpLabel title={d?.name ?? g.id} content={<W5GiftReference id={g.id} />}>{d?.name ?? g.id}</HelpLabel></li>})}</ul><h3>Ritos</h3><ul>{oCharacter.rituals.map(r=><li key={r.id}><HelpLabel title={r.name} content={<W5RiteReference id={r.id}/>}>{r.name}</HelpLabel></li>)}</ul></section>}
        {!bIsWerewolf&&oCharacter.rituals.length>0&&<section className="mt-3"><h3>Rituais e Cerimônias</h3><ul>{oCharacter.rituals.map(r=><li key={r.id}><RitualHelp ritual={r} /></li>)}</ul></section>}
        <PdfButton character={oCharacter} label="Imprimir / salvar PDF"/>
       </aside>
@@ -662,7 +663,7 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
                         {oCharacter.rituals.map((r, i) => (
                             <div key={`${r.name}-${i}`}>
                                 <div className="text-gray-200 font-bold text-sm">{r.name}</div>
-                                <div className="text-xs text-gray-400">{r.description}</div>
+                                <W5RiteReference id={r.id}/>
                             </div>
                         ))}
                     </div>

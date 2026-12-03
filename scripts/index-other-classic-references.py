@@ -144,7 +144,7 @@ for edition, ranges in {
         ('Espiral das Maldições', 13069, 13096), ('Espiral da Besta', 13096, 13123), ('Humanidade', 7522, 7540),
         ('Rebanho', 8423, 8434), ('Status na facção', 8434, 8505)],
     'requiem2': [('Experiência', 5662, 5681), ('Batidas', 5681, 5700), ('Pedra de Toque', 6001, 6031),
-        ('Humanidade', 5521, 5527), ('Vitae', 7016, 7039), ('Vitae inicial', 6717, 6729), ('Aspiração', 5360, 5394),
+        ('Humanidade', 5521, 5525), ('Vitae', 7016, 7039), ('Vitae inicial', 6717, 6729), ('Aspiração', 5360, 5394),
         ('Espiral do Ascendente', 12270, 12330), ('Espiral da Serpe', 12360, 12420), ('Espiral do Voivoda', 12482, 12543),
         ('Sentidos Aguçados', 8039, 8055), ('Altar', 8055, 8069), ('Sonhos Premonitórios', 8207, 8227),
         ('Território de caça', 8252, 8275), ('Refúgio', 8275, 8291), ('Rebanho', 8291, 8301),
@@ -154,6 +154,31 @@ for edition, ranges in {
 }.items():
     for name, begin, end in ranges:
         add(edition, name, begin, end)
+
+for name, first, stop in [
+    ('Localização do refúgio', 8287, 8297),
+    ('Tamanho do refúgio', 8297, 8316),
+    ('Segurança do refúgio', 8316, 8333),
+]:
+    add('requiem1', name, first, stop)
+
+for name, first, stop in [
+    ('Defesa', 13806, 13818),
+    ('Tamanho', 5527, 5529),
+    ('Vitalidade', 5528, 5529),
+    ('Iniciativa', 13776, 13788),
+    ('Deslocamento', 13163, 13177),
+    ('Reserva de Vitae', 5500, 5508),
+]:
+    add('requiem2', name, first, stop)
+
+entries['requiem2']['Defesa']['text'] = layouts['requiem2'].format(5526, 5528, 'Defense').split(' Size is 5.')[0] + '\n\n' + entries['requiem2']['Defesa']['text']
+entries['requiem2']['Defesa']['lines'] = '5526–5527, 13806–13817'
+entries['requiem2']['Tamanho']['text'] = 'Size is 5. ' + entries['requiem2']['Vitalidade']['text']
+entries['requiem2']['Iniciativa']['text'] = layouts['requiem2'].format(5600, 5601, 'Initiative') + '\n\n' + entries['requiem2']['Iniciativa']['text']
+entries['requiem2']['Iniciativa']['lines'] = '5600, 13776–13787'
+entries['requiem2']['Deslocamento']['text'] = layouts['requiem2'].format(5529, 5530, 'Speed') + '\n\n' + entries['requiem2']['Deslocamento']['text']
+entries['requiem2']['Deslocamento']['lines'] = '5529, 13163–13176'
 
 entries['requiem2']['Força de Vontade'] = {
     'text': layouts['requiem2'].format(5517, 5521, 'Willpower')
