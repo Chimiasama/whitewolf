@@ -76,7 +76,7 @@ test('a consulta de um Dom de W5 mostra a parada na criação antes de comprar',
   await page.goto('/');
   await page.getByRole('button', { name: /^Criar personagem/ }).click();
   await page.getByRole('button', { name: 'Lobisomem', exact: true }).click();
-  await page.getByRole('radio', { name: 'Lobisomem: O Apocalipse' }).check();
+  await page.getByRole('radio', { name: 'Lobisomem: O Apocalipse', exact: true }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await page.getByRole('button', { name: /Poderes/ }).click();
   const choices = page.getByRole('region', { name: 'Dom nativo', exact: true });
@@ -108,7 +108,7 @@ test('a consulta do Rito inicial de W5 mostra o sistema traduzido', async ({ pag
   await page.goto('/');
   await page.getByRole('button', { name: /^Criar personagem/ }).click();
   await page.getByRole('button', { name: 'Lobisomem', exact: true }).click();
-  await page.getByRole('radio', { name: 'Lobisomem: O Apocalipse' }).check();
+  await page.getByRole('radio', { name: 'Lobisomem: O Apocalipse', exact: true }).check();
   await page.getByRole('button', { name: 'Começar criação' }).click();
   await page.getByRole('button', { name: /Poderes/ }).click();
   await page.getByRole('tab', { name: 'Rito', exact: true }).click();
