@@ -3,31 +3,38 @@ import { ClassicChoice } from './ClassicChoice';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { ClassicHeader, ClassicMarkers, ClassicRating, SheetIdentity, SheetTraitColumns, classicButton as button, classicField as field } from './ClassicSheetUI';
 import {
-  attributes, auspices, backgroundAllowed, backgrounds, bonusCosts, checkW2, chosenGifts, deformities,
-  equipmentReferences, fetishLevel, formModifiers, giftAllowed, giftKey, gifts, giftSources, newW2Character, parseW2,
-  priorities, races, renownNames, rituals, ritualUnits, skillAllowed, skills, spentW2Bonus, stats, sumW2, traitGroups,
-  tribeAllowed, tribes, vitalities, w2Rating, w2Reference, w2Renown, w2Steps, w2Title, type W2Bonus, type W2Character,
+  attributeCap, auspices, backgroundAllowed, bonusCosts, checkW2, chosenGifts,
+  fetishLevel, formRating, garouRules, garouTitles, garouVitalities, giftAllowed, giftKey, giftSources, newW2Character, parseW2,
+  priorities, races, renownNames, ritualUnits, skillAllowed, spentW2Bonus, stats, sumW2,
+  tribeAllowed, w2Rating, w2Reference, w2Renown, w2Steps, type GarouEdition, type W2Bonus, type W2Character,
 } from '../lib/w2';
 
 const labels = { attributes: 'Atributos', skills: 'Habilidades', backgrounds: 'Antecedentes', Fúria: 'Fúria', Gnose: 'Gnose', 'Força de Vontade': 'Força de Vontade' };
 const sources = { race: 'Raça', auspice: 'Augúrio', tribe: 'Tribo' };
 const none = { value: '', label: 'Escolha uma opção' };
-const allTraits = Object.entries(traitGroups).flatMap(([key, groups]) =>
-  Object.values(groups).flat().map(name => ({ key: key as keyof typeof traitGroups, name })));
 
-export function W2Creation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
+export function W2Creation({ edition = 'w2', storageKey, onBack }: { edition?: GarouEdition; storageKey: string; onBack: () => void }) {
   const [c, setCharacter] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
-      if (saved) return parseW2(JSON.parse(saved));
+      if (saved) {
+        const character = parseW2(JSON.parse(saved));
+        if (character.edition === edition) return character;
+      }
     } catch { /* Malformed or unavailable storage does not prevent a new sheet. */ }
-    return newW2Character();
+    return newW2Character(edition);
   });
   const [entry, setEntry] = useState<ReferenceEntry | null>(null);
   const [bonusCategory, setBonusCategory] = useState<W2Bonus>('attributes');
   const [status, setStatus] = useState('');
   const [pdfBusy, setPdfBusy] = useState(false);
   const [form, setForm] = useState('Forma Hominídea');
+  const { backgrounds, deformities, equipmentReferences, forms: formModifiers, gifts, rituals, groups: traitGroups,
+    tribes, riteBackground, riteSkill } = garouRules(edition);
+  const { attributes } = traitGroups;
+  const allTraits = Object.entries(traitGroups).flatMap(([key, groups]) =>
+    Object.values(groups).flat().map(name => ({ key: key as keyof typeof traitGroups, name })));
+  const specialtyMinimum = (key: keyof typeof traitGroups) => edition === 'w3' && key === 'skills' ? 1 : 4;
   const bonusLeft = 15 - spentW2Bonus(c);
   const pending = checkW2(c);
   const currentGifts = chosenGifts(c);
@@ -44,12 +51,12 @@ export function W2Creation({ storageKey, onBack }: { storageKey: string; onBack:
     } catch { setStatus('Não foi possível salvar no navegador. Exporte o JSON para guardar a ficha.'); }
   }
   function consult(id: string) {
-    const reference = w2Reference(id);
+    const reference = w2Reference(id, edition);
     return reference ? () => setEntry(reference) : undefined;
   }
   function help(id: string) {
     const open = consult(id);
-    return open && <ReferenceButton title={w2Reference(id)?.title ?? id} open={open} />;
+    return open && <ReferenceButton title={w2Reference(id, edition)?.title ?? id} open={open} />;
   }
   function choice(label: string, value: string, options: readonly (string | { value: string; label: string })[], change: (value: string) => void) {
     return <ClassicChoice label={label} value={value} options={[none, ...options]} onChange={change} help={help} fieldReference={label} />;
@@ -97,7 +104,7 @@ export function W2Creation({ storageKey, onBack }: { storageKey: string; onBack:
             <h3>{group} · {left} disponíveis</h3>
             {names.map(name => {
               const base = c[key][name] ?? 0;
-              const maximum = key === 'attributes' ? 5 : 3;
+              const maximum = key === 'attributes' ? attributeCap(c, name) : 3;
               const shown = base + Number(key === 'attributes');
               const allowed = key === 'attributes' || skillAllowed(c, name);
               const set = (value: number) => update({ [key]: { ...c[key], [name]: value } });
@@ -125,21 +132,21 @@ export function W2Creation({ storageKey, onBack }: { storageKey: string; onBack:
   function adjustBackground(name: string, value: number) {
     update({ backgrounds: { ...c.backgrounds, [name]: value } });
   }
-  const availableRituals = 2 * w2Rating(c, 'backgrounds', 'Rituais') - c.rituals.reduce((sum, name) => sum + ritualUnits(name), 0);
-  const availableFetishes = w2Rating(c, 'backgrounds', 'Fetiche') - c.fetishes.reduce((sum, name) => sum + fetishLevel(name), 0);
+  const availableRituals = 2 * w2Rating(c, 'backgrounds', riteBackground) - c.rituals.reduce((sum, name) => sum + ritualUnits(name, edition), 0);
+  const availableFetishes = w2Rating(c, 'backgrounds', 'Fetiche') - c.fetishes.reduce((sum, name) => sum + fetishLevel(name, edition), 0);
   const namesForBonus = bonusCategory === 'attributes' || bonusCategory === 'skills' ? Object.values(traitGroups[bonusCategory]).flat()
     : bonusCategory === 'backgrounds' ? backgrounds : [bonusCategory];
   function downloadJson() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(c, null, 2)], { type: 'application/json' }));
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `${c.name.trim() || 'personagem'}-w2.json`;
+    anchor.download = `${c.name.trim() || 'personagem'}-${edition}.json`;
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return <main className="classic-creator" data-classic-game="werewolf">
-    <ClassicHeader game="werewolf" title={w2Title} step={c.step} steps={w2Steps} navigationLabel="Etapas de criação"
+    <ClassicHeader game="werewolf" title={garouTitles[edition]} step={c.step} steps={w2Steps} navigationLabel="Etapas de criação"
       complete={c.complete} onBack={onBack} selectStep={step => update({ step })} />
     <section className="classic-panel space-y-4">
       <h2 className="classic-section-title">{c.complete ? c.name : w2Steps[c.step]}</h2>
@@ -150,24 +157,43 @@ export function W2Creation({ storageKey, onBack }: { storageKey: string; onBack:
           {choice('Augúrio', c.auspice, Object.keys(auspices), value => changeIdentity('auspice', value))}
           {choice('Gênero', c.gender, ['Feminino', 'Masculino', 'Outro'], value => changeIdentity('gender', value))}
           {choice('Tribo', c.tribe, Object.keys(tribes).filter(name => tribeAllowed(c, name)), value => changeIdentity('tribe', value))}
+          {edition === 'w3' && <label><input type="checkbox" checked={c.stargazerApproved} onChange={event => {
+            const stargazerApproved = event.target.checked;
+            if (!stargazerApproved && c.tribe === 'Portadores da Luz Interior') {
+              const next = { ...c, stargazerApproved, tribe: '' };
+              update({ ...next, initialGifts: { ...c.initialGifts, tribe: '' }, extraGifts: c.extraGifts.filter(id => giftAllowed(next, id)) });
+            } else update({ stargazerApproved });
+          }} /> Portadores da Luz Interior autorizados pelo Narrador</label>}
           {identityInput('Matilha', 'pack')}{identityInput('Aparência', 'appearance')}
         </div>
         {c.race === 'Impuro' && <fieldset className="classic-group">
-          <legend>Deformidades · escolha pelo menos uma</legend>
+          <legend>{edition === 'w3' ? 'Deformidade · escolha uma' : 'Deformidades · escolha pelo menos uma'}</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {deformities.map(name => <div className="flex items-center gap-2" key={name}>
               <label><input type="checkbox" checked={c.deformities.includes(name)} onChange={event => {
-                const selected = event.target.checked ? [...c.deformities, name] : c.deformities.filter(item => item !== name);
+                const selected = event.target.checked
+                  ? edition === 'w3' ? [name] : [...c.deformities, name]
+                  : c.deformities.filter(item => item !== name);
                 const patch: Partial<W2Character> = { deformities: selected };
+                if (edition === 'w3' && event.target.checked) patch.customDeformity = '';
                 if (selected.includes('Doenças de Pelugem')) {
                   patch.backgrounds = { ...c.backgrounds, 'Raça Pura': 0 };
                   patch.bonus = { ...c.bonus, backgrounds: { ...c.bonus.backgrounds, 'Raça Pura': 0 } };
+                }
+                if (edition === 'w3' && selected.includes('Couro Duro')) {
+                  patch.attributes = { ...c.attributes, Aparência: 0 };
+                  patch.bonus = { ...patch.bonus ?? c.bonus, attributes: { ...c.bonus.attributes, Aparência: 0 } };
                 }
                 update(patch);
               }} /> {name}</label>{help(name)}
             </div>)}
           </div>
-          {identityInput('Outra deformidade aprovada pelo Narrador', 'customDeformity')}
+          <label>Outra deformidade aprovada pelo Narrador
+            <input className={field} value={c.customDeformity} maxLength={4000} onChange={event => update({
+              customDeformity: event.target.value,
+              deformities: edition === 'w3' && event.target.value.trim() ? [] : c.deformities,
+            })} />
+          </label>
         </fieldset>}
       </>}
       {!c.complete && c.step === 1 && traitAllocation('attributes')}
@@ -214,7 +240,7 @@ export function W2Creation({ storageKey, onBack }: { storageKey: string; onBack:
           {namesForBonus.map(name => {
             const value = w2Rating(c, bonusCategory, name);
             const count = c.bonus[bonusCategory][name] ?? 0;
-            const max = stats.some(stat => stat === name) ? 10 : 5;
+            const max = stats.some(stat => stat === name) ? 10 : bonusCategory === 'attributes' ? attributeCap(c, name) : 5;
             const adjust = (delta: number) => update({ bonus: { ...c.bonus, [bonusCategory]: { ...c.bonus[bonusCategory], [name]: count + delta } } });
             return <ClassicRating key={name} name={name} value={value} maximum={max} help={consult(name)}
               add={value < max && (bonusCategory !== 'backgrounds' || backgroundAllowed(c, name)) && bonusLeft >= bonusCosts[bonusCategory] ? () => adjust(1) : undefined}
@@ -232,10 +258,10 @@ export function W2Creation({ storageKey, onBack }: { storageKey: string; onBack:
         </section>
       </>}
       {(c.step >= 3 || c.complete) && <>
-        {(w2Rating(c, 'backgrounds', 'Rituais') > 0 || c.rituals.length > 0) && <details className="classic-group">
+        {(w2Rating(c, 'backgrounds', riteBackground) > 0 || c.rituals.length > 0) && <details className="classic-group">
           <summary>Rituais · {availableRituals / 2} níveis disponíveis</summary>
           {!c.complete && choice('Aprender ritual', '', rituals.filter(ritual => !c.rituals.includes(ritual.name)
-            && ritualUnits(ritual.name) <= availableRituals && ritual.level <= w2Rating(c, 'skills', 'Ritos'))
+            && ritualUnits(ritual.name, edition) <= availableRituals && ritual.level <= w2Rating(c, 'skills', riteSkill))
             .map(ritual => ({ value: ritual.name, label: `${ritual.name} · ${ritual.level || 'Pequeno'}` })),
             name => { if (name) update({ rituals: [...c.rituals, name] }); })}
           {c.rituals.map(name => <div key={name}>{name} {help(name)} {!c.complete && <button type="button" className={button}
@@ -243,8 +269,8 @@ export function W2Creation({ storageKey, onBack }: { storageKey: string; onBack:
         </details>}
         {(w2Rating(c, 'backgrounds', 'Fetiche') > 0 || c.fetishes.length > 0 || w2Rating(c, 'backgrounds', 'Totem') > 0 || c.totem) && <details className="classic-group">
           <summary>Fetiches e totem de matilha</summary>
-          {!c.complete && availableFetishes > 0 && choice('Escolher fetiche', '', equipmentReferences.filter(name => fetishLevel(name) > 0 && fetishLevel(name) <= availableFetishes)
-            .map(name => ({ value: name, label: `${name.slice(10)} · nível ${fetishLevel(name)}` })),
+          {!c.complete && availableFetishes > 0 && choice('Escolher fetiche', '', equipmentReferences.filter(name => fetishLevel(name, edition) > 0 && fetishLevel(name, edition) <= availableFetishes)
+            .map(name => ({ value: name, label: `${name.slice(10)} · nível ${fetishLevel(name, edition)}` })),
             name => { if (name) update({ fetishes: [...c.fetishes, name] }); })}
           {c.fetishes.map((name, index) => <div key={index}>{name} {help(name)} {!c.complete && <button type="button" className={button}
             onClick={() => update({ fetishes: c.fetishes.filter((_, i) => i !== index) })}>Remover fetiche</button>}</div>)}
@@ -264,10 +290,10 @@ export function W2Creation({ storageKey, onBack }: { storageKey: string; onBack:
           groups={traitGroups[key]} render={name => {
             const value = w2Rating(c, key, name);
             return value > 0 && <li key={name}>{name} · {value} <ClassicMarkers value={value} maximum={5} />{help(name)}
-              {value >= 4 && c.specialties[name] && <small>{c.specialties[name]}</small>}</li>;
+              {value >= specialtyMinimum(key) && c.specialties[name] && <small>{c.specialties[name]}</small>}</li>;
           }} />)}
-        {!c.complete && <fieldset className="classic-group grid gap-2 sm:grid-cols-2"><legend>Especializações opcionais · graduação 4 ou mais</legend>
-          {allTraits.filter(({ key, name }) => w2Rating(c, key, name) >= 4).map(({ name }) => <label key={name}>Especialização de {name}
+        {!c.complete && <fieldset className="classic-group grid gap-2 sm:grid-cols-2"><legend>Especializações opcionais · o bônus de especialização começa na graduação 4</legend>
+          {allTraits.filter(({ key, name }) => w2Rating(c, key, name) >= specialtyMinimum(key)).map(({ name }) => <label key={name}>Especialização de {name}
             <input className={field} maxLength={4000} value={c.specialties[name] ?? ''} onChange={event =>
               update({ specialties: { ...c.specialties, [name]: event.target.value } })} /></label>)}
         </fieldset>}
@@ -286,12 +312,8 @@ export function W2Creation({ storageKey, onBack }: { storageKey: string; onBack:
         </div>
         <details className="classic-group"><summary>Formas e Vitalidade</summary>
           {choice('Forma', form, Object.keys(formModifiers), value => { if (value) setForm(value); })}
-          <p>{Object.values(attributes).flat().map(name => {
-            const value = w2Rating(c, 'attributes', name);
-            const modifier = formModifiers[form][name] ?? 0;
-            return `${name} ${name === 'Aparência' && form === 'Forma Crinos' ? 0 : Math.max(0, value + modifier)}`;
-          }).join(' · ')}</p>
-          <p>Vitalidade {help('Vitalidade')} · {vitalities.join(' · ')}</p>
+          <p>{Object.values(attributes).flat().map(name => `${name} ${formRating(c, form, name)}`).join(' · ')}</p>
+          <p>Vitalidade {help('Vitalidade')} · {garouVitalities(c).join(' · ')}</p>
         </details>
         <details className="classic-group"><summary>Referências da edição</summary>
           {help('Tabela de Experiência')} {help('Experiência')} {help('Tabela de Renome')}

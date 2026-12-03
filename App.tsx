@@ -1,4 +1,4 @@
-import { parseW2, w2Library, w2SaveKey } from './lib/w2';
+import { parseW2, w2Library, w2SaveKey, type GarouEdition } from './lib/w2';
 import { FifthEditionReference } from './components/FifthEditionReference';
 import { orientLibrary, orientSaveKey, parseOrient } from './lib/orient';
 import { isOtherEdition, otherLibrary, otherSaveKey, otherTitles, parseOtherCharacter, type OtherEdition } from './lib/otherClassic';
@@ -529,7 +529,7 @@ const App: React.FC = () => {
     const [sf20Session, setSF20Session] = useState<string | null>(null);
     const [m20Session, setM20Session] = useState<string | null>(null);
     const [orientSession, setOrientSession] = useState<string | null>(null);
-    const [w2Session, setW2Session] = useState<string | null>(null);
+    const [w2Session, setW2Session] = useState<{ key: string; edition: GarouEdition } | null>(null);
     const [otherSession, setOtherSession] = useState<{ key: string; edition: OtherEdition } | null>(null);
     const [v20Session, setV20Session] = useState<string | null>(null);
     useEffect(() => theme.setGame(v20Session ? GameType.Vampire : oCharacter.gameType), [v20Session, oCharacter.gameType]);
@@ -761,12 +761,12 @@ const App: React.FC = () => {
                     setOrientSession(key);
                     return;
                 }
-                if (oLoaded?.edition === 'w2') {
+                if (oLoaded?.edition === 'w2' || oLoaded?.edition === 'w3') {
                     const imported = parseW2(oLoaded);
-                    const key = w2SaveKey();
+                    const key = w2SaveKey(imported.edition);
                     localStorage.setItem(key, JSON.stringify(imported));
                     setView('home');
-                    setW2Session(key);
+                    setW2Session({ key, edition: imported.edition });
                     return;
                 }
                 if (isOtherEdition(oLoaded?.edition)) {
@@ -1414,9 +1414,9 @@ const App: React.FC = () => {
         </Suspense>
     </div>;
 
-    if (w2Session) return <div key={w2Session} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+    if (w2Session) return <div key={w2Session.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
         <Suspense fallback={<p role="status">Carregando ficha…</p>}>
-            <W2Creation storageKey={w2Session} onBack={() => setW2Session(null)} />
+            <W2Creation edition={w2Session.edition} storageKey={w2Session.key} onBack={() => setW2Session(null)} />
         </Suspense>
     </div>;
     if (otherSession) return <div key={otherSession.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
@@ -1427,6 +1427,7 @@ const App: React.FC = () => {
 
     let v20Characters: ReturnType<typeof listV20Characters> = [];
     let w2Characters: typeof v20Characters = [];
+    let w3Characters: typeof v20Characters = [];
     let orientCharacters: typeof v20Characters = [];
     let ebonyCharacters: typeof v20Characters = [];
     let v3Characters: typeof v20Characters = [];
@@ -1436,6 +1437,7 @@ const App: React.FC = () => {
     if (view === 'home' && !v20Session) {
         try { v20Characters = listV20Characters(localStorage); v2Characters = listV20Characters(localStorage, 'v2');
             w2Characters = w2Library(localStorage);
+            w3Characters = w2Library(localStorage, 'w3');
             orientCharacters = orientLibrary(localStorage);
             ebonyCharacters = listV20Characters(localStorage, 'ebony');
             v3Characters = listV20Characters(localStorage, 'v3');
@@ -1448,7 +1450,7 @@ const App: React.FC = () => {
 
     if(view==='home')return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
         <StartScreen draft={draftSummary} v1Characters={v1Characters} otherCharacters={otherCharacters}
-            w2Characters={w2Characters} onStartW2={key => setW2Session(key ?? w2SaveKey())}
+            w2Characters={w2Characters} w3Characters={w3Characters} onStartW2={(edition, key) => setW2Session({ edition, key: key ?? w2SaveKey(edition) })}
             orientCharacters={orientCharacters} onStartOrient={key => setOrientSession(key ?? orientSaveKey())}
             ebonyCharacters={ebonyCharacters} onStartEbony={key => setV20Session(key ?? newV20SaveKey('ebony'))}
             v3Characters={v3Characters} onStartV3={key => setV20Session(key ?? newV20SaveKey('v3'))}

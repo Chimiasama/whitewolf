@@ -1,4 +1,4 @@
-import { backgrounds as w2Backgrounds, chosenGifts, gifts as w2Gifts, renownNames, stats as w2Stats, traitGroups as w2Groups, vitalities, w2Rating, w2Renown, w2Title, type W2Character } from './w2';
+import { chosenGifts, garouRules, garouTitles, garouVitalities, renownNames, stats as w2Stats, vitalities, w2Rating, w2Renown, type W2Character } from './w2';
 import { darkness1Label } from '../data/darkness1Labels';
 import { w5GiftReference } from '../data/w5GiftReference';
 import { w5RiteReference } from '../data/w5RiteReference';
@@ -551,13 +551,15 @@ export async function exportOrientPdf(character: OrientCharacter) {
 }
 
 export async function exportW2Pdf(character: W2Character) {
+ const { backgrounds: w2Backgrounds, gifts: w2Gifts, groups: w2Groups } = garouRules(character.edition);
+ const title = garouTitles[character.edition];
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
  doc.addFileToVFS('DejaVuSans.ttf', await font());
  doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
  doc.setFont('Reference');
- doc.setProperties({ title: `Ficha - ${character.name}`, subject: w2Title });
+ doc.setProperties({ title: `Ficha - ${character.name}`, subject: title });
  const color = sheetColors.werewolf;
- let y = sheetCover(doc, character.name, w2Title, color);
+ let y = sheetCover(doc, character.name, title, color);
  y = pdfIdentity(doc, y, [
   ['Conceito', character.concept], ['Raça', character.race], ['Augúrio', character.auspice], ['Tribo', character.tribe],
   ['Gênero', character.gender], ['Matilha', character.pack], ['Aparência', character.appearance], ['Posto', '1 · Cliath'],
@@ -566,7 +568,7 @@ export async function exportW2Pdf(character: W2Character) {
   y = sheetHeading(doc, title, y + 2, color);
   y = pdfTraits(doc, y, w2Groups[key], name => {
    const value = w2Rating(character, key, name);
-   const specialty = value >= 4 && character.specialties[name];
+   const specialty = value >= (character.edition === 'w3' && key === 'skills' ? 1 : 4) && character.specialties[name];
    return value ? `${name} · ${value}${specialty ? ` · ${specialty}` : ''}` : undefined;
   });
  }
@@ -587,7 +589,7 @@ export async function exportW2Pdf(character: W2Character) {
   ...gear, ['Deformidades', [...character.deformities, character.customDeformity].filter(Boolean).join(', ')],
  ]);
  y = sheetHeading(doc, 'Vitalidade e anotações', y + 2, color);
- y = pdfIdentity(doc, y, vitalities.map((name, index) => [name, ['0', '−1', '−1', '−2', '−2', '−5', '—'][index]] as const));
+ y = pdfIdentity(doc, y, garouVitalities(character).map(name => [name, ['0', '−1', '−1', '−2', '−2', '−5', '—'][vitalities.indexOf(name)]] as const));
  if (character.notes) {
   doc.setFontSize(10);
   for (const row of doc.splitTextToSize(character.notes, 174) as string[]) {
@@ -597,5 +599,5 @@ export async function exportW2Pdf(character: W2Character) {
   }
  }
  sheetFooter(doc, character.name, color);
- return deliverPdf(doc.output('blob'), character.name, 'w2-ficha');
+ return deliverPdf(doc.output('blob'), character.name, `${character.edition}-ficha`);
 }
