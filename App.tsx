@@ -1540,6 +1540,7 @@ const App: React.FC = () => {
                     <ul className="mt-4 space-y-3">{allIssues.map(issue=><li key={issue} className="flex justify-between gap-3 text-sm"><span>{displayIssue(issue)}</span><button type="button" className="underline shrink-0" onClick={()=>goToIssue(issue)}>Resolver</button></li>)}</ul>
                     <button type="button" disabled={allIssues.length>0} className="mt-4 rounded bg-emerald-800 px-4 py-3 disabled:opacity-40" onClick={()=>{if(activeSaveName){fnSaveCharacter(activeSaveName,true);return;}setCompletionRequested(true);fnSetStorageMode('save');fnSetShowStorage(true);}}>{completed?'Criação concluída':'Concluir criação'}</button>
                     {completed&&<p role="status" className="mt-2 text-emerald-200">Personagem salvo neste navegador. Exporte JSON para guardar uma cópia.</p>}
+                    <div className="mt-4"><PdfButton character={oCharacter}/></div>
                 </section>}
                 <div className="mt-1 min-w-0">{renderStepContent()}</div>
                 {aValidationIssues.length>0&&nStep<REVIEW_STEP&&<details className="mt-6 border border-gray-700 rounded-lg p-4 text-sm"><summary>{aValidationIssues.length} pendências nesta etapa · você pode continuar</summary><ul className="mt-3 space-y-2">{aValidationIssues.map(issue=><li key={issue}>{displayIssue(issue)}</li>)}</ul></details>}
@@ -1547,7 +1548,7 @@ const App: React.FC = () => {
             {view==='creator'&&<footer ref={footerRef} className="app-footer bg-black border-t border-gray-800 fixed bottom-0 inset-x-0 z-40">
                 <div className="app-footer-inner max-w-6xl mx-auto">
                     <Button onClick={() => nStep === 1 ? requestHome() : fnSetStep(prev => Math.max(1, prev - 1))} variant="secondary">{nStep === 1 ? 'Tela inicial' : fnT('buttons.back')}</Button>
-                    {nStep < aSteps.length ? (
+                    {nStep < aSteps.length && (
                         <div className="app-footer-actions">
                             <Button variant="secondary" disabled={!oCharacter.gameType} onClick={() => fnSetStep(aSteps.length)}>Revisar pendências</Button>
                             <Button
@@ -1557,8 +1558,6 @@ const App: React.FC = () => {
                                 Continuar
                             </Button>
                         </div>
-                    ) : (
-                        <PdfButton character={oCharacter}/>
                     )}
                 </div>
             </footer>}

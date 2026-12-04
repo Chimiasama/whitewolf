@@ -278,7 +278,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 .app-actions-popover > :is(button,label) {padding:.65rem .75rem;text-align:left;border-radius:.4rem;min-height:2.75rem;line-height:1.4;overflow-wrap:anywhere;}
 .app-actions-popover > :is(button,label):hover {background:var(--panel-raised);}
 .app-main {padding-top:1.5rem;padding-bottom:calc(var(--app-footer-height) + 2rem);}
-.app-main :is(input,textarea,select,button,[data-help-label]) {scroll-margin-block:calc(var(--app-header-height) + 1rem) calc(var(--app-footer-height) + 1rem);}
+.app-main :is(input,textarea,select,button,summary,[data-help-label]) {scroll-margin-block:calc(var(--app-header-height) + 1rem) calc(var(--app-footer-height) + 1rem);}
 .app-sticky-tools {top:calc(var(--app-header-height) + .5rem);}
 .app-footer {padding:.75rem 1rem calc(.75rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));}
 .app-footer-inner {display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2.4fr);gap:.75rem;align-items:stretch;}
