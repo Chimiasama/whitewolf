@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 async function saved(page,game='Vampire'){
  await page.addInitScript(()=>localStorage.setItem('whitewolf_locale','pt'));await page.goto('/');
- await page.evaluate(async game=>{const {oInitialCharacter}=await import('/constants.ts');const c={...structuredClone(oInitialCharacter),name:'Camila Álvares',concept:'Investigadora da noite',backstory:'História completa com acentuação: ação, memória e vínculos.',gameType:game,profile:'player',creationCompletedAt:'2026-11-06T12:00:00Z',clan:game==='Vampire'?'brujah':null,tribe:game==='Werewolf'?'blackfuries':null,auspice:game==='Werewolf'?'theurge':null,sire:'Doutora Beatriz',hunger:3,rage:3};const canvas=document.createElement('canvas');canvas.width=40;canvas.height=60;canvas.getContext('2d').fillRect(0,0,40,60);c.portraitUrl=canvas.toDataURL('image/png');c.convictions=[{belief:'Proteger quem não pode se defender.',touchstone:'Doutora Júlia'}];c.skills.Brawl=4;c.attributes.Strength=3;c.disciplines=game==='Vampire'?{presence:1}:{};c.disciplinePowers=game==='Vampire'?{presence:['awe']}:{};localStorage.setItem('whitewolf_save_Camila',JSON.stringify(c));},game);
+ await page.evaluate(async game=>{const {oInitialCharacter}=await import('/constants.ts');const c={...structuredClone(oInitialCharacter),name:'Camila Álvares',concept:'Investigadora da noite',backstory:'História completa com acentuação: ação, memória e vínculos.',gameType:game,profile:'player',creationCompletedAt:'2026-11-06T12:00:00Z',clan:game==='Vampire'?'brujah':null,tribe:game==='Werewolf'?'blackfuries':null,auspice:game==='Werewolf'?'theurge':null,sire:'Doutora Beatriz',hunger:3,rage:3};const canvas=document.createElement('canvas');canvas.width=40;canvas.height=60;canvas.getContext('2d').fillRect(0,0,40,60);c.portraitUrl=canvas.toDataURL('image/png');c.convictions=[{belief:'Proteger quem não pode se defender.',touchstone:'Doutora Júlia'}];c.skills.Brawl=4;c.specialties=[{skill:'Brawl',name:'Defesa em corredores estreitos com pouca iluminação'}];c.attributes.Strength=3;c.disciplines=game==='Vampire'?{presence:1}:{};c.disciplinePowers=game==='Vampire'?{presence:['awe']}:{};localStorage.setItem('whitewolf_save_Camila',JSON.stringify(c));},game);
  await page.getByRole('button',{name:'Abrir personagens salvos'}).click();await page.getByRole('button',{name:'Carregar: Camila',exact:true}).click();
 }
 test('abrir ficha vai direto para jogo; tocar Briga abre teste simples e conserva opções',async({page},info)=>{
@@ -23,6 +23,18 @@ test('concluir criação abre ficha de jogo; edição é explícita e salva as a
 });
 test('PDF real para download, com foto e múltiplas páginas',async({page},info)=>{
  await saved(page);const download=page.waitForEvent('download');await page.getByRole('region',{name:'Personagem em jogo'}).getByRole('button',{name:'Salvar PDF',exact:true}).click();const file=await download;expect(file.suggestedFilename()).toBe('Camila-Alvares-ficha.pdf');const target=info.outputPath('character.pdf');await file.saveAs(target);expect((await readFile(target)).subarray(0,5).toString()).toBe('%PDF-');
+ const region = page.getByRole('region', { name: 'Personagem em jogo' });
+ const format = region.getByLabel('Graduação no PDF');
+ await expect(format).toHaveValue('dots');
+ await format.selectOption('numeric');
+ const numericDownload = page.waitForEvent('download');
+ await region.getByRole('button', { name: 'Salvar PDF', exact: true }).click();
+ const numericFile = await numericDownload;
+ const numericTarget = info.outputPath('character-numeric.pdf');
+ await numericFile.saveAs(numericTarget);
+ const numericBytes = await readFile(numericTarget);
+ expect(numericBytes.subarray(0, 5).toString()).toBe('%PDF-');
+ expect(numericBytes.length).toBeLessThan((await readFile(target)).length);
  const result=await page.evaluate(async()=>{const {buildCharacterPdf}=await import('/lib/characterPdf.ts');const c=JSON.parse(localStorage.getItem('whitewolf_draft_v2')!);const t=key=>key;const pdf=await buildCharacterPdf(c,t);return {pages:pdf.pages,size:pdf.blob.size,warnings:pdf.warnings};});
  expect(result.pages).toBeGreaterThanOrEqual(3);expect(result.size).toBeGreaterThan(10000);expect(result.warnings).toEqual([]);
 });

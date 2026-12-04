@@ -1,3 +1,5 @@
+import { PdfFormatSelect } from './PdfFormatSelect';
+import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useEffect, useState } from 'react';
 import { ClassicHeader, ClassicMarkers, ClassicRating, SheetIdentity, SheetTraitColumns } from './ClassicSheetUI';
@@ -20,11 +22,12 @@ export function OrientCreation({ storageKey, onBack }: { storageKey: string; onB
   });
   const [reference, setReference] = useState<ReferenceEntry>();
   const [pdfState, setPdfState] = useState<'idle' | 'exporting' | 'error'>('idle');
+  const [pdfFormat, setPdfFormat] = useState<PdfRatingFormat>('dots');
   async function exportPdf() {
     setPdfState('exporting');
     try {
       const { exportOrientPdf } = await import('../lib/characterPdf');
-      await exportOrientPdf(c);
+      await exportOrientPdf(c, pdfFormat);
       setPdfState('idle');
     } catch {
       setPdfState('error');
@@ -159,7 +162,7 @@ export function OrientCreation({ storageKey, onBack }: { storageKey: string; onB
           <p>O Darma avança por acontecimentos e testes da crônica.</p>
         </details>
         {c.notes && <section className="classic-summary-card whitespace-pre-wrap"><h3>Anotações</h3>{c.notes}</section>}
-        <div className="flex flex-wrap gap-2"><button className="classic-button" onClick={() => update({ complete: false })}>Editar criação</button><button className="classic-button" onClick={download}>Exportar JSON</button><button className="classic-button classic-primary" onClick={exportPdf} disabled={pdfState === 'exporting'}>{pdfState === 'exporting' ? 'Gerando PDF…' : 'Exportar PDF'}</button></div>
+        <div className="flex flex-wrap gap-2"><button className="classic-button" onClick={() => update({ complete: false })}>Editar criação</button><button className="classic-button" onClick={download}>Exportar JSON</button><PdfFormatSelect value={pdfFormat} onChange={setPdfFormat} disabled={pdfState === 'exporting'} /><button className="classic-button classic-primary" onClick={exportPdf} disabled={pdfState === 'exporting'}>{pdfState === 'exporting' ? 'Gerando PDF…' : 'Exportar PDF'}</button></div>
         {pdfState === 'error' && <p role="alert">Não foi possível gerar o PDF. Tente novamente.</p>}
       </> : <>
         <h2 className="text-xl">{steps[c.step]}</h2>

@@ -1,3 +1,5 @@
+import { PdfFormatSelect } from './PdfFormatSelect';
+import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useState } from 'react';
 import { sfPortuguese } from '../data/sf20Portuguese';
@@ -35,6 +37,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
   const [combo, setCombo] = useState<Combo>({ moves: ['', ''], dizzy: false });
   const [status, setStatus] = useState('');
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfFormat, setPdfFormat] = useState<PdfRatingFormat>('dots');
   const [xpAmount, setXpAmount] = useState(1);
   const [xpNote, setXpNote] = useState('');
   const [xpCategory, setXpCategory] = useState<Exclude<Category,'power'|'renown'>>('techniques');
@@ -386,9 +389,10 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
         const link = document.createElement('a'); link.href = url; link.download = `${fighter.name.trim() || 'lutador'}-sf20.json`; link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }}>Exportar ficha SF20</button>
+      {fighter.complete && <PdfFormatSelect value={pdfFormat} onChange={setPdfFormat} disabled={pdfBusy} />}
       {fighter.complete && <button className={button} type="button" disabled={pdfBusy} onClick={async () => {
         setPdfBusy(true);
-        try { const { exportSF20Pdf } = await import('../lib/characterPdf'); await exportSF20Pdf(fighter, locale); setStatus('PDF SF20 gerado.'); }
+        try { const { exportSF20Pdf } = await import('../lib/characterPdf'); await exportSF20Pdf(fighter, locale, pdfFormat); setStatus('PDF SF20 gerado.'); }
         catch (error) { setStatus((error as Error).message); }
         finally { setPdfBusy(false); }
       }}>Salvar PDF SF20</button>}

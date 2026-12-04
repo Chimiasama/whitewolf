@@ -1,3 +1,5 @@
+import { PdfFormatSelect } from './PdfFormatSelect';
+import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicSpecialtyField } from './ClassicSpecialtyField';
 import { ClassicIdentityField } from './ClassicIdentityField';
 import { darkness1Label } from '../data/darkness1Labels';
@@ -34,6 +36,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
   const [reference, setReference] = useState<ReferenceEntry | null>(null);
   const [status, setStatus] = useState('');
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfFormat, setPdfFormat] = useState<PdfRatingFormat>('dots');
   const [bonusKey, setBonusKey] = useState<keyof typeof changelingCosts>('attributes');
   const [customName, setCustomName] = useState('');
   const [customDots, setCustomDots] = useState(1);
@@ -366,11 +369,12 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       {!complete && step > 0 && <button className={button} type="button" onClick={() => update({ step: step - 1 })}>Etapa anterior</button>}
       {!complete && step < reviewStep && <button className={`${button} classic-primary`} type="button" onClick={() => update({ step: step + 1 })}>Próxima etapa</button>}
       <button className={button} type="button" onClick={exportSheet}>Exportar ficha JSON</button>
+      {complete && <PdfFormatSelect value={pdfFormat} onChange={setPdfFormat} disabled={pdfBusy} />}
       {complete && <button className={button} type="button" disabled={pdfBusy} onClick={async () => {
         setPdfBusy(true);
         try {
           const { exportOtherClassicPdf } = await import('../lib/characterPdf');
-          await exportOtherClassicPdf(character);
+          await exportOtherClassicPdf(character, pdfFormat);
           setStatus('');
         } catch (error) {
           setStatus(error instanceof Error ? error.message : 'Não foi possível preparar o PDF.');

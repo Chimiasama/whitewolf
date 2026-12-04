@@ -1,3 +1,5 @@
+import { PdfFormatSelect } from './PdfFormatSelect';
+import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicSpecialtyField } from './ClassicSpecialtyField';
 import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useState } from 'react';
@@ -34,6 +36,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
   const [traitCost, setTraitCost] = useState(1);
   const [status, setStatus] = useState('');
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfFormat, setPdfFormat] = useState<PdfRatingFormat>('dots');
   const [xpCategory, setXpCategory] = useState<Exclude<Category, 'quintessence'>>('spheres');
   const [xpName, setXpName] = useState('');
   const [award, setAward] = useState(1);
@@ -320,11 +323,12 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
       {!mage.complete && mage.step > 0 && <button className={button} type="button" onClick={() => update({ step: mage.step - 1 })}>Etapa anterior</button>}
       {!mage.complete && mage.step < 6 && <button className={`${button} classic-primary`} type="button" onClick={() => update({ step: mage.step + 1 })}>Próxima etapa</button>}
       <button className={button} type="button" onClick={exportJson}>Exportar ficha M20</button>
+      {mage.complete && <PdfFormatSelect value={pdfFormat} onChange={setPdfFormat} disabled={pdfBusy} />}
       {mage.complete && <button className={button} type="button" disabled={pdfBusy} onClick={async () => {
         setPdfBusy(true);
         try {
           const { exportM20Pdf } = await import('../lib/characterPdf');
-          await exportM20Pdf(mage);
+          await exportM20Pdf(mage, pdfFormat);
           setStatus('PDF M20 gerado.');
         } catch (error) { setStatus((error as Error).message); }
         finally { setPdfBusy(false); }

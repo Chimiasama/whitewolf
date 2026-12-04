@@ -1,3 +1,5 @@
+import { PdfFormatSelect } from './PdfFormatSelect';
+import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicSpecialtyField } from './ClassicSpecialtyField';
 import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useState } from 'react';
@@ -30,6 +32,7 @@ export function W2Creation({ edition = 'w2', storageKey, onBack }: { edition?: G
   const [bonusCategory, setBonusCategory] = useState<W2Bonus>('attributes');
   const [status, setStatus] = useState('');
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfFormat, setPdfFormat] = useState<PdfRatingFormat>('dots');
   const [form, setForm] = useState('Forma Hominídea');
   const { backgrounds, deformities, equipmentReferences, forms: formModifiers, gifts, rituals, groups: traitGroups,
     tribes, riteBackground, riteSkill } = garouRules(edition);
@@ -343,11 +346,12 @@ export function W2Creation({ edition = 'w2', storageKey, onBack }: { edition?: G
       {!c.complete && c.step > 0 && <button type="button" className={button} onClick={() => update({ step: c.step - 1 })}>Etapa anterior</button>}
       {!c.complete && c.step < review && <button type="button" className={`${button} classic-primary`} onClick={() => update({ step: c.step + 1 })}>Próxima etapa</button>}
       <button type="button" className={button} onClick={downloadJson}>Exportar ficha JSON</button>
+      {c.complete && <PdfFormatSelect value={pdfFormat} onChange={setPdfFormat} disabled={pdfBusy} />}
       {c.complete && <button type="button" className={button} disabled={pdfBusy} onClick={async () => {
         setPdfBusy(true);
         try {
           const { exportW2Pdf } = await import('../lib/characterPdf');
-          await exportW2Pdf(c);
+          await exportW2Pdf(c, pdfFormat);
         } catch { setStatus('Não foi possível salvar o PDF.'); }
         finally { setPdfBusy(false); }
       }}>Salvar PDF</button>}

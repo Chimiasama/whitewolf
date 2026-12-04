@@ -1,3 +1,5 @@
+import { PdfFormatSelect } from './PdfFormatSelect';
+import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicSpecialtyField } from './ClassicSpecialtyField';
 import { ClassicIdentityField } from './ClassicIdentityField';
 import { revisedEbonyReference } from '../data/revisedEbonyReferences';
@@ -60,6 +62,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   const [catalogTrait, setCatalogTrait] = useState('');
   const [pdfStatus, setPdfStatus] = useState('');
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfFormat, setPdfFormat] = useState<PdfRatingFormat>('dots');
   const [traitCost, setTraitCost] = useState(1);
   const [bonusCategory, setBonusCategory] = useState<keyof typeof bonusCosts>('Atributos');
 
@@ -389,12 +392,13 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     <footer className="classic-footer">
       {!character.complete && step > 0 && <button type="button" className={button} onClick={() => update({ lastStep: step - 1 })}>Etapa anterior</button>}
       {!character.complete && step < steps.length - 1 && <button type="button" className={`${button} classic-primary`} onClick={() => update({ lastStep: step + 1 })}>Próxima etapa</button>}
+      {character.complete && <PdfFormatSelect value={pdfFormat} onChange={setPdfFormat} disabled={pdfBusy} />}
       {character.complete && <button type="button" className={button} disabled={pdfBusy} onClick={async () => {
         setPdfBusy(true);
         setPdfStatus('');
         try {
           const { exportV20Pdf } = await import('../lib/characterPdf');
-          await exportV20Pdf(character);
+          await exportV20Pdf(character, pdfFormat);
           setPdfStatus(`PDF ${label} gerado.`);
         } catch (failure) {
           setPdfStatus((failure as Error).message);

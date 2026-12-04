@@ -14,7 +14,7 @@ import {alternativeBane,hasAlternativeBane} from '../data/alternativeBanes';
 import { advancement as sfXp, cards as sfCards, attributes as fighterAttributes, skills as fighterSkills, elementalAbsorption, Fighter, labels as fighterLabels, startingHonor } from './sf20';
 import {jsPDF} from 'jspdf';
 import { advancement, labels as mageLabels, attributes as mageAttributes, skills as mageSkills, Mage, sphereLabel } from './m20';
-import { attributes as classicAttributes, evaluateXp, generationRules, healthLevels, vampireRules, V20Character } from './v20';
+import { attributes as classicAttributes, evaluateXp, generationRules, healthLevels, vampireRules, virtueLimit, woundPenalties, V20Character } from './v20';
 import {Capacitor} from '@capacitor/core';
 import {Directory,Filesystem} from '@capacitor/filesystem';
 import {Share} from '@capacitor/share';
@@ -37,7 +37,9 @@ async function font(){
  return fontPromise;
 }
 const labels:Record<string,string>={faction:'Seita ou facção',group:'Grupo',territory:'Território',haven:'Refúgio',caern:'Caern',patron:'Espírito patrono',publicMask:'Máscara pública',sireRelationship:'Relação com o Senhor',debts:'Dívidas e favores',resonance:'Ressonância',spiritRelations:'Relações com espíritos',personalTaboo:'Tabu pessoal',haranoTriggers:'Gatilhos de Harano',haugloskTriggers:'Gatilhos de Hauglosk',name:'Nome',kind:'Tipo',clan:'Clã',tribe:'Tribo',role:'Papel',feeling:'O que sinto',theirFeeling:'O que sente por mim',notes:'Notas',location:'Localização',description:'Descrição',guardian:'Guardião',spirits:'Espíritos',caretakers:'Responsáveis',rites:'Ritos',threats:'Ameaças',agreements:'Acordos',tone:'Tom',lines:'Linhas',veils:'Véus',tools:'Ferramentas',motivation:'Motivação',secret:'Segredo',relationship:'Vínculo',hook:'Gancho'};
-type SheetColumn = { title?: string; rows: readonly string[] };
+export type PdfRatingFormat = 'dots' | 'numeric';
+type SheetRating = { label: string; value: number; specialty?: string };
+type SheetColumn = { title?: string; rows: readonly (string | SheetRating)[] };
 
 type SheetColor = [number, number, number];
 const sheetColors = {
@@ -104,10 +106,22 @@ function sheetHeading(doc: jsPDF, title: string, y: number, color: SheetColor) {
  return y + 9;
 }
 
-function pdfColumns(doc: jsPDF, start: number, columns: readonly SheetColumn[]): number {
+function pdfColumns(doc: jsPDF, start: number, columns: readonly SheetColumn[], format: PdfRatingFormat = 'dots'): number {
  const width = (174 - (columns.length - 1) * 5) / columns.length;
  doc.setFontSize(9);
- const entries = columns.map(({ rows }) => rows.flatMap(row => doc.splitTextToSize(row, width - 4) as string[]));
+ const dotSpacing = 2.3;
+ const entries = columns.map(({ rows }) => {
+  const rated = rows.filter((row): row is SheetRating => typeof row !== 'string');
+  const scale = Math.max(5, ...rated.map(row => row.value));
+  const markerWidth = format === 'dots' ? scale * dotSpacing : 6;
+  return rows.flatMap(row => {
+   const caption = typeof row === 'string' ? row : [row.label, row.specialty].filter(Boolean).join(' · ');
+   const textWidth = width - 4 - (typeof row === 'string' ? 0 : markerWidth + 2);
+   return (doc.splitTextToSize(caption, textWidth) as string[]).map((text, index) => ({
+    text, rating: typeof row === 'string' || index > 0 ? undefined : row.value, scale,
+   }));
+  });
+ });
  const tallest = Math.max(0, ...entries.map(rows => rows.length));
  let y = start;
  for (let row = 0; row < Math.max(1, tallest); row++) {
@@ -125,21 +139,111 @@ function pdfColumns(doc: jsPDF, start: number, columns: readonly SheetColumn[]):
   if (row % 2 === 0 && tallest > 1) { doc.setFillColor(250, 248, 246); doc.rect(18, y - 3.25, 174, 4.5, 'F'); }
   doc.setTextColor(25, 25, 25);
   entries.forEach((lines, index) => {
-   const text = lines[row];
-   if (!text) return;
+   const entry = lines[row];
+   if (!entry) return;
+   const { text, rating, scale } = entry;
    const x = 20 + index * (width + 5);
+   const right = x + width - 4;
    doc.text(text, x, y);
-   const grade = columns[index].title && /: ([0-5])$/.exec(text);
-   if (grade && doc.getTextWidth(text) < width - 15) {
-    doc.setDrawColor(157, 127, 137);
-    doc.setFillColor(115, 66, 83);
-    doc.setLineWidth(.17);
-    for (let dot = 0; dot < 5; dot++) doc.circle(x + width - 13 + dot * 2.3, y - 1.1, .66, dot < Number(grade[1]) ? 'F' : 'S');
+   if (rating === undefined) return;
+   if (format === 'numeric') {
+    doc.text(String(rating), right, y, { align: 'right' });
+    return;
+   }
+   doc.setDrawColor(157, 127, 137);
+   doc.setFillColor(115, 66, 83);
+   doc.setLineWidth(.17);
+   for (let dot = 0; dot < scale; dot++) {
+    doc.circle(right - (scale - dot - .5) * dotSpacing, y - 1.1, .66, dot < rating ? 'F' : 'S');
    }
   });
   y += 4.5;
  }
  return y + 4;
+}
+
+type TrackMark = '' | '/' | '×' | '✱';
+type SheetTrack = {
+ label: string;
+ value?: string;
+ dots?: { capacity: number; filled: number };
+ boxes?: { capacity: number; spent?: number; marks?: readonly TrackMark[] };
+};
+
+function sheetBox(doc: jsPDF, x: number, y: number, mark: TrackMark = '') {
+ doc.rect(x, y, 3.5, 3.5, 'S');
+ if (!mark) return;
+ doc.line(x + .65, y + 2.85, x + 2.85, y + .65);
+ if (mark !== '/') doc.line(x + .65, y + .65, x + 2.85, y + 2.85);
+ if (mark === '✱') doc.line(x + 1.75, y + .45, x + 1.75, y + 3.05);
+}
+
+function pdfTracks(doc: jsPDF, y: number, tracks: readonly SheetTrack[], color: SheetColor, columns = 2) {
+ const width = (174 - (columns - 1) * 4) / columns;
+ const pitch = 4.5;
+ const perLine = Math.floor((width - 8) / pitch);
+ doc.setFontSize(9);
+ for (let start = 0; start < tracks.length; start += columns) {
+  const row = tracks.slice(start, start + columns).map(track => {
+   const caption = track.value === undefined ? track.label : `${track.label} · ${track.value}`;
+   const lines = doc.splitTextToSize(caption, width - 8) as string[];
+   const dotLines = Math.ceil((track.dots?.capacity ?? 0) / perLine);
+   const boxLines = Math.ceil((track.boxes?.capacity ?? 0) / perLine);
+   return { track, lines, dotLines, boxLines };
+  });
+  const captionHeight = Math.max(...row.map(item => item.lines.length)) * 4;
+  const height = 7 + captionHeight + Math.max(...row.map(item => item.dotLines + item.boxLines)) * pitch;
+  if (y + height > 276) { doc.addPage(); y = 20; }
+  row.forEach(({ track, lines, dotLines }, index) => {
+   const x = 18 + index * (width + 4);
+   doc.setFillColor(249, 245, 242);
+   doc.roundedRect(x, y - 4, width, height, 1.5, 1.5, 'F');
+   doc.setTextColor(...color);
+   doc.text(lines, x + 4, y + 1);
+   doc.setDrawColor(...color);
+   doc.setFillColor(...color);
+   doc.setLineWidth(.23);
+   const marksY = y + 2 + captionHeight;
+   if (track.dots) {
+    for (let dot = 0; dot < track.dots.capacity; dot++) {
+     doc.circle(x + 5.75 + (dot % perLine) * pitch, marksY + Math.floor(dot / perLine) * pitch + 1.75, 1.1, dot < track.dots.filled ? 'FD' : 'S');
+    }
+   }
+   if (track.boxes) {
+    for (let box = 0; box < track.boxes.capacity; box++) {
+     const mark = track.boxes.marks?.[box] ?? (box < (track.boxes.spent ?? 0) ? '×' : '');
+     sheetBox(doc, x + 4 + (box % perLine) * pitch, marksY + (dotLines + Math.floor(box / perLine)) * pitch, mark);
+    }
+   }
+  });
+  y += height + 2;
+ }
+ doc.setTextColor(25, 25, 25);
+ return y;
+}
+
+const permanentTrack = (label: string, rating: number, scale = 10, current = rating): SheetTrack => ({
+ label, value: `${current}/${rating}`, dots: { capacity: Math.max(scale, rating), filled: rating },
+ boxes: { capacity: Math.max(scale, rating), spent: Math.max(0, rating - current) },
+});
+
+function pdfWounds(doc: jsPDF, y: number, levels: readonly { label: string; penalty?: number; mark?: TrackMark }[], color: SheetColor) {
+ const width = 174 / levels.length;
+ doc.setFontSize(8);
+ const labels = levels.map(({ label }) => doc.splitTextToSize(label, width - 1.5) as string[]);
+ const labelHeight = Math.max(...labels.map(lines => lines.length)) * 3.5;
+ if (y + labelHeight + 14 > 276) { doc.addPage(); y = 20; }
+ doc.setDrawColor(...color);
+ doc.setTextColor(...color);
+ doc.setLineWidth(.23);
+ levels.forEach(({ penalty, mark }, index) => {
+  const x = 18 + (index + .5) * width;
+  doc.text(labels[index], x, y, { align: 'center' });
+  sheetBox(doc, x - 1.75, y + labelHeight, mark);
+  if (penalty) doc.text(`−${penalty}`, x, y + labelHeight + 7.5, { align: 'center' });
+ });
+ doc.setTextColor(25, 25, 25);
+ return y + labelHeight + 12;
 }
 
 function pdfIdentity(doc: jsPDF, y: number, fields: readonly (readonly [string, string | number | undefined])[]) {
@@ -151,13 +255,13 @@ function pdfIdentity(doc: jsPDF, y: number, fields: readonly (readonly [string, 
  return y;
 }
 
-function pdfTraits(doc: jsPDF, y: number, groups: Record<string, readonly string[]>, row: (name: string) => string | undefined) {
+function pdfTraits(doc: jsPDF, y: number, format: PdfRatingFormat, groups: Record<string, readonly string[]>, row: (name: string) => SheetRating | undefined) {
  return pdfColumns(doc, y, Object.entries(groups).map(([title, names]) => ({
-  title, rows: names.map(row).filter((entry): entry is string => entry !== undefined),
- })));
+  title, rows: names.flatMap(name => row(name) ?? []),
+ })), format);
 }
 
-export async function buildCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt'){
+export async function buildCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt', format: PdfRatingFormat = 'dots'){
  const doc=new jsPDF({unit:'mm',format:'a4',compress:true});
  doc.addFileToVFS('DejaVuSans.ttf',await font());doc.addFont('DejaVuSans.ttf','Reference','normal');doc.setFont('Reference');
  doc.setProperties({title:`Ficha - ${c.name||'Personagem'}`,subject:'Ficha de personagem e referências',creator:'Whitewolf'});
@@ -187,21 +291,36 @@ export async function buildCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'
  if(c.npcTemplate){heading('Paradas do NPC');grid((['physical','social','mental','power'] as const).map((key,i)=>({name:['Física','Social','Mental','Poder'][i],value:c.npcTemplate![key]})),2);}
  else {
   heading('Atributos');
-  y = pdfTraits(doc, y, { Físicos: aAttributeList.slice(0, 3), Sociais: aAttributeList.slice(3, 6), Mentais: aAttributeList.slice(6) },
-   key => `${t('attributes.list.'+key)}: ${c.attributes[key as keyof typeof c.attributes]}`);
+  y = pdfTraits(doc, y, format, { Físicos: aAttributeList.slice(0, 3), Sociais: aAttributeList.slice(3, 6), Mentais: aAttributeList.slice(6) },
+   key => ({ label: t('attributes.list.'+key), value: c.attributes[key as keyof typeof c.attributes] }));
   heading('Habilidades');
-  y = pdfTraits(doc, y, { Físicas: aSkillList.slice(0, 9), Sociais: aSkillList.slice(9, 18), Mentais: aSkillList.slice(18) },
-   key => `${t('skills.list.'+key)}: ${c.skills[key as keyof typeof c.skills]}`);
+  y = pdfTraits(doc, y, format, { Físicas: aSkillList.slice(0, 9), Sociais: aSkillList.slice(9, 18), Mentais: aSkillList.slice(18) },
+   key => ({ label: t('skills.list.'+key), value: c.skills[key as keyof typeof c.skills],
+    specialty: c.specialties.filter(s => s.skill === key).map(s => s.name).join(', ') }));
  }
- if(c.specialties.length)field('Especializações',c.specialties.map(s=>`${t('skills.list.'+s.skill)} (${s.name})`).join('; '));
+ if(c.npcTemplate && c.specialties.length)field('Especializações',c.specialties.map(s=>`${t('skills.list.'+s.skill)} (${s.name})`).join('; '));
  heading('Vantagens e Defeitos');field('Vantagens',c.advantages.map(a=>`${a.name} ${a.cost}`).join('; ')||'Nenhuma');field('Defeitos / complicações',c.flaws.map(a=>`${a.name} ${a.cost}`).join('; ')||'Nenhum');
  if(c.loresheets.length)field('Fichas de Conhecimento',c.loresheets.map(selected=>`${fnGetLoresheets(t).find(sheet=>sheet.id===selected.id)?.name||selected.id} (${selected.level})`).join('; '));
  if(c.clan==='thinblood'){field('Qualidades de Sangue-Ralo',c.thinMerits?.map(key=>THIN_MERITS[key]||key).join('; '));field('Defeitos de Sangue-Ralo',c.thinFlaws?.map(key=>THIN_FLAWS[key]||key).join('; '));field('Maldição herdada',c.thinCurse?clans[c.thinCurse]?.name||c.thinCurse:undefined);}
  heading(wolf?'Renome e Dons':'Disciplinas');
  if(wolf){field('Renome',`Glória ${c.renown.glory}, Honra ${c.renown.honor}, Sabedoria ${c.renown.wisdom}`);field('Dons',(c.gifts||[]).map(g=>W5_GIFTS.find(x=>x.id===g.id)?.name||g.id).join('; ')||'Nenhum');}
- else{for(const [key,dots] of Object.entries(c.disciplines).filter(([,n])=>n>0))field(disciplines[key]?.name||key,dots);field('Geração',c.generation);field('Potência de Sangue',c.bloodPotency);field('Humanidade',c.humanity);}
+ else{for(const [key,dots] of Object.entries(c.disciplines).filter(([,n])=>n>0))field(disciplines[key]?.name||key,dots);field('Geração',c.generation);field('Potência de Sangue',c.bloodPotency);}
  heading('Condição atual');field(wolf?'Fúria':'Fome',wolf?c.rage:c.hunger);
- for(const key of ['health','willpower'] as const){if(c.npcTemplate?.kind==='spirit'&&key==='willpower')continue;const damage=characterDamage(c,key);field(key==='health'?'Vitalidade':'Força de Vontade',`${trackRemaining(c,key)}/${trackCapacity(c,key)} livres; ${damage.superficial} superficial, ${damage.aggravated} agravado`);}
+ const tracks: SheetTrack[] = [];
+ for (const key of ['health', 'willpower'] as const) {
+  if (c.npcTemplate?.kind === 'spirit' && key === 'willpower') continue;
+  const capacity = trackCapacity(c, key);
+  const damage = characterDamage(c, key);
+  tracks.push({
+   label: key === 'health' ? 'Vitalidade' : 'Força de Vontade',
+   value: `${trackRemaining(c, key)}/${capacity} livres`,
+   boxes: { capacity, marks: Array.from({ length: capacity }, (_, index) =>
+    index < damage.aggravated ? '×' : index < damage.aggravated + damage.superficial ? '/' : '') },
+  });
+ }
+ if (!wolf) tracks.push({ label: 'Humanidade', value: String(c.humanity), dots: { capacity: 10, filled: c.humanity } });
+ y = pdfTracks(doc, y, tracks, color, tracks.length);
+ line('/ Dano superficial    × Dano agravado', 8);
  if(wolf){field('Harano',c.harano);field('Hauglosk',c.hauglosk);}
  if(y>55)newPage();
  heading('História, Convicções e Pilares');
@@ -248,13 +367,13 @@ async function deliverPdf(blob: Blob, name: string, suffix: string) {
  return fileName;
 }
 
-export async function exportCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt'){
- const pdf=await buildCharacterPdf(c,t,locale);
+export async function exportCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt', format: PdfRatingFormat = 'dots'){
+ const pdf=await buildCharacterPdf(c,t,locale,format);
  const fileName=await deliverPdf(pdf.blob,c.name,'ficha');
  return {...pdf,fileName};
 }
 
-export async function exportV20Pdf(character: V20Character) {
+export async function exportV20Pdf(character: V20Character, format: PdfRatingFormat = 'dots') {
  const edition = character.edition === 'v1' ? '1ª edição' : character.edition === 'v2' ? '2ª edição' : character.edition === 'v3' ? '3ª edição' : character.edition === 'ebony' ? 'Reino de Ébano' : '20º Aniversário';
  const title = character.edition === 'ebony' ? 'Vampiros do Reino de Ébano' : `Vampiro: A Máscara — ${edition}`;
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
@@ -284,25 +403,40 @@ export async function exportV20Pdf(character: V20Character) {
  ]);
  for (const [name, groups] of [['Atributos', classicAttributes], ['Habilidades', vampireRules(character.edition).abilities]] as const) {
   print(name, 13);
-  y = pdfTraits(doc, y, groups, trait => {
+  y = pdfTraits(doc, y, format, groups, trait => {
    const dots = ratings[name][trait];
    const specialty = dots >= 4 ? character.specialties[trait] : '';
-   return name === 'Atributos' || dots ? `${trait}: ${dots}${specialty ? ` · ${specialty}` : ''}` : undefined;
+   return name === 'Atributos' || dots ? { label: trait, value: dots, specialty } : undefined;
   });
  }
  if (character.weakness) print(`Fraqueza: ${character.weakness}`);
- print(`Sangue: ${Math.min(character.play.blood ?? character.blood, bloodCapacity)}/${bloodCapacity} · Gasto por turno: ${bloodPerTurn}`);
- print(`Força de Vontade atual: ${Math.min(character.play.willpower ?? maxWillpower, maxWillpower)}/${maxWillpower}`);
- for (const [category, traits] of Object.entries(ratings)) {
-  if (['Atributos', 'Habilidades'].includes(category)) continue;
-  y += 3;
-  print(category === 'Humanidade' && character.morality ? character.morality : category, 13);
-  for (const [name, points] of Object.entries(traits)) {
-   if (!points && category !== 'Atributos') continue;
-   const specialty = points >= 4 ? character.specialties[name] : '';
-   const label = name === 'Humanidade' && character.morality ? character.morality : name;
-   print(`${label}: ${points}${specialty ? ` · ${specialty}` : ''}`);
-  }
+ const currentBlood = Math.min(character.play.blood ?? character.blood, bloodCapacity);
+ const currentWillpower = Math.min(character.play.willpower ?? maxWillpower, maxWillpower);
+ const humanity = ratings.Humanidade?.Humanidade;
+ print('Virtudes', 13);
+ y = pdfTracks(doc, y, Object.entries(ratings.Virtudes).map(([name, value]) => ({
+  label: name, value: String(value), dots: { capacity: virtueLimit(name, character), filled: value },
+ })), color, 3);
+ print('Reservas e moralidade', 13);
+ y = pdfTracks(doc, y, [
+  permanentTrack('Força de Vontade', maxWillpower, 10, currentWillpower),
+  { label: 'Pontos de sangue', value: `${currentBlood}/${bloodCapacity} · ${bloodPerTurn} por turno`,
+    boxes: { capacity: bloodCapacity, spent: bloodCapacity - currentBlood } },
+  ...(humanity === undefined ? [] : [{
+   label: character.morality || 'Humanidade', value: String(humanity), dots: { capacity: 10, filled: humanity },
+  }]),
+ ], color, humanity === undefined ? 2 : 3);
+ print(`Vitalidade · ${character.play.condition}`, 13);
+ const damageMarks: Record<string, TrackMark> = { Normal: '/', Contusão: '/', Letal: '×', Agravado: '✱' };
+ y = pdfWounds(doc, y, healthLevels.map((label, index) => ({
+  label, penalty: woundPenalties[index + 1], mark: damageMarks[character.play.damage[index]],
+ })), color);
+ print(character.edition === 'v1' || character.edition === 'v2' ? '/ Normal    ✱ Agravado' : '/ Contusão    × Letal    ✱ Agravado', 8);
+ for (const category of ['Disciplinas', 'Antecedentes'] as const) {
+  const traits = Object.entries(ratings[category]).filter(([, points]) => points > 0);
+  if (!traits.length) continue;
+  print(category, 13);
+  y = pdfIdentity(doc, y, traits.map(([name, points]) => [name, points >= 4 && character.specialties[name] ? `${points} · ${character.specialties[name]}` : points]));
  }
  for (const item of character.qualities) print(`Qualidade: ${item.name} (${item.cost})`);
  for (const item of character.flaws) print(`Defeito: ${item.name} (${item.cost})`);
@@ -315,9 +449,6 @@ export async function exportV20Pdf(character: V20Character) {
  for (const ritual of character.learnedRituals) print(`${ritual.art} · ${ritual.name} (${ritual.level})`);
  for (const power of powers) print(`${power.discipline} ${power.level} · ${power.name}`);
  y += 3;
- print(`Vitalidade · ${character.play.condition}`, 13);
- healthLevels.forEach((level, index) => print(`${level}: ${character.play.damage[index] ?? 'Livre'}`));
- y += 3;
  print(`Experiência · ${balance} disponíveis`, 13);
  for (const entry of history) print(`${entry.label} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`);
  sheetFooter(doc, character.name, color);
@@ -325,7 +456,7 @@ export async function exportV20Pdf(character: V20Character) {
 }
 
 
-export async function exportM20Pdf(mage: Mage) {
+export async function exportM20Pdf(mage: Mage, format: PdfRatingFormat = 'dots') {
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
  doc.addFileToVFS('DejaVuSans.ttf', await font());
  doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
@@ -350,21 +481,30 @@ export async function exportM20Pdf(mage: Mage) {
  ]);
  for (const [category, groups] of [['attributes', mageAttributes], ['skills', mageSkills]] as const) {
   print(mageLabels[category], 13);
-  y = pdfTraits(doc, y, groups, name => {
+  y = pdfTraits(doc, y, format, groups, name => {
    const dots = ratings[category][name];
    const specialty = mage.specialties[name];
-   return category === 'attributes' || dots ? `${name}: ${dots}${specialty ? ` · ${specialty}` : ''}` : undefined;
+   return category === 'attributes' || dots ? { label: name, value: dots, specialty } : undefined;
   });
  }
  for (const [category, traits] of Object.entries(ratings)) {
-  if (category === 'attributes' || category === 'skills') continue;
-  print(category === 'quintessence' ? 'Quintessência' : mageLabels[category as keyof typeof mageLabels], 13);
-  for (const [name, dots] of Object.entries(traits)) {
-   if (!dots && category !== 'quintessence') continue;
-   const label = category === 'spheres' ? sphereLabel(mage, name) : category === name ? (category === 'quintessence' ? 'Quintessência' : mageLabels[category]) : name;
-   print(`${label}: ${dots}${mage.specialties[name] ? ` · ${mage.specialties[name]}` : ''}`);
-  }
+  if (['attributes', 'skills', 'arete', 'willpower', 'quintessence'].includes(category)) continue;
+  const rows = Object.entries(traits).filter(([, dots]) => dots > 0);
+  if (!rows.length) continue;
+  print(mageLabels[category as keyof typeof mageLabels], 13);
+  y = pdfIdentity(doc, y, rows.map(([name, dots]) => [
+   category === 'spheres' ? sphereLabel(mage, name) : name,
+   mage.specialties[name] ? `${dots} · ${mage.specialties[name]}` : dots,
+  ]));
  }
+ print('Arete e reservas', 13);
+ y = pdfTracks(doc, y, [
+  { label: 'Arete', value: String(ratings.arete.arete), dots: { capacity: 10, filled: ratings.arete.arete } },
+  permanentTrack('Força de Vontade', ratings.willpower.willpower),
+  { label: 'Quintessência inicial', value: String(ratings.quintessence.quintessence) },
+ ], color, 3);
+ print('Vitalidade', 13);
+ y = pdfWounds(doc, y, healthLevels.map((label, index) => ({ label, penalty: woundPenalties[index + 1] })), color);
  print('Foco', 13);
  print(`Paradigma: ${mage.paradigm}`);
  print(`Prática: ${mage.practice}`);
@@ -379,7 +519,7 @@ export async function exportM20Pdf(mage: Mage) {
 }
 
 
-export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt') {
+export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt', format: PdfRatingFormat = 'dots') {
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
  doc.addFileToVFS('DejaVuSans.ttf', await font());
  doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
@@ -405,20 +545,26 @@ export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt'
  ]);
  for (const [category, groups] of [['attributes', fighterAttributes], ['skills', fighterSkills]] as const) {
   print(fighterLabels[category], 13);
-  y = pdfTraits(doc, y, groups, name => {
+  y = pdfTraits(doc, y, format, groups, name => {
    const dots = result.ratings[category][name];
-   return category === 'attributes' || dots ? `${name}: ${dots}` : undefined;
+   return category === 'attributes' || dots ? { label: name, value: dots } : undefined;
   });
  }
  print(`Honra permanente: ${startingHonor(fighter)} · Glória permanente: ${fighter.glory}`);
  const absorption = elementalAbsorption(fighter);
  if (absorption) print(`Absorção elemental: +1 contra ${absorption[0]} · −1 contra ${absorption[1]}`);
- for (const [category, traits] of Object.entries(result.ratings)) {
-  if (['power', 'attributes', 'skills'].includes(category)) continue;
-  const title = fighterLabels[category as keyof typeof fighterLabels];
-  print(title, 13);
-  for (const [name, dots] of Object.entries(traits)) if (dots) print(`${category === name ? title : name}: ${dots}`);
+ for (const category of ['backgrounds', 'techniques', 'renown'] as const) {
+  const rows = Object.entries(result.ratings[category]).filter(([, dots]) => dots > 0);
+  if (!rows.length) continue;
+  print(fighterLabels[category], 13);
+  y = pdfIdentity(doc, y, rows);
  }
+ print('Reservas', 13);
+ y = pdfTracks(doc, y, [
+  permanentTrack('Chi', result.ratings.chi.chi),
+  permanentTrack('Força de Vontade', result.ratings.willpower.willpower),
+  { label: 'Saúde', value: String(result.ratings.health.health), boxes: { capacity: result.ratings.health.health } },
+ ], color, 3);
  if (fighter.natural.length) print(`Habilidades naturais: ${fighter.natural.join(', ')}`);
  if (fighter.implants.length) print(`Áreas cibernéticas: ${fighter.implants.join(', ')}`);
  if (fighter.notes) print(fighter.notes);
@@ -442,7 +588,7 @@ export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt'
  return deliverPdf(doc.output('blob'), fighter.name, 'sf20-ficha');
 }
 
-export async function exportOtherClassicPdf(character: OtherCharacter) {
+export async function exportOtherClassicPdf(character: OtherCharacter, format: PdfRatingFormat = 'dots') {
  const title = otherTitles[character.edition];
  const label = (name: string) => usesDarkness1(character) && (character.edition === 'darkness1' || name !== 'Lacaios') ? darkness1Label(name) : name;
  const changeling = isChangeling(character);
@@ -474,14 +620,31 @@ export async function exportOtherClassicPdf(character: OtherCharacter) {
  ]);
  for (const [key, groups] of [['attributes', attributeGroups(character)], ['skills', skillGroups(character)]] as const) {
   print(allocationLabels[key], 13);
-  y = pdfTraits(doc, y, groups, name => {
+  y = pdfTraits(doc, y, format, groups, name => {
    const dots = rating(character, key, name);
-   const specialty = dots >= 4 ? character.changelingSpecialties[name] : '';
-   return key === 'attributes' || dots ? `${label(name)}: ${dots}${specialty ? ` · ${specialty}` : ''}` : undefined;
+   const specialty = changeling
+    ? (dots >= 4 ? character.changelingSpecialties[name] : '')
+    : character.specialties.filter(item => item.skill === name && item.name).map(item => item.name).join(', ');
+   return key === 'attributes' || dots || specialty ? { label: label(name), value: dots, specialty } : undefined;
   });
  }
  print('Valores da ficha', 13);
- y = pdfIdentity(doc, y, [...Object.entries(derived(character)), ['Vitae inicial', character.vitae ?? undefined]]);
+ const values = derived(character);
+ const tracks: SheetTrack[] = [
+  permanentTrack('Força de Vontade', values['Força de Vontade'], values['Força de Vontade']),
+  { label: 'Vitalidade', value: String(values.Vitalidade), boxes: { capacity: values.Vitalidade } },
+ ];
+ const morality = Object.entries(values).find(([name]) => name === 'Moralidade' || name === 'Humanidade');
+ if (morality) tracks.push({ label: morality[0], value: String(morality[1]), dots: { capacity: 10, filled: morality[1]! } });
+ if (values['Reserva de Vitae']) {
+  const capacity = values['Reserva de Vitae'];
+  const current = character.vitae;
+  tracks.push({ label: 'Vitae', value: current === null ? String(capacity) : `${current}/${capacity}`,
+   boxes: { capacity, spent: current === null ? 0 : Math.max(0, capacity - current) } });
+ }
+ y = pdfTracks(doc, y, tracks, color, tracks.length === 3 ? 3 : 2);
+ y = pdfIdentity(doc, y, Object.entries(values).filter(([name]) =>
+  !['Força de Vontade', 'Vitalidade', 'Reserva de Vitae', 'Humanidade', 'Moralidade'].includes(name)));
  const groups: { title: string; key: Allocation; names: readonly string[] }[] = [
   { title: changeling ? 'Artes' : 'Disciplinas', key: 'powers', names: [...new Set([...Object.keys(character.powers), ...Object.keys(character.bonus.powers ?? {})])] },
   ...(changeling ? [{ title: 'Reinos', key: 'realms', names: realms }, { title: 'Antecedentes', key: 'backgrounds', names: changelingBackgrounds }] as const : []),
@@ -494,7 +657,10 @@ export async function exportOtherClassicPdf(character: OtherCharacter) {
  for (const language of character.meritLanguages) print(`Idioma: ${language || 'a especificar'} (1)`);
  for (const item of character.customMerits) print(`Mérito: ${item.name} (${item.dots})`);
  for (const item of character.traits) print(`${item.kind === 'quality' ? 'Qualidade' : 'Defeito'}: ${item.name} (${item.dots})`);
- for (const item of character.specialties) if (item.name) print(`Especialidade: ${label(item.skill)} · ${item.name}`);
+ const renderedSkills = Object.values(skillGroups(character)).flat();
+ for (const item of character.specialties) {
+  if (item.name && (changeling || !renderedSkills.includes(item.skill))) print(`Especialidade: ${label(item.skill)} · ${item.name}`);
+ }
  for (const item of character.aspirations) if (item) print(`Aspiração: ${item}`);
  if (character.ritual) print(`Ritual: ${character.ritual}`);
  if (character.notes) print(character.notes);
@@ -503,7 +669,7 @@ export async function exportOtherClassicPdf(character: OtherCharacter) {
 }
 
 
-export async function exportOrientPdf(character: OrientCharacter) {
+export async function exportOrientPdf(character: OrientCharacter, format: PdfRatingFormat = 'dots') {
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
  doc.addFileToVFS('DejaVuSans.ttf', await font());
  doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
@@ -519,7 +685,7 @@ export async function exportOrientPdf(character: OrientCharacter) {
  ]);
  const trait = (group: OrientGroup) => (name: string) => {
   const value = orientRating(character, group, name);
-  return value > 0 ? `${name}: ${value}` : undefined;
+  return value > 0 ? { label: name, value } : undefined;
  };
  for (const [group, title, groups] of [
   ['attributes', 'Atributos', orientAttributes],
@@ -527,14 +693,17 @@ export async function exportOrientPdf(character: OrientCharacter) {
   ['powers', 'Disciplinas', orientPowers],
  ] as const) {
   y = sheetHeading(doc, title, y, color);
-  y = pdfTraits(doc, y, groups, trait(group));
+  y = pdfTraits(doc, y, format, groups, trait(group));
  }
  y = sheetHeading(doc, 'Vantagens e virtudes', y, color);
  y = pdfColumns(doc, y, [
   {title:'Antecedentes', rows:orientBackgrounds.flatMap(name => trait('backgrounds')(name) ?? [])},
   {title:'Virtudes do Chi', rows:orientCatalog.chi.flatMap(name => trait('chi')(name) ?? [])},
-  {title:'Virtudes da Alma', rows:orientCatalog.soul.flatMap(name => trait('soul')(name) ?? [])},
- ]);
+  {title:'Virtudes da Alma', rows:orientCatalog.soul.filter(name => name !== 'Força de Vontade').flatMap(name => trait('soul')(name) ?? [])},
+ ], format);
+ y = pdfTracks(doc, y, [permanentTrack('Força de Vontade', orientRating(character, 'soul', 'Força de Vontade'))], color, 1);
+ y = sheetHeading(doc, 'Vitalidade', y, color);
+ y = pdfWounds(doc, y, healthLevels.map((label, index) => ({ label, penalty: woundPenalties[index + 1] })), color);
  const sections: [string, readonly string[]][] = [
   ['Forma demoníaca', character.demonForm],
   ['Ritos', character.rites.map(rite => `${rite.name} · Nível ${rite.level}`)],
@@ -550,7 +719,7 @@ export async function exportOrientPdf(character: OrientCharacter) {
  return deliverPdf(doc.output('blob'), character.name, 'oriente-ficha');
 }
 
-export async function exportW2Pdf(character: W2Character) {
+export async function exportW2Pdf(character: W2Character, format: PdfRatingFormat = 'dots') {
  const { backgrounds: w2Backgrounds, gifts: w2Gifts, groups: w2Groups } = garouRules(character.edition);
  const title = garouTitles[character.edition];
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
@@ -566,17 +735,15 @@ export async function exportW2Pdf(character: W2Character) {
  ]);
  for (const [key, title] of [['attributes', 'Atributos'], ['skills', 'Habilidades']] as const) {
   y = sheetHeading(doc, title, y + 2, color);
-  y = pdfTraits(doc, y, w2Groups[key], name => {
+  y = pdfTraits(doc, y, format, w2Groups[key], name => {
    const value = w2Rating(character, key, name);
-   const specialty = value >= 4 && character.specialties[name];
-   return value ? `${name} · ${value}${specialty ? ` · ${specialty}` : ''}` : undefined;
+   const specialty = value >= 4 ? character.specialties[name] : '';
+   return value ? { label: name, value, specialty } : undefined;
   });
  }
  y = sheetHeading(doc, 'Características Garou', y + 2, color);
- y = pdfIdentity(doc, y, [
-  ...w2Stats.map(name => [name, w2Rating(character, name, name)] as const),
-  ...renownNames.map((name, i) => [name, w2Renown(character)[i]] as const),
- ]);
+ y = pdfTracks(doc, y, w2Stats.map(name => permanentTrack(name, w2Rating(character, name, name))), color, 3);
+ y = pdfIdentity(doc, y, renownNames.map((name, i) => [name, w2Renown(character)[i]] as const));
  const gear = [
   ...character.rituals.map(name => ['Ritual', name] as const),
   ...character.fetishes.map(name => ['Fetiche', name.slice(10)] as const),
@@ -589,7 +756,7 @@ export async function exportW2Pdf(character: W2Character) {
   ...gear, ['Deformidades', [...character.deformities, character.customDeformity].filter(Boolean).join(', ')],
  ]);
  y = sheetHeading(doc, 'Vitalidade e anotações', y + 2, color);
- y = pdfIdentity(doc, y, garouVitalities(character).map(name => [name, ['0', '−1', '−1', '−2', '−2', '−5', '—'][vitalities.indexOf(name)]] as const));
+ y = pdfWounds(doc, y, garouVitalities(character).map(label => ({ label, penalty: [0, 1, 1, 2, 2, 5, 0][vitalities.indexOf(label)] })), color);
  if (character.notes) {
   doc.setFontSize(10);
   for (const row of doc.splitTextToSize(character.notes, 174) as string[]) {
