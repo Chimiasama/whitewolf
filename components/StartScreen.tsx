@@ -76,7 +76,7 @@ export function StartScreen({
   onDeleteV20,
   v20Characters,
   onContinue,
-  fifthSaves, onOpenFifth, onDeleteFifth,
+  fifthSaves, onOpenFifth, onDeleteFifth, onLibraryOpen,
   onImport,
   draft,
 }: {
@@ -118,6 +118,7 @@ export function StartScreen({
   ) => void;
   onContinue: () => void;
   fifthSaves: {name:string; game:string; complete:boolean}[];
+  onLibraryOpen: () => void;
   onOpenFifth: (name:string) => void;
   onDeleteFifth: (name:string) => void;
   onImport: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -347,7 +348,7 @@ export function StartScreen({
           {visibleGroups.length ? renderLibrary(visibleGroups) : <p>Nenhum personagem encontrado.</p>}
         </InfoModal>}
         <div className="flex flex-wrap gap-4">
-          <button className="border rounded px-4 py-2" onClick={() => setLibraryOpen(true)}>
+          <button className="border rounded px-4 py-2" onClick={() => {onLibraryOpen(); setLibraryOpen(true);}}>
             Abrir personagens salvos
           </button>
           <label className="border rounded px-4 py-2 cursor-pointer">

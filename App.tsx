@@ -1507,7 +1507,7 @@ const App: React.FC = () => {
     } catch { /* Storage may be disabled. */ }
 
     if(view==='home')return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <StartScreen fifthSaves={fifthSaves} onOpenFifth={fnLoadCharacter} onDeleteFifth={name => {fnDeleteCharacter(name); refreshClassicLibrary(value => value + 1);}} draft={draftSummary} v1Characters={v1Characters} otherCharacters={otherCharacters}
+        <StartScreen onLibraryOpen={() => refreshClassicLibrary(value => value + 1)} fifthSaves={fifthSaves} onOpenFifth={fnLoadCharacter} onDeleteFifth={name => {fnDeleteCharacter(name); refreshClassicLibrary(value => value + 1);}} draft={draftSummary} v1Characters={v1Characters} otherCharacters={otherCharacters}
             expansionCharacters={expansionCharacters} onStartExpansion={(edition, key) => setExpansionSession({ edition, key: key ?? expansionKey(edition) })}
             wraithCharacters={wraithCharacters} onStartWraith={(edition, key) => setWraithSession({ edition, key: key ?? wraithSaveKey(edition) })}
             w2Characters={w2Characters} w3Characters={w3Characters} onStartW2={async (edition, key) => {
