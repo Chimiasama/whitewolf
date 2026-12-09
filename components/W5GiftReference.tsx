@@ -1,4 +1,5 @@
 import React from 'react';
+import { ReferenceText } from './ReferenceText';
 import { w5GiftReference } from '../data/w5GiftReference';
 import { useI18n } from '../lib/i18n';
 
@@ -7,7 +8,7 @@ export function W5GiftReference({ id }: { id: string }) {
   const entry = w5GiftReference(id, locale);
   if (!entry) return null;
   return <>
-    <p className="whitespace-pre-line">{entry.description}</p>
+    <ReferenceText text={entry.description} />
     <dl className="grid gap-1">
       {entry.fields.map(([label, value]) => <div key={label}><dt className="inline font-semibold">{label}</dt>{' '}<dd className="inline">{value}</dd></div>)}
     </dl>

@@ -372,4 +372,67 @@ rituals = [{'name': name, 'level': level, **excerpt(n + 1, stop,
     re.sub(r'^.*Nível (?:Um|Dois|Três|Quatro|Cinco)\s*', '', lines[n - 1]) if re.search(r'Nível ', lines[n - 1])
     else 'O lobisomem realiza este ritual em homenagem a seu espírito' if name == 'Ritmos Ósseos' else '')}
     for (n, name, level), stop in zip(ritual_index, [*[x[0] for x in ritual_index[1:]], 9583])]
+# Rejoin the pieces that the OCR placed out of reading order.
+for name, replacements in {
+    'Força': {
+        'preocu- bação': 'preocupação', 'agiientar': 'aguentar', 'cingiienta': 'cinquenta',
+        'terminar... —': 'terminar...\n\n—', 'o peso. O monstro': 'o peso.\n\nO monstro',
+        'pouco antes. —': 'pouco antes.\n\n—', 'de Hilda. —': 'de Hilda.\n\n—',
+        'Ingrid suspirou. A Característica': 'Ingrid suspirou.\n\nA Característica',
+        'ele — ,': 'ele —,',
+    },
+    'Aliados': {'che- gow': 'chegou', 'que 0 inimigo': 'que o inimigo'},
+    'Portadores da Luz Interior': {
+        'dispos- ário. Entretanto, seus hábitos introspectivos tinham lá suas desvantagens. Havi imos deles. Não tinham tantos Parentes quanto as tribos , € eram tos a auxiliar seus companheiros quando nece a pouqui simples, como os Fianna ou os Roedores de Os: ma raros': 'dispostos a auxiliar seus companheiros quando necessário. Entretanto, seus hábitos introspectivos tinham lá suas desvantagens. Havia pouquíssimos deles. Não tinham tantos Parentes quanto as tribos mais simples, como os Fianna ou os Roedores de Ossos, e eram raros',
+        'qual-quer perspectiva de recuperação. O pior': 'qualquer perspectiva de recuperação.\n\nO pior',
+        'seu centro. Depois': 'seu centro.\n\nDepois', 'chegaram a conclusão': 'chegaram à conclusão',
+        'ancides': 'anciões', 'pass anciões dos Portadores da Luz não mudaram de idéia. ando pelo ultraje, mas os —': 'passando pelo ultraje, mas os anciões dos Portadores da Luz não mudaram de ideia.\n\n—',
+        'Perdoem-nos. Desde': 'Perdoem-nos.\n\nDesde',
+        'a ne trar digna do desafio da Batalha Final. Aos Garou só resta rezar para idade de se reconstruir para se mosque': 'a necessidade de se reconstruir para se mostrar digna do desafio da Batalha Final. Aos Garou só resta rezar para que',
+        'Mais inform: ser encontradas no livro Werewolf Storyteller Companion. sobre os Portadores da Luz Interior podem': 'Mais informações sobre os Portadores da Luz Interior podem ser encontradas no livro Werewolf Storyteller Companion.',
+    },
+    'Totem · Cuco': {
+        'opos puladores excepcionais': 'oposição. Por serem espias e manipuladores excepcionais',
+        '“merecedores”. ção. Por serem espias e mani-': '“merecedores”.',
+        'poder de pa: ta o membro': 'poder de passar despercebido. O jogador que interpreta o membro',
+        'nec r despercebido. O jogador que interpreário': 'necessário',
+        'terá de pa que agora submetido': 'terá de passar no teste mais uma vez e imediatamente, só que agora submetido',
+        'benefício. ar no teste mais uma vez e imediatamente, só': 'benefício.',
+        'tem- ios de qualquer premia: ão': 'temporários de qualquer premiação',
+    },
+    'Fetiche · Sinos de Capela': {
+        'Nível Três e Gnose 6. Quando': 'Quando',
+        'gravi- das Aparentadas, Para criar os sinos de capela, é neces: de proteção ou um espirito-tartaruga no interior de um sino tubular. rio aprisionar um espírito':
+            'grávidas Aparentadas.\n\nPara criar os sinos de capela, é necessário aprisionar um espírito de proteção ou um espírito-tartaruga no interior de um sino tubular.',
+    },
+}.items():
+    for broken, repaired in replacements.items():
+        refs[name]['text'] = refs[name]['text'].replace(broken, repaired)
+
+for passage in gifts + rituals:
+    text = passage['text']
+    for broken, repaired in {
+        'ani- selvagens': 'animais selvagens', 'ensina este Dom. mai': 'ensina este Dom.',
+        'Garou lvo quando': 'Garou (salvo quando', 'provavelmente fugirdo': 'provavelmente fugirão',
+        'usar este Dom à quando o está ativando ou desativando. vontade. Ele simplesmente declara': 'usar este Dom à vontade. Ele simplesmente declara quando o está ativando ou desativando.',
+        'joga-dor': 'jogador', 'qual-quer': 'qualquer', 'nivel da Pelicula': 'nível da Película',
+        'aca- bars se transformando': 'acabará se transformando', 'freqiiéncia': 'frequência',
+        'enxer- gard': 'enxerga', 'se otientar': 'se orientar', 'em relação a visão': 'em relação à visão',
+        'na nature- sível quando': 'na natureza, comem tanto quanto possível quando',
+        'ensina este Dom. za, comem tanto quanto pos:': 'ensina este Dom.',
+        'Nível Um são lugares muito espiritualizados e também sagra- Os caerns dos': 'Nível Um\n\nOs caerns são lugares muito espiritualizados e também sagrados',
+        'empregá-lo. Isso é comumente chamado de “abrir” um caern. Não se deve': 'empregá-lo. Isso é comumente chamado de “abrir” um caern.\n\nNão se deve',
+        'danos sérios para o Garou. Cada caern': 'danos sérios para o Garou.\n\nCada caern',
+        'pode ass ancestrais que tombaram diante da Wyrm. A chave é forjar uma ligação com o espírito do caern. umir a forma Crinos e entoar a litania de seus dA': 'pode assumir a forma Crinos e entoar a litania de seus ancestrais que tombaram diante da Wyrm. A chave é forjar uma ligação com o espírito do caern.',
+        'vencer o espírito do caern para se mos- aern u O personagem preci trar digno. O espírito do parada de dados. Sua dificuldade é igual à Gnose do personagem, a seu nível de caern como uma enquanto': 'O personagem precisa vencer o espírito do caern para se mostrar digno. O espírito do caern usa seu nível de caern como parada de dados. Sua dificuldade é igual à Gnose do personagem, enquanto',
+        'agravados. 0 o resultado de uma reação Esses ferimentos físicos e espirituais antagônica de energia espiritual.': 'agravados. Esses ferimentos físicos e espirituais são o resultado de uma reação antagônica de energia espiritual.',
+        'um vei- culo': 'um veículo', 'Nível Dois Este ritual': 'Nível Dois\n\nEste ritual',
+    }.items():
+        text = text.replace(broken, repaired)
+    if passage['name'] == 'União com a Terra':
+        # The OCR leaves only a fragment of the opening sentence.
+        text = text[text.index('Sistema:'):].replace(
+            'O Garou não pode', 'O Garou não pode sair do lugar até que todos os adversários tenham sido derrotados ou tenham fugido.', 1)
+    passage['text'] = text
+
 (root / 'data/w3Book.json').write_text(json.dumps({'references': refs, 'gifts': gifts, 'rituals': rituals}, ensure_ascii=False, indent=2) + '\n')

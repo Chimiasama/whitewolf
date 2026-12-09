@@ -768,3 +768,115 @@ export async function exportW2Pdf(character: W2Character, format: PdfRatingForma
  sheetFooter(doc, character.name, color);
  return deliverPdf(doc.output('blob'), character.name, `${character.edition}-ficha`);
 }
+
+export async function exportWraithPdf(character: import('./wraith').Wraith, format: PdfRatingFormat = 'dots') {
+ const { arcLabel, wraithGroups, wraithKnownArts, wraithPathos, wraithXp } = await import('./wraith');
+ const { wraithTitles } = await import('./wraithEditions');
+ const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+ doc.addFileToVFS('DejaVuSans.ttf', await font());
+ doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
+ doc.setFont('Reference');
+ const color = sheetColors.mage;
+ const title = wraithTitles[character.edition];
+ const progress = wraithXp(character);
+ doc.setProperties({ title: `Ficha - ${character.name}`, subject: title });
+ let y = sheetCover(doc, character.name, title, color);
+ y = pdfIdentity(doc, y, [
+  ['Conceito', character.concept], ['Natureza', character.nature], ['Comportamento', character.demeanor],
+  ['Jogador', character.player], ['Crônica', character.chronicle], ['Círculo', character.circle],
+  ['Vida', character.life], ['Morte', character.death], ['Arrependimento', character.regret],
+  ...Object.entries(character.guildStatus),
+ ]);
+ const groups = wraithGroups(character.edition);
+ for (const [group, name] of [['attributes', 'Atributos'], ['skills', 'Habilidades']] as const) {
+  y = sheetHeading(doc, name, y, color);
+  y = pdfTraits(doc, y, format, groups[group], label => {
+   const value = progress.rating[group][label];
+   return value ? { label, value, specialty: value >= 4 ? character.specialties[label] : '' } : undefined;
+  });
+ }
+ y = sheetHeading(doc, 'Reservas', y, color);
+ y = pdfTracks(doc, y, [
+  character.edition === 'wr1'
+   ? { label: 'Corpus', value: '10', dots: { capacity: 10, filled: 10 } }
+   : permanentTrack('Corpus', 10),
+  permanentTrack('Força de Vontade', progress.willpower),
+  { label: 'Pathos inicial', value: String(wraithPathos(character)), boxes: { capacity: 10 } },
+ ], color, 3);
+ y = sheetHeading(doc, 'Vantagens', y, color);
+ y = pdfColumns(doc, y, [
+  { title: 'Antecedentes', rows: Object.entries(progress.rating.backgrounds).filter(([, value]) => value).map(([label, value]) => ({ label, value })) },
+  { title: 'Paixões', rows: character.passions.map(item => ({ label: `${item.text} (${item.emotion})`, value: item.points + item.bonus })) },
+  { title: 'Grilhões', rows: character.fetters.map(item => ({ label: item.text, value: item.points + item.bonus })) },
+ ], format);
+ y = sheetHeading(doc, arcLabel(character.edition), y, color);
+ y = pdfIdentity(doc, y, Object.entries(progress.rating.arcs).filter(([, value]) => value));
+ const arts = wraithKnownArts(character, progress);
+ if (arts.length || progress.basic.size) y = pdfColumns(doc, y, [{ rows: [
+  ...arts.map(art => `${art.ref} · nível ${art.level}`),
+  ...Array.from(progress.basic, name => `${name} · Habilidades básicas`),
+ ] }]);
+ y = sheetHeading(doc, `Experiência · ${progress.balance} disponíveis`, y, color);
+ y = pdfColumns(doc, y, [{ rows: progress.history.map(entry => `${entry.label} · ${entry.delta > 0 ? '+' : ''}${entry.delta} XP`) }]);
+ if (character.notes) {
+  y = sheetHeading(doc, 'Anotações', y, color);
+  pdfColumns(doc, y, [{ rows: [character.notes] }]);
+ }
+ sheetFooter(doc, character.name, color);
+ return deliverPdf(doc.output('blob'), character.name, `${character.edition}-ficha`);
+}
+
+export async function exportExpansionPdf(character: import('./expansions').ExpansionCharacter, format: PdfRatingFormat = 'dots') {
+ const { expansionAttributes, expansionSkills, expansionDerived, expansionLabel, expansionValue, chosenExpansionPowers, traitNames, expansionPowerName, prometheanBestowments } = await import('./expansions');
+ const { expansionTitles } = await import('./expansionEditions');
+ const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+ doc.addFileToVFS('DejaVuSans.ttf', await font());
+ doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
+ doc.setFont('Reference');
+ const color = sheetColors.mage;
+ const title = expansionTitles[character.edition];
+ const label = (name: string) => expansionLabel(character.edition,name);
+ doc.setProperties({ title: `Ficha - ${character.name}`, subject: title });
+ let y = sheetCover(doc,character.name,title,color);
+ y = pdfIdentity(doc,y,[
+  ['Conceito',character.concept], ['Identidade sobrenatural',character.lineage], ['Afiliação',character.affiliation],
+  ['Detalhe',character.variant], ['Motivação',character.nature], ['Conduta',character.demeanor], ['Chaves',character.keys.join(', ')],
+  ['Melhoramento',prometheanBestowments[character.lineage] ?? ''],
+ ]);
+ for (const [group, heading, groups] of [
+  ['attributes','Atributos',expansionAttributes(character.edition)],['skills','Habilidades',expansionSkills(character.edition,character.optional)],
+ ] as const) {
+  y = sheetHeading(doc,heading,y,color);
+  y = pdfTraits(doc,y,format,groups,name => {
+   const value = expansionValue(character,group,name);
+   const specialty = character.specialties.filter(item=>item.skill===name && item.name).map(item=>item.name).join(', ');
+   return value ? { label:label(name),value,specialty } : undefined;
+  });
+ }
+ y = sheetHeading(doc,'Características derivadas',y,color);
+ y = pdfIdentity(doc,y,Object.entries(expansionDerived(character)).map(([name,value]) => [label(name),value]));
+ y = sheetHeading(doc,'Antecedentes e Méritos',y,color);
+ y = pdfIdentity(doc,y,traitNames(character,'advantages').flatMap(name => {
+  const value = expansionValue(character,'advantages',name);
+  return value ? [[label(name),value] as const] : [];
+ }));
+ y = sheetHeading(doc,expansionPowerName(character.edition),y,color);
+ y = pdfIdentity(doc,y,traitNames(character,'powers').flatMap(name => {
+  const value = expansionValue(character,'powers',name);
+  return value ? [[name,value] as const] : [];
+ }));
+ y = pdfColumns(doc,y,[{ rows: chosenExpansionPowers(character).map(power => `${power.group} · ${power.name} (${power.level})`) }]);
+ const notes = [
+  ...character.echoes.filter(Boolean).map(text => `Eco · ${text}`),
+  ...character.minorAspects.filter(Boolean).map(text => `Aspecto menor · ${text}`),
+  ...character.majorAspects.filter(Boolean).map(text => `Aspecto maior · ${text}`),
+  ...character.traits.map(item => `${item.name} · ${item.value}`),
+  character.notes,
+ ].filter(Boolean);
+ if (notes.length) {
+  y = sheetHeading(doc,'Anotações',y,color);
+  pdfColumns(doc,y,[{ rows:notes }]);
+ }
+ sheetFooter(doc,character.name,color);
+ return deliverPdf(doc.output('blob'),character.name,`${character.edition}-ficha`);
+}

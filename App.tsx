@@ -1,12 +1,11 @@
-import { parseW2, w2Library, w2SaveKey, type GarouEdition } from './lib/w2';
+import { isExpansionEdition, expansionEditions, expansionLibrary, expansionKey, type ExpansionEdition } from './lib/expansionEditions';
+import { isWraithEdition, wraithEditions, wraithLibrary, wraithSaveKey, type WraithEdition } from './lib/wraithEditions';
+import { w2Library, w2SaveKey, type GarouEdition } from './lib/garouEditions';
 import { FifthEditionReference } from './components/FifthEditionReference';
 import { orientLibrary, orientSaveKey, parseOrient } from './lib/orient';
 import { isOtherEdition, otherLibrary, otherSaveKey, otherTitles, parseOtherCharacter, type OtherEdition } from './lib/otherClassic';
-import { SF20Creation } from './components/SF20Creation';
 import { fighterKey, listFighters, parseFighter } from './lib/sf20';
-import { M20Creation } from './components/M20Creation';
 import { listMages, mageKey, parseMage } from './lib/m20';
-import { V20Creation } from './components/V20Creation';
 import { listV20Characters, newV20SaveKey, parseV20Character } from './lib/v20';
 import {PredatorBenefits} from './components/PredatorBenefits';
 import {powerPrerequisitesMet} from "./lib/powerRequirements";
@@ -485,6 +484,11 @@ const Notification: React.FC<{ message: string; type: 'success' | 'error'; onClo
 const gothicBackgroundStyle = {background:'var(--app-bg)'};
 
 // --- APP COMPONENT --- //
+const SF20Creation = lazy(() => import('./components/SF20Creation').then(module => ({ default: module.SF20Creation })));
+const M20Creation = lazy(() => import('./components/M20Creation').then(module => ({ default: module.M20Creation })));
+const V20Creation = lazy(() => import('./components/V20Creation').then(module => ({ default: module.V20Creation })));
+const ExpansionCreation = lazy(() => import('./components/ExpansionCreation').then(module => ({ default: module.ExpansionCreation })));
+const WraithCreation = lazy(() => import('./components/WraithCreation').then(module => ({ default: module.WraithCreation })));
 const OrientCreation = lazy(() => import('./components/OrientCreation').then(module => ({ default: module.OrientCreation })));
 const W2Creation = lazy(() => import('./components/W2Creation').then(module => ({ default: module.W2Creation })));
 const OtherClassicCreation = lazy(() => import('./components/OtherClassicCreation').then(module => ({
@@ -528,6 +532,8 @@ const App: React.FC = () => {
     const [activeSaveName,setActiveSaveName]=useState<string|null>(null);
     const [sf20Session, setSF20Session] = useState<string | null>(null);
     const [m20Session, setM20Session] = useState<string | null>(null);
+    const [expansionSession, setExpansionSession] = useState<{ key: string; edition: ExpansionEdition } | null>(null);
+    const [wraithSession, setWraithSession] = useState<{ key: string; edition: WraithEdition } | null>(null);
     const [orientSession, setOrientSession] = useState<string | null>(null);
     const [w2Session, setW2Session] = useState<{ key: string; edition: GarouEdition } | null>(null);
     const [otherSession, setOtherSession] = useState<{ key: string; edition: OtherEdition } | null>(null);
@@ -734,7 +740,7 @@ const App: React.FC = () => {
         if (file.size > 8 * 1024 * 1024) { fnShowNotification('JSON excede 8 MB.', 'error'); e.target.value=''; return; }
         const reader = new FileReader();
         reader.onerror = () => fnShowNotification('Não foi possível ler o arquivo.', 'error');
-        reader.onload = (event) => {
+        reader.onload = async (event) => {
             try {
                 const oLoaded = JSON.parse(event.target?.result as string);
                 if (oLoaded?.edition === 'sf20') {
@@ -753,6 +759,25 @@ const App: React.FC = () => {
                     setM20Session(key);
                     return;
                 }
+                if (isExpansionEdition(oLoaded?.edition)) {
+                    const { loadExpansionBook, parseExpansion } = await import('./lib/expansions');
+                    await loadExpansionBook(oLoaded.edition);
+                    const imported = parseExpansion(oLoaded);
+                    const key = expansionKey(imported.edition);
+                    localStorage.setItem(key, JSON.stringify(imported));
+                    setView('home');
+                    setExpansionSession({ key, edition: imported.edition });
+                    return;
+                }
+                if (isWraithEdition(oLoaded?.edition)) {
+                    const { parseWraith } = await import('./lib/wraith');
+                    const imported = parseWraith(oLoaded);
+                    const key = wraithSaveKey(imported.edition);
+                    localStorage.setItem(key, JSON.stringify(imported));
+                    setView('home');
+                    setWraithSession({ key, edition: imported.edition });
+                    return;
+                }
                 if (oLoaded?.edition === 'orient') {
                     const imported = parseOrient(oLoaded);
                     const key = orientSaveKey();
@@ -762,6 +787,7 @@ const App: React.FC = () => {
                     return;
                 }
                 if (oLoaded?.edition === 'w2' || oLoaded?.edition === 'w3') {
+                    const {parseW2} = await import('./lib/w2');
                     const imported = parseW2(oLoaded);
                     const key = w2SaveKey(imported.edition);
                     localStorage.setItem(key, JSON.stringify(imported));
@@ -1394,7 +1420,7 @@ const App: React.FC = () => {
     };
 
     if (sf20Session) return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <SF20Creation storageKey={sf20Session} onBack={() => setSF20Session(null)} />
+        <Suspense fallback={<p role="status">Carregando criação…</p>}><SF20Creation storageKey={sf20Session} onBack={() => setSF20Session(null)} /></Suspense>
     </div>;
     let sf20Characters: ReturnType<typeof listFighters> = [];
     if (view === 'home' && !m20Session && !v20Session) {
@@ -1405,7 +1431,19 @@ const App: React.FC = () => {
         try { m20Characters = listMages(localStorage); } catch { /* Storage may be disabled. */ }
     }
     if (m20Session) return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <M20Creation storageKey={m20Session} onBack={() => setM20Session(null)} />
+        <Suspense fallback={<p role="status">Carregando criação…</p>}><M20Creation storageKey={m20Session} onBack={() => setM20Session(null)} /></Suspense>
+    </div>;
+
+    if (expansionSession) return <div key={expansionSession.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+        <Suspense fallback={<p role="status">Carregando criação…</p>}>
+            <ExpansionCreation edition={expansionSession.edition} storageKey={expansionSession.key} onBack={() => setExpansionSession(null)} />
+        </Suspense>
+    </div>;
+
+    if (wraithSession) return <div key={wraithSession.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+        <Suspense fallback={<p role="status">Carregando Aparição…</p>}>
+            <WraithCreation edition={wraithSession.edition} storageKey={wraithSession.key} onBack={() => setWraithSession(null)} />
+        </Suspense>
     </div>;
 
     if (orientSession) return <div key={orientSession} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
@@ -1433,9 +1471,13 @@ const App: React.FC = () => {
     let v3Characters: typeof v20Characters = [];
     let v2Characters: typeof v20Characters = [];
     let v1Characters: typeof v20Characters = [];
+    const expansionCharacters: Record<ExpansionEdition, typeof v20Characters> = { hunter1: [], daFae: [], lost1: [], promethean1: [], geist1: [] };
+    const wraithCharacters: Record<WraithEdition, typeof v20Characters> = { wr1: [], wr2: [], wr20: [] };
     const otherCharacters: Record<OtherEdition, typeof v20Characters> = { darkness1: [], requiem1: [], requiem2: [], changeling2: [] };
     if (view === 'home' && !v20Session) {
         try { v20Characters = listV20Characters(localStorage); v2Characters = listV20Characters(localStorage, 'v2');
+            for (const edition of expansionEditions) expansionCharacters[edition] = expansionLibrary(localStorage, edition);
+            for (const edition of wraithEditions) wraithCharacters[edition] = wraithLibrary(localStorage, edition);
             w2Characters = w2Library(localStorage);
             w3Characters = w2Library(localStorage, 'w3');
             orientCharacters = orientLibrary(localStorage);
@@ -1445,12 +1487,39 @@ const App: React.FC = () => {
             for (const edition of Object.keys(otherTitles).filter(isOtherEdition)) otherCharacters[edition] = otherLibrary(localStorage, edition); } catch { /* Storage may be disabled. */ }
     }
     if (v20Session) return <div key={v20Session} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <V20Creation storageKey={v20Session} onBack={() => setV20Session(null)} />
+        <Suspense fallback={<p role="status">Carregando criação…</p>}><V20Creation storageKey={v20Session} onBack={() => setV20Session(null)} /></Suspense>
     </div>;
 
+    const fifthSaves: {name:string; game:string; complete:boolean}[] = [];
+    if (view === 'home') try {
+        const names = new Set<string>();
+        for (let index = 0; index < localStorage.length; index++) {
+            const key = localStorage.key(index);
+            const prefix = key?.startsWith(SAVE_PREFIX) ? SAVE_PREFIX : key?.startsWith(LEGACY_SAVE_PREFIX) ? LEGACY_SAVE_PREFIX : undefined;
+            if (key && prefix) names.add(key.slice(prefix.length));
+        }
+        for (const name of [...names].sort()) {
+            try {
+                const value = JSON.parse(localStorage.getItem(SAVE_PREFIX + name) ?? localStorage.getItem(LEGACY_SAVE_PREFIX + name) ?? 'null');
+                if (value) fifthSaves.push({name, game:value.gameType === GameType.Werewolf ? 'Lobisomem: O Apocalipse' : 'Vampiro: A Máscara', complete:!!value.creationCompletedAt});
+            } catch { /* Ignore unreadable records. */ }
+        }
+    } catch { /* Storage may be disabled. */ }
+
     if(view==='home')return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <StartScreen draft={draftSummary} v1Characters={v1Characters} otherCharacters={otherCharacters}
-            w2Characters={w2Characters} w3Characters={w3Characters} onStartW2={(edition, key) => setW2Session({ edition, key: key ?? w2SaveKey(edition) })}
+        <StartScreen fifthSaves={fifthSaves} onOpenFifth={fnLoadCharacter} onDeleteFifth={name => {fnDeleteCharacter(name); refreshClassicLibrary(value => value + 1);}} draft={draftSummary} v1Characters={v1Characters} otherCharacters={otherCharacters}
+            expansionCharacters={expansionCharacters} onStartExpansion={(edition, key) => setExpansionSession({ edition, key: key ?? expansionKey(edition) })}
+            wraithCharacters={wraithCharacters} onStartWraith={(edition, key) => setWraithSession({ edition, key: key ?? wraithSaveKey(edition) })}
+            w2Characters={w2Characters} w3Characters={w3Characters} onStartW2={async (edition, key) => {
+                if (key) try {
+                    const { parseW2 } = await import('./lib/w2');
+                    parseW2(JSON.parse(localStorage.getItem(key) ?? 'null'));
+                } catch {
+                    fnShowNotification('Não foi possível abrir a ficha de Lobisomem. O arquivo salvo foi preservado.', 'error');
+                    return;
+                }
+                setW2Session({ edition, key: key ?? w2SaveKey(edition) });
+            }}
             orientCharacters={orientCharacters} onStartOrient={key => setOrientSession(key ?? orientSaveKey())}
             ebonyCharacters={ebonyCharacters} onStartEbony={key => setV20Session(key ?? newV20SaveKey('ebony'))}
             v3Characters={v3Characters} onStartV3={key => setV20Session(key ?? newV20SaveKey('v3'))}
@@ -1485,8 +1554,7 @@ const App: React.FC = () => {
                 fnSetCharacter(c);fnSetStep(REVIEW_STEP);
             }else{fnSetCharacter({...oInitialCharacter,gameType:game,profile:'player',name:identity.name,concept:identity.concept});fnSetStep(1);setPanels({nature:'tribe',capacities:'attributes',powers:'predator',resources:'advantages'});}
             setView('creator');
-        }} onContinue={()=>{try{const raw=localStorage.getItem('whitewolf_draft_v2');if(!raw)return;const c=parseCharacter(JSON.parse(raw));fnSetCharacter(c);setActiveSaveName(localStorage.getItem('whitewolf_draft_save_v1')||null);let step=1;try{const meta=JSON.parse(localStorage.getItem('whitewolf_flow_v1')||'{}');if(Number.isInteger(meta.step)&&meta.step>=1&&meta.step<=REVIEW_STEP)step=meta.step;if(meta.panels&&typeof meta.panels==='object')setPanels(prev=>Object.fromEntries(Object.entries(prev).map(([key,value])=>[key,typeof meta.panels[key]==='string'?meta.panels[key]:value])) as typeof prev);}catch{}fnSetStep(c.creationCompletedAt?REVIEW_STEP:step);setView(c.creationCompletedAt?'sheet':'creator');}catch(err){fnShowNotification(err instanceof Error?err.message:'Não foi possível abrir o rascunho.','error');}}} onLibrary={()=>{fnSetStorageMode('load');fnSetShowStorage(true);}} onImport={fnImportJSON}/>
-        {bShowStorage&&<StorageModal mode={sStorageMode} onClose={()=>fnSetShowStorage(false)} currentName={activeSaveName||oCharacter.name} onSave={fnSaveCharacter} onLoad={fnLoadCharacter} onDelete={fnDeleteCharacter}/>}
+        }} onContinue={()=>{try{const raw=localStorage.getItem('whitewolf_draft_v2');if(!raw)return;const c=parseCharacter(JSON.parse(raw));fnSetCharacter(c);setActiveSaveName(localStorage.getItem('whitewolf_draft_save_v1')||null);let step=1;try{const meta=JSON.parse(localStorage.getItem('whitewolf_flow_v1')||'{}');if(Number.isInteger(meta.step)&&meta.step>=1&&meta.step<=REVIEW_STEP)step=meta.step;if(meta.panels&&typeof meta.panels==='object')setPanels(prev=>Object.fromEntries(Object.entries(prev).map(([key,value])=>[key,typeof meta.panels[key]==='string'?meta.panels[key]:value])) as typeof prev);}catch{}fnSetStep(c.creationCompletedAt?REVIEW_STEP:step);setView(c.creationCompletedAt?'sheet':'creator');}catch(err){fnShowNotification(err instanceof Error?err.message:'Não foi possível abrir o rascunho.','error');}}} onImport={fnImportJSON}/>
         {oNotification&&<Notification message={oNotification.message} type={oNotification.type} onClose={()=>fnSetNotification(null)}/>}
     </div>;
 

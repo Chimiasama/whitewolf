@@ -1,4 +1,5 @@
 import React from 'react';
+import { ReferenceText } from './ReferenceText';
 import { NECROMANTIC_POWERS } from '../data/expandedPowers';
 import { v5RitualReference, v5RitualRules } from '../data/v5RitualReference';
 import { BLOOD_RITUALS } from '../data/bloodRituals';
@@ -22,7 +23,7 @@ export function RitualReference({ ritual, ceremony = false }: { ritual: Ritual; 
   return <div className="space-y-3">
     <p>{pt ? 'Nível' : 'Level'} {ritual.level} · {pt ? 'Aprendizado' : 'Learning'} {ritual.level * 3} XP</p>
     {ritual.prerequisite && <p>{pt ? 'Poder obrigatório' : 'Required power'}: {prerequisite?.name ?? ritual.prerequisite}</p>}
-    <p className="whitespace-pre-line">{entry?.text ?? ritual.description}</p>
+    <ReferenceText text={entry?.text ?? ritual.description} />
     {entry && <a className="underline" href={entry.sourceUrl} target="_blank" rel="noreferrer">
       {entry.source}{entry.community && (pt ? ' · Conteúdo comunitário' : ' · Community content')}
     </a>}
@@ -30,7 +31,7 @@ export function RitualReference({ ritual, ceremony = false }: { ritual: Ritual; 
       <summary className="cursor-pointer font-semibold">
         {pt ? 'Regras de conjuração' : 'Casting rules'}
       </summary>
-      <p className="whitespace-pre-line">{rules.text}</p>
+      <ReferenceText text={rules.text} />
     </details>}
   </div>;
 }

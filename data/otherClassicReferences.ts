@@ -6,7 +6,7 @@ import { requiem1ReferenceNote } from './requiem1ReferenceNotes';
 import excerpts from './otherClassicBookExcerpts';
 import requiem1Pt from '../docs/traducoes/requiem-1.json' with { type: 'json' };
 import requiem2Pt from '../docs/traducoes/requiem-2.json' with { type: 'json' };
-import { otherTitles, type OtherEdition } from '../lib/otherClassic';
+import { attributeGroups, newOtherCharacter, otherTitles, skillGroups, type OtherEdition } from '../lib/otherClassic';
 import type { ReferenceEntry } from '../components/ClassicReference';
 
 const files: Record<Exclude<OtherEdition, 'darkness1'>, string> = {
@@ -33,6 +33,9 @@ const baseExcerpts: Record<string, { title: string; text: string; pages: string 
   ...darkness1Excerpts,
   ...darkness1ScannedExcerpts,
 };
+
+const mortal = newOtherCharacter('darkness1');
+const sharedTraitNames = new Set([...Object.values(attributeGroups(mortal)).flat(), ...Object.values(skillGroups(mortal)).flat()]);
 
 function derivedNote(edition: OtherEdition, title: string, locale: 'pt' | 'en'): ReferenceEntry | undefined {
   const changeling: Record<string, Note> = {
@@ -82,7 +85,14 @@ export function otherReference(edition: OtherEdition, name: string, locale: 'pt'
   const source: (typeof excerpts)[string] = translated ? translations[edition] : excerpts[edition];
   if (!Object.hasOwn(source, name)) {
     const effectiveLocale = edition === 'changeling2' ? 'pt' : locale;
-    return derivedNote(edition, name, effectiveLocale) ?? (edition === 'requiem1' ? requiem1ReferenceNote(name, locale) : undefined);
+    const local = derivedNote(edition, name, effectiveLocale) ?? (edition === 'requiem1' ? requiem1ReferenceNote(name, locale) : undefined);
+    if (local || edition !== 'requiem2' || locale !== 'pt') return local;
+    // Borrow descriptive traits only. Combat and derived traits follow their own edition.
+    const shared = baseExcerpts[name];
+    if (shared && sharedTraitNames.has(name)) {
+      return { title:shared.title, text:shared.text, language:'pt-BR', source:`O Mundo das Trevas · p. ${shared.pages}` };
+    }
+    return;
   }
   const excerpt = source[name];
   return { title: name, text: excerpt.text, language: translated || edition === 'changeling2' ? 'pt-BR' : 'en',

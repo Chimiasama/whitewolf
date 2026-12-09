@@ -1,10 +1,9 @@
-import { w3Backgrounds, w3Book, w3Deformities, w3Forms, w3Restricted, w3Skills, w3Title } from './w3Rules';
+import { w3Backgrounds, w3Book, w3Deformities, w3Forms, w3Restricted, w3Skills } from './w3Rules';
 import book from '../data/w2Book.json' with { type: 'json' };
 import type { ReferenceEntry } from '../components/ClassicReference';
 
-export const w2Title = 'Lobisomem: O Apocalipse — 2ª edição';
-export type GarouEdition = 'w2' | 'w3';
-export const garouTitles = { w2: w2Title, w3: w3Title };
+import { garouTitles, type GarouEdition } from './garouEditions';
+export { garouTitles, w2Title, w2Library, w2SaveKey, type GarouEdition } from './garouEditions';
 export const w2Steps = ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Bônus', 'Revisão'];
 export const races = { Hominídeo: 1, Impuro: 3, Lupino: 5 };
 export const renownNames = ['Glória', 'Honra', 'Sabedoria'] as const;
@@ -229,8 +228,6 @@ export function checkW2(c: W2Character) {
   return issues;
 }
 
-const prefix = (edition: GarouEdition) => `whitewolf_${edition}_character_v1:`;
-export const w2SaveKey = (edition: GarouEdition = 'w2') => prefix(edition) + Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
 export function parseW2(input: unknown): W2Character {
   if (!input || typeof input !== 'object') throw new Error('Ficha inválida.');
   const raw = input as Record<string, unknown>;
@@ -288,16 +285,4 @@ export function parseW2(input: unknown): W2Character {
   c.complete = raw.complete;
   if (c.complete && checkW2(c).length) throw new Error('A ficha finalizada contém pendências.');
   return c;
-}
-export function w2Library(storage: Storage, edition: GarouEdition = 'w2') {
-  const entries: { key: string; name: string; complete: boolean }[] = [];
-  for (let i = 0; i < storage.length; i++) {
-    const key = storage.key(i);
-    if (!key?.startsWith(prefix(edition))) continue;
-    try {
-      const { name, complete } = parseW2(JSON.parse(storage.getItem(key) ?? 'null'));
-      entries.push({ key, name, complete });
-    } catch { /* Ignore malformed saves. */ }
-  }
-  return entries;
 }

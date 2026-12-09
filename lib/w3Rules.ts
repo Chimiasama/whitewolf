@@ -1,6 +1,5 @@
 import book from '../data/w3Book.json' with { type: 'json' };
 
-export const w3Title = 'Lobisomem: O Apocalipse — 3ª edição revisada';
 export const w3Skills = {
   Talentos: ['Prontidão', 'Esportes', 'Briga', 'Esquiva', 'Empatia', 'Expressão', 'Intimidação', 'Instinto Primitivo', 'Manha', 'Lábia'],
   Perícias: ['Empatia com Animais', 'Ofícios', 'Condução', 'Etiqueta', 'Armas de Fogo', 'Liderança', 'Armas Brancas', 'Performance', 'Furtividade', 'Sobrevivência'],

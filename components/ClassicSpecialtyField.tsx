@@ -16,14 +16,16 @@ function examplesFrom(text: string) {
     .filter(value => value.length > 1 && value.length <= 55);
 }
 
-export function ClassicSpecialtyField({ trait, value, onChange, bookText = '' }: {
+export function ClassicSpecialtyField({ trait, value, onChange, bookText = '', locale: preferredLocale }: {
   key?: React.Key;
   trait: string;
   value: string;
   onChange: (value: string) => void;
   bookText?: string;
+  locale?: 'pt' | 'en';
 }) {
-  const { locale } = useI18n();
+  const i18n = useI18n();
+  const locale = preferredLocale ?? i18n.locale;
   const examples = [...new Set(examplesFrom(bookText))];
   const label = locale === 'pt' ? `Especialização de ${trait}` : `Specialty for ${trait}`;
   const generateLabel = locale === 'pt' ? 'Sortear exemplo' : 'Random example';

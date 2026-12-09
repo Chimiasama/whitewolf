@@ -14,8 +14,11 @@ layouts = {edition: BookLayout(lines, edition) for edition, lines in contents.it
 
 def record(edition, key, start, stop, chapter, *additional_ranges):
     ranges = [(start, stop), *additional_ranges]
-    text = "\n\n".join(layouts[edition].format(first, last, key) for first, last in ranges)
+    text = layouts[edition].format_ranges(ranges, key)
     if text:
+        if edition == 'v20':
+            text = text.replace('pré- existente', 'preexistente')
+            text = re.sub(r'(?m)^•+(?: +•+)+(?= )', lambda m: m[0].replace(' ', ''), text)
         source = ", ".join(f"{first}–{last - 1}" for first, last in ranges)
         references[edition][key] = [text, f"{chapter} · linhas {source}"]
 
@@ -63,6 +66,22 @@ sections('m20', [(contents['m20'][i-1].strip(), i) for i, line in enumerate(cont
 
 from classic_reference_ranges import index_ranges
 index_ranges(record, sections)
+# The OCR inserts another column into these power descriptions.
+for power, ranges in {
+    'sentir vitalidade': [(37660,37671),(37703,37723)],
+    'a vingança de samiel': [(39287,39297),(39404,39415)],
+    'sondar a morada': [(39393,39404),(39452,39466)],
+    'sentidos aguçados': [(10888,10931),(10948,10962)],
+    'aparição': [(11792,11798),(11820,11839)],
+    'chicotear': [(16294,16306),(16345,16352)],
+    'fascínio': [(16341,16345),(16352,16391)],
+    'aspecto maleável': [(20678,20683),(20614,20629)],
+    'moldar a carne': [(20629,20656)],
+    'moldar os ossos': [(20656,20665),(20683,20716)],
+    'jogo de sombras': [(15850,15889),(15895,15901)],
+}.items():
+    record('v20','Poder: ' + power,*ranges[0],'cap. 4 · Disciplinas',*ranges[1:])
+
 
 for alias, original in {
     'Berserker / Atavismo de Estresse': 'Berserker/ Atavismo de Estresse',

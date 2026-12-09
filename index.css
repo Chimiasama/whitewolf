@@ -710,3 +710,16 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 .classic-requirements li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; border-radius: .45rem; padding: .3rem .5rem; background: var(--sheet-deep); }
 .classic-requirements strong { color: var(--sheet-accent); }
 .classic-requirements [data-pending="true"] strong { color: #f5d38d; }
+
+button.reference-touch {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+@media (max-width: 639px) {
+  .classic-creator-compact .classic-header { padding: .65rem; }
+  .classic-creator-compact .classic-title { gap: .5rem; margin-top: .4rem; }
+  .classic-creator-compact .classic-title h1 { font-size: 1rem; line-height: 1.2; }
+  .classic-creator-compact .classic-emblem { display: none; }
+  .classic-creator-compact .classic-steps { display: flex; overflow-x: auto; gap: .3rem; }
+  .classic-creator-compact .classic-steps button { flex: 0 0 auto; min-height: 44px; }
+}

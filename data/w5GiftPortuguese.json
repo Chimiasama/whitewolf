@@ -28,7 +28,7 @@
     "system": "Ao ativar este dom, a dificuldade de todos os testes de consciência feitos pelo jogador são reduzidos pela Sabedoria do personagem, para um mínimo de 2. este Dom pode ser usado em qualquer forma."
   },
   "native-spirit-of-the-fray": {
-    "description": "Movendo-se como um borrão de pêlos, garras e músculos, o Garou é capaz de atacar vários oponentes ao seu alcance. Um wolverine- ou texugo-espírito concede este dom.",
+    "description": "Movendo-se como um borrão de pêlos, garras e músculos, o Garou é capaz de atacar vários oponentes ao seu alcance. Um espírito de carcaju ou de texugo concede este Dom.",
     "system": "este Dom permite que o Garou ataque oponentes adicionais, ao alcance, até a glória do personagem, sem penalidade. Faça um único teste de ataque e aplique-o a cada oponente envolvido e coberto pela despesa de Fúria (ver custo). Qualquer bônus adicional para o ataque se aplica a todos os adversários."
   },
   "native-thwarting-the-arrow": {
@@ -160,7 +160,7 @@
     "system": "O jogador faz um teste Raciocínio + Sabedoria contra uma dificuldade dependendo da criatura enfrentada: Detectar um companheiro Garou é Dificuldade 2, Kin antes de sua Primeira Mudança é 3, enquanto algo quase indistinguível de um humano mundano, como um feiticeiro, pode ser Dificuldade\n\n5. Vampiros estão algures entre Dificuldade 2 e 4, dependendo se eles estão ativamente disfarçados de mortais e seu nível geral de monstruosidade. este Dom pode ser usado em qualquer forma."
   },
   "philodox-beasts-fealty": {
-    "description": "A autoridade do Garou estende - se ao domínio dos animais comuns, de modo que possam comandar a lealdade de qualquer animal. O animal segue suas ordens incondicionalmente. Um leão- ou falcão-espírito concede este dom.",
+    "description": "A autoridade do Garou se estende aos animais comuns, cuja lealdade ele pode exigir. O animal segue suas ordens incondicionalmente. Um espírito de leão ou de falcão concede este Dom.",
     "system": "O Garou ataca um animal dentro da linha de visão, e o jogador rola Carisma + Honra contra Dificuldade\n\n3. Se bem sucedido, o usuário é capaz de comunicar-se com e emitir comandos ao animal, e o animal obedece até a morte. O poder dura até que o Garou liberte o animal da sua obrigação para com eles ou até que o animal morra. este Dom pode dominar apenas um animal de cada vez."
   },
   "philodox-command-the-gathering": {

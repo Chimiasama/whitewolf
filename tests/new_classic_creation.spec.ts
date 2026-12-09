@@ -1,3 +1,4 @@
+import { expansionTitles } from '../lib/expansionEditions';
 import { expect, test } from '@playwright/test';
 import { chooseClassic, choiceOptions, choiceTrigger } from './classic-choice';
 import {
@@ -191,9 +192,12 @@ test('a tela inicial abre somente as edições da família escolhida', async ({ 
   await page.getByRole('button', { name: 'Crônicas das Trevas', exact: true }).click();
   await expect(vampire).toBeHidden();
   const darkness = page.getByRole('group', { name: 'Edições de Crônicas das Trevas' });
-  await expect(darkness.getByRole('radio')).toHaveCount(3);
+  await expect(darkness.getByRole('radio')).toHaveCount(6);
   for (const edition of ['darkness1', 'requiem1', 'requiem2'] as const) {
     await expect(darkness.getByRole('radio', { name: otherTitles[edition] })).toBeVisible();
+  }
+  for (const edition of ['lost1', 'promethean1', 'geist1'] as const) {
+    await expect(darkness.getByRole('radio', { name: expansionTitles[edition] })).toBeVisible();
   }
   await page.getByRole('button', { name: 'Street Fighter', exact: true }).click();
   await expect(darkness).toBeHidden();

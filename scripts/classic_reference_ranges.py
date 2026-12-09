@@ -16,18 +16,46 @@ def index_ranges(record, sections):
         ('Ahrimanes', 34035), ('Anda', 34166), ('Capadócios', 34278),
         ('Lamia', 34508), ('Lhiannan', 34619),
     ], 34730, 'cap. 10 · Linhagens')
-    sections('v20', [
-        ('Animalismo', 10346), ('Auspícios', 10848), ('Rapidez', 11568), ('Quimerismo', 11718),
-        ('Demência', 12042), ('Dominação', 12365), ('Fortitude', 12981), ('Necromancia', 13133),
-        ('Ofuscação', 15386), ('Tenebrosidade', 15788), ('Potência', 16151), ('Presença', 16255),
-        ('Metamorfose', 16758), ('Quietus', 17190), ('Serpentis', 17709), ('Taumaturgia', 17947),
-        ('Vicissitude', 20665),
-    ], 20872, 'cap. 4 · Disciplinas')
-    sections('v20', [
-        ('Bardo', 36230), ('Daimonion', 36516), ('Melpominee', 37206), ('Mytherceria', 37407),
-        ('Obeah', 37618), ('Ogham', 38005), ('Sanguinus', 38248), ('Spiritus', 38362),
-        ('Temporis', 38666), ('Tanatose', 39078), ('Valeren', 39328), ('Visceratika', 39450),
-    ], 39625, 'cap. 10 · Disciplinas de linhagem')
+    # In these pages the OCR places the next discipline's title before the
+    # previous discipline's closing column, and sometimes reads the intro
+    # between two parts of a power. Reassemble those columns in reading order.
+    for name, ranges in {
+        'Animalismo': [(10346,10848),(10850,10879)],
+        'Auspícios': [(10931,10946),(10880,10931),(10948,11568),(11569,11617)],
+        'Rapidez': [(11619,11718),(11719,11749)],
+        'Quimerismo': [(11798,11818),(11749,11798),(11820,12042),(12044,12096)],
+        'Demência': [(12096,12365),(12367,12444)],
+        'Dominação': [(12444,12981),(13007,13060)],
+        'Fortitude': [(12981,13007),(13072,13133)],
+        'Necromancia': [(13133,15386),(15388,15421)],
+        'Ofuscação': [(15421,15788),(15790,15833)],
+        'Tenebrosidade': [(15889,15894),(15833,15889),(15895,16151),(16153,16204)],
+        'Potência': [(16204,16255),(16257,16306),(16345,16352)],
+        'Presença': [(16306,16345),(16352,16758)],
+        'Metamorfose': [(16758,17190)],
+        'Quietus': [(17190,17709)],
+        'Serpentis': [(17709,17947),(17949,17988)],
+        'Taumaturgia': [(17988,20585)],
+        'Vicissitude': [(20586,20614),(20666,20683),(20614,20665),(20683,20872)],
+    }.items():
+        record('v20', name, *ranges[0], 'cap. 4 · Disciplinas', *ranges[1:])
+
+    for name, ranges in {
+        'Bardo': [(36230,36516)],
+        'Daimonion': [(36516,36768)],
+        'Melpominee': [(37281,37305),(37231,37281),(37306,37407)],
+        'Mytherceria': [(37407,37618),(37620,37644),(37672,37702)],
+        'Obeah': [(37644,37671),(37703,38005)],
+        'Ogham': [(38005,38248)],
+        'Sanguinus': [(38248,38362),(38364,38454)],
+        'Spiritus': [(38454,38666)],
+        'Temporis': [(38666,39078)],
+        'Tanatose': [(39078,39248),(39298,39328)],
+        'Valeren': [(39328,39351),(39248,39297),(39404,39446)],
+        'Visceratika': [(39446,39450),(39352,39404),(39452,39625)],
+    }.items():
+        record('v20', name, *ranges[0], 'cap. 10 · Disciplinas de linhagem', *ranges[1:])
+
     sections('v20', [
         ('Trilha da Sabedoria', 26722), ('Trilha do Sangue', 26932), ('Trilha dos Ossos', 27103),
         ('Trilha de Caim', 27258), ('Trilha de Cátari', 27452), ('Trilha do Coração Ferino', 27560),
@@ -134,9 +162,6 @@ def index_ranges(record, sections):
     ]:
         record('m20', name, start, end, 'Mago 20 Anos')
 
-    # The transcription interleaves Fortitude with a box about resisting Domination.
-    record('v20', 'Fortitude', 12981, 13007, 'cap. 4 · Disciplinas', (13072, 13133))
-    record('v20', 'Dominação', 12365, 12981, 'cap. 4 · Disciplinas', (13007, 13060))
 
     # These skills are catalogued here; the transcription has no individual primary description.
     for name in ['Conhecimento Cultural', 'Navegação', 'Segurança']:
