@@ -671,6 +671,9 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 :is([data-game-art="mage"], [data-classic-game="mage"]) { --drawer-art: url('/art/mage.webp'); }
 :is([data-game-art="changeling"], [data-classic-game="changeling"]) { --drawer-art: url('/art/changeling.webp'); }
 :is([data-game-art="fighter"], [data-classic-game="fighter"]) { --drawer-art: url('/art/fighter.webp'); }
+:is([data-game-art="chronicles"], [data-classic-game="chronicles"]) { --drawer-art: url('/art/chronicles.webp'); }
+:is([data-game-art="wraith"], [data-classic-game="wraith"]) { --drawer-art: url('/art/wraith.webp'); }
+:is([data-game-art="hunter"], [data-classic-game="hunter"]) { --drawer-art: url('/art/hunter.webp'); }
 :is(:root:not([data-theme]), [data-theme="vampire"]) .classic-creator[data-classic-game="changeling"] { --sheet-accent: #a7e4d7; }
 .ww-home[data-choosing="true"] .ww-home-hero { min-height: clamp(9rem, 18vw, 13rem); }
 .ww-home[data-choosing="true"] .ww-hero-copy { padding-block: clamp(1rem, 2.5vw, 1.65rem); }

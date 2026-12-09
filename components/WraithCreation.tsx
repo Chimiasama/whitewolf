@@ -395,7 +395,7 @@ export function WraithCreation({ edition, storageKey, onBack }: { edition: Wrait
     </>;
   }
 
-  return <main className="classic-creator">
+  return <main className="classic-creator" data-classic-game="wraith">
     <ClassicHeader game="mage" title={wraithTitles[edition]} steps={steps} step={c.step} navigationLabel="Etapas de criação"
       complete={c.complete} onBack={onBack} selectStep={step => update({ step })} />
     <section className="classic-panel space-y-4">

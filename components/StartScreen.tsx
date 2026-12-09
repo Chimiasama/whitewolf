@@ -29,7 +29,7 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
     { classic: 'orient', name: orientTitle },
     { classic: 'ebony', name: 'Vampiros do Reino de Ébano' },
   ] },
-  { title: 'Crônicas das Trevas', art: 'vampire', choices: [
+  { title: 'Crônicas das Trevas', art: 'chronicles', choices: [
     { classic: 'darkness1', name: otherTitles.darkness1, subtitle: 'Personagem humano' },
     { classic: 'requiem2', name: otherTitles.requiem2 },
     { classic: 'requiem1', name: otherTitles.requiem1 },
@@ -39,9 +39,9 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
   ] },
   { title: 'Lobisomem', art: 'werewolf', choices: [fifthEdition[1], { classic: 'w3', name: garouTitles.w3 }, { classic: 'w2', name: garouTitles.w2 }] },
   { title: 'Mago', art: 'mage', choices: [{ classic: 'm20', name: 'Mago: A Ascensão — M20', subtitle: 'Edição de 20º Aniversário' }] },
-  { title: 'Aparição', art: 'mage', choices: wraithEditions.map(classic => ({ classic, name: wraithTitles[classic] })) },
+  { title: 'Aparição', art: 'wraith', choices: wraithEditions.map(classic => ({ classic, name: wraithTitles[classic] })) },
   { title: 'Changeling', art: 'changeling', choices: [{ classic: 'changeling2', name: otherTitles.changeling2 }, { classic: 'daFae', name: expansionTitles.daFae }] },
-  { title: 'Caçador', art: 'vampire', choices: [{ classic: 'hunter1', name: expansionTitles.hunter1 }] },
+  { title: 'Caçador', art: 'hunter', choices: [{ classic: 'hunter1', name: expansionTitles.hunter1 }] },
   { title: 'Street Fighter', art: 'fighter', choices: [{ classic: 'sf20', name: 'Street Fighter RPG — 20 Anos', subtitle: 'Edição de fãs' }] },
 ];
 

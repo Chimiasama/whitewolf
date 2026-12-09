@@ -437,7 +437,7 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
     finally { setPdfBusy(false); }
   }
 
-  return <main className="classic-creator classic-creator-compact">
+  return <main className="classic-creator classic-creator-compact" data-classic-game={edition === 'hunter1' ? 'hunter' : edition === 'daFae' ? 'changeling' : 'chronicles'}>
     <ClassicHeader game={edition==='hunter1'?'vampire':'mage'} title={expansionTitles[edition]} step={c.step} steps={steps}
       navigationLabel="Etapas de criação" complete={c.complete} onBack={() => unsaved ? setConfirmExit(true) : onBack()} selectStep={step=>update({step})} />
     <section className="classic-panel space-y-4">
