@@ -186,22 +186,51 @@ export function StartScreen({
     return 'classic' in choice ? classic === choice.classic : !classic && game === choice.game;
   }
 
+  function startPlayer() {
+    if (isExpansionEdition(classic)) return onStartExpansion(classic);
+    if (isWraithEdition(classic)) return onStartWraith(classic);
+    if (isOtherEdition(classic)) return onStartOther(classic);
+    switch (classic) {
+      case 'w2':
+      case 'w3':
+        return onStartW2(classic);
+      case 'orient': return onStartOrient();
+      case 'v1': return onStartV1();
+      case 'v2': return onStartV2();
+      case 'v3': return onStartV3();
+      case 'v20': return onStartV20();
+      case 'ebony': return onStartEbony();
+      case 'm20': return onStartM20();
+      case 'sf20': return onStartSF20();
+      default: return onStart("player", game, role, scale, template, template ? {} : options);
+    }
+  }
+
+  function startPlayerButton() {
+    return <button type="button" className="w-full rounded-lg bg-red-800 px-5 py-3 hover:bg-red-700 sm:w-auto" onClick={startPlayer}>
+      Começar criação
+    </button>;
+  }
+
   function editionChoice(choice: GameChoice) {
     const selected = isSelected(choice);
-    return <label key={choice.name} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 ${selected ? 'border-red-500 bg-red-950/30' : 'border-gray-700 hover:border-gray-500'}`}>
-      <input type="radio" name="game" aria-label={choice.name} className="mt-1" checked={selected} onChange={() => {
-        if ('classic' in choice) {
-          setClassic(choice.classic);
-          return;
-        }
-        setGame(choice.game);
-        setClassic(null);
-        setRole('');
-        setTemplate('');
-        setOptions({});
-      }} />
-      <span>{choice.name}{choice.subtitle && <span className="block text-sm text-gray-300">{choice.subtitle}</span>}</span>
-    </label>;
+    return <div key={choice.name}>
+      <label className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 ${selected ? 'border-red-500 bg-red-950/30' : 'border-gray-700 hover:border-gray-500'}`}>
+        <input type="radio" name="game" aria-label={choice.name} className="mt-1" checked={selected} onChange={() => {
+          if ('classic' in choice) {
+            setClassic(choice.classic);
+            return;
+          }
+          setGame(choice.game);
+          setClassic(null);
+          setRole('');
+          setTemplate('');
+          setOptions({});
+        }} />
+        <span>{choice.name}{choice.subtitle && <span className="block text-sm text-gray-300">{choice.subtitle}</span>}</span>
+      </label>
+      {mode === 'player' && selected && <div className="mt-2">{startPlayerButton()}</div>}
+    </div>;
   }
 
   return (
@@ -275,9 +304,10 @@ export function StartScreen({
                   </span>}</span>
                   <span aria-hidden="true">{expanded ? '▴' : '▾'}</span>
                 </button>
-                <div id={id} role="group" aria-label={`Edições de ${title}`} className="space-y-2 px-3 pb-3" hidden={!expanded}>
+                <div id={id} role="group" aria-label={`Edições de ${title}`} className="px-3 pb-3" hidden={!expanded}>
                   {choices.map(editionChoice)}
                 </div>
+                {!openGroup && selected && <div className="px-3 pb-3">{startPlayerButton()}</div>}
               </div>;
             })}
           </fieldset>
@@ -324,12 +354,12 @@ export function StartScreen({
               </p>
             </>
           )}
-          <button
-            className="rounded-lg bg-red-800 hover:bg-red-700 px-5 py-3"
-            onClick={() => isExpansionEdition(classic) ? onStartExpansion(classic) : isWraithEdition(classic) ? onStartWraith(classic) : (classic === "w2" || classic === "w3") ? onStartW2(classic) : classic === "orient" ? onStartOrient() : isOtherEdition(classic) ? onStartOther(classic) : classic === "v1" ? onStartV1() : classic === "sf20" ? onStartSF20() : classic === "m20" ? onStartM20() : classic === "ebony" ? onStartEbony() : classic === "v3" ? onStartV3() : classic === "v2" ? onStartV2() : classic === "v20" ? onStartV20() : onStart(mode, game, role, scale, template, template ? {} : options)}
-          >
-            {mode === "player" ? "Começar criação" : "Gerar NPC"}
-          </button>
+          {mode === "npc" && (
+            <button type="button" className="rounded-lg bg-red-800 hover:bg-red-700 px-5 py-3"
+              onClick={() => onStart("npc", game, role, scale, template, template ? {} : options)}>
+              Gerar NPC
+            </button>
+          )}
         </section>
       )}
       <section className="ww-home-library">

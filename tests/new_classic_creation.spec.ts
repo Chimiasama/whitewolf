@@ -216,8 +216,9 @@ test('a edição revisada usa as próprias Habilidades, bônus e regras de Tauma
   await page.goto('/');
   await page.getByRole('button', { name: 'Criar personagem' }).click();
   await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
-  await page.getByRole('radio', { name: 'Vampiro: A Máscara 3ª edição', exact: true }).check();
-  await page.getByRole('button', { name: 'Começar criação' }).click();
+  const vampireEditions = page.getByRole('group', { name: 'Edições de Vampiro' });
+  await vampireEditions.getByRole('radio', { name: 'Vampiro: A Máscara 3ª edição', exact: true }).check();
+  await vampireEditions.getByRole('button', { name: 'Começar criação' }).click();
   await chooseClassic(page, 'Clã', 'Tremere');
   await page.getByRole('button', { name: 'Consultar Tremere', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Feiticeiros');

@@ -646,7 +646,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 }
 .ww-game-drawer-trigger strong { font-family: Cinzel, Georgia, serif; font-size: 1.08rem; }
 .ww-game-drawer-trigger:hover, .ww-game-drawer-trigger[aria-expanded="true"] { box-shadow: inset 3px 0 var(--accent, #eea0ac); }
-.ww-game-drawer [role="group"]:not([hidden]) { padding-top: .75rem; }
+.ww-game-drawer [role="group"]:not([hidden]) { display: grid; align-items: start; gap: .55rem; padding-top: .75rem; }
 
 .app-workspace[data-ww-game] .app-header {
   background: linear-gradient(100deg, var(--panel-deep, #131218) 40%, color-mix(in srgb, var(--panel-deep, #131218) 82%, transparent)),
@@ -682,8 +682,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 @media (min-width: 720px) {
   .ww-game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ww-game-drawer:has([aria-expanded="true"]) { grid-column: 1 / -1; }
-  .ww-game-drawer [role="group"]:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .55rem; }
-  .ww-game-drawer [role="group"] > label { margin: 0; }
+  .ww-game-drawer [role="group"]:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .classic-choice-search { padding: .4rem .65rem; }
