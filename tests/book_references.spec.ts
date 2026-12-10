@@ -18,7 +18,11 @@ test('clã Hecata mostra livros ingleses depois das informações',async({page})
  await expect(sources).toContainText('22–24');
  await expect(sources).toContainText('Cults of the Blood Gods');
  await expect(sources).toContainText('inglês');
- await expect(page.getByText('Beijo Doloroso:',{exact:false})).toBeVisible();
+ const bane = page.locator('details').filter({has:page.locator('p').filter({hasText:'Beijo Doloroso:'})});
+ const description = bane.getByText('Beijo Doloroso:',{exact:false});
+ await expect(description).toBeHidden();
+ await bane.locator('summary').click();
+ await expect(description).toBeVisible();
  expect(await sources.evaluate(el=>!el.nextElementSibling)).toBe(true);
 });
 
