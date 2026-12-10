@@ -726,3 +726,19 @@ button.reference-touch {
   .classic-creator-compact .classic-steps { display: flex; overflow-x: auto; gap: .3rem; }
   .classic-creator-compact .classic-steps button { flex: 0 0 auto; min-height: 44px; }
 }
+
+.reference-disclosure {
+  border: 1px solid var(--sheet-edge, var(--line, #584452));
+  border-radius: .65rem;
+}
+.reference-disclosure > summary {
+  min-height: 44px;
+  padding: .65rem .85rem;
+  cursor: pointer;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.reference-disclosure[open] > summary {
+  border-bottom: 1px solid var(--sheet-edge, var(--line, #584452));
+}
+.reference-disclosure-body { padding: .75rem .85rem; }

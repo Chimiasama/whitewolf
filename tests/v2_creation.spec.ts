@@ -135,11 +135,16 @@ test('consulta os trechos da segunda edição no idioma do app sem mudar a ficha
   await brujahHelp.click();
   const dialog = page.getByRole('dialog');
   const description = dialog.locator('[lang="pt-BR"]');
-  await expect(description).toHaveText(portugueseExcerpts.Brujah.text);
-  const refuge = description.locator('p').filter({ hasText: /^Refúgio:/ });
+  const refugeSection = description.locator('details').filter({ has: page.locator('summary', { hasText: /^Refúgio$/ }) });
+  const refuge = refugeSection.locator('p').first();
+  await expect(refuge).toBeHidden();
+  await refugeSection.locator('summary').click();
+  await expect(refuge).toBeVisible();
   await expect(refuge).toContainText('freqüentemente expulsando os infelizes');
   await expect(refuge).not.toContainText('127');
   expect(await refuge.textContent()).not.toContain('\n');
+  await refugeSection.locator('summary').click();
+  await expect(refuge).toBeHidden();
   await expect(dialog.locator('[lang="en"]')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(brujahHelp).toBeFocused();

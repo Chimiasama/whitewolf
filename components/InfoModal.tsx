@@ -73,9 +73,9 @@ export const InfoModal: React.FC<InfoModalProps> = ({ title: sTitle, onClose: fn
       }
 
       if (oEvent.key === 'Tab' && oPanelRef.current) {
-        const aFocusable = oPanelRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
-        );
+        const aFocusable = Array.from<HTMLElement>(oPanelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, details > summary:first-child, [tabindex]:not([tabindex="-1"])'
+        )).filter(element => element.getClientRects().length > 0);
         if (aFocusable.length === 0) return;
         const oFirst = aFocusable[0];
         const oLast = aFocusable[aFocusable.length - 1];

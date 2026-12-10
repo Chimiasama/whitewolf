@@ -16,7 +16,12 @@ test('SF20 consulta Shoryuken e estilo sem comprar ou trocar a seleção', async
   const style = choiceTrigger(page, 'Estilo');
   await style.click();
   await choiceOptions(page, 'Estilo').getByRole('button', { name: 'Consultar Karatê Shotokan', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('Chi inicial 3');
+  const styleDialog = page.getByRole('dialog');
+  await expect(styleDialog).toContainText('Chi inicial 3');
+  const schools = styleDialog.locator('details').filter({has: page.locator('summary', {hasText:/^Escolas$/})});
+  await expect(schools.locator('p').first()).toBeHidden();
+  await schools.locator('summary').click();
+  await expect(schools.getByText(/maioria das escolas de Shotokan/)).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(style).toContainText('Escolha');
   await expect(style).toHaveAttribute('aria-expanded', 'true');
@@ -79,7 +84,12 @@ test('M20 consulta Afinidade, Esfera e Arete sem mudar as graduações', async (
   await chooseClassic(page, 'Grupo', 'Ordem de Hermes');
   await chooseClassic(page, 'Esfera de Afinidade', 'Forças');
   await page.getByRole('button', { name: 'Consultar Ordem de Hermes' }).click();
-  await expect(page.getByRole('dialog')).toContainText('Afinidade · Forças');
+  const orderDialog = page.getByRole('dialog');
+  await expect(orderDialog).toContainText('Afinidade · Forças');
+  const initiation = orderDialog.locator('details').filter({has: page.locator('summary', {hasText:/^Iniciação$/})});
+  await expect(initiation.locator('p').first()).toBeHidden();
+  await initiation.locator('summary').click();
+  await expect(initiation.getByText(/Recrutado na academia/)).toBeVisible();
   await page.keyboard.press('Escape');
   await page.getByRole('navigation', { name: 'Etapas M20' }).getByRole('button', { name: 'Esferas e Arete' }).click();
   await page.getByRole('button', { name: 'Consultar Arete', exact: true }).click();
@@ -132,4 +142,24 @@ test('SF20 restaura a ordem das colunas dos antecedentes Cibernético e Elementa
   expect(text).toContain('BÔNUS DE ABSORÇÃO');
   expect(text).toContain('MANOBRAS ESPECIAIS ELEMENTAIS');
   expect(text).not.toContain('MEMBROS EXTRAS');
+});
+
+
+test('Ventrue Revisada abre Refúgio e Fraquezas separadamente', async ({ page }) => {
+  await start(page, /Vampiro: A Máscara 3ª edição/);
+  await choiceTrigger(page, 'Clã').click();
+  await choiceOptions(page, 'Clã').getByRole('button', { name:'Consultar Ventrue', exact:true }).click();
+  const dialog = page.getByRole('dialog', { name:'Ventrue', exact:true });
+  const refuge = dialog.locator('details').filter({has: page.locator('summary', {hasText:/^Refúgio$/})});
+  const weakness = dialog.locator('details').filter({has: page.locator('summary', {hasText:/^Fraquezas$/})});
+  await expect(refuge.locator('p').first()).toBeHidden();
+  await expect(weakness.locator('p').first()).toBeHidden();
+  await refuge.locator('summary').click();
+  await expect(refuge.getByText(/Apenas os melhores/)).toBeVisible();
+  await expect(weakness.locator('p').first()).toBeHidden();
+  await weakness.locator('summary').click();
+  await expect(weakness.getByText(/exclusividade/)).toBeVisible();
+  await refuge.locator('summary').click();
+  await expect(refuge.locator('p').first()).toBeHidden();
+  await expect(weakness.getByText(/exclusividade/)).toBeVisible();
 });

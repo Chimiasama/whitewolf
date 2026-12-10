@@ -44,6 +44,7 @@ import { Input, TextArea } from './components/ui/Input';
 import { CharacterSheet } from './components/CharacterSheet';
 import { useI18n } from './lib/i18n';
 import { InfoModal } from './components/InfoModal';
+import { ReferenceDisclosure } from './components/ReferenceSections';
 import { InfoIcon } from './components/InfoIcon';
 import { GothicFrame, RoseIcon } from './components/ui/GothicFrame';
 import { StepIndicator } from './components/StepIndicator';
@@ -1003,14 +1004,12 @@ const App: React.FC = () => {
                                         </div>
 
                                         <div className="space-y-6 bg-black/40 p-6 rounded-xl border border-red-900/20">
-                                            <div className="space-y-2">
-                                                <h4 className="text-red-500 font-bold uppercase text-xs tracking-[0.2em]">{fnT('characterSheet.clanBane')}</h4>
+                                            <ReferenceDisclosure title={fnT('characterSheet.clanBane')}>
                                                 <p className="text-sm text-gray-400 leading-relaxed">{oClanDetails[oCharacter.clan as Clan].bane}</p>
-                                            </div>
-                                            <div className="space-y-2">
-                                                <h4 className="text-red-500 font-bold uppercase text-xs tracking-[0.2em]">{fnT('characterSheet.clanCompulsion')}</h4>
+                                            </ReferenceDisclosure>
+                                            <ReferenceDisclosure title={fnT('characterSheet.clanCompulsion')}>
                                                 <p className="text-sm text-gray-400 leading-relaxed">{oClanDetails[oCharacter.clan as Clan].compulsion}</p>
-                                            </div>
+                                            </ReferenceDisclosure>
                                         </div>
                                     </div>
                                     <BookSources sourceKey={'clan:'+oCharacter.clan}/>
@@ -1070,14 +1069,12 @@ const App: React.FC = () => {
                                         </div>
 
                                         <div className="space-y-6 bg-black/40 p-6 rounded-xl border border-emerald-900/20">
-                                            <div className="space-y-2">
-                                                <h4 className="text-emerald-500 font-bold uppercase text-xs tracking-[0.2em]">{fnT('compendium.favor')}</h4>
+                                            <ReferenceDisclosure title={fnT('compendium.favor')}>
                                                 <p className="text-sm text-gray-400 leading-relaxed">{oTribeDetails[oCharacter.tribe as Tribe].favor}</p>
-                                            </div>
-                                            <div className="space-y-2">
-                                                <h4 className="text-red-500 font-bold uppercase text-xs tracking-[0.2em]">{fnT('compendium.bane')}</h4>
+                                            </ReferenceDisclosure>
+                                            <ReferenceDisclosure title={fnT('compendium.bane')}>
                                                 <p className="text-sm text-gray-400 leading-relaxed">{oTribeDetails[oCharacter.tribe as Tribe].bane}</p>
-                                            </div>
+                                            </ReferenceDisclosure>
                                         </div>
                                     </div>
                                     <BookSources sourceKey={'tribe:'+oCharacter.tribe}/>

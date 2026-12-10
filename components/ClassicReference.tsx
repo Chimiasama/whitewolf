@@ -1,5 +1,5 @@
 import React from 'react';
-import { ReferenceText } from './ReferenceText';
+import { ReferenceSections } from './ReferenceSections';
 import { InfoModal } from './InfoModal';
 
 export type ReferenceEntry = { title: string; text: string; details?: string[]; language?: 'en' | 'pt-BR'; source: string; sourceUrl?: string };
@@ -12,7 +12,7 @@ export function ReferenceButton({ title, open }: { title: string; open: () => vo
 
 export function ReferenceDialog({ entry, onClose }: { entry: ReferenceEntry; onClose: () => void }) {
   return <InfoModal title={entry.title} onClose={onClose} showBookSources={false}>
-    <div lang={entry.language}><ReferenceText text={entry.text} /></div>
+    <div key={entry.title} lang={entry.language}><ReferenceSections text={entry.text} language={entry.language} /></div>
     {entry.details?.length > 0 && <ul className="mt-4 space-y-1 text-sm text-gray-300">
       {entry.details.map(item => <li key={item}>{item}</li>)}
     </ul>}
