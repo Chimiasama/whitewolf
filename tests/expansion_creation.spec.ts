@@ -135,21 +135,24 @@ test('preserva Chaves, protege o rascunho e reúne fichas salvas na biblioteca',
     await page.getByRole('button', {name:'Destroçados',exact:true}).click();
   }
   await page.getByLabel('Nome', {exact:true}).fill('Lia');
+  await expect(page.getByRole('button', {name:'Limiar',exact:true})).toHaveCount(0);
+  await navigation.getByRole('button', {name:'Modelo e Vantagens',exact:true}).click();
   await selectThreshold();
-  await navigation.getByRole('button', {name:'Vantagens',exact:true}).click();
   await page.getByText('Chaves · 0/2',{exact:true}).click();
   await page.getByRole('checkbox', {name:/Paixão/}).check();
   await page.getByRole('checkbox', {name:/Quietude/}).check();
   await navigation.getByRole('button',{name:'Conceito',exact:true}).click();
+  await expect(page.getByRole('button', {name:'Limiar',exact:true})).toHaveCount(0);
+  await navigation.getByRole('button', {name:'Modelo e Vantagens',exact:true}).click();
   await selectThreshold();
-  await navigation.getByRole('button', {name:'Vantagens',exact:true}).click();
   await page.getByText('Chaves · 2/2',{exact:true}).click();
   await expect(page.getByRole('checkbox', {name:/Paixão/})).toBeChecked();
   await expect(page.getByRole('checkbox', {name:/Quietude/})).toBeChecked();
 
   await page.getByText('Méritos · 0/7',{exact:true}).click();
   const help = await page.getByRole('button',{name:'Consultar Bom Senso',exact:true}).boundingBox();
-  expect(help?.width).toBeGreaterThanOrEqual(44);
+  expect(help?.width).toBeGreaterThanOrEqual(24);
+  expect(help?.width).toBeLessThan(44);
   await page.getByRole('button',{name:'Voltar à tela inicial'}).click();
   await page.getByRole('button',{name:'Abrir personagens salvos'}).click();
   const library = page.getByRole('dialog');

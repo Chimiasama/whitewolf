@@ -181,7 +181,7 @@ const SkillGroup: React.FC<{title: string, skills: Skill[], values: Record<Skill
                     if (oValues[sSkill] >= 0) {
                         return (
                             <li key={sSkill} className="flex justify-between items-center mb-1">
-                                <span><HelpLabel onActivate={quickRoll?()=>quickRoll({kind:'skill',skill:sSkill}):undefined} title={fnT(`skills.list.${sSkill}`)} content={<FifthEditionReference id={sSkill}/>}>{fnT(`skills.list.${sSkill}`)}</HelpLabel> {sSkillSpecialties && <span className="text-xs text-gray-400">({sSkillSpecialties})</span>}</span>
+                                <span><HelpLabel onActivate={quickRoll?()=>quickRoll({kind:'skill',skill:sSkill}):undefined} title={fnT(`skills.list.${sSkill}`)} content={<FifthEditionReference id={sSkill}/>}>{fnT(`skills.list.${sSkill}`)}</HelpLabel> {sSkillSpecialties && <em className="text-xs text-gray-400">({sSkillSpecialties})</em>}</span>
                                 <div className="flex items-center">
                                     {[...Array(5)].map((_, nI) => (
                                         isWerewolf ? (

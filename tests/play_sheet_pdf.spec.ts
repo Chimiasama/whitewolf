@@ -8,6 +8,7 @@ async function saved(page,game='Vampire'){
 test('abrir ficha vai direto para jogo; tocar Briga abre teste simples e conserva opções',async({page},info)=>{
  await page.setViewportSize({width:390,height:844});await saved(page);
  await expect(page.getByRole('region',{name:'Personagem em jogo'})).toBeVisible();await expect(page.locator('.creation-progress')).toHaveCount(0);await expect(page.locator('.app-footer')).toHaveCount(0);
+ await expect(page.locator('em').filter({ hasText: 'Defesa em corredores estreitos com pouca iluminação' })).toHaveCSS('font-style', 'italic');
  await page.getByRole('button',{name:'Rolar Briga',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Rolagem de testes'});
  await expect(dialog.getByLabel('Habilidade do teste',{exact:true})).toHaveValue('Brawl');await expect(dialog.getByLabel('Tipo de teste',{exact:true})).toHaveCount(0);await expect(dialog.getByLabel('Modificador de dados',{exact:true})).toHaveCount(0);
  await dialog.getByLabel('Atributo do teste',{exact:true}).selectOption('Strength');await dialog.getByLabel('Dificuldade',{exact:true}).fill('2');await expect(dialog.getByLabel('Parada calculada')).toContainText('7 dados · 4 normais · 3 de Fome');

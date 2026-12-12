@@ -714,8 +714,23 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 .classic-requirements [data-pending="true"] strong { color: #f5d38d; }
 
 button.reference-touch {
-  min-inline-size: 44px;
-  min-block-size: 44px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-inline-size: 1.5rem;
+  min-block-size: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted, #a8a29e);
+  font: italic 600 1rem/1 Georgia, serif;
+}
+button.reference-touch:is(:hover, :focus-visible) {
+  color: var(--ink, #f5f5f4);
+}
+button.reference-touch:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
 }
 @media (max-width: 639px) {
   .classic-creator-compact .classic-header { padding: .65rem; }

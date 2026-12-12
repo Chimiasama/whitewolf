@@ -38,7 +38,7 @@ async function font(){
 }
 const labels:Record<string,string>={faction:'Seita ou facção',group:'Grupo',territory:'Território',haven:'Refúgio',caern:'Caern',patron:'Espírito patrono',publicMask:'Máscara pública',sireRelationship:'Relação com o Senhor',debts:'Dívidas e favores',resonance:'Ressonância',spiritRelations:'Relações com espíritos',personalTaboo:'Tabu pessoal',haranoTriggers:'Gatilhos de Harano',haugloskTriggers:'Gatilhos de Hauglosk',name:'Nome',kind:'Tipo',clan:'Clã',tribe:'Tribo',role:'Papel',feeling:'O que sinto',theirFeeling:'O que sente por mim',notes:'Notas',location:'Localização',description:'Descrição',guardian:'Guardião',spirits:'Espíritos',caretakers:'Responsáveis',rites:'Ritos',threats:'Ameaças',agreements:'Acordos',tone:'Tom',lines:'Linhas',veils:'Véus',tools:'Ferramentas',motivation:'Motivação',secret:'Segredo',relationship:'Vínculo',hook:'Gancho'};
 export type PdfRatingFormat = 'dots' | 'numeric';
-type SheetRating = { label: string; value: number; specialty?: string };
+type SheetRating = { label: string; value?: number; specialty?: string };
 type SheetColumn = { title?: string; rows: readonly (string | SheetRating)[] };
 
 type SheetColor = [number, number, number];
@@ -81,14 +81,26 @@ function pdfColumns(doc: jsPDF, start: number, columns: readonly SheetColumn[], 
  const dotSpacing = 2.3;
  const entries = columns.map(({ rows }) => {
   const rated = rows.filter((row): row is SheetRating => typeof row !== 'string');
-  const scale = Math.max(5, ...rated.map(row => row.value));
+  const scale = Math.max(5, ...rated.map(row => row.value ?? 0));
   const markerWidth = format === 'dots' ? scale * dotSpacing : 6;
   return rows.flatMap(row => {
-   const caption = typeof row === 'string' ? row : [row.label, row.specialty].filter(Boolean).join(' · ');
-   const textWidth = width - 4 - (typeof row === 'string' ? 0 : markerWidth + 2);
-   return (doc.splitTextToSize(caption, textWidth) as string[]).map((text, index) => ({
-    text, rating: typeof row === 'string' || index > 0 ? undefined : row.value, scale,
+   const trait = typeof row === 'string' ? { label: row } : row;
+   const textWidth = width - 4 - (trait.value === undefined ? 0 : markerWidth + 2);
+   const lines = (doc.splitTextToSize(trait.label, textWidth) as string[]).map((text, index) => ({
+    text, rating: index === 0 ? trait.value : undefined, scale, specialty: '',
    }));
+   if (trait.specialty) {
+    const last = lines[lines.length - 1];
+    const inline = ` · ${trait.specialty}`;
+    if (!inline.includes('\n') && doc.getTextWidth(last.text + inline) + .6 <= textWidth) {
+     last.specialty = inline;
+    } else {
+     for (const specialty of doc.splitTextToSize(trait.specialty, textWidth - .6) as string[]) {
+      lines.push({ text: '', rating: undefined, scale, specialty });
+     }
+    }
+   }
+   return lines;
   });
  });
  const tallest = Math.max(0, ...entries.map(rows => rows.length));
@@ -110,10 +122,17 @@ function pdfColumns(doc: jsPDF, start: number, columns: readonly SheetColumn[], 
   entries.forEach((lines, index) => {
    const entry = lines[row];
    if (!entry) return;
-   const { text, rating, scale } = entry;
+   const { text, rating, scale, specialty } = entry;
    const x = 20 + index * (width + 5);
    const right = x + width - 4;
-   doc.text(text, x, y);
+   if (text) doc.text(text, x, y);
+   if (specialty) {
+    // Slant the embedded font so specialty text keeps the same Unicode coverage.
+    const slant = .22;
+    const baseline = (doc.internal.pageSize.getHeight() - y) * doc.internal.scaleFactor;
+    const transform = doc.Matrix(1, 0, slant, 1, -slant * baseline, 0);
+    doc.text(specialty, x + doc.getTextWidth(text), y, { angle: transform });
+   }
    if (rating === undefined) return;
    if (format === 'numeric') {
     doc.text(String(rating), right, y, { align: 'right' });
@@ -287,7 +306,10 @@ export async function buildCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'
    key => ({ label: t('skills.list.'+key), value: c.skills[key as keyof typeof c.skills],
     specialty: c.specialties.filter(s => s.skill === key).map(s => s.name).join(', ') }));
  }
- if(c.npcTemplate && c.specialties.length)field('Especializações',c.specialties.map(s=>`${t('skills.list.'+s.skill)} (${s.name})`).join('; '));
+ if (c.npcTemplate && c.specialties.length) {
+  heading('Especializações');
+  y = pdfColumns(doc, y, [{ rows: c.specialties.map(s => ({ label: t('skills.list.' + s.skill), specialty: s.name })) }]);
+ }
  y = pdfAdvantages(doc, y, [
   { title: wolf ? 'Renome e Dons' : 'Disciplinas', rows: wolf
    ? [...(['glory','honor','wisdom'] as const).map((name,i) => ({ label: ['Glória','Honra','Sabedoria'][i], value: c.renown[name] })),
@@ -658,8 +680,10 @@ export async function exportOtherClassicPdf(character: OtherCharacter, format: P
  for (const language of character.meritLanguages) print(`Idioma: ${language || 'a especificar'} (1)`);
  for (const item of character.traits) print(`${item.kind === 'quality' ? 'Qualidade' : 'Defeito'}: ${item.name} (${item.dots})`);
  const renderedSkills = Object.values(skillGroups(character)).flat();
- for (const item of character.specialties) {
-  if (item.name && (changeling || !renderedSkills.includes(item.skill))) print(`Especialidade: ${label(item.skill)} · ${item.name}`);
+ const extraSpecialties = character.specialties.filter(item => item.name && (changeling || !renderedSkills.includes(item.skill)));
+ if (extraSpecialties.length) {
+  print('Especialidades', 13);
+  y = pdfColumns(doc, y, [{ rows: extraSpecialties.map(item => ({ label: label(item.skill), specialty: item.name })) }]);
  }
  for (const item of character.aspirations) if (item) print(`Aspiração: ${item}`);
  if (character.ritual) print(`Ritual: ${character.ritual}`);

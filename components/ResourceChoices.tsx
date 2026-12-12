@@ -64,7 +64,7 @@ export function SpecialtyEditor({
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="block w-full bg-gray-900 p-3 rounded"
+            className="block w-full bg-gray-900 p-3 rounded italic"
             placeholder="Ex.: Parkour"
           />
         </label>
@@ -86,7 +86,7 @@ export function SpecialtyEditor({
       <ul>
         {c.specialties.map((s, i) => (
           <li key={i} className="flex justify-between gap-3 py-2">
-            {t("skills.list." + s.skill)}: {s.name}
+            <span>{t("skills.list." + s.skill)}: <em>{s.name}</em></span>
             <button
               type="button"
               className="underline"

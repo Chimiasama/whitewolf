@@ -6,7 +6,7 @@ export type ReferenceEntry = { title: string; text: string; details?: string[]; 
 
 export function ReferenceButton({ title, open }: { title: string; open: () => void }) {
   return <button type="button" aria-label={`Consultar ${title}`} title={`Consultar ${title}`}
-    className="reference-touch inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-full border border-gray-600 text-sm text-gray-200 hover:bg-gray-700 focus-visible:ring-2 focus-visible:ring-red-400"
+    className="reference-touch" aria-haspopup="dialog"
     onClick={open}><span aria-hidden="true" className="before:content-['?']" /></button>;
 }
 

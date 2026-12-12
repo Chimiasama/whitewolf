@@ -179,7 +179,7 @@ export function CompactSheet({
           ))}
           {c.specialties.map((v, i) => (
             <li key={i}>
-              {t("skills.list." + v.skill)}: {v.name}
+              {t("skills.list." + v.skill)}: <em>{v.name}</em>
             </li>
           ))}
         </ul>

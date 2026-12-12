@@ -297,7 +297,7 @@ export function W2Creation({ edition = 'w2', storageKey, onBack }: { edition?: G
           groups={traitGroups[key]} render={name => {
             const value = w2Rating(c, key, name);
             return value > 0 && <li key={name}>{name} · {value} <ClassicMarkers value={value} maximum={5} />{help(name)}
-              {value >= 4 && c.specialties[name] && <small>{c.specialties[name]}</small>}</li>;
+              {value >= 4 && c.specialties[name] && <small><em>{c.specialties[name]}</em></small>}</li>;
           }} />)}
         {!c.complete && specialtyTraits.length > 0 && <fieldset className="classic-group grid gap-2 sm:grid-cols-2">
           <legend>Especializações · 4 ou mais pontos</legend>

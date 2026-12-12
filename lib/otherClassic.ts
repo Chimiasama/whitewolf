@@ -103,11 +103,18 @@ export const attributeBudget = (c: OtherCharacter) => isChangeling(c) ? [7, 5, 3
 export const skillBudget = (c: OtherCharacter) => isChangeling(c) ? [13, 9, 5] : [11, 7, 4];
 export const purchasedCost = (c: OtherCharacter, value: number, attribute = false) =>
   value + (usesDarkness1(c) && value >= (attribute ? 4 : 5) ? 1 : 0);
+export const isRequiem = (c: OtherCharacter) => c.edition === 'requiem1' || c.edition === 'requiem2';
+
+export function favoredAttributes(c: OtherCharacter) {
+  if (!Object.hasOwn(requiemClans, c.lineage)) return [];
+  return requiemClans[c.lineage].favored.filter(name => (c.attributes[name] ?? 0) < 4);
+}
+
 export function baseDots(c: OtherCharacter, key: Bonus, name: string) {
   if (key === 'attributes') {
     const heritage = isChangeling(c) ? c.lineage === 'Sidhe' && name === 'Aparência' ? 2
       : c.lineage === 'Satyr' && name === 'Vigor' ? 1
-        : c.lineage === 'Troll' && name === 'Força' ? c.seeming === 'Grump' ? 2 : c.seeming === 'Wilder' ? 1 : 0 : 0 : Number(!isMortal(c) && c.favored === name);
+        : c.lineage === 'Troll' && name === 'Força' ? c.seeming === 'Grump' ? 2 : c.seeming === 'Wilder' ? 1 : 0 : 0 : Number(isRequiem(c) && c.favored === name && favoredAttributes(c).includes(name));
     return 1 + heritage;
   }
   if (key === 'glamour' || key === 'willpower') return seemings[c.seeming]?.[key === 'glamour' ? 0 : 1] ?? 0;
@@ -186,7 +193,7 @@ export function creationIssues(c: OtherCharacter) {
   if (isChangeling(c)) {
     if (!kiths.includes(c.lineage) || !Object.hasOwn(seemings, c.seeming) || !['Seelie', 'Unseelie'].includes(c.faction) || !seelie.includes(c.nature) || !unseelie.includes(c.demeanor)) errors.push('Escolha kith, aparência, corte e os dois Legados.');
   } else {
-    if (!isMortal(c) && (!Object.hasOwn(requiemClans, c.lineage) || !requiemClans[c.lineage].favored.includes(c.favored))) errors.push('Escolha clã e Atributo favorecido.');
+    if (isRequiem(c) && !favoredAttributes(c).includes(c.favored)) errors.push('Escolha clã e Atributo favorecido com menos de cinco pontos na base humana.');
     if (usesDarkness1(c) ? !virtues.includes(c.nature) || !vices.includes(c.demeanor) : !c.nature.trim() || !c.demeanor.trim()) errors.push(usesDarkness1(c) ? 'Escolha Virtude e Vício.' : 'Escolha Máscara e Réquiem.');
     if (c.edition === 'requiem2' && (!c.touchstone.trim() || c.aspirations.some(value => !value.trim()))) errors.push('Registre a Pedra de Toque e as três Aspirações.');
     if (c.edition === 'requiem2' && Array.from({ length: c.merits['Pedras de Toque adicionais'] ?? 0 },

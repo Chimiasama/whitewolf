@@ -30,7 +30,7 @@ export function ClassicSpecialtyField({ trait, value, onChange, bookText = '', l
   const label = locale === 'pt' ? `Especialização de ${trait}` : `Specialty for ${trait}`;
   const generateLabel = locale === 'pt' ? 'Sortear exemplo' : 'Random example';
   return <div className="min-w-0 space-y-1">
-    <Input label={label} className={classicField} maxLength={4000} value={value}
+    <Input label={label} className={`${classicField} italic`} maxLength={4000} value={value}
       onChange={event => onChange(event.target.value)} generateLabel={generateLabel}
       onGenerate={examples.length > 1 ? () => {
         const candidates = examples.filter(name => name !== value);

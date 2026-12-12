@@ -58,6 +58,49 @@ test('Réquiem distingue o quinto ponto, a Potência e a Defesa das duas ediçõ
   expect(allowedPowers(second)).toContain('Crúac');
 });
 
+for (const edition of ['requiem1', 'requiem2'] as const) {
+  test(`${edition} soma o ponto de clã após a distribuição humana`, async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Criar personagem' }).click();
+    await page.getByRole('button', { name: 'Crônicas das Trevas', exact: true }).click();
+    await page.getByRole('radio', { name: otherTitles[edition], exact: true }).check();
+    await page.getByRole('button', { name: 'Começar criação' }).click();
+
+    const navigation = page.getByRole('navigation', { name: 'Etapas de criação' });
+    await expect(page.getByRole('button', { name: 'Clã', exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Próxima etapa' }).click();
+    const priority = page.getByLabel(/Primário · 5 pontos/);
+    await priority.selectOption('Físicos');
+    const increase = page.getByRole('button', { name: 'Aumentar Destreza', exact: true });
+    for (let index = 0; index < 3; index++) await increase.click();
+    await expect(page.getByRole('status', { name: 'Destreza', exact: true })).toHaveText('4');
+    await expect(page.getByText('3 de 5 gastos', { exact: true })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Próxima etapa' }).click();
+    await expect(page.getByLabel('Especialidade 1', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Próxima etapa' }).click();
+    await chooseClassic(page, 'Clã', 'Daeva');
+    await chooseClassic(page, 'Atributo favorecido', 'Destreza');
+    await expect(page.getByText('Destreza · 4 + 1 do clã = 5', { exact: true })).toBeVisible();
+    await navigation.getByRole('button', { name: 'Revisão', exact: true }).click();
+    await expect(page.getByText('Destreza · 5', { exact: true })).toBeVisible();
+    await expect(page.getByText('Iniciativa · 6', { exact: true })).toBeVisible();
+
+    await navigation.getByRole('button', { name: 'Modelo vampírico', exact: true }).click();
+    await chooseClassic(page, 'Atributo favorecido', 'Manipulação');
+    await navigation.getByRole('button', { name: 'Revisão', exact: true }).click();
+    await expect(page.getByText('Destreza · 4', { exact: true })).toBeVisible();
+    await expect(page.getByText('Manipulação · 2', { exact: true })).toBeVisible();
+
+    await navigation.getByRole('button', { name: 'Atributos', exact: true }).click();
+    await increase.click();
+    await expect(page.getByText(edition === 'requiem1' ? '5 de 5 gastos' : '4 de 5 gastos', { exact: true })).toBeVisible();
+    await navigation.getByRole('button', { name: 'Modelo vampírico', exact: true }).click();
+    await choiceTrigger(page, 'Atributo favorecido').click();
+    await expect(choiceOptions(page, 'Atributo favorecido').getByRole('button', { name: 'Destreza', exact: true })).toHaveCount(0);
+  });
+}
+
 test('valida, reabre e exporta as fichas de Réquiem e Changeling', async ({ page }, testInfo) => {
   for (const edition of ['requiem1', 'requiem2', 'changeling2'] as const) {
     const sheet = newOtherCharacter(edition);
@@ -117,6 +160,9 @@ for (const [group, title, field, option] of [
     await page.getByRole('button', { name: group, exact: true }).click();
     await page.getByRole('radio', { name: title, exact: true }).check();
     await page.getByRole('button', { name: 'Começar criação' }).click();
+    if (title === otherTitles.requiem1 || title === otherTitles.requiem2) {
+      await page.getByRole('navigation', { name: 'Etapas de criação' }).getByRole('button', { name: 'Modelo vampírico', exact: true }).click();
+    }
     await choiceTrigger(page, field).click();
     await choiceOptions(page, field).getByRole('button', { name: `Consultar ${option}`, exact: true }).click();
     await expect(page.getByRole('dialog')).toContainText(option);

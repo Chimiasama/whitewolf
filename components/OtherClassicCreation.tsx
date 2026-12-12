@@ -12,7 +12,7 @@ import { useI18n } from '../lib/i18n';
 import { otherReference } from '../data/otherClassicReferences';
 import {
   allowedPowers, allocationLabels, attributeBudget, attributeGroups, baseDots, changelingBackgrounds, changelingCosts,
-  covenants, creationIssues, customMeritAllowed, derived, dotSum, houses, isChangeling, isMortal, kiths, meritBudget, meritRequirement, newOtherCharacter, usesDarkness1,
+  covenants, creationIssues, customMeritAllowed, derived, dotSum, favoredAttributes, houses, isChangeling, isMortal, isRequiem, kiths, meritBudget, meritRequirement, newOtherCharacter, usesDarkness1,
   otherTitles, parseOtherCharacter, purchasedCost, rating, realms, requiemArchetypes, requiemClans, requiemMerits, seelie,
   seemings, skillBudget, skillGroups, spentBonus, spentMerits, unseelie, vices, virtues,
   type Allocation, type OtherCharacter, type OtherEdition,
@@ -43,9 +43,10 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
   const [traitKind, setTraitKind] = useState<'quality' | 'flaw'>('quality');
   const changeling = isChangeling(character);
   const mortal = isMortal(character);
+  const requiem = isRequiem(character);
   const firstRequiem = usesDarkness1(character);
   const label = (name: string) => firstRequiem && locale === 'pt' && (mortal || name !== 'Lacaios') ? darkness1Label(name) : name;
-  const steps = mortal ? ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Revisão'] : supernaturalSteps;
+  const steps = mortal ? ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Revisão'] : requiem ? supernaturalSteps.map((name, index) => index === 3 ? 'Modelo vampírico' : name) : supernaturalSteps;
   const reviewStep = steps.length - 1;
   const { step, complete } = character;
   const pending = creationIssues(character);
@@ -88,10 +89,14 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       <p className="classic-budget" role="status"><strong>{spent} de {budget} gastos</strong><span>{budget - spent} disponíveis</span></p>
       {names.map(name => {
         const dots = character[key][name] ?? 0;
-        const value = baseDots(character, key, name) + dots;
+        const value = (requiem && key === 'attributes' ? 1 : baseDots(character, key, name)) + dots;
         const max = changeling && key === 'skills' ? 3 : changeling && key === 'attributes' ? baseDots(character, key, name) + 4 : 5;
         const price = purchasedCost(character, dots + 1, key === 'attributes') - purchasedCost(character, dots, key === 'attributes');
-        const adjust = (delta: number) => update({ [key]: { ...character[key], [name]: dots + delta } });
+        const adjust = (delta: number) => {
+          const values = { ...character[key], [name]: dots + delta };
+          const removeFavor = requiem && key === 'attributes' && name === character.favored && values[name] >= 4;
+          update({ [key]: values, ...(removeFavor ? { favored: '' } : {}) });
+        };
         const clan = requiemClans[character.lineage];
         const outside = key === 'powers' && !changeling && !clan?.disciplines.includes(name);
         const outsideSpent = outside ? Object.entries<number>(character.powers).filter(([power]) => !clan?.disciplines.includes(power)).reduce((sum, [, dots]) => sum + dots, 0) : 0;
@@ -179,22 +184,9 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             {choice('Legado Seelie', character.nature, seelie, nature => update({ nature }))}
             {choice('Legado Unseelie', character.demeanor, unseelie, demeanor => update({ demeanor }))}
           </> : <>
-            {!mortal && <>
-            {choice('Clã', character.lineage, Object.keys(requiemClans), lineage => {
-              if (lineage !== character.lineage) update({ lineage, favored: '', powers: {}, ritual: '' });
-            })}
-            {choice('Facção', character.faction, [unselected, ...covenants], faction => {
-              if (faction !== character.faction) {
-                const next = { ...character, faction };
-                update({ faction, powers: Object.fromEntries(Object.entries<number>(character.powers).filter(([name]) => allowedPowers(next).includes(name))), ritual: '' });
-              }
-            })}
-            {choice('Atributo favorecido', character.favored, requiemClans[character.lineage]?.favored ?? [], favored => update({ favored }))}
-            </>}
             {choice(firstRequiem ? 'Virtude' : 'Máscara', character.nature, firstRequiem ? virtues : requiemArchetypes, nature => update({ nature }), !firstRequiem)}
             {choice(firstRequiem ? 'Vício' : 'Réquiem', character.demeanor, firstRequiem ? vices : requiemArchetypes, demeanor => update({ demeanor }), !firstRequiem)}
             {!firstRequiem && <>
-              <label>Pedra de Toque · Humanidade 6 {help('Pedra de Toque')}<input className={field} maxLength={4000} value={character.touchstone} onChange={event => update({ touchstone: event.target.value })} /></label>
               {character.aspirations.map((value, index) => <label key={index}>Aspiração {index + 1}{index === 2 ? ' · ligação com o mundo mortal' : ''} {index === 0 && help('Aspiração')}
                 <input className={field} maxLength={4000} value={value} onChange={event => update({ aspirations: character.aspirations.map((item, at) => at === index ? event.target.value : item) })} />
               </label>)}
@@ -203,7 +195,10 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         </div>
         <label>História e detalhes<textarea className={field} maxLength={4000} value={character.notes} onChange={event => update({ notes: event.target.value })} /></label>
       </>}
-      {!complete && step === 1 && priorities('attributes')}
+      {!complete && step === 1 && <>
+        {requiem && <p>Distribua os pontos da base humana. O ponto do clã entra na etapa Modelo vampírico.</p>}
+        {priorities('attributes')}
+      </>}
       {!complete && step === 2 && <>
         {priorities('skills')}
         {!changeling && <fieldset className="classic-group grid gap-3 sm:grid-cols-3"><legend>{label('Especialidades')} {help('Especialidades')}</legend>
@@ -211,13 +206,30 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             <label>Habilidade da especialidade {index + 1}<select className={field} value={item.skill} onChange={event => update({
               specialties: character.specialties.map((other, at) => at === index ? { ...item, skill: event.target.value } : other),
             })}><option value="">Escolha</option>{allSkills.filter(name => character.skills[name] > 0 || name === item.skill).map(name => <option key={name} value={name}>{label(name)}</option>)}</select></label>
-            <label>Especialidade {index + 1}<input className={field} maxLength={4000} value={item.name} onChange={event => update({
+            <label>Especialidade {index + 1}<input className={`${field} italic`} maxLength={4000} value={item.name} onChange={event => update({
               specialties: character.specialties.map((other, at) => at === index ? { ...item, name: event.target.value } : other),
             })} /></label>
           </div>)}
         </fieldset>}
       </>}
       {!complete && !mortal && step === 3 && <>
+        {requiem && <div className="grid gap-3 sm:grid-cols-2">
+          {choice('Clã', character.lineage, Object.keys(requiemClans), lineage => {
+            if (lineage !== character.lineage) update({ lineage, favored: '', powers: {}, ritual: '' });
+          })}
+          {choice('Facção', character.faction, [unselected, ...covenants], faction => {
+            if (faction !== character.faction) {
+              const next = { ...character, faction };
+              update({ faction, powers: Object.fromEntries(Object.entries<number>(character.powers).filter(([name]) => allowedPowers(next).includes(name))), ritual: '' });
+            }
+          })}
+          {choice('Atributo favorecido', character.favored, favoredAttributes(character), favored => update({ favored }))}
+          {character.favored && favoredAttributes(character).includes(character.favored) &&
+            <p>{label(character.favored)} · {1 + (character.attributes[character.favored] ?? 0)} + 1 do clã = {rating(character, 'attributes', character.favored)}</p>}
+          {character.lineage && !favoredAttributes(character).length &&
+            <p>Reduza um dos Atributos favorecidos na etapa de Atributos para receber o ponto do clã.</p>}
+          {!firstRequiem && <label>Pedra de Toque · Humanidade 6 {help('Pedra de Toque')}<input className={field} maxLength={4000} value={character.touchstone} onChange={event => update({ touchstone: event.target.value })} /></label>}
+        </div>}
         <h3>{changeling ? 'Artes' : 'Disciplinas'} {help(changeling ? 'Artes' : 'Disciplinas')}</h3>
         {!changeling && <p>Dois pontos devem ir para Disciplinas do clã. Disponíveis no clã {requiemClans[character.lineage]?.disciplines.join(', ') || '—'}.</p>}
         {allocation('powers', ownedPowers, 3)}
@@ -336,7 +348,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             <ul>{Object.entries(character.merits).filter(([, dots]) => dots).map(([name, dots]) => <li key={name}>{label(name)} · {dots} {help(name)}</li>)}
               {character.meritLanguages.map((language, index) => <li key={index}>{language || 'Idioma a especificar'} · 1 {index === 0 && help('Idioma')}</li>)}
               {character.customMerits.map(item => <li key={item.name}>{item.name} · {item.dots}</li>)}
-              {character.specialties.filter(item => item.name).map((item, index) => <li key={index}>{label(item.skill)} · {item.name}</li>)}</ul>
+              {character.specialties.filter(item => item.name).map((item, index) => <li key={index}>{label(item.skill)} · <em>{item.name}</em></li>)}</ul>
           </section>}
         </div>
         {!complete && specialtyTraits.length > 0 && <fieldset className="classic-group grid gap-2 sm:grid-cols-2">
@@ -346,7 +358,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             onChange={value => update({ changelingSpecialties: { ...character.changelingSpecialties, [name]: value } })} />)}
         </fieldset>}
         {complete && specialtyTraits.filter(name => character.changelingSpecialties[name]?.trim()).map(name =>
-          <p key={name}>{name} · {character.changelingSpecialties[name]}</p>)}
+          <p key={name}>{name} · <em>{character.changelingSpecialties[name]}</em></p>)}
         {character.aspirations.some(Boolean) && <ul>{character.aspirations.filter(Boolean).map((item, index) => <li key={index}>Aspiração · {item}</li>)}</ul>}
         {character.traits.map(item => <p key={item.name}>{item.kind === 'quality' ? 'Qualidade' : 'Defeito'} · {item.name} · {item.dots} {help(item.name)}</p>)}
         {character.ritual && <p>Ritual · {character.ritual}</p>}

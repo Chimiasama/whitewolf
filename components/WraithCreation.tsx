@@ -362,7 +362,7 @@ export function WraithCreation({ edition, storageKey, onBack }: { edition: Wrait
       {(['attributes', 'skills'] as const).map(group => <SheetTraitColumns key={group} title={label(group)} groups={groups[group]}
         render={name => {
           const value = progress.rating[group][name];
-          return value > 0 && <li key={name}>{name} · {value} <ClassicMarkers value={value} maximum={5} /> {value >= 4 && c.specialties[name]} {help(name)}</li>;
+          return value > 0 && <li key={name}>{name} · {value} <ClassicMarkers value={value} maximum={5} /> {value >= 4 && c.specialties[name] && <em>{c.specialties[name]}</em>} {help(name)}</li>;
         }} />)}
       <div className="classic-sheet-columns">
         <section className="classic-summary-card"><h3>Antecedentes</h3>
