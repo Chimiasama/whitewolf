@@ -110,6 +110,12 @@ export function favoredAttributes(c: OtherCharacter) {
   return requiemClans[c.lineage].favored.filter(name => (c.attributes[name] ?? 0) < 4);
 }
 
+export function selectFavoredAttribute(c: OtherCharacter) {
+  const options = favoredAttributes(c);
+  if (options.includes(c.favored)) return c.favored;
+  return options.sort((a, b) => (c.attributes[b] ?? 0) - (c.attributes[a] ?? 0))[0] ?? '';
+}
+
 export function baseDots(c: OtherCharacter, key: Bonus, name: string) {
   if (key === 'attributes') {
     const heritage = isChangeling(c) ? c.lineage === 'Sidhe' && name === 'Aparência' ? 2
@@ -294,6 +300,7 @@ export function parseOtherCharacter(input: unknown): OtherCharacter {
     glamour: ['Glamour'], willpower: ['Força de Vontade'],
   };
   for (const key of ['attributes', 'skills', 'powers', 'realms', 'backgrounds'] as const) c[key] = ratings(raw[key], names[key], key === 'attributes' ? 4 : key === 'skills' && isChangeling(c) ? 3 : 5);
+  if (isRequiem(c) && !c.complete) c.favored = selectFavoredAttribute(c);
   const meritKeys = isChangeling(c) ? [] : Object.keys(requiemMerits(c.edition));
   c.merits = ratings(raw.merits, usesDarkness1(c) ? [...meritKeys, 'Idioma'] : meritKeys, 5);
   c.meritLanguages = list(raw.meritLanguages ?? [], usesDarkness1(c) ? 7 : 0).map(text);

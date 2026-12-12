@@ -52,6 +52,10 @@ test('Réquiem distingue o quinto ponto, a Potência e a Defesa das duas ediçõ
   expect(spentMerits(second)).toBe(7);
   expect(derived(first).Defesa).toBe(1);
   expect(derived(second).Defesa).toBe(4);
+  const draft = parseOtherCharacter({ ...first, lineage: 'Daeva', attributes: { Destreza: 3 } });
+  expect(draft.favored).toBe('Destreza');
+  expect(derived(draft).Iniciativa).toBe(6);
+  expect(parseOtherCharacter({ ...draft, favored: 'Manipulação' }).favored).toBe('Manipulação');
   second.faction = 'Círculo da Anciã';
   expect(allowedPowers(second)).not.toContain('Crúac');
   second.merits['Status na facção'] = 1;
@@ -80,7 +84,7 @@ for (const edition of ['requiem1', 'requiem2'] as const) {
     await expect(page.getByLabel('Especialidade 1', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Próxima etapa' }).click();
     await chooseClassic(page, 'Clã', 'Daeva');
-    await chooseClassic(page, 'Atributo favorecido', 'Destreza');
+    await expect(choiceTrigger(page, 'Atributo favorecido')).toContainText('Destreza');
     await expect(page.getByText('Destreza · 4 + 1 do clã = 5', { exact: true })).toBeVisible();
     await navigation.getByRole('button', { name: 'Revisão', exact: true }).click();
     await expect(page.getByText('Destreza · 5', { exact: true })).toBeVisible();

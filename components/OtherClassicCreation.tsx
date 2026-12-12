@@ -14,7 +14,7 @@ import {
   allowedPowers, allocationLabels, attributeBudget, attributeGroups, baseDots, changelingBackgrounds, changelingCosts,
   covenants, creationIssues, customMeritAllowed, derived, dotSum, favoredAttributes, houses, isChangeling, isMortal, isRequiem, kiths, meritBudget, meritRequirement, newOtherCharacter, usesDarkness1,
   otherTitles, parseOtherCharacter, purchasedCost, rating, realms, requiemArchetypes, requiemClans, requiemMerits, seelie,
-  seemings, skillBudget, skillGroups, spentBonus, spentMerits, unseelie, vices, virtues,
+  seemings, selectFavoredAttribute, skillBudget, skillGroups, spentBonus, spentMerits, unseelie, vices, virtues,
   type Allocation, type OtherCharacter, type OtherEdition,
 } from '../lib/otherClassic';
 
@@ -60,6 +60,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
 
   function update(patch: Partial<OtherCharacter>) {
     const next = { ...character, ...patch };
+    if (requiem) next.favored = selectFavoredAttribute(next);
     setCharacter(next);
     try {
       localStorage.setItem(storageKey, JSON.stringify(next));
@@ -92,11 +93,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         const value = (requiem && key === 'attributes' ? 1 : baseDots(character, key, name)) + dots;
         const max = changeling && key === 'skills' ? 3 : changeling && key === 'attributes' ? baseDots(character, key, name) + 4 : 5;
         const price = purchasedCost(character, dots + 1, key === 'attributes') - purchasedCost(character, dots, key === 'attributes');
-        const adjust = (delta: number) => {
-          const values = { ...character[key], [name]: dots + delta };
-          const removeFavor = requiem && key === 'attributes' && name === character.favored && values[name] >= 4;
-          update({ [key]: values, ...(removeFavor ? { favored: '' } : {}) });
-        };
+        const adjust = (delta: number) => update({ [key]: { ...character[key], [name]: dots + delta } });
         const clan = requiemClans[character.lineage];
         const outside = key === 'powers' && !changeling && !clan?.disciplines.includes(name);
         const outsideSpent = outside ? Object.entries<number>(character.powers).filter(([power]) => !clan?.disciplines.includes(power)).reduce((sum, [, dots]) => sum + dots, 0) : 0;
@@ -319,6 +316,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       {(complete || step === reviewStep) && <>
         <SheetIdentity fields={[
           ['Conceito', character.concept], [changeling ? 'Kith' : 'Clã', character.lineage, help(character.lineage)],
+          ['Atributo favorecido', requiem && character.favored ? `${label(character.favored)} (+1)` : ''],
           [changeling ? 'Corte' : 'Facção', character.faction, help(character.faction)],
           ['Aparência', character.seeming, help(character.seeming)], ['Casa', character.house, help(character.house)],
           [changeling ? 'Legado Seelie' : firstRequiem ? 'Virtude' : 'Máscara', character.nature, help(character.nature)],
