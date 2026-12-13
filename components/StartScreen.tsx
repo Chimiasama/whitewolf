@@ -14,6 +14,12 @@ import { Clan, Tribe, Auspice, GameType } from "../types";
 type ClassicEdition = ExpansionEdition | WraithEdition | OtherEdition | GarouEdition | 'orient' | 'ebony' | 'v3' | 'v1' | 'v2' | 'v20' | 'm20' | 'sf20';
 type GameChoice = { name: string; subtitle?: string } & ({ game: GameType } | { classic: ClassicEdition });
 
+const savedEditionTitles: Record<OtherEdition | ExpansionEdition | WraithEdition, string> = {
+  darkness1: 'Crônicas das Trevas 1ed', requiem1: 'Réquiem 1ed', requiem2: 'Réquiem 2ed',
+  changeling2: 'Changeling 2ed', lost1: 'Os Perdidos 1ed', promethean1: 'Prometeu 1ed', geist1: 'Geist 1ed',
+  daFae: 'Fée', hunter1: 'Caçador 1ed', wr1: 'Aparição 1ed', wr2: 'Aparição 2ed', wr20: 'Aparição 20 anos',
+};
+
 const fifthEdition: GameChoice[] = [
   { game: GameType.Vampire, name: 'Vampiro: A Máscara', subtitle: '5ª edição' },
   { game: GameType.Werewolf, name: 'Lobisomem: O Apocalipse', subtitle: '5ª edição' },
@@ -139,26 +145,26 @@ export function StartScreen({
   const [libraryEdition,setLibraryEdition] = useState('');
   const [libraryState,setLibraryState] = useState('');
   const classicGroups = [
-          { edition: 'SF20', characters: sf20Characters, open: onStartSF20, remove: onDeleteSF20 },
-          { edition: 'M20', characters: m20Characters, open: onStartM20, remove: onDeleteM20 },
+          { edition: 'SF20', shortTitle: 'Street Fighter 20 anos', characters: sf20Characters, open: onStartSF20, remove: onDeleteSF20 },
+          { edition: 'M20', shortTitle: 'Mago 20 anos', characters: m20Characters, open: onStartM20, remove: onDeleteM20 },
           ...Object.keys(otherTitles).filter(isOtherEdition).map(edition => ({
-            edition: otherTitles[edition], characters: otherCharacters[edition], open: (key: string) => onStartOther(edition, key), remove: onDeleteV20,
+            edition: otherTitles[edition], shortTitle: savedEditionTitles[edition], characters: otherCharacters[edition], open: (key: string) => onStartOther(edition, key), remove: onDeleteV20,
           })),
-          { edition: 'Vampiro · 1ª edição', characters: v1Characters, open: onStartV1, remove: onDeleteV20 },
-          { edition: 'Vampiro · 2ª edição', characters: v2Characters, open: onStartV2, remove: onDeleteV20 },
-          { edition: 'Vampiro · 3ª edição', characters: v3Characters, open: onStartV3, remove: onDeleteV20 },
-          ...expansionEditions.map(edition => ({ edition: expansionTitles[edition], characters: expansionCharacters[edition], open: (key: string) => onStartExpansion(edition, key), remove: onDeleteV20 })),
+          { edition: 'Vampiro · 1ª edição', shortTitle: 'Vampiro 1ed', characters: v1Characters, open: onStartV1, remove: onDeleteV20 },
+          { edition: 'Vampiro · 2ª edição', shortTitle: 'Vampiro 2ed', characters: v2Characters, open: onStartV2, remove: onDeleteV20 },
+          { edition: 'Vampiro · 3ª edição', shortTitle: 'Vampiro 3ed', characters: v3Characters, open: onStartV3, remove: onDeleteV20 },
+          ...expansionEditions.map(edition => ({ edition: expansionTitles[edition], shortTitle: savedEditionTitles[edition], characters: expansionCharacters[edition], open: (key: string) => onStartExpansion(edition, key), remove: onDeleteV20 })),
           ...wraithEditions.map(edition => ({
-            edition: wraithTitles[edition], characters: wraithCharacters[edition], open: (key: string) => onStartWraith(edition, key), remove: onDeleteV20,
+            edition: wraithTitles[edition], shortTitle: savedEditionTitles[edition], characters: wraithCharacters[edition], open: (key: string) => onStartWraith(edition, key), remove: onDeleteV20,
           })),
-          { edition: garouTitles.w2, characters: w2Characters, open: (key: string) => onStartW2('w2', key), remove: onDeleteV20 },
-          { edition: garouTitles.w3, characters: w3Characters, open: (key: string) => onStartW2('w3', key), remove: onDeleteV20 },
-          { edition: orientTitle, characters: orientCharacters, open: onStartOrient, remove: onDeleteV20 },
-          { edition: 'Vampiros do Reino de Ébano', characters: ebonyCharacters, open: onStartEbony, remove: onDeleteV20 },
-          { edition: 'V20', characters: v20Characters, open: onStartV20, remove: onDeleteV20 },
+          { edition: garouTitles.w2, shortTitle: 'Lobisomem 2ed', characters: w2Characters, open: (key: string) => onStartW2('w2', key), remove: onDeleteV20 },
+          { edition: garouTitles.w3, shortTitle: 'Lobisomem 3ed', characters: w3Characters, open: (key: string) => onStartW2('w3', key), remove: onDeleteV20 },
+          { edition: orientTitle, shortTitle: 'Vampiros do Oriente', characters: orientCharacters, open: onStartOrient, remove: onDeleteV20 },
+          { edition: 'Vampiros do Reino de Ébano', shortTitle: 'Reino de Ébano', characters: ebonyCharacters, open: onStartEbony, remove: onDeleteV20 },
+          { edition: 'V20', shortTitle: 'V20', characters: v20Characters, open: onStartV20, remove: onDeleteV20 },
         ];
-  const allGroups = [...classicGroups, ...['Vampiro: A Máscara', 'Lobisomem: O Apocalipse'].map(game => ({
-    edition: `${game} · 5ª edição`, fifth: true, open:onOpenFifth, remove:onDeleteFifth,
+  const allGroups = [...classicGroups, ...['Vampiro: A Máscara', 'Lobisomem: O Apocalipse'].map((game, index) => ({
+    edition: `${game} · 5ª edição`, shortTitle: index === 0 ? 'Vampiro 5ed' : 'Lobisomem 5ed', fifth: true, open:onOpenFifth, remove:onDeleteFifth,
     characters: fifthSaves.filter(item => item.game === game).map(item => ({...item,key:item.name})),
   }))].filter(group => group.characters.length);
   const searchKey = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
@@ -169,14 +175,15 @@ export function StartScreen({
     )})).filter(group => group.characters.length);
   function renderLibrary(groups: typeof allGroups) {
     return groups.filter(group => group.characters.length > 0).map(group => <ul key={group.edition} className="my-3 grid gap-2 sm:grid-cols-2">
-      {group.characters.map(character => <li key={character.key} className="flex items-center gap-2">
-        <button className="w-full rounded border border-gray-600 p-3 text-left"
-          aria-label={'fifth' in group ? `Carregar: ${character.name}` : undefined}
+      {group.characters.map(character => <li key={character.key} className="ww-saved-character">
+        <button className="ww-saved-open rounded border border-gray-600 text-left"
+          aria-label={'fifth' in group ? `Carregar: ${character.name}` :
+            `${character.complete ? 'Abrir ficha' : 'Continuar personagem'} ${group.edition} ${character.name || 'Sem nome'}`}
           onClick={() => {setLibraryOpen(false); group.open(character.key);}}>
-          <strong>{character.complete ? 'Abrir ficha' : 'Continuar personagem'} {group.edition}</strong>
+          <strong>{group.shortTitle}</strong>
           <span className="block text-gray-300">{character.name || 'Sem nome'}</span>
         </button>
-        <button className="rounded border border-gray-600 p-2" aria-label={`Excluir ficha ${group.edition} de ${character.name || 'personagem sem nome'}`} onClick={() => {
+        <button className="ww-saved-delete rounded border border-gray-600" aria-label={`Excluir ficha ${group.edition} de ${character.name || 'personagem sem nome'}`} onClick={() => {
           if (window.confirm(`Excluir a ficha ${group.edition} de ${character.name || 'personagem sem nome'}?`)) group.remove(character.key);
         }}>Excluir</button>
       </li>)}
@@ -242,7 +249,7 @@ export function StartScreen({
       <section className="ww-home-hero" aria-labelledby="home-title">
         <div className="ww-hero-copy">
           <h1 id="home-title"><span>Personagens do</span> <span>Mundo das Trevas</span></h1>
-          <p>Crie, consulte as regras e leve a ficha para a mesa.</p>
+          <p>Crie e exporte sua ficha.</p>
         </div>
       </section>
       {!mode ? (
@@ -252,18 +259,12 @@ export function StartScreen({
             onClick={() => setMode("player")}
           >
             <strong className="block text-xl">Criar personagem</strong>
-            <span className="block mt-2 text-gray-300">
-              Criação guiada, com escolhas e pendências.
-            </span>
           </button>
           <button
             className="ww-home-action"
             onClick={() => setMode("npc")}
           >
             <strong className="block text-xl">Criar NPC</strong>
-            <span className="block mt-2 text-gray-300">
-              Defina o papel e a influência na história.
-            </span>
           </button>
           {draft && (
             <button
@@ -377,11 +378,11 @@ export function StartScreen({
           </div>
           {visibleGroups.length ? renderLibrary(visibleGroups) : <p>Nenhum personagem encontrado.</p>}
         </InfoModal>}
-        <div className="flex flex-wrap gap-4">
-          <button className="border rounded px-4 py-2" onClick={() => {onLibraryOpen(); setLibraryOpen(true);}}>
+        <div className="flex flex-wrap gap-2 text-sm">
+          <button className="border rounded px-3 py-2" onClick={() => {onLibraryOpen(); setLibraryOpen(true);}}>
             Abrir personagens salvos
           </button>
-          <label className="border rounded px-4 py-2 cursor-pointer">
+          <label className="border rounded px-3 py-2 cursor-pointer">
             Importar JSON
             <input
               type="file"
@@ -392,8 +393,7 @@ export function StartScreen({
           </label>
         </div>
         <p className="mt-3 text-sm text-gray-400">
-          Os rascunhos ficam neste navegador. Exporte JSON para guardar uma
-          cópia.
+          Rascunhos salvos neste navegador.
         </p>
       </section>
     </main>

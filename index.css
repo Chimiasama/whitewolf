@@ -631,6 +631,9 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 .ww-home-action { text-align: left; transition: border-color .2s, background .2s; }
 .ww-home-action--primary { background: linear-gradient(135deg, color-mix(in srgb, var(--accent, #e694a6) 22%, var(--panel, #201923)), var(--panel, #201923)); }
 .ww-home-action:hover, .ww-home-action:focus-visible { border-color: var(--accent, #eea0ac); }
+.ww-saved-character { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; }
+.ww-saved-character .ww-saved-open { min-width: 0; min-height: 2.75rem; padding: .5rem .65rem; font-size: .875rem; line-height: 1.3; overflow-wrap: anywhere; }
+.ww-saved-character .ww-saved-delete { min-height: 2.75rem; padding: .35rem .6rem; font-size: .8rem; line-height: 1.2; white-space: nowrap; overflow-wrap: normal; }
 .ww-game-drawer { overflow: hidden; border: 1px solid var(--line, #594048); border-radius: .85rem; }
 .ww-game-drawer-trigger {
   display: flex;

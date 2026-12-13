@@ -202,6 +202,13 @@ test('preserva Chaves, protege o rascunho e reúne fichas salvas na biblioteca',
   await page.getByRole('button',{name:'Abrir personagens salvos'}).click();
   const library = page.getByRole('dialog');
   await library.getByLabel('Estado').selectOption('draft');
+  await page.setViewportSize({ width: 320, height: 800 });
+  const saved = library.getByRole('button', { name: /Continuar personagem.*Geist.*Lia/ });
+  await expect(saved.locator('strong')).toHaveText('Geist 1ed');
+  await expect(saved).toHaveText('Geist 1edLia');
+  const remove = library.getByRole('button', { name: /Excluir ficha.*Geist.*Lia/ });
+  await expect(remove).toHaveCSS('white-space', 'nowrap');
+  await expect(remove).toHaveCSS('font-size', '12.8px');
   await library.getByRole('button',{name:/Continuar personagem.*Geist.*Lia/}).click();
   await navigation.getByRole('button',{name:'Conceito',exact:true}).click();
   await page.evaluate(() => {
