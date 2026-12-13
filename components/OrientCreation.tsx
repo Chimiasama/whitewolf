@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { ClassicHeader, ClassicMarkers, ClassicRating, SheetIdentity, SheetTraitColumns } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { orientReference } from '../data/orientReferences';
-import { changeOrientRating, demonFeatures, nativeTraits, newOrient, orientAttributes, orientBackgrounds, orientBalance, orientBonusLeft, orientCatalog, orientChoices, orientCost, orientFixedPools, orientIssues, orientPool, orientPowers, orientRating, orientSkills, orientTitle, orientXp, parseOrient, type OrientCharacter, type OrientGroup, type OrientTrait } from '../lib/orient';
+import { changeOrientRating, demonFeatures, nativeTraits, newOrient, orientAttributes, orientBackgrounds, orientBalance, orientBonusLeft, orientCatalog, orientChoices, orientCost, orientFixedPools, orientHealthTrack, orientIssues, orientPool, orientPowers, orientRating, orientSkills, orientTitle, orientXp, parseOrient, type OrientCharacter, type OrientGroup, type OrientTrait } from '../lib/orient';
 
 const steps = ['Identificação', 'Atributos', 'Habilidades', 'Vantagens', 'Pontos de bônus'];
 const choiceLabels = { direction: 'Direção', dharma: 'Darma', nature: 'Natureza Hun', demeanor: 'Comportamento', poNature: 'Natureza P’o' };
@@ -153,6 +153,9 @@ export function OrientCreation({ storageKey, onBack }: { storageKey: string; onB
         <section className="classic-summary-card"><h3>Vantagens</h3>
           <ul>{orientBackgrounds.map(sheetRow('backgrounds'))}{orientCatalog.chi.map(sheetRow('chi'))}{orientCatalog.soul.map(sheetRow('soul'))}</ul>
           <p>Chi inicial · Yin {orientRating(c, 'chi', 'Yin')} · Yang {orientRating(c, 'chi', 'Yang')}</p>
+          <p>Vitalidade · {orientHealthTrack(c).length}</p>
+          {orientHealthTrack(c, true).length > orientHealthTrack(c).length &&
+            <p>Vitalidade na forma demoníaca · {orientHealthTrack(c, true).length} (três níveis Escoriado adicionais)</p>}
           {c.demonForm.length > 0 && <><h4>Forma demoníaca</h4><ul>{c.demonForm.map((name, index) => <li key={index}>{name} {referenceButton(name)}</li>)}</ul></>}
           {c.rites.length > 0 && <ul>{c.rites.map((item, i) => <li key={i}>{item.name} · Nível {item.level}{referenceButton(item.name)}</li>)}</ul>}
           {c.traits.length > 0 && <ul>{c.traits.map(item => <li key={item.name}>{item.kind === 'quality' ? 'Qualidade' : 'Defeito'} · {item.name} ({item.cost}) {referenceButton(item.name)}</li>)}</ul>}

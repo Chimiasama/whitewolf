@@ -3,7 +3,7 @@ import { ClassicMarkers, classicButton as button, classicField as field } from '
 import React, { useState } from 'react';
 import { v2FirstRituals, v2Paths } from '../data/v2';
 import { firstRituals, primaryPaths } from '../data/v20';
-import { bonusGroups, BonusCategory, evaluateXp, generationRules, healthLevels, magicArts as v20MagicArts, rollStoryteller, rollRevisedEdition, rollSecondEdition, V20Character, V20XpEntry, woundPenalties } from '../lib/v20';
+import { bonusGroups, BonusCategory, evaluateXp, generationRules, vampireHealthTrack, magicArts as v20MagicArts, rollStoryteller, rollRevisedEdition, rollSecondEdition, V20Character, V20XpEntry } from '../lib/v20';
 
 
 export function V20Play({ character, update, help }: { character: V20Character; update: (patch: Partial<V20Character>) => void; help: (name: string) => React.ReactNode }) {
@@ -43,8 +43,9 @@ export function V20Play({ character, update, help }: { character: V20Character; 
   const reservedBlood = generation === 15 ? 4 : generation === 14 ? 2 : 0;
   const maxWillpower = ratings['Força de Vontade']['Força de Vontade'];
   const willpower = Math.min(character.play.willpower ?? maxWillpower, maxWillpower);
+  const healthTrack = vampireHealthTrack(character);
   const wounds = character.play.damage.length;
-  const pool = Math.min(50, Math.max(0, (ratings.Atributos[attribute] ?? 0) + (ratings.Habilidades[ability] ?? 0) + modifier - (applyWounds ? woundPenalties[wounds] : 0)));
+  const pool = Math.min(50, Math.max(0, (ratings.Atributos[attribute] ?? 0) + (ratings.Habilidades[ability] ?? 0) + modifier - (applyWounds ? (healthTrack[wounds - 1]?.penalty ?? 0) : 0)));
   const canSpecialize = (attribute && ratings.Atributos[attribute] >= 4 && character.specialties[attribute]) ||
     (ability && ratings.Habilidades[ability] >= 4 && character.specialties[ability]);
   const purchase: V20XpEntry = { type: 'trait', category, name, power };
@@ -126,13 +127,13 @@ export function V20Play({ character, update, help }: { character: V20Character; 
             {['Ativo', 'Torpor', 'Morte Final'].map(key => <option key={key}>{key}</option>)}
           </select></label>
           <ol className="mb-2">
-            {healthLevels.map((level, index) => <li key={level}>{level} · {character.play.damage[index] ?? 'Livre'}</li>)}
+            {healthTrack.map(({ label }, index) => <li key={index}>{label} · {character.play.damage[index] ?? 'Livre'}</li>)}
           </ol>
           <div className="flex flex-wrap gap-2">
             <select aria-label="Tipo de dano" className="rounded bg-gray-950 p-2" value={damage} onChange={event => setDamage(event.target.value)}>
               {damageTypes.map(type => <option key={type}>{type}</option>)}
             </select>
-            <button className={button} disabled={wounds >= 7} onClick={() => {
+            <button className={button} disabled={wounds >= healthTrack.length} onClick={() => {
               const severity = [...damageTypes].reverse();
               setPlay({ damage: [...character.play.damage, damage].sort((a, b) => severity.indexOf(a) - severity.indexOf(b)) });
             }}>Marcar ferimento</button>
@@ -157,7 +158,7 @@ export function V20Play({ character, update, help }: { character: V20Character; 
         <label><input type="checkbox" checked={applyWounds} onChange={event => setApplyWounds(event.target.checked)} /> Aplicar penalidade de ferimentos</label>
         <label><input type="checkbox" disabled={!canSpecialize} checked={Boolean(canSpecialize && specialty)} onChange={event => setSpecialty(event.target.checked)} /> Aplicar Especialidade</label>
       </div>
-      <button className={`${button} mt-2`} disabled={pool === 0 || character.play.condition !== 'Ativo' || wounds === 7 && applyWounds} onClick={() => {
+      <button className={`${button} mt-2`} disabled={pool === 0 || character.play.condition !== 'Ativo' || wounds === healthTrack.length && applyWounds} onClick={() => {
         const rollDie = () => Math.floor(Math.random() * 10) + 1;
         const dice = Array.from({ length: pool }, rollDie);
         const useSpecialty = Boolean(canSpecialize && specialty);

@@ -51,6 +51,16 @@ function derivedNote(edition: OtherEdition, title: string, locale: 'pt' | 'en'):
 }
 
 export function otherReference(edition: OtherEdition, name: string, locale: 'pt' | 'en' = 'pt'): ReferenceEntry | undefined {
+  if (edition === 'requiem2' && name === 'Pés Ligeiros') {
+    return {
+      title: locale === 'pt' ? name : 'Fleet of Foot',
+      text: locale === 'pt'
+        ? 'Pré-requisito: Esportes ••.\n\nEfeito: O personagem é incrivelmente rápido e corre muito mais depressa do que seu porte sugere. Ele ganha +1 de Deslocamento por ponto. Quem o persegue sofre −1 dado por ponto em testes de perseguição a pé.'
+        : 'Prerequisite: Athletics ••.\n\nEffect: Your character is remarkably quick and runs far faster than her frame suggests. She gains +1 Speed per dot; anyone pursuing her suffers a –1 die penalty per dot to any foot chase rolls.',
+      language: locale === 'pt' ? 'pt-BR' : 'en',
+      source: otherTitles.requiem2 + ' · p. 121',
+    };
+  }
   const baseMerit = (edition === 'darkness1' || edition === 'requiem1') && Object.hasOwn(darkness1Merits, name) && darkness1Merits[name];
   const requiemOverrides = ['Lacaios', 'Moralidade', 'Experiência'];
   if (locale === 'pt' && (edition === 'darkness1' || (edition === 'requiem1' && !(baseMerit && baseMerit.mortal) && !requiemOverrides.includes(name))) &&

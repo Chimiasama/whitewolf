@@ -45,6 +45,31 @@ test('a base de 2004 é compartilhada e os Méritos respeitam o tipo de personag
   );
 });
 
+test('Vantagens permanentes alteram a ficha e manobras de esquiva preservam a Defesa base', () => {
+  for (const edition of ['darkness1', 'requiem1'] as const) {
+    const c = newOtherCharacter(edition);
+    c.attributes = { Força: 2, Destreza: 2, Raciocínio: 1, Vigor: 1 };
+    c.skills = { Briga: 3, Armamento: 2 };
+    c.merits = { 'Pés Ligeiros': 2, 'Reflexos Rápidos': 2, Gigante: 4, 'Esquiva com Briga': 1, 'Esquiva com Armamento': 1 };
+    expect(derived(c)).toMatchObject({ Deslocamento: 13, Iniciativa: 6, Defesa: 2, Tamanho: 6, Vitalidade: 8 });
+    c.merits = { 'Esquiva com Briga': 1, 'Esquiva com Armamento': 1 };
+    expect(derived(c)).toMatchObject({ Deslocamento: 11, Iniciativa: 4, Defesa: 2, Tamanho: 5, Vitalidade: 7 });
+  }
+
+  const vampire = newOtherCharacter('requiem2');
+  expect(requiemMerits('requiem2')['Pés Ligeiros']).toEqual([1, 2, 3]);
+  expect(meritRequirement(vampire, 'Pés Ligeiros')).toBe('Esportes 2');
+  vampire.skills.Esportes = 2;
+  vampire.merits['Pés Ligeiros'] = 2;
+  vampire.powers.Ímpeto = 1;
+  expect(meritRequirement(vampire, 'Pés Ligeiros')).toBeUndefined();
+  expect(derived(vampire)).toMatchObject({ Deslocamento: 10, Iniciativa: 2, Defesa: 3 });
+  expect(otherReference('requiem2', 'Pés Ligeiros')?.text).toContain('+1 de Deslocamento por ponto');
+  const migrated = parseOtherCharacter({ ...vampire, merits: {}, customMerits: [{ name: 'Pés Ligeiros', dots: 2 }] });
+  expect(derived(migrated).Deslocamento).toBe(10);
+  expect(migrated.customMerits).toEqual([]);
+});
+
 test('Caridade e Esperança usam o texto recuperado da página 101', () => {
   for (const edition of ['darkness1', 'requiem1'] as const) {
     expect(otherReference(edition, 'Caridade')).toMatchObject({
@@ -60,7 +85,7 @@ test('Caridade e Esperança usam o texto recuperado da página 101', () => {
   }
 });
 
-test('abre, compra Méritos, finaliza, reabre e exporta um humano de Crônicas das Trevas', async ({ page }) => {
+test('abre, compra Méritos, finaliza, reabre e exporta um humano de Crônicas das Trevas', async ({ page }, testInfo) => {
   const c = newOtherCharacter('darkness1');
   Object.assign(c, {
     name: 'Marina da Costa', concept: 'Investigadora', nature: 'Justiça', demeanor: 'Orgulho', step: 3,
@@ -83,6 +108,17 @@ test('abre, compra Méritos, finaliza, reabre e exporta um humano de Crônicas d
   });
   await expect(page.getByRole('button', { name: 'Aumentar Rebanho' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Aumentar Potência do Sangue' })).toHaveCount(0);
+  const totals = page.getByRole('status', { name: 'Características secundárias' });
+  const speed = totals.locator('div').filter({ has: page.getByText('Deslocamento', { exact: true }) });
+  const defense = totals.locator('div').filter({ has: page.getByText('Defesa', { exact: true }) });
+  await expect(speed).toHaveText('Deslocamento11');
+  await page.getByRole('button', { name: 'Aumentar Ligeiro', exact: true }).click();
+  await expect(speed).toHaveText('Deslocamento12');
+  await page.getByRole('button', { name: 'Diminuir Ligeiro', exact: true }).click();
+  await expect(speed).toHaveText('Deslocamento11');
+  await page.getByRole('button', { name: 'Aumentar Esquiva [Briga]', exact: true }).click();
+  await expect(defense).toHaveText('Defesa2');
+  await page.getByRole('button', { name: 'Diminuir Esquiva [Briga]', exact: true }).click();
   await page.getByRole('button', { name: 'Aumentar Gigante', exact: true }).click();
   await page.getByRole('button', { name: 'Consultar Sexto Sentido', exact: true }).click();
   await expect(page.getByText('O Mundo das Trevas · p. 110', { exact: true })).toBeVisible();
@@ -99,4 +135,5 @@ test('abre, compra Méritos, finaliza, reabre e exporta um humano de Crônicas d
   await page.getByRole('button', { name: /Abrir ficha Crônicas das Trevas.*Marina/ }).click();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Salvar PDF' }).click()]);
   expect(download.suggestedFilename()).toBe('Marina-da-Costa-darkness1-ficha.pdf');
+  await download.saveAs(testInfo.outputPath(download.suggestedFilename()));
 });

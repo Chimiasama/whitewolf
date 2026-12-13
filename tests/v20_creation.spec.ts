@@ -73,7 +73,8 @@ test('importa ficha V20, joga, compra com XP e exporta PDF', async ({ page }) =>
     virtues: { Consciência: 3, Autocontrole: 2, Coragem: 2 },
     bonus: { Disciplinas: { Taumaturgia: 2 }, 'Força de Vontade': { 'Força de Vontade': 1 } },
     magic: { Taumaturgia: { path: 'Linha do Sangue', ritual: 'Defesa do Refúgio Sagrado' } },
-    qualities: [], flaws: [], blood: 5, complete: true,
+    qualities: [{ name: 'Corpo Grande', cost: 4 }],
+    flaws: [{ name: 'Assombrado', cost: 3 }, { name: 'Deficiência Auditiva', cost: 1 }], blood: 5, complete: true,
   };
   const upload = page.locator('input[accept=".json"]');
   await upload.setInputFiles({ name: 'iris.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(fixture)) });
@@ -83,6 +84,7 @@ test('importa ficha V20, joga, compra com XP e exporta PDF', async ({ page }) =>
   await expect(page.getByText('8ª geração · Sangue 4/15 · Gasto neste turno 1/3')).toBeVisible();
   await page.getByRole('button', { name: 'Marcar ferimento' }).click();
   await expect(page.getByText('Escoriado · Letal')).toBeVisible();
+  await expect(page.getByText('Machucado · Livre', { exact: true })).toHaveCount(2);
   await page.getByText('Rolagem Storyteller', { exact: true }).click();
   await page.getByLabel('Atributo da rolagem').selectOption('Percepção');
   await page.getByLabel('Habilidade da rolagem').selectOption('Investigação');

@@ -6,13 +6,13 @@ import { darkness1Label } from '../data/darkness1Labels';
 import { changeling2Traits } from '../data/changeling2Traits';
 import React, { useState } from 'react';
 import { ClassicChoice } from './ClassicChoice';
-import { SheetIdentity, SheetTraitColumns, ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
+import { DerivedCombatValues, SheetIdentity, SheetTraitColumns, ClassicHeader, ClassicMarkers, ClassicRating, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { useI18n } from '../lib/i18n';
 import { otherReference } from '../data/otherClassicReferences';
 import {
   allowedPowers, allocationLabels, attributeBudget, attributeGroups, baseDots, changelingBackgrounds, changelingCosts,
-  covenants, creationIssues, customMeritAllowed, derived, dotSum, favoredAttributes, houses, isChangeling, isMortal, isRequiem, kiths, meritBudget, meritRequirement, newOtherCharacter, usesDarkness1,
+  covenants, creationIssues, customMeritAllowed, derived, dotSum, favoredAttributes, hasChangelingTrait, houses, isChangeling, isMortal, isRequiem, kiths, meritBudget, meritRequirement, newOtherCharacter, usesDarkness1,
   otherTitles, parseOtherCharacter, purchasedCost, rating, realms, requiemArchetypes, requiemClans, requiemMerits, seelie,
   seemings, selectFavoredAttribute, skillBudget, skillGroups, spentBonus, spentMerits, unseelie, vices, virtues,
   type Allocation, type OtherCharacter, type OtherEdition,
@@ -90,7 +90,8 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       <p className="classic-budget" role="status"><strong>{spent} de {budget} gastos</strong><span>{budget - spent} disponíveis</span></p>
       {names.map(name => {
         const dots = character[key][name] ?? 0;
-        const value = (requiem && key === 'attributes' ? 1 : baseDots(character, key, name)) + dots;
+        const disfigured = key === 'attributes' && name === 'Aparência' && hasChangelingTrait(character, 'flaw', 'Desfigurado');
+        const value = disfigured ? 0 : (requiem && key === 'attributes' ? 1 : baseDots(character, key, name)) + dots;
         const max = changeling && key === 'skills' ? 3 : changeling && key === 'attributes' ? baseDots(character, key, name) + 4 : 5;
         const price = purchasedCost(character, dots + 1, key === 'attributes') - purchasedCost(character, dots, key === 'attributes');
         const adjust = (delta: number) => update({ [key]: { ...character[key], [name]: dots + delta } });
@@ -98,7 +99,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         const outside = key === 'powers' && !changeling && !clan?.disciplines.includes(name);
         const outsideSpent = outside ? Object.entries<number>(character.powers).filter(([power]) => !clan?.disciplines.includes(power)).reduce((sum, [, dots]) => sum + dots, 0) : 0;
         return <ClassicRating key={name} name={label(name)} value={value} maximum={max} marker={changeling && (key === 'powers' || key === 'realms') ? 'spark' : 'dot'}
-          help={consult(name)} add={spent + price <= budget && value < max && outsideSpent < 1 ? () => adjust(1) : undefined}
+          help={consult(name)} add={!disfigured && spent + price <= budget && value < max && outsideSpent < 1 ? () => adjust(1) : undefined}
           remove={dots > 0 ? () => adjust(-1) : undefined} />;
       })}
     </>;
@@ -147,7 +148,15 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       if (character.traits.some(trait => trait.name.toLowerCase() === name.toLowerCase())) return;
       if (traitKind === 'quality' && customDots > bonusLeft) return;
       if (traitKind === 'flaw' && customDots + character.traits.filter(trait => trait.kind === 'flaw').reduce((sum, trait) => sum + trait.dots, 0) > 7) return;
-      update({ traits: [...character.traits, { kind: traitKind, name, dots: customDots }] });
+      const traits = [...character.traits, { kind: traitKind, name, dots: customDots }];
+      if (traitKind === 'flaw' && name === 'Desfigurado') {
+        if (character.lineage === 'Sidhe') return;
+        update({
+          traits,
+          attributes: { ...character.attributes, Aparência: 0 },
+          bonus: { ...character.bonus, attributes: { ...character.bonus.attributes, Aparência: 0 } },
+        });
+      } else update({ traits });
     } else {
       if (purchasedCost(character, customDots) > meritLeft || !customMeritAllowed(character, name) ||
           character.customMerits.some(item => item.name.toLowerCase() === name.toLowerCase())) return;
@@ -174,7 +183,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             <ClassicIdentityField key={key} setting={changeling ? 'changeling' : mortal ? 'mortal' : 'requiem'}
               kind={key} label={label} value={character[key]} onChange={value => update({ [key]: value })} />)}
           {changeling ? <>
-            {choice('Kith', character.lineage, kiths, lineage => update({ lineage }))}
+            {choice('Kith', character.lineage, kiths.filter(name => name !== 'Sidhe' || !hasChangelingTrait(character, 'flaw', 'Desfigurado')), lineage => update({ lineage }))}
             {choice('Aparência', character.seeming, Object.keys(seemings), seeming => update({ seeming }))}
             {choice('Corte', character.faction, ['Seelie', 'Unseelie'], faction => update({ faction }))}
             {choice('Casa', character.house, [unselected, ...houses], house => update({ house }))}
@@ -245,11 +254,13 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             const extra = character.bonus[bonusKey]?.[name] ?? 0;
             const value = rating(character, bonusKey, name);
             const adjust = (delta: number) => update({ bonus: { ...character.bonus, [bonusKey]: { ...character.bonus[bonusKey], [name]: extra + delta } } });
+            const disfigured = bonusKey === 'attributes' && name === 'Aparência' && hasChangelingTrait(character, 'flaw', 'Desfigurado');
             return <ClassicRating key={name} name={name} value={value} maximum={maximumBonus} help={consult(name)}
-              add={value < maximumBonus && bonusLeft >= cost ? () => adjust(1) : undefined} remove={extra ? () => adjust(-1) : undefined} />;
+              add={!disfigured && value < maximumBonus && bonusLeft >= cost ? () => adjust(1) : undefined} remove={extra ? () => adjust(-1) : undefined} />;
           })}
         </> : <>
           <p role="status">Pontos de Méritos disponíveis · {meritLeft} / {meritBudget(character)}</p>
+            <DerivedCombatValues values={derived(character)} />
           {!mortal && <ClassicRating name="Potência do Sangue" value={character.potency} maximum={3} marker="blood" help={consult('Potência do Sangue')}
             add={character.potency < 3 && meritLeft >= (firstRequiem ? 3 : 5) ? () => update({ potency: character.potency + 1 }) : undefined}
             remove={character.potency > 1 ? () => update({ potency: character.potency - 1 }) : undefined} />}
@@ -296,7 +307,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
           <form className="grid gap-2 sm:grid-cols-4" onSubmit={event => { event.preventDefault(); addCustom(); }}>
             {changeling && <label>Tipo<select className={field} value={traitKind} onChange={event => { setTraitKind(event.target.value as typeof traitKind); setCustomName(''); setCustomDots(1); }}><option value="quality">Qualidade</option><option value="flaw">Defeito</option></select></label>}
             {changeling ? choice('Nome do traço', customName, Object.keys(changeling2Traits).filter(name =>
-              changeling2Traits[name].kind === traitKind && !character.traits.some(trait => trait.name === name)), name => {
+              changeling2Traits[name].kind === traitKind && (name !== 'Desfigurado' || character.lineage !== 'Sidhe') && !character.traits.some(trait => trait.name === name)), name => {
                 const item = Object.hasOwn(changeling2Traits, name) ? changeling2Traits[name] : undefined;
                 if (item && item.kind !== traitKind) return;
                 setCustomName(name);
@@ -332,7 +343,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             </li>} />)}
         {complete && character.vitae !== null && <p>Vitae inicial · {character.vitae} <ClassicMarkers value={character.vitae} maximum={derived(character)['Reserva de Vitae'] ?? 0} marker="blood" /></p>}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <section className="classic-summary-card"><h3>Valores da ficha</h3><ul>{Object.entries(derived(character)).map(([name, value]) => <li key={name}>{name} · {value} {help(name)}</li>)}</ul></section>
+          <section className="classic-summary-card"><h3>Valores da ficha</h3><ul>{Object.entries(derived(character)).map(([name, value]) => <li key={name}>{changeling && name === 'Vitalidade' ? 'Vitalidade feérica' : name} · {value} {help(name)}</li>)}</ul></section>
           {([
             ...(!mortal ? [['powers', ownedPowers]] as const : []),
             ...(changeling ? [['realms', realms], ['backgrounds', changelingBackgrounds]] as const : []),

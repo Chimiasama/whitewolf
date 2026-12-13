@@ -2,7 +2,7 @@ import {powerPrerequisitesMet} from "./powerRequirements";
 import {hasAlternativeBane} from '../data/alternativeBanes';
 import {BLOOD_RITUALS} from '../data/bloodRituals';
 import {OBLIVION_CEREMONIES} from '../data/oblivionCeremonies';
-import {AGE_PROFILES} from './advancedCreation';
+import {AGE_PROFILES, reconcileHighHumanity} from './advancedCreation';
 import {validDamage,trackCapacity} from './damage';
 import {ALTERNATIVE_BANES} from '../data/alternativeBanes';
 import {INITIAL_BLOOD_RITUALS} from '../data/bloodRituals';
@@ -92,7 +92,8 @@ export function parseCharacter(input:unknown):Character {
   if(result.clan||result.tribe||result.auspice||result.gifts?.length||Object.values(result.disciplines).some(v=>v>0)||result.predatorType)return fail('modelo de NPC contém características de jogador sobrenatural');
  }
  if(raw.damage!==undefined&&(!object(raw.damage)||!['health','willpower'].every(key=>object(raw.damage[key])&&validDamage(raw.damage[key],trackCapacity(result,key as 'health'|'willpower')))))return fail('trilhas de dano');
- return result;
+ if (result.highHumanityGranted !== undefined && !integer(result.highHumanityGranted, 0, 1)) return fail('bônus de Humanidade');
+ return reconcileHighHumanity(result);
 }
 export const validAttributes=(c:Character)=>Object.values(c.attributes).sort().join() === [1,2,2,2,2,3,3,3,4].join();
 export function finishingIssues(c:Character):string[]{

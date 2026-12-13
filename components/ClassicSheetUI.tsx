@@ -92,6 +92,12 @@ export function SheetIdentity({ fields }: { fields: readonly (readonly [string, 
   </dl>;
 }
 
+export function DerivedCombatValues({ values }: { values: Record<string, number> }) {
+  return <div role="status" aria-label="Características secundárias">
+    <SheetIdentity fields={['Deslocamento', 'Iniciativa', 'Defesa', 'Tamanho', 'Vitalidade'].map(name => [name, values[name]])} />
+  </div>;
+}
+
 export function SheetTraitColumns({ title, groups, render }: {
   key?: React.Key;
   title: string;

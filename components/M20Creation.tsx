@@ -12,6 +12,7 @@ import {
   advancement, affiliations, attributes, backgroundAllowed, backgroundCost, backgrounds, backgroundsWithXp, backgroundSpent,
   balance, bonusCosts, canUseVariant, Category, eligibleAffinity, essences, issues, labels, limit,
   Mage, namesFor, newMage, parseMage, primarySkills, secondarySkills, skills, sphereLabel, spheres, sphereSpent, total, XpEntry,
+  mageMeritEffects,
 } from '../lib/m20';
 
 const steps = ['Identidade', 'Atributos', 'Habilidades', 'Antecedentes e foco', 'Esferas e Arete', 'Pontos de bônus', 'Revisão'];
@@ -244,6 +245,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
           ['Comportamento', mage.demeanor, help(mage.demeanor || 'Comportamento')],
           ['Afinidade', sphereLabel(mage, mage.affinity), help('Esfera de Afinidade')],
           ['Paradoxo inicial', 0, help('Paradoxo')],
+          ...mageMeritEffects(mage),
         ]} />
         {(['attributes', 'skills'] as const).map(category =>
           <SheetTraitColumns key={category} title={labels[category]} groups={category === 'attributes' ? attributes : skills}

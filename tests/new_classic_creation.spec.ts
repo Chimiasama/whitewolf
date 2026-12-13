@@ -2,9 +2,22 @@ import { expansionTitles } from '../lib/expansionEditions';
 import { expect, test } from '@playwright/test';
 import { chooseClassic, choiceOptions, choiceTrigger } from './classic-choice';
 import {
-  allowedPowers, creationIssues, derived, newOtherCharacter, otherTitles, parseOtherCharacter, purchasedCost, spentMerits,
+  allowedPowers, creationIssues, derived, newOtherCharacter, otherTitles, parseOtherCharacter, purchasedCost, rating, spentMerits,
 } from '../lib/otherClassic';
 import { bonusBalance, evaluateXp, generationRules, parseV20Character, creationIssues as masqueradeIssues, newV20Character, vampireRules } from '../lib/v20';
+
+test('Changeling aplica Corpo Grande e Desfigurado aos valores finais', () => {
+  const c = newOtherCharacter('changeling2');
+  c.lineage = 'Troll';
+  c.seeming = 'Grump';
+  c.attributes.Aparência = 2;
+  expect(derived(c)).toMatchObject({ Vitalidade: 9, 'Vitalidade mortal': 7 });
+  c.traits = [{ kind: 'quality', name: 'Corpo Grande', dots: 4 }, { kind: 'flaw', name: 'Desfigurado', dots: 2 }];
+  expect(derived(c)).toMatchObject({ Vitalidade: 10, 'Vitalidade mortal': 8 });
+  expect(rating(c, 'attributes', 'Aparência')).toBe(0);
+  c.traits = [];
+  expect(rating(c, 'attributes', 'Aparência')).toBe(3);
+});
 
 test('Máscara 1ª edição usa custo próprio, arquétipos opcionais e exige as Formas', () => {
   const sheet = newV20Character('v1');

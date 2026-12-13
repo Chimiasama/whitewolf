@@ -11,6 +11,7 @@ import {PredatorBenefits} from './components/PredatorBenefits';
 import {powerPrerequisitesMet} from "./lib/powerRequirements";
 import {PdfButton} from './components/PdfButton';
 import {DiceRoller} from './components/DiceRoller';
+import {reconcileHighHumanity} from './lib/advancedCreation';
 import {setRemaining,synchronizeDamage,characterDamage,trackCapacity} from './lib/damage';
 import {BookSources,BookReferenceScope} from './lib/bookReferences';
 import {RulesLibrary} from './components/RulesLibrary';
@@ -543,8 +544,20 @@ const App: React.FC = () => {
     const characterRef=useRef(oCharacter);
     characterRef.current=oCharacter;
     const fnApplyTransaction=(transform:(current:Character)=>Character)=>{
-        const next=transform(characterRef.current);
-        characterRef.current=next;
+        const current = characterRef.current;
+        let next = reconcileHighHumanity(transform(current));
+        const oldCapacity = trackCapacity(current, 'health');
+        const newCapacity = trackCapacity(next, 'health');
+        if (oldCapacity !== newCapacity &&
+            (current.advantages !== next.advantages || current.disciplines !== next.disciplines || current.disciplinePowers !== next.disciplinePowers)) {
+            const damage = { health: characterDamage(current, 'health'), willpower: characterDamage(current, 'willpower') };
+            if (damage.health.superficial + damage.health.aggravated > newCapacity) {
+                fnShowNotification('Cure ferimentos antes de reduzir a Vitalidade.', 'error');
+                return;
+            }
+            next = synchronizeDamage(next, damage);
+        }
+        characterRef.current = next;
         fnSetCharacter(next);
     };
     useEffect(()=>setCompleted(Boolean(oCharacter.creationCompletedAt)),[oCharacter.creationCompletedAt]);

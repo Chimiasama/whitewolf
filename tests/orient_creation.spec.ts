@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { changeOrientRating, newOrient, orientBonusLeft, orientCost, orientIssues, orientRating, parseOrient } from '../lib/orient';
+import { changeOrientRating, newOrient, orientBonusLeft, orientCost, orientHealthTrack, orientIssues, orientRating, parseOrient } from '../lib/orient';
 
 test('aplica custos próprios, limites e dependências do Oriente', () => {
   const c = newOrient();
@@ -16,6 +16,14 @@ test('aplica custos próprios, limites e dependências do Oriente', () => {
   expect(orientRating(demon, 'soul', 'P’o')).toBe(3);
   expect(orientIssues(demon, true)).toContain('A Força de Vontade inicial precisa ser pelo menos 5.');
   expect(() => parseOrient({ ...demon, base: { ...demon.base, backgrounds: { 'Geração': 1 } } })).toThrow();
+});
+
+test('Tamanho Enorme afeta a Vitalidade da forma demoníaca', () => {
+  const c = newOrient();
+  c.demonForm = ['Tamanho Enorme'];
+  expect(orientHealthTrack(c)).toHaveLength(7);
+  expect(orientHealthTrack(c, true)).toHaveLength(10);
+  expect(orientHealthTrack(c, true).filter(level => level.label === 'Escoriado')).toHaveLength(4);
 });
 
 test('cria, consulta, salva e reabre um Kuei-jin pela tela inicial', async ({ page }, info) => {

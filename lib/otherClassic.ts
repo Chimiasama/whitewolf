@@ -70,7 +70,7 @@ export function requiemMerits(edition: OtherEdition): Record<string, number[]> {
       .filter(([name, merit]) => name !== 'Idioma' && (edition === 'darkness1' || !merit.mortal)).map(([name, merit]) => [name, merit.dots]));
     return edition === 'darkness1' ? base : { ...base, ...vampireMerits };
   }
-  return { ...meritRatings, Refúgio: [1, 2, 3, 4, 5], 'Território de caça': [1, 2, 3, 4, 5], 'Sentidos Aguçados': [1], Altar: [3], 'Pedras de Toque adicionais': [1, 2, 3, 4, 5], 'Sonhos Premonitórios': [1] };
+  return { ...meritRatings, 'Pés Ligeiros': darkness1Merits['Pés Ligeiros'].dots, Refúgio: [1, 2, 3, 4, 5], 'Território de caça': [1, 2, 3, 4, 5], 'Sentidos Aguçados': [1], Altar: [3], 'Pedras de Toque adicionais': [1, 2, 3, 4, 5], 'Sonhos Premonitórios': [1] };
 }
 
 type Ratings = Record<string, number>;
@@ -126,7 +126,11 @@ export function baseDots(c: OtherCharacter, key: Bonus, name: string) {
   if (key === 'glamour' || key === 'willpower') return seemings[c.seeming]?.[key === 'glamour' ? 0 : 1] ?? 0;
   return 0;
 }
+export const hasChangelingTrait = (c: OtherCharacter, kind: 'quality' | 'flaw', name: string) =>
+  isChangeling(c) && c.traits.some(trait => trait.kind === kind && trait.name === name);
+
 export function rating(c: OtherCharacter, key: Bonus, name: string) {
+  if (key === 'attributes' && name === 'Aparência' && hasChangelingTrait(c, 'flaw', 'Desfigurado')) return 0;
   const allocation = key === 'glamour' || key === 'willpower' ? 0 : c[key][name] ?? 0;
   return baseDots(c, key, name) + allocation + (c.bonus[key]?.[name] ?? 0);
 }
@@ -152,7 +156,7 @@ export function derived(c: OtherCharacter) {
   const bonusResilience = c.edition === 'requiem2' ? c.powers.Resiliência ?? 0 : 0;
   const size = usesDarkness1(c) && c.merits.Gigante ? 6 : 5;
   const initiativeBonus = usesDarkness1(c) ? c.merits['Reflexos Rápidos'] ?? 0 : 0;
-  const speedBonus = usesDarkness1(c) ? c.merits['Pés Ligeiros'] ?? 0 : 0;
+  const speedBonus = usesDarkness1(c) || c.edition === 'requiem2' ? c.merits['Pés Ligeiros'] ?? 0 : 0;
   if (isMortal(c)) {
     return {
       Moralidade: 7, 'Força de Vontade': attr('Determinação') + attr('Autocontrole'),
@@ -164,7 +168,8 @@ export function derived(c: OtherCharacter) {
   return isChangeling(c) ? {
     Glamour: rating(c, 'glamour', 'Glamour'), 'Força de Vontade': rating(c, 'willpower', 'Força de Vontade'),
     Banalidade: seemings[c.seeming]?.[2] ?? 0,
-    Vitalidade: 7 + (c.lineage === 'Troll' ? c.seeming === 'Grump' ? 2 : c.seeming === 'Wilder' ? 1 : 0 : 0),
+    Vitalidade: 7 + (c.lineage === 'Troll' ? c.seeming === 'Grump' ? 2 : c.seeming === 'Wilder' ? 1 : 0 : 0) + Number(hasChangelingTrait(c, 'quality', 'Corpo Grande')),
+    'Vitalidade mortal': 7 + Number(hasChangelingTrait(c, 'quality', 'Corpo Grande')),
   } : {
     Humanidade: 7, 'Força de Vontade': attr('Determinação') + attr('Autocontrole'),
     Vitalidade: size + attr('Vigor') + bonusResilience, Tamanho: size,
@@ -174,6 +179,7 @@ export function derived(c: OtherCharacter) {
   };
 }
 export function meritRequirement(c: OtherCharacter, name: string) {
+  if (c.edition === 'requiem2' && name === 'Pés Ligeiros') return (c.skills.Esportes ?? 0) < 2 ? 'Esportes 2' : undefined;
   if (!usesDarkness1(c)) return;
   const requires = Object.hasOwn(darkness1Merits, name) ? darkness1Merits[name].requires : undefined;
   if (!requires) return;
@@ -318,9 +324,9 @@ export function parseOtherCharacter(input: unknown): OtherCharacter {
       !(category === 'attributes' && baseDots(c, category, name) > 1 && !(c.bonus.attributes?.[name] ?? 0)))) throw new Error('Bônus acima do limite.');
   }
   c.customMerits = list(raw.customMerits, isChangeling(c) ? 0 : 20).map(item => ({ name: text(item?.name), dots: integer(item?.dots, 1, 5) }));
-  // Réquiem 1 previously stored base-book Merits as Narrator-approved custom entries.
-  if (c.edition === 'requiem1') {
-    const catalog = requiemMerits(c.edition);
+  // Older saves could record these book Merits as custom entries.
+  if (isRequiem(c)) {
+    const catalog = c.edition === 'requiem1' ? requiemMerits(c.edition) : { 'Pés Ligeiros': requiemMerits(c.edition)['Pés Ligeiros'] };
     c.customMerits = c.customMerits.filter(item => {
       const name = Object.keys(catalog).find(name => meritName(name) === meritName(item.name) || meritName(darkness1Label(name)) === meritName(item.name));
       if (!name || c.merits[name] || !catalog[name].includes(item.dots)) return true;

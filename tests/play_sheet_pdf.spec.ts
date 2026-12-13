@@ -1,5 +1,38 @@
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
+import { characterDamage, lunaFormHealth, trackCapacity, trackRemaining } from '../lib/damage';
+import { reconcileHighHumanity } from '../lib/advancedCreation';
+import { GameType, type Character } from '../types';
+
+test('Resistente de V5 acrescenta um nível sem converter a caixa em dano', () => {
+ const base = { attributes: { Stamina: 2 }, disciplines: {}, disciplinePowers: {}, health: 4 } as Character;
+ const tough = { id: 'tough_merit', name: 'Resistente', description: '', cost: 4, type: 'advantage' as const };
+ const vampire = { ...base, gameType: GameType.Vampire, advantages: [tough] };
+ expect(trackCapacity(vampire, 'health')).toBe(vampire.attributes.Stamina + 4);
+ expect(characterDamage(vampire, 'health').superficial).toBe(1);
+ expect(trackRemaining(vampire, 'health')).toBe(vampire.attributes.Stamina + 3);
+ expect(trackCapacity({ ...vampire, gameType: GameType.Werewolf }, 'health')).toBe(vampire.attributes.Stamina + 3);
+ const resilient = { ...vampire, disciplines: { fortitude: 2 }, disciplinePowers: { fortitude: ['resilience'] } } as Character;
+ expect(trackCapacity(resilient, 'health')).toBe(8);
+ const werewolf = { ...vampire, gameType: GameType.Werewolf, advantages: [
+  { ...tough, id: 'heritage_thickSkin', cost: 3 },
+  { ...tough, id: 'metamorphosis_lunaResilience', cost: 2 },
+ ] };
+ expect(trackCapacity(werewolf, 'health')).toBe(6);
+ expect(lunaFormHealth(werewolf)).toEqual({ Glabro: 8, Hispo: 8, Crinos: 10 });
+});
+
+test('Humanidade Elevada aplica um ponto uma única vez', () => {
+ const merit = { id: 'highhumanity', name: 'Humanidade Elevada', description: '', cost: 4, type: 'advantage' as const };
+ const base = { gameType: GameType.Vampire, humanity: 7, advantages: [merit] } as Character;
+ const selected = reconcileHighHumanity(base);
+ expect(selected.humanity).toBe(8);
+ expect(reconcileHighHumanity(selected).humanity).toBe(8);
+ expect(reconcileHighHumanity({ ...selected, advantages: [] }).humanity).toBe(7);
+ const capped = reconcileHighHumanity({ ...base, humanity: 10 });
+ expect(reconcileHighHumanity({ ...capped, advantages: [] }).humanity).toBe(10);
+});
+
 async function saved(page,game='Vampire'){
  await page.addInitScript(()=>localStorage.setItem('whitewolf_locale','pt'));await page.goto('/');
  await page.evaluate(async game=>{const {oInitialCharacter}=await import('/constants.ts');const c={...structuredClone(oInitialCharacter),name:'Camila Álvares',concept:'Investigadora da noite',backstory:'História completa com acentuação: ação, memória e vínculos.',gameType:game,profile:'player',creationCompletedAt:'2026-11-06T12:00:00Z',clan:game==='Vampire'?'brujah':null,tribe:game==='Werewolf'?'blackfuries':null,auspice:game==='Werewolf'?'theurge':null,sire:'Doutora Beatriz',hunger:3,rage:3};const canvas=document.createElement('canvas');canvas.width=40;canvas.height=60;canvas.getContext('2d').fillRect(0,0,40,60);c.portraitUrl=canvas.toDataURL('image/png');c.convictions=[{belief:'Proteger quem não pode se defender.',touchstone:'Doutora Júlia'}];c.skills.Brawl=4;c.specialties=[{skill:'Brawl',name:'Defesa em corredores estreitos com pouca iluminação'}];c.attributes.Strength=3;c.disciplines=game==='Vampire'?{presence:1}:{};c.disciplinePowers=game==='Vampire'?{presence:['awe']}:{};localStorage.setItem('whitewolf_save_Camila',JSON.stringify(c));},game);

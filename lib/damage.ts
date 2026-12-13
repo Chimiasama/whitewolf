@@ -1,4 +1,4 @@
-import type {Character,DamageTrack} from '../types';
+import {GameType, type Character, type DamageTrack} from '../types';
 export const EMPTY_DAMAGE:DamageTrack={superficial:0,aggravated:0};
 export function validDamage(value:unknown,capacity:number):value is DamageTrack{if(!value||typeof value!=='object'||Array.isArray(value))return false;const track=value as DamageTrack;return Number.isInteger(track.superficial)&&Number.isInteger(track.aggravated)&&track.superficial>=0&&track.aggravated>=0&&track.superficial+track.aggravated<=capacity;}
 /** Amount is final damage after resistance and any halving determined at the table. */
@@ -13,9 +13,26 @@ export function applyDamage(track:DamageTrack,capacity:number,kind:'superficial'
  }
  return {superficial,aggravated};
 }
+function healthBonus(c: Character) {
+ if (c.gameType === GameType.Vampire) {
+  const tough = c.advantages.some(advantage => advantage.id === 'tough_merit' && advantage.cost === 4);
+  const resilience = c.disciplinePowers.fortitude?.includes('resilience') ? c.disciplines.fortitude ?? 0 : 0;
+  return Number(tough) + resilience;
+ }
+ return Number(c.gameType === GameType.Werewolf &&
+  c.advantages.some(advantage => advantage.id === 'heritage_thickSkin' && advantage.cost === 3));
+}
+
 export function trackCapacity(c:Character,key:'health'|'willpower'){
  if(c.npcTemplate){const n=c.npcTemplate;return n.kind==='spirit'?n.power*2:n[key];}
- return key==='health'?c.attributes.Stamina+3:c.attributes.Composure+c.attributes.Resolve;
+ return key==='health'?c.attributes.Stamina+3+healthBonus(c):c.attributes.Composure+c.attributes.Resolve;
+}
+
+export function lunaFormHealth(c: Character) {
+ if (c.npcTemplate || c.gameType !== GameType.Werewolf ||
+     !c.advantages.some(advantage => advantage.id === 'metamorphosis_lunaResilience' && advantage.cost === 2)) return;
+ const base = trackCapacity(c, 'health');
+ return { Glabro: base + 2, Hispo: base + 2, Crinos: base + 4 };
 }
 
 /** Prefer explicit damage tracks; interpret legacy resource counters only when no track exists. */
@@ -23,7 +40,8 @@ export function characterDamage(c:Character,key:'health'|'willpower'):DamageTrac
  if(c.damage?.[key])return c.damage[key];
  // Simplified NPCs inherited unused legacy counters from their base character.
  if(c.npcTemplate)return {...EMPTY_DAMAGE};
- const cap=trackCapacity(c,key),remaining=c[key]??cap;
+ // Legacy health counters did not include the additional boxes.
+ const cap=trackCapacity(c,key)-(key==='health'?healthBonus(c):0),remaining=c[key]??cap;
  return {superficial:Math.max(0,cap-Math.min(cap,remaining)),aggravated:0};
 }
 export function trackRemaining(c:Character,key:'health'|'willpower') {

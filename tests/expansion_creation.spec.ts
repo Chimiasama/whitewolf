@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { expansionEditions, expansionTitles } from '../lib/expansionEditions';
 import {
   affiliationOptions, chronicleEdition, expansionAttributes, expansionBook, loadExpansionBook, expansionBudgets,
-  expansionIssues, expansionSkills, lineageOptions, natureOptions, newExpansion, parseExpansion,
+  expansionDerived, expansionIssues, expansionSkills, expansionSpecialties, lineageOptions, natureOptions, newExpansion, parseExpansion,
   powerProblem, primaryPath, expansionMerits,
 } from '../lib/expansions';
 
@@ -69,6 +69,37 @@ for (const edition of expansionEditions) {
   });
 }
 
+test('aplica os efeitos iniciais dos modelos e recalcula as bênçãos ao trocar de kith', () => {
+  const lost = character('lost1');
+  lost.advantages = { 'Pés Ligeiros': 2 };
+  lost.beastSpecialty = 'Lobos';
+  const speed = expansionDerived(lost).Deslocamento;
+  lost.variant = 'Corredor Veloz';
+  expect(expansionDerived(lost).Deslocamento).toBe(speed + 2);
+  expect(expansionSpecialties(lost)).toContainEqual({ skill: 'Empatia com Animais', name: 'Lobos' });
+  expect(lost.specialties).toHaveLength(3);
+
+  lost.lineage = 'Noturnos';
+  lost.variant = 'Mão de Navalha';
+  expect(expansionDerived(lost).Deslocamento).toBe(speed);
+  expect(expansionSpecialties(lost).slice(3)).toEqual([{ skill: 'Armamento', name: 'Facas' }]);
+  lost.lineage = 'Sábios';
+  lost.variant = 'Soldado';
+  expect(expansionSpecialties(lost).slice(3)).toEqual([{ skill: 'Armamento', name: 'Armas com lâmina (não cumulativa)' }]);
+
+  const oldDraft = newExpansion('lost1');
+  const { beastSpecialty: _unused, ...legacy } = oldDraft;
+  expect(parseExpansion(legacy).beastSpecialty).toBe('');
+
+  const geist = character('geist1');
+  geist.reserves = { Psique: 2 };
+  geist.advantages = { 'Assombração · Resíduos': 2 };
+  expect(expansionDerived(geist)).toMatchObject({ Psique: 3, Sinergia: 7, 'Plasma inicial': 8 });
+
+  const promethean = character('promethean1');
+  expect(expansionDerived(promethean)).toMatchObject({ Azoth: 1, Humanidade: 7, 'Pyros inicial': 7 });
+});
+
 test('aplica as restrições de aquisição específicas e identifica a origem dos Limiares', () => {
   const hunter = newExpansion('hunter1');
   hunter.lineage = 'Defensor';
@@ -108,6 +139,20 @@ test('exibe os novos jogos nas gavetas e abre a consulta pelo nome da opção', 
   }
 });
 
+
+test('mostra as bênçãos de Os Perdidos na ficha e exporta o modelo', async ({ page }) => {
+  const c = { ...character('lost1'), variant: 'Corredor Veloz', beastSpecialty: 'Lobos', step: 5 };
+  const speed = expansionDerived({ ...c, variant: 'Dorso Largo' }).Deslocamento;
+  await page.goto('/');
+  await page.locator('input[type=file]').first().setInputFiles({
+    name: 'perdido.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(c)),
+  });
+  await expect(page.locator('.classic-sheet-identity > div').filter({ has: page.getByText('Deslocamento', { exact: true }) }).getByText(String(speed + 2), { exact: true })).toBeVisible();
+  await expect(page.locator('em').filter({ hasText: /^Lobos$/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Finalizar ficha' }).click();
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Salvar PDF' }).click()]);
+  expect(file.suggestedFilename()).toMatch(/lost1-ficha\.pdf$/);
+});
 
 test('importa a criação de Prometeu, finaliza e exporta o PDF', async ({ page }) => {
   await page.goto('/');

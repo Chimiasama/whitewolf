@@ -3,7 +3,7 @@ import { W5GiftReference } from './W5GiftReference';
 import { SheetIdentity, SheetTraitColumns } from './ClassicSheetUI';
 import {useQuickRoll} from '../lib/rollContext';
 import {PdfButton} from './PdfButton';
-import {trackRemaining} from '../lib/damage';
+import {lunaFormHealth, trackCapacity, trackRemaining} from '../lib/damage';
 import {LegacyLoresheets} from './LegacyLoresheets';
 import {HelpLabel} from './HelpLabel';
 import {HuntingReference} from './HuntingReference';
@@ -30,9 +30,9 @@ export function CompactSheet({
   const wolf = c.gameType === GameType.Werewolf;
   const disciplines = fnGetDisciplineDetails(t);
   const predator = !wolf && c.predatorType ? fnGetPredatorTypes(t).find(p => p.id === c.predatorType) : undefined;
-  const health = c.attributes[Attribute.Stamina] + 3,
-    willpower =
-      c.attributes[Attribute.Composure] + c.attributes[Attribute.Resolve];
+  const health = trackCapacity(c, 'health');
+  const willpower = trackCapacity(c, 'willpower');
+  const formHealth = lunaFormHealth(c);
   const tracks: [string, keyof Character, number, number][] = [
     ["Vitalidade", "health", trackRemaining(c,'health'), health],
     ["Força de Vontade", "willpower", trackRemaining(c,'willpower'), willpower],
@@ -171,6 +171,7 @@ export function CompactSheet({
       )}
       <details>
         <summary>Recursos e especializações</summary>
+        {formHealth && <p>Vitalidade por forma · {Object.entries(formHealth).map(([form, maximum]) => `${form} ${maximum}`).join(' · ')}</p>}
         <ul>
           {[...c.advantages, ...c.flaws].map((v, i) => (
             <li key={i}>

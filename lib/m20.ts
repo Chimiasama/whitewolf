@@ -82,6 +82,13 @@ export function newMage() {
 }
 
 export type Mage = ReturnType<typeof newMage>;
+
+export function mageMeritEffects(mage: Mage): readonly (readonly [string, string | number])[] {
+  return [
+    ...(mage.merits.some(item => item.name === 'Fé Verdadeira') ? [['Fé Verdadeira inicial', 1] as const] : []),
+    ...(mage.merits.some(item => item.name === 'Duro de Matar') ? [['Absorção', 'Dano letal'] as const] : []),
+  ];
+}
 export const sum = (ratings: Ratings) => Object.values(ratings).reduce((total, value) => total + value, 0);
 const weighted = (ratings: Ratings) => Object.entries(ratings).reduce((total, [name, dots]) => total + dots * backgroundCost(name), 0);
 export const eligibleAffinity = (mage: Mage) => Object.hasOwn(affiliations, mage.faction) && Object.hasOwn(affiliations[mage.faction], mage.group) ? affiliations[mage.faction][mage.group] : [];

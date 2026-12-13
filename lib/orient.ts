@@ -1,4 +1,4 @@
-import { attributes, vampireRules, sum } from './v20';
+import { attributes, healthLevels, vampireRules, woundPenalties, sum } from './v20';
 import { v2Archetypes } from '../data/v2';
 
 export const orientTitle = 'Vampiros do Oriente';
@@ -21,6 +21,10 @@ export const demonFeatures: Record<string, number> = {
   Imundície: 1, Horror: 2, Hoste: 1, 'Tamanho Enorme': 1, Bocarra: 1, Espinhos: 1,
   Cauda: 1, 'Ferrão de Escorpião': 1, 'Terceiro Olho': 1, Asas: 1,
 };
+export function orientHealthTrack(c: OrientCharacter, demonForm = false) {
+  const base = healthLevels.map((label, index) => ({ label, penalty: woundPenalties[index + 1] }));
+  return demonForm && c.demonForm.includes('Tamanho Enorme') ? [...Array.from({ length: 3 }, () => base[0]), ...base] : base;
+}
 export const orientChoices = {
   direction: ['Norte', 'Oeste', 'Centro', 'Sul', 'Leste'],
   dharma: ['O Uivo do Tigre-Demônio', 'O Caminho do Grou Resplandecente', 'O Canto das Sombras', 'A Trilha dos Mil Sussurros', 'A Dança do Dragão Inquieto'],

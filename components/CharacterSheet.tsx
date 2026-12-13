@@ -7,7 +7,7 @@ import {BookSources} from "../lib/bookReferences";
 import {AdvantageReference} from './AdvantageReference';
 import {PdfButton} from './PdfButton';
 import {useQuickRoll} from '../lib/rollContext';
-import {trackRemaining} from '../lib/damage';
+import {lunaFormHealth, trackCapacity, trackRemaining} from '../lib/damage';
 import {HelpLabel} from './HelpLabel';
 import {HuntingReference} from './HuntingReference';
 import {DisciplineReference} from './DisciplineReference';
@@ -351,11 +351,9 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
         [oCharacter.disciplines]
     );
 
-    const nComposure = oCharacter.attributes[Attribute.Composure] || 0;
-    const nResolve = oCharacter.attributes[Attribute.Resolve] || 0;
-    const nStamina = oCharacter.attributes[Attribute.Stamina] || 0;
-    const nWillpower = nComposure + nResolve;
-    const nHealth = nStamina + 3;
+    const nWillpower = trackCapacity(oCharacter, 'willpower');
+    const nHealth = trackCapacity(oCharacter, 'health');
+    const formHealth = lunaFormHealth(oCharacter);
 
     const damagePanel=<DamageTracker character={oCharacter} onChange={onChange?value=>onChange('damage',value):undefined}/>;
     if(oCharacter.npcTemplate)return <NpcSheet editable={editable} character={oCharacter} onChange={onChange} onBack={onBack} onSave={onSave}/>;
@@ -580,6 +578,7 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
                     onUpdate={fnOnUpdateHealth}
                     labelColorClass="text-red-400"
                 />
+                {formHealth && <p>Vitalidade por forma · {Object.entries(formHealth).map(([form, health]) => `${form} ${health}`).join(' · ')}</p>}
             </div>
         </Card>
       </div>

@@ -89,7 +89,7 @@ export type ExpansionCharacter = ReturnType<typeof newExpansion>;
 export function newExpansion(edition: ExpansionEdition) {
   return {
     edition, schemaVersion: 1, name:'', concept:'', lineage:'', affiliation:'', variant:'', nature:'', demeanor:'', notes:'',
-    manifestations: [] as string[], keys: [] as string[], echoes: [] as string[], minorAspects: [] as string[], majorAspects: [] as string[],
+    beastSpecialty: '', manifestations: [] as string[], keys: [] as string[], echoes: [] as string[], minorAspects: [] as string[], majorAspects: [] as string[],
     attributes:{} as Ratings, skills:{} as Ratings, advantages:{} as Ratings, powers:{} as Ratings, reserves:{} as Ratings,
     bonus:{} as Partial<Record<Group, Ratings>>, optional:false, kiswahExceptions:false, selected:[] as string[],
     order:{attributes:Object.keys(expansionAttributes(edition)),skills:Object.keys(expansionSkills(edition))},
@@ -237,12 +237,30 @@ export function powerProblem(c: ExpansionCharacter, power: ExpansionPower, other
   return '';
 }
 
+export function expansionSpecialties(c: ExpansionCharacter) {
+  if (c.edition !== 'lost1') return c.specialties;
+  const granted = [];
+  if (c.lineage === 'Bestiais') {
+    granted.push({ skill: 'Empatia com Animais', name: c.beastSpecialty.trim() || 'Animal da Aparência (a definir)' });
+  }
+  if (c.lineage === 'Noturnos' && c.variant === 'Mão de Navalha') {
+    granted.push({ skill: 'Armamento', name: 'Facas' });
+  }
+  if (c.lineage === 'Sábios' && c.variant === 'Soldado') {
+    granted.push({ skill: 'Armamento', name: 'Armas com lâmina (não cumulativa)' });
+  }
+  return [...c.specialties, ...granted];
+}
+
 export function expansionDerived(c: ExpansionCharacter): Record<string, number> {
   const values = Object.fromEntries(expansionReserveNames(c.edition).map(name => [name, expansionValue(c,'reserves',name)]));
   if (!chronicleEdition(c.edition)) return { ...values, Vitalidade: 7 };
   const { Moralidade: _, ...base } = derived({ ...human, attributes:c.attributes, merits:c.advantages });
   if (c.edition === 'geist1') return { ...base, ...values, Sinergia:7, 'Plasma inicial':Math.floor((values.Psique === 1 ? 10 : values.Psique === 2 ? 11 : 12) / 2) + (c.advantages['Assombração · Resíduos'] ?? 0) };
-  if (c.edition === 'lost1') return { ...base, ...values, Claridade:7, 'Glamour inicial':Math.ceil(([0,10,11,12][values.Wyrd]) / 2) };
+  if (c.edition === 'lost1') {
+    const speedBonus = c.lineage === 'Bestiais' && c.variant === 'Corredor Veloz' ? 2 : 0;
+    return { ...base, ...values, Deslocamento: base.Deslocamento + speedBonus, Claridade:7, 'Glamour inicial':Math.ceil(([0,10,11,12][values.Wyrd]) / 2) };
+  }
   return { ...base, ...values, Humanidade:7, 'Pyros inicial':7 };
 }
 
@@ -349,6 +367,7 @@ export function parseExpansion(input: unknown): ExpansionCharacter {
     return name;
   };
   for (const field of ['name','concept','notes','variant'] as const) c[field] = readText(value[field]);
+  if (c.edition === 'lost1') c.beastSpecialty = readText(value.beastSpecialty ?? '');
   c.optional = value.optional === true;
   c.kiswahExceptions = value.kiswahExceptions === true;
   c.lineage = choice(value.lineage,lineageOptions(c.edition,c.optional));

@@ -234,6 +234,8 @@ export const attributeBase = (character: V20Character, name: string) =>
 export function attributeLimit(character: V20Character, name: string, max = 5) {
   if (name === 'Aparência' && !attributeBase(character, name)) return 0;
   if (name === 'Aparência' && hasFlaw(character, 'Desfigurado')) return 2;
+  if (name === 'Aparência' && hasFlaw(character, 'Presas Permanentes')) return Math.min(max, 3);
+  if ((name === 'Força' || name === 'Vigor') && hasFlaw(character, 'Criança')) return Math.min(max, 2);
   return max;
 }
 export const disciplineLimit = (generation: number, max = 5) => generation === 15 ? 3 : generation === 14 ? 4 : max;
@@ -314,6 +316,7 @@ export function creationIssueDetails(character: V20Character) {
     if (thinBlood && thinBlood.cost !== (creationGeneration(character) === 14 ? 2 : 4)) report('Revise o custo de Sangue Fraco conforme a geração.');
   } else if (sum(character.virtues) !== 7) report('Distribua os 7 pontos adicionais de Virtudes.', 3, 'virtues');
   if (bonusBalance(character) !== 0) report(bonusBalanceIssue);
+  if (hasFlaw(character, 'Criança') && !hasFlaw(character, 'Estatura Baixa')) report('Criança exige o Defeito Estatura Baixa.');
   if ([...character.qualities, ...character.flaws].some(trait => !trait.name.trim())) report('Preencha o nome de cada Qualidade e Defeito.');
   for (const group of bonusGroups(character)) {
     for (const name of group.names) {
@@ -366,6 +369,18 @@ export function creationIssues(character: V20Character) {
 export const magicArts = ['Taumaturgia', 'Necromancia'];
 export const healthLevels = ['Escoriado', 'Machucado', 'Ferido', 'Ferido gravemente', 'Espancado', 'Aleijado', 'Incapacitado'];
 export const woundPenalties = [0, 0, 1, 1, 2, 2, 5, 0];
+const standardHealthTrack = healthLevels.map((label, index) => ({ label, penalty: woundPenalties[index + 1] }));
+export function vampireHealthTrack(c: V20Character) {
+  return hasQuality(c, 'Corpo Grande')
+    ? [...standardHealthTrack.slice(0, 2), standardHealthTrack[1], ...standardHealthTrack.slice(2)]
+    : standardHealthTrack;
+}
+export const vampireInitialFaith = (c: V20Character) => Number(hasQuality(c, 'Fé Verdadeira'));
+export function vampireMovementEffect(c: V20Character, dexterity: number) {
+  if (hasFlaw(c, 'Aleijado')) return 'Caminhada · 1,75 m/turno · Sem corrida';
+  if (hasFlaw(c, 'Estatura Baixa')) return `Corrida · ${(20 + 3 * dexterity) / 2} m/turno`;
+  return '';
+}
 const bloodLimits = [[50, 10], [40, 8], [30, 6], [20, 4], [15, 3], [14, 2], [13, 1], [12, 1], [11, 1], [10, 1]];
 
 export function generationRules(character: V20Character) {
@@ -606,7 +621,7 @@ export function parseV20Character(input: unknown): V20Character {
     willpower: play.willpower === null ? null : integer(play.willpower, 0, 10),
     spentBlood: integer(play.spentBlood, 0, 10),
     generation: play.generation === null ? null : integer(play.generation, 4, 13),
-    damage: list(play.damage, 7, value => {
+    damage: list(play.damage, vampireHealthTrack(character).length, value => {
       const item = string(value);
       if (!(raw.edition === 'v1' || raw.edition === 'v2' ? ['Normal', 'Agravado'] : ['Contusão', 'Letal', 'Agravado']).includes(item)) throw new Error('Tipo de ferimento desconhecido.');
       return item;

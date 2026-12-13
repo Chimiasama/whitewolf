@@ -1,7 +1,7 @@
 import { InfoModal } from './InfoModal';
 import React, { useState } from 'react';
 import { ClassicChoice } from './ClassicChoice';
-import { ClassicHeader, ClassicRating, SheetIdentity, SheetTraitColumns, classicButton as button, classicField as field } from './ClassicSheetUI';
+import { ClassicHeader, ClassicRating, DerivedCombatValues, SheetIdentity, SheetTraitColumns, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { PdfFormatSelect } from './PdfFormatSelect';
 import type { PdfRatingFormat } from '../lib/characterPdf';
@@ -10,7 +10,7 @@ import { expansionTitles, type ExpansionEdition } from '../lib/expansionEditions
 import {
   advantageCost, affiliationOptions, bonusCost, chosenExpansionPowers, chronicleEdition, classicLimit, creationPoints,
   expansionAttributes, loadExpansionBook, expansionBonus, expansionBudgets, expansionDerived, expansionGroupLabels,
-  expansionIssues, expansionLabel, expansionMerits, expansionPowerName, expansionReserveNames, expansionSkills,
+  expansionIssues, expansionLabel, expansionMerits, expansionSpecialties, expansionPowerName, expansionReserveNames, expansionSkills,
   expansionValue, faeFavored, faeTraits, geistKeys, prometheanBestowments, initialPowerBudget, isAffinity, lineageOptions, lostSeemings, natureOptions,
   newExpansion, parseExpansion, powerGroups, powerProblem, primaryPath, primaryVirtue, sumRatings, traitNames,
   type ExpansionCharacter, type ExpansionGroup, type ExpansionPower,
@@ -125,7 +125,7 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
     const open = consult(name);
     return open && <ReferenceButton title={display(name)} open={open} />;
   }
-  function text(name: string, key: 'name' | 'concept' | 'variant') {
+  function text(name: string, key: 'name' | 'concept' | 'variant' | 'beastSpecialty') {
     return <label>{name}<input className={field} maxLength={4000} value={c[key]} onChange={event => update({[key]:event.target.value})} /></label>;
   }
   function selectIdentity(label: string, key: 'lineage' | 'affiliation' | 'variant' | 'nature' | 'demeanor', options: string[]) {
@@ -375,6 +375,7 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
     return <label>Anotações<textarea className={field} maxLength={4000} value={c.notes} onChange={event => update({notes:event.target.value})} /></label>;
   }
   function sheet() {
+    const specialties = expansionSpecialties(c);
     return <>
       <h2>{c.name || 'Ficha de personagem'}</h2>
       <SheetIdentity fields={[
@@ -391,8 +392,8 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
       {(['attributes','skills'] as const).map(group => <SheetTraitColumns key={group} title={groupLabel(group)}
         groups={group==='attributes'?expansionAttributes(edition):expansionSkills(edition,c.optional)} render={name => {
           const value=expansionValue(c,group,name);
-          const specialty = c.specialties.filter(item => item.skill === name && item.name).map(item => item.name).join(', ');
-          return value>0 && <li key={name}>{display(name)} · {value} {specialty && <em>{specialty}</em>} {help(name)}</li>;
+          const specialty = [...new Set(specialties.filter(item => item.skill === name && item.name).map(item => item.name))].join(', ');
+          return (value > 0 || specialty) && <li key={name}>{display(name)} · {value} {specialty && <em>{specialty}</em>} {help(name)}</li>;
         }} />)}
       <div className="classic-sheet-columns">{(['advantages','powers'] as const).map(group => <section key={group} className="classic-summary-card">
         <h3>{groupLabel(group)}</h3>
@@ -451,10 +452,13 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
           {selectIdentity(lineage,'lineage',lineageOptions(edition,c.optional))}
           {affiliation && selectIdentity(affiliation,'affiliation',affiliationOptions(edition))}
           {edition === 'lost1' && c.lineage && selectIdentity('Kith','variant',lostSeemings[c.lineage] ?? [])}
+          {edition === 'lost1' && c.lineage === 'Bestiais' && text('Especialização gratuita de Trato com Animais','beastSpecialty')}
+          {edition === 'lost1' && c.lineage === 'Bestiais' && c.variant === 'Corredor Veloz' && <p>Deslocamento +2 {help(c.variant)}</p>}
           {edition === 'geist1' && text('Geist e Chave da Vida','variant')}
           {edition === 'promethean1' && c.lineage && <p>Melhoramento inicial · {prometheanBestowments[c.lineage]} {help(prometheanBestowments[c.lineage])}</p>}
         </div>}
         <p>{groupLabel('advantages')} restantes · {(classic ? 5 : 7) - advantageCost(c)}{chosen.length > 0 && ` · ${chosen.length} poderes escolhidos`}</p>
+        {!classic && <DerivedCombatValues values={expansionDerived(c)} />}
         {advantageOptions()}{basePowers()}{edition==='geist1' && keys()}{powerCatalog()}</>}
       {!c.complete && c.step===4 && <>
         {classic && <>{bonusOptions()}{specialties()}</>}

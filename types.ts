@@ -217,6 +217,7 @@ export interface Character {
   bloodPotency: number;
   hunger: number;
   humanity: number;
+  highHumanityGranted?: 0 | 1;
   // Werewolf specific
   tribe?: Tribe | null;
   auspice?: Auspice | null;

@@ -17,7 +17,7 @@ import { V20Play } from './V20Play';
 import { archetypes as v20Archetypes, firstRituals, flaws, primaryPaths, qualities, traitNotes, weaknesses as v20Weaknesses } from '../data/v20';
 import {
   attributeBase, attributeLimit, attributes, bonusBalance, bonusGroups,
-  clanDisciplines, creationGeneration, creationIssueDetails, backgroundBudgetFor, disciplineBudgetFor, disciplineLimitFor, evaluateXp, flawCredit, generationRules, hasQuality, magicArts, newV20Character,
+  clanDisciplines, creationGeneration, creationIssueDetails, backgroundBudgetFor, disciplineBudgetFor, disciplineLimitFor, evaluateXp, flawCredit, generationRules, hasQuality, vampireHealthTrack, vampireInitialFaith, vampireMovementEffect, magicArts, newV20Character,
   parseV20Character, ratingTotal, moralPathOptions, selectMoralPath, V20Character, virtueBase, virtueLimit, virtueNames, vampireRules, vampireEditionLabel, vampireSaveEdition,
 } from '../lib/v20';
 
@@ -172,6 +172,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     .flatMap(item => item.names.filter(name => displayedRating(item, name) >= 4));
   const selectedDisciplines = disciplines.filter(name => (evolution?.ratings.Disciplinas[name] ?? ((character.disciplines[name] ?? 0) + (character.bonus.Disciplinas?.[name] ?? 0))) > 0);
   const { generation, bloodCapacity } = generationRules(character);
+  const movementEffect = vampireMovementEffect(character, displayedRating(bonusGroups(character)[0], 'Destreza'));
 
   function exportSheet() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(character, null, 2)], { type: 'application/json' }));
@@ -294,7 +295,8 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
           {(['qualities', 'flaws'] as const).flatMap(key => character[key].map((trait, index) =>
             <div key={`${key}-${trait.name}`} className="mt-2 flex items-center justify-between">
               <span>{trait.name} ({key === 'qualities' ? '−' : '+'}{trait.cost} bônus)</span>
-              <button type="button" className={button} onClick={() => update({ [key]: character[key].filter((_, i) => i !== index) })}>Remover {trait.name}</button>
+              <button type="button" className={button} disabled={key === 'qualities' && trait.name === 'Corpo Grande' && character.play.damage.length >= vampireHealthTrack(character).length}
+                onClick={() => update({ [key]: character[key].filter((_, i) => i !== index) })}>Remover {trait.name}</button>
             </div>))}
         </details>}
         {hasQuality(character, 'Disciplina Adicional') && <ClassicChoice label="Disciplina Adicional"
@@ -320,6 +322,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {(secondEdition || revised) && help("Valores iniciais")}
         <SheetIdentity fields={[
           ['Conceito', character.concept], [ebony ? 'Legado' : 'Clã', character.customLineage.name.trim() || character.clan, character.clan && help(character.clan)],
+          ['Fé Verdadeira', vampireInitialFaith(character) || '', help('Fé Verdadeira')],
           ['Geração', `${generation}ª`, <>{help('Geração')}{help('Geração · Tabela')}</>],
           ['Natureza', character.nature, help(character.nature || 'Natureza')],
           ['Comportamento', character.demeanor, help(character.demeanor || 'Comportamento')],
@@ -334,6 +337,12 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
               {name} · {displayedRating(item, name)}<ClassicMarkers value={displayedRating(item, name)} maximum={item.max} />{help(name)}
             </li>} />;
         })}
+        <section className="classic-summary-card">
+          <h3>Vitalidade {help('Vitalidade')}</h3>
+          <ul className="flex flex-wrap gap-3">{vampireHealthTrack(character).map(({ label, penalty }, index) =>
+            <li key={index}>{label}{penalty ? ` (−${penalty})` : ''}</li>)}</ul>
+          {movementEffect && <p>{movementEffect}</p>}
+        </section>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {bonusGroups(character).filter(item => item.category !== 'Atributos' && item.category !== 'Habilidades').map(item => <section className="classic-summary-card" key={item.category}>
             <h3 className="font-semibold">{item.category === "Humanidade" && character.morality ? character.morality : item.category}</h3>

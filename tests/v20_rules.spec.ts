@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { bonusGroups, evaluateXp, generationRules, newV20Character, parseV20Character, ratingTotal, rollStoryteller } from '../lib/v20';
+import { attributeLimit, bonusGroups, creationIssues, evaluateXp, generationRules, newV20Character, parseV20Character, ratingTotal, rollStoryteller, vampireHealthTrack, vampireInitialFaith, vampireMovementEffect } from '../lib/v20';
 
 test('V20 conta sucessos, especialidades e falhas críticas', () => {
   expect(rollStoryteller([1, 6], 6, false)).toEqual({ successes: 0, botch: false });
@@ -14,6 +14,32 @@ test('V20 preserva fichas antigas e rejeita graduações manipuladas', () => {
   expect(() => parseV20Character({ ...old, abilities: { Briga: 4 } })).toThrow();
   expect(() => parseV20Character({ ...old, gameType: 'Werewolf' })).toThrow();
   expect(() => parseV20Character({ ...old, complete: true })).toThrow();
+});
+
+test('Corpo Grande acrescenta um segundo Machucado às trilhas clássicas', () => {
+  for (const edition of ['v3', 'v20', 'ebony'] as const) {
+    const c = newV20Character(edition);
+    c.qualities = [{ name: 'Corpo Grande', cost: 4 }];
+    c.play.damage = Array(8).fill('Letal');
+    expect(vampireHealthTrack(c).map(level => level.penalty)).toEqual([0, 1, 1, 1, 2, 2, 5, 0]);
+    expect(vampireHealthTrack(c).filter(level => level.label === 'Machucado')).toHaveLength(2);
+    expect(parseV20Character(c).play.damage).toHaveLength(8);
+    c.qualities = [];
+    expect(vampireHealthTrack(c)).toHaveLength(7);
+    expect(() => parseV20Character(c)).toThrow();
+    c.flaws = [{ name: 'Estatura Baixa', cost: 1 }];
+    expect(vampireMovementEffect(c, 4)).toBe('Corrida · 16 m/turno');
+  }
+  const believer = newV20Character();
+  believer.qualities = [{ name: 'Fé Verdadeira', cost: 7 }];
+  expect(vampireInitialFaith(believer)).toBe(1);
+  believer.flaws = [{ name: 'Criança', cost: 3 }, { name: 'Presas Permanentes', cost: 3 }];
+  expect(creationIssues(believer)).toContain('Criança exige o Defeito Estatura Baixa.');
+  expect(attributeLimit(believer, 'Força')).toBe(2);
+  expect(attributeLimit(believer, 'Vigor')).toBe(2);
+  expect(attributeLimit(believer, 'Aparência')).toBe(3);
+  believer.flaws = [{ name: 'Aleijado', cost: 3 }];
+  expect(vampireMovementEffect(believer, 4)).toContain('Sem corrida');
 });
 
 test('V20 aplica custo do clã, de fora e de Caitiff, e evolução de Virtude mantém derivados', () => {
