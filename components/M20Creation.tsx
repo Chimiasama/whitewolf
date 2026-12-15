@@ -173,7 +173,8 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
             options={eligibleAffinity(mage).map(value => ({ value, label: sphereLabel(mage, value), reference: sphereLabel(mage, value) }))}
             onChange={affinity => update({ affinity })} help={help} />
         </div>
-        <label className="block">História, Avatar e motivação<textarea className={field} maxLength={4000} value={mage.notes} onChange={event => update({ notes: event.target.value })} /></label>
+        <ClassicIdentityField setting="m20" kind="notes" label="História, Avatar e motivação"
+          value={mage.notes} onChange={notes => update({notes})} multiline />
       </>}
       {!mage.complete && mage.step === 1 && priorities('attributes')}
       {!mage.complete && mage.step === 2 && <>
@@ -183,11 +184,14 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
       {!mage.complete && mage.step === 3 && <>
         <fieldset className="grid gap-3 sm:grid-cols-2">
           <legend className="font-semibold">Foco {help("Paradigma")} {help("Prática")} {help("Instrumentos")}</legend>
-          <label>Paradigma<textarea className={field} maxLength={4000} value={mage.paradigm} onChange={event => update({ paradigm: event.target.value })} /></label>
-          <label>Prática<textarea className={field} maxLength={4000} value={mage.practice} onChange={event => update({ practice: event.target.value })} /></label>
-          {mage.instruments.map((instrument, index) => <label key={index}>Instrumento {index + 1}
-            <input className={field} maxLength={4000} value={instrument} onChange={event => update({ instruments: mage.instruments.map((item, at) => at === index ? event.target.value : item) })} />
-          </label>)}
+          <ClassicIdentityField setting="m20" kind="paradigm" label="Paradigma" value={mage.paradigm}
+            onChange={paradigm => update({paradigm})} multiline />
+          <ClassicIdentityField setting="m20" kind="practice" label="Prática" value={mage.practice}
+            onChange={practice => update({practice})} multiline />
+          {mage.instruments.map((instrument, index) => <ClassicIdentityField key={index} setting="m20"
+            kind="instrument" label={`Instrumento ${index + 1}`} value={instrument}
+            onChange={value => update({instruments:mage.instruments.map((item, at) => at === index ? value : item)})} />)}
+
         </fieldset>
         <button type="button" className={button} disabled={mage.instruments.length >= 40} onClick={() => update({ instruments: [...mage.instruments, ''] })}>Adicionar instrumento</button>
         <label className="block"><input type="checkbox" checked={mage.shamanic} onChange={event => update({ shamanic: event.target.checked })} /> Conceito xamânico com acesso a Totem</label>

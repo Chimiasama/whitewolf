@@ -193,13 +193,17 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             {choice(firstRequiem ? 'Virtude' : 'Máscara', character.nature, firstRequiem ? virtues : requiemArchetypes, nature => update({ nature }), !firstRequiem)}
             {choice(firstRequiem ? 'Vício' : 'Réquiem', character.demeanor, firstRequiem ? vices : requiemArchetypes, demeanor => update({ demeanor }), !firstRequiem)}
             {!firstRequiem && <>
-              {character.aspirations.map((value, index) => <label key={index}>Aspiração {index + 1}{index === 2 ? ' · ligação com o mundo mortal' : ''} {index === 0 && help('Aspiração')}
-                <input className={field} maxLength={4000} value={value} onChange={event => update({ aspirations: character.aspirations.map((item, at) => at === index ? event.target.value : item) })} />
-              </label>)}
+              {character.aspirations.map((value, index) => <ClassicIdentityField key={index}
+                setting={mortal ? 'mortal' : 'requiem'} kind={index === 2 ? 'mortalAspiration' : 'aspiration'}
+                label={`Aspiração ${index + 1}${index === 2 ? ' · ligação com o mundo mortal' : ''}`}
+                value={value} help={index === 0 && help('Aspiração')}
+                onChange={idea => update({aspirations:character.aspirations.map((item, at) => at === index ? idea : item)})} />)}
+
             </>}
           </>}
         </div>
-        <label>História e detalhes<textarea className={field} maxLength={4000} value={character.notes} onChange={event => update({ notes: event.target.value })} /></label>
+        <ClassicIdentityField setting={changeling ? 'changeling' : mortal ? 'mortal' : 'requiem'} kind="notes"
+          label="História e detalhes" value={character.notes} onChange={notes => update({notes})} multiline />
       </>}
       {!complete && step === 1 && <>
         {requiem && <p>Distribua os pontos da base humana. O ponto do clã entra na etapa Modelo vampírico.</p>}

@@ -1,3 +1,4 @@
+import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useState } from 'react';
 import { historicalReference } from '../data/historicalReferences';
 import { historicTraits } from '../data/historicalVampire';
@@ -53,6 +54,8 @@ export function DarkMageCreation({ storageKey, onBack }: { storageKey: string; o
   }
   function help(name: string) { return <ReferenceButton title={name} open={consult(name)} />; }
   function fieldFor(key: 'name' | 'player' | 'concept' | 'nature' | 'demeanor' | 'age', name: string) {
+    if (key === 'name' || key === 'concept') return <ClassicIdentityField setting="darkMage" kind={key}
+      label={name} value={c[key]} onChange={value => update({[key]:value})} />;
     return <label>{name}<input className={field} maxLength={4000} value={c[key]} onChange={event => update({ [key]: event.target.value })} /></label>;
   }
   function allocate(group: 'attributes' | 'skills' | 'pillars' | 'backgrounds', names: readonly string[], budget: number) {
@@ -102,7 +105,8 @@ export function DarkMageCreation({ storageKey, onBack }: { storageKey: string; o
             onChange={society => { if (society !== c.society) update({ society, pillars: {}, naturalPillar: '', bonus: { ...c.bonus, pillars: {}, foundation: {} } }); }} />
           {fieldFor('nature', 'Natureza')}{fieldFor('demeanor', 'Comportamento')}{fieldFor('age', 'Idade')}
         </div>
-        <label>História e anotações<textarea className={field} maxLength={4000} value={c.notes} onChange={event => update({ notes: event.target.value })} /></label>
+        <ClassicIdentityField setting="darkMage" kind="notes" label="História e anotações" value={c.notes}
+          onChange={notes => update({notes})} multiline />
       </>}
       {!c.complete && c.step === 1 && priorities('attributes')}
       {!c.complete && c.step === 2 && priorities('skills')}

@@ -1,9 +1,9 @@
 import React from 'react';
 
 function FieldLabel({id,label,onGenerate,generateLabel}:{id:string;label:string;onGenerate?:()=>void;generateLabel?:string}) {
-  return <div className="mb-2 flex min-w-0 items-center justify-between gap-3">
+  return <div className="mb-2 flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1">
     <label htmlFor={id} className="min-w-0 text-xs uppercase tracking-wider font-bold text-gray-400">{label}</label>
-    {onGenerate&&<button type="button" className="min-h-11 shrink-0 rounded border border-gray-600 px-3 py-2 text-sm hover:bg-gray-800" onClick={onGenerate}>{generateLabel||`Gerar ${label.toLowerCase()}`}</button>}
+    {onGenerate&&<button type="button" className="min-h-11 max-w-full rounded border border-gray-600 px-3 py-2 text-sm hover:bg-gray-800" onClick={onGenerate}>{generateLabel||`Gerar ${label.toLowerCase()}`}</button>}
   </div>;
 }
 

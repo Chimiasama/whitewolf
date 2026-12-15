@@ -10,6 +10,11 @@ for (const [drawer, edition] of [
   ['Changeling', /Changeling: O Sonhar/],
   ['Mago', /Mago: A Ascensão/],
   ['Street Fighter', /Street Fighter RPG/],
+  ['Vampiro', /Os Caçadores Caçados/],
+  ['Crônicas das Trevas', /Mago: O Despertar/],
+  ['Crônicas das Trevas', /Geist/],
+  ['Mago', /Mago.*Idade das Trevas/],
+  ['Aparição', /Aparição.*20/],
 ] as const) {
   test(`sorteia nome e conceito separadamente em ${edition}`, async ({ page }) => {
     await page.goto('/');
@@ -27,13 +32,48 @@ for (const [drawer, edition] of [
 
     const generate = page.getByRole('button', { name: 'Gerar conceito', exact: true });
     await generate.click();
+    await expect(concept).toHaveValue('Conceito escrito à mão');
+    await page.getByRole('button', { name: 'Usar sugestão', exact: true }).click();
     const generatedConcept = await concept.inputValue();
     expect(generatedConcept).not.toBe('Conceito escrito à mão');
     expect(generatedConcept.trim()).not.toBe('');
     await generate.click();
+    await expect(concept).toHaveValue(generatedConcept);
+    await page.getByRole('button', { name: 'Usar sugestão', exact: true }).click();
     await expect(concept).not.toHaveValue(generatedConcept);
     await expect(name).toHaveValue(generatedName);
     await name.fill('Nome escolhido à mão');
     await expect(name).toHaveValue('Nome escolhido à mão');
+  });
+}
+
+
+for (const [drawer, edition, field, suggestion] of [
+  ['Vampiro', /Os Caçadores Caçados/, 'Método', 'Sugerir método'],
+  ['Street Fighter', /Street Fighter RPG/, 'Equipe', 'Sugerir equipe'],
+] as const) {
+  test(`permite sortear e escolher ${field.toLowerCase()} sem sobrescrever a ficha`, async ({ page }) => {
+    await page.setViewportSize({width:360,height:800});
+    await page.goto('/');
+    await page.getByRole('button', {name:'Criar personagem'}).click();
+    await page.getByRole('button', {name:drawer, exact:true}).click();
+    const group = page.getByRole('group', {name:`Edições de ${drawer}`});
+    await group.getByRole('radio', {name:edition}).check();
+    await group.getByRole('button', {name:'Começar criação'}).click();
+    const input = page.getByLabel(field,{exact:true});
+    const generate = page.getByRole('button',{name:suggestion,exact:true});
+    await input.fill('Texto manual');
+    await generate.click();
+    const suggestionContainer = page.getByRole('button',{name:'Usar sugestão',exact:true}).locator('../..');
+    const first = await suggestionContainer.getByRole('status').innerText();
+    await generate.click();
+    await expect(suggestionContainer.getByRole('status')).not.toHaveText(first);
+    await expect(input).toHaveValue('Texto manual');
+    await page.getByRole('button',{name:'Fechar sugestão',exact:true}).click();
+    await expect(input).toHaveValue('Texto manual');
+    await generate.click();
+    const chosen = await suggestionContainer.getByRole('status').innerText();
+    await page.getByRole('button',{name:'Usar sugestão',exact:true}).click();
+    await expect(input).toHaveValue(chosen);
   });
 }

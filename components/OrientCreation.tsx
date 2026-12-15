@@ -53,9 +53,8 @@ export function OrientCreation({ storageKey, onBack }: { storageKey: string; onB
     return open && <ReferenceButton title={name} open={open} />;
   }
   function textField(key: 'name' | 'concept' | 'court' | 'wu', label: string) {
-    if (key === 'name' || key === 'concept') return <ClassicIdentityField setting="orient" kind={key}
+    return <ClassicIdentityField setting="orient" kind={key}
       label={label} value={c[key]} maxLength={120} onChange={value => update({ [key]: value })} />;
-    return <label className="grid gap-1">{label}<input className="classic-field" maxLength={120} value={c[key]} onChange={event => update({ [key]: event.target.value })} /></label>;
   }
   function choice(key: keyof typeof orientChoices) {
     return <details key={key} className="classic-summary-card">
@@ -172,7 +171,8 @@ export function OrientCreation({ storageKey, onBack }: { storageKey: string; onB
         {c.step === 0 && <>
           <div className="grid gap-3 sm:grid-cols-2">{textField('name', 'Nome')}{textField('concept', 'Conceito')}{textField('court', 'Corte')}{textField('wu', 'Wu')}</div>
           {Object.keys(choiceLabels).map(key => choice(key as keyof typeof choiceLabels))}
-          <label className="grid gap-1">Anotações<textarea className="classic-field" maxLength={4000} value={c.notes} onChange={event => update({ notes: event.target.value })} /></label>
+          <ClassicIdentityField setting="orient" kind="notes" label="Anotações" value={c.notes}
+            onChange={notes => update({notes})} multiline />
         </>}
         {c.step === 1 && groupedAllocation('attributes')}
         {c.step === 2 && groupedAllocation('skills')}

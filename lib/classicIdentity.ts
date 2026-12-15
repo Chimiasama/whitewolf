@@ -1,11 +1,14 @@
+import { extraConcepts, identityDetails, settingNotes } from '../data/identityIdeas';
 import { GameType } from '../types';
 import { fnGenerateConcept, fnGenerateName } from './generators';
 import { nextChoice } from './randomChoice';
 
-export type IdentitySetting = 'masquerade' | 'requiem' | 'garou' | 'garouLupus' | 'ebony' | 'orient' | 'm20' | 'changeling' | 'mortal' | 'sf20';
+export type IdentitySetting = 'masquerade' | 'requiem' | 'garou' | 'garouLupus' | 'ebony' | 'orient' | 'm20' | 'changeling' | 'mortal' | 'sf20' | keyof typeof extraConcepts;
 type Locale = 'pt' | 'en';
 
+export type IdentityField = 'name' | 'concept' | 'sire' | 'mentor' | keyof typeof identityDetails;
 const concepts: Partial<Record<IdentitySetting, readonly (readonly [string, string])[]>> = {
+  ...extraConcepts,
   requiem: [
     ['Arquivista que encontrou o próprio nome num registro de óbito', 'Archivist who found their own name in a death register'],
     ['Diplomata do Invictus que deve um favor ao Movimento Cartiano', 'Invictus diplomat who owes the Carthian Movement a favor'],
@@ -78,6 +81,12 @@ const localizedConcepts = {
 };
 
 const names: Partial<Record<IdentitySetting, readonly string[]>> = {
+  victorian: ['Ada Whitmore', 'Edmund Vale', 'Florence Ashford', 'Agnes Bell', 'Arthur Blackwood',
+    'Beatrice Hale', 'Clara Penrose', 'Eleanor Finch', 'Frederick Graves', 'George Pembroke',
+    'Harriet Marsh', 'Henry Wren', 'Irene Beaumont', 'Joseph Rathbone', 'Louisa Reed', 'Silas Crane'],
+  darkMage: ['Agnès de Rouen', 'Beatriz de Coimbra', 'Duarte de Évora', 'Elin de York', 'Guilherme de Braga',
+    'Héloïse de Tours', 'Hugo de Toledo', 'Inês de León', 'Leonor de Silves', 'Martim de Lisboa',
+    'Mireille de Arles', 'Odo de Bruges', 'Rui de Santarém', 'Sancha de Burgos', 'Ysabel de Navarra'],
   ebony: ['Ama Mensah', 'Kwame Boateng', 'Abena Owusu', 'Adebayo Adeyemi', 'Yetunde Afolayan', 'Chinedu Okafor',
     'Chioma Nwosu', 'Aminata Diop', 'Mamadou Ndiaye', 'Fatou Sarr', 'Samira El Mansouri', 'Youssef Benali',
     'Thandiwe Mkhize', 'Sibusiso Dlamini', 'Naledi Mokoena', 'Amina Hassan', 'Juma Mwakalinga', 'Neema Mushi'],
@@ -93,13 +102,28 @@ const deedNames = {
   en: ['Frost Trail', 'Shadowless Step', 'Hears the River', 'Howl in the Mist', 'Crosses the Storm', 'Eyes of the Dark', 'Winter Watch', 'Runs with the Moon'],
 };
 
-export function suggestClassicIdentity(setting: IdentitySetting, field: 'name' | 'concept', locale: Locale, current: string) {
+const localizedDetails = Object.fromEntries(
+  (['pt', 'en'] as const).map((locale, index) => [locale, Object.fromEntries(
+    Object.entries(identityDetails).map(([field, entries]) => [field, entries.map(pair => pair[index])]),
+  )]),
+);
+const localizedNotes = Object.fromEntries(
+  (['pt', 'en'] as const).map((locale, index) => [locale, Object.fromEntries(
+    Object.entries(settingNotes).map(([setting, entries]) => [setting, entries.map(pair => pair[index])]),
+  )]),
+);
+
+export function suggestClassicIdentity(setting: IdentitySetting, field: IdentityField, locale: Locale, current: string) {
   const game = setting === 'garou' || setting === 'garouLupus' ? GameType.Werewolf : GameType.Vampire;
-  const choices = field === 'name'
-    ? setting === 'garouLupus' ? deedNames[locale] : names[setting]
-    : localizedConcepts[locale][setting];
-  if (choices) return nextChoice(`classic:${setting}:${field}:${locale}`, choices, current);
-  return field === 'name'
-    ? fnGenerateName(locale, undefined, game, current, false)
-    : fnGenerateConcept(locale, undefined, game, current).concept;
+  const key = `classic:${setting}:${field}:${locale}`;
+  if (field === 'name' || field === 'sire' || field === 'mentor') {
+    const choices = setting === 'garouLupus' ? deedNames[locale] : names[setting];
+    return choices ? nextChoice(key, choices, current) : fnGenerateName(locale, undefined, game, current, false);
+  }
+  if (field === 'concept') {
+    const choices = localizedConcepts[locale][setting];
+    return choices ? nextChoice(key, choices, current) : fnGenerateConcept(locale, undefined, game, current).concept;
+  }
+  const choices = field === 'notes' ? localizedNotes[locale][setting === 'garouLupus' ? 'garou' : setting] ?? localizedDetails[locale][field] : localizedDetails[locale][field];
+  return nextChoice(key, choices, current);
 }

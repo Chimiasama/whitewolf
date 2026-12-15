@@ -1,3 +1,5 @@
+import type { IdentitySetting } from '../lib/classicIdentity';
+import { ClassicIdentityField } from './ClassicIdentityField';
 import { historicalReference } from '../data/historicalReferences';
 import { v1Reference } from '../data/v1';
 import { arcana, awakeningOrders, awakeningPaths } from '../data/awakening1';
@@ -23,6 +25,10 @@ import {
 const steps = ['Conceito','Atributos','Habilidades','Vantagens','Toques finais','Ficha'];
 const lineageLabels = { hunted1:'', awakening1:'Senda', hunter1:'Credo', daFae:'Origem', lost1:'Aparência feérica', promethean1:'Linhagem', geist1:'Limiar' };
 const affiliationLabels = { hunted1:'', awakening1:'Ordem', hunter1:'', daFae:'Corte', lost1:'Corte', promethean1:'Refinamento', geist1:'Arquétipo' };
+const identitySettings: Record<ExpansionEdition, IdentitySetting> = {
+  hunted1:'hunted', hunter1:'hunter', awakening1:'awakening', daFae:'daFae',
+  lost1:'lost', promethean1:'promethean', geist1:'geist',
+};
 const classicBonus = ['attributes','skills','advantages','powers','reserves'] as const;
 const last = steps.length - 1;
 const normalize = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
@@ -92,6 +98,7 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
   const [roteName,setRoteName] = useState('');
   const [roteRequirements,setRoteRequirements] = useState<Record<string,number>>({});
   const classic = !chronicleEdition(edition);
+  const identitySetting = identitySettings[edition];
   const creationSteps = classic ? steps : steps.map((name, index) => index === 3 ? 'Modelo e Vantagens' : name);
   const merits = expansionMerits(c);
   const availableTraits = edition === 'daFae' ? faeTraits() : hunted ? huntedTraitOptions() : [];
@@ -138,6 +145,11 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
     return open && <ReferenceButton title={display(name)} open={open} />;
   }
   function text(name: string, key: 'name' | 'concept' | 'variant' | 'beastSpecialty' | 'motivation' | 'method' | 'residence' | 'player' | 'chronicle') {
+    if (key !== 'player' && key !== 'beastSpecialty' && (key !== 'variant' || edition === 'geist1')) {
+      return <ClassicIdentityField setting={identitySetting} kind={key === 'variant' ? 'geistBond' : key}
+        label={name} value={c[key]} onChange={value => update({[key]:value})}
+        help={key === 'motivation' || key === 'method' || key === 'residence' ? help(name) : undefined} />;
+    }
     return <label>{name}<input className={field} maxLength={4000} value={c[key]} onChange={event => update({[key]:event.target.value})} /></label>;
   }
   function selectIdentity(label: string, key: 'lineage' | 'affiliation' | 'variant' | 'nature' | 'demeanor', options: string[]) {
@@ -415,7 +427,8 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
     </section>;
   }
   function notes() {
-    return <label>Anotações<textarea className={field} maxLength={4000} value={c.notes} onChange={event => update({notes:event.target.value})} /></label>;
+    return <ClassicIdentityField setting={identitySetting} kind="notes" label="Anotações" value={c.notes}
+      onChange={notes => update({notes})} multiline />;
   }
   function sheet() {
     const specialties = expansionSpecialties(c);

@@ -81,8 +81,8 @@ export function W2Creation({ edition = 'w2', storageKey, onBack }: { edition?: G
     });
   }
   function identityInput(label: string, key: 'name' | 'concept' | 'pack' | 'appearance' | 'notes' | 'customDeformity') {
-    if (key === 'name' || key === 'concept') return <ClassicIdentityField setting={c.race === 'Lupino' ? 'garouLupus' : 'garou'}
-      kind={key} label={label} value={c[key]} onChange={value => update({ [key]: value })} />;
+    if (key !== 'customDeformity') return <ClassicIdentityField setting={c.race === 'Lupino' ? 'garouLupus' : 'garou'}
+      kind={key} label={label} value={c[key]} multiline={key === 'notes'} onChange={value => update({ [key]: value })} />;
     return <label>{label}<input className={field} value={c[key]} maxLength={4000} onChange={event => update({ [key]: event.target.value })} /></label>;
   }
   function traitAllocation(key: keyof typeof traitGroups) {

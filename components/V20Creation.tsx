@@ -187,6 +187,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     });
   }
   const group = bonusGroups(character).find(item => item.category === bonusCategory)!;
+  const identitySetting = ebony ? 'ebony' : victorian ? 'victorian' : ghoul ? 'ghoul' : 'masquerade';
   const originClan = character.clan === osiris ? character.osirisOrigin : character.clan;
   const initialDisciplines = clanDisciplines(character).filter(Boolean);
   const kind = traitType === 'qualities' ? 'quality' : 'flaw';
@@ -238,7 +239,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
       {!character.complete && step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
           {([['name', 'Nome'], ['concept', 'Conceito']] as const).map(([key, label]) =>
-            <ClassicIdentityField key={key} setting={ebony ? 'ebony' : 'masquerade'} kind={key} label={label} value={character[key]} onChange={value => update({ [key]: value })} />)}
+            <ClassicIdentityField key={key} setting={identitySetting} kind={key} label={label} value={character[key]} onChange={value => update({ [key]: value })} />)}
           {([['nature', 'Natureza'], ['demeanor', 'Comportamento']] as const).map(([key, label]) =>
             <ClassicChoice key={key} label={label} fieldReference={label} value={character[key]} options={firstEdition ? [{ value: '', label: 'Sem arquétipo' }, ...archetypes] : archetypes}
               onChange={value => update({ [key]: value })} help={help} custom />)}
@@ -281,9 +282,11 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Dados da ficha</summary>
           <div className="grid gap-2 sm:grid-cols-2">
-            {identityFields.filter(([key]) => key !== 'sect' || !(ghoul || victorian)).map(([key, label]) => <label key={key}>{ghoul && key === 'sire' ? 'Dominador' : label}
-              <input className={field} value={character[key]} onChange={event => update({ [key]: event.target.value })} />
-            </label>)}
+            {identityFields.filter(([key]) => key !== 'sect' || !(ghoul || victorian)).map(([key, label]) =>
+              key === 'player' || key === 'sect' ? <label key={key}>{label}
+                <input className={field} value={character[key]} onChange={event => update({ [key]: event.target.value })} />
+              </label> : <ClassicIdentityField key={key} setting={identitySetting} kind={key}
+                label={ghoul && key === 'sire' ? 'Dominador' : label} value={character[key]} onChange={value => update({[key]:value})} />)}
           </div>
         </details>
         {edition === 'v20' && v20Weaknesses[character.clan] && <p>{v20Weaknesses[character.clan]}</p>}

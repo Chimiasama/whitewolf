@@ -1,7 +1,5 @@
+import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useState } from 'react';
-import { Input } from './ui/Input';
-import { nextChoice } from '../lib/randomChoice';
-import { fnGenerateName } from '../lib/generators';
 import { ClassicSpecialtyField } from './ClassicSpecialtyField';
 import { ClassicChoice } from './ClassicChoice';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
@@ -17,14 +15,6 @@ import {
 import { wraithTitles, type WraithEdition } from '../lib/wraithEditions';
 
 const steps = ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Pontos de Bônus', 'Sombra', 'Ficha'];
-const concepts = [
-  'Arquivista que encontrou o próprio nome no livro dos mortos',
-  'Mensageira que atravessa a Tempestade para proteger um Grilhão',
-  'Músico que quer terminar a partitura que deixou em vida',
-  'Investigadora que desconfia das circunstâncias da própria morte',
-  'Mecânico que se recusa a abandonar a oficina da família',
-  'Professora que tenta orientar uma antiga aluna nas Terras da Pele',
-];
 const priorityNames = ['Primária', 'Secundária', 'Terciária'];
 const traitGroups = ['attributes', 'skills', 'arcs', 'backgrounds'] as const;
 const bonusGroups = [...traitGroups, 'passions', 'fetters', 'willpower', 'pathos', 'basic'] as const;
@@ -97,12 +87,10 @@ export function WraithCreation({ edition, storageKey, onBack }: { edition: Wrait
     return group === 'arcs' ? arcLabel(edition) : wraithLabels[group];
   }
   function textInput(title: string, key: 'name' | 'concept' | 'life' | 'death' | 'regret' | 'player' | 'chronicle' | 'circle') {
-    if (key === 'name' || key === 'concept') return <Input label={title} className={field} value={c[key]} maxLength={4000}
-      onChange={event => update({ [key]: event.target.value })}
-      generateLabel={key === 'name' ? 'Gerar nome' : 'Gerar conceito'}
-      onGenerate={() => update({ [key]: key === 'name' ? fnGenerateName('pt', undefined, undefined, c.name, false) : nextChoice('wraith:concept', concepts, c.concept) })} />;
-    return <label key={key}>{title}<input className={field} maxLength={4000} value={c[key]}
-      onChange={event => update({ [key]: event.target.value })} /></label>;
+    if (key !== 'player') return <ClassicIdentityField setting="wraith" kind={key} label={title}
+      value={c[key]} onChange={value => update({[key]:value})} />;
+    return <label>{title}<input className={field} maxLength={4000} value={c[key]}
+      onChange={event => update({[key]:event.target.value})} /></label>;
   }
   function initialRating(group: TraitGroup, name: string, capacity: number, spent: number) {
     const allocated = c[group][name] ?? 0;

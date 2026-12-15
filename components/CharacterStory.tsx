@@ -1,3 +1,5 @@
+import { ClassicIdentityField } from './ClassicIdentityField';
+import type { IdentityField } from '../lib/classicIdentity';
 import {TextArea} from './ui/Input';
 import {generateNpcNarrative, NPC_ROLES} from '../lib/npc';
 import {RelationshipRecord,RelationshipsSummary} from './RelationshipRecord';
@@ -24,6 +26,11 @@ export const WEREWOLF_STORY = {
   personalTaboo: "Tabu pessoal",
   haranoTriggers: "Gatilhos de Harano",
   haugloskTriggers: "Gatilhos de Hauglosk",
+};
+const chronicleIdeas: Partial<Record<keyof typeof VAMPIRE_STORY | keyof typeof WEREWOLF_STORY, IdentityField>> = {
+  territory:'territory', haven:'haven', publicMask:'publicMask', sireRelationship:'sireRelationship', debts:'debts',
+  caern:'caern', patron:'patron', spiritRelations:'spiritRelations', personalTaboo:'personalTaboo',
+  resonance:'resonance', haranoTriggers:'haranoTriggers', haugloskTriggers:'haugloskTriggers',
 };
 export const NPC_FIELDS = {
   role: "Papel",
@@ -68,24 +75,17 @@ export function CharacterStory({
         {(id) =>
           id === "relationships" ? <RelationshipRecord character={c} onChange={onChange}/> : id === "caern" ? <CaernRecord character={c} onChange={onChange}/> : id === "chronicle" ? (
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="sm:col-span-2"><TextArea label="História do personagem" autoGrow value={c.backstory||''} onChange={e=>onChange('backstory',e.target.value)}/></div>
-              {Object.entries(fields).map(([key, label]) => (
-                <label key={key}>
-                  {label}
-                  <textarea
-                    aria-label={label}
-                    className="block mt-2 w-full rounded border border-gray-600 p-3"
-                    rows={3}
-                    value={c.chronicle?.[key] || ""}
-                    onChange={(e) =>
-                      onChange("chronicle", {
-                        ...c.chronicle,
-                        [key]: e.target.value,
-                      })
-                    }
-                  />
-                </label>
-              ))}
+              <div className="sm:col-span-2"><ClassicIdentityField setting={wolf ? 'garou' : 'masquerade'} kind="notes"
+                label="História do personagem" value={c.backstory || ''} onChange={value => onChange('backstory', value)} multiline /></div>
+              {Object.entries(fields).map(([key, label]) => {
+                const kind = key === 'group' ? wolf ? 'pack' : 'coterie' : chronicleIdeas[key];
+                const value = c.chronicle?.[key] || '';
+                const update = (text: string) => onChange('chronicle', {...c.chronicle, [key]:text});
+                return kind ? <ClassicIdentityField key={key} setting={wolf ? 'garou' : 'masquerade'} kind={kind}
+                  label={label} value={value} onChange={update} multiline />
+                  : <TextArea key={key} label={label} value={value} onChange={event => update(event.target.value)} />;
+              })}
+
             </div>
           ) : id === "npc" ? (
             <div className="space-y-4">

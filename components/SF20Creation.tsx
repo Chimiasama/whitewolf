@@ -255,7 +255,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       <h2 className="classic-section-title">{fighter.complete ? fighter.name : steps[fighter.step]}</h2>
       {!fighter.complete && fighter.step === 0 && <>
         <div className="grid gap-3 sm:grid-cols-2">
-          {([['name', 'Nome'], ['concept', 'Conceito'], ['player', 'Jogador'], ['school', 'Escola'], ['team', 'Equipe']] as const).map(([key, label]) => key === 'name' || key === 'concept'
+          {([['name', 'Nome'], ['concept', 'Conceito'], ['player', 'Jogador'], ['school', 'Escola'], ['team', 'Equipe']] as const).map(([key, label]) => key !== 'player'
             ? <ClassicIdentityField key={key} setting="sf20" kind={key} label={label} value={fighter[key]} onChange={value => update({ [key]: value })} />
             : <label key={key}>{label}<input className={field} maxLength={4000} value={fighter[key]} onChange={event => update({ [key]: event.target.value })} /></label>)}
           <ClassicChoice label="Estilo" value={fighter.style} options={availableStyles.map(name => ({ value: name, label: localText(name) }))}
@@ -270,7 +270,8 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
           </select></label>}
           {fighter.origin === 'Cibernético' && <label>Ponto adicional de Atributo<select aria-label="Ponto adicional de Atributo" className={field} value={fighter.cyborgGroup} onChange={event => update(changeOrigin(fighter, fighter.origin, event.target.value))}><option>Físicos</option><option>Mentais</option></select></label>}
         </div>
-        <label className="block">História, equipamentos e detalhes da origem<textarea className={field} maxLength={4000} value={fighter.notes} onChange={event => update({ notes: event.target.value })} /></label>
+        <ClassicIdentityField setting="sf20" kind="notes" label="História, equipamentos e detalhes da origem"
+          value={fighter.notes} onChange={notes => update({notes})} multiline />
       </>}
       {!fighter.complete && fighter.step === 1 && priorities('attributes')}
       {!fighter.complete && fighter.step === 2 && <>
