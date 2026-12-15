@@ -12,7 +12,7 @@ function character(edition: typeof expansionEditions[number]) {
   const c = newExpansion(edition);
   c.name = 'Ana';
   c.concept = 'Pesquisadora';
-  c.lineage = lineageOptions(edition)[0];
+  c.lineage = lineageOptions(edition)[0] ?? '';
   c.affiliation = affiliationOptions(edition)[0] ?? '';
   c.nature = natureOptions(edition)[0];
   c.demeanor = natureOptions(edition, true)[0];
@@ -35,7 +35,14 @@ function character(edition: typeof expansionEditions[number]) {
   }
 
   const book = expansionBook(edition);
-  if (edition === 'hunter1') {
+  if (edition === 'hunted1') {
+    c.motivation = 'Proteger sua família';
+    c.method = 'Investigação';
+    c.powers = { Consciência:3, Autocontrole:3, Coragem:1 };
+  } else if (edition === 'awakening1') {
+    c.powers = { Sorte:2, Tempo:2, Espaço:1, Mente:1 };
+    c.selected = book.powers.filter(power => ['Sorte','Tempo'].includes(power.group) && power.level === 1).slice(0,6).map(power => power.id);
+  } else if (edition === 'hunter1') {
     c.powers = { Zelo: 3 };
     c.selected = book.powers.filter(p => p.group === 'Defesa' && !p.optional && p.level <= 2).map(p => p.id);
   } else if (edition === 'daFae') {

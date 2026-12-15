@@ -18,12 +18,12 @@ test('cria e reabre um Tremere da segunda edição com Investigação 5 e ritual
   };
   const clan = choiceTrigger(page, 'Clã');
   await clan.click();
-  await expect(choiceOptions(page, 'Clã').locator('li')).toHaveCount(9);
+  await expect(choiceOptions(page, 'Clã').getByRole('button', { name: 'Salubri', exact: true })).toBeVisible();
   await chooseClassic(page, 'Clã', 'Caitiff');
   await step('Vantagens');
   await expect(increase('Taumaturgia')).toBeVisible();
   await expect(increase('Rapidez')).toBeVisible();
-  await expect(increase('Necromancia')).toHaveCount(0);
+  await expect(increase('Necromancia')).toBeVisible();
   await step('Conceito');
   await chooseClassic(page, 'Clã', 'Malkaviano');
   await step('Vantagens');

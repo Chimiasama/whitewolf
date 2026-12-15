@@ -1,0 +1,765 @@
+{
+  "powers": [
+    {
+      "id": "classico-6216",
+      "name": "De Olho no Prêmio",
+      "group": "Espaço",
+      "level": 1
+    },
+    {
+      "id": "classico-6109",
+      "name": "Revelação do Fio Invisível",
+      "group": "Espaço",
+      "level": 1
+    },
+    {
+      "id": "classico-6194",
+      "name": "Seguir o Passo de Sete Léguas",
+      "group": "Espaço",
+      "level": 1
+    },
+    {
+      "id": "classico-6148",
+      "name": "Sistema de Mira",
+      "group": "Espaço",
+      "level": 1
+    },
+    {
+      "id": "classico-6174",
+      "name": "Topografia Espacial",
+      "group": "Espaço",
+      "level": 1
+    },
+    {
+      "id": "classico-6251",
+      "name": "Nada na Manga",
+      "group": "Espaço",
+      "level": 2
+    },
+    {
+      "id": "classico-7191",
+      "name": "Distinguir a Sombra",
+      "group": "Espírito",
+      "level": 1
+    },
+    {
+      "id": "classico-7166",
+      "name": "Idioma dos Descarnados",
+      "group": "Espírito",
+      "level": 1
+    },
+    {
+      "id": "classico-7235",
+      "name": "Visão de Salomão",
+      "group": "Espírito",
+      "level": 1
+    },
+    {
+      "id": "classico-7322",
+      "name": "Camisa dos Espíritos",
+      "group": "Espírito",
+      "level": 2
+    },
+    {
+      "id": "classico-7300",
+      "name": "Tocar o Outro Mundo",
+      "group": "Espírito",
+      "level": 2
+    },
+    {
+      "id": "classico-8354",
+      "name": "Murmúrios Distantes",
+      "group": "Forças",
+      "level": 1
+    },
+    {
+      "id": "classico-8331",
+      "name": "O Espírito Elétrico",
+      "group": "Forças",
+      "level": 1
+    },
+    {
+      "id": "classico-8386",
+      "name": "Rádio Pirata",
+      "group": "Forças",
+      "level": 1
+    },
+    {
+      "id": "classico-8238",
+      "name": "Torrente de Luz",
+      "group": "Forças",
+      "level": 1
+    },
+    {
+      "id": "classico-8412",
+      "name": "À Noite se Faz Dia",
+      "group": "Forças",
+      "level": 1
+    },
+    {
+      "id": "classico-8455",
+      "name": "Apagar as Luzes",
+      "group": "Forças",
+      "level": 2
+    },
+    {
+      "id": "classico-10009",
+      "name": "Agarrar os Fios da Trama",
+      "group": "Matéria",
+      "level": 1
+    },
+    {
+      "id": "classico-10029",
+      "name": "Cérebro de Inventor Maluco",
+      "group": "Matéria",
+      "level": 1
+    },
+    {
+      "id": "classico-9963",
+      "name": "Exame Diagnóstico",
+      "group": "Matéria",
+      "level": 1
+    },
+    {
+      "id": "classico-9987",
+      "name": "Mapear a Tumba",
+      "group": "Matéria",
+      "level": 1
+    },
+    {
+      "id": "classico-10094",
+      "name": "Ver através da Montanha",
+      "group": "Matéria",
+      "level": 2
+    },
+    {
+      "id": "classico-10930",
+      "name": "Conhecer o Lobo pela Postura",
+      "group": "Mente",
+      "level": 1
+    },
+    {
+      "id": "classico-11042",
+      "name": "Escalas de Pensamento",
+      "group": "Mente",
+      "level": 1
+    },
+    {
+      "id": "classico-10899",
+      "name": "Olho da Mente",
+      "group": "Mente",
+      "level": 1
+    },
+    {
+      "id": "classico-11073",
+      "name": "Pensar por Muitos",
+      "group": "Mente",
+      "level": 1
+    },
+    {
+      "id": "classico-12285",
+      "name": "Cair da Noite",
+      "group": "Morte",
+      "level": 1
+    },
+    {
+      "id": "classico-12340",
+      "name": "Chagas da Alma",
+      "group": "Morte",
+      "level": 1
+    },
+    {
+      "id": "classico-12316",
+      "name": "Clamor dos Finados",
+      "group": "Morte",
+      "level": 1
+    },
+    {
+      "id": "classico-12366",
+      "name": "O Sinete de Harafax",
+      "group": "Morte",
+      "level": 1
+    },
+    {
+      "id": "classico-12397",
+      "name": "Rastro do Ceifeiro",
+      "group": "Morte",
+      "level": 1
+    },
+    {
+      "id": "classico-13571",
+      "name": "Caçador de Artefatos",
+      "group": "Primórdio",
+      "level": 1
+    },
+    {
+      "id": "classico-13601",
+      "name": "Identificar o Irreal",
+      "group": "Primórdio",
+      "level": 1
+    },
+    {
+      "id": "classico-13642",
+      "name": "Inscrever as Palavras Inefáveis",
+      "group": "Primórdio",
+      "level": 1
+    },
+    {
+      "id": "classico-13683",
+      "name": "O Olho do Magus",
+      "group": "Primórdio",
+      "level": 1
+    },
+    {
+      "id": "classico-13784",
+      "name": "Aegis Magica",
+      "group": "Primórdio",
+      "level": 2
+    },
+    {
+      "id": "classico-14931",
+      "name": "Deslocar Probabilidades",
+      "group": "Sorte",
+      "level": 1
+    },
+    {
+      "id": "classico-14908",
+      "name": "Na Mosca",
+      "group": "Sorte",
+      "level": 1
+    },
+    {
+      "id": "classico-14831",
+      "name": "Olho do Furacão",
+      "group": "Sorte",
+      "level": 1
+    },
+    {
+      "id": "classico-14777",
+      "name": "Ornitomancia",
+      "group": "Sorte",
+      "level": 1
+    },
+    {
+      "id": "classico-14860",
+      "name": "Rede de Indra",
+      "group": "Sorte",
+      "level": 1
+    },
+    {
+      "id": "classico-14805",
+      "name": "Toque de Lakshmi",
+      "group": "Sorte",
+      "level": 1
+    },
+    {
+      "id": "classico-16107",
+      "name": "A Canção do Profeta",
+      "group": "Tempo",
+      "level": 1
+    },
+    {
+      "id": "classico-16074",
+      "name": "A Gravidade dos Instantes",
+      "group": "Tempo",
+      "level": 1
+    },
+    {
+      "id": "classico-15979",
+      "name": "Aproveitar o Momento",
+      "group": "Tempo",
+      "level": 1
+    },
+    {
+      "id": "classico-16012",
+      "name": "Divisar a Hora Cinzelada",
+      "group": "Tempo",
+      "level": 1
+    },
+    {
+      "id": "classico-16052",
+      "name": "Golpe Certeiro",
+      "group": "Tempo",
+      "level": 1
+    },
+    {
+      "id": "classico-16135",
+      "name": "Gratificação Instantânea",
+      "group": "Tempo",
+      "level": 1
+    },
+    {
+      "id": "classico-17077",
+      "name": "Mente do Corpo",
+      "group": "Vida",
+      "level": 1
+    },
+    {
+      "id": "classico-17117",
+      "name": "Aliviar as Feridas de Batalha",
+      "group": "Vida",
+      "level": 2
+    },
+    {
+      "id": "classico-17159",
+      "name": "Contraveneno",
+      "group": "Vida",
+      "level": 2
+    },
+    {
+      "id": "classico-17099",
+      "name": "Regeneração Celular",
+      "group": "Vida",
+      "level": 2
+    },
+    {
+      "id": "classico-17131",
+      "name": "Sangue do Cordeiro",
+      "group": "Vida",
+      "level": 2
+    },
+    {
+      "id": "classico-17315",
+      "name": "Detectar Intrusos",
+      "group": "Vida",
+      "level": 3
+    }
+  ],
+  "refs": {
+    "Acanthus": {
+      "line": 2760,
+      "text": "a Senda do Cardo, a Torre do Espinho Lunargénteo, o Reino de Arcádia, Reinado do Encantamento, morada de fadas, regido pelos Arcanos da Sorte e do Tempo. Os Encantadores representam a carta de tarô “O Louco” e contam com a sorte e a intuição como guias.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Mastigos": {
+      "line": 2762,
+      "text": "a Senda da Flagelação, a Torre do Guante de Ferro, o Reino de Pandemônio, Reinado dos Pesadelos, morada de demônios, regido pelos Arcanos do Espaço e da Mente. Os Bruxos representam a carta de tarô “O Diabo” e se deleitam com o livre-arbítrio.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Moros": {
+      "line": 2766,
+      "text": "a Senda da Ruína, a Torre da Moeda de Chumbo, o Reino de Estígia, Reinado das Criptas, morada de espectros, regido pelos Arcanos da Matéria e da Morte. Os Necromantes representam a carta de tarô “A Morte” e continuam imutáveis em meio à mudança.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Obrimos": {
+      "line": 2768,
+      "text": "a Senda dos Poderosos, a Torre da Chave de Ouro, o Reino do Éter, Reinado das Esferas Celestes, morada de anjos, regido pelos Arcanos das Forças e do Primórdio. Os Teurgos representam a carta de tarô “A Força” e se dedicam a um mandato celestial.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Thyrsus": {
+      "line": 2770,
+      "text": "a Senda do Êxtase, a Torre do Livro de Pedra, o Reino da Natureza Primordial, Reinado dos Totens, morada de feras, regido pelos Arcanos do Espírito e da Vida. Os Xamds representam a carta de tarô \"A Lua” e se deixam fascinar pela paixão e por atos impulsivos.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Concílio Livre": {
+      "line": 2780,
+      "text": "O Concílio Livre tenta fugir dos rigores do passado e modernizar a arte da magia.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Escada de Prata": {
+      "line": 2782,
+      "text": "A Escada de Prata deseja estabelecer uma hierarquia condizente para os Despertos... com seus integrantes no topo.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Guardiões do Véu": {
+      "line": 2784,
+      "text": "Os Guardiões do Véu protegem os Mistérios daqueles que desejam roubá-los ou dos que ousam revelá-los aos não iluminados.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Mysterium": {
+      "line": 2786,
+      "text": "O Mysterium procura o conhecimento valioso que se esconde nos mundos material e invisível.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Seta Adamantina": {
+      "line": 2788,
+      "text": "A Seta Adamantina defende os oratórios e as cabalas com sua magia de combate.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Espaço": {
+      "line": 2807,
+      "text": "o domínio da distância e do espaço — teletransporte e clarividência.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Espírito": {
+      "line": 2809,
+      "text": "a comunicação com espíritos e o controle sobre os mesmos.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Forças": {
+      "line": 2811,
+      "text": "o fogo, a gravidade, a tempestade — a energia em todas as suas formas materiais.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Matéria": {
+      "line": 2813,
+      "text": "a pedra, o metal, o plástico — todas as substâncias materiais inorgânicas.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Mente": {
+      "line": 2815,
+      "text": "o poder de ler e controlar os pensamentos e as emoções.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Morte": {
+      "line": 2817,
+      "text": "os fantasmas, a decomposição e o Mundo Subterrâneo.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Primórdio": {
+      "line": 2819,
+      "text": "a magia propriamente dita — Mana, ilusões e encantamento.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Sorte": {
+      "line": 2821,
+      "text": "a fortuna, o acaso, os juramentos e as maldições.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Tempo": {
+      "line": 2823,
+      "text": "a vidência do passado, a adivinhação do futuro e o controle da passagem do tempo.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-6109": {
+      "line": 6109,
+      "text": "Analisa o vínculo simpático entre lugares, pessoas e coisas.\n\nParada de dados · Raciocínio + Ocultismo + Espaço.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-6148": {
+      "line": 6148,
+      "text": "Cada sucesso elimina um dado de penalidade ao ataque à distância no turno seguinte.\n\nParada de dados · Inteligência + Ocultismo + Espaço.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-6174": {
+      "line": 6174,
+      "text": "Permite enxergar em todas as direções ao redor do mago.\n\nParada de dados · Raciocínio + Autocontrole + Espaço.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-7166": {
+      "line": 7166,
+      "text": "Permite entender e falar com espíritos.\n\nParada de dados · Presença + Socialização + Espírito.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-6194": {
+      "line": 6194,
+      "text": "Percebe o uso de magia espacial e a passagem de quem se valeu dela.\n\nParada de dados · Inteligência + Ocultismo + Espaço.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-6216": {
+      "line": 6216,
+      "text": "Analisa as propriedades espaciais de um local ou objeto.\n\nParada de dados · Inteligência + Investigação + Espaço.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-6251": {
+      "line": 6251,
+      "text": "Usa uma abertura espacial para ocultar e recuperar um objeto pequeno.\n\nParada de dados · Destreza + Investigação + Espaço contra  Autocontrole.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-7191": {
+      "line": 7191,
+      "text": "Ativa a percepção espiritual para reconhecer manifestações da Sombra.\n\nParada de dados · Raciocínio + Ocultismo + Espírito.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-7235": {
+      "line": 7235,
+      "text": "Permite perceber entidades e fenômenos espirituais que escapam aos sentidos comuns.\n\nParada de dados · Inteligéncia + Ocultismo + Espirito.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-7300": {
+      "line": 7300,
+      "text": "Permite tocar e interagir com um espírito em condição Crepuscular. Parada de dados · Destreza + Esportes + Espírito.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-7322": {
+      "line": 7322,
+      "text": "Protege o mago contra influências e ataques espirituais.\n\nParada de dados · Vigor + Ocultismo + Espírito.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-8238": {
+      "line": 8238,
+      "text": "Controla a intensidade da luz presente em uma área.\n\nParada de dados · Inteligência + Ocultismo ou Ciências + Forças.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-8331": {
+      "line": 8331,
+      "text": "Permite perceber correntes elétricas.\n\nParada de dados · Raciocínio + Ocultismo ou Ciéncias + Forgas.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-8354": {
+      "line": 8354,
+      "text": "Amplia a faixa de frequências que o mago consegue ouvir.\n\nParada de dados · Raciocínio + Ocultismo + Forças.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-8386": {
+      "line": 8386,
+      "text": "Permite captar transmissões de rádio. Raciocínio + Ciências ajuda a discernir as transmissões.\n\nParada de dados · Inteligência + Ciências + Forças.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-8412": {
+      "line": 8412,
+      "text": "Permite enxergar em condições de iluminação normalmente insuficientes.\n\nParada de dados · Raciocínio + Autocontrole + Forças.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-8455": {
+      "line": 8455,
+      "text": "Manipula a iluminação existente para escurecer um local.\n\nParada de dados · Inteligência + Ocultismo ou Ciências + Forças.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-9963": {
+      "line": 9963,
+      "text": "Examina a composição ou o estado de um objeto material.\n\nParada de dados · Raciocínio + Ofícios ou Ciências + Matéria.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-9987": {
+      "line": 9987,
+      "text": "Estende a percepção da matéria para revelar a disposição de objetos e estruturas próximas.\n\nParada de dados · Raciocínio + Ofícios + Matéria.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-10009": {
+      "line": 10009,
+      "text": "Ativa os Sentidos de Mago para detectar fenômenos por meio do Arcano da Matéria.\n\nParada de dados · Inteligência + Ocultismo ou Ciências + Matéria.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-10029": {
+      "line": 10029,
+      "text": "Permite examinar materiais e identificar propriedades úteis à invenção.\n\nParada de dados · Inteligência + Investigação ou Ciências + Matéria.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-10094": {
+      "line": 10094,
+      "text": "Manipula a matéria para tornar uma barreira transparente à visão.\n\nParada de dados · Inteligência + Ofícios ou Ocultismo + Matéria.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-10899": {
+      "line": 10899,
+      "text": "Revela a presença de mentes e fenômenos mentais.\n\nParada de dados · Raciocínio + Empatia + Mente.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-10930": {
+      "line": 10930,
+      "text": "Permite discernir características mentais por observação.\n\nParada de dados · Raciocínio + Empatia + Mente.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-11042": {
+      "line": 11042,
+      "text": "Usa Sentidos de Mago para perceber a magia por meio de fenômenos mentais.\n\nParada de dados · Raciocínio + Empatia + Mente.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-11073": {
+      "line": 11073,
+      "text": "Divide a atenção do mago para lidar simultaneamente com mais de uma tarefa mental.\n\nParada de dados · Raciocínio + Investigação + Mente.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-12285": {
+      "line": 12285,
+      "text": "Manipula sombras que já estão presentes.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-12316": {
+      "line": 12316,
+      "text": "Permite perceber fantasmas e manifestações ligadas aos mortos.\n\nParada de dados · Raciocínio + Ocultismo + Morte.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-12340": {
+      "line": 12340,
+      "text": "Emprega os Sentidos de Mago para discernir marcas na alma.\n\nParada de dados · Inteligência + Medicina + Morte.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-12366": {
+      "line": 12366,
+      "text": "Acelera o processo de deterioração da matéria.\n\nParada de dados · Presença + Ocultismo + Morte contra Perseverança + Gnose (mago) ou Resistência (fantasma).",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-12397": {
+      "line": 12397,
+      "text": "Investiga circunstâncias e vestígios relacionados a uma morte.\n\nParada de dados · Inteligência + Medicina + Morte.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-13571": {
+      "line": 13571,
+      "text": "Permite discernir propriedades mágicas de um Artefato.\n\nParada de dados · Inteligência + Ocultismo + Primórdio.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-13601": {
+      "line": 13601,
+      "text": "Discerne ilusões mágicas observando os sinais do Primórdio.\n\nParada de dados · Raciocínio + Ocultismo + Primórdio.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-13642": {
+      "line": 13642,
+      "text": "Permite trabalhar com inscrições e sinais carregados de significado mágico.\n\nParada de dados · Inteligência + Expressão + Primórdio.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-13683": {
+      "line": 13683,
+      "text": "Emprega os Sentidos de Mago para perceber fenômenos mágicos.\n\nParada de dados · Raciocínio + Ocultismo + Primérdio.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-13784": {
+      "line": 13784,
+      "text": "Resguarda o mago contra feitiços.\n\nParada de dados · Perseverança + Ocultismo + Primórdio.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-14777": {
+      "line": 14777,
+      "text": "Lê os sinais de fortuna e infortúnio nos acontecimentos.\n\nParada de dados · Raciocínio + Ocultismo + Sorte.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-14805": {
+      "line": 14805,
+      "text": "Influencia a sorte para favorecer o personagem.\n\nParada de dados · Raciocínio + Investigação + Sorte.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-14831": {
+      "line": 14831,
+      "text": "Ajuda o mago a achar uma passagem segura entre eventos perigosos e imprevisíveis.\n\nParada de dados · Raciocínio + Ocultismo + Sorte.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-14860": {
+      "line": 14860,
+      "text": "Revela influências sobrenaturais sobre o destino de um alvo.\n\nParada de dados · Inteligência + Inve: tigação + Sorte.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-14908": {
+      "line": 14908,
+      "text": "Permite identificar condições favoráveis por meio da leitura das probabilidades.\n\nParada de dados · Autocontrole + Armas de Fogo + Sorte.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-14931": {
+      "line": 14931,
+      "text": "Afeta a probabilidade de um acontecimento imediato.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-15979": {
+      "line": 15979,
+      "text": "Permite ao mago reconhecer o momento preciso de agir.\n\nParada de dados · Raciocínio + Investigação + Tempo.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-16012": {
+      "line": 16012,
+      "text": "Ativa os Sentidos de Mago por meio de fenômenos temporais.\n\nParada de dados · Raciocínio + Ocultismo + Tempo.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-16052": {
+      "line": 16052,
+      "text": "Ajuda o mago a prever o momento mais favorável para agir.\n\nParada de dados · Inteligência + Autocontrole + Tempo.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-16074": {
+      "line": 16074,
+      "text": "Revela distorções vinculadas ao fluxo temporal.\n\nParada de dados · Raciocínio + Investigação + Tempo.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-16107": {
+      "line": 16107,
+      "text": "Permite vislumbrar possibilidades do futuro.\n\nParada de dados · Inteligência + Ocultismo + Tempo.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-16135": {
+      "line": 16135,
+      "text": "Faz uma leitura temporal das consequências imediatas de uma escolha.\n\nParada de dados · Raciocínio + Investigação + Tempo.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-17077": {
+      "line": 17077,
+      "text": "Permite ao mago perceber condições do próprio organismo.\n\nParada de dados · Raciocínio + Esportes + Vida.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-17099": {
+      "line": 17099,
+      "text": "Altera o funcionamento vital do próprio mago.\n\nParada de dados · Inteligência + Medicina + Vida.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-17117": {
+      "line": 17117,
+      "text": "O mago cura a si mesmo, recuperando-se de lesões. Ação instantânea.\n\nParada de dados · Destreza + Medicina + Vida.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-17131": {
+      "line": 17131,
+      "text": "Trata doenças ou mal-estares por meio de ação prolongada.\n\nParada de dados · Vigor + Medicina + Vida.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-17159": {
+      "line": 17159,
+      "text": "Contraria a ação de venenos sobre um organismo.\n\nParada de dados · Inteligência + Medicina + Vida.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "classico-17315": {
+      "line": 17315,
+      "text": "Estende os Sentidos de Mago para detectar seres vivos no ambiente.\n\nParada de dados · Inteligéncia + Trato com Animais ou Sobrevivéncia + Vida.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Artefato": {
+      "line": 3394,
+      "text": "Um objeto ligado ao poder superno, em geral lendário. O custo básico é dois círculos mais o maior índice de Arcano imitado, mais um por poder adicional.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Biblioteca": {
+      "line": 3437,
+      "text": "Cada círculo representa um campo em que a coleção do personagem facilita pesquisas. Bibliotecas podem ser compartilhadas.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Destino": {
+      "line": 3488,
+      "text": "Gera uma reserva de dados predestinados igual a duas vezes a graduação. O mago também tem um anátema ligado ao seu destino.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Familiar": {
+      "line": 3513,
+      "text": "Vínculo mágico com um espírito prestativo. Três círculos compram um familiar Crepuscular. Quatro compram um familiar encarnado.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Objeto Aprimorado": {
+      "line": 3595,
+      "text": "Objeto cujas propriedades físicas foram ampliadas por magia, como Durabilidade, Estrutura, Tamanho ou bônus de equipamento.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Objeto Imbuído": {
+      "line": 3620,
+      "text": "Objeto dotado de um ou mais poderes persistentes ou condicionais. O custo básico é um círculo mais o Arcano associado, com aumentos por poderes adicionais.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Ocultação": {
+      "line": 3652,
+      "text": "O mago é mais difícil de rastrear por meios mundanos e sobrenaturais.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Oratório": {
+      "line": 3672,
+      "text": "Abrigo do mago ou da cabala. Tamanho e Segurança são aspectos separados que podem ser compartilhados.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Sacrário": {
+      "line": 3744,
+      "text": "Local de onde aflui Mana. Produz, por dia, pontos de Mana em quantidade igual à graduação do Sacrário.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Servidor Sonâmbulo": {
+      "line": 3766,
+      "text": "Um Sonâmbulo iniciado nos segredos do Desperto, com os benefícios de um Servidor de graduação correspondente.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Servo": {
+      "line": 3778,
+      "text": "O mago guarda a pedra da alma de outro Desperto e, pelas regras do costume, pode exigir-lhe até três favores.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Sonho": {
+      "line": 3800,
+      "text": "O mago obtém intuições em sonhos, por meio de imagens simbólicas que exigem interpretação.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Status no Consilium": {
+      "line": 3828,
+      "text": "Reconhecimento institucional do mago no Consilium local.",
+      "book": "Mago: O Despertar · 1ª edição"
+    },
+    "Status na Ordem": {
+      "line": 3833,
+      "text": "Posição do personagem em sua Ordem. É usado para acessar recursos e prerrogativas da organização.",
+      "book": "Mago: O Despertar · 1ª edição"
+    }
+  }
+}

@@ -1,3 +1,9 @@
+import { osiris } from '../data/hunted1';
+import { osirisReference } from '../data/osirisReferences';
+import { camarillaClans, camarillaArchetypes, camarillaFlaws, camarillaQualities } from '../data/camarilla';
+import { camarillaReference } from '../data/camarillaReferences';
+import { historicalReference } from '../data/historicalReferences';
+import { guideArchetypes, historicTraits } from '../data/historicalVampire';
 import { PdfFormatSelect } from './PdfFormatSelect';
 import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicSpecialtyField } from './ClassicSpecialtyField';
@@ -16,9 +22,9 @@ import { useI18n } from '../lib/i18n';
 import { V20Play } from './V20Play';
 import { archetypes as v20Archetypes, firstRituals, flaws, primaryPaths, qualities, traitNotes, weaknesses as v20Weaknesses } from '../data/v20';
 import {
-  attributeBase, attributeLimit, attributes, bonusBalance, bonusGroups,
+  camarillaDisciplineAllowed, vampireClanWeakness, vampireBackgroundAllowed, vampireDisciplineBase, attributeBase, attributeLimit, attributes, bonusBalance, bonusGroups,
   clanDisciplines, creationGeneration, creationIssueDetails, backgroundBudgetFor, disciplineBudgetFor, disciplineLimitFor, evaluateXp, flawCredit, generationRules, hasQuality, vampireHealthTrack, vampireInitialFaith, vampireMovementEffect, magicArts, newV20Character,
-  parseV20Character, ratingTotal, moralPathOptions, selectMoralPath, V20Character, virtueBase, virtueLimit, virtueNames, vampireRules, vampireEditionLabel, vampireSaveEdition,
+  parseV20Character, ratingTotal, moralPathOptions, selectMoralPath, V20Character, virtueBase, virtueLimit, virtueNames, vampireRules, vampireEditionLabel, vampireSaveEdition, vampireBudgets, vampireVirtueBudget, ghoulTraitAllowed, ghoulPathAllowed, initialAbilityPrice, vampireBonusPrice, guideSalubri, hasFlaw,
 } from '../lib/v20';
 
 const identityFields = [['player', 'Jogador'], ['chronicle', 'Crônica'], ['sire', 'Senhor'], ['sect', 'Seita'], ['haven', 'Refúgio']] as const;
@@ -31,9 +37,9 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   const firstEdition = edition === 'v1';
   const secondEdition = edition === 'v1' || edition === 'v2';
   const ebony = edition === 'ebony';
-  const revised = edition === 'v3' || ebony;
-  const { abilities, backgrounds, bonusCosts, clans, coreClans, disciplines, xpCosts } = vampireRules(edition);
-  const archetypes = firstEdition ? v1Archetypes : secondEdition ? v2Archetypes : revised ? v3Archetypes : v20Archetypes;
+  const ghoul = edition === 'ghoul';
+  const victorian = edition === 'victorian';
+  const revised = edition === 'v3' || ebony || victorian || ghoul;
   const [character, setCharacter] = useState<V20Character>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
@@ -44,10 +50,22 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     } catch { /* Start with a fresh character if the draft is unavailable. */ }
     return newV20Character(edition);
   });
+  const { abilities, backgrounds, bonusCosts, clans, coreClans, disciplines, xpCosts } = vampireRules(edition);
+  const archetypes = secondEdition ? [...new Set([...(firstEdition ? v1Archetypes : v2Archetypes), ...guideArchetypes])] : victorian ? [...new Set([...v3Archetypes, 'Artista', 'Explorador', 'Fatalista', 'Futurista', 'Forasteiro', 'Buscador'])] : edition === 'v3' ? [...v3Archetypes, ...camarillaArchetypes] : revised ? v3Archetypes : v20Archetypes;
   const step = character.lastStep;
   const [reference, setReference] = useState<ReferenceEntry | null>(null);
-  const referenceFor = (name: string) => edition === 'v3' || edition === 'ebony' ? revisedEbonyReference(edition, name)
-      : firstEdition ? v1Reference(name, locale) : secondEdition ? v2Reference(name, locale) : v20Reference(name);
+  const referenceFor = (name: string) => {
+    if (secondEdition) {
+      const osirisEntry = osirisReference(name);
+      if (osirisEntry) return osirisEntry;
+      const core = firstEdition ? v1Reference(name, locale) : v2Reference(name, locale);
+      return core.source?.startsWith('Vampir') ? core : historicalReference('guide', name) ?? core;
+    }
+    const supplement = edition === 'v3' ? camarillaReference(name)
+      : ghoul ? historicalReference('ghoul', name) ?? historicalReference('guide', name)
+      : victorian ? historicalReference('victorian', name) : undefined;
+    return supplement ?? (revised ? revisedEbonyReference(ebony ? 'ebony' : 'v3', name) : v20Reference(name));
+  };
   const consult = (name: string) => {
     const entry = referenceFor(name);
     return entry ? () => setReference(entry) : undefined;
@@ -67,7 +85,18 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   const [bonusCategory, setBonusCategory] = useState<keyof typeof bonusCosts>('Atributos');
 
   function update(patch: Partial<V20Character>) {
-    const next = { ...character, ...patch };
+    let next = { ...character, ...patch };
+    if (ghoul && patch.clan !== undefined && patch.clan !== character.clan) {
+      const allowedBackgrounds = (ratings: Record<string, number>) => Object.fromEntries(
+        Object.entries(ratings).filter(([name]) => ghoulTraitAllowed(next, 'Antecedentes', name)),
+      );
+      next = {
+        ...next, masterClan: '', masterDiscipline: '', magic: {},
+        backgrounds: allowedBackgrounds(next.backgrounds),
+        bonus: { ...next.bonus, Antecedentes: allowedBackgrounds(next.bonus.Antecedentes ?? {}), Disciplinas: {} },
+      };
+      if (!ghoulPathAllowed(next)) next = { ...next, ...selectMoralPath(next, '') };
+    }
     setCharacter(next);
     try {
       localStorage.setItem(storageKey, JSON.stringify(next));
@@ -75,14 +104,16 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     } catch { setStorageError(true); }
   }
 
-  const blockedBackground = (name: string) => revised && character.clan === 'Caitiff' && name === 'Status';
+  const blockedBackground = (name: string) => !vampireBackgroundAllowed(character, name) || !ghoulTraitAllowed(character, 'Antecedentes', name) || (revised && character.clan === 'Caitiff' && name === 'Status') ||
+    (victorian && name === 'Geração' && (hasFlaw(character, '13ª Geração') || hasFlaw(character, 'Precursor da Gehenna')));
 
   function distribution(
     key: 'attributes' | 'abilities' | 'disciplines' | 'backgrounds' | 'virtues',
     names: readonly string[], budget: number, max: number, base = (name: string) => 0,
   ) {
     const ratings = character[key];
-    const remaining = budget - names.reduce((total, name) => total + (ratings[name] ?? 0), 0);
+    const price = (name: string) => key === 'abilities' ? initialAbilityPrice(character, name) : 1;
+    const remaining = budget - names.reduce((total, name) => total + (ratings[name] ?? 0) * price(name), 0);
     return <>
       <p className="classic-budget" role="status"><strong>{budget - remaining} de {budget} gastos</strong><span>{remaining} disponíveis</span></p>
       {names.map(name => {
@@ -91,8 +122,8 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         const change = (delta: number) => update({ [key]: { ...ratings, [name]: dots + delta } });
         const limit = key === 'attributes' ? attributeLimit(character, name, max) : max;
         return <ClassicRating key={name} name={name} value={value} maximum={limit} help={consult(name)}
-          add={!(key === 'backgrounds' && blockedBackground(name)) && remaining > 0 && value < limit ? () => change(1) : undefined}
-          remove={dots > 0 ? () => change(-1) : undefined} />;
+          add={!(key === 'backgrounds' && blockedBackground(name)) && remaining >= price(name) && value < limit ? () => change(1) : undefined}
+          remove={dots > 0 && !(key === 'backgrounds' && name === 'Geração' && guideSalubri(character)) ? () => change(-1) : undefined} />;
       })}
     </>;
   }
@@ -102,7 +133,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     const groups: Record<string, readonly string[]> = isAttributes ? attributes : abilities;
     const order = isAttributes ? character.attributeOrder : character.abilityOrder;
     const orderKey = isAttributes ? 'attributeOrder' : 'abilityOrder';
-    const budgets = isAttributes ? [7, 5, 3] : [13, 9, 5];
+    const budgets = vampireBudgets(edition)[kind];
     return <>
       {(secondEdition || revised) && help(isAttributes ? "Atributos" : "Habilidades")}
       <p data-issue-target="priorities" className="text-gray-300">Escolha a prioridade dos três grupos antes de distribuir os pontos.</p>
@@ -156,8 +187,22 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
     });
   }
   const group = bonusGroups(character).find(item => item.category === bonusCategory)!;
+  const originClan = character.clan === osiris ? character.osirisOrigin : character.clan;
   const initialDisciplines = clanDisciplines(character).filter(Boolean);
-  const catalog = ebony ? traitType === 'qualities'
+  const kind = traitType === 'qualities' ? 'quality' : 'flaw';
+  const coreTraits = traitType === 'qualities' ? v3Qualities : v3Flaws;
+  const sectTraits = traitType === 'qualities' ? camarillaQualities : camarillaFlaws;
+  const catalog = edition === 'v3' ? [...coreTraits.filter(([name]) => !sectTraits.some(([option]) => option === name)), ...sectTraits] : secondEdition ? historicTraits('guide', kind) : ghoul ? [
+    ...historicTraits('ghoul', kind),
+    ...historicTraits('guide', kind).filter(([name]) => [
+      'Selvageria', 'Natureza Dupla', 'Compulsão', 'Cabeça Quente', 'Talento Matemático', 'Memória Eidética', 'Temerário',
+      'Aptidão para Informática', 'Digno de Pena', 'Lingüista Nato', 'Amor Verdadeiro', 'Médium', 'Inimigo', 'Educação Deturpada',
+      'Articulações Ultraflexíveis', 'Digestão Eficiente', 'Corpo Grande', 'Alérgico', 'Estatura Baixa', 'Desfigurado', 'Criança', 'Monstruoso',
+    ].includes(name)),
+  ] : victorian ? [
+    ...historicTraits('victorian', kind),
+    ...(traitType === 'qualities' ? v3Qualities : v3Flaws).filter(([name]) => !historicTraits('victorian', kind).some(([local]) => local === name)),
+  ] : ebony ? traitType === 'qualities'
     ? [...ebonyQualities, ...v3Qualities.filter(([name]) => name !== 'Fé Verdadeira')]
     : [...ebonyFlaws, ...v3Flaws.filter(([name]) => name !== 'Décima Quarta Geração').map(trait =>
       trait[0] === 'Sangue Fraco' && creationGeneration(character) === 14 ? [trait[0], 2] as const : trait)]
@@ -170,7 +215,8 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   const specialtyTraits = bonusGroups(character)
     .filter(item => item.category === 'Atributos' || item.category === 'Habilidades')
     .flatMap(item => item.names.filter(name => displayedRating(item, name) >= 4));
-  const selectedDisciplines = disciplines.filter(name => (evolution?.ratings.Disciplinas[name] ?? ((character.disciplines[name] ?? 0) + (character.bonus.Disciplinas?.[name] ?? 0))) > 0);
+  const disciplineRatings = bonusGroups(character).find(item => item.category === 'Disciplinas')!;
+  const selectedDisciplines = disciplines.filter(name => displayedRating(disciplineRatings, name) > 0);
   const { generation, bloodCapacity } = generationRules(character);
   const movementEffect = vampireMovementEffect(character, displayedRating(bonusGroups(character)[0], 'Destreza'));
 
@@ -184,7 +230,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   }
 
   return <main className="classic-creator" data-classic-game="vampire">
-    <ClassicHeader game="vampire" title={ebony ? 'Vampiros do Reino de Ébano' : `Vampiro: A Máscara — ${label}`} step={step} steps={steps} navigationLabel={`Etapas ${label}`}
+    <ClassicHeader game="vampire" title={ebony ? 'Vampiros do Reino de Ébano' : ghoul ? 'Carniçais: Vício Fatal — 3ª edição' : `Vampiro: A Máscara — ${label}`} step={step} steps={steps} navigationLabel={`Etapas ${label}`}
       statuses={stepStatuses} complete={character.complete} onBack={onBack} selectStep={next => update({lastStep: next})} />
     {storageError && <p role="alert">O navegador não salvou este rascunho. Exporte a ficha para preservar os dados.</p>}
     <section className="classic-panel space-y-4">
@@ -196,14 +242,36 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
           {([['nature', 'Natureza'], ['demeanor', 'Comportamento']] as const).map(([key, label]) =>
             <ClassicChoice key={key} label={label} fieldReference={label} value={character[key]} options={firstEdition ? [{ value: '', label: 'Sem arquétipo' }, ...archetypes] : archetypes}
               onChange={value => update({ [key]: value })} help={help} custom />)}
-          <ClassicChoice label={ebony ? "Legado" : "Clã"} fieldReference={ebony ? "Legado" : undefined} value={character.clan} options={[
+          <ClassicChoice label={ghoul ? "Tipo de carniçal ou família" : ebony ? "Legado" : "Clã"} fieldReference={ebony ? "Legado" : undefined} value={character.clan} options={[
             { value: '', label: ebony ? 'Escolha o legado' : 'Escolha o clã' },
-            ...Object.keys(clans).map(name => ({ value: name, label: name, group: coreClans.includes(name) ? (ebony ? 'Legados principais' : 'Clãs principais') : (ebony ? 'Opções do apêndice' : 'Linhagens e variantes') })),
+            ...Object.keys(clans).map(name => ({ value: name, label: name, group: ghoul ? (['Servo', 'Independente'].includes(name) ? 'Carniçais' : 'Famílias revenantes') : edition === 'v3' && Object.hasOwn(camarillaClans, name) ? 'Guia da Camarilla' : coreClans.includes(name) ? (ebony ? 'Legados principais' : 'Clãs principais') : (ebony ? 'Opções do apêndice' : 'Linhagens e variantes') })),
           ]} onChange={clan => {
             if (clan === character.clan) return;
-            update({ clan, disciplines: {}, customLineage: { name: "", disciplines: [] }, weakness: '', attributes: { ...character.attributes, 'Aparência': ['Nosferatu', 'Samedi'].includes(clan) ? 0 : character.attributes['Aparência'] ?? 0 } });
+            update({ clan, disciplines: {}, osirisOrigin:'',
+              ...(guideSalubri({ ...character, clan }) ? { backgrounds: { Geração: 5 }, bonus: { ...character.bonus, Antecedentes: { ...character.bonus.Antecedentes, Geração: 0 } } } : {}),
+              customLineage: { name: "", disciplines: [] }, weakness: '', attributes: { ...character.attributes, 'Aparência': ['Nosferatu', 'Samedi', 'Gárgulas'].includes(clan) ? 0 : character.attributes['Aparência'] ?? 0 } });
           }} help={help} />
-          <div data-issue-target="weakness">{secondEdition && character.clan === 'Malkaviano'
+          {secondEdition && character.clan === osiris && <ClassicChoice label="Clã de origem" value={character.osirisOrigin}
+            options={Object.keys(clans).filter(name => name !== osiris)} help={help}
+            onChange={osirisOrigin => update({ osirisOrigin, disciplines:{}, weakness:'',
+              attributes:{...character.attributes, Aparência:['Nosferatu','Samedi'].includes(osirisOrigin) ? 0 : character.attributes.Aparência ?? 0} })} />}
+          {ghoul && <>
+            {character.clan === 'Servo' && <ClassicChoice label="Clã do Dominador" value={character.masterClan}
+              options={Object.keys(vampireRules('v3').clans).filter(name => name !== 'Caitiff')}
+              onChange={masterClan => update({ masterClan, masterDiscipline: '', disciplines: {}, magic: {}, bonus: { ...character.bonus, Disciplinas: {} } })} help={help} />}
+            {character.clan === 'Servo' && character.masterClan && <ClassicChoice label="Outra Disciplina conhecida pelo Dominador" value={character.masterDiscipline}
+              options={[{ value: '', label: 'Nenhuma' }, ...disciplines.filter(name => !['Potência', 'Metamorfose', 'Taumaturgia'].includes(name))]}
+              onChange={masterDiscipline => update({ masterDiscipline, disciplines: {} })} help={help} />}
+            <label>Geração da fonte de vitae<select className={field} value={character.masterGeneration}
+              onChange={event => update({ masterGeneration: Number(event.target.value) })}>
+              {[13, 12, 11, 10, 9, 8, 7, 6, 5, 4].map(value => <option key={value} value={value}>{value}ª geração</option>)}
+            </select></label>
+            <label><input type="checkbox" checked={character.ghoulAlternateScale} onChange={event => update({ ghoulAlternateScale: event.target.checked })} />
+              {' '}Usar escala opcional de Disciplinas de Vício Fatal</label>
+          </>}
+          {(ghoul || victorian) && <ClassicChoice label="Seita" value={character.sect} options={['Camarilla', 'Sabá', 'Independente']}
+            onChange={sect => update({ ...selectMoralPath(character, ''), sect, disciplines: {}, ...(ghoul ? { virtues: {} } : {}) })} help={help} />}
+          <div data-issue-target="weakness">{(secondEdition && originClan === 'Malkaviano' || ghoul && character.clan === 'Obertus')
             ? <ClassicChoice label="Perturbação permanente" fieldReference="Perturbações" value={character.weakness}
               options={v2Derangements} onChange={weakness => update({ weakness })} help={help} custom />
             : character.clan && <label>{({ Ventrue: 'Restrição alimentar', Malkaviano: 'Perturbação permanente', Ravnos: 'Vício', Tzimisce: 'Terra natal' } as Record<string, string>)[character.clan] ?? 'Notas da fraqueza do clã'}
@@ -213,13 +281,13 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Dados da ficha</summary>
           <div className="grid gap-2 sm:grid-cols-2">
-            {identityFields.map(([key, label]) => <label key={key}>{label}
+            {identityFields.filter(([key]) => key !== 'sect' || !(ghoul || victorian)).map(([key, label]) => <label key={key}>{ghoul && key === 'sire' ? 'Dominador' : label}
               <input className={field} value={character[key]} onChange={event => update({ [key]: event.target.value })} />
             </label>)}
           </div>
         </details>
         {edition === 'v20' && v20Weaknesses[character.clan] && <p>{v20Weaknesses[character.clan]}</p>}
-        {!secondEdition && !ebony && <details className="space-y-2">
+        {!secondEdition && !ebony && (!ghoul || ghoulPathAllowed(character)) && <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Opções de crônica</summary>
           <span data-issue-target="morality" />
           <ClassicChoice label="Moralidade" fieldReference="Trilha da Sabedoria" placeholder="Humanidade"
@@ -246,6 +314,8 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
       </>}
       {!character.complete && step === 1 && priorities('attributes')}
       {!character.complete && step === 2 && <>
+        {(secondEdition || edition === 'v3') && <label><input type="checkbox" checked={character.guideDiscount} onChange={event => update({ guideDiscount: event.target.checked })} />
+          {' '}Usar o custo reduzido de Habilidades Secundárias</label>}
         <p className="text-sm text-gray-300">Distribuição inicial até 3 por Habilidade. Use Pontos de bônus para comprar o 4º e o 5º pontos.</p>
         {priorities('abilities')}
       </>}
@@ -253,22 +323,26 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         <h3 className="font-semibold" data-issue-target="disciplines">Disciplinas {(secondEdition || revised) && help("Disciplinas")}</h3>
         <p className="text-sm text-gray-300">{secondEdition ? "Cada graduação concede o efeito correspondente da Disciplina. O primeiro ponto em Taumaturgia também concede um ritual de nível 1." : "Cada graduação até 5 concede o efeito correspondente da Disciplina. Taumaturgia e Necromancia têm trilhas próprias."}</p>
         {character.clan ? <>
+          {ghoul && <p>Potência 1 gratuita. Escolha um ponto em outra Disciplina. {help('Criação')}</p>}
+          {character.clan === 'Gárgulas' && <p>Voo 1 gratuito, além dos três pontos iniciais. {help('Voo')}</p>}
           {character.clan === 'Caitiff' && <p>Use as Disciplinas aprovadas pelo Narrador.</p>}
-          {distribution('disciplines', initialDisciplines, disciplineBudgetFor(character), disciplineLimitFor(character))}
+          {distribution('disciplines', initialDisciplines, disciplineBudgetFor(character), disciplineLimitFor(character), name => vampireDisciplineBase(character, name))}
         </> : <p>{ebony ? 'Escolha o legado na etapa Conceito.' : 'Escolha o clã na etapa Conceito.'}</p>}
         <h3 className="font-semibold" data-issue-target="backgrounds">Antecedentes {(secondEdition || revised) && help("Antecedentes")}</h3>
-        {distribution('backgrounds', backgrounds, backgroundBudgetFor(character), 5)}
+        {character.clan === 'Gárgulas' && <p>Gárgulas não podem comprar Mentor.</p>}
+        {guideSalubri(character) && <p>A linhagem Salubri investe os cinco pontos iniciais em Geração (8ª geração).</p>}
+        {distribution('backgrounds', backgrounds.filter(name => !blockedBackground(name) || (character.backgrounds[name] ?? 0) > 0), backgroundBudgetFor(character), 5)}
         <h3 className="font-semibold" data-issue-target="virtues">Virtudes {(secondEdition || revised) && help("Virtudes")}</h3>
         {ebony
           ? <><p>Coragem inicial 3. Orun limita a quantidade de dados usados em testes de Disciplina.</p>
             {distribution('virtues', ['Orun', 'Aye'], 10, 9)}</>
-          : distribution('virtues', virtueNames(character), 7, 5, virtueBase)}
+          : distribution('virtues', virtueNames(character), vampireVirtueBudget(character), 5, virtueBase)}
       </>}
       {!character.complete && step === 4 && <>
         {help("Pontos de bônus")}
-        <p className="classic-budget" role="status">Saldo de bônus <strong>{balance}</strong>{!secondEdition && ` · Defeitos renderam ${Math.min(7, flawCredit(character))} / 7`}</p>
-        {!secondEdition && <details>
-          <summary className="cursor-pointer font-semibold">Qualidades e Defeitos</summary>
+        <p className="classic-budget" role="status">Saldo de bônus <strong>{balance}</strong> · Defeitos renderam {Math.min(7, flawCredit(character))} / 7</p>
+        <details>
+          <summary className="cursor-pointer font-semibold">Qualidades e Defeitos{secondEdition && ' · Guia dos Jogadores'}</summary>
           {!revised && currentTrait && traitNotes[currentTrait[0]] && <p className="my-2 text-sm text-gray-300">{traitNotes[currentTrait[0]]}</p>}
           <form className="flex flex-wrap items-end gap-3" onSubmit={event => {
             event.preventDefault();
@@ -279,9 +353,12 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             setTraitName(''); setCatalogTrait(''); setTraitCost(1);
           }}>
             <label>Tipo<select aria-label="Tipo" className={field} value={traitType} onChange={event => { setTraitType(event.target.value as typeof traitType); setCatalogTrait(''); setTraitName(''); setTraitCost(1); }}><option value="qualities">Qualidade</option><option value="flaws">Defeito</option></select></label>
-            <ClassicChoice label={ebony ? "Catálogo de Ébano" : revised ? "Catálogo da 3ª edição" : "Catálogo V20"} value={catalogTrait} options={[
+            <ClassicChoice label={secondEdition ? "Guia dos Jogadores" : ghoul ? "Catálogo de Vício Fatal" : ebony ? "Catálogo de Ébano" : revised ? "Catálogo da 3ª edição" : "Catálogo V20"} value={catalogTrait} options={[
               { value: '', label: 'Entrada personalizada' },
-              ...catalog.map(([name, ...costs]) => ({ value: name, label: `${name} · ${costs.join('/')}` })),
+              ...catalog.map(([name, ...costs]) => ({
+                value: name, label: `${name} · ${costs.join('/')}`,
+                group: edition === 'v3' ? (sectTraits.some(([trait]) => trait === name) ? 'Guia da Camarilla' : 'Livro básico') : undefined,
+              })),
             ]} onChange={value => {
               const selected = catalog.find(([name]) => name === value);
               setCatalogTrait(value);
@@ -296,38 +373,38 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             <div key={`${key}-${trait.name}`} className="mt-2 flex items-center justify-between">
               <span>{trait.name} ({key === 'qualities' ? '−' : '+'}{trait.cost} bônus)</span>
               <button type="button" className={button} disabled={key === 'qualities' && trait.name === 'Corpo Grande' && character.play.damage.length >= vampireHealthTrack(character).length}
-                onClick={() => update({ [key]: character[key].filter((_, i) => i !== index) })}>Remover {trait.name}</button>
+                onClick={() => update({ [key]: character[key].filter((_, i) => i !== index), ...(trait.name === 'Disciplina Adicional' && key === 'qualities' ? { extraDiscipline: '' } : {}) })}>Remover {trait.name}</button>
             </div>))}
-        </details>}
+        </details>
         {hasQuality(character, 'Disciplina Adicional') && <ClassicChoice label="Disciplina Adicional"
           value={character.extraDiscipline} options={[{ value: '', label: 'Escolha' },
-            ...disciplines.filter(name => !clanDisciplines({ ...character, extraDiscipline: '' }).includes(name))]}
+            ...disciplines.filter(name => camarillaDisciplineAllowed(character, name) && !clanDisciplines({ ...character, extraDiscipline: '' }).includes(name))]}
           onChange={extraDiscipline => update({ extraDiscipline })} help={help} />}
         <label className="block">Comprar pontos<select aria-label="Comprar pontos" className={field} value={bonusCategory} onChange={event => setBonusCategory(event.target.value as typeof bonusCategory)}>
           {Object.entries(bonusCosts).filter(([category]) => !ebony || category !== 'Humanidade').map(([category, cost]) => <option key={category} value={category}>{category === 'Humanidade' && character.morality ? character.morality : category} · {cost} por ponto</option>)}
         </select></label>
-        <p className="classic-budget"><strong>Custo por ponto</strong><span>{bonusCosts[bonusCategory]} bônus</span></p>
+        <p className="classic-budget"><strong>Custo por ponto</strong><span>{bonusCosts[bonusCategory]} bônus{character.guideDiscount && bonusCategory === 'Habilidades' ? ' · Secundárias: 1 bônus' : ''}</span></p>
         {bonusCategory === 'Disciplinas' && <p>Compras de fora do clã estão sujeitas à aprovação do Narrador.</p>}
-        {group.names.filter(name => !ebony || !['Orun', 'Aye'].includes(name)).map(name => {
+        {group.names.filter(name => (!ebony || !['Orun', 'Aye'].includes(name)) && (bonusCategory !== 'Disciplinas' || ((name !== 'Bardo' || !secondEdition || character.clan === osiris) && camarillaDisciplineAllowed(character, name)) || (character.bonus.Disciplinas?.[name] ?? 0) > 0)).map(name => {
           const extra = character.bonus[bonusCategory]?.[name] ?? 0;
           const total = ratingTotal(character, group, name);
-          const cost = bonusCosts[bonusCategory];
+          const cost = vampireBonusPrice(character, bonusCategory, name);
           const change = (delta: number) => update({ bonus: { ...character.bonus, [bonusCategory]: { ...character.bonus[bonusCategory], [name]: extra + delta } } });
           const limit = bonusCategory === 'Atributos' ? attributeLimit(character, name)
             : bonusCategory === 'Disciplinas' ? disciplineLimitFor(character) : bonusCategory === 'Virtudes' ? virtueLimit(name, character) : group.max;
-          return <ClassicRating key={name} name={name === 'Humanidade' && character.morality ? character.morality : name} value={total} maximum={limit} help={consult(name === "Humanidade" && character.morality ? character.morality : name)} add={!(bonusCategory === 'Antecedentes' && blockedBackground(name)) && total < limit && balance >= cost ? () => change(1) : undefined} remove={extra > 0 ? () => change(-1) : undefined} />;
+          return <ClassicRating key={name} name={name === 'Humanidade' && character.morality ? character.morality : name} value={total} maximum={limit} help={consult(name === "Humanidade" && character.morality ? character.morality : name)} add={!(bonusCategory === 'Antecedentes' && blockedBackground(name)) && (bonusCategory !== 'Disciplinas' || camarillaDisciplineAllowed(character, name)) && ghoulTraitAllowed(character, bonusCategory, name) && total < limit && balance >= cost ? () => change(1) : undefined} remove={extra > 0 ? () => change(-1) : undefined} />;
         })}
       </>}
       {(character.complete || step === 5) && <>
         {(secondEdition || revised) && help("Valores iniciais")}
         <SheetIdentity fields={[
-          ['Conceito', character.concept], [ebony ? 'Legado' : 'Clã', character.customLineage.name.trim() || character.clan, character.clan && help(character.clan)],
+          ['Conceito', character.concept], ['Clã de origem', character.osirisOrigin, character.osirisOrigin && help(character.osirisOrigin)], [ghoul ? 'Tipo ou família' : ebony ? 'Legado' : 'Clã', character.customLineage.name.trim() || character.clan, character.clan && help(character.clan)],
           ['Fé Verdadeira', vampireInitialFaith(character) || '', help('Fé Verdadeira')],
-          ['Geração', `${generation}ª`, <>{help('Geração')}{help('Geração · Tabela')}</>],
+          [ghoul ? 'Geração da fonte de vitae' : 'Geração', `${generation}ª`, <>{help('Geração')}{help('Geração · Tabela')}</>],
           ['Natureza', character.nature, help(character.nature || 'Natureza')],
           ['Comportamento', character.demeanor, help(character.demeanor || 'Comportamento')],
           ['Moralidade', character.morality || (ebony ? 'Orun e Aye' : 'Humanidade'), character.morality && help(character.morality)],
-          ...identityFields.map(([key, label]) => [label, character[key]] as const), ['Fraqueza', character.weakness],
+          ...identityFields.map(([key, label]) => [ghoul && key === 'sire' ? 'Dominador' : label, character[key]] as const), ['Fraqueza', vampireClanWeakness(character)],
         ]} />
         {character.complete && <p className="flex items-center gap-2">Sangue inicial {character.blood} / {bloodCapacity}<ClassicMarkers value={character.blood} maximum={bloodCapacity} marker="blood" />{help("Pontos de Sangue")}</p>}
         {(['Atributos', 'Habilidades'] as const).map(category => {
@@ -348,7 +425,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             <h3 className="font-semibold">{item.category === "Humanidade" && character.morality ? character.morality : item.category}</h3>
             <ul>{item.names.filter(name => displayedRating(item, name) > 0).map(name => <li className="flex items-center gap-2" key={name}>{name === 'Humanidade' && character.morality ? character.morality : name} · {displayedRating(item, name)}<ClassicMarkers value={displayedRating(item, name)} maximum={item.max} />{help(name === 'Humanidade' && character.morality ? character.morality : name)}</li>)}</ul>
           </section>)}
-          {!secondEdition && <section><h3 className="font-semibold">Qualidades e Defeitos</h3><ul>
+          {(!secondEdition || character.qualities.length > 0 || character.flaws.length > 0) && <section><h3 className="font-semibold">Qualidades e Defeitos</h3><ul>
             {character.qualities.map(trait => <li key={trait.name}>{trait.name} · qualidade ({trait.cost}) {help(trait.name)}</li>)}
             {character.flaws.map(trait => <li key={trait.name}>{trait.name} · defeito ({trait.cost}) {help(trait.name)}</li>)}
           </ul></section>}
@@ -361,7 +438,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             onChange={value => update({ specialties: { ...character.specialties, [name]: value } })} />)}
         </fieldset>}
         <span data-issue-target="magic" />
-        {selectedDisciplines.filter(name => magicArts.includes(name)).map(name => {
+        {selectedDisciplines.filter(name => magicArts.includes(name) && (!secondEdition || name === 'Taumaturgia')).map(name => {
           const magic = character.magic[name] ?? { path: '', ritual: '' };
           const forms = magic.path.split('|').filter(Boolean);
           const dots = (character.disciplines[name] ?? 0) + (character.bonus.Disciplinas?.[name] ?? 0);
@@ -395,7 +472,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {!character.complete && issues.length > 0 && <ul className="classic-issues space-y-1 text-amber-200">{issues.map(issue => <li key={issue.message}><button type="button" onClick={() => goToIssue(issue)}>{issue.message} →</button></li>)}</ul>}
         {character.complete
           ? <button type="button" className={button} disabled={character.xp.length > 0 || character.learnedRituals.length > 0} onClick={() => update({ complete: false, lastStep: 5 })}>Editar criação</button>
-          : <button type="button" className={`${button} classic-primary`} disabled={issues.length > 0} onClick={() => update({ complete: true, blood: character.blood || Math.floor(Math.random() * 10) + 1 })}>Finalizar ficha</button>}
+          : <button type="button" className={`${button} classic-primary`} disabled={issues.length > 0} onClick={() => update({ complete: true, blood: character.blood || Math.floor(Math.random() * (ghoul && character.clan === 'Independente' ? 5 : 10)) + 1 })}>Finalizar ficha</button>}
       </>}
     </section>
     <footer className="classic-footer">

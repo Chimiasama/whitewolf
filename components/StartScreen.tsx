@@ -1,3 +1,4 @@
+import { darkMageTitle } from '../lib/darkMage';
 import { InfoModal } from './InfoModal';
 import { isExpansionEdition, expansionEditions, expansionTitles, type ExpansionEdition } from '../lib/expansionEditions';
 import { isWraithEdition, wraithEditions, wraithTitles, type WraithEdition } from '../lib/wraithEditions';
@@ -11,12 +12,14 @@ import {RandomCharacterOptions} from '../lib/randomizer';
 import {fnGetClanDetails,fnGetTribeDetails,fnGetAuspiceDetails} from '../constants';
 import {useI18n} from '../lib/i18n';
 import { Clan, Tribe, Auspice, GameType } from "../types";
-type ClassicEdition = ExpansionEdition | WraithEdition | OtherEdition | GarouEdition | 'orient' | 'ebony' | 'v3' | 'v1' | 'v2' | 'v20' | 'm20' | 'sf20';
+type HistoricalEdition = 'ghoul' | 'victorian' | 'darkMage';
+type ClassicEdition = HistoricalEdition | ExpansionEdition | WraithEdition | OtherEdition | GarouEdition | 'orient' | 'ebony' | 'v3' | 'v1' | 'v2' | 'v20' | 'm20' | 'sf20';
 type GameChoice = { name: string; subtitle?: string } & ({ game: GameType } | { classic: ClassicEdition });
 
 const savedEditionTitles: Record<OtherEdition | ExpansionEdition | WraithEdition, string> = {
   darkness1: 'Crônicas das Trevas 1ed', requiem1: 'Réquiem 1ed', requiem2: 'Réquiem 2ed',
   changeling2: 'Changeling 2ed', lost1: 'Os Perdidos 1ed', promethean1: 'Prometeu 1ed', geist1: 'Geist 1ed',
+  hunted1: 'Os Caçadores Caçados 1ed', awakening1: 'Despertar 1ed',
   daFae: 'Fée', hunter1: 'Caçador 1ed', wr1: 'Aparição 1ed', wr2: 'Aparição 2ed', wr20: 'Aparição 20 anos',
 };
 
@@ -30,8 +33,11 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
     fifthEdition[0],
     { classic: 'v20', name: 'Vampiro: A Máscara — V20', subtitle: 'Edição de 20º Aniversário' },
     { classic: 'v3', name: 'Vampiro: A Máscara 3ª edição' },
+    { classic: 'ghoul', name: 'Carniçais: Vício Fatal — 3ª edição' },
+    { classic: 'victorian', name: 'Vampiro: Era Vitoriana — 3ª edição' },
     { classic: 'v2', name: 'Vampiro: A Máscara 2ª edição' },
     { classic: 'v1', name: 'Vampiro: A Máscara 1ª edição' },
+    { classic: 'hunted1', name: expansionTitles.hunted1, subtitle: 'Caçador mortal' },
     { classic: 'orient', name: orientTitle },
     { classic: 'ebony', name: 'Vampiros do Reino de Ébano' },
   ] },
@@ -42,9 +48,10 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
     { classic: 'lost1', name: expansionTitles.lost1 },
     { classic: 'promethean1', name: expansionTitles.promethean1 },
     { classic: 'geist1', name: expansionTitles.geist1 },
+    { classic: 'awakening1', name: expansionTitles.awakening1 },
   ] },
   { title: 'Lobisomem', art: 'werewolf', choices: [fifthEdition[1], { classic: 'w3', name: garouTitles.w3 }, { classic: 'w2', name: garouTitles.w2 }] },
-  { title: 'Mago', art: 'mage', choices: [{ classic: 'm20', name: 'Mago: A Ascensão — M20', subtitle: 'Edição de 20º Aniversário' }] },
+  { title: 'Mago', art: 'mage', choices: [{ classic: 'm20', name: 'Mago: A Ascensão — M20', subtitle: 'Edição de 20º Aniversário' }, { classic: 'darkMage', name: darkMageTitle }] },
   { title: 'Aparição', art: 'wraith', choices: wraithEditions.map(classic => ({ classic, name: wraithTitles[classic] })) },
   { title: 'Changeling', art: 'changeling', choices: [{ classic: 'changeling2', name: otherTitles.changeling2 }, { classic: 'daFae', name: expansionTitles.daFae }] },
   { title: 'Caçador', art: 'hunter', choices: [{ classic: 'hunter1', name: expansionTitles.hunter1 }] },
@@ -56,6 +63,7 @@ export function StartScreen({
   onStartV20,
   onStartV2,
   onStartV3,
+  onStartHistorical, historicalCharacters,
   onStartEbony,
   onStartOrient,
   onStartW2,
@@ -86,6 +94,8 @@ export function StartScreen({
   onImport,
   draft,
 }: {
+  onStartHistorical: (edition: HistoricalEdition, key?: string) => void;
+  historicalCharacters: Record<HistoricalEdition, { key: string; name: string; complete: boolean }[]>;
   onStartV1: (key?: string) => void;
   onStartOther: (edition: OtherEdition, key?: string) => void;
   v1Characters: { key: string; name: string; complete: boolean }[];
@@ -161,6 +171,13 @@ export function StartScreen({
           { edition: garouTitles.w3, shortTitle: 'Lobisomem 3ed', characters: w3Characters, open: (key: string) => onStartW2('w3', key), remove: onDeleteV20 },
           { edition: orientTitle, shortTitle: 'Vampiros do Oriente', characters: orientCharacters, open: onStartOrient, remove: onDeleteV20 },
           { edition: 'Vampiros do Reino de Ébano', shortTitle: 'Reino de Ébano', characters: ebonyCharacters, open: onStartEbony, remove: onDeleteV20 },
+          ...([
+            ['ghoul', 'Carniçais: Vício Fatal — 3ª edição', 'Carniçais 3ed'],
+            ['victorian', 'Vampiro: Era Vitoriana — 3ª edição', 'Era Vitoriana 3ed'],
+            ['darkMage', darkMageTitle, 'Mago: Idade das Trevas'],
+          ] as const).map(([id, edition, shortTitle]) => ({
+            edition, shortTitle, characters: historicalCharacters[id], open: (key: string) => onStartHistorical(id, key), remove: onDeleteV20,
+          })),
           { edition: 'V20', shortTitle: 'V20', characters: v20Characters, open: onStartV20, remove: onDeleteV20 },
         ];
   const allGroups = [...classicGroups, ...['Vampiro: A Máscara', 'Lobisomem: O Apocalipse'].map((game, index) => ({
@@ -204,6 +221,9 @@ export function StartScreen({
       case 'orient': return onStartOrient();
       case 'v1': return onStartV1();
       case 'v2': return onStartV2();
+      case 'ghoul':
+      case 'victorian':
+      case 'darkMage': return onStartHistorical(classic);
       case 'v3': return onStartV3();
       case 'v20': return onStartV20();
       case 'ebony': return onStartEbony();

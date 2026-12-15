@@ -1,0 +1,1504 @@
+{
+  "traits": {
+    "guide": {
+      "Código de Honra": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Propósito Maior": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Selvageria": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Natureza Dupla": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Compulsão": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Segredo Sombrio": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Intolerância": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Pesadelos": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Exclusão de Presa": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Excesso de Confiança": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Timidez": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Coração Mole": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Dificuldade de Fala": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Complexo de Inferioridade": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Cabeça Quente": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Bairrismo": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Vingança": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Objetivo Condutor": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Ódio": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Bom-senso": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Concentração": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Talento Matemático": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Noção Exata do Tempo": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Memória Eidética": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Sono Leve": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Temperamento Calmo": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Vontade de Ferro": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Autoconfiança": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Sono Pesado": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Amnésia": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Confusão": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Vontade Fraca": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Distração": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Audição Aguçada": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Olfato Aguçado": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Paladar Aguçado": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Visão Aguçada": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Acromatopsia": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Deficiência Auditiva": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Deficiência Visual": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Caolho": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Surdez": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          4
+        ]
+      },
+      "Cegueira": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          6
+        ]
+      },
+      "Ambidestro": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Aptidão para Informática": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Ás do Volante": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Ingerir Comida": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Aptidão para Mecânica": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Digno de Pena": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Lingüista Nato": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Temerário": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Aprendiz Rápido": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Faz-Tudo": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Analfabeto": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Inepto": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Ignorante": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Inábil": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Inofensivo para Animais": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Amor Verdadeiro": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Médium": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Noção do Perigo": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Afinidade com as Fadas": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Resistência à Magia": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Biblioteca de Ocultismo;": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Mentor Espiritual": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Imunidade ao Laço de Sangue": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Companheiro Lobisomem": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Sorte": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Destino": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          4
+        ]
+      },
+      "Existência Abençoada": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Anjo da Guarda": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          6
+        ]
+      },
+      "Fé Verdadeira": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          7
+        ]
+      },
+      "Amaldiçoado": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "Mácula do Apodrecimento": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Repulsa ao Alho": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Suscetibilidade à Magia": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Repulsa a Cruzes": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Corrente": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Assombrado": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Futuro Negro": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Sensibilidade à Luz": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Dívida": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1,
+          2,
+          3
+        ]
+      },
+      "Senhor de Prestígio": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Presente Especial": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1,
+          2,
+          3
+        ]
+      },
+      "Boa Reputação": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Amizade com um Clã": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Peão": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Inimigo": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "Senhor Indigno": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Senhor Insano": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Identidade Trocada": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Ressentimento do Senhor": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Educação Deturpada": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Inimizade de um Clã": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Senhor Diabólico": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Má Reputação": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Conexões com o Sistema Jurídico": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Mansão": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Comunicação": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Clube Noturno": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Conexões com a Igreja": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Conexões com o Meio Empresarial": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Conexões com a Polícia": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Conexões Políticas": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Conexões com o Submundo": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Presidente de Empresa": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Anacronismo": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Protegido": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Caçado": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          4
+        ]
+      },
+      "Articulações Ultraflexíveis": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Rosto de Bebê": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Coração Deslocado": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Digestão Eficiente": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Corpo Grande": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          4
+        ]
+      },
+      "Alergia": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1,
+          2,
+          3
+        ]
+      },
+      "Estatura Baixa": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Desfigurado": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Digestão Seletiva": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Criança": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Deformidade": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Aleijado": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Monstruoso": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Um Braço Só": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Ferimento Permanente": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Mudo": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          4
+        ]
+      },
+      "Sangue Fraco": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          4
+        ]
+      },
+      "Paraplégico": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          6
+        ]
+      }
+    },
+    "ghoul": {
+      "Aura Pálida": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Dominador Benévolo": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Imunidade ao Defeito de Sangue": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Amigo Sobrenatural": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          4
+        ]
+      },
+      "Parente": {
+        "kinds": [
+          "quality",
+          "flaw"
+        ],
+        "dots": [
+          4
+        ]
+      },
+      "Cigano Verdadeiro": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Imunidade a Laço de Sangue": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          6
+        ]
+      },
+      "Ataque Virulento": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          7
+        ]
+      },
+      "Dominador Pária": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Presas": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Visão Circular": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Modificações Digestivas": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Espinhos": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Carapaça": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Patágios": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          4
+        ]
+      }
+    },
+    "victorian": {
+      "13ª Geração": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Arcaico": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Viés Perigoso": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Estômago Frágil": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Precursor da Gehenna": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Paladar Hipersensível": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Aptidão Mecânica": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Médium": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2,
+          4
+        ]
+      },
+      "Profético": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      }
+    },
+    "darkMage": {
+      "Velhice": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          4
+        ]
+      },
+      "Robusto": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Resistência à Dor": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Pulmões Fracos": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Devoção": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          1,
+          2,
+          3
+        ]
+      },
+      "Estômago Fraco": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Indomável": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Herança Arcana": {
+        "kinds": [
+          "quality",
+          "flaw"
+        ],
+        "dots": [
+          1
+        ]
+      },
+      "Aprendiz": {
+        "kinds": [
+          "quality",
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Prática Repulsiva": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Loucura Arcana": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Artifícios Mágicos": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          3
+        ]
+      },
+      "Canalizador Inábil": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          4
+        ]
+      },
+      "Fonte Viva": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          2
+        ]
+      },
+      "Pilar Natural": {
+        "kinds": [
+          "quality"
+        ],
+        "dots": [
+          5
+        ]
+      },
+      "Marca da Bruxa": {
+        "kinds": [
+          "flaw"
+        ],
+        "dots": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "secondary": {
+    "Talentos": [
+      "Expressão Artística",
+      "Boemia",
+      "Diplomacia",
+      "Barganha",
+      "Interrogatório",
+      "Imitar",
+      "Esmolar",
+      "Expressão Poética",
+      "Oratória",
+      "Perscrutar",
+      "Captação",
+      "Sedução",
+      "Estilo",
+      "Natação",
+      "Arremesso",
+      "Ventriloquismo"
+    ],
+    "Perícias": [
+      "Acrobacia",
+      "Treinamento de Animais",
+      "Artilharia",
+      "Ferreiro",
+      "Combate às Cegas",
+      "Condução de Barcos",
+      "Suborno",
+      "Camuflagem",
+      "Carpintaria",
+      "Escalada",
+      "Culinária",
+      "Dança",
+      "Debate",
+      "Demolições",
+      "Disfarce",
+      "Escapologia",
+      "Falcoaria",
+      "Saque Rápido",
+      "Primeiros Socorros",
+      "Pescaria",
+      "Falsificação",
+      "Jogos de Azar",
+      "Jogos de Estratégia e Habilidade",
+      "Armeiro",
+      "Armamento Pesado",
+      "Herbalismo",
+      "Hipnotismo",
+      "Jornalismo",
+      "Confecção em Couro",
+      "Leitura de Lábios",
+      "Mecânico",
+      "Pára-quedismo",
+      "Fotografia",
+      "Bater Carteiras",
+      "Piloto",
+      "Procedimento Policial",
+      "Cerâmica",
+      "Psicanálise",
+      "Montar",
+      "Mergulho",
+      "Canto",
+      "Prestidigitação",
+      "Leitura Dinâmica",
+      "Tortura",
+      "Rastreamento",
+      "Armadilhas"
+    ],
+    "Conhecimentos": [
+      "Contabilidade",
+      "Alquimia",
+      "Antropologia",
+      "Arqueologia",
+      "Arquitetura",
+      "Conhecimento da Área",
+      "História da Arte",
+      "Astrologia",
+      "Astronomia",
+      "Biologia",
+      "Cultura da Camarilla",
+      "Química",
+      "Segredos da Cidade",
+      "Pirataria de Dados",
+      "Criminologia",
+      "Criptografia",
+      "Economia",
+      "Eletrônica",
+      "Engenharia",
+      "Cultura das Fadas",
+      "Técnicas Judiciais",
+      "Geologia",
+      "Heráldica",
+      "História",
+      "Cultura da Família",
+      "Literatura",
+      "Cultura Lupina",
+      "Cultura Mística",
+      "Matemática",
+      "Metalurgia",
+      "Meteorologia",
+      "Ciência Militar",
+      "Naturalista",
+      "Psicologia",
+      "Cultura do Sabá",
+      "Conhecimento dos Esgotos",
+      "Cultura Espiritual",
+      "Teologia",
+      "Toxicologia"
+    ]
+  },
+  "archetypes": [
+    "Autocrata",
+    "Autista",
+    "Vanguarda",
+    "Cavaleiro",
+    "Competidor",
+    "Confidente",
+    "Crítico",
+    "Honesto",
+    "Conservador",
+    "Manipulador",
+    "Masoquista",
+    "Mediador",
+    "Otimista",
+    "Pedagogo",
+    "Penitente",
+    "Perfeccionista",
+    "Planejador",
+    "Poltrão",
+    "Carente",
+    "Parasita",
+    "Caçador de Emoções"
+  ]
+}

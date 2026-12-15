@@ -14,7 +14,7 @@ import {alternativeBane,hasAlternativeBane} from '../data/alternativeBanes';
 import { advancement as sfXp, cards as sfCards, attributes as fighterAttributes, skills as fighterSkills, elementalAbsorption, Fighter, labels as fighterLabels, startingHonor } from './sf20';
 import {jsPDF} from 'jspdf';
 import { advancement, mageMeritEffects, labels as mageLabels, attributes as mageAttributes, skills as mageSkills, Mage, sphereLabel } from './m20';
-import { attributes as classicAttributes, evaluateXp, generationRules, healthLevels, vampireHealthTrack, vampireInitialFaith, vampireMovementEffect, vampireRules, woundPenalties, V20Character } from './v20';
+import { attributes as classicAttributes, evaluateXp, generationRules, healthLevels, vampireHealthTrack, vampireClanWeakness, vampireInitialFaith, vampireMovementEffect, vampireEditionLabel, vampireRules, woundPenalties, V20Character } from './v20';
 import {Capacitor} from '@capacitor/core';
 import {Directory,Filesystem} from '@capacitor/filesystem';
 import {Share} from '@capacitor/share';
@@ -393,8 +393,8 @@ export async function exportCharacterPdf(c:Character,t:Translate,locale:'pt'|'en
 }
 
 export async function exportV20Pdf(character: V20Character, format: PdfRatingFormat = 'dots') {
- const edition = character.edition === 'v1' ? '1ª edição' : character.edition === 'v2' ? '2ª edição' : character.edition === 'v3' ? '3ª edição' : character.edition === 'ebony' ? 'Reino de Ébano' : '20º Aniversário';
- const title = character.edition === 'ebony' ? 'Vampiros do Reino de Ébano' : `Vampiro: A Máscara — ${edition}`;
+ const edition = character.edition === 'v20' ? '20º Aniversário' : vampireEditionLabel(character.edition);
+ const title = character.edition === 'ebony' ? 'Vampiros do Reino de Ébano' : character.edition === 'ghoul' ? 'Carniçais: Vício Fatal — 3ª edição' : `Vampiro: A Máscara — ${edition}`;
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
  doc.addFileToVFS('DejaVuSans.ttf', await font());
  doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
@@ -415,8 +415,8 @@ export async function exportV20Pdf(character: V20Character, format: PdfRatingFor
  const maxWillpower = ratings['Força de Vontade']['Força de Vontade'];
  const color = sheetColors.vampire;
  y = pdfHeader(doc, character.name, color, [
-  [character.edition === 'ebony' ? 'Legado' : 'Clã', character.customLineage.name || character.clan], ['Senhor', character.sire], ['Conceito', character.concept],
-  ['Geração', `${generation}ª`], ['Natureza', character.nature], ['Comportamento', character.demeanor], ['Moralidade', character.morality],
+  [character.edition === 'ghoul' ? 'Tipo ou família' : character.edition === 'ebony' ? 'Legado' : 'Clã', character.customLineage.name || character.clan], [character.edition === 'ghoul' ? 'Dominador' : 'Senhor', character.sire], ['Conceito', character.concept], ['Clã de origem',character.osirisOrigin],
+  [character.edition === 'ghoul' ? 'Geração da fonte de vitae' : 'Geração', `${generation}ª`], ['Natureza', character.nature], ['Comportamento', character.demeanor], ['Moralidade', character.morality],
   ['Jogador', character.player], ['Crônica', character.chronicle], ['Seita', character.sect], ['Refúgio', character.haven],
  ]);
  for (const [name, groups] of [['Atributos', classicAttributes], ['Habilidades', vampireRules(character.edition).abilities]] as const) {
@@ -460,7 +460,8 @@ export async function exportV20Pdf(character: V20Character, format: PdfRatingFor
   doc.addPage(); y = 20;
   print('Detalhes e evolução', 13);
  }
- if (character.weakness) print(`Fraqueza: ${character.weakness}`);
+ const weakness = vampireClanWeakness(character);
+ if (weakness) print(`Fraqueza: ${weakness}`);
  for (const item of character.qualities) print(`Qualidade: ${item.name} (${item.cost})`);
  for (const item of character.flaws) print(`Defeito: ${item.name} (${item.cost})`);
  for (const [art, magic] of Object.entries(character.magic)) {
@@ -877,7 +878,10 @@ export async function exportExpansionPdf(character: import('./expansions').Expan
  const specialties = expansionSpecialties(character);
  doc.setProperties({ title: `Ficha - ${character.name}`, subject: title });
  let y = pdfHeader(doc, character.name, color, [
-  ['Conceito',character.concept], ['Identidade sobrenatural',character.lineage], ['Afiliação',character.affiliation],
+  ['Conceito',character.concept], [character.edition === 'awakening1' ? 'Senda' : 'Identidade sobrenatural',character.lineage],
+  [character.edition === 'awakening1' ? 'Ordem' : 'Afiliação',character.affiliation],
+  ['Jogador',character.player],['Crônica',character.chronicle],['Motivação',character.motivation],
+  ['Método',character.method],['Residência',character.residence],
   ['Detalhe',character.variant], ['Motivação',character.nature], ['Conduta',character.demeanor], ['Chaves',character.keys.join(', ')],
   ['Melhoramento',prometheanBestowments[character.lineage] ?? ''],
  ]);
@@ -892,7 +896,7 @@ export async function exportExpansionPdf(character: import('./expansions').Expan
   });
  }
  const values = expansionDerived(character);
- const trackNames = new Set(['Força de Vontade', 'Vitalidade', 'Humanidade', 'Claridade', 'Sinergia']);
+ const trackNames = new Set(['Força de Vontade', 'Vitalidade', 'Humanidade', 'Sabedoria', 'Claridade', 'Sinergia']);
  const tracks = Object.entries(values).flatMap(([name, value]): SheetTrack[] => {
   if (!trackNames.has(name)) return [];
   if (name === 'Força de Vontade') return [permanentTrack(name, value)];
@@ -910,6 +914,7 @@ export async function exportExpansionPdf(character: import('./expansions').Expan
     return value ? [{ label: name, value }] : [];
    }),
    ...chosenExpansionPowers(character).map(power => `${power.name} · ${power.level}`),
+   ...character.customRotes.map(rote => `${rote.name} · ${Object.entries(rote.requirements).map(([name,rank]) => `${name} ${rank}`).join(', ')}`),
   ] },
   { title: 'Características derivadas', rows: Object.entries(values).filter(([name]) => !trackNames.has(name))
    .map(([name, value]) => `${label(name)}: ${value}`) },
@@ -929,4 +934,31 @@ export async function exportExpansionPdf(character: import('./expansions').Expan
  }
  sheetFooter(doc,character.name,color);
  return deliverPdf(doc.output('blob'),character.name,`${character.edition}-ficha`);
+}
+
+export async function exportDarkMagePdf(c: import('./darkMage').DarkMage, format: PdfRatingFormat = 'dots') {
+ const { darkMageTitle, darkMageAttributes, darkMageSkills, darkMageNames, darkMageRating, darkMageAura, darkMageQuintessence } = await import('./darkMage');
+ const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+ doc.addFileToVFS('DejaVuSans.ttf', await font());
+ doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
+ doc.setFont('Reference');
+ doc.setProperties({ title: c.name, subject: darkMageTitle });
+ const color = sheetColors.mage;
+ let y = pdfHeader(doc, c.name, color, [['Jogador', c.player], ['Conceito', c.concept], ['Sociedade', c.society], ['Natureza', c.nature], ['Comportamento', c.demeanor], ['Idade', c.age]]);
+ for (const [group, title, groups] of [['attributes', 'Atributos', darkMageAttributes], ['skills', 'Habilidades', darkMageSkills]] as const) {
+  y = sheetHeading(doc, title, y, color);
+  y = pdfTraits(doc, y, format, groups, label => ({ label, value: darkMageRating(c, group, label),
+   specialty: c.specialties.filter(item => item.skill === label).map(item => item.name).join(', ') }));
+ }
+ y = pdfAdvantages(doc, y, [
+  { title: 'Fundação e Pilares', rows: (['foundation', 'pillars'] as const).flatMap(group => darkMageNames(c, group).map(label => ({ label, value: darkMageRating(c, group, label) }))) },
+  { title: 'Antecedentes', rows: darkMageNames(c, 'backgrounds').filter(name => darkMageRating(c, 'backgrounds', name)).map(label => ({ label, value: darkMageRating(c, 'backgrounds', label) })) },
+ ], color, format);
+ y = pdfIdentity(doc, y, [['Aura', darkMageAura(c) ? `±${darkMageAura(c)}` : '0'], ['Quintessência inicial', darkMageQuintessence(c)], ['Pilar Natural', c.traits.some(item => item.name === 'Pilar Natural') ? c.naturalPillar : '']]);
+ y = pdfTracks(doc, y, [permanentTrack('Força de Vontade', darkMageRating(c, 'willpower', 'Força de Vontade'))], color, 1);
+ y = pdfWounds(doc, sheetHeading(doc, 'Vitalidade', y, color), healthLevels.map((label, index) => ({ label, penalty: woundPenalties[index + 1] })), color);
+ if (c.traits.length) y = pdfColumns(doc, sheetHeading(doc, 'Qualidades e Defeitos', y, color), [{ rows: c.traits.map(trait => `${trait.name} · ${trait.cost}`) }]);
+ if (c.notes) pdfColumns(doc, sheetHeading(doc, 'Anotações', y, color), [{ rows: [c.notes] }]);
+ sheetFooter(doc, c.name, color);
+ return deliverPdf(doc.output('blob'), c.name, 'darkMage-ficha');
 }

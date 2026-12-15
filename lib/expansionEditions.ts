@@ -1,4 +1,6 @@
 export const expansionTitles = {
+  hunted1: 'Os Caçadores Caçados — 1ª edição',
+  awakening1: 'Mago: O Despertar — 1ª edição',
   hunter1: 'Caçador: A Revanche — 1ª edição',
   daFae: 'Idade das Trevas: Fée',
   lost1: 'Changeling: Os Perdidos — 1ª edição',

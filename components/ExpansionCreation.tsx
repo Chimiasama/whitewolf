@@ -1,3 +1,7 @@
+import { historicalReference } from '../data/historicalReferences';
+import { v1Reference } from '../data/v1';
+import { arcana, awakeningOrders, awakeningPaths } from '../data/awakening1';
+import { huntedPsychics } from '../data/hunted1';
 import { InfoModal } from './InfoModal';
 import React, { useState } from 'react';
 import { ClassicChoice } from './ClassicChoice';
@@ -13,12 +17,12 @@ import {
   expansionIssues, expansionLabel, expansionMerits, expansionSpecialties, expansionPowerName, expansionReserveNames, expansionSkills,
   expansionValue, faeFavored, faeTraits, geistKeys, prometheanBestowments, initialPowerBudget, isAffinity, lineageOptions, lostSeemings, natureOptions,
   newExpansion, parseExpansion, powerGroups, powerProblem, primaryPath, primaryVirtue, sumRatings, traitNames,
-  type ExpansionCharacter, type ExpansionGroup, type ExpansionPower,
+  awakeningRoteCost, awakeningRoteValid, huntedTraitOptions, roteLevel, type ExpansionCharacter, type ExpansionGroup, type ExpansionPower,
 } from '../lib/expansions';
 
 const steps = ['Conceito','Atributos','Habilidades','Vantagens','Toques finais','Ficha'];
-const lineageLabels = { hunter1:'Credo', daFae:'Origem', lost1:'Aparência feérica', promethean1:'Linhagem', geist1:'Limiar' };
-const affiliationLabels = { hunter1:'', daFae:'Corte', lost1:'Corte', promethean1:'Refinamento', geist1:'Arquétipo' };
+const lineageLabels = { hunted1:'', awakening1:'Senda', hunter1:'Credo', daFae:'Origem', lost1:'Aparência feérica', promethean1:'Linhagem', geist1:'Limiar' };
+const affiliationLabels = { hunted1:'', awakening1:'Ordem', hunter1:'', daFae:'Corte', lost1:'Corte', promethean1:'Refinamento', geist1:'Arquétipo' };
 const classicBonus = ['attributes','skills','advantages','powers','reserves'] as const;
 const last = steps.length - 1;
 const normalize = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
@@ -83,10 +87,14 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
   const [meritSearch,setMeritSearch] = useState('');
   const [traitName,setTraitName] = useState('');
   const [traitCost,setTraitCost] = useState(1);
+  const hunted = edition === 'hunted1';
+  const awakening = edition === 'awakening1';
+  const [roteName,setRoteName] = useState('');
+  const [roteRequirements,setRoteRequirements] = useState<Record<string,number>>({});
   const classic = !chronicleEdition(edition);
   const creationSteps = classic ? steps : steps.map((name, index) => index === 3 ? 'Modelo e Vantagens' : name);
   const merits = expansionMerits(c);
-  const availableTraits = edition === 'daFae' ? faeTraits() : [];
+  const availableTraits = edition === 'daFae' ? faeTraits() : hunted ? huntedTraitOptions() : [];
   const traitOptions = availableTraits.find(item => item.name === traitName)?.values ?? [];
   const chosen = chosenExpansionPowers(c);
   const issues = expansionIssues(c);
@@ -114,6 +122,10 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
       const item = book.refs[name];
       return { title:name, text:item.text, source:`${item.book} · linha ${item.line}`, language:'pt-BR' };
     }
+    if (hunted) {
+      const base = v1Reference(name,'pt');
+      return base.source?.startsWith('Vampiro') ? base : historicalReference('guide',name);
+    }
     const shared = otherReference(classic ? 'changeling2' : 'darkness1',name,'pt');
     return shared?.language === 'en' ? undefined : shared;
   }
@@ -125,13 +137,17 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
     const open = consult(name);
     return open && <ReferenceButton title={display(name)} open={open} />;
   }
-  function text(name: string, key: 'name' | 'concept' | 'variant' | 'beastSpecialty') {
+  function text(name: string, key: 'name' | 'concept' | 'variant' | 'beastSpecialty' | 'motivation' | 'method' | 'residence' | 'player' | 'chronicle') {
     return <label>{name}<input className={field} maxLength={4000} value={c[key]} onChange={event => update({[key]:event.target.value})} /></label>;
   }
   function selectIdentity(label: string, key: 'lineage' | 'affiliation' | 'variant' | 'nature' | 'demeanor', options: string[]) {
     return <ClassicChoice label={label} value={c[key]} options={options} help={help} fieldReference={label} onChange={value => {
       if (c[key] === value) return;
       const patch = { [key]: value };
+      if (key === 'affiliation' && awakening && awakeningOrders[value]?.length && c.advantages['Língua Sublime']) {
+        update({...patch,advantages:changeRating(c.advantages,'Língua Sublime',0)});
+        return;
+      }
       if (key === 'lineage' && edition === 'lost1' && c.variant && !lostSeemings[value]?.includes(c.variant)) {
         update({...patch,variant:''});
         setStatus('Escolha um Kith da nova Aparência feérica.');
@@ -163,7 +179,7 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
       }} /> Usar opções do Companheiro com autorização do Narrador {help('Opções do Companheiro')}</label>}
       <div className="grid gap-3 sm:grid-cols-2">
         {text('Nome','name')}{text('Conceito','concept')}
-        {classic && <>
+        {classic && !hunted && <>
           {selectIdentity(lineage,'lineage',lineageOptions(edition,c.optional))}
           {affiliation && selectIdentity(affiliation,'affiliation',affiliationOptions(edition))}
         </>}
@@ -176,6 +192,8 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
         }}>
           <option value="">Imbuído</option><option>Kiswah</option>
         </select>{help('Kiswah')}</label>}
+        {hunted && <>{text('Motivação','motivation')}{text('Método','method')}{text('Residência','residence')}</>}
+        {(hunted || awakening) && <>{text('Jogador','player')}{text('Crônica','chronicle')}</>}
         {selectIdentity(classic ? 'Natureza' : 'Virtude','nature',natureOptions(edition,false,c.optional))}
         {selectIdentity(classic ? 'Comportamento' : 'Vício','demeanor',natureOptions(edition,true,c.optional))}
       </div>
@@ -208,11 +226,11 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
         return <section className="classic-summary-card" key={name}><h3>{name} · {spent}/{budgets[i]}</h3>
           {choices[name].map(trait => {
             const raw = c[group][trait] ?? 0;
-            const value = expansionValue(c,group,trait);
+            const value = awakening && group === 'attributes' ? 1 + raw : expansionValue(c,group,trait);
             const next = changeRating(c[group],trait,raw+1);
             const cost = creationPoints({...c,[group]:next},group,choices[name]);
             return <ClassicRating key={trait} name={display(trait)} value={value} maximum={5} help={consult(trait)}
-              add={cost <= budgets[i] && value < classicLimit(c,group,trait,false) ? () => update({[group]:next}) : undefined}
+              add={cost <= budgets[i] && value < (awakening && group === 'attributes' ? 5 : classicLimit(c,group,trait,false)) ? () => update({[group]:next}) : undefined}
               remove={raw ? () => update({[group]:changeRating(c[group],trait,raw-1)}) : undefined} />;
           })}
         </section>;
@@ -243,12 +261,13 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
     </details>;
   }
   function basePowers() {
-    return powerGroups(edition).length > 0 && <details className="classic-summary-card">
+    return powerGroups(edition).length > 0 && <details open={hunted || awakening || undefined} className="classic-summary-card">
       <summary>{powerLabel} · {sumRatings(c.powers)}/{initialPowerBudget(c)}</summary>{help(powerLabel)}
       {powerGroups(edition).map(name => {
         const count = c.powers[name] ?? 0;
-        return <ClassicRating key={name} name={name} value={expansionValue(c,'powers',name)} maximum={3} help={consult(name)}
-          add={sumRatings(c.powers)<initialPowerBudget(c) && expansionValue(c,'powers',name)<3 ? () => update({powers:changeRating(c.powers,name,count+1)}) : undefined}
+        const maximum = classicLimit(c,'powers',name,false);
+        return <ClassicRating key={name} name={name} value={expansionValue(c,'powers',name)} maximum={maximum} help={consult(name)}
+          add={sumRatings(c.powers)<initialPowerBudget(c) && expansionValue(c,'powers',name)<maximum ? () => update({powers:changeRating(c.powers,name,count+1)}) : undefined}
           remove={count ? () => update({powers:changeRating(c.powers,name,count-1)}) : undefined} />;
       })}
     </details>;
@@ -266,11 +285,33 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
   function powerCatalog() {
     const groups = [...new Set(book.powers.map(power => power.group))];
     const current = groups.includes(catalogGroup) ? catalogGroup : groups[0];
-    const title = edition === 'hunter1' ? 'Limiares' : edition === 'daFae' ? 'Truques' : edition === 'geist1' ? 'Cerimônias' : powerLabel;
+    const title = hunted ? 'Feitiços de Taumaturgia' : awakening ? 'Clássicos' : edition === 'hunter1' ? 'Limiares' : edition === 'daFae' ? 'Truques' : edition === 'geist1' ? 'Cerimônias' : powerLabel;
     return <section className="classic-summary-card">
-      <h3>{title} · {chosen.length} selecionados {help(title)}</h3>
+      <h3>{title} · {awakening ? `${awakeningRoteCost(c)}/6 pontos` : `${chosen.length} selecionados`} {help(title)}</h3>
+      {awakening && c.customRotes.map((rote, index) => <p key={index}>
+        {rote.name} · {Object.entries(rote.requirements).map(([name, rank]) => `${name} ${rank}`).join(', ')}
+        {!c.complete && <button type="button" className={button} onClick={() =>
+          update({customRotes:c.customRotes.filter((_, item) => item !== index)})}>Remover {rote.name}</button>}
+      </p>)}
+      {awakening && !c.complete && <details>
+        <summary>Registrar clássico do livro</summary>
+        <label>Nome do clássico<input className={field} value={roteName} maxLength={150} onChange={event => setRoteName(event.target.value)} /></label>
+        <div className="grid gap-2 sm:grid-cols-3">{arcana.filter(name => (c.powers[name] ?? 0) > 0 || roteRequirements[name]).map(name =>
+          <label key={name}>{name}<select className={field} value={roteRequirements[name] ?? 0} onChange={event =>
+            setRoteRequirements(changeRating(roteRequirements,name,Number(event.target.value)))}>
+            <option value={0}>Sem requisito</option>
+            {Array.from({length:c.powers[name] ?? 0},(_,i) => <option key={i+1}>{i+1}</option>)}
+          </select></label>)}</div>
+        <button type="button" className={button} disabled={!awakeningRoteValid(c,{name:roteName,requirements:roteRequirements}) ||
+          awakeningRoteCost(c) + roteLevel({name:roteName,requirements:roteRequirements}) > 6 ||
+          [...chosen,...c.customRotes].some(item => normalize(item.name) === normalize(roteName.trim()))}
+          onClick={() => {
+            update({customRotes:[...c.customRotes,{name:roteName.trim(),requirements:roteRequirements}]});
+            setRoteName(''); setRoteRequirements({});
+          }}>Registrar clássico</button>
+      </details>}
       {chosen.length > 0 && <ul>{chosen.map(power => <li key={power.id}>
-        {power.group} · {power.name} ({power.level}) {help(power.id)}
+        {power.group} · {power.name} ({hunted ? `${2*power.level} PB` : power.level}) {help(power.id)}
         {!c.complete && <button type="button" className={button} aria-label={`Remover ${power.name}`} onClick={() => togglePower(power)}>Remover</button>}
       </li>)}</ul>}
       <details open={!c.complete && c.step !== 3}>
@@ -287,7 +328,7 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
           const problem = !picked ? powerProblem(c,power,chosen) : '';
           return <li key={power.id} className="border-b border-gray-700 pb-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span>{power.name} · {power.level}{power.optional && ' · Companheiro'}</span>{help(power.id)}
+              <span>{power.name} · {hunted ? `nível ${power.level} · ${2*power.level} PB` : power.level}{power.optional && ' · Companheiro'}</span>{help(power.id)}
               {!c.complete && !picked && <button type="button" className={button} disabled={!!problem} onClick={() => togglePower(power)}
                 aria-label={`Selecionar ${power.name}`}>Selecionar</button>}
             </div>
@@ -316,13 +357,14 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
       {names.map(name => {
         const value = expansionValue(c,bonus,name);
         const paid = c.bonus[bonus]?.[name] ?? 0;
-        const cost = bonusCost(edition,bonus,name);
+        const cost = bonusCost(edition,bonus,name) + (hunted && bonus === 'reserves' && huntedPsychics.includes(name) &&
+          !paid && huntedPsychics.some(other => c.bonus.reserves?.[other]) ? 7 : 0);
         const max = classicLimit(c,bonus,name,true);
         const bump = (amount: number) => update({bonus:{...c.bonus,[bonus]:changeRating(c.bonus[bonus] ?? {},name,paid+amount)}});
         return <ClassicRating key={name} name={`${name} · ${cost} PB`} value={value} maximum={max} help={consult(name)}
           add={value<max && expansionBonus(c)>=cost ? () => bump(1) : undefined} remove={paid ? () => bump(-1) : undefined} />;
       })}
-      {edition === 'daFae' && <details className="classic-summary-card"><summary>Qualidades e Defeitos</summary>
+      {(edition === 'daFae' || hunted) && <details className="classic-summary-card"><summary>Qualidades e Defeitos</summary>
         {help('Qualidades e Defeitos')}
         <ClassicChoice label="Qualidade ou Defeito" value={traitName} options={availableTraits.map(item => item.name)} help={help}
           onChange={name => {setTraitName(name); setTraitCost(availableTraits.find(item => item.name === name)?.values[0] ?? 1);}} />
@@ -331,6 +373,7 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
         </select></label>}
         <button className={button} type="button" disabled={!traitOptions.includes(traitCost) || c.traits.some(item => item.name === traitName) ||
           c.traits.length >= 15 || traitCost > expansionBonus(c) ||
+          hunted && traitCost > 0 && c.traits.filter(item => item.value > 0).reduce((sum,item) => sum + item.value,0) + traitCost > 7 ||
           traitCost < 0 && c.traits.filter(item => item.value<0).reduce((sum,item) => sum-item.value,0)-traitCost > 7}
           onClick={() => {update({traits:[...c.traits,{name:traitName.trim(),value:traitCost}]}); setTraitName('');}}>Registrar</button>
         <ul>{c.traits.map((item,i) => <li key={i}>{item.name} · {item.value} {help(item.name)} <button type="button" className={button}
@@ -379,6 +422,8 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
     return <>
       <h2>{c.name || 'Ficha de personagem'}</h2>
       <SheetIdentity fields={[
+        ['Jogador',c.player],['Crônica',c.chronicle],['Motivação',c.motivation,help('Motivação')],
+        ['Método',c.method,help('Método')],['Residência',c.residence,help('Residência')],
         ['Conceito',c.concept],[lineage,c.lineage,help(c.lineage)],[affiliation,c.affiliation,help(c.affiliation)],
         [edition==='geist1' ? 'Chave da Vida' : edition==='lost1' ? 'Kith' : 'Modelo',c.variant,help(edition==='geist1' ? 'Chave da Vida' : c.variant)],
         [classic?'Natureza':'Virtude',c.nature,help(c.nature)],[classic?'Comportamento':'Vício',c.demeanor,help(c.demeanor)],
@@ -439,8 +484,8 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
     finally { setPdfBusy(false); }
   }
 
-  return <main className="classic-creator classic-creator-compact" data-classic-game={edition === 'hunter1' ? 'hunter' : edition === 'daFae' ? 'changeling' : 'chronicles'}>
-    <ClassicHeader game={edition==='hunter1'?'vampire':'mage'} title={expansionTitles[edition]} step={c.step} steps={creationSteps}
+  return <main className="classic-creator classic-creator-compact" data-classic-game={edition === 'hunted1' ? 'vampire' : edition === 'hunter1' ? 'hunter' : edition === 'daFae' ? 'changeling' : 'chronicles'}>
+    <ClassicHeader game={edition==='hunter1' || hunted ? 'vampire':'mage'} title={expansionTitles[edition]} step={c.step} steps={creationSteps}
       navigationLabel="Etapas de criação" complete={c.complete} onBack={() => unsaved ? setConfirmExit(true) : onBack()} selectStep={step=>update({step})} />
     <section className="classic-panel space-y-4">
       {!c.complete && <h2 className="classic-section-title">{creationSteps[c.step]}</h2>}
@@ -451,6 +496,8 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
         {!classic && <div className="grid gap-3 sm:grid-cols-2">
           {selectIdentity(lineage,'lineage',lineageOptions(edition,c.optional))}
           {affiliation && selectIdentity(affiliation,'affiliation',affiliationOptions(edition))}
+          {awakening && c.lineage && <p>Resistência preferencial · {display(awakeningPaths[c.lineage].resistance)} +1</p>}
+          {awakening && c.affiliation && awakeningOrders[c.affiliation]?.length > 0 && <p>Língua Sublime gratuita. Especializações Clássicas · {awakeningOrders[c.affiliation].join(', ')}. {help('Língua Sublime')}</p>}
           {edition === 'lost1' && c.lineage && selectIdentity('Kith','variant',lostSeemings[c.lineage] ?? [])}
           {edition === 'lost1' && c.lineage === 'Bestiais' && text('Especialização gratuita de Trato com Animais','beastSpecialty')}
           {edition === 'lost1' && c.lineage === 'Bestiais' && c.variant === 'Corredor Veloz' && <p>Deslocamento +2 {help(c.variant)}</p>}
@@ -459,9 +506,9 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
         </div>}
         <p>{groupLabel('advantages')} restantes · {(classic ? 5 : 7) - advantageCost(c)}{chosen.length > 0 && ` · ${chosen.length} poderes escolhidos`}</p>
         {!classic && <DerivedCombatValues values={expansionDerived(c)} />}
-        {advantageOptions()}{basePowers()}{edition==='geist1' && keys()}{powerCatalog()}</>}
+        {advantageOptions()}{basePowers()}{edition==='geist1' && keys()}{!hunted && powerCatalog()}</>}
       {!c.complete && c.step===4 && <>
-        {classic && <>{bonusOptions()}{specialties()}</>}
+        {classic && <>{bonusOptions()}{hunted && powerCatalog()}{specialties()}</>}
         {edition==='daFae' && <>
           <p>Brumas · {expansionValue(c,'reserves','Brumas')} · Tecitura · {expansionValue(c,'reserves','Tecitura')}</p>
           {listField('Ecos','echoes')}{listField('Aspectos menores','minorAspects')}{listField('Aspectos maiores','majorAspects')}

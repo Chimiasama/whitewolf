@@ -250,7 +250,9 @@ test('a tela inicial abre somente as edições da família escolhida', async ({ 
   await expect(page.getByRole('radio')).toHaveCount(0);
   await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
   const vampire = page.getByRole('group', { name: 'Edições de Vampiro' });
-  await expect(vampire.getByRole('radio')).toHaveCount(7);
+  await expect(vampire.getByRole('radio')).toHaveCount(9);
+  await expect(vampire.getByRole('radio', { name: /Vício Fatal/ })).toBeVisible();
+  await expect(vampire.getByRole('radio', { name: /Era Vitoriana/ })).toBeVisible();
   await expect(vampire.getByRole('radio', { name: /Réquiem/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Crônicas das Trevas', exact: true }).click();
   await expect(vampire).toBeHidden();

@@ -1,3 +1,4 @@
+import { darkMageLibrary, darkMageSaveKey, parseDarkMage } from './lib/darkMage';
 import { isExpansionEdition, expansionEditions, expansionLibrary, expansionKey, type ExpansionEdition } from './lib/expansionEditions';
 import { isWraithEdition, wraithEditions, wraithLibrary, wraithSaveKey, type WraithEdition } from './lib/wraithEditions';
 import { w2Library, w2SaveKey, type GarouEdition } from './lib/garouEditions';
@@ -6,7 +7,7 @@ import { orientLibrary, orientSaveKey, parseOrient } from './lib/orient';
 import { isOtherEdition, otherLibrary, otherSaveKey, otherTitles, parseOtherCharacter, type OtherEdition } from './lib/otherClassic';
 import { fighterKey, listFighters, parseFighter } from './lib/sf20';
 import { listMages, mageKey, parseMage } from './lib/m20';
-import { listV20Characters, newV20SaveKey, parseV20Character } from './lib/v20';
+import { isVampireEdition, listV20Characters, newV20SaveKey, parseV20Character } from './lib/v20';
 import {PredatorBenefits} from './components/PredatorBenefits';
 import {powerPrerequisitesMet} from "./lib/powerRequirements";
 import {PdfButton} from './components/PdfButton';
@@ -488,6 +489,7 @@ const gothicBackgroundStyle = {background:'var(--app-bg)'};
 // --- APP COMPONENT --- //
 const SF20Creation = lazy(() => import('./components/SF20Creation').then(module => ({ default: module.SF20Creation })));
 const M20Creation = lazy(() => import('./components/M20Creation').then(module => ({ default: module.M20Creation })));
+const DarkMageCreation = lazy(() => import('./components/DarkMageCreation').then(module => ({ default: module.DarkMageCreation })));
 const V20Creation = lazy(() => import('./components/V20Creation').then(module => ({ default: module.V20Creation })));
 const ExpansionCreation = lazy(() => import('./components/ExpansionCreation').then(module => ({ default: module.ExpansionCreation })));
 const WraithCreation = lazy(() => import('./components/WraithCreation').then(module => ({ default: module.WraithCreation })));
@@ -539,6 +541,7 @@ const App: React.FC = () => {
     const [orientSession, setOrientSession] = useState<string | null>(null);
     const [w2Session, setW2Session] = useState<{ key: string; edition: GarouEdition } | null>(null);
     const [otherSession, setOtherSession] = useState<{ key: string; edition: OtherEdition } | null>(null);
+    const [darkMageSession, setDarkMageSession] = useState<string | null>(null);
     const [v20Session, setV20Session] = useState<string | null>(null);
     useEffect(() => theme.setGame(v20Session ? GameType.Vampire : oCharacter.gameType), [v20Session, oCharacter.gameType]);
     const characterRef=useRef(oCharacter);
@@ -817,7 +820,15 @@ const App: React.FC = () => {
                     setOtherSession({ key, edition: imported.edition });
                     return;
                 }
-                if (oLoaded?.edition === 'v20' || oLoaded?.edition === 'ebony' || oLoaded?.edition === 'v3' || oLoaded?.edition === 'v2' || oLoaded?.edition === 'v1') {
+                if (oLoaded?.edition === 'darkMage') {
+                    const imported = parseDarkMage(oLoaded);
+                    const key = darkMageSaveKey();
+                    localStorage.setItem(key, JSON.stringify(imported));
+                    setView('home');
+                    setDarkMageSession(key);
+                    return;
+                }
+                if (isVampireEdition(oLoaded?.edition)) {
                     const imported = parseV20Character(oLoaded);
                     const key = newV20SaveKey(imported.edition);
                     localStorage.setItem(key, JSON.stringify(imported));
@@ -1473,15 +1484,21 @@ const App: React.FC = () => {
         </Suspense>
     </div>;
 
+    if (darkMageSession) return <div key={darkMageSession} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+        <Suspense fallback={<p role="status">Carregando criação…</p>}><DarkMageCreation storageKey={darkMageSession} onBack={() => setDarkMageSession(null)} /></Suspense>
+    </div>;
     let v20Characters: ReturnType<typeof listV20Characters> = [];
     let w2Characters: typeof v20Characters = [];
     let w3Characters: typeof v20Characters = [];
     let orientCharacters: typeof v20Characters = [];
     let ebonyCharacters: typeof v20Characters = [];
+    let ghoulCharacters: typeof v20Characters = [];
+    let victorianCharacters: typeof v20Characters = [];
+    let darkMageCharacters: typeof v20Characters = [];
     let v3Characters: typeof v20Characters = [];
     let v2Characters: typeof v20Characters = [];
     let v1Characters: typeof v20Characters = [];
-    const expansionCharacters: Record<ExpansionEdition, typeof v20Characters> = { hunter1: [], daFae: [], lost1: [], promethean1: [], geist1: [] };
+    const expansionCharacters: Record<ExpansionEdition, typeof v20Characters> = { hunted1: [], awakening1: [], hunter1: [], daFae: [], lost1: [], promethean1: [], geist1: [] };
     const wraithCharacters: Record<WraithEdition, typeof v20Characters> = { wr1: [], wr2: [], wr20: [] };
     const otherCharacters: Record<OtherEdition, typeof v20Characters> = { darkness1: [], requiem1: [], requiem2: [], changeling2: [] };
     if (view === 'home' && !v20Session) {
@@ -1492,6 +1509,9 @@ const App: React.FC = () => {
             w3Characters = w2Library(localStorage, 'w3');
             orientCharacters = orientLibrary(localStorage);
             ebonyCharacters = listV20Characters(localStorage, 'ebony');
+            ghoulCharacters = listV20Characters(localStorage, 'ghoul');
+            victorianCharacters = listV20Characters(localStorage, 'victorian');
+            darkMageCharacters = darkMageLibrary(localStorage);
             v3Characters = listV20Characters(localStorage, 'v3');
             v1Characters = listV20Characters(localStorage, 'v1');
             for (const edition of Object.keys(otherTitles).filter(isOtherEdition)) otherCharacters[edition] = otherLibrary(localStorage, edition); } catch { /* Storage may be disabled. */ }
@@ -1532,6 +1552,9 @@ const App: React.FC = () => {
             }}
             orientCharacters={orientCharacters} onStartOrient={key => setOrientSession(key ?? orientSaveKey())}
             ebonyCharacters={ebonyCharacters} onStartEbony={key => setV20Session(key ?? newV20SaveKey('ebony'))}
+            historicalCharacters={{ ghoul: ghoulCharacters, victorian: victorianCharacters, darkMage: darkMageCharacters }}
+            onStartHistorical={(edition, key) => edition === 'darkMage'
+                ? setDarkMageSession(key ?? darkMageSaveKey()) : setV20Session(key ?? newV20SaveKey(edition))}
             v3Characters={v3Characters} onStartV3={key => setV20Session(key ?? newV20SaveKey('v3'))}
             onStartV1={key => setV20Session(key ?? newV20SaveKey('v1'))}
             onStartOther={(edition, key) => setOtherSession({ edition, key: key ?? otherSaveKey(edition) })} sf20Characters={sf20Characters} onStartSF20={key => setSF20Session(key ?? fighterKey())} onDeleteSF20={key => {

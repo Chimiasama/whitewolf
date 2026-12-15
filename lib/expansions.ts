@@ -1,3 +1,6 @@
+import { historicTraits } from '../data/historicalVampire';
+import { arcana, awakeningPaths, awakeningOrders, awakeningMerits } from '../data/awakening1';
+import { huntedSkills, huntedBackgrounds, huntedVirtues, huntedNumina, huntedPsychics, huntedSorcery, huntedTraits } from '../data/hunted1';
 import { darkness1Merits } from '../data/darkness1Merits';
 import { darkness1Label } from '../data/darkness1Labels';
 import { vices, virtues, attributeGroups, skillGroups, newOtherCharacter, purchasedCost, derived, meritRequirement } from './otherClassic';
@@ -6,6 +9,8 @@ import { isExpansionEdition, type ExpansionEdition } from './expansionEditions';
 export type ExpansionPower = { id: string; name: string; group: string; level: number; optional?: boolean; kiswah?: boolean };
 type Book = { powers: ExpansionPower[]; refs: Record<string, {text: string; book: string; line: number}> };
 const bookLoaders = {
+  hunted1: () => import('../data/expansionBooks/hunted1'),
+  awakening1: () => import('../data/expansionBooks/awakening1'),
   hunter1: () => import('../data/expansionBooks/hunter1'),
   daFae: () => import('../data/expansionBooks/daFae'),
   lost1: () => import('../data/expansionBooks/lost1'),
@@ -89,6 +94,8 @@ export type ExpansionCharacter = ReturnType<typeof newExpansion>;
 export function newExpansion(edition: ExpansionEdition) {
   return {
     edition, schemaVersion: 1, name:'', concept:'', lineage:'', affiliation:'', variant:'', nature:'', demeanor:'', notes:'',
+    motivation:'', method:'', residence:'', player:'', chronicle:'',
+    customRotes: [] as { name: string; requirements: Ratings }[],
     beastSpecialty: '', manifestations: [] as string[], keys: [] as string[], echoes: [] as string[], minorAspects: [] as string[], majorAspects: [] as string[],
     attributes:{} as Ratings, skills:{} as Ratings, advantages:{} as Ratings, powers:{} as Ratings, reserves:{} as Ratings,
     bonus:{} as Partial<Record<Group, Ratings>>, optional:false, kiswahExceptions:false, selected:[] as string[],
@@ -97,33 +104,36 @@ export function newExpansion(edition: ExpansionEdition) {
     step:0, complete:false,
   };
 }
-export const chronicleEdition = (edition: ExpansionEdition) => edition !== 'hunter1' && edition !== 'daFae';
+export const chronicleEdition = (edition: ExpansionEdition) => edition !== 'hunted1' && edition !== 'hunter1' && edition !== 'daFae';
 export const expansionAttributes = (edition: ExpansionEdition) => chronicleEdition(edition) ? attributeGroups(human) : classicAttributes;
 export const expansionSkills = (edition: ExpansionEdition, optional = false): Record<string, readonly string[]> =>
-  chronicleEdition(edition) ? skillGroups(human) : edition === 'daFae' ? faeSkills
+  chronicleEdition(edition) ? skillGroups(human) : edition === 'hunted1' ? huntedSkills : edition === 'daFae' ? faeSkills
     : Object.fromEntries(Object.entries(expansionBook('hunter1').skills).map(([group,names]) => [
       group, optional ? [...names, ...(expansionBook('hunter1').companionSkills as Record<string,string[]>)[group]] : names,
     ]));
 export const expansionLabel = (edition: ExpansionEdition, name: string) => chronicleEdition(edition) ? darkness1Label(name) : name;
 export const sumRatings = (values: Ratings) => Object.values(values).reduce((total, value) => total + value, 0);
 export const expansionBudgets = (edition: ExpansionEdition) => ({
-  attributes: edition === 'daFae' ? [7,5,3] : edition === 'hunter1' ? [6,4,3] : [5,4,3],
+  attributes: edition === 'daFae' ? [7,5,3] : edition === 'hunter1' || edition === 'hunted1' ? [6,4,3] : [5,4,3],
   skills: edition === 'daFae' ? [13,9,5] : [11,7,4],
 });
 export const lineageOptions = (edition: ExpansionEdition, optional = false) => ({
+  hunted1: [], awakening1: Object.keys(awakeningPaths),
   hunter1: Object.keys(hunterCreeds).slice(0, optional ? undefined : 7),
   daFae: Object.keys(faeOrigins), lost1: Object.keys(lostSeemings), promethean1: ['Frankenstein','Galateia','Osíris','Tammuz','Ulgan'],
   geist1: Object.keys(geistKeys),
 })[edition];
 export const affiliationOptions = (edition: ExpansionEdition) => ({
+  hunted1: [], awakening1: Object.keys(awakeningOrders),
   hunter1: [], daFae: courts, lost1: [...courts.slice(0,4),'Sem Corte'], promethean1: Object.keys(refinements), geist1: geistArchetypes,
 })[edition];
 export const natureOptions = (edition: ExpansionEdition, demeanor = false, optional = false) =>
   chronicleEdition(edition) ? demeanor ? vices : virtues
     : edition === 'hunter1' && optional ? [...archetypes, ...expansionBook('hunter1').companionArchetypes] : archetypes;
 export const supernaturalTrait = (edition: ExpansionEdition) =>
-  edition === 'lost1' ? 'Wyrd' : edition === 'promethean1' ? 'Azoth' : 'Psique';
+  edition === 'awakening1' ? 'Gnose' : edition === 'lost1' ? 'Wyrd' : edition === 'promethean1' ? 'Azoth' : 'Psique';
 const specialMerits: Partial<Record<ExpansionEdition, Record<string, number[]>>> = {
+  awakening1: awakeningMerits,
   lost1: { Manto:[1,2,3,4,5], Colheita:[1,2,3,4,5], 'Identidade Nova':[1,2,4],
     ...Object.fromEntries(courts.slice(0,4).map(court => [`Benevolência da Corte · ${court}`,[1,2,3,4,5]])),
     'Vazio · Tamanho':[1,2,3,4,5], 'Vazio · Amenidades':[1,2,3,4,5], 'Vazio · Portas':[1,2,3,4,5], 'Vazio · Guarda':[1,2,3,4,5] },
@@ -132,18 +142,21 @@ const specialMerits: Partial<Record<ExpansionEdition, Record<string, number[]>>>
     'Assombração · Utilidade':[1,2,3,4,5], 'Assombração · Segurança':[1,2,3,4,5] },
 };
 export function expansionMerits(c: ExpansionCharacter): Record<string, number[]> {
+  if (c.edition === 'hunted1') return Object.fromEntries(huntedBackgrounds.map(name => [name,[1,2,3,4,5]]));
   if (c.edition === 'hunter1' || c.edition === 'daFae') return Object.fromEntries([...backgrounds[c.edition], ...(c.edition === 'hunter1' && c.optional ? expansionBook('hunter1').companionBackgrounds : [])].map(name => [name, [1,2,3,4,5]]));
   return {
     ...Object.fromEntries(Object.entries(darkness1Merits).filter(([,merit]) => !merit.mortal).map(([name,merit]) => [name,merit.dots])),
-    ...specialMerits[c.edition],
+    ...Object.fromEntries(Object.entries(specialMerits[c.edition] ?? {}).filter(([name]) =>
+      c.edition !== 'awakening1' || !awakeningOrders[c.affiliation]?.length || name !== 'Língua Sublime')),
+
   };
 }
 export const powerGroups = (edition: ExpansionEdition) => edition === 'hunter1' ? ['Zelo','Visão','Misericórdia']
-  : edition === 'daFae' ? faeDomains : edition === 'geist1' ? manifestations : [];
+  : edition === 'hunted1' ? huntedVirtues : edition === 'awakening1' ? arcana : edition === 'daFae' ? faeDomains : edition === 'geist1' ? manifestations : [];
 export const expansionPowerName = (edition: ExpansionEdition) =>
-  ({ hunter1:'Virtudes', daFae:'Domínios', geist1:'Manifestações', lost1:'Contratos', promethean1:'Transmutações' })[edition];
+  ({ hunted1:'Virtudes', awakening1:'Arcanos', hunter1:'Virtudes', daFae:'Domínios', geist1:'Manifestações', lost1:'Contratos', promethean1:'Transmutações' })[edition];
 export const expansionReserveNames = (edition: ExpansionEdition) =>
-  chronicleEdition(edition) ? [supernaturalTrait(edition)] : edition === 'daFae' ? ['Brumas','Tecitura','Força de Vontade'] : ['Convicção','Força de Vontade'];
+  edition === 'hunted1' ? ['Humanidade','Força de Vontade',...huntedNumina] : chronicleEdition(edition) ? [supernaturalTrait(edition)] : edition === 'daFae' ? ['Brumas','Tecitura','Força de Vontade'] : ['Convicção','Força de Vontade'];
 export const traitNames = (c: ExpansionCharacter, group: Group): string[] => {
   if (group === 'attributes') return Object.values(expansionAttributes(c.edition)).flat();
   if (group === 'skills') return Object.values(expansionSkills(c.edition,c.optional)).flat();
@@ -153,7 +166,12 @@ export const traitNames = (c: ExpansionCharacter, group: Group): string[] => {
 };
 export function expansionValue(c: ExpansionCharacter, group: Group, name: string) {
   const value = (c[group][name] ?? 0) + (c.bonus[group]?.[name] ?? 0);
-  if (group === 'attributes') return 1 + value;
+  if (group === 'attributes') return 1 + value + Number(c.edition === 'awakening1' && awakeningPaths[c.lineage]?.resistance === name);
+  if (c.edition === 'hunted1' && group === 'powers') return 1 + value;
+  if (c.edition === 'hunted1' && group === 'reserves') {
+    if (name === 'Humanidade') return expansionValue(c,'powers','Consciência') + expansionValue(c,'powers','Autocontrole') + value;
+    if (name === 'Força de Vontade') return expansionValue(c,'powers','Coragem') + value;
+  }
   if (group !== 'reserves') return value;
   if (chronicleEdition(c.edition)) return 1 + value;
   if (name === 'Força de Vontade') return (c.edition === 'daFae' || c.variant === 'Kiswah' ? 4 : 3) + value;
@@ -161,23 +179,30 @@ export function expansionValue(c: ExpansionCharacter, group: Group, name: string
   return (faeOrigins[c.lineage]?.[name === 'Brumas' ? 0 : 1] ?? 0) + value;
 }
 export const bonusCost = (edition: ExpansionEdition, group: Group, name: string) =>
-  group === 'attributes' ? 5 : group === 'skills' ? 2 : group === 'advantages' ? 1 : group === 'powers' ? 7
+  group === 'attributes' ? 5 : group === 'skills' ? 2 : group === 'advantages' ? 1 : group === 'powers' ? (edition === 'hunted1' ? 1 : 7)
+    : edition === 'hunted1' ? (huntedPsychics.includes(name) ? 7 : name === 'Fé' ? 5 : huntedSorcery.includes(name) ? 2 : 1)
     : edition === 'hunter1' ? 1 : name === 'Força de Vontade' ? 2 : 4;
-export const expansionBonus = (c: ExpansionCharacter) => (c.edition === 'hunter1' ? 21 : 15)
+export const expansionBonus = (c: ExpansionCharacter) => (c.edition === 'hunter1' || c.edition === 'hunted1' ? 21 : 15)
   - (Object.entries(c.bonus) as [Group, Ratings][]).reduce((total,[group, values]) => total +
     Object.entries(values).reduce((cost,[name,value]) => cost + bonusCost(c.edition, group, name) * value, 0),0)
   - (c.edition === 'daFae' ? c.specialties.filter(s => traitNames(c,'skills').includes(s.skill) && s.name.trim()).length : 0)
+  - (c.edition === 'hunted1' ? Math.max(0,huntedPsychics.filter(name => c.bonus.reserves?.[name]).length - 1) * 7 : 0)
+  - (c.edition === 'hunted1' ? chosenExpansionPowers(c).reduce((sum,power) => sum + 2 * power.level,0) : 0)
   - c.traits.reduce((total, item) => total + item.value, 0);
-export const initialPowerBudget = (c: ExpansionCharacter) => c.edition === 'daFae' ? faeOrigins[c.lineage]?.[2] ?? 0 : 3;
+export const initialPowerBudget = (c: ExpansionCharacter) => c.edition === 'daFae' ? faeOrigins[c.lineage]?.[2] ?? 0 : c.edition === 'hunted1' ? 7 : c.edition === 'awakening1' ? 6 : 3;
 export const advantageCost = (c: ExpansionCharacter) => chronicleEdition(c.edition)
   ? Object.values(c.advantages).reduce((total, value) => total + purchasedCost(human, value), 0) + 3 * sumRatings(c.reserves)
   : sumRatings(c.advantages);
-export const powerBudget = (edition: ExpansionEdition) => edition === 'lost1' ? 5 : 3;
+export const powerBudget = (edition: ExpansionEdition) => edition === 'awakening1' ? 6 : edition === 'lost1' ? 5 : 3;
 export const classicLimit = (c: ExpansionCharacter, group: Group, name: string, bonus: boolean) => {
   if (group === 'skills') {
     if (c.edition === 'hunter1' && c.variant === 'Kiswah' && name === 'Armas de Fogo') return 1;
     return chronicleEdition(c.edition) || bonus ? 5 : 3;
   }
+  if (c.edition === 'hunted1' && group === 'reserves' && huntedNumina.includes(name)) return 5;
+  if (c.edition === 'hunted1' && group === 'powers') return 5;
+  if (c.edition === 'awakening1' && group === 'attributes' && awakeningPaths[c.lineage]?.resistance === name) return 6;
+  if (c.edition === 'awakening1' && group === 'powers' && awakeningPaths[c.lineage]?.inferior === name) return 2;
   if (group === 'reserves') return name === 'Convicção' ? 8 : chronicleEdition(c.edition) ? 3 : 10;
   if (group === 'powers') return 3;
   return 5;
@@ -194,7 +219,15 @@ const statsByPath = (list: ExpansionPower[], group: string) => Math.max(0, ...li
 
 export function powerProblem(c: ExpansionCharacter, power: ExpansionPower, other: ExpansionPower[]) {
   const list = [...other, power];
-  if (c.edition === 'hunter1') {
+  if (c.edition === 'hunted1') {
+    if (!c.bonus.reserves?.['Invocação de Feitiço']) return 'Exige Invocação de Feitiço.';
+    if (c.traits.some(item => item.name === 'Vontade Fraca')) return 'Vontade Fraca impede Taumaturgia.';
+    if (expansionValue(c,'attributes',power.group) < power.level) return `Exige ${power.group} ${power.level}.`;
+    if (expansionBonus(c) < (c.selected.includes(power.id) ? 0 : 2 * power.level)) return 'Pontos de Bônus insuficientes.';
+  } else if (c.edition === 'awakening1') {
+    if ((c.powers[power.group] ?? 0) < power.level) return 'A graduação do Arcano é insuficiente.';
+    if (awakeningRoteCost(c,list) > 6) return 'Os Clássicos excedem os seis pontos iniciais.';
+  } else if (c.edition === 'hunter1') {
     const virtue = pathVirtue(power.group);
     if (power.kiswah && c.variant !== 'Kiswah') return 'Requer o modelo Kiswah.';
     if (power.optional && !c.optional) return 'Requer autorização para usar o Companheiro.';
@@ -237,6 +270,22 @@ export function powerProblem(c: ExpansionCharacter, power: ExpansionPower, other
   return '';
 }
 
+export const roteLevel = (rote: ExpansionCharacter['customRotes'][number]) => Math.max(0, ...Object.values(rote.requirements));
+export const awakeningRoteCost = (c: ExpansionCharacter, known = chosenExpansionPowers(c)) =>
+  known.reduce((total, power) => total + power.level, 0) + c.customRotes.reduce((total, rote) => total + roteLevel(rote), 0);
+export const awakeningRoteValid = (c: ExpansionCharacter, rote: ExpansionCharacter['customRotes'][number]) =>
+  !!rote.name.trim() && roteLevel(rote) > 0 && Object.entries(rote.requirements).every(([name,dots]) =>
+    arcana.includes(name) && Number.isInteger(dots) && dots >= 1 && dots <= (c.powers[name] ?? 0));
+const mortalGuideQualities = new Set(['Talento Matemático','Memória Eidética','Código de Honra','Temerário',
+  'Aptidão para Informática','Linguista Nato','Amor Verdadeiro','Médium','Articulações Ultraflexíveis','Corpo Grande']);
+const mortalGuideFlaws = new Set(['Compulsão','Cabeça Quente','Inimigo','Alérgico','Estatura Baixa','Desfigurado',
+  'Criança','Monstruoso','Vingança','Ódio','Pesadelos','Amnésia','Fobia','Objetivo Condutor']);
+export const huntedTraitOptions = () => [
+  ...huntedTraits.map(([name,value]) => ({ name,values:[value] as number[] })),
+  ...historicTraits('guide','quality').filter(([name]) => mortalGuideQualities.has(name)).map(([name,...values]) => ({name,values})),
+  ...historicTraits('guide','flaw').filter(([name]) => mortalGuideFlaws.has(name)).map(([name,...values]) => ({name,values:values.map(value => -value)})),
+];
+
 export function expansionSpecialties(c: ExpansionCharacter) {
   if (c.edition !== 'lost1') return c.specialties;
   const granted = [];
@@ -254,7 +303,16 @@ export function expansionSpecialties(c: ExpansionCharacter) {
 
 export function expansionDerived(c: ExpansionCharacter): Record<string, number> {
   const values = Object.fromEntries(expansionReserveNames(c.edition).map(name => [name, expansionValue(c,'reserves',name)]));
-  if (!chronicleEdition(c.edition)) return { ...values, Vitalidade: 7 };
+  if (!chronicleEdition(c.edition)) return { ...Object.fromEntries(Object.entries(values).filter(([name,value]) =>
+    c.edition !== 'hunted1' || value > 0 || ['Humanidade','Força de Vontade'].includes(name))), Vitalidade: 7 + Number(c.edition === 'hunted1' && c.traits.some(item => item.name === 'Corpo Grande')) };
+  if (c.edition === 'awakening1') {
+    const favored = awakeningPaths[c.lineage]?.resistance;
+    const { Moralidade, ...base } = derived({ ...human, merits:c.advantages,
+      attributes:{ ...c.attributes, ...(favored ? { [favored]:(c.attributes[favored] ?? 0) + 1 } : {}) } });
+    return { ...base, ...values, Sabedoria:Moralidade, 'Mana inicial':Moralidade,
+      'Reserva de Mana':9 + values.Gnose, 'Mana por turno':values.Gnose,
+      'Língua Sublime':Number(Boolean(awakeningOrders[c.affiliation]?.length || c.advantages['Língua Sublime'])) };
+  }
   const { Moralidade: _, ...base } = derived({ ...human, attributes:c.attributes, merits:c.advantages });
   if (c.edition === 'geist1') return { ...base, ...values, Sinergia:7, 'Plasma inicial':Math.floor((values.Psique === 1 ? 10 : values.Psique === 2 ? 11 : 12) / 2) + (c.advantages['Assombração · Resíduos'] ?? 0) };
   if (c.edition === 'lost1') {
@@ -267,7 +325,8 @@ export function expansionDerived(c: ExpansionCharacter): Record<string, number> 
 export function expansionIssues(c: ExpansionCharacter) {
   const issues:string[] = [];
   const chronicle = chronicleEdition(c.edition);
-  if (!c.name.trim() || !c.concept.trim() || !lineageOptions(c.edition,c.optional).includes(c.lineage) || !c.nature || !c.demeanor) issues.push('Preencha a identidade e as escolhas iniciais do personagem.');
+  if (!c.name.trim() || !c.concept.trim() || (c.edition === 'hunted1' ? !c.motivation.trim() || !c.method.trim()
+    : !lineageOptions(c.edition,c.optional).includes(c.lineage) || !c.nature || !c.demeanor)) issues.push('Preencha a identidade e as escolhas iniciais do personagem.');
   if (affiliationOptions(c.edition).length && !affiliationOptions(c.edition).includes(c.affiliation)) issues.push('Escolha a segunda característica de identidade.');
   for (const group of ['attributes','skills'] as const) {
     const groups = group === 'attributes' ? expansionAttributes(c.edition) : expansionSkills(c.edition,c.optional);
@@ -286,11 +345,32 @@ export function expansionIssues(c: ExpansionCharacter) {
     const specialties = c.specialties.filter(s => c.skills[s.skill] > 0 && s.name.trim());
     if (new Set(specialties.map(s => `${s.skill}:${s.name.trim().toLowerCase()}`)).size !== 3) issues.push('Registre três especializações distintas em Habilidades que você possui.');
     for (const [name,value] of Object.entries(c.advantages)) {
-      if (value && (!expansionMerits(c)[name]?.includes(value) || meritRequirement({...human,attributes:c.attributes,skills:c.skills,merits:c.advantages},name))) issues.push(`Revise os pré-requisitos de ${expansionLabel(c.edition,name)}.`);
+      if (value && (!expansionMerits(c)[name]?.includes(value) || meritRequirement({...human,attributes:Object.fromEntries(traitNames(c,'attributes').map(attr => [attr,expansionValue(c,'attributes',attr)-1])),skills:c.skills,merits:c.advantages},name))) issues.push(`Revise os pré-requisitos de ${expansionLabel(c.edition,name)}.`);
     }
   } else if (expansionBonus(c) < 0 || c.traits.filter(item => item.value < 0).reduce((sum,item) => sum - item.value,0) > 7) issues.push('Revise o orçamento de Pontos de Bônus.');
-  if (c.traits.length && (c.edition !== 'daFae' || new Set(c.traits.map(item => item.name)).size !== c.traits.length ||
-    c.traits.some(item => !faeTraits().find(trait => trait.name === item.name)?.values.includes(item.value)))) {
+  if (c.edition === 'hunted1') {
+    if (c.traits.filter(item => item.value > 0).reduce((sum,item) => sum + item.value,0) > 7) issues.push('Qualidades podem custar até 7 pontos.');
+    if (c.traits.some(item => item.name === 'Punho de Deus') && expansionValue(c,'reserves','Humanidade') < 7) issues.push('Punho de Deus exige Humanidade 7.');
+    if (huntedSorcery.some(name => c.bonus.reserves?.[name]) && c.traits.some(item => item.name === 'Vontade Fraca')) issues.push('Vontade Fraca impede Taumaturgia.');
+    if (huntedSorcery.slice(1).some(name => c.bonus.reserves?.[name]) && !c.bonus.reserves?.['Invocação de Feitiço']) issues.push('Compre Invocação de Feitiço antes das outras Habilidades taumatúrgicas.');
+  }
+  if (c.edition === 'awakening1') {
+    const ruling = awakeningPaths[c.lineage]?.ruling ?? [];
+    const assigned = Object.entries(c.powers).filter(([, dots]) => dots > 0);
+    const valid = assigned.some(([extra,dots]) => {
+      const base = assigned.map(([name,value]) => [name,value - Number(name === extra)] as const).filter(([,value]) => value > 0);
+      return dots > 0 && base.map(([,value]) => value).sort().join(',') === '1,2,2' &&
+        ruling.length === 2 && ruling.every(name => base.some(([arcano]) => arcano === name));
+    });
+    if (!valid) issues.push('Distribua 2/2/1 entre três Arcanos, incluindo os dois Regentes, e acrescente o sexto ponto.');
+    const roteNames = [...chosenExpansionPowers(c).map(power => power.name),...c.customRotes.map(rote => rote.name)];
+    if (awakeningRoteCost(c) !== 6 || c.customRotes.some(rote => !awakeningRoteValid(c,rote)) ||
+      new Set(roteNames.map(name => name.trim().toLocaleLowerCase('pt-BR'))).size !== roteNames.length)
+      issues.push('Distribua seis pontos em Clássicos distintos e cumpra seus requisitos de Arcanos.');
+    if (c.affiliation === 'Apóstata' && c.advantages['Status na Ordem']) issues.push('Status na Ordem exige filiação.');
+  }
+  if (c.traits.length && (!['daFae','hunted1'].includes(c.edition) || new Set(c.traits.map(item => item.name)).size !== c.traits.length ||
+    c.traits.some(item => !(c.edition === 'hunted1' ? huntedTraitOptions() : faeTraits()).find(trait => trait.name === item.name)?.values.includes(item.value)))) {
     issues.push('Revise as Qualidades e Defeitos disponíveis na edição.');
   }
   if (c.edition === 'hunter1') {
@@ -367,6 +447,14 @@ export function parseExpansion(input: unknown): ExpansionCharacter {
     return name;
   };
   for (const field of ['name','concept','notes','variant'] as const) c[field] = readText(value[field]);
+  if (c.edition === 'hunted1' || c.edition === 'awakening1') {
+    for (const field of ['motivation','method','residence','player','chronicle'] as const) c[field] = readText(value[field] ?? '');
+  }
+  if (c.edition === 'awakening1') c.customRotes = readArray(value.customRotes ?? [],6).map(item => {
+    const rote = readObject(item);
+    return { name:readText(rote.name), requirements:Object.fromEntries(Object.entries(readObject(rote.requirements)).map(([name,dots]) =>
+      [choice(name,arcana),readNumber(dots,1,3)])) };
+  });
   if (c.edition === 'lost1') c.beastSpecialty = readText(value.beastSpecialty ?? '');
   c.optional = value.optional === true;
   c.kiswahExceptions = value.kiswahExceptions === true;
@@ -391,7 +479,7 @@ export function parseExpansion(input: unknown): ExpansionCharacter {
     const names = traitNames(c,group);
     return Object.fromEntries(Object.entries(readObject(input)).flatMap(([name,amount]) => {
       if (!names.includes(name)) throw new Error('Característica inválida.');
-      const max = classicLimit(c,group,name,spendingBonus) - (group === 'attributes' ? 1 : chronicleEdition(c.edition) && group === 'reserves' ? 1 : 0);
+      const max = (c.edition === 'awakening1' && group === 'powers' ? 3 : group === 'attributes' ? 5 : classicLimit(c,group,name,spendingBonus)) - (group === 'attributes' || c.edition === 'hunted1' && group === 'powers' ? 1 : chronicleEdition(c.edition) && group === 'reserves' ? 1 : 0);
       const score = readNumber(amount,0,max);
       return score ? [[name,score]] : [];
     }));
