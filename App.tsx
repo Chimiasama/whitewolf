@@ -751,6 +751,86 @@ const App: React.FC = () => {
 
     const [, refreshClassicLibrary] = useState(0);
 
+    async function openClassicCharacter(oLoaded: Record<string, unknown> | null) {
+        if (oLoaded?.edition === 'sf20') {
+            const imported = parseFighter(oLoaded);
+            const key = fighterKey();
+            localStorage.setItem(key, JSON.stringify(imported));
+            setView('home');
+            setSF20Session(key);
+            return true;
+        }
+        if (oLoaded?.edition === 'm20') {
+            const imported = parseMage(oLoaded);
+            const key = mageKey();
+            localStorage.setItem(key, JSON.stringify(imported));
+            setView('home');
+            setM20Session(key);
+            return true;
+        }
+        if (isExpansionEdition(oLoaded?.edition)) {
+            const { loadExpansionBook, parseExpansion } = await import('./lib/expansions');
+            await loadExpansionBook(oLoaded.edition);
+            const imported = parseExpansion(oLoaded);
+            const key = expansionKey(imported.edition);
+            localStorage.setItem(key, JSON.stringify(imported));
+            setView('home');
+            setExpansionSession({ key, edition: imported.edition });
+            return true;
+        }
+        if (isWraithEdition(oLoaded?.edition)) {
+            const { parseWraith } = await import('./lib/wraith');
+            const imported = parseWraith(oLoaded);
+            const key = wraithSaveKey(imported.edition);
+            localStorage.setItem(key, JSON.stringify(imported));
+            setView('home');
+            setWraithSession({ key, edition: imported.edition });
+            return true;
+        }
+        if (oLoaded?.edition === 'orient') {
+            const imported = parseOrient(oLoaded);
+            const key = orientSaveKey();
+            localStorage.setItem(key, JSON.stringify(imported));
+            setView('home');
+            setOrientSession(key);
+            return true;
+        }
+        if (oLoaded?.edition === 'w2' || oLoaded?.edition === 'w3') {
+            const {parseW2} = await import('./lib/w2');
+            const imported = parseW2(oLoaded);
+            const key = w2SaveKey(imported.edition);
+            localStorage.setItem(key, JSON.stringify(imported));
+            setView('home');
+            setW2Session({ key, edition: imported.edition });
+            return true;
+        }
+        if (isOtherEdition(oLoaded?.edition)) {
+            const imported = parseOtherCharacter(oLoaded);
+            const key = otherSaveKey(imported.edition);
+            localStorage.setItem(key, JSON.stringify(imported));
+            setView('home');
+            setOtherSession({ key, edition: imported.edition });
+            return true;
+        }
+        if (oLoaded?.edition === 'darkMage') {
+            const imported = parseDarkMage(oLoaded);
+            const key = darkMageSaveKey();
+            localStorage.setItem(key, JSON.stringify(imported));
+            setView('home');
+            setDarkMageSession(key);
+            return true;
+        }
+        if (isVampireEdition(oLoaded?.edition)) {
+            const imported = parseV20Character(oLoaded);
+            const key = newV20SaveKey(imported.edition);
+            localStorage.setItem(key, JSON.stringify(imported));
+            setView('home');
+            setV20Session(key);
+            return true;
+        }
+        return false;
+    }
+
     const fnImportJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -760,82 +840,7 @@ const App: React.FC = () => {
         reader.onload = async (event) => {
             try {
                 const oLoaded = JSON.parse(event.target?.result as string);
-                if (oLoaded?.edition === 'sf20') {
-                    const imported = parseFighter(oLoaded);
-                    const key = fighterKey();
-                    localStorage.setItem(key, JSON.stringify(imported));
-                    setView('home');
-                    setSF20Session(key);
-                    return;
-                }
-                if (oLoaded?.edition === 'm20') {
-                    const imported = parseMage(oLoaded);
-                    const key = mageKey();
-                    localStorage.setItem(key, JSON.stringify(imported));
-                    setView('home');
-                    setM20Session(key);
-                    return;
-                }
-                if (isExpansionEdition(oLoaded?.edition)) {
-                    const { loadExpansionBook, parseExpansion } = await import('./lib/expansions');
-                    await loadExpansionBook(oLoaded.edition);
-                    const imported = parseExpansion(oLoaded);
-                    const key = expansionKey(imported.edition);
-                    localStorage.setItem(key, JSON.stringify(imported));
-                    setView('home');
-                    setExpansionSession({ key, edition: imported.edition });
-                    return;
-                }
-                if (isWraithEdition(oLoaded?.edition)) {
-                    const { parseWraith } = await import('./lib/wraith');
-                    const imported = parseWraith(oLoaded);
-                    const key = wraithSaveKey(imported.edition);
-                    localStorage.setItem(key, JSON.stringify(imported));
-                    setView('home');
-                    setWraithSession({ key, edition: imported.edition });
-                    return;
-                }
-                if (oLoaded?.edition === 'orient') {
-                    const imported = parseOrient(oLoaded);
-                    const key = orientSaveKey();
-                    localStorage.setItem(key, JSON.stringify(imported));
-                    setView('home');
-                    setOrientSession(key);
-                    return;
-                }
-                if (oLoaded?.edition === 'w2' || oLoaded?.edition === 'w3') {
-                    const {parseW2} = await import('./lib/w2');
-                    const imported = parseW2(oLoaded);
-                    const key = w2SaveKey(imported.edition);
-                    localStorage.setItem(key, JSON.stringify(imported));
-                    setView('home');
-                    setW2Session({ key, edition: imported.edition });
-                    return;
-                }
-                if (isOtherEdition(oLoaded?.edition)) {
-                    const imported = parseOtherCharacter(oLoaded);
-                    const key = otherSaveKey(imported.edition);
-                    localStorage.setItem(key, JSON.stringify(imported));
-                    setView('home');
-                    setOtherSession({ key, edition: imported.edition });
-                    return;
-                }
-                if (oLoaded?.edition === 'darkMage') {
-                    const imported = parseDarkMage(oLoaded);
-                    const key = darkMageSaveKey();
-                    localStorage.setItem(key, JSON.stringify(imported));
-                    setView('home');
-                    setDarkMageSession(key);
-                    return;
-                }
-                if (isVampireEdition(oLoaded?.edition)) {
-                    const imported = parseV20Character(oLoaded);
-                    const key = newV20SaveKey(imported.edition);
-                    localStorage.setItem(key, JSON.stringify(imported));
-                    setView('home');
-                    setV20Session(key);
-                    return;
-                }
+                if (await openClassicCharacter(oLoaded)) return;
                 const normalized=fnNormalizeCharacter(oLoaded);
                 fnSetCharacter(normalized);
                 setActiveSaveName(null);
@@ -1538,6 +1543,12 @@ const App: React.FC = () => {
 
     if(view==='home')return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
         <StartScreen onLibraryOpen={() => refreshClassicLibrary(value => value + 1)} fifthSaves={fifthSaves} onOpenFifth={fnLoadCharacter} onDeleteFifth={name => {fnDeleteCharacter(name); refreshClassicLibrary(value => value + 1);}} draft={draftSummary} v1Characters={v1Characters} otherCharacters={otherCharacters}
+            onStartClassicNpc={async (edition, role, scale) => {
+                const { generateClassicNpc } = await import('./lib/classicNpc');
+                if (!await openClassicCharacter(await generateClassicNpc(edition, role, scale, sLocale))) {
+                    throw new Error('A edição escolhida não tem um criador de fichas associado.');
+                }
+            }}
             expansionCharacters={expansionCharacters} onStartExpansion={(edition, key) => setExpansionSession({ edition, key: key ?? expansionKey(edition) })}
             wraithCharacters={wraithCharacters} onStartWraith={(edition, key) => setWraithSession({ edition, key: key ?? wraithSaveKey(edition) })}
             w2Characters={w2Characters} w3Characters={w3Characters} onStartW2={async (edition, key) => {

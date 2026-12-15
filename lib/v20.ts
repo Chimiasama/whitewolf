@@ -203,7 +203,7 @@ export type V20Character = ReturnType<typeof newV20Character>;
 export function newV20Character(edition: VampireEdition = 'v20') {
   return {
     gameType: 'Vampire' as const, edition, schemaVersion: 2,
-    name: '', concept: '', clan: '', nature: '', demeanor: '', weakness: '', player: '', chronicle: '', sire: '', sect: '', haven: '',
+    name: '', concept: '', notes: '', clan: '', nature: '', demeanor: '', weakness: '', player: '', chronicle: '', sire: '', sect: '', haven: '',
     attributeOrder: [] as string[], abilityOrder: [] as string[],
     attributes: {} as Ratings, abilities: {} as Ratings, disciplines: {} as Ratings,
     backgrounds: {} as Ratings, virtues: {} as Ratings,
@@ -696,7 +696,7 @@ export function parseV20Character(input: unknown): V20Character {
   if (!isVampireEdition(raw.edition) || raw.gameType !== 'Vampire' || ![1, 2].includes(raw.schemaVersion as number)) throw new Error('Formato de ficha de Vampiro incompatível.');
   const defaults = newV20Character(raw.edition);
   const character = { ...defaults };
-  for (const key of ['name', 'concept', 'clan', 'nature', 'demeanor', 'weakness', 'morality', 'extraDiscipline', 'player', 'chronicle', 'sire', 'sect', 'haven', 'masterClan', 'masterDiscipline'] as const) character[key] = string(raw[key] ?? defaults[key]);
+  for (const key of ['name', 'concept', 'notes', 'clan', 'nature', 'demeanor', 'weakness', 'morality', 'extraDiscipline', 'player', 'chronicle', 'sire', 'sect', 'haven', 'masterClan', 'masterDiscipline'] as const) character[key] = string(raw[key] ?? defaults[key]);
   for (const key of ['conviction', 'instinct', 'disciplineFocus', 'complete', 'guideDiscount', 'ghoulAlternateScale'] as const) character[key] = flag(raw[key] ?? defaults[key]);
   const { abilities, clans, disciplines, backgrounds } = vampireRules(raw.edition);
   character.osirisOrigin = string(raw.osirisOrigin ?? '');

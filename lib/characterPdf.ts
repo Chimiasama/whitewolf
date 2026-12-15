@@ -456,12 +456,16 @@ export async function exportV20Pdf(character: V20Character, format: PdfRatingFor
   label, penalty, mark: damageMarks[character.play.damage[index]],
  })), color);
  print(character.edition === 'v1' || character.edition === 'v2' ? '/ Normal    ✱ Agravado' : '/ Contusão    × Letal    ✱ Agravado', 8);
- if (character.weakness || character.qualities.length || character.flaws.length || Object.keys(character.magic).length || character.learnedRituals.length || powers.length || history.length) {
+ if (character.notes || vampireClanWeakness(character) || character.qualities.length || character.flaws.length || Object.keys(character.magic).length || character.learnedRituals.length || powers.length || history.length) {
   doc.addPage(); y = 20;
   print('Detalhes e evolução', 13);
  }
  const weakness = vampireClanWeakness(character);
  if (weakness) print(`Fraqueza: ${weakness}`);
+ if (character.notes) {
+  print('História e anotações', 13);
+  for (const paragraph of character.notes.split('\n').filter(Boolean)) print(paragraph);
+ }
  for (const item of character.qualities) print(`Qualidade: ${item.name} (${item.cost})`);
  for (const item of character.flaws) print(`Defeito: ${item.name} (${item.cost})`);
  for (const [art, magic] of Object.entries(character.magic)) {

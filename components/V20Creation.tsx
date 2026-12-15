@@ -289,6 +289,8 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
                 label={ghoul && key === 'sire' ? 'Dominador' : label} value={character[key]} onChange={value => update({[key]:value})} />)}
           </div>
         </details>
+        <ClassicIdentityField setting={identitySetting} kind="notes" label="História e anotações" value={character.notes}
+          onChange={notes => update({notes})} multiline />
         {edition === 'v20' && v20Weaknesses[character.clan] && <p>{v20Weaknesses[character.clan]}</p>}
         {!secondEdition && !ebony && (!ghoul || ghoulPathAllowed(character)) && <details className="space-y-2">
           <summary className="cursor-pointer font-semibold">Opções de crônica</summary>
@@ -465,6 +467,10 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {ebony && selectedDisciplines.includes('Dur-An-Ki') && <ClassicChoice label="Linha primária de Dur-An-Ki"
           value={character.magic['Dur-An-Ki']?.path ?? ''} options={ebonyPaths} help={help} disabled={character.complete}
           onChange={path => update({ magic: { ...character.magic, 'Dur-An-Ki': { path, ritual: '' } } })} />}
+        {character.notes && <details className="classic-summary-card">
+          <summary>História e anotações</summary>
+          <p className="whitespace-pre-wrap">{character.notes}</p>
+        </details>}
         {character.complete && <V20Play character={character} update={update} help={help} />}
         {help("Experiência")}
         <details><summary className="cursor-pointer font-semibold">Custos de experiência {label}</summary>

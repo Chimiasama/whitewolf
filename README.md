@@ -1,12 +1,12 @@
-# White Wolf 5ª Edição — Criador de Personagens
+# White Wolf — Criador de Personagens
 
-Aplicativo React/Vite para criar personagens de RPG de **Vampiro: A Máscara 5ª edição** e **Lobisomem 5ª edição** em um fluxo guiado, temático e bilíngue.
+Aplicativo React/Vite para criar personagens e NPCs nos sistemas Storyteller e Storytelling, com regras organizadas por livro e edição.
 
 > Este é um projeto de ferramenta de fã/não oficial. Ele não substitui os livros oficiais e deve ser usado como apoio de criação, organização e inspiração em mesa.
 
 ## Funcionalidades
 
-- Seleção inicial entre Vampiro e Lobisomem.
+- Seleção de jogo e edição em gavetas, para jogadores e Narradores.
 - Criação manual em etapas com validações de progresso.
 - Geração aleatória por nível de experiência.
 - Ficha final com trilhas, atributos, perícias, poderes e resumo narrativo.
@@ -34,6 +34,13 @@ Aplicativo React/Vite para criar personagens de RPG de **Vampiro: A Máscara 5ª
 5. Perícias.
 6. Dons, Vantagens, Defeitos, Especialidades, Loresheets, Rituais, Talismãs e vínculos narrativos da alcatéia.
 7. Ficha final.
+
+## Integração de um livro novo
+
+- Cadastre o livro na gaveta correspondente e preserve os catálogos e as regras próprios da edição. Teste a criação, a reabertura e a exportação da ficha.
+- Registre perfis de NPC em [classicNpcRoles.ts](data/classicNpcRoles.ts) e a geração da ficha em [classicNpc.ts](lib/classicNpc.ts). Use o mesmo catálogo e as validações do criador. Confira cada papel e grau de influência em [classic_npc.spec.ts](tests/classic_npc.spec.ts).
+- Adicione sugestões aleatórias adequadas ao cenário em [identityIdeas.ts](data/identityIdeas.ts) e conecte os campos de texto novos ao gerador. Inclua nome, conceito e os detalhes próprios do livro, como organização, método ou equipe. Confira que a prévia preserva o texto digitado até ser aceita.
+- Use os NPCs do livro como referência para papéis e características relevantes em jogo. Registre as referências e lacunas de OCR quando afetarem as opções de criação.
 
 ## Roadmap
 

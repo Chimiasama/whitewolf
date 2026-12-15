@@ -1,3 +1,4 @@
+import { classicNpcFamilies, npcInfluence, type ClassicNpcEdition, type NpcInfluence } from '../data/classicNpcRoles';
 import { darkMageTitle } from '../lib/darkMage';
 import { InfoModal } from './InfoModal';
 import { isExpansionEdition, expansionEditions, expansionTitles, type ExpansionEdition } from '../lib/expansionEditions';
@@ -13,7 +14,7 @@ import {fnGetClanDetails,fnGetTribeDetails,fnGetAuspiceDetails} from '../constan
 import {useI18n} from '../lib/i18n';
 import { Clan, Tribe, Auspice, GameType } from "../types";
 type HistoricalEdition = 'ghoul' | 'victorian' | 'darkMage';
-type ClassicEdition = HistoricalEdition | ExpansionEdition | WraithEdition | OtherEdition | GarouEdition | 'orient' | 'ebony' | 'v3' | 'v1' | 'v2' | 'v20' | 'm20' | 'sf20';
+type ClassicEdition = ClassicNpcEdition;
 type GameChoice = { name: string; subtitle?: string } & ({ game: GameType } | { classic: ClassicEdition });
 
 const savedEditionTitles: Record<OtherEdition | ExpansionEdition | WraithEdition, string> = {
@@ -68,6 +69,7 @@ export function StartScreen({
   onStartOrient,
   onStartW2,
   onStartExpansion,
+  onStartClassicNpc,
   expansionCharacters,
   onStartWraith,
   wraithCharacters,
@@ -106,6 +108,7 @@ export function StartScreen({
   onStartM20: (key?: string) => void;
   onDeleteM20: (key: string) => void;
   m20Characters: { key: string; name: string; complete: boolean }[];
+  onStartClassicNpc: (edition: ClassicEdition, role: string, scale: NpcInfluence) => Promise<void>;
   onStartExpansion: (edition: ExpansionEdition, key?: string) => void;
   expansionCharacters: Record<ExpansionEdition, { key: string; name: string; complete: boolean }[]>;
   onStartWraith: (edition: WraithEdition, key?: string) => void;
@@ -149,7 +152,18 @@ export function StartScreen({
   const [mode, setMode] = useState<"player" | "npc" | null>(null),
     [game, setGame] = useState(GameType.Vampire),
     [role, setRole] = useState(""),
-    [scale, setScale] = useState("fledgling");
+    [scale, setScale] = useState<NpcInfluence>("fledgling");
+  const [generatingNpc,setGeneratingNpc] = useState(false);
+  const [npcError,setNpcError] = useState('');
+  const currentRoles = classic ? classicNpcFamilies[classic].roles : null;
+  async function startNpc() {
+    if (!classic) return onStart("npc", game, role, scale, template, template ? {} : options);
+    setGeneratingNpc(true);
+    setNpcError('');
+    try { await onStartClassicNpc(classic,role,scale); }
+    catch (error) { setNpcError(error instanceof Error ? error.message : 'Não foi possível gerar o NPC.'); }
+    finally { setGeneratingNpc(false); }
+  }
   const [libraryOpen,setLibraryOpen] = useState(false);
   const [libraryQuery,setLibraryQuery] = useState('');
   const [libraryEdition,setLibraryEdition] = useState('');
@@ -239,6 +253,28 @@ export function StartScreen({
     </button>;
   }
 
+  function classicNpcControls() {
+    return <fieldset className="mt-3 grid gap-3 rounded-lg border border-gray-700 p-3" disabled={generatingNpc}>
+      <legend className="px-1">Configurar NPC</legend>
+      <label>Papel narrativo
+        <select className="classic-field" value={role} onChange={event => setRole(event.target.value)}>
+          <option value="">Surpreenda-me</option>
+          {currentRoles?.map(([title]) => <option key={title}>{title}</option>)}
+        </select>
+      </label>
+      {role && <p aria-live="polite">{currentRoles?.find(([title]) => title === role)?.[1]}</p>}
+      <label>Influência na história
+        <select className="classic-field" value={scale} onChange={event => setScale(event.target.value as NpcInfluence)}>
+          {Object.entries(npcInfluence).map(([key,label]) => <option key={key} value={key}>{label}</option>)}
+        </select>
+      </label>
+      <button type="button" className="rounded-lg bg-red-800 px-5 py-3 hover:bg-red-700" onClick={startNpc}>
+        {generatingNpc ? 'Gerando NPC…' : 'Gerar NPC'}
+      </button>
+      {npcError && <p role="alert">{npcError}</p>}
+    </fieldset>;
+  }
+
   function editionChoice(choice: GameChoice) {
     const selected = isSelected(choice);
     return <div key={choice.name}>
@@ -246,6 +282,8 @@ export function StartScreen({
         <input type="radio" name="game" aria-label={choice.name} className="mt-1" checked={selected} onChange={() => {
           if ('classic' in choice) {
             setClassic(choice.classic);
+            setRole('');
+            setNpcError('');
             return;
           }
           setGame(choice.game);
@@ -256,7 +294,8 @@ export function StartScreen({
         }} />
         <span>{choice.name}{choice.subtitle && <span className="block text-sm text-gray-300">{choice.subtitle}</span>}</span>
       </label>
-      {mode === 'player' && selected && <div className="mt-2">{startPlayerButton()}</div>}
+      {selected && (mode === 'player' ? <div className="mt-2">{startPlayerButton()}</div>
+        : 'classic' in choice && classicNpcControls())}
     </div>;
   }
 
@@ -304,15 +343,17 @@ export function StartScreen({
           aria-label="Nova criação"
           className="ww-game-picker space-y-5"
         >
-          <button className="text-sm underline" onClick={() => { setMode(null); setClassic(null); setOpenGroup(null); }}>
+          <button className="text-sm underline" disabled={generatingNpc} onClick={() => { setMode(null); setClassic(null); setOpenGroup(null); }}>
             Voltar ao início
           </button>
           <h2 className="text-xl">
             {mode === "player" ? "Criar personagem" : "Criar NPC"}
           </h2>
-          <fieldset className={mode === "npc" ? "grid gap-3 sm:grid-cols-2" : "ww-game-grid grid gap-3"}>
+          <fieldset className="ww-game-grid grid gap-3" disabled={generatingNpc}>
             <legend className="mb-2">Escolha o jogo e a edição</legend>
-            {mode === 'npc' ? fifthEdition.map(editionChoice) : gameGroups.map(({ title, art, choices }, index) => {
+            {mode === 'npc' && <div className="col-span-full grid gap-3 sm:grid-cols-2">{fifthEdition.map(editionChoice)}</div>}
+            {gameGroups.map(({ title, art, choices: titles }, index) => {
+              const choices = mode === 'npc' ? titles.filter(choice => 'classic' in choice) : titles;
               const expanded = openGroup === title;
               const selected = choices.find(isSelected);
               const id = `start-editions-${index}`;
@@ -328,11 +369,11 @@ export function StartScreen({
                 <div id={id} role="group" aria-label={`Edições de ${title}`} className="px-3 pb-3" hidden={!expanded}>
                   {choices.map(editionChoice)}
                 </div>
-                {!openGroup && selected && <div className="px-3 pb-3">{startPlayerButton()}</div>}
+                {mode === 'player' && !openGroup && selected && <div className="px-3 pb-3">{startPlayerButton()}</div>}
               </div>;
             })}
           </fieldset>
-          {mode === "npc" && (
+          {mode === "npc" && !classic && (
             <>
               <label className="block">Tipo de NPC<select aria-label="Tipo de NPC" className="block mt-2 w-full bg-gray-950 p-3 rounded" value={template} onChange={e=>setTemplate(e.target.value)}><option value="">{game===GameType.Vampire?'Vampiro':'Garou'}</option><option value="human">Humano</option><option value="ghoul">Carniçal</option>{game===GameType.Werewolf&&<><option value="spirit">Espírito</option><option value="fomor">Fomor</option></>}</select></label>
               <label className="block">
@@ -363,11 +404,9 @@ export function StartScreen({
                   className="block mt-2 w-full bg-gray-950 p-3 rounded"
                   aria-label="Influência na história"
                   value={scale}
-                  onChange={(e) => setScale(e.target.value)}
+                  onChange={(e) => setScale(e.target.value as NpcInfluence)}
                 >
-                  <option value="fledgling">Em ascensão</option>
-                  <option value="neonate">Estabelecido</option>
-                  <option value="ancilla">Influente</option>
+                  {Object.entries(npcInfluence).map(([key,label]) => <option key={key} value={key}>{label}</option>)}
                 </select>
               </label>
               <p className="text-sm text-gray-300">
@@ -375,12 +414,8 @@ export function StartScreen({
               </p>
             </>
           )}
-          {mode === "npc" && (
-            <button type="button" className="rounded-lg bg-red-800 hover:bg-red-700 px-5 py-3"
-              onClick={() => onStart("npc", game, role, scale, template, template ? {} : options)}>
-              Gerar NPC
-            </button>
-          )}
+          {mode === "npc" && !classic && <button type="button" className="rounded-lg bg-red-800 hover:bg-red-700 px-5 py-3"
+            onClick={startNpc}>Gerar NPC</button>}
         </section>
       )}
       <section className="ww-home-library">
