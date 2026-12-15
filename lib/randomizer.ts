@@ -102,7 +102,23 @@ export const fnCreateRandomCharacter = (sLocale: string, sLevel: XPLevel, fnT: (
     };
     const archetype = ARCHETYPES[intel.archetype];
     const preferredAttributes=options.attributes||archetype.attributes;
-    const preferredSkills=options.skills||archetype.skills;
+    const urbanSkills = [Skill.Technology,Skill.Science,Skill.Drive,Skill.Firearms,Skill.Finance];
+    const urbanRole = options.skills?.slice(0,3).some(skill => urbanSkills.includes(skill));
+    const tribes = Object.values(Tribe).filter(tribe => !urbanRole || tribe !== Tribe.RedTalons);
+    const selectedTribe = gameType === GameType.Werewolf
+        ? options.tribe || tribes[Math.floor(Math.random() * tribes.length)]
+        : undefined;
+    const natureOriented = selectedTribe === Tribe.RedTalons;
+    const fieldSkills = [Skill.Survival,Skill.AnimalKen,Skill.Awareness,Skill.Investigation,Skill.Stealth,Skill.Athletics,
+        Skill.Brawl,Skill.Occult,Skill.Insight,Skill.Leadership,Skill.Intimidation];
+    const excludedSkills = natureOriented ? urbanSkills : [];
+    const preferredSkills = (options.skills || archetype.skills).filter(skill => !excludedSkills.includes(skill));
+    const defaults = gameType === GameType.Werewolf ? fieldSkills :
+        [Skill.Awareness,Skill.Insight,Skill.Investigation,Skill.Stealth,Skill.Streetwise,Skill.Subterfuge];
+    const supportingSkills = natureOriented || options.skills
+        ? [...new Set([...defaults,...preferredSkills,...aSkillList])].filter(skill => !excludedSkills.includes(skill))
+        : aSkillList;
+
 
     // 1. Attributes
     const attributes = { ...oInitialCharacter.attributes };
@@ -116,14 +132,13 @@ export const fnCreateRandomCharacter = (sLocale: string, sLevel: XPLevel, fnT: (
     const skills = { ...oInitialCharacter.skills };
     const skillPool = [4, 3, 3, 3, 2, 2, 2, 1, 1, 1];
     const prioritySkills = options.skills ? [...shuffle(preferredSkills.slice(0,3)),...shuffle(preferredSkills.slice(3))] : shuffle(preferredSkills);
-    const otherSkills = shuffle(aSkillList.filter(s => !preferredSkills.includes(s)));
+    const backups = supportingSkills.filter(skill => !preferredSkills.includes(skill));
+    const otherSkills = options.skills || natureOriented ? backups : shuffle(backups);
     const allSkillsOrdered = [...prioritySkills, ...otherSkills];
     for (let i = 0; i < skillPool.length; i++) { skills[allSkillsOrdered[i]] = skillPool[i]; }
 
-    if (gameType === GameType.Werewolf) {
+    if (selectedTribe) {
         // 3. Tribe & Auspice
-        const tribeList = Object.values(Tribe);
-        const selectedTribe = options.tribe || tribeList[Math.floor(Math.random() * tribeList.length)];
         const auspiceList = Object.values(Auspice);
         const selectedAuspice = options.auspice || auspiceList[Math.floor(Math.random() * auspiceList.length)];
         
@@ -135,7 +150,16 @@ export const fnCreateRandomCharacter = (sLocale: string, sLevel: XPLevel, fnT: (
         const gifts:NonNullable<Character['gifts']>=[];
         for(const origin of ['native','auspice','tribe'] as const){
             const choices=W5_GIFTS.filter(g=>g.origin===origin&&g.totalRenown<=3&&(origin==='native'||g.owner===(origin==='tribe'?selectedTribe:selectedAuspice))&&!gifts.some(owned=>w5GiftIdentity(owned.id)===w5GiftIdentity(g.id)));
-            const gift=choices[Math.floor(Math.random()*choices.length)];
+            const relevant = choices.filter(gift => {
+                const text = `${gift.name} ${gift.summary}`;
+                if (natureOriented) return /rastre|olfat|vento|sentido|animal|floresta|caça|instinto/i.test(text);
+                if (preferredSkills.slice(0,3).includes(Skill.Occult)) return /espírito|umbra|caern|renome|presságio/i.test(text);
+                if (preferredSkills.slice(0,3).some(skill => [Skill.Awareness,Skill.Survival,Skill.Investigation].includes(skill))) return /perce|rastre|senti|escond|ouv|olho/i.test(text);
+                if (preferredSkills.slice(0,3).some(skill => [Skill.Brawl,Skill.Melee,Skill.Athletics].includes(skill))) return /ataque|dano|combate|garras|defes/i.test(text);
+                return /aliad|social|palavra|teste social|mentira/i.test(text);
+            });
+            const pool = relevant.length ? relevant : choices;
+            const gift=pool[Math.floor(Math.random()*pool.length)];
             if(gift)gifts.push({id:gift.id,origin});
         }
         const renown = {glory:0,honor:0,wisdom:0};

@@ -114,6 +114,10 @@ test('todos os papéis orientam a ficha, respeitam origens e continuam válidos'
       const human = withNpcTemplate(c, 'human');
       if (human.npcTemplate.social <= human.npcTemplate.physical) failures.push('modelo social');
     }
+    const wilderness = createNarrativeNpc('pt', 'ancilla', k => k, 'Werewolf', 'Infiltrador urbano', { tribe:Tribe.RedTalons });
+    for (const skill of ['Science','Technology','Drive','Firearms','Finance']) {
+      if (wilderness.skills[skill] > 0) failures.push(`Garras Vermelhas: ${skill}`);
+    }
     for (const tribe of Object.values(Tribe)) for (const auspice of Object.values(Auspice)) {
       const c = createNarrativeNpc('pt', 'fledgling', k => k, 'Werewolf', 'Mediador espiritual', { tribe, auspice });
       if (c.tribe !== tribe || c.auspice !== auspice) failures.push('origem Garou');

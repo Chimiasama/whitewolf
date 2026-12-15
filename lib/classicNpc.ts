@@ -29,6 +29,17 @@ const preferences = [
   ['Carisma','Presença','Manipulação','Aparência','Liderança','Empatia','Lábia','Etiqueta','Persuasão','Manha','Política','Finanças','Instrução'],
   ['Inteligência','Percepção','Raciocínio','Determinação','Investigação','Ocultismo','Ciência','Ciências','Acadêmicos','Enigmas','Computador','Linguística','Rituais','Conhecimento de Estilo'],
 ] as const;
+const naturalSkills = [
+  'Sobrevivência','Empatia com Animais','Impulso Primitivo','Instinto Primitivo','Prontidão','Furtividade',
+  'Investigação','Ocultismo','Enigmas','Rituais','Ritos','Esportes','Briga','Esquiva',
+];
+const urbanSkills = ['Computador','Tecnologia','Ciência','Ciências','Condução','Armas de Fogo','Finanças','Reparos','Ofícios','Medicina'];
+const universalSkills = ['Prontidão','Consciência','Empatia','Esportes','Furtividade','Sobrevivência','Investigação','Expressão'];
+const disciplinePreferences = [
+  ['Potência','Fortitude','Rapidez','Ímpeto','Celeridade','Resiliência','Metamorfose','Animalismo'],
+  ['Presença','Majestade','Dominação','Auspícios','Ofuscação','Animalismo'],
+  ['Auspícios','Taumaturgia','Necromancia','Ofuscação','Demência','Dominação'],
+];
 const attributesByRole = ['Físicos','Sociais','Mentais'];
 const skillsByRole = ['Talentos','Perícias','Conhecimentos'];
 const levels = ['fledgling','neonate','ancilla'] as const;
@@ -46,7 +57,7 @@ function npcContext(edition: ClassicNpcEdition, role: string, scale: NpcInfluenc
   const rank = levels.indexOf(scale);
   const name = suggestClassicIdentity(setting,'name',locale,'');
   const concept = `${title} · ${npcInfluence[scale]}`;
-  return { focus, rank, name, concept, goal, idea: (field: Parameters<typeof suggestClassicIdentity>[1]) =>
+  return { focus, rank, name, concept, goal, locale, idea: (field: Parameters<typeof suggestClassicIdentity>[1]) =>
     suggestClassicIdentity(setting,field,locale,''),
     notes: `Motivação · ${goal}\n\n${suggestClassicIdentity(setting,'notes',locale,'')}`,
   };
@@ -54,6 +65,11 @@ function npcContext(edition: ClassicNpcEdition, role: string, scale: NpcInfluenc
 
 function priority(names: readonly string[], favored: string) {
   return [...new Set([...(names.includes(favored) ? [favored] : []), ...names])];
+}
+
+function prefer<T>(items: readonly T[], preferred: readonly string[], name: (item: T) => string = String) {
+  const ranks = new Map(preferred.map((value,index) => [value,index]));
+  return shuffled(items).sort((a,b) => (ranks.get(name(a)) ?? preferred.length) - (ranks.get(name(b)) ?? preferred.length));
 }
 
 function distribute(names: readonly string[], pool: number, limit: number, preferred: readonly string[] = []): Ratings {
@@ -70,14 +86,31 @@ function distribute(names: readonly string[], pool: number, limit: number, prefe
   return result;
 }
 
-function buildTraits(ctx: Context, attributes: Groups, skills: Groups, budgets = classicBudgets, skip: string[] = []) {
+function buildTraits(ctx: Context, attributes: Groups, skills: Groups, budgets = classicBudgets, skip: string[] = [],
+  skillFocus: readonly string[] = preferences[ctx.focus], primarySkills?: string) {
   const attributeOrder = priority(Object.keys(attributes),attributesByRole[ctx.focus]);
   const chronicleSkills = ['Físicas','Sociais','Mentais'];
-  const skillOrder = priority(Object.keys(skills),skills[chronicleSkills[ctx.focus]] ? chronicleSkills[ctx.focus] :
-    skillsByRole[ctx.focus === 0 ? 1 : ctx.focus === 1 ? 0 : 2]);
-  const traits = (groups: Groups, order: string[], points: number[]) => Object.assign({},
-    ...order.map((group,i) => distribute(groups[group].filter(name => !skip.includes(name)),points[i],3,preferences[ctx.focus]))) as Ratings;
-  return { attributeOrder, skillOrder, attributes:traits(attributes,attributeOrder,budgets.attributes), skills:traits(skills,skillOrder,budgets.skills) };
+  const skillOrder = priority(Object.keys(skills),primarySkills ?? (skills[chronicleSkills[ctx.focus]] ? chronicleSkills[ctx.focus] :
+    skillsByRole[ctx.focus === 0 ? 1 : ctx.focus === 1 ? 0 : 2]));
+  const eligible = (names: readonly string[]) => names.filter(name => !skip.includes(name));
+  const ratings: Ratings = {};
+  for (const [index,group] of skillOrder.entries()) {
+    const names = prefer(eligible(skills[group]),[...skillFocus,...universalSkills]);
+    const preferred = new Set([...skillFocus,...universalSkills]);
+    let remaining = budgets.skills[index];
+    for (const [pass, ceiling] of [1,2,3].entries()) {
+      for (const name of names) {
+        if (!remaining) break;
+        const limit = pass === 0 && skillFocus.includes(name) ? 3 : pass < 2 && !preferred.has(name) ? 1 : ceiling;
+        const add = Math.min(remaining,Math.max(0,limit-(ratings[name] ?? 0)));
+        if (add) ratings[name] = (ratings[name] ?? 0)+add;
+        remaining -= add;
+      }
+    }
+    if (remaining) throw new Error('O catálogo não tem Habilidades permitidas suficientes para alocar os pontos do NPC.');
+  }
+  return { attributeOrder, skillOrder, skills:ratings, attributes:Object.assign({},
+    ...attributeOrder.map((group,index) => distribute(eligible(attributes[group]),budgets.attributes[index],3,preferences[ctx.focus]))) as Ratings };
 }
 
 function career(total: number, ctx: Context, main = 'Contatos', secondary = 'Recursos') {
@@ -122,8 +155,11 @@ function vampireNpc(edition: vamp.VampireEdition, ctx: Context) {
   if (c.clan === 'Malkaviano') c.weakness = 'Paranoia';
   if (c.clan === 'Ravnos') c.weakness = 'Quebrar acordos quando se sente acuado.';
   if (c.clan === 'Tzimisce') c.weakness = 'Dorme cercado pela terra de sua residência mortal.';
-  const disciplines = vamp.clanDisciplines(c).filter(Boolean);
-  c.disciplines = distribute(disciplines,vamp.disciplineBudgetFor(c),ghoul ? 1 : edition === 'ebony' ? 2 : 1);
+  const disciplines = prefer(vamp.clanDisciplines(c).filter(Boolean),disciplinePreferences[ctx.focus]);
+  const leading = disciplines[0];
+  const budget = vamp.disciplineBudgetFor(c);
+  const mainDots = ghoul ? 1 : 2;
+  c.disciplines = {[leading]:mainDots,...distribute(disciplines.slice(1),budget-mainDots,1,disciplinePreferences[ctx.focus])};
   if (ghoul) c.backgrounds = {...career(4,ctx,'Contatos','Recursos'), Dominador:1};
   else {
     const generation = ctx.rank > 0 ? ctx.rank : 0;
@@ -139,8 +175,9 @@ function vampireNpc(edition: vamp.VampireEdition, ctx: Context) {
   const will = Math.min(ctx.rank+1, remainder);
   c.bonus['Força de Vontade'] = {'Força de Vontade':will};
   const extraSkillCount = Math.floor((remainder-will)/2);
-  const skillNames = Object.values(rules.abilities).flat().filter(name => !c.abilities[name]);
-  c.bonus.Habilidades = distribute(skillNames,extraSkillCount,2,preferences[ctx.focus]);
+  const trained = Object.keys(c.abilities).filter(name => c.abilities[name] <= 3);
+  const skillNames = [...new Set([...preferences[ctx.focus].filter(name => trained.includes(name)),...trained])];
+  c.bonus.Habilidades = distribute(skillNames,extraSkillCount,1,preferences[ctx.focus]);
   if ((remainder-will)%2) c.bonus.Antecedentes = {Aliados:1};
   for (const art of Object.keys(c.disciplines).filter(name => vamp.magicArts.includes(name))) {
     c.magic[art] = {
@@ -156,27 +193,37 @@ function vampireNpc(edition: vamp.VampireEdition, ctx: Context) {
 
 function streetNpc(ctx: Context) {
   const c = fighter.newFighter();
-  c.style = choose([['Boxe','Karatê Shotokan','Muay Thai'],['Jiu Jitsu','Capoeira','Aikidô'],['Wu Shu','Kung Fu','Tai Chi Chuan']][ctx.focus]);
-  const base = buildTraits(ctx,fighter.attributes,fighter.skills,{attributes:[7,5,3],skills:[9,7,4]});
-  Object.assign(c,base,{name:ctx.name,concept:ctx.concept,notes:ctx.notes,step:6,school:ctx.idea('school'),team:ctx.idea('team')});
-  c.techniques = [
-    {Soco:3,Chute:2,Bloqueio:1,Esportes:2},
-    {Apresamento:3,Bloqueio:2,Esportes:2,Soco:1},
-    {Foco:3,Bloqueio:2,Esportes:2,Chute:1},
-  ][ctx.focus] as Ratings;
+  const schools: readonly (readonly [string, string, Ratings])[][] = [
+    [['Boxe','Soco',{Soco:3,Bloqueio:3,Esportes:2}],
+     ['Karatê Shotokan','Soco',{Soco:3,Chute:2,Bloqueio:1,Esportes:2}],
+     ['Muay Thai','Chute',{Chute:3,Soco:2,Bloqueio:1,Esportes:2}]],
+    [['Jiu Jitsu','Apresamento',{Apresamento:3,Bloqueio:2,Esportes:2,Soco:1}],
+     ['Capoeira','Chute',{Chute:3,Esportes:3,Bloqueio:1,Apresamento:1}],
+     ['Aikidô','Apresamento',{Apresamento:3,Bloqueio:3,Esportes:2}]],
+    [['Wu Shu','Esportes',{Esportes:3,Chute:2,Foco:2,Bloqueio:1}],
+     ['Kung Fu','Soco',{Soco:3,Chute:2,Bloqueio:2,Foco:1}],
+     ['Tai Chi Chuan','Foco',{Foco:3,Bloqueio:3,Esportes:2}]],
+  ];
+  const [style,favoredTechnique,techniques] = choose(schools[ctx.focus]);
+  const base = buildTraits(ctx,fighter.attributes,fighter.skills,{attributes:[7,5,3],skills:[9,7,4]},[],
+    [...preferences[ctx.focus],'Arena','Conhecimento de Estilo','Instrução','Perspicácia']);
+  Object.assign(c,base,{style,techniques,name:ctx.name,concept:ctx.concept,notes:ctx.notes,step:6,school:ctx.idea('school'),team:ctx.idea('team')});
   c.honor = ctx.focus === 0 ? 1 : 2;
   c.glory = 3-c.honor;
   c.backgrounds = career(5,ctx,ctx.rank === 2 ? 'Fama' : 'Sensei','Apoio');
   const health = ctx.rank === 0 ? 2 : 3;
   const contacts = 15 - 5 - 3 * health;
-  const favoredTechnique = ['Soco','Apresamento','Foco'][ctx.focus];
   c.bonus = {techniques:{[favoredTechnique]:1},health:{health}};
   if (ctx.rank === 2) c.bonus.willpower = {willpower:contacts};
   else c.bonus.backgrounds = {Contatos:contacts};
   // Buy through the same dependency and cost checks used in the editor.
   let powerLeft = fighter.creation(c).powerLeft;
-  const candidates = shuffled(fighter.maneuvers).sort((a,b) =>
-    Number(b.category === favoredTechnique) - Number(a.category === favoredTechnique));
+  const trainedMoves = fighter.maneuvers.filter(move => (c.techniques[move.category] ?? 0) > 0);
+  const order = [favoredTechnique,...Object.keys(c.techniques).sort((a,b) => c.techniques[b]-c.techniques[a])];
+  const normal = (name: string) => name.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+  const candidates = prefer(trainedMoves,order,move => move.category).sort((a,b) =>
+    Number(Object.keys(b.costs).some(name => normal(name) === normal(style))) -
+    Number(Object.keys(a.costs).some(name => normal(name) === normal(style))));
   const free = fighter.freeMoves(c);
   for (const move of candidates) {
     const cost = fighter.powerCost(c,move);
@@ -191,20 +238,40 @@ function streetNpc(ctx: Context) {
 
 function ascensionNpc(ctx: Context) {
   const c = mage.newMage();
-  const groups = Object.entries(mage.affiliations.Tradições);
-  const preferred = ['Forças','Mente','Correspondência'][ctx.focus];
-  const matching = groups.filter(([,spheres]) => spheres.includes(preferred));
-  const [group, affinities] = choose(matching.length ? matching : groups);
+  const traditions = [
+    ['Ordem de Hermes','Verbena'],
+    ['Oradores dos Sonhos','Coro Celestial'],
+    ['Adeptos da Virtualidade','Sociedade do Éter'],
+  ];
+  const studies: Record<string, { spheres:string[]; approach:string; practice:string; instrument:string }> = {
+    'Ordem de Hermes': {spheres:['Forças','Primórdio','Correspondência','Matéria','Mente'],
+      approach:'O cosmos responde a leis que símbolos exatos permitem invocar.',practice:'Cerimônias de correspondência, invocação e proteção.',instrument:'Varinha ritual'},
+    Verbena: {spheres:['Vida','Espírito','Primórdio','Matéria','Entropia'],
+      approach:'A magia nasce dos ciclos de crescimento, morte e renovação.',practice:'Ritos sazonais, preparo de ervas e trabalho com lugares vivos.',instrument:'Almanaque de ervas'},
+    'Oradores dos Sonhos': {spheres:['Espírito','Vida','Mente','Primórdio','Correspondência'],
+      approach:'Os mundos material e espiritual se transformam pela relação entre seus habitantes.',practice:'Oferendas, vigílias e negociação com espíritos.',instrument:'Tambor cerimonial'},
+    'Coro Celestial': {spheres:['Primórdio','Espírito','Forças','Mente','Vida'],
+      approach:'As diferentes vozes do mundo participam de uma harmonia comum.',practice:'Canto ritual, vigílias e oração em conjunto.',instrument:'Livro de cantos'},
+    'Adeptos da Virtualidade': {spheres:['Correspondência','Forças','Mente','Tempo','Matéria'],
+      approach:'A realidade pode ser descrita e reprogramada como informação.',practice:'Modelagem de redes, simulações e protocolos de acesso.',instrument:'Computador portátil'},
+    'Sociedade do Éter': {spheres:['Matéria','Forças','Primórdio','Correspondência','Tempo'],
+      approach:'Há propriedades da matéria que os modelos ortodoxos ainda não explicam.',practice:'Pesquisa experimental com instrumentos de medição e protótipos.',instrument:'Medidor de campo'},
+  };
   c.faction = 'Tradições';
-  c.group = group;
-  c.affinity = affinities.includes(preferred) ? preferred : choose(affinities);
-  const base = buildTraits(ctx,mage.attributes,mage.skills,classicBudgets,['Do']);
-  Object.assign(c,base,{name:ctx.name,concept:ctx.concept,notes:ctx.notes,step:6,
+  c.group = choose(traditions[ctx.focus]);
+  const study = studies[c.group];
+  c.affinity = study.spheres.find(name => mage.eligibleAffinity(c).includes(name))!;
+  const training = c.group === 'Adeptos da Virtualidade' || c.group === 'Sociedade do Éter'
+    ? ['Computador','Tecnologia','Ciência','Ciências','Investigação','Ofícios'] : ['Ocultismo','Acadêmicos','Investigação','Meditação','Consciência'];
+  const base = buildTraits(ctx,mage.attributes,mage.skills,classicBudgets,['Do'],[...training,...preferences[ctx.focus]]);
+  Object.assign(c,base,{name:ctx.name,concept:ctx.concept,notes:`Motivação · ${ctx.goal}\n\nFormação · ${c.group}. ${study.practice}`,step:6,
     essence:choose(mage.essences),nature:'Visionário',demeanor:'Sobrevivente',
-    paradigm:ctx.idea('paradigm'),practice:ctx.idea('practice')});
-  c.instruments = ['Caderno de diagramas','Fio com nós','Bússola','Relógio de bolso','Mapa anotado','Espelho de mão','Gravador de campo'];
+    paradigm:study.approach,practice:study.practice});
+  c.instruments = [study.instrument,'Caderno de diagramas','Fio com nós','Bússola','Relógio de bolso','Mapa anotado','Espelho de mão'];
   c.backgrounds = {...career(5,ctx,ctx.rank === 2 ? 'Influência' : 'Contatos'),Avatar:2};
-  c.spheres = {...distribute(mage.spheres.filter(name => name !== c.affinity),4,ctx.rank === 0 ? 1 : 2),[c.affinity]:1};
+  const secondary = study.spheres.filter(name => name !== c.affinity);
+  c.spheres = {[c.affinity]:ctx.rank === 0 ? 1 : 2,
+    ...Object.fromEntries(secondary.slice(0,ctx.rank === 0 ? 4 : 3).map(name => [name,1]))};
   c.bonus = {arete:{arete:2}, willpower:{willpower:ctx.rank+1}, backgrounds:{Aliados:6-ctx.rank}};
   if (ctx.rank === 0) { c.bonus.backgrounds.Aliados = 5; c.bonus.backgrounds.Mentor = 1; }
   return finalized(c,mage.issues(c),mage.parseMage);
@@ -259,29 +326,52 @@ async function expansionNpc(edition: Parameters<typeof expansion.newExpansion>[0
     c.powers = {[expansion.primaryVirtue(c)]:3};
     c.selected = powers.filter(item => item.group === path && !item.optional && !item.kiswah && item.level <= 2).map(item => item.id);
   } else if (edition === 'daFae') {
-    c.powers = {[expansion.faeDomains[ctx.focus]]:expansion.initialPowerBudget(c)};
+    const domain = ['Aurora','Dia','Crepúsculo'][ctx.focus];
+    c.affiliation = ['Primavera','Verão','Outono'][ctx.focus];
+    c.powers = {[domain]:expansion.initialPowerBudget(c)};
+    const tricks = [['Refúgio de Terra','Língua Animal'],['Força do Juramento','Decreto'],['Localizar Espíritos','Sussurros Espectrais']][ctx.focus];
+    c.selected = tricks.slice(0,expansion.expansionValue(c,'reserves','Tecitura'))
+      .map(name => powers.find(power => power.group === domain && power.name === name && power.level === 1)!.id);
     c.echoes = ['Escuto sinos quando alguém quebra um juramento.',...(c.lineage === 'Inanimae' ? ['O orvalho se acumula na minha sombra.'] : [])];
     c.minorAspects = ['Olhos de cor mutável','Pegadas que lembram folhas','Voz que ecoa sob a chuva','Cabelos que mudam com o vento'].slice(0,expansion.expansionValue(c,'reserves','Brumas'));
     c.majorAspects = c.lineage === 'Inanimae' ? ['Corpo de madeira viva'] : [];
   } else if (edition === 'lost1') {
-    if (ctx.focus === 0) c.lineage = 'Bestiais';
-    c.variant = expansion.lostSeemings[c.lineage][0];
-    c.selected = powers.filter(power => power.group === 'Fumaça').map(item => item.id);
+    const [lineage,kith,primary,support] = [
+      ['Bestiais','Coração de Caçador','Bestas','Guarida'],
+      ['Belíssimos','Musa','Vanglória','Separação'],
+      ['Noturnos','Guardião dos Túmulos','Trevas','Sombra e Espírito'],
+    ][ctx.focus];
+    c.lineage = lineage;
+    c.variant = kith;
+    c.selected = powers.filter(power => (power.group === primary && power.level <= 3) ||
+      (power.group === support && power.level <= 2)).map(power => power.id);
   } else if (edition === 'promethean1') {
-    c.affiliation = 'Ferrum';
-    c.selected = powers.filter(power => power.level === 1 && ['Corporeum','Alquimicus'].includes(power.group)).slice(1).map(item => item.id);
+    c.affiliation = ['Ferrum','Aurum','Cuprum'][ctx.focus];
+    const affordable = powers.filter(power => power.level === 1 && expansion.isAffinity(c,power.group));
+    const learned: typeof powers = [];
+    for (const power of prefer(affordable,['Vitalidade','Mesmerizar','Sensorium'],item => item.group)) {
+      if (!expansion.powerProblem(c,power,learned)) learned.push(power);
+      if (learned.length === 3) break;
+    }
+    c.selected = learned.map(power => power.id);
   } else if (edition === 'geist1') {
     c.keys = expansion.geistKeys[c.lineage].slice();
     c.variant = ctx.idea('geistBond');
     c.powers = {[expansion.manifestations[ctx.focus]]:3};
-    c.selected = powers.filter(power => power.level === 1).slice(0,3).map(item => item.id);
+    const ceremonies = [['Encontrar','Convite de Krewe','Visão Final'],['Convite de Krewe','Transmitir','Encontrar'],
+      ['Visão Final','Encontrar','Transmitir']][ctx.focus];
+    c.selected = ceremonies.map(name => powers.find(power => power.name === name && power.level === 1)!.id);
   } else if (edition === 'awakening1') {
     c.reserves = {Gnose:ctx.rank};
     c.advantages = career(7-3*ctx.rank,ctx,ctx.rank === 2 ? 'Aliados' : 'Contatos');
     const ruling = awakeningPaths[c.lineage].ruling;
-    const common = Object.keys(awakeningPaths).flatMap(path => awakeningPaths[path].ruling).filter(name => !ruling.includes(name));
-    c.powers = {[ruling[0]]:2,[ruling[1]]:2,...distribute(common,2,1)};
-    const eligible = shuffled(powers.filter(power => power.level <= (c.powers[power.group] ?? 0)));
+    const common = [['Vida','Espaço','Forças'],['Sorte','Primórdio','Tempo'],['Espaço','Tempo','Primórdio']][ctx.focus]
+      .filter(name => !ruling.includes(name) && name !== awakeningPaths[c.lineage].inferior);
+    c.powers = {[ruling[0]]:2,[ruling[1]]:2,...Object.fromEntries(common.slice(0,2).map(name => [name,1]))};
+    const relevant = [['Aegis Magica','Aliviar as Feridas de Batalha','Olho do Furacão','Sistema de Mira','Seguir o Passo de Sete Léguas'],
+      ['Olho da Mente','Conhecer o Lobo pela Postura','Revelação do Fio Invisível','Topografia Espacial','Rede de Indra'],
+      ['Clamor dos Finados','Rastro do Ceifeiro','Exame Diagnóstico','Mapear a Tumba','A Gravidade dos Instantes']][ctx.focus];
+    const eligible = prefer(powers.filter(power => power.level <= (c.powers[power.group] ?? 0)),relevant,power => power.name);
     const advanced = ctx.rank > 0 ? eligible.find(power => power.level === 2) : undefined;
     const initial = eligible.filter(power => power.level === 1).slice(0,6-(advanced?.level ?? 0));
     c.selected = [...(advanced ? [advanced] : []), ...initial].map(power => power.id);
@@ -299,11 +389,16 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
     c.faction = choose(['Seelie','Unseelie']);
     c.nature = choose(other.seelie);
     c.demeanor = choose(other.unseelie);
-    c.powers = distribute(other.arts,3,2);
-    c.realms = distribute(other.realms,5,2);
+    const [arts,realms] = [
+      [['Primal','Prestidigitação'],['Ator','Natureza','Objetos']],
+      [['Soberania','Ardil'],['Fada','Ator','Cena']],
+      [['Viagem','Adivinhação'],['Cena','Objetos','Tempo']],
+    ][ctx.focus];
+    c.powers = distribute(other.arts,3,2,arts);
+    c.realms = distribute(other.realms,5,2,realms);
     c.backgrounds = career(5,ctx,'Contatos','Mentor');
-    c.bonus = {powers:{[other.arts.find(name => !c.powers[name])!]:1},
-      realms:{[other.realms.find(name => !c.realms[name])!]:2}, backgrounds:{Recordação:4}};
+    c.bonus = {powers:{[arts[0]]:1},
+      realms:{[realms[1]]:2}, backgrounds:{Recordação:4}};
   } else {
     c.nature = choose(other.usesDarkness1(c) ? other.virtues : other.requiemArchetypes);
     c.demeanor = choose(other.usesDarkness1(c) ? other.vices : other.requiemArchetypes);
@@ -312,7 +407,7 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
       c.lineage = ['Gangrel','Daeva','Mekhet'][ctx.focus];
       c.faction = choose(other.covenants);
       c.favored = other.favoredAttributes(c)[0];
-      c.powers = distribute(other.requiemClans[c.lineage].disciplines,3,ctx.rank ? 2 : 1);
+      c.powers = distribute(other.requiemClans[c.lineage].disciplines,3,ctx.rank ? 2 : 1,disciplinePreferences[ctx.focus]);
       c.vitae = 5;
       if (ctx.rank === 2) c.potency = 2;
     }
@@ -333,24 +428,35 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
 function garouNpc(edition: 'w2' | 'w3', ctx: Context) {
   const c = garou.newW2Character(edition);
   const rules = garou.garouRules(edition);
-  c.race = 'Hominídeo';
+  c.race = ctx.focus === 2 || (ctx.focus === 0 && Math.random() < 0.35) ? 'Lupino' : 'Hominídeo';
+  const lupine = c.race === 'Lupino';
   c.auspice = ['Ahroun','Philodox','Theurge'][ctx.focus];
   c.tribe = choose(Object.keys(rules.tribes).filter(name => garou.tribeAllowed(c,name) &&
-    !rules.tribes[name].pureBreed && rules.gifts.some(gift => gift.group === name && gift.level === 1)));
-  const base = buildTraits(ctx,rules.groups.attributes,rules.groups.skills);
-  Object.assign(c,{name:ctx.name,concept:ctx.concept,notes:ctx.notes,step:5,pack:ctx.idea('pack'),appearance:ctx.idea('appearance'),
+    (!lupine || name !== 'Andarilhos do Asfalto') && !rules.tribes[name].pureBreed && rules.gifts.some(gift => gift.group === name && gift.level === 1)));
+  const forbidden = Object.values(rules.groups.skills).flat().filter(name => !garou.skillAllowed(c,name) ||
+    (lupine && urbanSkills.includes(name)));
+  const roleSkills = lupine ? naturalSkills : preferences[ctx.focus];
+  const base = buildTraits(ctx,rules.groups.attributes,rules.groups.skills,classicBudgets,forbidden,roleSkills,lupine ? 'Talentos' : undefined);
+  Object.assign(c,{name:lupine ? suggestClassicIdentity('garouLupus','name',ctx.locale,'') : ctx.name,
+    concept:ctx.concept,notes:lupine ? `Motivação · ${ctx.goal}
+
+Cresceu com uma alcateia. Reconhece trilhas, cheiros e sinais de espíritos por experiência no território.` : ctx.notes,
+    step:5,pack:ctx.idea('pack'),appearance:lupine ? 'Pelagem marcada por cicatrizes antigas.' : ctx.idea('appearance'),
     attributes:base.attributes,skills:base.skills,order:{attributes:base.attributeOrder,skills:base.skillOrder}});
-  const legal = ['Contatos','Aliados','Recursos','Mentor'].filter(name => rules.backgrounds.includes(name) && garou.backgroundAllowed(c,name));
+  const backgrounds = lupine ? ['Parentes','Totem','Mentor','Aliados','Rituais','Ritos'] : ['Contatos','Aliados','Recursos','Mentor','Parentes'];
+  const legal = backgrounds.filter(name => rules.backgrounds.includes(name) && garou.backgroundAllowed(c,name));
   c.backgrounds = career(5,ctx,legal[0],legal[1]);
   const chosen = new Set<string>();
   for (const source of garou.giftSources) {
     const gifts = rules.gifts.filter(gift => garou.giftAllowed(c,gift.id,source) && !chosen.has(garou.giftKey(gift.name)));
-    const gift = choose(gifts);
+    const names = lupine ? ['Sentidos Aguçados','Sentir a Caça','Visão Olfativa','Senso do Sobrenatural','Salto da Lebre']
+      : [['Garras Afiadas','Inspiração','Salto da Lebre'],['Persuasão','Verdade de Gaia','Voz da Razão'],['Sentir a Wyrm','Comunicação com Espíritos']][ctx.focus];
+    const gift = prefer(gifts,names,item => item.name)[0];
     c.initialGifts[source] = gift.id;
     chosen.add(garou.giftKey(gift.name));
   }
   c.bonus.attributes = {[rules.groups.attributes[base.attributeOrder[0]][0]]:1};
-  c.bonus.skills = distribute(Object.keys(c.skills),3,1,preferences[ctx.focus]);
+  c.bonus.skills = distribute(Object.keys(c.skills),3,1,roleSkills);
   c.bonus.Gnose = {Gnose:1};
   c.bonus.Fúria = {'Fúria':ctx.rank ? 1 : 0};
   c.bonus['Força de Vontade'] = {'Força de Vontade':ctx.rank ? 1 : 2};
@@ -382,7 +488,12 @@ function orientNpc(ctx: Context) {
     attributeOrder:base.attributeOrder,skillOrder:base.skillOrder});
   c.base.attributes = base.attributes;
   c.base.skills = base.skills;
-  c.base.powers = { 'Vento Negro':1, [choose(orient.orientCatalog.powers.filter(name => ![...orient.demonArts,'Interiorizar'].includes(name)))]:2 };
+  const styles = [
+    ['Shintai dos Ossos','Shintai da Carne'],
+    ['Obrigação','Cultivo'],
+    ['Equilíbrio','Cultivo','Prana Yin'],
+  ];
+  c.base.powers = {'Vento Negro':1,[choose(styles[ctx.focus])]:2};
   c.base.backgrounds = career(5,ctx);
   c.base.chi = {Yin:2,Yang:2};
   const hun = 1+ctx.rank;

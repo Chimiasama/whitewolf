@@ -1,7 +1,7 @@
 import {powerPrerequisitesMet} from "./powerRequirements";
 import { fnGetDisciplineDetails } from '../constants';
 import { W5_TRIBES } from '../data/w5';
-import { Character, GameType } from '../types';
+import { Character, GameType, Skill } from '../types';
 import {NPC_ROLE_PROFILES, NpcRole} from '../data/npcRoles';
 import {nextChoice} from './randomChoice';
 import {fnCreateRandomCharacter, RandomCharacterOptions} from './randomizer';
@@ -37,13 +37,27 @@ export function createNarrativeNpc(locale:string,scale:'fledgling'|'neonate'|'an
  return asNarrativeNpc(c,scale,profile.role);
 }
 export function asNarrativeNpc(c:Character,scale:string,role?:string):Character {
+ const profile=pickNpcRole(c.gameType,role);
+ const themes = [
+  { skills:[Skill.Brawl,Skill.Melee,Skill.Athletics], names:/prowess|rapid.reflex|resilience|toughness|feral|lethal|fortify|unerring|fist|punch/i },
+  { skills:[Skill.Persuasion,Skill.Etiquette,Skill.Leadership,Skill.Subterfuge], names:/awe|daunt|compel|mesmer|entranc|dread|charm|speech|voice|command/i },
+  { skills:[Skill.Investigation,Skill.Awareness,Skill.Occult,Skill.Insight], names:/sense|premon|scry|seek|telepath|unseen|silence|cloak|traverse|blood.*taste/i },
+ ];
+ const focus = themes.find(theme => profile.skills.slice(0,3).some(skill => theme.skills.includes(skill)));
  const powers=fnGetDisciplineDetails(k=>k);
  const disciplinePowers:Record<string,string[]>={};
  for(const [key,dots] of Object.entries(c.disciplines)){
-  const chosen:string[]=[]; for(let slot=1;slot<=dots;slot++){const eligible=powers[key]?.powers.filter(p=>p.level<=slot&&!chosen.includes(p.id)&&powerPrerequisitesMet(p,chosen)&&(!p.amalgam||p.amalgam.every(r=>(c.disciplines[r.discipline]||0)>=r.level)))||[];if(eligible.length)chosen.push(eligible[Math.floor(Math.random()*eligible.length)].id);}
+  const chosen:string[]=[];
+  for(let slot=1;slot<=dots;slot++){
+   const eligible=powers[key]?.powers.filter(p=>p.level<=slot&&!chosen.includes(p.id)&&powerPrerequisitesMet(p,chosen)&&
+    (!p.amalgam||p.amalgam.every(r=>(c.disciplines[r.discipline]||0)>=r.level)))||[];
+   const preferred = focus ? eligible.filter(power => focus.names.test(power.id)) : [];
+   const pool = preferred.length ? preferred : eligible;
+   if(pool.length) chosen.push(pool[Math.floor(Math.random()*pool.length)].id);
+  }
   disciplinePowers[key]=chosen;
  }
- const profile=pickNpcRole(c.gameType,role);
+
  const narrative={role:`${profile.role} · ${scale==='ancilla'?'influente':scale==='neonate'?'estabelecido':'em ascensão'}`,motivation:generateNpcNarrative(c.gameType,profile.role,'motivation'),secret:generateNpcNarrative(c.gameType,profile.role,'secret'),relationship:generateNpcNarrative(c.gameType,profile.role,'relationship'),hook:generateNpcNarrative(c.gameType,profile.role,'hook')};
  if(c.gameType===GameType.Werewolf&&c.tribe)narrative.motivation = `${W5_TRIBES[c.tribe].theme} ${narrative.motivation}`;
  return {...c,concept:profile.role,disciplinePowers,profile:'npc',schemaVersion:2,narrative,ambition:narrative.motivation,desire:narrative.hook};
