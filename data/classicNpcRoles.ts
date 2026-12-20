@@ -1,3 +1,5 @@
+import type { MageEdition } from './ascensionClassic';
+import type { ExaltedEdition } from '../lib/exalted';
 import type { ExpansionEdition } from '../lib/expansionEditions';
 import type { GarouEdition } from '../lib/garouEditions';
 import type { OtherEdition } from '../lib/otherClassic';
@@ -6,7 +8,7 @@ import type { WraithEdition } from '../lib/wraithEditions';
 import type { IdentitySetting } from '../lib/classicIdentity';
 
 export type ClassicNpcEdition = VampireEdition | GarouEdition | OtherEdition | ExpansionEdition | WraithEdition
-  | 'sf20' | 'm20' | 'orient' | 'darkMage';
+  | 'sf20' | MageEdition | 'orient' | 'darkMage' | ExaltedEdition;
 
 export const npcInfluence = { fledgling: 'Em ascensão', neonate: 'Estabelecido', ancilla: 'Influente' } as const;
 export type NpcInfluence = keyof typeof npcInfluence;
@@ -27,6 +29,11 @@ const wraith: Family = { setting:'wraith', roles:[
   ['Escolta da Necrópole','Conduz recém-chegados pela Tempestade em troca de notícias de um antigo Grilhão.'],
   ['Mediador das Terras das Sombras','Tem de impedir que uma disputa entre dois Círculos chegue às Terras da Pele.'],
   ['Guardião de memórias','Reconheceu os pertences de um morto desaparecido num inventário da Necrópole.'],
+]};
+const uratha: Family = { setting: 'forsaken', roles: [
+  ['Guardião do território', 'Protege um locus ameaçado pela aproximação de um espírito faminto.'],
+  ['Mediador da alcateia', 'Tem de negociar a volta de um espírito que conhece os juramentos da alcateia.'],
+  ['Batedor da Sombra', 'Segue o rastro de uma entidade que atravessou um locus em direção à cidade.'],
 ]};
 const sides = {
   vampire, garou, wraith,
@@ -119,10 +126,36 @@ const sides = {
   ]},
 } satisfies Record<string, Family>;
 
+const solar: Family = { setting: 'exalted', roles: [
+  ['Campeão da fronteira', 'Protege uma fortaleza da fronteira enquanto reúne os seus defensores.'],
+  ['Emissária das cidades livres', 'Busca um pacto que abra a travessia do rio às caravanas.'],
+  ['Erudito da Primeira Era', 'Procura a chave de um santuário registrado em mapas antigos.'],
+]};
+const vigil: Family = { setting: 'mortal', roles: [
+  ['Vigia da célula', 'Quer proteger a célula enquanto ela investiga os desaparecimentos.'],
+  ['Porta-voz do pacto', 'Tenta conseguir apoio sem comprometer a autonomia da célula.'],
+  ['Pesquisador da Vigília', 'Encontrou uma contradição nos relatos de duas testemunhas.'],
+]};
+const slasher: Family = { setting: 'mortal', roles: [
+  ['Antagonista incansável', 'Sua presença obriga a célula a decidir o que está disposta a arriscar.'],
+  ['Figura de confiança', 'O grupo precisa decidir se ela ainda pode mudar.'],
+  ['Enigma da crônica', 'Uma antiga lembrança pode explicar sua ligação com os acontecimentos.'],
+]};
+const mummy: Family = { setting: 'mortal', roles: [
+  ['Guardião do sepulcro', 'Protege o receptáculo que sua meret jurou conservar.'],
+  ['Emissário do culto', 'Negocia com herdeiros que discordam sobre o destino de uma relíquia.'],
+  ['Escriba ressurgido', 'Reconheceu a própria caligrafia num texto de origem desconhecida.'],
+]};
+const demon: Family = { setting: 'mortal', roles: [
+  ['Guardião fugitivo', 'Precisa manter uma promessa que sobreviveu à Queda.'],
+  ['Mensageira dissidente', 'Recebeu uma mensagem dirigida a uma identidade abandonada.'],
+  ['Psicopompo renegado', 'Quer descobrir quem se lembra de sua missão anterior.'],
+]};
 export const classicNpcFamilies: Record<ClassicNpcEdition, Family> = {
-  v1:vampire, v2:vampire, v3:vampire, v20:vampire, victorian:sides.victorian, ghoul:sides.ghoul,
+  exalted2: solar, exalted3: solar,
+  v1:vampire, v2:vampire, v3:vampire, v20:vampire, medieval:{setting:'darkMage',roles:[['Guardião do feudo','Jurou proteger uma ponte em disputa.'],['Emissário da corte','Precisa negociar passagem antes do amanhecer.'],['Erudito itinerante','Procura um manuscrito desaparecido de uma abadia.']]}, victorian:sides.victorian, ghoul:sides.ghoul,
   ebony:sides.ebony, orient:sides.orient, w2:garou, w3:garou, wr1:wraith, wr2:wraith, wr20:wraith,
-  hunted1:sides.hunted, hunter1:sides.hunter, awakening1:sides.awakening, m20:sides.m20, darkMage:sides.darkMage,
-  sf20:sides.sf20, darkness1:sides.mortal, requiem1:sides.requiem, requiem2:sides.requiem,
+  hunted1:sides.hunted, hunter1:sides.hunter, awakening1:sides.awakening, m20:sides.m20, mage2:sides.m20, mage3:sides.m20, darkMage:sides.darkMage,
+  sf20:sides.sf20, mummy1:mummy, mummy2:mummy, demon, awakening2:sides.awakening, geist2:sides.geist, vigil1:vigil, vigil2:vigil, slasher, darkness1:sides.mortal, darkness2:sides.mortal, forsaken1:uratha, forsaken2:uratha, requiem1:sides.requiem, requiem2:sides.requiem,
   changeling2:sides.changeling, daFae:sides.daFae, lost1:sides.lost, promethean1:sides.promethean, geist1:sides.geist,
 };

@@ -369,7 +369,7 @@ const excerpts: Record<string, {text: string; lines: string}> = {
     "lines": "2967–2974"
   },
   "Consciência": {
-    "text": "Conscience: You are tolerant and merciful of heart, even to those who have harmed or betrayed you. You find it hard to hold a grudge and make every effort to forgive those who have injured or betrayed you. Conscience is a Trait of self-awareness that enables a character to evaluate their own conduct. The judgments made by the Conscience stem from attitudes, ideals and morals of the character. They are internalized prescriptions of self-worth and the voice of the real selfnot the facade the character might present to the world. Tolerant.\n\nClement.\n\nLenient.\n\n•••• Charitable. Forgiving.\n\n107",
+    "text": "Conscience: You are tolerant and merciful of heart, even to those who have harmed or betrayed you. You find it hard to hold a grudge and make every effort to forgive those who have injured or betrayed you. Conscience is a Trait of self-awareness that enables a character to evaluate their own conduct. The judgments made by the Conscience stem from attitudes, ideals and morals of the character. They are internalized prescriptions of self-worth and the voice of the real selfnot the facade the character might present to the world. Tolerant.\n\nClement.\n\nLenient.\n\n•••• Charitable. Forgiving.",
     "lines": "2979–2985"
   },
   "Autocontrole": {

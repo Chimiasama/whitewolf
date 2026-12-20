@@ -1,3 +1,6 @@
+import { dhampirXpCosts, revisedThinBloodXpCosts } from '../data/revisedThinBlood';
+import { earlySabbatAbilities, earlySabbatBackgrounds, earlySabbatClans, earlySabbatPaths } from '../data/earlySabbat';
+import { medievalAbilities, medievalClans, medievalFirstRituals, medievalPaths, medievalThaumaturgyPaths } from '../data/medievalVampire';
 import { osiris } from '../data/hunted1';
 import { osirisPowers } from '../data/osirisReferences';
 import { camarillaAbilities, camarillaClans, camarillaRestrictedDisciplines, camarillaWeaknesses } from '../data/camarilla';
@@ -8,13 +11,13 @@ import { v3FirstRituals, v3MoralPaths, v3PrimaryPaths } from '../data/v3';
 import { v1Forms } from '../data/v1';
 import { v2Abilities, v2Clans, v2Disciplines, v2Paths } from '../data/v2';
 
-export type VampireEdition = 'v20' | 'v3' | 'v2' | 'v1' | 'ebony' | 'victorian' | 'ghoul';
-const savePrefixes = { victorian: 'whitewolf_victorian_character_v1:', ghoul: 'whitewolf_ghoul_character_v1:', v20: 'whitewolf_v20_character_v1:', ebony: 'whitewolf_ebony_character_v1:', v3: 'whitewolf_v3_character_v1:', v2: 'whitewolf_v2_character_v1:', v1: 'whitewolf_v1_character_v1:' };
+export type VampireEdition = 'v20' | 'v3' | 'medieval' | 'v2' | 'v1' | 'ebony' | 'victorian' | 'ghoul';
+const savePrefixes = { medieval: 'whitewolf_medieval_character_v1:', victorian: 'whitewolf_victorian_character_v1:', ghoul: 'whitewolf_ghoul_character_v1:', v20: 'whitewolf_v20_character_v1:', ebony: 'whitewolf_ebony_character_v1:', v3: 'whitewolf_v3_character_v1:', v2: 'whitewolf_v2_character_v1:', v1: 'whitewolf_v1_character_v1:' };
 export const isVampireEdition = (value: unknown): value is VampireEdition => typeof value === 'string' && Object.hasOwn(savePrefixes, value);
 export const vampireSaveEdition = (key: string): VampireEdition => Object.keys(savePrefixes).filter(isVampireEdition).find(edition => key.startsWith(savePrefixes[edition])) ?? 'v20';
 export const vampireEditionLabel = (edition: VampireEdition) => ({
   v1: '1ª edição', v2: '2ª edição', v3: '3ª edição', ebony: 'Reino de Ébano',
-  victorian: 'Era Vitoriana · 3ª edição', ghoul: 'Carniçais · 3ª edição', v20: 'V20',
+  medieval: 'Idade das Trevas', victorian: 'Era Vitoriana · 3ª edição', ghoul: 'Carniçais · 3ª edição', v20: 'V20',
 })[edition];
 
 export function newV20SaveKey(edition: VampireEdition = 'v20') {
@@ -168,6 +171,16 @@ const victorianRules = {
   },
   bonusCosts,
 };
+const medievalRules = {
+  ...v3Rules, abilities: medievalAbilities, clans: medievalClans, coreClans: Object.keys(medievalClans),
+  disciplines: [...new Set([...Object.values(medievalClans).flat(), 'Serpentis'])],
+  backgrounds: ['Aliados', 'Contatos', 'Geração', 'Influência', 'Lacaios', 'Mentor', 'Rebanho', 'Recursos', 'Status'],
+  bonusCosts: { ...bonusCosts, Humanidade: 1 },
+  xpCosts: [['Nova Habilidade', '3'], ['Nova Disciplina', '10'], ['Nova trilha de Taumaturgia', '7'],
+    ['Atributo', 'Atual × 4'], ['Habilidade', 'Atual × 2'], ['Disciplina de clã', 'Atual × 5'],
+    ['Outra Disciplina', 'Atual × 7'], ['Trilha taumatúrgica primária', 'Atual × 4'],
+    ['Trilha taumatúrgica secundária', 'Atual × 5'], ['Caminho', 'Atual × 2'], ['Força de Vontade', 'Atual']],
+};
 const ghoulRules = {
   ...v3Rules, clans: ghoulLineages, coreClans: Object.keys(ghoulLineages),
   backgrounds: [...v3Rules.backgrounds.filter(name => !['Geração', 'Rebanho', 'Status'].includes(name)), 'Dominador'],
@@ -177,16 +190,21 @@ const ghoulRules = {
     ['Atributo', 'Atual × 5'], ['Habilidade, Virtude e Humanidade', 'Atual × 2'], ['Força de Vontade', 'Atual']],
 };
 const guideRules = {
+  backgrounds: [...v2Rules.backgrounds, ...earlySabbatBackgrounds],
   abilities: {
-    Talentos: [...new Set([...v2Abilities.Talentos, ...guideSecondary.Talentos])],
-    Perícias: [...new Set([...v2Abilities.Perícias, ...guideSecondary.Perícias])],
-    Conhecimentos: [...new Set([...v2Abilities.Conhecimentos, ...guideSecondary.Conhecimentos])],
-  }, clans: { ...v2Clans, ...guideClans, [osiris]: ['Bardo'] }, coreClans: Object.keys(v2Clans), disciplines: [...new Set([...v2Disciplines, ...Object.values(guideClans).flat(), 'Bardo'])],
+    Talentos: [...new Set([...v2Abilities.Talentos, ...guideSecondary.Talentos, ...earlySabbatAbilities.Talentos])],
+    Perícias: [...new Set([...v2Abilities.Perícias, ...guideSecondary.Perícias, ...earlySabbatAbilities.Perícias])],
+    Conhecimentos: [...new Set([...v2Abilities.Conhecimentos, ...guideSecondary.Conhecimentos, ...earlySabbatAbilities.Conhecimentos])],
+  }, clans: { ...v2Clans, ...guideClans, ...earlySabbatClans, [osiris]: ['Bardo'] }, coreClans: Object.keys(v2Clans), disciplines: [...new Set([...v2Disciplines, ...Object.values(guideClans).flat(), ...Object.values(earlySabbatClans).flat(), 'Bardo'])],
 };
-const standardRules = { v1: v1Rules, v2: v2Rules, v3: camarillaRules, ebony: ebonyRules, v20: v20Rules, victorian: victorianRules, ghoul: ghoulRules };
+const standardRules = { v1: v1Rules, v2: v2Rules, v3: { ...camarillaRules, backgrounds: [...camarillaRules.backgrounds, 'Visão Interior'] }, medieval: medievalRules, ebony: ebonyRules, v20: v20Rules, victorian: victorianRules, ghoul: ghoulRules };
 export const vampireRules = (edition: VampireEdition) =>
   (edition === 'v1' || edition === 'v2') ? { ...standardRules[edition], ...guideRules } : standardRules[edition];
-export const vampireBudgets = (edition: VampireEdition) => edition === 'ghoul'
+export const vampireBudgets = (edition: VampireEdition, thinGeneration?: number, dhampir = false) => edition === 'v3' && dhampir
+  ? { attributes: [6, 4, 3], abilities: [11, 7, 4], bonus: 18 }
+  : edition === 'v3' && thinGeneration
+  ? { attributes: [6, 5, 3], abilities: [12, 8, 5], bonus: 18 }
+  : edition === 'ghoul'
   ? { attributes: [6, 4, 3], abilities: [11, 7, 4], bonus: 21 }
   : { attributes: [7, 5, 3], abilities: [13, 9, 5], bonus: 15 };
 
@@ -203,7 +221,7 @@ export type V20Character = ReturnType<typeof newV20Character>;
 export function newV20Character(edition: VampireEdition = 'v20') {
   return {
     gameType: 'Vampire' as const, edition, schemaVersion: 2,
-    name: '', concept: '', notes: '', clan: '', nature: '', demeanor: '', weakness: '', player: '', chronicle: '', sire: '', sect: '', haven: '',
+    dhampir: false, dhampirGhoul: false, thinGeneration: 0 as 0 | 14 | 15, useEarlySabbat: false, name: '', concept: '', notes: '', clan: '', nature: '', demeanor: '', weakness: '', player: '', chronicle: '', sire: '', sect: '', haven: '',
     attributeOrder: [] as string[], abilityOrder: [] as string[],
     attributes: {} as Ratings, abilities: {} as Ratings, disciplines: {} as Ratings,
     backgrounds: {} as Ratings, virtues: {} as Ratings,
@@ -218,6 +236,7 @@ export function newV20Character(edition: VampireEdition = 'v20') {
     play: { blood: null as number | null, willpower: null as number | null, spentBlood: 0, generation: null as number | null, damage: [] as string[], condition: 'Ativo' as string },
     learnedRituals: [] as { art: string; name: string; level: number }[],
     osirisOrigin: '', extraDiscipline: '', guideDiscount: false, masterClan: '', masterDiscipline: '', masterGeneration: 13, ghoulAlternateScale: false,
+    personalDiscipline: { name: '', notes: '' },
     customLineage: { name: '', disciplines: [] as string[] },
 
   };
@@ -225,29 +244,42 @@ export function newV20Character(edition: VampireEdition = 'v20') {
 
 export const sum = (ratings: Ratings) => Object.values(ratings).reduce((total, dots) => total + dots, 0);
 export const qualityCost = (character: V20Character) => character.qualities.reduce((total, trait) => total + trait.cost, 0);
-export const flawCredit = (character: V20Character) => character.flaws.reduce((total, trait) => total + trait.cost, 0);
+export const revisedThinBlood = (character: V20Character) => character.edition === 'v3' && character.thinGeneration !== 0;
+export const revisedThinBloodGenerationFlaw = (character: V20Character) => revisedThinBlood(character)
+  ? character.thinGeneration === 14 ? { name: 'Décima Quarta Geração', cost: 2 } : { name: 'Décima Quinta Geração', cost: 4 }
+  : undefined;
+export const flawCredit = (character: V20Character) =>
+  character.flaws.reduce((total, trait) => total + trait.cost, revisedThinBloodGenerationFlaw(character)?.cost ?? 0);
+export const personalDisciplineKey = 'Disciplina pessoal';
+export const vampireDisciplineLabel = (character: V20Character, name: string) =>
+  name === personalDisciplineKey ? character.personalDiscipline.name.trim() || name : name;
+export const vampireXpCosts = (character: V20Character) =>
+  character.dhampir ? dhampirXpCosts : revisedThinBlood(character) && (character.play.generation ?? character.thinGeneration) >= 14 ? revisedThinBloodXpCosts : vampireRules(character.edition).xpCosts;
 const secondaryAbilities = new Set(Object.values(guideSecondary).flat());
 const camarillaSecondary = new Set(Object.values(camarillaAbilities).flat());
-export const guideSalubri = (c: V20Character) => ['v1', 'v2'].includes(c.edition) && c.clan === 'Salubri';
+export const guideSalubri = (c: V20Character) => ['v1', 'v2'].includes(c.edition) && !c.useEarlySabbat && c.clan === 'Salubri';
 export const guideDiscountApplies = (c: V20Character, name: string) => c.guideDiscount &&
   (c.edition === 'v3' ? camarillaSecondary.has(name) || name.startsWith('Conhecimento do Clã · ')
     : ['v1', 'v2'].includes(c.edition) && secondaryAbilities.has(name));
 export const initialAbilityPrice = (c: V20Character, name: string) => guideDiscountApplies(c, name) ? 0.5 : 1;
 export const vampireBonusPrice = (c: V20Character, group: BonusCategory, name: string) =>
-  group === 'Habilidades' && guideDiscountApplies(c, name) ? 1 : vampireRules(c.edition).bonusCosts[group];
+  group === 'Disciplinas' && (revisedThinBlood(c) || c.dhampir) ? 10 : group === 'Habilidades' && guideDiscountApplies(c, name) ? 1 : vampireRules(c.edition).bonusCosts[group];
 export function bonusBalance(character: V20Character) {
   const spent = (Object.keys(bonusCosts) as BonusCategory[]).reduce(
     (total, category) => total + Object.entries(character.bonus[category] ?? {}).reduce((cost, [name, dots]) => cost + dots * vampireBonusPrice(character, category, name), 0), 0,
   );
-  return vampireBudgets(character.edition).bonus + Math.min(flawCredit(character), 7) - qualityCost(character) - spent;
+  return vampireBudgets(character.edition, character.thinGeneration, character.dhampir).bonus + Math.min(flawCredit(character), 7) - qualityCost(character) - spent;
 }
 
-export const virtueNames = (character: V20Character) => character.edition === 'ebony' ? ['Orun', 'Aye', 'Coragem'] : [
+export const isEarlySabbat = (c: V20Character) => (c.edition === 'v1' || c.edition === 'v2') && c.useEarlySabbat;
+export const virtueNames = (character: V20Character) => character.edition === 'ebony' ? ['Orun', 'Aye', 'Coragem'] : isEarlySabbat(character) && character.morality ? ['Frieza', 'Instinto', 'Moral'] : [
   character.conviction ? 'Convicção' : 'Consciência',
   character.instinct ? 'Instinto' : 'Autocontrole',
   'Coragem',
 ];
 export function moralPathOptions(edition: VampireEdition): Record<string, { conviction: boolean; instinct: boolean }> {
+  if (edition === 'medieval') return medievalPaths;
+  if (edition === 'v1' || edition === 'v2') return earlySabbatPaths;
   return ['v3', 'victorian', 'ghoul'].includes(edition) ? v3MoralPaths : edition === 'v20' ? v20MoralPaths : {};
 }
 
@@ -265,19 +297,22 @@ export function selectMoralPath(character: V20Character, morality: string): Part
 }
 
 export const virtueBase = (name: string, character?: V20Character) =>
-  character?.edition === 'ebony' ? name === 'Coragem' ? 3 : 0 : ['Convicção', 'Instinto', 'Orun', 'Aye'].includes(name) ? 0 : 1;
+  character && revisedThinBlood(character) && character.morality ? Number(name === 'Coragem') : character?.edition === 'medieval' || (character && isEarlySabbat(character)) ? 1 : character?.edition === 'ebony' ? name === 'Coragem' ? 3 : 0 : ['Convicção', 'Instinto', 'Orun', 'Aye'].includes(name) ? 0 : 1;
 export const virtueLimit = (name: string, character: V20Character) =>
   character.edition === 'ebony' && (name === 'Orun' || name === 'Aye') ? 10 : 5;
 export const ghoulPathAllowed = (character: V20Character) => character.edition !== 'ghoul' ||
   ['Bratovitch', 'Grimaldi', 'Obertus', 'Zantosa'].includes(character.clan) || (character.clan === 'Servo' && character.sect === 'Sabá');
-export const vampireVirtueBudget = (character: V20Character) => character.edition === 'ghoul' &&
+export const vampireVirtueBudget = (character: V20Character) => (revisedThinBlood(character) && character.morality) || isEarlySabbat(character) || character.edition === 'ghoul' &&
   (character.morality || character.sect === 'Sabá' || ghoulLineages[character.clan]?.length) ? 5 : 7;
-export const disciplineBudgetFor = (character: V20Character) => character.edition === 'ghoul' ? 1 : character.edition === 'ebony' || character.disciplineFocus ? 4 : 3;
-export const backgroundBudgetFor = (character: V20Character) => character.edition === 'ebony' ? 3 : character.disciplineFocus ? 0 : 5;
+export const disciplineBudgetFor = (character: V20Character) => character.dhampir ? 1 : revisedThinBlood(character) ? 2 : character.edition === 'ghoul' ? 1 : character.edition === 'ebony' || character.edition === 'medieval' || isEarlySabbat(character) || character.disciplineFocus ? 4 : 3;
+export const backgroundBudgetFor = (character: V20Character) => character.edition === 'ebony' ? 3 : isEarlySabbat(character) || character.disciplineFocus ? 0 : 5;
 export const hasFlaw = (character: V20Character, name: string) => character.flaws.some(item => item.name === name);
 export const hasQuality = (character: V20Character, name: string) => character.qualities.some(item => item.name === name);
 function lineageDisciplines(character: V20Character) {
+  if (character.dhampir) return ['Rapidez', 'Fortitude', 'Auspícios', 'Dominação', 'Ofuscação', 'Presença', 'Animalismo', 'Metamorfose'];
+
   const { clans, disciplines } = vampireRules(character.edition);
+  if (character.clan === 'Pander') return disciplines.filter(name => name !== 'Bardo');
   if (character.clan === osiris && (character.edition === 'v1' || character.edition === 'v2')) {
     const origin = character.osirisOrigin;
     return [...new Set(['Bardo', ...(origin === 'Caitiff' ? disciplines : clans[origin] ?? [])])];
@@ -297,8 +332,9 @@ export const clanDisciplines = (character: V20Character) => [...new Set([
   ...lineageDisciplines(character),
   ...(hasQuality(character, 'Disciplina Adicional') && vampireRules(character.edition).disciplines.includes(character.extraDiscipline) && camarillaDisciplineAllowed(character, character.extraDiscipline) ? [character.extraDiscipline] : []),
 ])];
-export const creationGeneration = (character: V20Character) => character.edition === 'ebony'
+export const creationGeneration = (character: V20Character) => revisedThinBlood(character) ? character.thinGeneration : character.edition === 'ebony'
   ? 14 - (character.backgrounds.Geração ?? 0) - (character.bonus.Antecedentes?.Geração ?? 0)
+  : character.edition === 'medieval' ? 12 - (character.backgrounds.Geração ?? 0) - (character.bonus.Antecedentes?.Geração ?? 0)
   : character.edition === 'victorian' ? hasFlaw(character, 'Precursor da Gehenna') ? 14
     : hasFlaw(character, '13ª Geração') ? 13 : 12 - (character.backgrounds.Geração ?? 0) - (character.bonus.Antecedentes?.Geração ?? 0)
   : hasFlaw(character, 'Décima Quinta Geração') ? 15
@@ -313,13 +349,21 @@ export const vampireClanWeakness = (character: V20Character) => {
   const innate = character.edition === 'v3' ? camarillaWeaknesses[character.clan] : '';
   return [innate, character.weakness].filter(Boolean).join(' ');
 };
-export const vampireBackgroundAllowed = (character: V20Character, name: string) =>
-  character.edition !== 'v3' || character.clan !== 'Gárgulas' || name !== 'Mentor';
+export const vampireBackgroundAllowed = (character: V20Character, name: string) => {
+  if (character.dhampir && ['Geração', 'Rebanho', 'Status', 'Lacaios'].includes(name)) return false;
+  if (name === 'Visão Interior') return revisedThinBlood(character);
+  if (revisedThinBlood(character) && ['Geração', 'Status'].includes(name)) return false;
+  if (character.edition === 'v1' || character.edition === 'v2') {
+    if (name === 'Membro da Mão Negra' || name === 'Reconhecimento do Bando') return isEarlySabbat(character);
+    if (name === 'Identidade Alternativa') return character.clan !== 'Tremere antitribu';
+  }
+  return character.edition !== 'v3' || character.clan !== 'Gárgulas' || name !== 'Mentor';
+};
 export const vampireDisciplineBase = (character: V20Character, name: string) => Number(
-  (character.edition === 'ghoul' && name === 'Potência') ||
+  ((character.edition === 'ghoul' || character.dhampir) && name === 'Potência') ||
   (character.edition === 'v3' && character.clan === 'Gárgulas' && name === 'Voo'),
 );
-const appearanceZero = (character: V20Character) => ['Nosferatu', 'Samedi', 'Gárgulas'].includes(character.clan === osiris ? character.osirisOrigin : character.clan);
+const appearanceZero = (character: V20Character) => ['Nosferatu', 'Nosferatu antitribu', 'Samedi', 'Gárgulas'].includes(character.clan === osiris ? character.osirisOrigin : character.clan);
 export const attributeBase = (character: V20Character, name: string) =>
   name === 'Aparência' && (appearanceZero(character) || hasFlaw(character, 'Monstruoso')) ? 0 : 1;
 export function attributeLimit(character: V20Character, name: string, max = 5) {
@@ -332,7 +376,10 @@ export function attributeLimit(character: V20Character, name: string, max = 5) {
 export const disciplineLimit = (generation: number, max = 5) => generation === 15 ? 3 : generation === 14 ? 4 : max;
 
 export const disciplineLimitFor = (character: V20Character, generation = creationGeneration(character), max = 5) =>
-  character.edition === 'ghoul' ? (character.ghoulAlternateScale
+  character.dhampir ? !character.dhampirGhoul ? 1 : character.ghoulAlternateScale
+    ? ({ 4: 5, 5: 4, 6: 4, 7: 3, 8: 3, 9: 2, 10: 2 }[character.masterGeneration] ?? 1)
+    : ({ 4: 5, 5: 4, 6: 3, 7: 2 }[character.masterGeneration] ?? 1)
+  : character.edition === 'ghoul' ? (character.ghoulAlternateScale
     ? ({ 4: 5, 5: 4, 6: 4, 7: 3, 8: 3, 9: 2, 10: 2 }[character.masterGeneration] ?? 1)
     : ({ 4: 5, 5: 4, 6: 3, 7: 2 }[character.masterGeneration] ?? 1))
     : character.edition === 'ebony' ? max : disciplineLimit(generation, max);
@@ -342,14 +389,16 @@ export const ghoulTraitAllowed = (c: V20Character, category: BonusCategory, name
 
 export function bonusGroups(character: V20Character) {
   const { abilities, disciplines, backgrounds } = vampireRules(character.edition);
+  const pathMax = isEarlySabbat(character) ? character.morality ? 9 : 5 : character.edition === 'medieval' ? 10 : character.morality ? 5 : 10;
+  const courage = isEarlySabbat(character) && character.morality ? 'Moral' : 'Coragem';
   const groups = [
     { category: 'Atributos', names: Object.values(attributes).flat(), ratings: character.attributes, base: (name: string) => attributeBase(character, name), max: 5 },
     { category: 'Habilidades', names: Object.values(abilities).flat(), ratings: character.abilities, base: () => 0, max: 5 },
-    { category: 'Disciplinas', names: disciplines, ratings: character.disciplines, base: (name: string) => vampireDisciplineBase(character, name), max: 5 },
+    { category: 'Disciplinas', names: revisedThinBlood(character) ? [...disciplines, personalDisciplineKey] : disciplines, ratings: character.disciplines, base: (name: string) => vampireDisciplineBase(character, name), max: 5 },
     { category: 'Antecedentes', names: backgrounds, ratings: character.backgrounds, base: () => 0, max: 5 },
     { category: 'Virtudes', names: virtueNames(character), ratings: character.virtues, base: (name: string) => virtueBase(name, character), max: character.edition === 'ebony' ? 10 : 5 },
-    { category: 'Humanidade', names: ['Humanidade'], ratings: {}, base: () => Math.min(character.morality ? 5 : 10, virtueNames(character).slice(0, 2).reduce((total, name) => total + virtueBase(name) + (character.virtues[name] ?? 0), 0)), max: character.morality ? 5 : 10 },
-    { category: 'Força de Vontade', names: ['Força de Vontade'], ratings: {}, base: () => virtueBase('Coragem', character) + (character.virtues.Coragem ?? 0), max: 10 },
+    { category: 'Humanidade', names: ['Humanidade'], ratings: {}, base: () => Math.min(pathMax, virtueNames(character).slice(0, 2).reduce((total, name) => total + virtueBase(name, revisedThinBlood(character) ? character : undefined) + (character.virtues[name] ?? 0), 0)), max: pathMax },
+    { category: 'Força de Vontade', names: ['Força de Vontade'], ratings: {}, base: () => virtueBase(courage, character) + (character.virtues[courage] ?? 0), max: 10 },
   ] satisfies { category: BonusCategory; names: readonly string[]; ratings: Ratings; base: (name: string) => number; max: number }[];
   return groups.filter(group => character.edition !== 'ebony' || group.category !== 'Humanidade');
 }
@@ -371,8 +420,8 @@ export function creationIssueDetails(character: V20Character) {
     !Object.hasOwn(clans,character.osirisOrigin))) report('Escolha o clã de origem dos Filhos de Osíris.',0);
   if (['Ventrue', 'Malkaviano', 'Ravnos', 'Tzimisce'].includes(character.clan === osiris ? character.osirisOrigin : character.clan) && !character.weakness.trim()) report('Registre a fraqueza específica do clã.', 0, 'weakness');
   for (const [groups, order, ratings, limits, label] of [
-    [attributes, character.attributeOrder, character.attributes, vampireBudgets(character.edition).attributes, 'Atributos'],
-    [abilities, character.abilityOrder, character.abilities, vampireBudgets(character.edition).abilities, 'Habilidades'],
+    [attributes, character.attributeOrder, character.attributes, vampireBudgets(character.edition, character.thinGeneration, character.dhampir).attributes, 'Atributos'],
+    [abilities, character.abilityOrder, character.abilities, vampireBudgets(character.edition, character.thinGeneration, character.dhampir).abilities, 'Habilidades'],
   ] as const) {
     if (new Set(order).size !== 3 || order.length !== 3 || order.some((group, index) => {
       const names = (groups as Record<string, readonly string[]>)[group];
@@ -380,6 +429,20 @@ export function creationIssueDetails(character: V20Character) {
     })) report(`Complete a prioridade e a distribuição de ${label}.`, label === 'Atributos' ? 1 : 2, 'priorities');
   }
   const allowedDisciplines = clanDisciplines(character);
+  if (character.dhampir) {
+    if (character.clan !== 'Caitiff' || character.morality) report('Dhampir usa Humanidade e não recebe clã vampírico.', 0);
+    if (character.flaws.some(trait => ['Décima Quarta Geração', 'Décima Quinta Geração', 'Sangue Fraco', 'Fraqueza de Clã'].includes(trait.name))) report('Revise os Defeitos exclusivos de vampiros.');
+  }
+  if (revisedThinBlood(character)) {
+    if ((character.bonus.Disciplinas?.[personalDisciplineKey] ?? 0) > 1) report('Disciplina pessoal começa com no máximo um círculo.');
+    if ((character.bonus.Disciplinas?.[personalDisciplineKey] ?? 0) && (!character.personalDiscipline.name.trim() || !character.personalDiscipline.notes.trim())) {
+      report('Dê um nome à Disciplina pessoal e descreva o seu primeiro poder.');
+    }
+    if (character.thinGeneration === 15 && character.clan !== 'Caitiff') report('Vampiros da 15ª geração são Caitiff.', 0);
+    if (character.flaws.some(trait => ['Décima Quarta Geração', 'Décima Quinta Geração'].includes(trait.name))) report('O Defeito de geração já é aplicado pelo perfil.');
+    if (character.thinGeneration === 15 && hasFlaw(character, 'Sangue Fraco')) report('Sangue Fraco já faz parte da 15ª geração.');
+    if (hasFlaw(character, 'Fraqueza de Clã') && (character.clan !== 'Caitiff' || !character.weakness.trim())) report('Fraqueza de Clã exige um Caitiff e a descrição da fraqueza.', 0, 'weakness');
+  }
   if (character.customLineage.name.trim() && new Set(lineageDisciplines(character)).size !== 3) report('Escolha três Disciplinas distintas para a linhagem da crônica.', 0, 'lineage');
   if (character.edition === 'victorian' && (hasFlaw(character, '13ª Geração') || hasFlaw(character, 'Precursor da Gehenna')) &&
     ((character.backgrounds.Geração ?? 0) + (character.bonus.Antecedentes?.Geração ?? 0))) report('O Defeito de geração impede comprar o Antecedente Geração.');
@@ -392,9 +455,16 @@ export function creationIssueDetails(character: V20Character) {
       report('Escolha uma Trilha da Sabedoria da 3ª edição com as Virtudes correspondentes.', 0, 'morality');
     }
   }
+  if ((character.edition === 'v1' || character.edition === 'v2') && Object.hasOwn(earlySabbatClans, character.clan) && !isEarlySabbat(character)) report('Selecione Sabá para esta variante de clã.', 0);
+  if (character.edition === 'medieval' || isEarlySabbat(character)) {
+    const paths = moralPathOptions(character.edition);
+    const path = Object.hasOwn(paths, character.morality) ? paths[character.morality] : undefined;
+    if (character.morality && (!path || path.conviction !== character.conviction || path.instinct !== character.instinct))
+      report('Escolha um Caminho ou Trilha deste livro.', 0, 'morality');
+  }
   if (character.morality) {
     const [conscience, control] = virtueNames(character);
-    if ((character.virtues[conscience] ?? 0) + virtueBase(conscience) < 1 || (character.virtues[control] ?? 0) + virtueBase(control) < 1) report('Distribua pelo menos um ponto em cada Virtude da Trilha.', 3, 'virtues');
+    if ((character.virtues[conscience] ?? 0) + virtueBase(conscience, character) < 1 || (character.virtues[control] ?? 0) + virtueBase(control, character) < 1) report('Distribua pelo menos um ponto em cada Virtude da Trilha.', 3, 'virtues');
   }
   const disciplineBudget = disciplineBudgetFor(character);
   const backgroundBudget = backgroundBudgetFor(character);
@@ -402,7 +472,8 @@ export function creationIssueDetails(character: V20Character) {
   if (guideSalubri(character) && character.backgrounds.Geração !== 5) report('Salubri do Guia usam os cinco pontos iniciais em Geração.', 3, 'backgrounds');
   if ([...Object.entries(character.backgrounds), ...Object.entries(character.bonus.Antecedentes ?? {})]
     .some(([name, dots]) => dots && !vampireBackgroundAllowed(character, name))) {
-    report('Gárgulas não podem comprar o Antecedente Mentor.', 3, 'backgrounds');
+    report(character.edition === 'v3' ? 'Revise os Antecedentes restritos pelo clã ou pela geração.'
+      : 'Revise os Antecedentes restritos à seita ou à linhagem.', 3, 'backgrounds');
   }
   if (sum(character.backgrounds) !== backgroundBudget) report(`Distribua ${backgroundBudget} pontos iniciais de Antecedentes.`, 3, 'backgrounds');
   if (character.edition === 'ebony') {
@@ -444,13 +515,15 @@ export function creationIssueDetails(character: V20Character) {
     report('Revise as compras de Disciplinas exclusivas de outra linhagem.');
   if (character.edition === 'v3' && character.clan === 'Nosferatu' && hasQuality(character, 'Conhecedor Subterrâneo'))
     report('Nosferatu não pode comprar Conhecedor Subterrâneo.');
+  if (character.edition === 'medieval' && (character.qualities.length || character.flaws.length)) report('Qualidades e Defeitos não fazem parte da criação deste livro-base.');
+  if (character.edition === 'v3' && !revisedThinBlood(character) && flawCredit(character) > 7) report('A criação pelo livro básico permite até sete pontos de Defeitos.');
   if (bonusBalance(character) !== 0) report(bonusBalanceIssue);
   if (hasFlaw(character, 'Criança') && !hasFlaw(character, 'Estatura Baixa')) report('Criança exige o Defeito Estatura Baixa.');
   if ([...character.qualities, ...character.flaws].some(trait => !trait.name.trim())) report('Preencha o nome de cada Qualidade e Defeito.');
   for (const group of bonusGroups(character)) {
     for (const name of group.names) {
       const max = group.category === 'Atributos' ? attributeLimit(character, name)
-        : group.category === 'Disciplinas' ? disciplineLimitFor(character) : group.category === 'Virtudes' ? virtueLimit(name, character) : group.max;
+        : group.category === 'Disciplinas' ? character.dhampir || name === personalDisciplineKey ? 1 : disciplineLimitFor(character) : group.category === 'Virtudes' ? virtueLimit(name, character) : group.max;
       if (ratingTotal(character, group, name) > max) report(`Ajuste a graduação de ${name}.`);
     }
   }
@@ -465,6 +538,7 @@ export function creationIssueDetails(character: V20Character) {
   if (hasQuality(character, 'Imunidade ao Laço de Sangue') && character.clan === 'Tremere') report('Tremere não pode comprar Imunidade ao Laço de Sangue.');
   if (hasQuality(character, 'Disciplina Adicional') && (character.clan === 'Caitiff' || !vampireRules(character.edition).disciplines.includes(character.extraDiscipline) || !camarillaDisciplineAllowed(character, character.extraDiscipline) || lineageDisciplines(character).includes(character.extraDiscipline))) report('Disciplina Adicional exige uma nova Disciplina e um clã.');
   if (hasFlaw(character, 'Cabeça Quente') && character.clan === 'Brujah') report('Brujah não pode comprar Cabeça Quente.');
+  if (isEarlySabbat(character) && character.clan === 'Lasombra' && hasFlaw(character, 'Não Possui Reflexo')) report('A fraqueza dos Lasombra já inclui a ausência de reflexo.');
   if (hasFlaw(character, 'Imagem sem Reflexo') && ['Lasombra', 'Lasombra antitribu'].includes(character.clan)) report('Lasombra já possui a fraqueza Imagem sem Reflexo.');
   if (hasFlaw(character, 'Exclusão da Presa') && character.clan === 'Ventrue') report('Ventrue já possui uma restrição alimentar de clã.');
   if (hasFlaw(character, 'Monstruoso') && appearanceZero(character)) report('Monstruoso não pode ser combinado com Aparência 0 por fraqueza de clã.');
@@ -473,12 +547,16 @@ export function creationIssueDetails(character: V20Character) {
     if (hasFlaw(character, 'Décima Quarta Geração') && hasFlaw(character, 'Décima Quinta Geração')) report('Escolha apenas um Defeito de geração.');
     if (ratings('Antecedentes', 'Geração') || ratings('Antecedentes', 'Status')) report('Geração e Status ficam indisponíveis na criação de 14ª ou 15ª geração.');
   }
-  if (character.morality && 1 + (character.virtues.Coragem ?? 0) + (character.bonus['Força de Vontade']?.['Força de Vontade'] ?? 0) < 5) report('Uma Trilha da Sabedoria exige Força de Vontade inicial 5 ou mais.');
+  if (character.morality && !isEarlySabbat(character) && character.edition !== 'medieval' && 1 + (character.virtues.Coragem ?? 0) + (character.bonus['Força de Vontade']?.['Força de Vontade'] ?? 0) < 5) report('Uma Trilha da Sabedoria exige Força de Vontade inicial 5 ou mais.');
   if (character.edition === 'ebony' && ratings('Disciplinas', 'Dur-An-Ki') > 0 &&
       !ebonyPaths.includes(character.magic['Dur-An-Ki']?.path ?? '')) report('Escolha a linha primária de Dur-An-Ki.', 5, 'magic');
   for (const name of magicArts) {
     if (ratings('Disciplinas', name) === 0 || (['v1', 'v2'].includes(character.edition) && name !== 'Taumaturgia')) continue;
     if (hasQuality(character, 'Resistência a Magia') && (character.edition !== 'v3' || name === 'Taumaturgia')) report(`Resistência a Magia impede ${name}.`);
+    if (character.edition === 'medieval' && name === 'Taumaturgia') {
+      if (!medievalThaumaturgyPaths.includes(character.magic[name]?.path ?? '')) report('Escolha a trilha primária medieval de Taumaturgia.', 5, 'magic');
+      if (!medievalFirstRituals.includes(character.magic[name]?.ritual ?? '')) report('Escolha um ritual inicial medieval de Taumaturgia.', 5, 'magic');
+    }
     if (character.edition === 'v20' && !character.magic[name]?.path.trim()) report(`Registre a trilha primária de ${name}.`, 5, 'magic');
     if (['v3', 'ebony', 'victorian', 'ghoul'].includes(character.edition)) {
       if (!v3PrimaryPaths[name]?.includes(character.magic[name]?.path ?? '')) report(`Escolha a linha primária de ${name}.`, 5, 'magic');
@@ -516,8 +594,15 @@ export function vampireMovementEffect(c: V20Character, dexterity: number) {
 }
 const bloodLimits = [[50, 10], [40, 8], [30, 6], [20, 4], [15, 3], [14, 2], [13, 1], [12, 1], [11, 1], [10, 1]];
 
+export function revisedBloodUse(character: V20Character) {
+  if (!revisedThinBlood(character)) return undefined;
+  const generation = character.play.generation ?? character.thinGeneration;
+  if (generation !== 14 && generation !== 15) return undefined;
+  return { usable: generation === 14 ? 8 : 6, multiplier: generation === 15 || hasFlaw(character, 'Sangue Fraco') ? 2 : 1 };
+}
+
 export function generationRules(character: V20Character) {
-  if (character.edition === 'ghoul') return { generation: character.masterGeneration, bloodCapacity: 10, bloodPerTurn: 1, traitMax: 5 };
+  if (character.edition === 'ghoul' || character.dhampir) return { generation: character.masterGeneration, bloodCapacity: 10, bloodPerTurn: 1, traitMax: 5 };
   const generation = character.play.generation ?? creationGeneration(character);
   const [bloodCapacity, bloodPerTurn] = bloodLimits[generation - 4] ?? bloodLimits[9];
   return { generation, bloodCapacity, bloodPerTurn: character.edition === 'v2' && generation === 7 ? 5 : bloodPerTurn, traitMax: Math.max(5, 13 - generation) };
@@ -542,9 +627,11 @@ export function evaluateXp(character: V20Character) {
   const history: { label: string; points: number }[] = [];
   const { traitMax, generation } = generationRules(character);
   const clanPowers = clanDisciplines(character);
-  const disciplineMultiplier = (name: string) => character.edition === 'ghoul' ? (character.clan === 'Servo' ? v3Clans[character.masterClan] ?? [] : character.clan === 'Independente' ? ['Rapidez', 'Fortitude', 'Potência'] : ghoulLineages[character.clan] ?? []).includes(name) ? 15 : 25 : character.edition === 'v1'
-    ? character.clan === 'Caitiff' ? 4 : clanPowers.includes(name) ? 3 : 5
-    : character.clan === 'Caitiff' && !character.customLineage.name ? 6 : clanPowers.includes(name) ? 5 : 7;
+  const caitiff = character.clan === 'Caitiff' || character.clan === 'Pander';
+  const thinBloodXp = revisedThinBlood(character) && generation >= 14;
+  const disciplineMultiplier = (name: string) => character.dhampir ? 25 : thinBloodXp ? caitiff ? 12 : clanPowers.includes(name) ? 10 : 14 : character.edition === 'ghoul' ? (character.clan === 'Servo' ? v3Clans[character.masterClan] ?? [] : character.clan === 'Independente' ? ['Rapidez', 'Fortitude', 'Potência'] : ghoulLineages[character.clan] ?? []).includes(name) ? 15 : 25 : character.edition === 'v1'
+    ? caitiff ? 4 : clanPowers.includes(name) ? 3 : 5
+    : caitiff && !character.customLineage.name ? character.edition === 'medieval' ? 7 : 6 : clanPowers.includes(name) ? 5 : 7;
 
   for (const entry of character.xp) {
     if (entry.type === 'award') {
@@ -567,7 +654,7 @@ export function evaluateXp(character: V20Character) {
       const validPath = firstEdition ? entry.art === 'Taumaturgia' && Object.hasOwn(paths.Taumaturgia ?? {}, entry.name) : secondEdition ? entry.art === 'Taumaturgia' && v2Paths.includes(entry.name)
         : magicArts.includes(entry.art) && entry.name.trim() && character.magic[entry.art]?.path.trim() &&
           entry.name.toLowerCase() !== character.magic[entry.art].path.trim().toLowerCase();
-      if (!validPath) throw new Error(secondEdition ? 'Escolha uma trilha de Taumaturgia da segunda edição.'
+      if (!validPath || (character.edition === 'medieval' && !medievalThaumaturgyPaths.includes(entry.name))) throw new Error(secondEdition ? 'Escolha uma trilha de Taumaturgia da segunda edição.'
         : 'Escolha uma trilha secundária distinta de uma arte conhecida.');
       const secondary = paths[entry.art] ??= Object.create(null) as Ratings;
       const key = Object.keys(secondary).find(name => name.toLowerCase() === entry.name.toLowerCase()) ?? entry.name;
@@ -578,7 +665,7 @@ export function evaluateXp(character: V20Character) {
       if (entry.art === 'Necromancia' && !current && Object.keys(secondary).length >= 1 && art < 5) throw new Error('A terceira trilha necromântica exige nível 5 na primária.');
       const max = !secondEdition && entry.art === 'Taumaturgia' && art < 5 ? art - 1 : 5;
       if (current >= max) throw new Error('A trilha atingiu o limite de graduação.');
-      cost = firstEdition ? [2, 3, 3, 4][Object.keys(secondary).indexOf(key)] : character.edition === 'ghoul' ? current ? current * 15 : 20 : current ? current * 4 : 7;
+      cost = thinBloodXp ? current ? current * 8 : 10 : firstEdition ? [2, 3, 3, 4][Object.keys(secondary).indexOf(key)] : (character.edition === 'ghoul' || character.dhampir) ? current ? current * 15 : 20 : current ? current * (character.edition === 'medieval' ? 5 : 4) : 7;
       secondary[key] = current + 1;
       label = `${entry.art} · ${key} ${current + 1}`;
     } else {
@@ -587,6 +674,7 @@ export function evaluateXp(character: V20Character) {
         (character.clan !== osiris || (ratings.Disciplinas.Bardo + 1 > ratings.Humanidade.Humanidade))) throw new Error('Bardo exige ingresso nos Filhos de Osíris e Humanidade suficiente.');
       if (entry.category === 'Disciplinas' && !camarillaDisciplineAllowed(character, entry.name)) throw new Error('Disciplina exclusiva de outra linhagem.');
       if (!ghoulTraitAllowed(character, entry.category, entry.name)) throw new Error('Opção indisponível para este carniçal.');
+      if (entry.category === 'Disciplinas' && entry.name === personalDisciplineKey && !character.personalDiscipline.name.trim()) throw new Error('Defina o nome da Disciplina pessoal.');
       if (!group || entry.category === 'Antecedentes' || (character.edition === 'v1' && entry.category === 'Humanidade')) throw new Error('Característica indisponível para compra com XP.');
       const current = ratings[entry.category][entry.name];
       const max = entry.category === 'Atributos' ? attributeLimit(character, entry.name, traitMax)
@@ -617,7 +705,7 @@ export function evaluateXp(character: V20Character) {
       if (advanced && (secondEdition || entry.name !== 'Taumaturgia') && powers.some(power => power.discipline === entry.name && power.name.toLowerCase() === entry.power.trim().toLowerCase())) throw new Error('Poder avançado já registrado.');
       const multiplier = disciplineMultiplier(entry.name);
       const costs = {
-        Atributos: current * (character.edition === 'ghoul' ? 5 : 4), Habilidades: current ? current * (guideDiscountApplies(character, entry.name) ? 1 : 2) : 3, Disciplinas: current ? current * multiplier : character.edition === 'ghoul' ? 20 : character.edition === 'v1' ? 7 : 10,
+        Atributos: current * (character.edition === 'ghoul' || character.dhampir ? 5 : 4), Habilidades: current ? current * (guideDiscountApplies(character, entry.name) ? 1 : 2) : 3, Disciplinas: current ? current * multiplier : thinBloodXp ? 15 : character.edition === 'ghoul' || character.dhampir ? 20 : character.edition === 'v1' ? 7 : 10,
         Virtudes: current * (character.edition === 'v1' ? 1 : 2), Humanidade: current * 2, 'Força de Vontade': current,
       };
       cost = costs[entry.category];
@@ -631,7 +719,7 @@ export function evaluateXp(character: V20Character) {
       } else if (secondEdition && entry.name === 'Bardo' && current >= 5) {
         powers.push({ discipline:entry.name, level:current + 1, name:osirisPowers[current] });
       } else if (advanced) powers.push({ discipline: entry.name, level: current + 1, name: entry.power.trim() });
-      label = `${entry.category === 'Humanidade' && character.morality ? character.morality : entry.name} ${current + 1}${advanced || newForm ? ` · ${entry.power.trim()}` : ''}`;
+      label = `${entry.category === 'Humanidade' && character.morality ? character.morality : entry.category === 'Disciplinas' ? vampireDisciplineLabel(character, entry.name) : entry.name} ${current + 1}${advanced || newForm ? ` · ${entry.power.trim()}` : ''}`;
     }
     if (balance < cost) throw new Error(`Saldo insuficiente para ${label}. Custo de ${cost} XP.`);
     balance -= cost;
@@ -696,8 +784,20 @@ export function parseV20Character(input: unknown): V20Character {
   if (!isVampireEdition(raw.edition) || raw.gameType !== 'Vampire' || ![1, 2].includes(raw.schemaVersion as number)) throw new Error('Formato de ficha de Vampiro incompatível.');
   const defaults = newV20Character(raw.edition);
   const character = { ...defaults };
+  const thinGeneration = raw.thinGeneration ?? 0;
+  if ((thinGeneration !== 0 && thinGeneration !== 14 && thinGeneration !== 15) ||
+    (thinGeneration !== 0 && raw.edition !== 'v3')) throw new Error('Perfil de geração incompatível.');
+  character.thinGeneration = thinGeneration;
+  character.dhampir = flag(raw.dhampir ?? false);
+  character.dhampirGhoul = flag(raw.dhampirGhoul ?? false);
+  if ((character.dhampir && (raw.edition !== 'v3' || thinGeneration !== 0)) || (!character.dhampir && character.dhampirGhoul)) {
+    throw new Error('Perfil dhampir incompatível.');
+  }
+  const personal = record(raw.personalDiscipline ?? defaults.personalDiscipline);
+  character.personalDiscipline = { name: string(personal.name), notes: string(personal.notes) };
+  // Virtue bases depend on the creation profile and path, both decoded before ratings.
   for (const key of ['name', 'concept', 'notes', 'clan', 'nature', 'demeanor', 'weakness', 'morality', 'extraDiscipline', 'player', 'chronicle', 'sire', 'sect', 'haven', 'masterClan', 'masterDiscipline'] as const) character[key] = string(raw[key] ?? defaults[key]);
-  for (const key of ['conviction', 'instinct', 'disciplineFocus', 'complete', 'guideDiscount', 'ghoulAlternateScale'] as const) character[key] = flag(raw[key] ?? defaults[key]);
+  for (const key of ['conviction', 'instinct', 'disciplineFocus', 'complete', 'guideDiscount', 'ghoulAlternateScale', 'useEarlySabbat'] as const) character[key] = flag(raw[key] ?? defaults[key]);
   const { abilities, clans, disciplines, backgrounds } = vampireRules(raw.edition);
   character.osirisOrigin = string(raw.osirisOrigin ?? '');
   if (character.osirisOrigin && (character.clan !== osiris || character.osirisOrigin === osiris || !Object.hasOwn(clans,character.osirisOrigin)))
@@ -724,7 +824,7 @@ export function parseV20Character(input: unknown): V20Character {
     const trait = record(value);
     return { name: string(trait.name), cost: integer(trait.cost, 1, 7) };
   });
-  if (flawCredit(character) > 7) throw new Error('Os Defeitos ultrapassam o limite de 7 pontos de bônus.');
+  if (character.edition !== 'v3' && flawCredit(character) > 7) throw new Error('Os Defeitos ultrapassam o limite de 7 pontos de bônus.');
   character.specialties = keyed(raw.specialties ?? {}, [...attributeNames, ...abilityNames], string);
   character.magic = keyed(raw.magic, raw.edition === 'v1' || raw.edition === 'v2' ? ['Taumaturgia'] : raw.edition === 'ebony' ? [...magicArts, 'Dur-An-Ki'] : magicArts, value => {
     const art = record(value);
@@ -738,12 +838,12 @@ export function parseV20Character(input: unknown): V20Character {
     if (!disciplines.includes(name)) throw new Error('Disciplina de linhagem desconhecida.');
     return name;
   }) };
-  if ((raw.edition === 'v1' || raw.edition === 'v2') && (character.morality || character.conviction || character.instinct ||
+  if ((raw.edition === 'v1' || raw.edition === 'v2') && ((!isEarlySabbat(character) && (character.morality || character.conviction || character.instinct)) ||
     character.disciplineFocus || character.extraDiscipline || character.customLineage.name ||
     character.customLineage.disciplines.length ||
     (raw.edition === 'v2' && character.magic.Taumaturgia?.path))) throw new Error('Opção incompatível com a segunda edição.');
   if (raw.edition === 'ebony' && character.morality) throw new Error('Laibon usam Orun e Aye como Virtudes.');
-  if (['v3', 'ebony', 'victorian', 'ghoul'].includes(raw.edition) && (character.disciplineFocus || (raw.edition !== 'v3' && character.extraDiscipline) || character.customLineage.name || character.customLineage.disciplines.length)) {
+  if (['v3', 'ebony', 'victorian', 'ghoul', 'medieval'].includes(raw.edition) && (character.disciplineFocus || (raw.edition !== 'v3' && character.extraDiscipline) || character.customLineage.name || character.customLineage.disciplines.length)) {
     throw new Error('Opção incompatível com a terceira edição.');
   }
   character.xp = list(raw.xp ?? [], 2000, value => {
@@ -764,7 +864,7 @@ export function parseV20Character(input: unknown): V20Character {
     blood: play.blood === null ? null : integer(play.blood, 0, 50),
     willpower: play.willpower === null ? null : integer(play.willpower, 0, 10),
     spentBlood: integer(play.spentBlood, 0, 10),
-    generation: play.generation === null ? null : integer(play.generation, 4, 13),
+    generation: play.generation === null ? null : integer(play.generation, 4, revisedThinBlood(character) ? character.thinGeneration : 13),
     damage: list(play.damage, vampireHealthTrack(character).length, value => {
       const item = string(value);
       if (!(raw.edition === 'v1' || raw.edition === 'v2' ? ['Normal', 'Agravado'] : ['Contusão', 'Letal', 'Agravado']).includes(item)) throw new Error('Tipo de ferimento desconhecido.');

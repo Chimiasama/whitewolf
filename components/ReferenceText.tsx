@@ -6,6 +6,9 @@ const ruleField = /(?<=[.!?])\s+(?=(?:Sistema|Custo|Parada de Dados|Tipo de Aç�
 
 export function referenceParagraphs(text: string) {
   return text.replace(/\r\n?/g, '\n')
+    .replace(/^[\t ]*===\s+(?:Página|Page)\s+\d+\s+===[\t ]*(?:\n|$)/gimu, '')
+    .replace(/^([\t ]*)([•●](?:[\t ]+[•●]){1,9})(?=[\t ]|$)/gmu, (_, indent, dots) =>
+      indent + dots.replace(/[\t ]/g, ''))
     .replace(ruleField, '\n\n')
     .replace(/(?<=[.!?])[^\S\n]+(?=[•●]{1,10}[^\S\n]+[A-ZÀ-Ý])/gu, '\n\n')
     .split(/\n[\t ]*\n+|\n(?=[\t ]*(?:[•●]{1,10}(?:\s|$)|Nível\s+(?:[1-9]|Um|Dois|Três|Quatro|Cinco|Seis|Sete|Oito|Nove|Dez)\b))/iu)

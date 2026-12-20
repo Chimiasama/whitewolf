@@ -9,6 +9,7 @@ const headings = new Set([
   'totem tribal', 'restricoes de antecedentes', 'dons', 'dons iniciais', 'forca de vontade inicial',
   'gnose inicial', 'furia inicial', 'origem', 'heranca', 'fragilidade', 'vantagem', 'vantagens', 'desvantagem', 'desvantagens', 'bencao', 'favor',
   'filosofia', 'historia', 'crencas', 'membros', 'recrutamento', 'objetivos', 'estrutura', 'praticas',
+  'hierarquia de transgressoes', 'hierarquia dos pecados', 'trilhas preferidas', 'virtudes',
   'paradigma', 'pratica', 'foco', 'focus', 'instrumentos', 'esfera', 'esfera de afinidade', 'esferas de afinidade',
   'iniciacao', 'tradicoes aliadas', 'convencoes aliadas', 'a tecnocracia', 'as tradicoes', 'os discrepantes', 'conceitos', 'escolas', 'lema',
   'chi inicial', 'manobras', 'manobras especiais', 'soco', 'chute', 'bloqueio', 'apresamento', 'esportes',

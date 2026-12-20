@@ -1,3 +1,11 @@
+import { ImmortalTemplate } from './ImmortalTemplate';
+import { immortalSummary, isImmortalTemplate, isMummy } from '../lib/immortalTemplates';
+import { RevisedTemplate } from './RevisedTemplate';
+import { isRevisedTemplate, revisedSummary } from '../lib/revisedTemplates';
+import { VigilTemplate } from './VigilTemplate';
+import { isVigil, slasherTraits } from '../lib/vigil';
+import { ForsakenTemplate } from './ForsakenTemplate';
+import { forsakenPowerNames, isForsakenEdition } from '../lib/forsaken';
 import { PdfFormatSelect } from './PdfFormatSelect';
 import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicSpecialtyField } from './ClassicSpecialtyField';
@@ -11,8 +19,8 @@ import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './Classic
 import { useI18n } from '../lib/i18n';
 import { otherReference } from '../data/otherClassicReferences';
 import {
-  allowedPowers, allocationLabels, attributeBudget, attributeGroups, baseDots, changelingBackgrounds, changelingCosts,
-  covenants, creationIssues, customMeritAllowed, derived, dotSum, favoredAttributes, hasChangelingTrait, houses, isChangeling, isMortal, isRequiem, kiths, meritBudget, meritRequirement, newOtherCharacter, usesDarkness1,
+  allocationCost, allowedPowers, allocationLabels, attributeBudget, attributeGroups, baseDots, changelingBackgrounds, changelingCosts,
+  covenants, creationIssues, customMeritAllowed, derived, effectiveMerits, dotSum, favoredAttributes, forsakenForms, hasChangelingTrait, houses, isChangeling, isMortal, isRequiem, kiths, meritBudget, meritRequirement, newOtherCharacter, usesDarkness1,
   otherTitles, parseOtherCharacter, purchasedCost, rating, realms, requiemArchetypes, requiemClans, requiemMerits, seelie,
   seemings, selectFavoredAttribute, skillBudget, skillGroups, spentBonus, spentMerits, unseelie, vices, virtues,
   type Allocation, type OtherCharacter, type OtherEdition,
@@ -45,8 +53,14 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
   const mortal = isMortal(character);
   const requiem = isRequiem(character);
   const firstRequiem = usesDarkness1(character);
-  const label = (name: string) => firstRequiem && locale === 'pt' && (mortal || name !== 'Lacaios') ? darkness1Label(name) : name;
-  const steps = mortal ? ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Revisão'] : requiem ? supernaturalSteps.map((name, index) => index === 3 ? 'Modelo vampírico' : name) : supernaturalSteps;
+  const revisedModel = isRevisedTemplate(edition);
+  const immortalModel = isImmortalTemplate(edition);
+  const revisedMortal = edition === 'darkness2' || edition === 'vigil2' || revisedModel || (immortalModel && edition !== 'mummy1');
+  const forsaken = isForsakenEdition(edition);
+  const forsaken2 = edition === 'forsaken2';
+  const identitySetting = edition === 'awakening2' ? 'awakening' : edition === 'geist2' ? 'geist' : forsaken ? 'forsaken' : changeling ? 'changeling' : mortal ? 'mortal' : 'requiem';
+  const label = (name: string) => (firstRequiem || revisedMortal || forsaken2) && locale === 'pt' && (mortal || name !== 'Lacaios') ? darkness1Label(name) : name;
+  const steps = mortal ? ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Revisão'] : requiem || forsaken ? supernaturalSteps.map((name, index) => index === 3 ? forsaken ? 'Modelo Uratha' : 'Modelo vampírico' : name) : supernaturalSteps;
   const reviewStep = steps.length - 1;
   const { step, complete } = character;
   const pending = creationIssues(character);
@@ -60,6 +74,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
 
   function update(patch: Partial<OtherCharacter>) {
     const next = { ...character, ...patch };
+    if (edition === 'demon' && !next.merits['Múltiplas Agendas'] && next.immortal.secondAgenda) next.immortal = { ...next.immortal, secondAgenda: '' };
     if (requiem) next.favored = selectFavoredAttribute(next);
     setCharacter(next);
     try {
@@ -85,15 +100,15 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
     return <ClassicChoice label={label} value={value} options={options} onChange={onChange} help={help} fieldReference={label} custom={custom} />;
   }
   function allocation(key: Allocation, names: readonly string[], budget: number) {
-    const spent = names.reduce((sum, name) => sum + purchasedCost(character, character[key][name] ?? 0, key === 'attributes'), 0);
+    const spent = names.reduce((sum, name) => sum + allocationCost(character, key, name), 0);
     return <>
       <p className="classic-budget" role="status"><strong>{spent} de {budget} gastos</strong><span>{budget - spent} disponíveis</span></p>
       {names.map(name => {
         const dots = character[key][name] ?? 0;
         const disfigured = key === 'attributes' && name === 'Aparência' && hasChangelingTrait(character, 'flaw', 'Desfigurado');
-        const value = disfigured ? 0 : (requiem && key === 'attributes' ? 1 : baseDots(character, key, name)) + dots;
+        const value = disfigured ? 0 : ((requiem || revisedModel || isMummy(edition)) && key === 'attributes' ? 1 : baseDots(character, key, name)) + dots;
         const max = changeling && key === 'skills' ? 3 : changeling && key === 'attributes' ? baseDots(character, key, name) + 4 : 5;
-        const price = purchasedCost(character, dots + 1, key === 'attributes') - purchasedCost(character, dots, key === 'attributes');
+        const price = allocationCost(character, key, name, dots + 1) - allocationCost(character, key, name, dots);
         const adjust = (delta: number) => update({ [key]: { ...character[key], [name]: dots + delta } });
         const clan = requiemClans[character.lineage];
         const outside = key === 'powers' && !changeling && !clan?.disciplines.includes(name);
@@ -172,15 +187,16 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  return <main className="classic-creator" data-classic-game={changeling ? 'changeling' : mortal ? 'chronicles' : 'vampire'}>
+  return <main className="classic-creator" data-classic-game={changeling ? 'changeling' : mortal || forsaken ? 'chronicles' : 'vampire'}>
     <ClassicHeader game={changeling ? 'mage' : 'vampire'} title={otherTitles[edition]} step={step} steps={steps} navigationLabel="Etapas de criação"
       complete={complete} onBack={onBack} selectStep={step => update({ step })} />
     <section className="classic-panel space-y-4">
       <h2 className="classic-section-title">{complete ? character.name : steps[step]}</h2>
       {!complete && step === 0 && <>
+        {consult('Criação de personagem') && <p className="flex items-center gap-2">Criação de personagem {help('Criação de personagem')}</p>}
         <div className="grid gap-3 sm:grid-cols-2">
           {([['name', 'Nome'], ['concept', 'Conceito']] as const).map(([key, label]) =>
-            <ClassicIdentityField key={key} setting={changeling ? 'changeling' : mortal ? 'mortal' : 'requiem'}
+            <ClassicIdentityField key={key} setting={identitySetting}
               kind={key} label={label} value={character[key]} onChange={value => update({ [key]: value })} />)}
           {changeling ? <>
             {choice('Kith', character.lineage, kiths.filter(name => name !== 'Sidhe' || !hasChangelingTrait(character, 'flaw', 'Desfigurado')), lineage => update({ lineage }))}
@@ -190,22 +206,44 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             {choice('Legado Seelie', character.nature, seelie, nature => update({ nature }))}
             {choice('Legado Unseelie', character.demeanor, unseelie, demeanor => update({ demeanor }))}
           </> : <>
-            {choice(firstRequiem ? 'Virtude' : 'Máscara', character.nature, firstRequiem ? virtues : requiemArchetypes, nature => update({ nature }), !firstRequiem)}
-            {choice(firstRequiem ? 'Vício' : 'Réquiem', character.demeanor, firstRequiem ? vices : requiemArchetypes, demeanor => update({ demeanor }), !firstRequiem)}
+            {revisedMortal || forsaken2 ? <>{([
+              ['nature', edition === 'mummy2' ? 'Equilíbrio' : edition === 'geist2' ? 'Raiz' : forsaken2 ? 'Sangue' : 'Virtude'], ['demeanor', edition === 'mummy2' ? 'Fardo' : edition === 'geist2' ? 'Florescimento' : forsaken2 ? 'Osso' : 'Vício'],
+            ] as const).map(([key, name]) => <label key={key}>{name} {help(name)}
+              <input aria-label={name} className={field} maxLength={4000} value={character[key]} onChange={event => update({[key]: event.target.value})} />
+            </label>)}</> : <>
+              {choice(firstRequiem ? 'Virtude' : 'Máscara', character.nature, firstRequiem ? virtues : requiemArchetypes, nature => update({ nature }), !firstRequiem)}
+              {choice(firstRequiem ? 'Vício' : 'Réquiem', character.demeanor, firstRequiem ? vices : requiemArchetypes, demeanor => update({ demeanor }), !firstRequiem)}
+            </>}
             {!firstRequiem && <>
               {character.aspirations.map((value, index) => <ClassicIdentityField key={index}
-                setting={mortal ? 'mortal' : 'requiem'} kind={index === 2 ? 'mortalAspiration' : 'aspiration'}
-                label={`Aspiração ${index + 1}${index === 2 ? ' · ligação com o mundo mortal' : ''}`}
+                setting={identitySetting} kind={requiem && index === 2 ? 'mortalAspiration' : 'aspiration'}
+                label={`Aspiração ${index + 1}${requiem && index === 2 ? ' · ligação com o mundo mortal' : ''}`}
                 value={value} help={index === 0 && help('Aspiração')}
                 onChange={idea => update({aspirations:character.aspirations.map((item, at) => at === index ? idea : item)})} />)}
 
             </>}
           </>}
         </div>
-        <ClassicIdentityField setting={changeling ? 'changeling' : mortal ? 'mortal' : 'requiem'} kind="notes"
+        {edition === 'darkness2' && <details className="classic-group">
+          <summary>Pontos de Ruptura {help('Pontos de Ruptura')}</summary>
+          {[
+            'Qual foi a pior coisa que seu personagem fez?',
+            'Qual é a pior coisa que seu personagem se imagina fazendo?',
+            'Qual é a pior coisa que seu personagem imagina alguém fazendo?',
+            'O que seu personagem esqueceu?',
+            'Qual foi a experiência mais traumática do personagem?',
+          ].map((prompt, index) => <label key={prompt} className="block">
+            {prompt}
+            <textarea className={field} maxLength={4000} value={character.breakingPoints[index] ?? ''}
+              onChange={event => update({breakingPoints: Array.from({length: 5},
+                (_, at) => at === index ? event.target.value : character.breakingPoints[at] ?? '')})} />
+          </label>)}
+        </details>}
+        <ClassicIdentityField setting={identitySetting} kind="notes"
           label="História e detalhes" value={character.notes} onChange={notes => update({notes})} multiline />
       </>}
       {!complete && step === 1 && <>
+        {forsaken && <p>Distribua a base antes de aplicar o modelo Uratha.</p>}
         {requiem && <p>Distribua os pontos da base humana. O ponto do clã entra na etapa Modelo vampírico.</p>}
         {priorities('attributes')}
       </>}
@@ -222,7 +260,8 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
           </div>)}
         </fieldset>}
       </>}
-      {!complete && !mortal && step === 3 && <>
+      {!complete && forsaken && step === 3 && <ForsakenTemplate character={character} update={update} field={field} label={label} help={help} meritLeft={meritLeft} />}
+      {!complete && !mortal && !forsaken && step === 3 && <>
         {requiem && <div className="grid gap-3 sm:grid-cols-2">
           {choice('Clã', character.lineage, Object.keys(requiemClans), lineage => {
             if (lineage !== character.lineage) update({ lineage, favored: '', powers: {}, ritual: '' });
@@ -248,6 +287,9 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             <label>Ritual inicial<input className={field} maxLength={4000} value={character.ritual} onChange={event => update({ ritual: event.target.value })} /></label>}
       </>}
       {!complete && step === (mortal ? 3 : 4) && <>
+        {immortalModel && <ImmortalTemplate character={character} update={update} field={field} label={label} help={help} meritLeft={meritLeft} />}
+        {revisedModel && <RevisedTemplate character={character} update={update} field={field} label={label} help={help} meritLeft={meritLeft} />}
+        {isVigil(edition) && <VigilTemplate character={character} update={update} field={field} label={label} help={help} />}
         {changeling ? <>
           <h3>Antecedentes</h3>{allocation('backgrounds', changelingBackgrounds, 5)}
           <p role="status">Saldo de bônus · {bonusLeft} / 15 {help('Pontos de Bônus')}</p>
@@ -265,10 +307,10 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         </> : <>
           <p role="status">Pontos de Méritos disponíveis · {meritLeft} / {meritBudget(character)}</p>
             <DerivedCombatValues values={derived(character)} />
-          {!mortal && <ClassicRating name="Potência do Sangue" value={character.potency} maximum={3} marker="blood" help={consult('Potência do Sangue')}
+          {!mortal && <ClassicRating name={forsaken ? "Instinto Primitivo" : "Potência do Sangue"} value={character.potency} maximum={3} marker={forsaken ? 'dot' : 'blood'} help={consult(forsaken ? 'Instinto Primitivo' : 'Potência do Sangue')}
             add={character.potency < 3 && meritLeft >= (firstRequiem ? 3 : 5) ? () => update({ potency: character.potency + 1 }) : undefined}
             remove={character.potency > 1 ? () => update({ potency: character.potency - 1 }) : undefined} />}
-          {Object.entries(availableMerits).map(([name, dots]) => {
+          {Object.entries(availableMerits).filter(([name]) => !(edition === 'slasher' && name === 'Senso de Direção' && ['Incomum','Mutante'].includes(character.vigil.undertaking))).map(([name, dots]) => {
             const value = character.merits[name] ?? 0;
             const levels = [0, ...dots];
             const index = levels.indexOf(value);
@@ -279,7 +321,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             const adjust = (value: number) => update({ merits: { ...character.merits, [name]: value } });
             return <div key={name}><ClassicRating name={label(name)} value={value} maximum={dots.at(-1) ?? 0} help={consult(name)}
               add={!requirement && allowed && next !== undefined && purchasedCost(character, next) - purchasedCost(character, value) <= meritLeft ? () => adjust(next) : undefined}
-              remove={index > 0 ? () => adjust(levels[index - 1]) : undefined} />
+              remove={index > ((edition === 'vigil2' && name === 'Treinamento Profissional') || (edition === 'mummy2' && ['Culto','Tumba'].includes(name)) ? 1 : 0) ? () => adjust(levels[index - 1]) : undefined} />
               {requirement && <p className="text-xs text-gray-300">Exige {requirement}.</p>}</div>;
           })}
           {firstRequiem && <fieldset className="classic-group">
@@ -330,13 +372,14 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       </>}
       {(complete || step === reviewStep) && <>
         <SheetIdentity fields={[
-          ['Conceito', character.concept], [changeling ? 'Kith' : 'Clã', character.lineage, help(character.lineage)],
+          ['Conceito', character.concept], [changeling ? 'Kith' : forsaken ? forsaken2 ? 'Auspício' : 'Augúrio' : 'Clã', character.lineage, help(character.lineage)],
           ['Atributo favorecido', requiem && character.favored ? `${label(character.favored)} (+1)` : ''],
-          [changeling ? 'Corte' : 'Facção', character.faction, help(character.faction)],
+          [changeling ? 'Corte' : forsaken ? 'Tribo' : 'Facção', character.faction, help(character.faction)],
           ['Aparência', character.seeming, help(character.seeming)], ['Casa', character.house, help(character.house)],
-          [changeling ? 'Legado Seelie' : firstRequiem ? 'Virtude' : 'Máscara', character.nature, help(character.nature)],
-          [changeling ? 'Legado Unseelie' : firstRequiem ? 'Vício' : 'Réquiem', character.demeanor, help(character.demeanor)],
-          ['Pedra de Toque', character.touchstone],
+          [changeling ? 'Legado Seelie' : edition === 'mummy2' ? 'Equilíbrio' : edition === 'geist2' ? 'Raiz' : forsaken2 ? 'Sangue' : firstRequiem || revisedMortal ? 'Virtude' : 'Máscara', character.nature, help(revisedMortal ? 'Virtude' : character.nature)],
+          [changeling ? 'Legado Unseelie' : edition === 'mummy2' ? 'Fardo' : edition === 'geist2' ? 'Florescimento' : forsaken2 ? 'Osso' : firstRequiem || revisedMortal ? 'Vício' : 'Réquiem', character.demeanor, help(revisedMortal ? 'Vício' : character.demeanor)],
+          [forsaken ? 'Pedra de Toque da Carne' : 'Pedra de Toque', character.touchstone],
+          ...(forsaken2 ? [['Pedra de Toque da Sombra', character.forsaken.boneTouchstone], ['Gatilhos de Kuruth', character.forsaken.kuruth]] as const : []),
           ...character.extraTouchstones.slice(0, character.merits['Pedras de Toque adicionais'] ?? 0)
             .map((value, index) => [`Pedra de Toque · Humanidade ${5 - index}`, value] as const),
         ]} />
@@ -345,6 +388,19 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             render={name => (key === 'attributes' || rating(character, key, name) > 0) && <li className="flex items-center gap-2" key={name}>
               {label(name)} · {rating(character, key, name)}<ClassicMarkers value={rating(character, key, name)} maximum={5} />{help(name)}
             </li>} />)}
+        {forsaken && <section className="classic-summary-card overflow-x-auto">
+          <h3>Formas Uratha</h3>
+          <table className="w-full text-left">
+            <thead><tr>{['Forma', 'Tamanho', 'Vitalidade', 'Deslocamento', 'Iniciativa', 'Defesa'].map(name => <th key={name} className="pr-3">{name}</th>)}</tr></thead>
+            <tbody>{forsakenForms(character).map(form => <tr key={form.name}>
+              <th scope="row">{form.name}</th><td>{form.size}</td><td>{form.health}</td><td>{form.speed}</td><td>{form.initiative}</td><td>{form.defense}</td>
+            </tr>)}</tbody>
+          </table>
+        </section>}
+        {forsaken && <section className="classic-summary-card"><h3>Dons e Ritos</h3>
+          <ul>{forsakenPowerNames(character).map((name, index) => <li key={index}>{name}</li>)}</ul>
+          {character.forsaken.specialty && <p>{label(character.forsaken.bonusSkill)} · <em>{character.forsaken.specialty}</em></p>}
+        </section>}
         {complete && character.vitae !== null && <p>Vitae inicial · {character.vitae} <ClassicMarkers value={character.vitae} maximum={derived(character)['Reserva de Vitae'] ?? 0} marker="blood" /></p>}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <section className="classic-summary-card"><h3>Valores da ficha</h3><ul>{Object.entries(derived(character)).map(([name, value]) => <li key={name}>{changeling && name === 'Vitalidade' ? 'Vitalidade feérica' : name} · {value} {help(name)}</li>)}</ul></section>
@@ -358,7 +414,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             </li>)}</ul>
           </section>)}
           {!changeling && <section className="classic-summary-card"><h3>{firstRequiem ? 'Vantagens' : 'Méritos'} e {label('Especialidades')}</h3>
-            <ul>{Object.entries(character.merits).filter(([, dots]) => dots).map(([name, dots]) => <li key={name}>{label(name)} · {dots} {help(name)}</li>)}
+            <ul>{Object.entries(effectiveMerits(character)).filter(([, dots]) => dots).map(([name, dots]) => <li key={name}>{label(name)} · {dots} {help(name)}</li>)}
               {character.meritLanguages.map((language, index) => <li key={index}>{language || 'Idioma a especificar'} · 1 {index === 0 && help('Idioma')}</li>)}
               {character.customMerits.map(item => <li key={item.name}>{item.name} · {item.dots}</li>)}
               {character.specialties.filter(item => item.name).map((item, index) => <li key={index}>{label(item.skill)} · <em>{item.name}</em></li>)}</ul>
@@ -372,20 +428,47 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         </fieldset>}
         {complete && specialtyTraits.filter(name => character.changelingSpecialties[name]?.trim()).map(name =>
           <p key={name}>{name} · <em>{character.changelingSpecialties[name]}</em></p>)}
+        {revisedMortal && character.breakingPoints.some(value => value.trim()) && <section className="classic-summary-card">
+          <h3>Pontos de Ruptura</h3>
+          <ul>{character.breakingPoints.filter(value => value.trim()).map((value, index) => <li key={index}>{value}</li>)}</ul>
+        </section>}
         {character.aspirations.some(Boolean) && <ul>{character.aspirations.filter(Boolean).map((item, index) => <li key={index}>Aspiração · {item}</li>)}</ul>}
         {character.traits.map(item => <p key={item.name}>{item.kind === 'quality' ? 'Qualidade' : 'Defeito'} · {item.name} · {item.dots} {help(item.name)}</p>)}
+        {isImmortalTemplate(edition) && <section className="classic-summary-card">
+          <h3>{edition === 'demon' ? 'Modelo Demônio' : 'Modelo Ressurgido'}</h3>
+          <SheetIdentity fields={immortalSummary(edition, character.immortal).map(([name, value]) => [name, value, help(value)])} />
+        </section>}
+        {isRevisedTemplate(edition) && <section className="classic-summary-card">
+          <h3>{edition === 'awakening2' ? 'Modelo Desperto' : 'Modelo Devorador de Pecados'}</h3>
+          <SheetIdentity fields={revisedSummary(edition, character.revised).map(([name, value]) => [name, value, help(value)])} />
+        </section>}
+        {isVigil(edition) && <section className="classic-summary-card">
+          <h3>{edition === 'slasher' ? 'Senda e papel na crônica' : 'Vigília'}</h3>
+          <SheetIdentity fields={edition === 'slasher' ? [
+            ['Papel', character.vigil.role], ['Senda', character.vigil.undertaking, help(character.vigil.undertaking)],
+            ['Atributo característico', label(character.vigil.attribute)], ['Habilidades da Senda', character.vigil.skills.map(label).join(', ')],
+            ['Profissão anterior', character.vigil.pastProfession], ['Sinal ou Perturbação', character.vigil.tell],
+          ] : [
+            ['Patamar', character.vigil.tier], ['Organização', character.vigil.organization], ['Status', character.vigil.status || ''],
+            ['Profissão', character.vigil.profession], ['Especialidade da Profissão', character.vigil.specialty ? `${label(character.vigil.specialtySkill)} · ${character.vigil.specialty}` : ''],
+            ['Habilidades profissionais', edition === 'vigil2' ? character.vigil.trainingSkills.slice(0, (character.merits['Treinamento Profissional'] ?? 0) >= 3 ? 3 : 2).filter(Boolean).map(label).join(', ') : ''],
+            ['Especialidades profissionais', edition === 'vigil2' && (character.merits['Treinamento Profissional'] ?? 0) >= 3 ? character.vigil.trainingSpecialties.filter(item => item.name).map(item => `${label(item.skill)} · ${item.name}`).join('; ') : ''],
+            ['Táticas', character.vigil.tactics.filter(Boolean).join(', ')], ['Dons', character.vigil.endowments.filter(Boolean).join(', ')],
+          ]} />
+          {edition === 'slasher' && <ul>{slasherTraits(character.vigil.undertaking).map(item => <li key={item}>{item}</li>)}</ul>}
+        </section>}
         {character.ritual && <p>Ritual · {character.ritual}</p>}
         {character.notes && <p>{character.notes}</p>}
         <details className="classic-group">
           <summary>Tabela de experiência</summary>
-          <p>{edition === 'requiem2' ? 'Cinco Batidas equivalem a uma Experiência.' : 'Consulte o custo para aumentar as características nesta edição.'}</p>
-          {help('Experiência')} {edition === 'requiem2' && help('Batidas')}
+          <p>{revisedMortal ? 'Cinco Atos equivalem a uma Experiência.' : edition === 'requiem2' ? 'Cinco Batidas equivalem a uma Experiência.' : 'Consulte o custo para aumentar as características nesta edição.'}</p>
+          {help('Experiência')} {edition === 'requiem2' && help('Batidas')} {revisedMortal && help('Atos')}
         </details>
         {!complete && pending.length > 0 && <ul className="list-disc pl-5">{pending.map(issue => <li key={issue}>{issue}</li>)}</ul>}
         {complete ? <button type="button" className={button} onClick={() => update({ complete: false })}>Editar criação</button> :
           <button type="button" className={`${button} classic-primary`} disabled={pending.length > 0} onClick={() => {
             const roll = 1 + Math.floor(Math.random() * 10);
-            const vitae = changeling || mortal ? null : Math.min(derived(character)['Reserva de Vitae'] ?? 10, roll + (firstRequiem ? 0 : character.merits['Território de caça'] ?? 0));
+            const vitae = changeling || mortal || forsaken ? null : Math.min(derived(character)['Reserva de Vitae'] ?? 10, roll + (firstRequiem ? 0 : character.merits['Território de caça'] ?? 0));
             update({ complete: true, vitae: character.vitae ?? vitae });
           }}>Finalizar ficha</button>}
       </>}

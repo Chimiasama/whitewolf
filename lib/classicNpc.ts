@@ -1,3 +1,11 @@
+import type { MageEdition } from '../data/ascensionClassic';
+import { isImmortalTemplate, mummyDecree, mummyGuild } from './immortalTemplates';
+import awakening2Spells from '../data/awakening2Spells.json' with { type: 'json' };
+import { isVigil, professions, undertakingOf } from './vigil';
+import { solarCharms, solarOxBody } from '../data/exaltedCharms';
+import { casteOptions, exaltedAttributes, exaltedBudget, exaltedSkills, isExalted, newExalted, solarPowerIssue, type ExaltedEdition, type SolarCharm } from './exalted';
+import { medievalFirstRituals, medievalThaumaturgyPaths } from '../data/medievalVampire';
+import { auspiceOf, forsakenPowers, isForsakenEdition, secondGiftOptions } from './forsaken';
 import { classicNpcFamilies, npcInfluence, type ClassicNpcEdition, type NpcInfluence } from '../data/classicNpcRoles';
 import { ebonyLegacies } from '../data/ebony';
 import { awakeningPaths } from '../data/awakening1';
@@ -181,9 +189,9 @@ function vampireNpc(edition: vamp.VampireEdition, ctx: Context) {
   if ((remainder-will)%2) c.bonus.Antecedentes = {Aliados:1};
   for (const art of Object.keys(c.disciplines).filter(name => vamp.magicArts.includes(name))) {
     c.magic[art] = {
-      path: early ? edition === 'v1' ? v1Forms.slice(0,c.disciplines[art]-1).join('|') : ''
+      path: edition === 'medieval' ? medievalThaumaturgyPaths[0] : early ? edition === 'v1' ? v1Forms.slice(0,c.disciplines[art]-1).join('|') : ''
         : (edition === 'v20' ? primaryPaths[art] : v3PrimaryPaths[art])?.[0] ?? '',
-      ritual: edition === 'v1' ? v1FirstRituals[0] : edition === 'v2' ? v2FirstRituals[0]
+      ritual: edition === 'medieval' ? medievalFirstRituals[0] : edition === 'v1' ? v1FirstRituals[0] : edition === 'v2' ? v2FirstRituals[0]
         : (edition === 'v20' ? firstRituals[art] : v3FirstRituals[art])?.[0] ?? '',
     };
   }
@@ -236,8 +244,8 @@ function streetNpc(ctx: Context) {
   return finalized(c,fighter.creation(c).issues,fighter.parseFighter);
 }
 
-function ascensionNpc(ctx: Context) {
-  const c = mage.newMage();
+function ascensionNpc(ctx: Context, edition: MageEdition = 'm20') {
+  const c = mage.newMage(edition);
   const traditions = [
     ['Ordem de Hermes','Verbena'],
     ['Oradores dos Sonhos','Coro Celestial'],
@@ -260,12 +268,13 @@ function ascensionNpc(ctx: Context) {
   c.faction = 'Tradições';
   c.group = choose(traditions[ctx.focus]);
   const study = studies[c.group];
+  if (edition !== 'm20' && c.group === 'Sociedade do Éter') c.group = 'Filhos do Éter';
   c.affinity = study.spheres.find(name => mage.eligibleAffinity(c).includes(name))!;
   const training = c.group === 'Adeptos da Virtualidade' || c.group === 'Sociedade do Éter'
     ? ['Computador','Tecnologia','Ciência','Ciências','Investigação','Ofícios'] : ['Ocultismo','Acadêmicos','Investigação','Meditação','Consciência'];
-  const base = buildTraits(ctx,mage.attributes,mage.skills,classicBudgets,['Do'],[...training,...preferences[ctx.focus]]);
+  const base = buildTraits(ctx,mage.mageAttributeGroups(c),mage.mageSkillGroups(c),classicBudgets,['Do'],[...training,...preferences[ctx.focus]]);
   Object.assign(c,base,{name:ctx.name,concept:ctx.concept,notes:`Motivação · ${ctx.goal}\n\nFormação · ${c.group}. ${study.practice}`,step:6,
-    essence:choose(mage.essences),nature:'Visionário',demeanor:'Sobrevivente',
+    essence:choose(mage.mageEssences(c)),nature:'Visionário',demeanor:'Sobrevivente',
     paradigm:study.approach,practice:study.practice});
   c.instruments = [study.instrument,'Caderno de diagramas','Fio com nós','Bússola','Relógio de bolso','Mapa anotado','Espelho de mão'];
   c.backgrounds = {...career(5,ctx,ctx.rank === 2 ? 'Influência' : 'Contatos'),Avatar:2};
@@ -274,6 +283,16 @@ function ascensionNpc(ctx: Context) {
     ...Object.fromEntries(secondary.slice(0,ctx.rank === 0 ? 4 : 3).map(name => [name,1]))};
   c.bonus = {arete:{arete:2}, willpower:{willpower:ctx.rank+1}, backgrounds:{Aliados:6-ctx.rank}};
   if (ctx.rank === 0) { c.bonus.backgrounds.Aliados = 5; c.bonus.backgrounds.Mentor = 1; }
+  if (edition !== 'm20') {
+    c.focusBySphere = Object.fromEntries(mage.spheres.filter(name => mage.total(c, 'spheres', name) > 0).map(name => [name, study.instrument]));
+    c.backgrounds = Object.fromEntries(Object.entries(c.backgrounds).filter(([name]) => mage.backgroundAllowed(c,name)));
+    const missing = 7 - mage.backgroundSpent(c);
+    if (missing > 0) c.backgrounds.Mentor = missing;
+    if (edition === 'mage2') {
+      c.bonus = { arete:{arete:2}, willpower:{willpower:5}, backgrounds:{Avatar:2} };
+    }
+    if (edition === 'mage3') c.resonance = { type: 'Estática', trait: 'Meticulosa' };
+  }
   return finalized(c,mage.issues(c),mage.parseMage);
 }
 
@@ -382,7 +401,149 @@ async function expansionNpc(edition: Parameters<typeof expansion.newExpansion>[0
 function otherNpc(edition: other.OtherEdition, ctx: Context) {
   const c = other.newOtherCharacter(edition);
   const base = buildTraits(ctx,other.attributeGroups(c),other.skillGroups(c),{attributes:other.attributeBudget(c),skills:other.skillBudget(c)});
-  Object.assign(c,base,{name:ctx.name,concept:ctx.concept,notes:ctx.notes,step:edition === 'darkness1' ? 4 : 5});
+  Object.assign(c,base,{name:ctx.name,concept:ctx.concept,notes:ctx.notes,step:other.isMortal(c) ? 4 : 5});
+  if (isImmortalTemplate(edition)) {
+    c.nature = edition === 'mummy1' ? 'Justiça' : 'Protetor';
+    c.demeanor = edition === 'mummy1' ? 'Orgulho' : 'Obstinado';
+    c.aspirations = [ctx.goal, ctx.idea('aspiration'), 'Firmar um compromisso com um aliado.'];
+    c.specialties = specialties(ctx, c.skills);
+    if (edition === 'demon') {
+      c.immortal.incarnation = ['Guardião','Mensageiro','Psicopompo'][ctx.focus];
+      c.immortal.agenda = ['Sabotador','Inquisidor','Integrador'][ctx.focus];
+      c.immortal.covers = [ctx.name];
+      c.immortal.coverSpecialty = { skill: Object.keys(c.skills).find(name => c.skills[name] > 0) ?? '', name: 'Protocolos de outra época' };
+      c.immortal.powers[0] = [
+        { name: 'Ler Hostilidade', kind: 'Instrumental' },
+        { name: 'Desejo do Coração', kind: 'Vocal' },
+        { name: 'Nunca Estive Aqui', kind: 'Mundano' },
+      ].map(item => ({ ...item, prerequisite: '' }))[ctx.focus];
+      c.immortal.firstKey = c.immortal.powers[0].name;
+      c.immortal.compromises = ctx.goal;
+      c.merits = { Aliados: 4, Recursos: 3, Contatos: 3 };
+    } else {
+      const first = edition === 'mummy1';
+      c.immortal.decree = ['Nesrem','Deshret','Usheb'][ctx.focus];
+      c.immortal.guild = ['Tef-Aabhi','Maa-Kep','Sesha-Hebsu'][ctx.focus];
+      c.immortal.judge = first ? '' : ['Am-Khaibit','Neheb-Ka','Nebha'][ctx.focus];
+      const decree = mummyDecree(c.immortal.decree)!;
+      c.immortal.favored = decree.attributes[0];
+      c.immortal.pillars = { Ab: 1, Ba: 2, Ka: 1, Ren: 2, Sheut: 1, [decree.pillar]: 3 };
+      if (Object.values(c.immortal.pillars).reduce((sum,value) => sum + value, 0) === 8) c.immortal.pillars.Ab += 1;
+      if (!first) c.immortal.affinities[0] = mummyGuild(c.immortal.guild)!.affinities[0];
+      c.merits = first ? { Culto: 2, Tumba: 2, 'Status na Guilda': 1, Recursos: 2 } : { Culto: 2, Tumba: 2, 'Status na Guilda': 2, Recursos: 3, Aliados: 3 };
+      c.touchstone = 'Uma pessoa do culto que ainda preserva seus relatos.';
+    }
+    return other.parseOtherCharacter(c);
+  }
+  if (edition === 'awakening2' || edition === 'geist2') {
+    c.nature = edition === 'awakening2' ? 'Curioso' : 'Guardião';
+    c.demeanor = edition === 'awakening2' ? 'Obstinado' : 'Protetor';
+    c.aspirations = [ctx.goal, ctx.idea('aspiration'), 'Conquistar a confiança de um aliado.'];
+    c.specialties = specialties(ctx, c.skills);
+    c.merits = { Aliados: 4, Recursos: 3, Contatos: 3 };
+    if (edition === 'awakening2') {
+      c.revised.path = ['Obrimos','Acanthus','Moros'][ctx.focus];
+      c.revised.order = ['Seta Adamantina','Escada de Prata','Mysterium'][ctx.focus];
+      c.revised.resistance = ['Vigor','Autocontrole','Determinação'].find(name => (c.attributes[name] ?? 0) < 4) ?? '';
+      c.revised.dots = [{ Forças: 3, Primórdio: 2, Espaço: 1 }, { Tempo: 3, Sorte: 2, Mente: 1 }, { Morte: 3, Matéria: 2, Primórdio: 1 }][ctx.focus] as Record<string, number>;
+      c.revised.nimbus = 'Um reflexo vibrante que perdura mesmo depois de a luz apagar.';
+      c.revised.tool = 'Um objeto recebido de seu primeiro mentor.';
+      c.revised.obsessions[0] = ctx.goal;
+      const selected = [
+        ['Visão Noturna', 'Signos e Proteções', 'Controlar a Luz', 'Visão Superna'],
+        ['Adivinhação', 'Interconexões', 'Escudo de Cronos', 'Momento Perfeito'],
+        ['Olhar Forense', 'Detectar Substâncias', 'Falar com os Mortos', 'Discernir a Composição'],
+      ][ctx.focus].map(name => {
+        const entry = awakening2Spells.find(item => item.name === name)!;
+        return { name, arcana: entry.arcana, dots: entry.dots };
+      });
+      c.revised.rotes = selected.slice(0,3);
+      c.revised.praxes[0] = selected[3];
+    } else {
+      c.touchstone = 'Vizinha que ainda guarda suas cartas.';
+      c.revised.burden = ['Vingativo','Benevolente','Enlutado'][ctx.focus];
+      c.revised.burdenAspiration = ctx.goal;
+      c.revised.key = 'Vento Frio';
+      c.revised.geistKey = 'Quietude';
+      c.revised.dots = [{ Fúria: 2, Maldição: 1 }, { Lamento: 2, Mortalha: 1 }, { Oráculo: 2, Mortalha: 1 }][ctx.focus] as Record<string, number>;
+      c.revised.companion = 'A Voz do Sino';
+      c.revised.remembrance = 'O eco de um sino quando chega o primeiro trem da manhã.';
+      c.revised.remembranceTrait = 'Prontidão';
+      c.revised.geistStats = { Poder: 4, Refinamento: 4, Resistência: 4 };
+      c.revised.geistVirtue = 'Leal';
+      c.revised.geistVice = 'Rancoroso';
+      c.revised.geistTrigger = 'Testemunhar o abandono de um aliado.';
+      c.revised.geistBan = 'Sinos de bronze';
+      c.revised.geistBane = 'Vidraria de estação';
+    }
+    c.complete = !other.creationIssues(c).length;
+    return other.parseOtherCharacter(c);
+  }
+  if (isVigil(edition)) {
+    c.nature = edition === 'vigil2' ? 'Protetor' : 'Justiça';
+    c.demeanor = edition === 'vigil2' ? 'Teimoso' : 'Orgulho';
+    c.specialties = specialties(ctx, c.skills);
+    c.merits = { Aliados: 3, Recursos: 2, Contatos: 2, ...(edition === 'vigil2' ? { 'Treinamento Profissional': 1 } : {}) };
+    if (edition === 'slasher') {
+      c.vigil.role = 'Antagonista';
+      c.vigil.undertaking = ['Bruto','Sedutor','Gênio'][ctx.focus];
+      const undertaking = undertakingOf(c.vigil.undertaking)!;
+      c.vigil.attribute = undertaking.attributes[0];
+      c.attributes[c.vigil.attribute] = Math.min(c.attributes[c.vigil.attribute] ?? 0, 1);
+      c.vigil.skills = undertaking.skills.filter(name => (c.skills[name] ?? 0) >= 2).slice(0,2);
+      const skill = c.vigil.skills[0];
+      if (skill) c.specialties[0] = { skill, name: 'Em seu ambiente habitual' };
+      c.vigil.morality = Math.max(1, 4 - ctx.rank);
+    } else if (edition === 'vigil2') {
+      c.vigil.profession = ['Segurança','Mediação','Pesquisa'][ctx.focus];
+      c.vigil.trainingSkills = [
+        ['Prontidão','Esportes',''], ['Empatia','Persuasão',''], ['Acadêmicos','Ciência',''],
+      ][ctx.focus];
+      c.aspirations = [ctx.goal, 'Conquistar a confiança da célula.', 'Manter sua promessa a um antigo aliado.'];
+      c.touchstone = 'Colega que o ajudou a sair de sua primeira crise.';
+    } else {
+      const profession = ['Policial','Jornalista','Detetive'][ctx.focus];
+      c.vigil.experienceProfile = ctx.rank;
+      c.vigil.profession = profession;
+      c.vigil.specialtySkill = professions[profession].find(name => c.skills[name] > 0) ?? '';
+      c.vigil.specialty = 'Trabalho de campo';
+    }
+    c.complete = !other.creationIssues(c).length;
+    return other.parseOtherCharacter(c);
+  }
+  if (isForsakenEdition(edition)) {
+    c.specialties = specialties(ctx, c.skills);
+    c.lineage = 'Elodoth';
+    c.faction = 'Aqueles que Caçam nas Trevas';
+    c.forsaken.renown = edition === 'forsaken2' && ctx.focus === 1 ? 'Honra' : 'Sagacidade';
+    const skills = auspiceOf(c)?.skills ?? [];
+    if (edition === 'forsaken1') {
+      c.nature = 'Justiça';
+      c.demeanor = 'Orgulho';
+      c.forsaken.bonusSkill = skills.find(name => c.skills[name] > 0) ?? '';
+      c.forsaken.specialty = ({Empatia:'Mediação', Investigação:'Revistas', Política:'Acordos de território'} as Record<string,string>)[c.forsaken.bonusSkill] ?? '';
+      c.forsaken.classicGifts = [
+        { name: 'Odor Verdadeiro', group: 'Meia-Lua', level: 1 },
+        { name: 'Rastros Nublados', group: 'Dissimulação', level: 1 },
+        { name: '', group: '', level: 1 },
+      ];
+      c.forsaken.ritualTraining = true;
+      c.forsaken.classicRites = ['Rastro Compartilhado'];
+      c.merits = { Aliados: 2 + ctx.rank, Recursos: 4 - ctx.rank, Totem: 1 };
+    } else {
+      c.nature = 'Protetor';
+      c.demeanor = 'Conciliador';
+      c.touchstone = 'A zeladora que mantém aberta uma trilha de acesso ao território.';
+      c.forsaken.boneTouchstone = 'O espírito que vigia o antigo marco do território.';
+      c.forsaken.kuruth = 'Ver um companheiro de alcateia sem saída diante da presa.';
+      c.aspirations = [ctx.idea('aspiration'), ctx.idea('aspiration'), 'Renegociar as fronteiras do território.'];
+      c.forsaken.bonusSkill = skills.find(name => (c.skills[name] ?? 0) < 5) ?? '';
+      for (const slot of [0, 1, 2]) c.forsaken.gifts[slot] = secondGiftOptions(c, slot)[0]?.id ?? '';
+      c.forsaken.rites = [forsakenPowers.find(power => power.kind === 'rite' && power.original === 'Sacred Hunt')!.id];
+      c.merits = { Aliados: 4, Recursos: 4 - ctx.rank, Mentor: 2 + ctx.rank };
+    }
+    return finalized(c, other.creationIssues(c), other.parseOtherCharacter);
+  }
   if (other.isChangeling(c)) {
     c.lineage = ['Redcap','Boggan','Eshu'][ctx.focus];
     c.seeming = 'Wilder';
@@ -400,8 +561,8 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
     c.bonus = {powers:{[arts[0]]:1},
       realms:{[realms[1]]:2}, backgrounds:{Recordação:4}};
   } else {
-    c.nature = choose(other.usesDarkness1(c) ? other.virtues : other.requiemArchetypes);
-    c.demeanor = choose(other.usesDarkness1(c) ? other.vices : other.requiemArchetypes);
+    c.nature = choose(other.usesDarkness1(c) || other.isMortal(c) ? other.virtues : other.requiemArchetypes);
+    c.demeanor = choose(other.usesDarkness1(c) || other.isMortal(c) ? other.vices : other.requiemArchetypes);
     c.specialties = specialties(ctx,c.skills);
     if (other.isRequiem(c)) {
       c.lineage = ['Gangrel','Daeva','Mekhet'][ctx.focus];
@@ -414,6 +575,11 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
     if (edition === 'requiem2') {
       c.touchstone = 'A vizinha que ainda guarda uma chave de quando eu morava no prédio.';
       c.aspirations = [ctx.idea('aspiration'),ctx.idea('aspiration'),ctx.idea('mortalAspiration')];
+    }
+    if (edition === 'darkness2') {
+      c.aspirations = [ctx.idea('aspiration'),ctx.idea('aspiration'),ctx.idea('mortalAspiration')];
+      c.merits = {Aliados:2+ctx.rank, Recursos:5-ctx.rank};
+      return finalized(c,other.creationIssues(c),other.parseOtherCharacter);
     }
     const pool = other.meritBudget(c);
     const available = pool - other.spentMerits(c);
@@ -502,8 +668,69 @@ function orientNpc(ctx: Context) {
   return finalized(c,orient.orientIssues(c,true),orient.parseOrient);
 }
 
+function exaltedNpc(edition: ExaltedEdition, ctx: Context) {
+  const c = newExalted(edition);
+  const second = edition === 'exalted2';
+  c.name = ctx.name;
+  c.concept = ctx.concept;
+  c.caste = ['Aurora', 'Eclipse', 'Crepúsculo'][ctx.focus];
+  c.motivation = second ? ctx.goal : '';
+  c.notes = ctx.notes;
+  c.order = priority(Object.keys(exaltedAttributes), attributesByRole[ctx.focus]);
+  for (const [index, key] of c.order.entries()) {
+    Object.assign(c.initial.attributes, distribute(exaltedAttributes[key as keyof typeof exaltedAttributes], exaltedBudget[index], 4));
+  }
+  const specialty = [
+    ['Arquearia', 'Armas Brancas', 'Resistência', 'Esportes', 'Prontidão'],
+    ['Presença', 'Socialização', 'Burocracia', 'Linguística', 'Cavalgar'],
+    ['Ocultismo', 'Erudição', 'Investigação', 'Medicina', 'Ofícios'],
+  ][ctx.focus];
+  const choices = casteOptions(edition, c.caste);
+  const chosen = [...new Set([...specialty.filter(name => choices.includes(name)), ...choices])].slice(0,5);
+  if (!second) {
+    c.casteSkills = chosen;
+    c.supernal = chosen[0];
+  }
+  c.favored = [...new Set([...specialty, 'Esportes', 'Prontidão', 'Presença', 'Resistência', 'Cavalgar', 'Sobrevivência', ...exaltedSkills(edition)])]
+    .filter(name => !chosen.includes(name) && (second || name !== 'Artes Marciais')).slice(0,5);
+  c.initial.skills = Object.fromEntries([...new Set([...chosen, ...c.favored])].map((name, index) => [name, index < 8 ? 3 : 2]));
+  if (second) {
+    c.initial.virtues = { Valor: 2, Convicção: 2, Compaixão: 1 };
+    c.initial.advantages = { Recursos: 2, Aliados: 2, Mentor: 2, Artefato: 1 };
+    c.flawVirtue = 'Convicção';
+    c.flaw = 'Obstinação diante do fracasso';
+    if (ctx.rank > 0) c.bonus.secondary = { Essência: ctx.rank };
+    c.intimacies = [{ text: ctx.goal, kind: 'Princípio', strength: '', mood: '' }];
+  } else {
+    c.initial.advantages = { Recursos: 3, Artefato: 3, Mentor: 2, Influência: 2 };
+    c.specialties = specialty.filter(name => c.initial.skills[name]).slice(0,4).map((skill, i) => ({
+      skill, name: [
+        ['Arcos longos', 'Armas de haste', 'Marchas forçadas', 'Corrida', 'Emboscadas'],
+        ['Negociar tréguas', 'Protocolo', 'Tratados', 'Correspondência diplomática', 'Caravanas'],
+        ['Espíritos', 'Primeira Era', 'Ruínas', 'Ferimentos de viagem', 'Restauração'],
+      ][ctx.focus][i], bonus: false,
+    }));
+    c.limit = 'Ver uma promessa importante ser rompida por quem deveria honrá-la.';
+    c.intimacies = [
+      { text: ctx.goal, kind: 'Princípio', strength: 'Definidora', mood: 'Positiva' },
+      { text: 'Seu círculo de companheiros', kind: 'Vínculo', strength: 'Maior', mood: 'Positiva' },
+      { text: 'Trair quem depende de mim', kind: 'Princípio', strength: 'Menor', mood: 'Negativa' },
+      { text: 'A cidade onde recebeu a Exaltação', kind: 'Vínculo', strength: 'Menor', mood: 'Positiva' },
+    ];
+    c.bonus.secondary = { 'Força de Vontade': ctx.rank };
+  }
+  for (const entry of solarCharms[edition]) {
+    const power: SolarCharm = { name: entry.name, kind: 'Encanto', skill: entry.skill, bonus: false,
+      health: second && entry.name === solarOxBody ? 'Dois níveis −1' : undefined };
+    if (!solarPowerIssue(c, power)) c.charms.push(power);
+  }
+  c.step = 5;
+  return c;
+}
+
 export async function generateClassicNpc(edition: ClassicNpcEdition, role: string, scale: NpcInfluence, locale: Locale) {
   const ctx = npcContext(edition,role,scale,locale);
+  if (isExalted(edition)) return exaltedNpc(edition, ctx);
   if (vamp.isVampireEdition(edition)) return vampireNpc(edition,ctx);
   if (isExpansionEdition(edition)) return expansionNpc(edition,ctx);
   if (isWraithEdition(edition)) return wraithNpc(edition,ctx);
@@ -513,7 +740,9 @@ export async function generateClassicNpc(edition: ClassicNpcEdition, role: strin
     case 'w3': return garouNpc(edition,ctx);
     case 'orient': return orientNpc(ctx);
     case 'sf20': return streetNpc(ctx);
-    case 'm20': return ascensionNpc(ctx);
+    case 'mage2':
+    case 'mage3':
+    case 'm20': return ascensionNpc(ctx, edition);
     case 'darkMage': return darkAgesNpc(ctx);
   }
 }

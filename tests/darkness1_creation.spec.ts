@@ -137,3 +137,25 @@ test('abre, compra Méritos, finaliza, reabre e exporta um humano de Crônicas d
   expect(download.suggestedFilename()).toBe('Marina-da-Costa-darkness1-ficha.pdf');
   await download.saveAs(testInfo.outputPath(download.suggestedFilename()));
 });
+
+test('a base mortal revisada usa Integridade, Defesa com Esportes e Vantagens próprias', () => {
+  const c = newOtherCharacter('darkness2');
+  c.attributes = { Força: 1, Destreza: 2, Raciocínio: 1, Vigor: 1 };
+  c.skills = { Esportes: 2 };
+  c.merits = { Ligeiro: 2, 'Reflexos Rápidos': 2, Gigante: 3 };
+
+  expect(purchasedCost(c, 4, true)).toBe(4);
+  expect(purchasedCost(c, 5)).toBe(5);
+  expect(spentMerits(c)).toBe(7);
+  expect(derived(parseOtherCharacter(c))).toMatchObject({
+    Integridade: 7, Defesa: 4, Tamanho: 6, Vitalidade: 8, Deslocamento: 12, Iniciativa: 6,
+  });
+  expect(creationIssues(c)).toContain('Registre as três Aspirações.');
+  expect(customMeritAllowed(c, 'Rebanho')).toBe(false);
+  expect(meritRequirement(c, 'Médium')).toBe('Empatia 2');
+  c.skills.Empatia = 2;
+  expect(meritRequirement(c, 'Médium')).toBeUndefined();
+  expect(parseOtherCharacter({ ...c, breakingPoints: ['Fugiu de um incêndio.'] }).breakingPoints).toEqual(['Fugiu de um incêndio.']);
+  expect(otherReference('darkness2', 'Furto')?.text).toContain('••••• Mestre:');
+  expect(otherReference('darkness2', 'Defesa')?.text).toContain('Some Esportes');
+});

@@ -1,0 +1,260 @@
+{
+  "Reflexos Rápidos": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "requires": [
+      [
+        "Raciocínio",
+        3
+      ],
+      [
+        "Destreza",
+        3
+      ]
+    ],
+    "first": 3715,
+    "last": 3719,
+    "text": "Pré-requisito: Raciocínio ••• ou Destreza •••\n\nEfeito: +1 Iniciativa por ponto. Os reflexos do seu personagem impressionam e surpreendem; Ele é sempre rápido em reagir."
+  },
+  "Senso de Direção": {
+    "dots": [
+      1
+    ],
+    "first": 3720,
+    "last": 3724,
+    "text": "Efeito: Seu personagem tem um senso inato de direção, e está sempre consciente de sua localização no espaço. Ele sempre sabe que direção ir, e nunca sofre penalidades para navegar ou encontrar seu caminho."
+  },
+  "Gigante": {
+    "dots": [
+      3
+    ],
+    "first": 3869,
+    "last": 3875,
+    "text": "Efeito: Seu personagem é enorme. Ele mede mais de dois metros de altura, e se destaca em multidões. Ele tem Tamanho 6 e por isso recebe +1 na Vitalidade. Disponível somente na criação do personagem.\n\nDesvantagem: Comprar roupas é um pesadelo. Caber em pequenos espaços é difícil na melhor das hipóteses."
+  },
+  "Ligeiro": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "requires": [
+      [
+        "Esportes",
+        2
+      ]
+    ],
+    "first": 3889,
+    "last": 3894,
+    "text": "Pré-requisito: Esportes ••\n\nEfeito: Seu personagem é notavelmente veloz e corre muito mais rápido do que sua estrutura sugere. Ele ganha +1 no seu Deslocamento por ponto, e qualquer um que o perseguir sofre um -1 por ponto em qualquer perseguição a pé."
+  },
+  "Pequeno": {
+    "dots": [
+      2
+    ],
+    "first": 3947,
+    "last": 3958,
+    "text": "Efeito: Seu personagem é pequeno. Ele não tem mais que um metro e meio de altura, e é fácil para ele passar sem ser notado. Ele tem tamanho 4, e portanto, tem um ponto a menos de Vitalidade. Ele ganha +2 em qualquer teste para se esconder ou passar despercebido, e esse bônus pode ser aplicado a qualquer momento que ser menor seja uma vantagem, como rastejar através de espaços pequenos. Disponível somente na criação do personagem.\n\nDesvantagem: Além de uma menor Vitalidade, seu personagem pode ser esquecido ou não levado a sério por algumas pessoas."
+  },
+  "Recursos": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4451,
+    "last": 4475,
+    "text": "Efeito: Esta Vantagem representa o dinheiro que o personagem tem disponível para gastos avulsos. Ele pode morar numa cobertura do Leblon, mas se seu salário é retido na fonte para pagar a hipoteca e a pensão de seus filhos, ele pode não ter muito dinheiro para gastar frivolamente. É considerado que personagens têm as suas necessidades básicas supridas sem a necessidade da Vantagem Recursos. O valor em pontos de Recursos determina o valor relativo de capital que o personagem tem para uso imediato, dependendo de onde é localizada a Crônica. A mesma quantia em dinheiro usada no Vale do Silício tem um valor totalmente diferente nos subúrbios de Detroit. Um ponto significa um pouco para gastar aqui e ali. Cinco é podre de rico. Todo item tem um valor de Disponibilidade. Uma vez por capítulo, seu personagem pode adquirir um item de valor igual ou menor aos seus Recursos, sem problemas. Um item de Disponibilidade um ponto acima de seus Recursos reduz a Vantagem em um ponto pelo período de um mês, representando a necessidade de liquidar fundos para satisfazer a compra. O personagem pode requerer um número razoável de itens de valor dois pontos mais baixo que seus Recursos. Por exemplo, um personagem com Recursos •••• pode comprar quantos celulares descartáveis de Disponibilidade •• ele necessitar para a história."
+  },
+  "Memória Eidética": {
+    "dots": [
+      2
+    ],
+    "first": 3632,
+    "last": 3638,
+    "text": "Efeito: Seu personagem recorda eventos e detalhes com precisão. Você não tem que fazer testes pelo seu personagem para lembrar experiências passadas. Ao fazer Inteligência + Autocontrole (ou Habilidade relevante) teste para recordar fatos minuciosos de intervalos de informação, ter um bônus de +2."
+  },
+  "Aliados": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4009,
+    "last": 4052,
+    "text": "Efeito: Aliados ajudam seu personagem. Eles podem ser amigos, funcionários, sócios ou pessoas que seu personagem tenha chantageado. Cada compra desta Vantagem representa um tipo de aliado. Poderia ser uma organização, uma sociedade, uma camarilha ou um indivíduo. Exemplos incluem a polícia, sociedade secreta, organizações criminosas, sindicatos, políticos locais ou a comunidade acadêmica. Cada compra tem seus próprios níveis. Seu personagem pode ter Aliados (Maçons) ••, Aliados (Família do Cartel do Crime) ••• e Aliados (Igreja Católica) •. Cada ponto representa uma camada de influência no grupo. Um ponto seria um pequeno favor e uma influência passageira. Três poderiam oferecer uma influência considerável, como a polícia arquivando uma acusação de contravenção. Cinco pontos prolongam os limites da influência da organização, pois seus líderes colocam sua própria influência na linha do personagem. Isso pode incluir coisas como o abuso de informação privilegiada ou a insinuação de uma investigação criminosa. Não importa o pedido, tem que ser algo que a organização possa realizar. O Narrador atribui um nível entre um e cinco a qualquer favor perguntado. Um personagem pode pedir favores que somam a seus pontos de Aliados sem penalidade em um capítulo. Se ele estender sua influência além disso, seu jogador deve testar Manipulação + Persuasão + Aliados, com uma penalidade igual ao nível do favor. Se o teste for bem sucedido, o grupo faz como solicitado. Falha ou sucesso, o personagem perde um ponto de Aliados. Esse ponto pode retornar no final do capítulo (ver Integridade das Vantagens na p. 43). Com uma falha dramática, a organização se ressen-te dele e busca retribuição. Com um sucesso excepcional, ela não perde o ponto. Um favor adicional que um personagem pode pedir a seus Aliados é bloquear os Aliados, Contatos, Mentor, Servidor ou Status de outro personagem (se ele souber que o personagem possui a Vantagem relevante). O nível é igual aos pontos de Vantagem bloqueados. Como antes, nenhum teste será necessário a menos que a Vantagem do alvo exceda os Aliados do personagem. Se o bloqueio for bem-sucedido, o personagem não poderá usar a Vantagem durante o mesmo capítulo. Amigo Verdadeiro (•••)"
+  },
+  "Mentor": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4414,
+    "last": 4443,
+    "text": "Efeito: Esta Vantagem dá a seu personagem um professor que fornece conselhos e orientação. Ele age em nome do seu personagem, muitas vezes em segundo plano, e às vezes sem o conhecimento do seu personagem. Embora os mentores possam ser altamente competentes, quase sempre querem algo em troca de seus serviços. A pontuação da Vantagem determina as capacidades do Mentor, e até que ponto ele vai ajudar o seu personagem. Ao estabelecer um Mentor, determine o que o Mentor quer de seu personagem. Isso deve ser algo de importância pessoal para ele, e ele deve refletir a pontuação escolhida. Um Mentor de um ponto pode ser incapaz de lidar com a sociedade moderna, e deseja viver através das experiências de seu personagem. Isso pode significar ir até ele e contar histórias de suas façanhas. Um Mentor de cinco pontos quer algo astronômico, como o juramento de conseguir um artefato antigo, amaldiçoado, que pode ou não existir, a fim de evitar uma morte profetizada. Escolha três Habilidades que o Mentor possua. Você pode substituir uma dessas Habilidades por Recursos. Uma vez por sessão, o personagem pode pedir seu Mentor um favor. O favor deve envolver uma dessas Habilidades, ou estar dentro do escopo de seus Recursos. O Mentor se compromete com o favor (muitas vezes pedindo um favor correspondente em troca), e se um teste for necessário, o Mentor é automaticamente considerado como tendo sucessos iguais ao seu nível de Vantagem. Alternativamente, você pode pedir ao Narrador que o Mentor aja em nome do seu personagem, sem que seu personagem saiba ou inicie o pedido."
+  },
+  "Amaldiçoado": {
+    "dots": [
+      2
+    ],
+    "first": 4684,
+    "last": 4699,
+    "text": "Efeito: Seu personagem fugiu do destino. Em algum lugar, de alguma forma, ele foi amaldiçoado. Mais importante ainda, ele está ciente da maldição. Ao escolher esta Vantagem, defina as limitações da maldição. Normalmente, é expressa sob a forma de uma única declaração, como, \"Na véspera do seu vigésimo sétimo aniversário, você vai se deleitar com o seu destino\". É importante elaborar os detalhes com o Narrador. A maldição deve entrar em vigor no âmbito da crônica planejada. Como ele sabe como vai morrer, esta experiência se torna libertadora. Ele é confiante sobre a maneira que vai morrer, então nada mais o perturba. Ganhe um +2 em qualquer teste de Perseverança + Autocontrole para enfrentar o medo ou a dúvida. Toda vez que ele sofrer dano letal em suas últimas três caixas de Vitalidade, receba um Ato adicional."
+  },
+  "Biocinética": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4700,
+    "last": 4710,
+    "text": "Efeito: Seu personagem tem a capacidade de alterar psiquicamente sua composição biológica. Ao gastar um ponto de Força de Vontade e se concentrar por um minuto inteiro, ele pode mudar seus Atributos Físicos, movendo pontos de um para o outro. Ele pode mudar um ponto em um atributo por ponto nesta Vantagem. Esta mudança dura por uma hora. Não é possível alterar um Atributo acima dos cinco pontos. Além disso, o personagem se cura rapidamente. Reduza pela metade o tempo de cura."
+  },
+  "Clarividência": {
+    "dots": [
+      3
+    ],
+    "first": 4711,
+    "last": 4730,
+    "text": "Efeito: Seu personagem pode projetar seus sentidos para outro local. Ele vê, ouve, cheira e experimenta o outro lugar como se estivesse lá. Esta habilidade requer um ponto de Força de Vontade para ser ativada, meditação bem-sucedida e um teste de Raciocínio + Ocultismo. Modificadores Sugeridos: Ter um objeto importante do o lugar (+1), nunca esteve no local (-3), procurar por uma pessoa e não um lugar (-3), procurar por um lugar não específico (-4), gastar tempo significativo no local (+2), tocar alguém com uma forte conexão com o lugar (+1)\n\nDesvantagem: Ao escolher essa habilidade, determine 57 como seu personagem é capaz de fazer. Pode ser através de uma bola de cristal, um transe induzido por drogas, por modelos de computador esotérico ou qualquer outro método razoável. Ele não pode usar a Vantagem sem essa ferramenta ou metodologia."
+  },
+  "Escrita Automática": {
+    "dots": [
+      2
+    ],
+    "first": 4731,
+    "last": 4749,
+    "text": "Seu personagem pode entrar em uma espécie de transe em que ele é temporariamente possuído por um espírito ou fantasma e obrigado a escrever coisas misteriosas.\n\nEfeito: Seu personagem deve meditar por pelo menos um minuto. Gaste um ponto de Força de Vontade e teste Raciocínio + Autocontrole para entrar no transe. Para cada sucesso, seu personagem escreve uma única declaração ou pista sobre algo que ocorre na área ou relacionado a uma questão pertinente. O Narrador fornece essas pistas e elas podem, a princípio, parecer completamente não-sensíveis. Os personagens podem tentar interpretar as pistas com Raciocínio + Investigação ou esforços de pesquisa.\n\nDesvantagem: Se o teste falhar ou o personagem não empregar um item pessoal de um espírito local na meditação, ele será assombrado depois. Toda vez que ele falhar em um teste até a próxima semana, é considerado uma falha dramática como o espírito intervém em complicar e às vezes formas perigosas."
+  },
+  "Imposição das Mãos": {
+    "dots": [
+      3
+    ],
+    "first": 4750,
+    "last": 4766,
+    "text": "A fé e devoção de seu personagem se torna uma força de vitalidade que cura e remenda os ferimentos dos doentes. No entanto, ele recebe alguns desses ferimentos sobre si mesmo em troca.\n\nEfeito: Ao gastar um ponto de Força de Vontade, tocar os doentes ou feridos e testar Presença + Empatia, seu personagem pode curá-los. Cada sucesso cura dois pontos de dano contundente, ou um nível de dano letal. Três sucessos permitem um único ponto de dano agravado.\n\nDesvantagem: Para cada dois pontos de dano curado (arredondado para cima), seu personagem sofre um único ponto do mesmo tipo de dano. Além disso, seu personagem pode curar doenças e outras enfermidades. O Narrador atribui um número alvo de sucessos entre um (resfriado comum) e dez (bactérias carnívoras). Isso leva uma ação prolongada e o personagem sofre uma versão menor da doença."
+  },
+  "Ladrão do Destino": {
+    "dots": [
+      3
+    ],
+    "first": 4767,
+    "last": 4780,
+    "text": "Efeito: Seu personagem é um ímã para a boa sorte. Quando está perto de alguém, ele involuntariamente rouba sua boa sorte. Se ele tocar em alguém, esta Vantagem entra em vigor, a menos que gaste um ponto de Força de Vontade para reduzir o efeito por uma cena. Neste dia, todas as falhas que o alvo tiver são consideradas Falhas Dramáticas. Se usar esta Vantagem, pelo período de um dia, ele ganha quatro dados toda vez que gasta Força de Vontade para aumentar uma parada de dados.\n\nDesvantagem: Uma vez que uma vítima desta Vantagem sofrer uma falha dramática, ele ouve o nome do seu personagem no fundo de sua mente. Isso pode inspirar uma vingança."
+  },
+  "Leitura de Auras": {
+    "dots": [
+      3
+    ],
+    "first": 4781,
+    "last": 4823,
+    "text": "Efeito: Seu personagem tem a habilidade psíquica de perceber as auras, os halos efêmeros de energia que cercam todas as coisas vivas. Isso permite que ele perceba o estado emocional de um sujeito, e potencialmente qualquer natureza sobrenatural. As cores de uma aura mostram a disposição geral de uma pessoa e os fluxos, tom e outras estranhezas revelam outras influências. Note que seu personagem pode não saber o que ela está olhando ao ver algo estranho em uma aura. Por exemplo, ele pode não saber que uma aura pálida significa que ele está vendo um vampiro, a menos que tenha confirmado outras auras vampíricas no passado. Para ativar a Leitura de Auras, gaste um ponto de Força de Vontade e teste Raciocínio + Empatia menos o Autocontrole do alvo. Perceber uma aura toma um momento ininterrupto de concentração que poderia fazer parecer desconfiado ou até mesmo inconsciente. Para cada sucesso, pergunte ao jogador que controla o alvo uma das seguintes perguntas. Como alternativa, receba +1 em testes Sociais contra o personagem durante a mesma cena, devido à compreensão que o personagem tem de seu estado emocional.\n\n• Qual é a emoção mais proeminente de seu personagem?\n\n• Seu personagem está dizendo a verdade?\n\n• No que seu personagem está mais focado agora?\n\n• Seu personagem vai atacar?\n\n• Qual a emoção que seu personagem está tentando mais esconder?\n\n• Seu personagem é sobrenatural ou não humano? Determine como seu personagem percebe auras. Talvez ele veja diferentes matizes como emoções diferentes. Talvez ouça sussurros no fundo de sua mente, refletindo verdades sutis sobre seu alvo.\n\nDesvantagem: Por causa da sensibilidade de seu personagem para o sobrenatural, às vezes ele parece saber “um pouco demais”. Não mais do que uma vez por capítulo, quando se encontra pela primeira vez com uma criatura sobrenatural, o Narrador pode lançar Raciocínio + Ocultismo em favor da criatura, penalizado pelo Autocontrole do seu personagem. Se bem sucedido, eles recebem uma estranha sensação de que seu personagem está ciente de sua natureza. Eles não são forçados a se comportar de uma maneira particular, mas pode causar complicações."
+  },
+  "Médium": {
+    "dots": [
+      3
+    ],
+    "requires": [
+      [
+        "Empatia",
+        2
+      ]
+    ],
+    "first": 4824,
+    "last": 4852,
+    "text": "Pré-requisito: Empatia ••\n\nEfeito: Seu personagem ouve as vozes e gemidos dos mortos. Se tiver um momento para analisar suas palavras, pode interagir com eles verbalmente. Seu personagem tem mais do que apenas um dom para saber quando os seres efêmeros estão à espreita nas proximidades, ele pode alcançá-los e fazer contato com eles. Realizando um ritual, meditando ou preparando-se de outra maneira para comungar com o invisível e sendo bem sucedido em um teste de Raciocínio + Ocultismo, ele aumenta temporariamente a Condição relevante um passo ao longo da progressão de nada até Âncora, Ressonante ou Infraestrutura, então para Aberto, e finalmente para Controlado (ver p. 133 para saber mais sobre como as Condições se relacionam com espíritos). O efeito dura até que ele gaste um ponto de Força de Vontade, mas se uma Influência tiver sido usada para progredir a Condição ainda mais, isso só a reduziria em um passo.\n\nDesvantagem: Falar com fantasmas pode ser uma bênção, mas seu personagem não pode desligar o sentido mais do que ele pode desligar sua audição. O personagem ouve as palavras dos mortos quando estão presentes. Uma vez por sessão do jogo, geralmente em um momento de stress extremo, o Narrador pode entregar uma mensagem perturbadora do outro lado à seu personagem. Você deve ter sucesso em um teste de Perseverança + Autocontrole ou ganhar a Condição Abalado ou Assustado."
+  },
+  "Mente de um Louco": {
+    "dots": [
+      2
+    ],
+    "requires": [
+      [
+        "Empatia",
+        3
+      ]
+    ],
+    "first": 4853,
+    "last": 4874,
+    "text": "Pré-requisito: Empatia •••\n\nEfeito: Seu personagem entra profundamente sob a pele dos problemas. Se ela estiver investigando um crime ou outro fenômeno, ele pode colocar-se na mente do culpado. Isso muitas vezes ajuda com o caso, no entanto, pode levá-lo a um lugar escuro internamente. Uma vez que tenha feito a escolha de afundar na mentalidade do culpado (que geralmente envolve meditação intensa ou leitura cuidadosa dos crimes do culpado), ele recebe o benefício da Explosão do 8 em todos os testes para investigar, perseguir e parar o culpado. Mas uma vez por noite, enquanto dorme, ele sonha com os crimes do culpado e futuros crimes teóricos. Isso é intensamente traumático; Ele a impulsiona ainda mais para a caça. Se passar o dia sem perseguir o culpado, faça um teste para resistir à degeneração como se tivesse cometido o crime. Ele pode resistir aos sonhos e aos testes de degeneração evitando o sono, mas está sujeito a efeitos da privação normalmente. Além disso, até que o culpado seja capturado, qualquer um dos seus próprios testes para resistir à degeneração das coisas que ele fez sofrem uma penalidade de -1."
+  },
+  "Psicocinese": {
+    "dots": [
+      3,
+      5
+    ],
+    "first": 4875,
+    "last": 4929,
+    "text": "Efeito: Seu personagem tem uma habilidade psíquica para manipular as forças do universo. Cada tipo de Psicocinese é diferente. Por exemplo, seu personagem pode ter Pirocinese (controle do fogo), Criocinese (controle do frio) ou Electrocinese (controle da eletricidade). Esta não é uma lista restrita. Ele pode intensificar, dar forma ou eliminar sua área particular de habilidade. Com a versão de três pontos, parte da força dada deve estar presente para ele manipular. Com a versão de cinco pontos, ele pode manifestá-la a partir do nada. Gaste um ponto de Força de Vontade para ativar a Psicocinesia e teste Perseverança + Ocultismo. Cada sucesso permite um certo grau de manipulação; Escolha uma das seguintes opções abaixo. Se você pretende causar dano com o teste, subtraia a Perseverança da vítima do teste de Perseverança + Ocultismo. Se os personagens forem prejudicados sem um ataque direto, como se eles percorrerem um local em chamas, por exemplo, a versão de nível três da Vantagem causa um ponto de dano letal e a versão de nível cinco causa dois pontos. O Narrador pode afirmar que manifestações maiores podem causar mais dano, se a situação exigir.\n\n• Aumentar ou diminuir o Tamanho da manifestação em 1.\n\n• Move a manifestação um número de metros iguais aos pontos de Força de Vontade do seu personagem multiplicado por 2.\n\n• Molde a força em uma forma específica. Isso pode exigir um teste de Inteligência + Ofícios para moldá-la em uma forma detalhada ou intrincada.\n\n• Ataque uma vítima com a força. Alocar qualquer número de sucessos rolados para causar danos. Com a Vantagem de nível três, Psicocinesia é uma arma que causa um ponto de dano letal. Psicocinesia é considerada uma arma letal de dois pontos com a versão de nível cinco.\n\n• Usar a força de forma criativa. Isso depende da situação e da força em questão. Por exemplo, um Electrocinético pode usar sua habilidade para alimentar um dispositivo eletrônico brevemente ou para dar a partida em um automóvel parado.\n\n• Manifestar sua força. Isso só funciona com a versão de cinco pontos. Manifesta uma porção da força com Tamanho 1. Pode se espalhar ou ser ampliada com sucessos extras.\n\nDesvantagem: Sempre que seu personagem esgota seu último ponto de Força de Vontade, o Narrador pode fazer suas habilidades se manifestarem espontaneamente. Resista a isso com um teste de Perseverança + Autocontrole, com uma penalidade de -2 se a força escolhida for proeminentemente apresentada nas proximidades. Por exemplo, se aplica a penalidade caso um Pirocinético esteja preso em uma fábrica com uma forja quente. Isso tende a acontecer durante momentos incrivelmente inconvenientes, e de maneiras que geralmente causam mais problemas do que resolvem. Com estas manifestações selvagens, o uso de Psicocinesia não custa Força de Vontade."
+  },
+  "Psicometria": {
+    "dots": [
+      3
+    ],
+    "first": 4930,
+    "last": 4966,
+    "text": "Efeito: A psicometria é a capacidade psíquica de ler impressões deixadas em objetos físicos. Seu personagem pode sentir a ressonância emocional deixada em um item, ou pode perceber eventos importantes ligados a um local com essa habilidade. A habilidade automaticamente afasta o momento mais emocionalmente intenso ligado ao item. Gaste um ponto de Força de Vontade para ativar a Psicometria. Os sucessos obtidos em um teste de Raciocínio + Ocultismo determinam a clareza das visões. Para cada sucesso, você pode fazer uma única pergunta do tipo sim ou não ao Narrador, ou uma das seguintes perguntas a seguir. Para perguntas relativas a personagens específicos, se o seu personagem não conheceu a pessoa em questão, o Narrador pode simplesmente descrevê-los.\n\n• Qual é a emoção mais forte aqui?\n\n• Quem mais se lembra deste momento?\n\n• Estou sentindo falta de algo nesta cena?\n\n• Onde estava este objeto durante o evento?\n\n• Que ponto de ruptura causou o evento? Modificadores Sugeridos: O personagem leu as impressões deste item antes (-2), acontecimento importante acontecido há mais de um dia (-1), há mais de uma semana (-2), há mais de um mês (-3), mais do que um ano atrás (-5), o item foi usado em um crime violento (+2), o item está vagamente ligado ao evento (-2), os espíritos pertencentes ao evento estão próximos (+3).\n\nDesvantagem: Uma vez por capítulo, o Narrador pode forçar uma visão Psicométrica sempre que um lugar importante for visitado, ou um item importante é tocado. Isso não requer um teste ou ponto de Força de Vontade para ativar. O 59 Narrador pode dar qualquer informação referente ao evento em questão. Além disso, o Narrador pode impor uma Condição relevante ao evento."
+  },
+  "Sensibilidade a Presságios": {
+    "dots": [
+      3
+    ],
+    "first": 4967,
+    "last": 4986,
+    "text": "Efeito: Seu personagem vê sinais e padrões em todas as coisas. Do jeito que as folhas caem, ao jato do anticongelante quando seu radiador estoura, às proporções da circunferência na concha que ele pegou na calçada, tudo tem significado. Com alguma consideração, ele pode interpretar esses significados. Isso seria muito melhor se ele pudesse desligá- -lo. Tudo é importante. Tudo poderia significar o fim do mundo, a morte de seus amigos ou outras tragédias. Se ele perder um presságio, pode ser errado. Uma vez por a sessão do jogo, você pode fazer um teste de Raciocínio + Ocultismo para que seu personagem interprete um presságio em seus arredores. Para cada sucesso, faça ao Narrador uma pergunta que tenha a resposta “sim” ou “não” sobre a vida de seu personagem, seus arredores, uma tarefa na mão ou o mundo em geral. O Narrador deve responder a essas perguntas com sinceridade.\n\nDesvantagem: Sua habilidade se torna uma obsessão. Cada vez que lê um portento, ele ganha a Condição Obsessivo ou Assustado."
+  },
+  "Sexto Sentido": {
+    "dots": [
+      2
+    ],
+    "first": 4987,
+    "last": 5001,
+    "text": "Efeito: Seu personagem tem um \"sexto sentido\" para um tipo de criatura sobrenatural, escolhida quando você compra a Vantagem. Por exemplo, você pode escolher Sentir o Invisível: Vampiros ou Sentir o Invisível: Fadas. O sentido se manifesta de maneira diferente em cada um. Seu cabelo fica em pé, ele fica fisicamente doente ou talvez sinta um calafrio. Independente disso, ele sabe que algo não está certo quando está na proximidade imediata do ser sobrenatural apropriado. Uma vez por capítulo, o jogador pode aceitar a Condição Assustado (p. 288), e em troca saber a localização de onde o sentimento está vindo. No entanto, se o alvo estiver usando um poder que encobre especificamente sua natureza sobrenatural, isso não funciona (embora a Condição permaneça até ser resolvida como de costume)."
+  },
+  "Telecinésia": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 5002,
+    "last": 5029,
+    "text": "Efeito: Seu personagem tem a habilidade psíquica de manipular o mundo físico com sua mente. Isso significa levantar, empurrar e puxar objetos. A manipulação fina está além do alcance da Telecinésia. Ao gastar um ponto de Força de Vontade, ele pode ativar a Telecinésia na cena. Seus pontos nesta Vantagem determinam a Força efetiva de sua mente com o propósito de levantar e influenciar seu ambiente. A Telecinésia pode usar suas habilidades para causar dano atacando as ameaças. Cada um desses \"ataques\" custa um ponto de Força de Vontade. A parada de dados para atacar é Telecinésia + Ocultismo, penalizado pelo Vigor do oponente. O ataque causa dano constusivo. Alternativamente, ele pode ser usado para agarrar um oponente, com os pontos de Vantagem representando a pontuação de Força do psíquico. Qualquer manobra de Força além do normal requer pontos de Força de Vontade adicionais.\n\nDesvantagem: Toda vez que seu personagem sofre ferimentos ou estímulos intensos, o Narrador pode pedir um teste de Perseverança + Autocontrole para resistir a ativação da Telecinésia por um tempo em um momento inoportuno. Se o Narrador pedir um teste e ele falhar, o personagem ativa Telecinésia em uma exibição rápida e impressionante do poder. O uso da Telecinésia é livre. O jogador pode escolher falhar automaticamente no teste de Perseverança + Autocontrole e receber um Ato."
+  },
+  "Telepatia": {
+    "dots": [
+      3,
+      5
+    ],
+    "first": 5030,
+    "last": 5072,
+    "text": "Efeito: Seu personagem pode ouvir pensamentos superfíciais e ler mentes. Com a versão de cinco pontos desta Vantagem, ele pode transmitir mensagens simples para as mentes dos outros. Ele ouve esses pensamentos como se fossem falados, o que significa que eles podem às vezes distraí-lo. Ele só pode ouvir pensamentos na distância em que ele possa conversar normalmente, independentemente de qualquer ruído ambiente (por isso um telepata pode ouvir os pensamentos de alguém ao lado dele em um concerto alto, mesmo que ele não possa realmente ouvir o alvo falando, mas não pode ouvir os pensamentos de alguém um campo de futebol de distância, mesmo em condições de silêncio). Gaste um ponto de Força de Vontade para ativar a Telepatia, e teste Raciocínio + Empatia, menos a Perseverança do alvo se o alvo não estiver disposto. Se bem sucedido, o jogador do alvo deve dizer-lhe o pensamento mais importante na a mente do personagem. Sucessos adicionais permitem que você faça perguntas adicionais da lista a seguir ao jogador do alvo. As perguntas podem ser feitas a qualquer momento dentro da mesma cena. Com a versão de cinco pontos, cada sucesso oferece uma única frase que o sujeito ouve como se seu personagem dissesse isso. Como antes, essas frases podem ser comunicadas a qualquer momento durante a mesma cena.\n\n• O que seu personagem deseja neste momento?\n\n• O que seu personagem mais teme neste momento?\n\n• O que seu personagem está escondendo?\n\n• O que seu personagem quer que o meu faça?\n\n• O que seu personagem sabe sobre [tema relevante]?\n\n• O que transforma o seu personagem neste momento?\n\n• Do que o seu personagem tem vergonha?\n\nDesvantagem: Às vezes seu personagem ouve coisas que ele provavelmente não deveria. Uma vez por capítulo, o Narrador pode dar ao seu personagem uma mensagem de terríveis acontecimentos por vir. Talvez ele escute as loucas divagações internas de um cultista na multidão. Ou então ele escuta um plano para seqüestrar um avião. Talvez, apenas talvez, ele escute os pensamentos incoerentes do Deus-Máquina. Esses pensamentos nunca ocorrem sem um propósito. Eles sempre aparecem quando seu personagem está fazendo algo mais importante. Quando isso acontecer, o Narrador pode impor uma Condição como Assustado ou Abalado."
+  },
+  "Toque do Entorpecimento": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 5073,
+    "last": 5101,
+    "text": "Com Toque do Entorpecimento, os dons psíquicos do seu personagem permitem que ele entorpeça uma pessoa, deixando-as lentas e incapazes. Com concentração intensa, ele pode causar o desligamento dos neurônios do alvo.\n\nEfeito: Esta Vantagem tem dois efeitos. Com o primeiro, seu personagem pode entorpecer com um único toque e um ponto de Força de Vontade. Contra um alvo relutante, testar Inteligência + Empatia + Toque do Entorpecimento, contestado por Vigor + Potência do Sangue. Se for bem sucedido, o Toque do Entorpecimento terá efeito. Um personagem afetado não sofre nenhuma penalidade de ferimento, mas sofre uma penalidade igual aos pontos de Toque do Entorpecimento do seu personagem em todas as paradas de dados que exigem destreza manual ou percepção sensorial. Essas penalidades desaparecem uma a cada turno até que se vão completamente. Alternativamente, o personagem pode concentrar seu dom em uma \"arma psíquica\", gastando um ponto de Força de Vontade, a uma distância de até 30 centímetros de suas mãos ou rosto. Quando a \"arma\" invisível ataca um oponente, o personagem pode gastar um ponto adicional de Força de Vontade para atacar o sistema nervoso da vítima. Além dos efeitos normais do Toque do Entorpecimento - que não recebem um teste disputado - a vítima perde pontos de Força de Vontade iguais aos pontos de Toque do Entorpecimento do seu personagem. Se ele não tiver pontos de Força de Vontade para perder, o excedente se transforma em níveis de dano letal. Isso pode ser usado como parte de um ataque desarmado."
+  }
+}

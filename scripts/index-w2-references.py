@@ -129,5 +129,9 @@ minors = ('Ritmos Ósseos', 'Hálito de Gaia', 'Saudação da Lua', 'Saudação 
 rituals.extend((n, lines[n - 1], 0) for n in range(13475, 13580) if lines[n - 1] in minors)
 rituals = [{'name': name, 'level': level, **excerpt(start + (1 if level == 0 or start == 13346 else 2), stop)}
            for (start, name, level), stop in zip(rituals, [*[n for n, _, _ in rituals[1:]], 13573])]
+references['Hominídeo']['text'] = references['Hominídeo']['text'].replace(
+    'tal- Características vez', 'talvez',
+)
+
 (root / 'data/w2Book.json').write_text(json.dumps(
     {'references': references, 'gifts': gifts, 'rituals': rituals}, ensure_ascii=False, indent=2) + '\n')

@@ -58,7 +58,7 @@ topics = {
 }
 topics['guide'].update({name: (start, end) for name, start, end in [
     ('Quimerismo', 11240, 11342), ('Melpominee', 11395, 11475), ('Necromancia', 11476, 11640),
-    ('Obeah', 11641, 11834), ('Quietus', 11835, 12009), ('Serpentis', 12010, 12208), ('Tanatose', 12209, 12360), ('Trilha de Typhon', 1768, 1878), ('Trilha do Paradoxo', 1879, 1975),
+    ('Obeah', 11641, 11834), ('Quietus', 11835, 12009), ('Serpentis', 12010, 12208), ('Tanatose', 12209, 12342), ('Trilha de Typhon', 1768, 1878), ('Trilha do Paradoxo', 1879, 1975),
 ]})
 pillar_lines = [
     ('Al-Anbiya', 9842, 9926), ('Al-Fatiha', 9927, 10015), ('Al-Hajj', 10016, 10102), ('Al-Layl', 10103, 10180),
@@ -124,5 +124,21 @@ options['victorian'] = {
         ('Médium', 'quality', [2, 4]), ('Profético', 'quality', [3]),
     ]
 }
+for version, section, name, repairs in [
+    ('guide', 'traits', 'Companheiro Lobisomem', {
+        'neces- Capítulo Um: Criação\n\nsidade': 'necessidade',
+    }),
+    ('guide', 'refs', 'Samedi', {
+        't r a b a l h a d o como médicoslegistas': 'trabalhado como médicos-legistas',
+        'admitir ão': 'admitirão',
+    }),
+    ('ghoul', 'refs', 'Dominador', {
+        'l e m b r a a o s e u s e n h o r d e s e u s': 'lembra ao seu senhor de seus',
+    }),
+]:
+    passage = out[version][section][name]
+    for broken, repaired in repairs.items():
+        passage['text'] = passage['text'].replace(broken, repaired)
+
 Path('data/historicalOptions.json').write_text(json.dumps({'traits': options, 'secondary': secondary, 'archetypes': guide_archetypes}, ensure_ascii=False, indent=2) + '\n')
 Path('data/historicalBooks.json').write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n')

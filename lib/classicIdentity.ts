@@ -81,6 +81,7 @@ const localizedConcepts = {
 };
 
 const names: Partial<Record<IdentitySetting, readonly string[]>> = {
+  exalted: ['Jade da Manhã', 'Lótus de Bronze', 'Lâmina de Âmbar', 'Andorinha do Poente', 'Peregrino das Nove Pontes', 'Seda do Trovão', 'Lua sobre o Rio', 'Pérola do Deserto'],
   victorian: ['Ada Whitmore', 'Edmund Vale', 'Florence Ashford', 'Agnes Bell', 'Arthur Blackwood',
     'Beatrice Hale', 'Clara Penrose', 'Eleanor Finch', 'Frederick Graves', 'George Pembroke',
     'Harriet Marsh', 'Henry Wren', 'Irene Beaumont', 'Joseph Rathbone', 'Louisa Reed', 'Silas Crane'],

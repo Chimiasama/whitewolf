@@ -9,7 +9,7 @@ layout = BookLayout(lines, 'v1')
 # Standalone folios and damaged running headers verified against this transcription.
 page_lines = (1259, 1285, 1301, 1355, 1366, 1670, 1716, 1788, 1868,
               1911, 1943, 1965, 1999, 2193, 2250, 2353, 2377, 2411, 2457,
-              2498, 2519, 2538, 2650, 2751, 2763, 2806, 2834, 2922)
+              2498, 2519, 2538, 2650, 2751, 2763, 2806, 2834, 2922, 2985)
 layout.removed.update(line - 1 for line in page_lines)
 for index, line in enumerate(layout.lines):
     if line.startswith(('Book One: The Becoming', 'Book Two: The Hunger')) or line in (

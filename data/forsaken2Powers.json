@@ -1,0 +1,1098 @@
+[
+  {
+    "id": "9367",
+    "kind": "moon",
+    "group": "Ithaeur",
+    "name": "Olhar da Sombra",
+    "level": 1,
+    "original": "Shadow Gaze"
+  },
+  {
+    "id": "9387",
+    "kind": "moon",
+    "group": "Ithaeur",
+    "name": "Sussurros dos Espíritos",
+    "level": 2,
+    "original": "Spirit Whispers"
+  },
+  {
+    "id": "9413",
+    "kind": "moon",
+    "group": "Ithaeur",
+    "name": "Caçador da Sombra",
+    "level": 3,
+    "original": "Shadow Hunter"
+  },
+  {
+    "id": "9428",
+    "kind": "moon",
+    "group": "Ithaeur",
+    "name": "Máscara da Sombra",
+    "level": 4,
+    "original": "Shadow Masquerade"
+  },
+  {
+    "id": "9456",
+    "kind": "moon",
+    "group": "Ithaeur",
+    "name": "Panóptico",
+    "level": 5,
+    "original": "Panopticon"
+  },
+  {
+    "id": "9490",
+    "kind": "moon",
+    "group": "Rahu",
+    "name": "Instinto Assassino",
+    "level": 1,
+    "original": "Killer Instinct"
+  },
+  {
+    "id": "9498",
+    "kind": "moon",
+    "group": "Rahu",
+    "name": "Couro do Guerreiro",
+    "level": 2,
+    "original": "Warrior’s Hide"
+  },
+  {
+    "id": "9506",
+    "kind": "moon",
+    "group": "Rahu",
+    "name": "Caçador de Mãos Sangrentas",
+    "level": 3,
+    "original": "Bloody-Handed Hunter"
+  },
+  {
+    "id": "9522",
+    "kind": "moon",
+    "group": "Rahu",
+    "name": "Carnificina",
+    "level": 4,
+    "original": "Butchery"
+  },
+  {
+    "id": "9546",
+    "kind": "moon",
+    "group": "Rahu",
+    "name": "Espasmo Carmesim",
+    "level": 5,
+    "original": "Crimson Spasm"
+  },
+  {
+    "id": "9572",
+    "kind": "moon",
+    "group": "Cahalith",
+    "name": "Uivo de Guerra",
+    "level": 1,
+    "original": "War Howl"
+  },
+  {
+    "id": "9588",
+    "kind": "moon",
+    "group": "Cahalith",
+    "name": "Voz da Glória",
+    "level": 2,
+    "original": "Voice Of Glory"
+  },
+  {
+    "id": "9601",
+    "kind": "moon",
+    "group": "Cahalith",
+    "name": "Caçador de Sonhos",
+    "level": 3,
+    "original": "Dream Hunter"
+  },
+  {
+    "id": "9649",
+    "kind": "moon",
+    "group": "Cahalith",
+    "name": "Uivo de Mil Gargantas",
+    "level": 4,
+    "original": "Thousand-Throat Howl"
+  },
+  {
+    "id": "9668",
+    "kind": "moon",
+    "group": "Cahalith",
+    "name": "Fim da História",
+    "level": 5,
+    "original": "End Of Story"
+  },
+  {
+    "id": "9697",
+    "kind": "moon",
+    "group": "Elodoth",
+    "name": "Odor Sob a Superfície",
+    "level": 1,
+    "original": "Scent Beneath The Surface"
+  },
+  {
+    "id": "9719",
+    "kind": "moon",
+    "group": "Elodoth",
+    "name": "Juramento Vinculante",
+    "level": 2,
+    "original": "Binding Oath"
+  },
+  {
+    "id": "9751",
+    "kind": "moon",
+    "group": "Elodoth",
+    "name": "Caçador Astuto",
+    "level": 3,
+    "original": "Sly Hunter"
+  },
+  {
+    "id": "9770",
+    "kind": "moon",
+    "group": "Elodoth",
+    "name": "Laços da Palavra e da Promessa",
+    "level": 4,
+    "original": "Ties Of Word And Promise"
+  },
+  {
+    "id": "9798",
+    "kind": "moon",
+    "group": "Elodoth",
+    "name": "Laços de Sangue e Osso",
+    "level": 5,
+    "original": "Ties Of Blood And Bone"
+  },
+  {
+    "id": "9825",
+    "kind": "moon",
+    "group": "Irraka",
+    "name": "Eviscerar",
+    "level": 1,
+    "original": "Eviscerate"
+  },
+  {
+    "id": "9832",
+    "kind": "moon",
+    "group": "Irraka",
+    "name": "Escapar",
+    "level": 2,
+    "original": "Slip Away"
+  },
+  {
+    "id": "9851",
+    "kind": "moon",
+    "group": "Irraka",
+    "name": "Caçador Implacável",
+    "level": 3,
+    "original": "Relentless Hunter"
+  },
+  {
+    "id": "9872",
+    "kind": "moon",
+    "group": "Irraka",
+    "name": "Dividir e Conquistar",
+    "level": 4,
+    "original": "Divide And Conquer"
+  },
+  {
+    "id": "9897",
+    "kind": "moon",
+    "group": "Irraka",
+    "name": "Ruptura",
+    "level": 5,
+    "original": "Breach"
+  },
+  {
+    "id": "9916",
+    "kind": "shadow",
+    "group": "Morte",
+    "name": "Abraço Frio",
+    "renown": "Sagacidade",
+    "original": "Cold Embrace"
+  },
+  {
+    "id": "9941",
+    "kind": "shadow",
+    "group": "Morte",
+    "name": "Barghest",
+    "renown": "Glória",
+    "original": "Barghest"
+  },
+  {
+    "id": "9955",
+    "kind": "shadow",
+    "group": "Morte",
+    "name": "Memento Mori",
+    "renown": "Honra",
+    "original": "Memento Mori"
+  },
+  {
+    "id": "9970",
+    "kind": "shadow",
+    "group": "Morte",
+    "name": "Roer Ossos",
+    "renown": "Pureza",
+    "original": "Bone Gnaw"
+  },
+  {
+    "id": "10001",
+    "kind": "shadow",
+    "group": "Morte",
+    "name": "Olhos dos Mortos",
+    "renown": "Sabedoria",
+    "original": "Eyes Of The Dead"
+  },
+  {
+    "id": "10025",
+    "kind": "shadow",
+    "group": "Dominância",
+    "name": "Atração Primitiva",
+    "renown": "Sagacidade",
+    "original": "Primal Allure"
+  },
+  {
+    "id": "10055",
+    "kind": "shadow",
+    "group": "Dominância",
+    "name": "Loucura Gloriosa",
+    "renown": "Glória",
+    "original": "Glorious Lunacy"
+  },
+  {
+    "id": "10064",
+    "kind": "shadow",
+    "group": "Dominância",
+    "name": "Abater o Desafiante",
+    "renown": "Honra",
+    "original": "Lay Low The Challenger"
+  },
+  {
+    "id": "10084",
+    "kind": "shadow",
+    "group": "Dominância",
+    "name": "Rosnado do Predador",
+    "renown": "Pureza",
+    "original": "Snarl Of The Predator"
+  },
+  {
+    "id": "10092",
+    "kind": "shadow",
+    "group": "Dominância",
+    "name": "Liderar a Alcateia Menor",
+    "renown": "Sabedoria",
+    "original": "Lead The Lesser Pack"
+  },
+  {
+    "id": "10113",
+    "kind": "shadow",
+    "group": "Elementos",
+    "name": "Sopro do Ar",
+    "renown": "Sagacidade",
+    "original": "Breath Of Air"
+  },
+  {
+    "id": "10121",
+    "kind": "shadow",
+    "group": "Elementos",
+    "name": "Catástrofe",
+    "renown": "Glória",
+    "original": "Catastrophe"
+  },
+  {
+    "id": "10149",
+    "kind": "shadow",
+    "group": "Elementos",
+    "name": "Carne da Terra",
+    "renown": "Honra",
+    "original": "Flesh Of Earth"
+  },
+  {
+    "id": "10157",
+    "kind": "shadow",
+    "group": "Elementos",
+    "name": "Língua de Chamas",
+    "renown": "Pureza",
+    "original": "Tongue Of Flame"
+  },
+  {
+    "id": "10165",
+    "kind": "shadow",
+    "group": "Elementos",
+    "name": "Coração da Água",
+    "renown": "Sabedoria",
+    "original": "Heart Of Water"
+  },
+  {
+    "id": "10174",
+    "kind": "shadow",
+    "group": "Evasão",
+    "name": "Pés de Névoa",
+    "renown": "Sagacidade",
+    "original": "Feet Of Mist"
+  },
+  {
+    "id": "10192",
+    "kind": "shadow",
+    "group": "Evasão",
+    "name": "Névoa da Guerra",
+    "renown": "Glória",
+    "original": "Fog Of War"
+  },
+  {
+    "id": "10227",
+    "kind": "shadow",
+    "group": "Evasão",
+    "name": "Negar Tudo",
+    "renown": "Honra",
+    "original": "Deny Everything"
+  },
+  {
+    "id": "10235",
+    "kind": "shadow",
+    "group": "Evasão",
+    "name": "Atacar e Fugir",
+    "renown": "Pureza",
+    "original": "Hit And Run"
+  },
+  {
+    "id": "10262",
+    "kind": "shadow",
+    "group": "Evasão",
+    "name": "Estratégia de Saída",
+    "renown": "Sabedoria",
+    "original": "Exit Strategy"
+  },
+  {
+    "id": "10303",
+    "kind": "shadow",
+    "group": "Intuição",
+    "name": "Explorar a Fraqueza",
+    "renown": "Sagacidade",
+    "original": "Prey On Weakness"
+  },
+  {
+    "id": "10330",
+    "kind": "shadow",
+    "group": "Intuição",
+    "name": "Ler o Tear do Mundo",
+    "renown": "Glória",
+    "original": "Read The World’s Loom"
+  },
+  {
+    "id": "10377",
+    "kind": "shadow",
+    "group": "Intuição",
+    "name": "Eco do Sonho",
+    "renown": "Honra",
+    "original": "Echo Dream"
+  },
+  {
+    "id": "10416",
+    "kind": "shadow",
+    "group": "Intuição",
+    "name": "Farejar o Sobrenatural",
+    "renown": "Pureza",
+    "original": "Scent The Unnatural"
+  },
+  {
+    "id": "10451",
+    "kind": "shadow",
+    "group": "Intuição",
+    "name": "Um Passo à Frente",
+    "renown": "Sabedoria",
+    "original": "One Step Ahead"
+  },
+  {
+    "id": "10472",
+    "kind": "shadow",
+    "group": "Inspiração",
+    "name": "Inspiração Lunar",
+    "renown": "Sagacidade",
+    "original": "Lunatic Inspiration"
+  },
+  {
+    "id": "10500",
+    "kind": "shadow",
+    "group": "Inspiração",
+    "name": "Caçador Destemido",
+    "renown": "Glória",
+    "original": "Fearless Hunter"
+  },
+  {
+    "id": "10513",
+    "kind": "shadow",
+    "group": "Inspiração",
+    "name": "A Alcateia Triunfa Unida",
+    "renown": "Honra",
+    "original": "Pack Triumphs Together"
+  },
+  {
+    "id": "10528",
+    "kind": "shadow",
+    "group": "Inspiração",
+    "name": "Unidade",
+    "renown": "Pureza",
+    "original": "Unity"
+  },
+  {
+    "id": "10540",
+    "kind": "shadow",
+    "group": "Inspiração",
+    "name": "Voz Serena",
+    "renown": "Sabedoria",
+    "original": "Still Small Voice"
+  },
+  {
+    "id": "10561",
+    "kind": "shadow",
+    "group": "Conhecimento",
+    "name": "Agulha",
+    "renown": "Sagacidade",
+    "original": "Needle"
+  },
+  {
+    "id": "10592",
+    "kind": "shadow",
+    "group": "Conhecimento",
+    "name": "Esta História É Verdadeira",
+    "renown": "Glória",
+    "original": "This Story Is True"
+  },
+  {
+    "id": "10616",
+    "kind": "shadow",
+    "group": "Conhecimento",
+    "name": "Conheça Sua Presa",
+    "renown": "Honra",
+    "original": "Know Thy Prey"
+  },
+  {
+    "id": "10645",
+    "kind": "shadow",
+    "group": "Conhecimento",
+    "name": "Saber da Terra",
+    "renown": "Pureza",
+    "original": "Lore Of The Land"
+  },
+  {
+    "id": "10669",
+    "kind": "shadow",
+    "group": "Conhecimento",
+    "name": "Peneirar as Areias",
+    "renown": "Sabedoria",
+    "original": "Sift The Sands"
+  },
+  {
+    "id": "10706",
+    "kind": "shadow",
+    "group": "Natureza",
+    "name": "Isca da Natureza",
+    "renown": "Sagacidade",
+    "original": "Nature’s Lure"
+  },
+  {
+    "id": "10737",
+    "kind": "shadow",
+    "group": "Natureza",
+    "name": "Terra Negra, Fome Rubra",
+    "renown": "Glória",
+    "original": "Black Earth, Red Hunger"
+  },
+  {
+    "id": "10759",
+    "kind": "shadow",
+    "group": "Natureza",
+    "name": "Caminhos Enredados",
+    "renown": "Honra",
+    "original": "Knotted Paths"
+  },
+  {
+    "id": "10783",
+    "kind": "shadow",
+    "group": "Natureza",
+    "name": "Parentes da Alcateia",
+    "renown": "Pureza",
+    "original": "Pack Kin"
+  },
+  {
+    "id": "10818",
+    "kind": "shadow",
+    "group": "Natureza",
+    "name": "Cavalgar a Fera",
+    "renown": "Sabedoria",
+    "original": "Beast Ride"
+  },
+  {
+    "id": "10845",
+    "kind": "shadow",
+    "group": "Fúria",
+    "name": "Incitar Fúria",
+    "renown": "Sagacidade",
+    "original": "Incite Fury"
+  },
+  {
+    "id": "10865",
+    "kind": "shadow",
+    "group": "Fúria",
+    "name": "Poder do Berserker",
+    "renown": "Glória",
+    "original": "Berserker’s Might"
+  },
+  {
+    "id": "10877",
+    "kind": "shadow",
+    "group": "Fúria",
+    "name": "Fúria Aperfeiçoada",
+    "renown": "Honra",
+    "original": "Perfected Rage"
+  },
+  {
+    "id": "10886",
+    "kind": "shadow",
+    "group": "Fúria",
+    "name": "Carniceiro",
+    "renown": "Pureza",
+    "original": "Slaughterer"
+  },
+  {
+    "id": "10898",
+    "kind": "shadow",
+    "group": "Fúria",
+    "name": "Loucura Furiosa",
+    "renown": "Sabedoria",
+    "original": "Raging Lunacy"
+  },
+  {
+    "id": "10908",
+    "kind": "shadow",
+    "group": "Modelagem",
+    "name": "Escavar como Toupeira",
+    "renown": "Sagacidade",
+    "original": "Moldywarp"
+  },
+  {
+    "id": "10919",
+    "kind": "shadow",
+    "group": "Modelagem",
+    "name": "Quebra-Escudo",
+    "renown": "Glória",
+    "original": "Shield-Breaker"
+  },
+  {
+    "id": "10927",
+    "kind": "shadow",
+    "group": "Modelagem",
+    "name": "Tributo da Entropia",
+    "renown": "Honra",
+    "original": "Entropy’s Toll"
+  },
+  {
+    "id": "10946",
+    "kind": "shadow",
+    "group": "Modelagem",
+    "name": "Perfeição da Forma",
+    "renown": "Pureza",
+    "original": "Perfection Of Form"
+  },
+  {
+    "id": "10967",
+    "kind": "shadow",
+    "group": "Modelagem",
+    "name": "Esculpir",
+    "renown": "Sabedoria",
+    "original": "Sculpt"
+  },
+  {
+    "id": "10998",
+    "kind": "shadow",
+    "group": "Dissimulação",
+    "name": "Pelagem de Sombra",
+    "renown": "Sagacidade",
+    "original": "Shadow Pelt"
+  },
+  {
+    "id": "11008",
+    "kind": "shadow",
+    "group": "Dissimulação",
+    "name": "Sombra do Predador",
+    "renown": "Glória",
+    "original": "Predator’s Shadow"
+  },
+  {
+    "id": "11025",
+    "kind": "shadow",
+    "group": "Dissimulação",
+    "name": "A Alcateia Espreita a Presa",
+    "renown": "Honra",
+    "original": "Pack Stalks The Prey"
+  },
+  {
+    "id": "11033",
+    "kind": "shadow",
+    "group": "Dissimulação",
+    "name": "O Caçador Espera",
+    "renown": "Pureza",
+    "original": "The Hunter Waits"
+  },
+  {
+    "id": "11044",
+    "kind": "shadow",
+    "group": "Dissimulação",
+    "name": "Corrida Silenciosa",
+    "renown": "Sabedoria",
+    "original": "Running Silent"
+  },
+  {
+    "id": "11055",
+    "kind": "shadow",
+    "group": "Força",
+    "name": "Sem Grilhões",
+    "renown": "Sagacidade",
+    "original": "Unchained"
+  },
+  {
+    "id": "11069",
+    "kind": "shadow",
+    "group": "Força",
+    "name": "Perseguição Inigualável",
+    "renown": "Glória",
+    "original": "Predator’s Unmatched Pursuit"
+  },
+  {
+    "id": "11084",
+    "kind": "shadow",
+    "group": "Força",
+    "name": "Golpe Esmagador",
+    "renown": "Honra",
+    "original": "Crushing Blow"
+  },
+  {
+    "id": "11095",
+    "kind": "shadow",
+    "group": "Força",
+    "name": "Força Primitiva",
+    "renown": "Pureza",
+    "original": "Primal Strength"
+  },
+  {
+    "id": "11106",
+    "kind": "shadow",
+    "group": "Força",
+    "name": "Garras Dilacerantes",
+    "renown": "Sabedoria",
+    "original": "Rending Claws"
+  },
+  {
+    "id": "11116",
+    "kind": "shadow",
+    "group": "Tecnologia",
+    "name": "Embaralhar",
+    "renown": "Sagacidade",
+    "original": "Garble"
+  },
+  {
+    "id": "11143",
+    "kind": "shadow",
+    "group": "Tecnologia",
+    "name": "Desfazer",
+    "renown": "Glória",
+    "original": "Unmake"
+  },
+  {
+    "id": "11170",
+    "kind": "shadow",
+    "group": "Tecnologia",
+    "name": "Comandar o Artefato",
+    "renown": "Honra",
+    "original": "Command Artifice"
+  },
+  {
+    "id": "11191",
+    "kind": "shadow",
+    "group": "Tecnologia",
+    "name": "Desligar",
+    "renown": "Pureza",
+    "original": "Shutdown"
+  },
+  {
+    "id": "11216",
+    "kind": "shadow",
+    "group": "Tecnologia",
+    "name": "Escravo de Ferro",
+    "renown": "Sabedoria",
+    "original": "Iron Slave"
+  },
+  {
+    "id": "11247",
+    "kind": "shadow",
+    "group": "Proteção",
+    "name": "Proteção Labiríntica",
+    "renown": "Sagacidade",
+    "original": "Maze Ward"
+  },
+  {
+    "id": "11261",
+    "kind": "shadow",
+    "group": "Proteção",
+    "name": "Proteger a Toca do Lobo",
+    "renown": "Glória",
+    "original": "Ward The Wolf’s Den"
+  },
+  {
+    "id": "11279",
+    "kind": "shadow",
+    "group": "Proteção",
+    "name": "Todas as Portas Trancadas",
+    "renown": "Honra",
+    "original": "All Doors Locked"
+  },
+  {
+    "id": "11295",
+    "kind": "shadow",
+    "group": "Proteção",
+    "name": "Reivindicação do Predador",
+    "renown": "Pureza",
+    "original": "Predator’s Claim"
+  },
+  {
+    "id": "11308",
+    "kind": "shadow",
+    "group": "Proteção",
+    "name": "Proteger a Fronteira",
+    "renown": "Sabedoria",
+    "original": "Boundary Ward"
+  },
+  {
+    "id": "11328",
+    "kind": "shadow",
+    "group": "Clima",
+    "name": "Manto de Névoa e Bruma",
+    "renown": "Sagacidade",
+    "original": "Cloak Of Mist And Haze"
+  },
+  {
+    "id": "11351",
+    "kind": "shadow",
+    "group": "Clima",
+    "name": "Céus à Solta",
+    "renown": "Glória",
+    "original": "Heavens Unleashed"
+  },
+  {
+    "id": "11383",
+    "kind": "shadow",
+    "group": "Clima",
+    "name": "Caçada Sob Céus de Ferro",
+    "renown": "Honra",
+    "original": "Hunt Under Iron Skies"
+  },
+  {
+    "id": "11395",
+    "kind": "shadow",
+    "group": "Clima",
+    "name": "Garras dos Ventos Uivantes",
+    "renown": "Pureza",
+    "original": "Grasp Of Howling Winds"
+  },
+  {
+    "id": "11416",
+    "kind": "shadow",
+    "group": "Clima",
+    "name": "Caçada de Fogo e Gelo",
+    "renown": "Sabedoria",
+    "original": "Hunt Of Fire And Ice"
+  },
+  {
+    "id": "11442",
+    "kind": "wolf",
+    "group": "Transformação",
+    "name": "Ladrão de Peles",
+    "renown": "Sagacidade",
+    "original": "Skin Thief"
+  },
+  {
+    "id": "11465",
+    "kind": "wolf",
+    "group": "Transformação",
+    "name": "Olhar da Lua",
+    "renown": "Glória",
+    "original": "Gaze Of The Moon"
+  },
+  {
+    "id": "11475",
+    "kind": "wolf",
+    "group": "Transformação",
+    "name": "Abraço de Luna",
+    "renown": "Honra",
+    "original": "Luna’s Embrace"
+  },
+  {
+    "id": "11487",
+    "kind": "wolf",
+    "group": "Transformação",
+    "name": "Forma do Pai",
+    "renown": "Pureza",
+    "original": "The Father’s Form"
+  },
+  {
+    "id": "11507",
+    "kind": "wolf",
+    "group": "Transformação",
+    "name": "Carne de Mercúrio",
+    "renown": "Sabedoria",
+    "original": "Quicksilver Flesh"
+  },
+  {
+    "id": "11529",
+    "kind": "wolf",
+    "group": "Caçada",
+    "name": "Sentidos Aguçados",
+    "renown": "Sagacidade",
+    "original": "Honed Senses"
+  },
+  {
+    "id": "11536",
+    "kind": "wolf",
+    "group": "Caçada",
+    "name": "Intimidar a Presa",
+    "renown": "Glória",
+    "original": "Cow The Prey"
+  },
+  {
+    "id": "11546",
+    "kind": "wolf",
+    "group": "Caçada",
+    "name": "Falar com Feras",
+    "renown": "Honra",
+    "original": "Beast Talker"
+  },
+  {
+    "id": "11556",
+    "kind": "wolf",
+    "group": "Caçada",
+    "name": "Caçador Incansável",
+    "renown": "Pureza",
+    "original": "Tireless Hunter"
+  },
+  {
+    "id": "11572",
+    "kind": "wolf",
+    "group": "Caçada",
+    "name": "Rastro Impossível",
+    "renown": "Sabedoria",
+    "original": "Impossible Spoor"
+  },
+  {
+    "id": "11596",
+    "kind": "wolf",
+    "group": "Alcateia",
+    "name": "Facetas Refletidas",
+    "renown": "Sagacidade",
+    "original": "Reflected Facets"
+  },
+  {
+    "id": "11615",
+    "kind": "wolf",
+    "group": "Alcateia",
+    "name": "Derrubar a Presa",
+    "renown": "Glória",
+    "original": "Down The Prey"
+  },
+  {
+    "id": "11628",
+    "kind": "wolf",
+    "group": "Alcateia",
+    "name": "Ira do Totem",
+    "renown": "Honra",
+    "original": "Totem’s Wrath"
+  },
+  {
+    "id": "11659",
+    "kind": "wolf",
+    "group": "Alcateia",
+    "name": "Fauces da Loucura",
+    "renown": "Pureza",
+    "original": "Maw Of Madness"
+  },
+  {
+    "id": "11667",
+    "kind": "wolf",
+    "group": "Alcateia",
+    "name": "Percepção da Alcateia",
+    "renown": "Sabedoria",
+    "original": "Pack Awareness"
+  },
+  {
+    "id": "11785",
+    "kind": "rite",
+    "group": "Lobo",
+    "name": "Acorrentar a Fúria",
+    "level": 1,
+    "original": "Chain Rage"
+  },
+  {
+    "id": "11805",
+    "kind": "rite",
+    "group": "Lobo",
+    "name": "Mensageiro",
+    "level": 1,
+    "original": "Messenger"
+  },
+  {
+    "id": "11826",
+    "kind": "rite",
+    "group": "Lobo",
+    "name": "Engarrafar Espírito",
+    "level": 2,
+    "original": "Bottle Spirit"
+  },
+  {
+    "id": "11854",
+    "kind": "rite",
+    "group": "Lobo",
+    "name": "Caçada Sagrada",
+    "level": 2,
+    "original": "Sacred Hunt"
+  },
+  {
+    "id": "11886",
+    "kind": "rite",
+    "group": "Lobo",
+    "name": "Ateiar a Fúria",
+    "level": 3,
+    "original": "Kindle Fury"
+  },
+  {
+    "id": "11907",
+    "kind": "rite",
+    "group": "Lobo",
+    "name": "Atar à Sombra",
+    "level": 3,
+    "original": "Shadowbind"
+  },
+  {
+    "id": "11921",
+    "kind": "rite",
+    "group": "Lobo",
+    "name": "Fetiche",
+    "level": 4,
+    "original": "Fetish"
+  },
+  {
+    "id": "11977",
+    "kind": "rite",
+    "group": "Lobo",
+    "name": "Forjar Aliança",
+    "level": 5,
+    "original": "Forge Alliance"
+  },
+  {
+    "id": "11999",
+    "kind": "rite",
+    "group": "Lobo",
+    "name": "Flagelo de Urfarah",
+    "level": 5,
+    "original": "Urfarah’s Bane"
+  },
+  {
+    "id": "12022",
+    "kind": "rite",
+    "group": "Lobo",
+    "name": "Véu",
+    "level": 5,
+    "original": "Veil"
+  },
+  {
+    "id": "12051",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Banir",
+    "level": 1,
+    "original": "Banish"
+  },
+  {
+    "id": "12078",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Dominar o Ciclo",
+    "level": 1,
+    "original": "Harness The Cycle"
+  },
+  {
+    "id": "12105",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Empoderamento Totêmico",
+    "level": 1,
+    "original": "Totemic Empowerment"
+  },
+  {
+    "id": "12169",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Terreno de Caça",
+    "level": 2,
+    "original": "Hunting Ground"
+  },
+  {
+    "id": "12195",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Amor Insano da Lua",
+    "level": 2,
+    "original": "Moon’s Mad Love"
+  },
+  {
+    "id": "12226",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Manancial",
+    "level": 2,
+    "original": "Wellspring"
+  },
+  {
+    "id": "12271",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Vestes da Tempestade",
+    "level": 3,
+    "original": "Raiment Of The Storm"
+  },
+  {
+    "id": "12294",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Chamado da Sombra",
+    "level": 3,
+    "original": "Shadowcall"
+  },
+  {
+    "id": "12324",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Súplica",
+    "level": 3,
+    "original": "Supplication"
+  },
+  {
+    "id": "12352",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Caminho Oculto",
+    "level": 4,
+    "original": "Hidden Path"
+  },
+  {
+    "id": "12379",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Expulsar",
+    "level": 4,
+    "original": "Expel"
+  },
+  {
+    "id": "12403",
+    "kind": "rite",
+    "group": "Alcateia",
+    "name": "Grande Caçada",
+    "level": 5,
+    "original": "Great Hunt"
+  }
+]

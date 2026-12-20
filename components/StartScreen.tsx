@@ -1,3 +1,5 @@
+import { ascensionTitles, type MageEdition } from '../data/ascensionClassic';
+import { exaltedTitles, isExalted, type ExaltedEdition } from '../lib/exalted';
 import { classicNpcFamilies, npcInfluence, type ClassicNpcEdition, type NpcInfluence } from '../data/classicNpcRoles';
 import { darkMageTitle } from '../lib/darkMage';
 import { InfoModal } from './InfoModal';
@@ -13,11 +15,16 @@ import {RandomCharacterOptions} from '../lib/randomizer';
 import {fnGetClanDetails,fnGetTribeDetails,fnGetAuspiceDetails} from '../constants';
 import {useI18n} from '../lib/i18n';
 import { Clan, Tribe, Auspice, GameType } from "../types";
-type HistoricalEdition = 'ghoul' | 'victorian' | 'darkMage';
+type HistoricalEdition = 'medieval' | 'ghoul' | 'victorian' | 'darkMage';
 type ClassicEdition = ClassicNpcEdition;
 type GameChoice = { name: string; subtitle?: string } & ({ game: GameType } | { classic: ClassicEdition });
 
 const savedEditionTitles: Record<OtherEdition | ExpansionEdition | WraithEdition, string> = {
+  mummy1: 'Múmia 1ed', mummy2: 'Múmia 2ed', demon: 'Demônio: A Descida',
+  awakening2: 'Despertar 2ed', geist2: 'Geist 2ed',
+  vigil1: 'Vigília 1ed', vigil2: 'Vigília 2ed', slasher: 'Slasher 1ed',
+  forsaken1: 'Destituídos 1ed', forsaken2: 'Destituídos 2ed',
+  darkness2: 'Crônicas das Trevas 2ed',
   darkness1: 'Crônicas das Trevas 1ed', requiem1: 'Réquiem 1ed', requiem2: 'Réquiem 2ed',
   changeling2: 'Changeling 2ed', lost1: 'Os Perdidos 1ed', promethean1: 'Prometeu 1ed', geist1: 'Geist 1ed',
   hunted1: 'Os Caçadores Caçados 1ed', awakening1: 'Despertar 1ed',
@@ -35,6 +42,7 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
     { classic: 'v20', name: 'Vampiro: A Máscara — V20', subtitle: 'Edição de 20º Aniversário' },
     { classic: 'v3', name: 'Vampiro: A Máscara 3ª edição' },
     { classic: 'ghoul', name: 'Carniçais: Vício Fatal — 3ª edição' },
+    { classic: 'medieval', name: 'Vampiro: A Idade das Trevas' },
     { classic: 'victorian', name: 'Vampiro: Era Vitoriana — 3ª edição' },
     { classic: 'v2', name: 'Vampiro: A Máscara 2ª edição' },
     { classic: 'v1', name: 'Vampiro: A Máscara 1ª edição' },
@@ -43,6 +51,17 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
     { classic: 'ebony', name: 'Vampiros do Reino de Ébano' },
   ] },
   { title: 'Crônicas das Trevas', art: 'chronicles', choices: [
+    { classic: 'mummy2', name: otherTitles.mummy2 },
+    { classic: 'mummy1', name: otherTitles.mummy1 },
+    { classic: 'demon', name: otherTitles.demon },
+    { classic: 'awakening2', name: otherTitles.awakening2 },
+    { classic: 'geist2', name: otherTitles.geist2 },
+    { classic: 'vigil2', name: otherTitles.vigil2 },
+    { classic: 'vigil1', name: otherTitles.vigil1 },
+    { classic: 'slasher', name: otherTitles.slasher },
+    { classic: 'forsaken2', name: otherTitles.forsaken2 },
+    { classic: 'forsaken1', name: otherTitles.forsaken1 },
+    { classic: 'darkness2', name: otherTitles.darkness2, subtitle: 'Personagem humano' },
     { classic: 'darkness1', name: otherTitles.darkness1, subtitle: 'Personagem humano' },
     { classic: 'requiem2', name: otherTitles.requiem2 },
     { classic: 'requiem1', name: otherTitles.requiem1 },
@@ -52,10 +71,15 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
     { classic: 'awakening1', name: expansionTitles.awakening1 },
   ] },
   { title: 'Lobisomem', art: 'werewolf', choices: [fifthEdition[1], { classic: 'w3', name: garouTitles.w3 }, { classic: 'w2', name: garouTitles.w2 }] },
-  { title: 'Mago', art: 'mage', choices: [{ classic: 'm20', name: 'Mago: A Ascensão — M20', subtitle: 'Edição de 20º Aniversário' }, { classic: 'darkMage', name: darkMageTitle }] },
+  { title: 'Mago', art: 'mage', choices: [{ classic: 'm20', name: ascensionTitles.m20, subtitle: 'Edição de 20º Aniversário' },
+    { classic: 'mage3', name: ascensionTitles.mage3 }, { classic: 'mage2', name: ascensionTitles.mage2 }, { classic: 'darkMage', name: darkMageTitle }] },
   { title: 'Aparição', art: 'wraith', choices: wraithEditions.map(classic => ({ classic, name: wraithTitles[classic] })) },
   { title: 'Changeling', art: 'changeling', choices: [{ classic: 'changeling2', name: otherTitles.changeling2 }, { classic: 'daFae', name: expansionTitles.daFae }] },
   { title: 'Caçador', art: 'hunter', choices: [{ classic: 'hunter1', name: expansionTitles.hunter1 }] },
+  { title: 'Exalted', art: 'exalted', choices: [
+    { classic: 'exalted2', name: exaltedTitles.exalted2, subtitle: 'Exaltado Solar' },
+    { classic: 'exalted3', name: exaltedTitles.exalted3, subtitle: 'Exaltado Solar' },
+  ] },
   { title: 'Street Fighter', art: 'fighter', choices: [{ classic: 'sf20', name: 'Street Fighter RPG — 20 Anos', subtitle: 'Edição de fãs' }] },
 ];
 
@@ -64,7 +88,7 @@ export function StartScreen({
   onStartV20,
   onStartV2,
   onStartV3,
-  onStartHistorical, historicalCharacters,
+  onStartHistorical, historicalCharacters, onStartExalted, exaltedCharacters,
   onStartEbony,
   onStartOrient,
   onStartW2,
@@ -88,7 +112,7 @@ export function StartScreen({
   onDeleteSF20,
   sf20Characters,
   onDeleteM20,
-  m20Characters,
+  m20Characters, mage2Characters, mage3Characters,
   onDeleteV20,
   v20Characters,
   onContinue,
@@ -96,6 +120,8 @@ export function StartScreen({
   onImport,
   draft,
 }: {
+  onStartExalted: (edition: ExaltedEdition, key?: string) => void;
+  exaltedCharacters: Record<ExaltedEdition, { key: string; name: string; complete: boolean }[]>;
   onStartHistorical: (edition: HistoricalEdition, key?: string) => void;
   historicalCharacters: Record<HistoricalEdition, { key: string; name: string; complete: boolean }[]>;
   onStartV1: (key?: string) => void;
@@ -105,9 +131,11 @@ export function StartScreen({
   onStartSF20: (key?: string) => void;
   onDeleteSF20: (key: string) => void;
   sf20Characters: { key: string; name: string; complete: boolean }[];
-  onStartM20: (key?: string) => void;
+  onStartM20: (key?: string, edition?: MageEdition) => void;
   onDeleteM20: (key: string) => void;
   m20Characters: { key: string; name: string; complete: boolean }[];
+  mage2Characters: { key: string; name: string; complete: boolean }[];
+  mage3Characters: { key: string; name: string; complete: boolean }[];
   onStartClassicNpc: (edition: ClassicEdition, role: string, scale: NpcInfluence) => Promise<void>;
   onStartExpansion: (edition: ExpansionEdition, key?: string) => void;
   expansionCharacters: Record<ExpansionEdition, { key: string; name: string; complete: boolean }[]>;
@@ -170,6 +198,8 @@ export function StartScreen({
   const [libraryState,setLibraryState] = useState('');
   const classicGroups = [
           { edition: 'SF20', shortTitle: 'Street Fighter 20 anos', characters: sf20Characters, open: onStartSF20, remove: onDeleteSF20 },
+          { edition: ascensionTitles.mage2, shortTitle: 'Ascensão 2ed', characters: mage2Characters, open: (key: string) => onStartM20(key, 'mage2'), remove: onDeleteM20 },
+          { edition: ascensionTitles.mage3, shortTitle: 'Ascensão 3ed', characters: mage3Characters, open: (key: string) => onStartM20(key, 'mage3'), remove: onDeleteM20 },
           { edition: 'M20', shortTitle: 'Mago 20 anos', characters: m20Characters, open: onStartM20, remove: onDeleteM20 },
           ...Object.keys(otherTitles).filter(isOtherEdition).map(edition => ({
             edition: otherTitles[edition], shortTitle: savedEditionTitles[edition], characters: otherCharacters[edition], open: (key: string) => onStartOther(edition, key), remove: onDeleteV20,
@@ -187,10 +217,15 @@ export function StartScreen({
           { edition: 'Vampiros do Reino de Ébano', shortTitle: 'Reino de Ébano', characters: ebonyCharacters, open: onStartEbony, remove: onDeleteV20 },
           ...([
             ['ghoul', 'Carniçais: Vício Fatal — 3ª edição', 'Carniçais 3ed'],
+            ['medieval', 'Vampiro: A Idade das Trevas', 'Idade das Trevas'],
             ['victorian', 'Vampiro: Era Vitoriana — 3ª edição', 'Era Vitoriana 3ed'],
             ['darkMage', darkMageTitle, 'Mago: Idade das Trevas'],
           ] as const).map(([id, edition, shortTitle]) => ({
             edition, shortTitle, characters: historicalCharacters[id], open: (key: string) => onStartHistorical(id, key), remove: onDeleteV20,
+          })),
+          ...Object.keys(exaltedTitles).filter(isExalted).map(edition => ({
+            edition: exaltedTitles[edition], shortTitle: exaltedTitles[edition], characters: exaltedCharacters[edition],
+            open: (key: string) => onStartExalted(edition, key), remove: onDeleteV20,
           })),
           { edition: 'V20', shortTitle: 'V20', characters: v20Characters, open: onStartV20, remove: onDeleteV20 },
         ];
@@ -225,6 +260,7 @@ export function StartScreen({
   }
 
   function startPlayer() {
+    if (isExalted(classic)) return onStartExalted(classic);
     if (isExpansionEdition(classic)) return onStartExpansion(classic);
     if (isWraithEdition(classic)) return onStartWraith(classic);
     if (isOtherEdition(classic)) return onStartOther(classic);
@@ -235,13 +271,16 @@ export function StartScreen({
       case 'orient': return onStartOrient();
       case 'v1': return onStartV1();
       case 'v2': return onStartV2();
+      case 'medieval':
       case 'ghoul':
       case 'victorian':
       case 'darkMage': return onStartHistorical(classic);
       case 'v3': return onStartV3();
       case 'v20': return onStartV20();
       case 'ebony': return onStartEbony();
-      case 'm20': return onStartM20();
+      case 'mage2':
+      case 'mage3':
+      case 'm20': return onStartM20(undefined, classic);
       case 'sf20': return onStartSF20();
       default: return onStart("player", game, role, scale, template, template ? {} : options);
     }

@@ -250,7 +250,7 @@ test('a tela inicial abre somente as edições da família escolhida', async ({ 
   await expect(page.getByRole('radio')).toHaveCount(0);
   await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
   const vampire = page.getByRole('group', { name: 'Edições de Vampiro' });
-  await expect(vampire.getByRole('radio')).toHaveCount(10);
+  await expect(vampire.getByRole('radio')).toHaveCount(11);
   await expect(vampire.getByRole('radio', { name: /Vício Fatal/ })).toBeVisible();
   await expect(vampire.getByRole('radio', { name: /Era Vitoriana/ })).toBeVisible();
   await expect(vampire.getByRole('radio', { name: expansionTitles.hunted1 })).toBeVisible();
@@ -258,8 +258,8 @@ test('a tela inicial abre somente as edições da família escolhida', async ({ 
   await page.getByRole('button', { name: 'Crônicas das Trevas', exact: true }).click();
   await expect(vampire).toBeHidden();
   const darkness = page.getByRole('group', { name: 'Edições de Crônicas das Trevas' });
-  await expect(darkness.getByRole('radio')).toHaveCount(7);
-  for (const edition of ['darkness1', 'requiem1', 'requiem2'] as const) {
+  await expect(darkness.getByRole('radio')).toHaveCount(10);
+  for (const edition of ['darkness1', 'darkness2', 'forsaken1', 'forsaken2', 'requiem1', 'requiem2'] as const) {
     await expect(darkness.getByRole('radio', { name: otherTitles[edition] })).toBeVisible();
   }
   for (const edition of ['lost1', 'promethean1', 'geist1', 'awakening1'] as const) {

@@ -1,3 +1,12 @@
+import { isImmortalTemplate, type ImmortalEdition } from '../lib/immortalTemplates';
+import { immortalReference } from './immortalReferences';
+import { isRevisedTemplate, type RevisedTemplateEdition } from '../lib/revisedTemplates';
+import { revisedTemplateReference } from './revisedTemplateReferences';
+import { isVigil, type VigilEdition } from '../lib/vigil';
+import { vigilReference } from './vigilReferences';
+import { forsakenReference } from './forsakenReferences';
+import darkness2Traits from './darkness2Traits.json' with { type: 'json' };
+import darkness2Merits from './darkness2Merits.json' with { type: 'json' };
 import darkness1Excerpts from './darkness1BookExcerpts.json' with { type: 'json' };
 import darkness1ScannedExcerpts from './darkness1ScannedExcerpts.json' with { type: 'json' };
 import { darkness1Label } from './darkness1Labels';
@@ -6,10 +15,10 @@ import { requiem1ReferenceNote } from './requiem1ReferenceNotes';
 import excerpts from './otherClassicBookExcerpts';
 import requiem1Pt from '../docs/traducoes/requiem-1.json' with { type: 'json' };
 import requiem2Pt from '../docs/traducoes/requiem-2.json' with { type: 'json' };
-import { attributeGroups, newOtherCharacter, otherTitles, skillGroups, type OtherEdition } from '../lib/otherClassic';
+import { otherTitles, type OtherEdition } from '../lib/otherClassic';
 import type { ReferenceEntry } from '../components/ClassicReference';
 
-const files: Record<Exclude<OtherEdition, 'darkness1'>, string> = {
+const files: Record<Exclude<OtherEdition, 'darkness1' | 'darkness2' | 'forsaken1' | 'forsaken2' | VigilEdition | RevisedTemplateEdition | ImmortalEdition>, string> = {
   requiem1: 'Vampire the Requem 1ed', requiem2: 'Vampire the Requiem 2ed', changeling2: 'Changeling2edPTBR',
 };
 const translations = { requiem1: requiem1Pt, requiem2: requiem2Pt };
@@ -34,8 +43,6 @@ const baseExcerpts: Record<string, { title: string; text: string; pages: string 
   ...darkness1ScannedExcerpts,
 };
 
-const mortal = newOtherCharacter('darkness1');
-const sharedTraitNames = new Set([...Object.values(attributeGroups(mortal)).flat(), ...Object.values(skillGroups(mortal)).flat()]);
 
 function derivedNote(edition: OtherEdition, title: string, locale: 'pt' | 'en'): ReferenceEntry | undefined {
   const changeling: Record<string, Note> = {
@@ -43,14 +50,57 @@ function derivedNote(edition: OtherEdition, title: string, locale: 'pt' | 'en'):
     Vitalidade: ['Registra os ferimentos e a condição do personagem. O número padrão de níveis pode ser afetado pelo Kith, como no caso dos Trolls.', 'Tracks the character’s injuries and condition. A Kith such as Troll can change the default number of levels.'],
   };
   const notes = edition === 'changeling2' ? changeling : requiemDerived;
-  const text = title === 'Defesa' && edition !== 'changeling2' ? requiemDefense[edition === 'darkness1' ? 'requiem1' : edition] : Object.hasOwn(notes, title) ? notes[title] : undefined;
+  const text = title === 'Defesa' && (edition === 'requiem1' || edition === 'requiem2' || edition === 'darkness1' || edition === 'darkness2') ? requiemDefense[edition === 'darkness1' ? 'requiem1' : edition === 'darkness2' ? 'requiem2' : edition] : Object.hasOwn(notes, title) ? notes[title] : undefined;
   if (!text) return;
   const book = edition === 'requiem1' ? 'World of Darkness Rulebook (2004) e Vampiro: O Réquiem, 1ª edição' : otherTitles[edition];
   return { title, text: text[locale === 'pt' ? 0 : 1], language: locale === 'pt' || edition === 'changeling2' ? 'pt-BR' : 'en',
     source: `${book} · ${locale === 'pt' ? 'consulta resumida' : 'reference summary'}` };
 }
 
+function darkness2TraitReference(name: string): ReferenceEntry | undefined {
+  const entry = darkness2Traits[name as keyof typeof darkness2Traits];
+  if (!Object.hasOwn(darkness2Traits, name)) return;
+  return { title: entry.title, text: entry.text, language: 'pt-BR',
+    source: `Crônicas das Trevas, 2ª edição · linhas ${entry.lines}` };
+}
+
 export function otherReference(edition: OtherEdition, name: string, locale: 'pt' | 'en' = 'pt'): ReferenceEntry | undefined {
+  if (isImmortalTemplate(edition)) return immortalReference(edition, name) ?? otherReference(edition === 'mummy1' ? 'darkness1' : 'darkness2', name, locale);
+  if (isRevisedTemplate(edition)) return revisedTemplateReference(edition, name) ?? otherReference('darkness2', name, locale);
+  if (isVigil(edition)) return vigilReference(edition, name) ?? otherReference(edition === 'vigil2' ? 'darkness2' : 'darkness1', name, locale);
+  if (edition === 'forsaken1' || edition === 'forsaken2') {
+    return forsakenReference(edition, name) ?? otherReference(edition === 'forsaken1' ? 'darkness1' : 'darkness2', name, locale);
+  }
+  if (name === 'Criação de personagem' && (edition === 'darkness1' || edition === 'requiem1')) {
+    return { title: name, language: 'pt-BR',
+      text: 'Priorize as três categorias de Atributos (5/4/3). O personagem começa com um círculo em cada Atributo. Priorize também as categorias de Habilidades (11/7/4) e escolha três Especializações.\n\nInvista sete círculos em Vantagens. O quinto círculo de um Atributo, Habilidade ou Vantagem custa dois.\n\nSe o jogo usar um modelo sobrenatural, aplique-o depois de distribuir os Atributos, as Habilidades e as Especializações.',
+      source: 'O Mundo das Trevas · p. 34 · docs/Crônica das Trevas 1ed ptbr ocr, linhas 1854–1913' };
+  }
+  if (edition === 'darkness2') {
+    const merit = darkness2Merits[name as keyof typeof darkness2Merits];
+    if (Object.hasOwn(darkness2Merits, name)) return { title: name, text: merit.text, language: 'pt-BR',
+      source: `Crônicas das Trevas, 2ª edição · linhas ${merit.first}–${merit.last}` };
+    const rules: Record<string, string> = {
+      'Criação de personagem': 'Defina um conceito, três Aspirações, uma Virtude e um Vício. Priorize Atributos (5/4/3) e Habilidades (11/7/4). Escolha três Especializações e distribua sete círculos entre Vantagens. O personagem começa com um círculo em cada Atributo.',
+      Virtude: 'Escolha um traço de personalidade difícil de seguir ou fácil de ignorar, mas que faça o personagem se orgulhar quando faz o esforço.',
+      Vício: 'Escolha um traço que represente uma saída fácil e traga conforto a curto prazo, sem ajudar o personagem a melhorar.',
+      Aspiração: 'Aspirações são objetivos que o personagem quer realizar ou eventos que o jogador gostaria de ver durante a crônica. Escolha três ao criar a ficha.',
+      Especialidades: 'Escolha três Especializações de Habilidades. Elas representam áreas específicas de prática ou experiência.',
+      'Pontos de Ruptura': 'Defina experiências que desafiam a capacidade do personagem de lidar com uma situação e que podem afetar sua Integridade. As cinco perguntas ajudam a estabelecer os Pontos de Ruptura iniciais.',
+      Integridade: 'Todos os personagens mortais começam com Integridade 7.',
+      Defesa: 'Some Esportes ao menor valor entre Raciocínio e Destreza.',
+      'Força de Vontade': 'Some Perseverança e Autocontrole.',
+      Vitalidade: 'Some Tamanho e Vigor.',
+      Tamanho: 'Um humano adulto tem Tamanho 5, salvo efeito de uma Vantagem.',
+      Iniciativa: 'Some Destreza e Autocontrole.',
+      Deslocamento: 'Some Força, Destreza e 5 para determinar o deslocamento em metros por turno.',
+      Atos: 'Cinco Atos equivalem a uma Experiência.',
+      Experiência: 'Cinco Atos equivalem a uma Experiência, usada para melhorar as características do personagem.',
+    };
+    if (Object.hasOwn(rules, name)) return { title: name, text: rules[name], language: 'pt-BR',
+      source: `Crônicas das Trevas, 2ª edição · ${name === 'Atos' || name === 'Experiência' ? 'linhas 1454–1456' : name === 'Pontos de Ruptura' ? 'linhas 1989–2110' : 'pp. 25–28'}` };
+    return darkness2TraitReference(name);
+  }
   if (edition === 'requiem2' && name === 'Pés Ligeiros') {
     return {
       title: locale === 'pt' ? name : 'Fleet of Foot',
@@ -97,12 +147,7 @@ export function otherReference(edition: OtherEdition, name: string, locale: 'pt'
     const effectiveLocale = edition === 'changeling2' ? 'pt' : locale;
     const local = derivedNote(edition, name, effectiveLocale) ?? (edition === 'requiem1' ? requiem1ReferenceNote(name, locale) : undefined);
     if (local || edition !== 'requiem2' || locale !== 'pt') return local;
-    // Borrow descriptive traits only. Combat and derived traits follow their own edition.
-    const shared = baseExcerpts[name];
-    if (shared && sharedTraitNames.has(name)) {
-      return { title:shared.title, text:shared.text, language:'pt-BR', source:`O Mundo das Trevas · p. ${shared.pages}` };
-    }
-    return;
+    return darkness2TraitReference(name);
   }
   const excerpt = source[name];
   return { title: name, text: excerpt.text, language: translated || edition === 'changeling2' ? 'pt-BR' : 'en',

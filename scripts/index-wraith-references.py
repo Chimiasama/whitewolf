@@ -223,6 +223,18 @@ for edition, book in enumerate(books):
         add(name, line + 1, stop, first)
         thorns.append({'name': name, 'cost': cost, 'max': 5 if variable else maximum, 'variable': variable or maximum > cost})
 
+    if edition == 0:
+        called = refs['Chamado da Sombra']
+        called['text'] = excerpt(rows, 12099, 12104, next(first for _, name, _, _, _, first in thorn_headings if name == 'Chamado da Sombra')).removesuffix('preci-') + 'precisa estar na Tempestade para usar este Espinho.'
+        called['lines'] = '12098–12103, 12125'
+
+    if edition == 1:
+        conj = refs['Fatalismo · Conjectura']
+        conj['text'] = conj['text'].replace(
+            'p e r m i t i n d o ao personagem agir ap ro priadamente',
+            'permitindo ao personagem agir apropriadamente',
+        )
+
     data = {
         'book': book, 'skills': dict(zip(['Talentos', 'Perícias', 'Conhecimentos'], (group.split('|') for group in skills[edition]))),
         'backgrounds': backgrounds[edition].split('|'), 'archetypes': archetypes, 'shadows': shadows, 'arcanoi': arcs, 'thorns': thorns, 'refs': refs,

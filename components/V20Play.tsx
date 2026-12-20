@@ -3,7 +3,7 @@ import { ClassicMarkers, classicButton as button, classicField as field } from '
 import React, { useState } from 'react';
 import { v2FirstRituals, v2Paths } from '../data/v2';
 import { firstRituals, primaryPaths } from '../data/v20';
-import { camarillaDisciplineAllowed, bonusGroups, BonusCategory, evaluateXp, generationRules, vampireHealthTrack, magicArts as v20MagicArts, rollStoryteller, rollRevisedEdition, rollSecondEdition, V20Character, V20XpEntry } from '../lib/v20';
+import { revisedBloodUse, vampireDisciplineLabel, camarillaDisciplineAllowed, bonusGroups, BonusCategory, evaluateXp, generationRules, vampireHealthTrack, magicArts as v20MagicArts, rollStoryteller, rollRevisedEdition, rollSecondEdition, V20Character, V20XpEntry } from '../lib/v20';
 
 
 export function V20Play({ character, update, help }: { character: V20Character; update: (patch: Partial<V20Character>) => void; help: (name: string) => React.ReactNode }) {
@@ -38,6 +38,7 @@ export function V20Play({ character, update, help }: { character: V20Character; 
 
   const { balance, ratings, paths, powers, history } = evaluateXp(character);
   const { generation, bloodCapacity, bloodPerTurn } = generationRules(character);
+  const bloodCost = revisedBloodUse(character)?.multiplier ?? 1;
   const blood = Math.min(character.play.blood ?? character.blood, bloodCapacity);
   const spent = Math.min(character.play.spentBlood, bloodPerTurn);
   const reservedBlood = generation === 15 ? 4 : generation === 14 ? 2 : 0;
@@ -93,7 +94,7 @@ export function V20Play({ character, update, help }: { character: V20Character; 
       <summary className="cursor-pointer font-semibold">Em jogo</summary>
       <div className="mt-3 grid gap-4 md:grid-cols-2">
         <section className="space-y-2">
-          {character.edition !== 'ghoul' && <label>Geração em jogo<select aria-label="Geração em jogo" disabled={character.edition === 'ebony' && character.flaws.some(trait => trait.name === 'Geração Fixa')} className={field} value={character.play.generation ?? ''} onChange={event => {
+          {character.edition !== 'ghoul' && !character.dhampir && <label>Geração em jogo<select aria-label="Geração em jogo" disabled={character.edition === 'ebony' && character.flaws.some(trait => trait.name === 'Geração Fixa')} className={field} value={character.play.generation ?? ''} onChange={event => {
             const next = { ...character.play, generation: event.target.value ? Number(event.target.value) : null };
             try {
               const rules = generationRules({ ...character, play: next });
@@ -105,16 +106,16 @@ export function V20Play({ character, update, help }: { character: V20Character; 
             <option value="">Geração da criação</option>
             {[4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(value => <option key={value} value={value}>{value}ª geração</option>)}
           </select></label>}
-          <p>{character.edition === 'ghoul' ? 'Fonte de vitae · ' : ''}{generation}ª geração · Sangue {blood}/{bloodCapacity} · Gasto neste turno {spent}/{bloodPerTurn}{help("Pontos de Sangue")}{help("Geração")}</p>
+          <p>{character.dhampir && !character.dhampirGhoul ? '' : `${character.edition === 'ghoul' || character.dhampirGhoul ? 'Fonte de vitae · ' : ''}${generation}ª geração · `}Sangue {blood}/{bloodCapacity} · Gasto neste turno {spent}/{bloodPerTurn}{help("Pontos de Sangue")}{help("Geração")}</p>
           <ClassicMarkers value={blood} maximum={bloodCapacity} marker="blood" />
           <div className="flex flex-wrap gap-2">
-            <button className={button} disabled={blood <= reservedBlood || spent >= bloodPerTurn} onClick={() => setPlay({ blood: blood - 1, spentBlood: spent + 1 })}>Gastar sangue</button>
+            <button className={button} disabled={blood - reservedBlood < bloodCost || spent >= bloodPerTurn} onClick={() => setPlay({ blood: blood - bloodCost, spentBlood: spent + 1 })}>Gastar sangue{bloodCost > 1 ? ` (${bloodCost} pontos)` : ''}</button>
             <button className={button} disabled={blood >= bloodCapacity} onClick={() => setPlay({ blood: blood + 1 })}>Recuperar sangue</button>
             <button className={button} onClick={() => setPlay({ spentBlood: 0 })}>Novo turno</button>
           </div>
           {reservedBlood > 0 && <div className="space-y-1">
             <p>{reservedBlood} últimos pontos reservados à manutenção. Disponíveis para poderes e cura {Math.max(blood - reservedBlood, 0)}.</p>
-            {character.edition !== 'ghoul' && <button className={button} disabled={blood === 0} onClick={() => setPlay({ blood: blood - 1 })}>Gastar sangue para manutenção</button>}
+            {character.edition !== 'ghoul' && !character.dhampir && <button className={button} disabled={blood === 0} onClick={() => setPlay({ blood: blood - 1 })}>Gastar sangue para manutenção</button>}
           </div>}
           <p>Força de Vontade atual {willpower}/{maxWillpower}{help("Força de Vontade")}</p>
           <div className="flex flex-wrap gap-2">
@@ -193,7 +194,7 @@ export function V20Play({ character, update, help }: { character: V20Character; 
             {bonusGroups(character).filter(group => group.category !== 'Antecedentes' && (!firstEdition || group.category !== 'Humanidade')).map(group => <option key={group.category} value={group.category}>{group.category === 'Humanidade' && character.morality ? character.morality : group.category}</option>)}
           </select></label>
           <label>Característica de XP<select aria-label="Característica de XP" className={field} value={name} onChange={event => { setName(event.target.value); setPower(''); setPrimary(''); setInitialRitual(''); }}>
-            <option value="">Escolha</option>{traitChoices.map(key => <option key={key} value={key}>{key === 'Humanidade' && character.morality ? character.morality : key} · {ratings[category][key]}</option>)}
+            <option value="">Escolha</option>{traitChoices.map(key => <option key={key} value={key}>{key === 'Humanidade' && character.morality ? character.morality : vampireDisciplineLabel(character, key)} · {ratings[category][key]}</option>)}
           </select></label>
           {category === 'Disciplinas' && name !== 'Voo' && !(secondEdition && name === 'Bardo') && ratings.Disciplinas[name] >= 5 && (!secondEdition || generation < 8) && <label>{!secondEdition && name === 'Taumaturgia' ? 'Linha secundária para o ponto adicional' : 'Poder avançado aprovado'}<input className={field} value={power} required onChange={event => setPower(event.target.value)} /></label>}
           {firstEdition && category === 'Disciplinas' && name === 'Taumaturgia' && ratings.Disciplinas[name] > 0 && ratings.Disciplinas[name] < 5 &&

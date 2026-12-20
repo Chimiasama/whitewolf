@@ -409,9 +409,66 @@ for name, replacements in {
     for broken, repaired in replacements.items():
         refs[name]['text'] = refs[name]['text'].replace(broken, repaired)
 
+# Restore the reading order where the transcription alternates between columns.
+for name, replacements in {
+    'Manipulação': {
+        'Vigia do caem.': 'Vigia do caern.',
+        'vai ser molez A Manipulação': 'vai ser moleza.\n\nA Manipulação',
+        'outras pess as': 'outras pessoas',
+    },
+    'Empatia': {
+        'o pior jd': 'o pior já',
+        'à deri- Melhor do que enfrentar as ondas sozinho. A Característica Empatia permite aos personagens identificar e va em águas glaciais perceber':
+            'à deriva em águas glaciais. Melhor do que enfrentar as ondas sozinho.\n\nA Característica Empatia permite aos personagens identificar e perceber',
+        'Vocé sente': 'Você sente',
+        'Ambulantes. suntos do Coração, Detectar Mentiras,\n\nEspecializações: A Estados':
+            'Ambulantes.\n\nEspecializações: Assuntos do Coração, Detectar Mentiras, Estados',
+        '\n\nDDD\n\ny DJ ) )\n\nJ J)\n\nAl': '',
+    },
+    'Totem · Fenris': {
+        'sedento de sangue e córdia.': 'sedento de sangue e não concede nem espera misericórdia.',
+        ' dos adversários. o concede nem espera miseri-': ' dos adversários.',
+        'inimigc s poderosos. eguidores nunca percam a': 'inimigos poderosos.',
+        'exige que seus oportunidade': 'exige que seus seguidores nunca percam a oportunidade',
+    },
+    'Totem · Coruja': {
+        'muitas vezes dotados': 'muitas vezes são dotados',
+        'envolvem : tude.': 'envolvem furtividade, silêncio ou quietude.',
+        ' são s, o silêncio ou a quie-': '',
+        'peque-nos': 'pequenos',
+    },
+    'Totem · Raposa': {
+        'Raposa Custo em Pontos de Antecedente: 7. Raposa': 'Custo em Pontos de Antecedente: 7.\n\nRaposa',
+        'aprisiona-los': 'aprisioná-los',
+        'Para confundir ainda mais os oponentes o inimigos), Rap:\n\nCaracterísticas: (que, deve-se ressaltar, nem sempre ensina confere':
+            '\n\nCaracterísticas: Para confundir ainda mais os oponentes (que, deve-se ressaltar, nem sempre são inimigos), Raposa confere',
+        'Manipulação. Dogma:': 'Manipulação.\n\nDogma:',
+        'os membros da matilha rece-': 'os membros da matilha recebem um ponto temporário a menos em qualquer premiação de Renome por Honra.',
+    },
+    'Fetiche · Dissimulador': {
+        '\n\nNível Quatro e Gnose 6.': '',
+        'Para criar um di ma, um espírito da ilusão ou um espírito trapaceiro no interior imulador, é preciso aprisionar um fantas-':
+            '\n\nPara criar um dissimulador, é preciso aprisionar um fantasma, um espírito da ilusão ou um espírito trapaceiro no interior do talismã de âmbar.',
+    },
+}.items():
+    for broken, repaired in replacements.items():
+        refs[name]['text'] = refs[name]['text'].replace(broken, repaired)
+
+refs['Manipulação']['text'] = re.sub(
+    r'ini- Expociafizações .*?migos\. Esta característica',
+    'inimigos. Esta característica', refs['Manipulação']['text'], count=1, flags=re.S,
+)
+
 for passage in gifts + rituals:
     text = passage['text']
     for broken, repaired in {
+        'mati- Tha': 'matilha',
+        'teste de ste com seu próprio teste de Gnose. A dificulda- Gnose, e o alvo res de do Garou':
+            'teste de Gnose, e o alvo resiste com seu próprio teste de Gnose. A dificuldade do Garou',
+        'ouvi-\n\nLobisomen: O Apocalipse do': 'ouvido',
+        'próxi-\n\nPOSTOS FRET,\n\nmo': 'próximo',
+        'aca-\n\nLobisomen: O Apocalipse baram': 'acabaram',
+        'temporariamen-te': 'temporariamente', 'permanentemen-te': 'permanentemente',
         'ani- selvagens': 'animais selvagens', 'ensina este Dom. mai': 'ensina este Dom.',
         'Garou lvo quando': 'Garou (salvo quando', 'provavelmente fugirdo': 'provavelmente fugirão',
         'usar este Dom à quando o está ativando ou desativando. vontade. Ele simplesmente declara': 'usar este Dom à vontade. Ele simplesmente declara quando o está ativando ou desativando.',
@@ -434,5 +491,35 @@ for passage in gifts + rituals:
         text = text[text.index('Sistema:'):].replace(
             'O Garou não pode', 'O Garou não pode sair do lugar até que todos os adversários tenham sido derrotados ou tenham fugido.', 1)
     passage['text'] = text
+
+willpower = refs['Força de Vontade']['text']
+willpower = re.sub(
+    r'U Mole Fraco Incerto Hesitante Convencido .*?a suas inúmeras funções\.',
+    '\n\n' + '\n'.join(
+        '•' * rating + ' ' + label for rating, label in enumerate((
+            'Mole', 'Fraco', 'Incerto', 'Hesitante', 'Convencido', 'Confiante',
+            'Determinado', 'Controlado', 'Vontade de ferro', 'Inabalável',
+        ), 1)
+    ) + '\n\nA Força de Vontade talvez seja aquela testada com mais frequência devido a suas inúmeras funções.',
+    willpower, count=1, flags=re.S,
+)
+willpower = willpower.replace('\n\nRTD A', '').replace(
+    'o sentimento ário investir mais pontos não desaparece simplesmente, e é neces: de Força de Vontade para impedir a reação. Essa progre: nua',
+    'o sentimento não desaparece simplesmente, e é necessário investir mais pontos de Força de Vontade para impedir a reação. Essa progressão continua',
+).replace(' o conti-\n\nLobisomen: O Apocalipse\n\nDMTV AA O NO”,', '').replace(
+    'às pags. 190-191. Como Recuperar Força de Vontade Os Garou',
+    'às págs. 190–191.\n\nComo Recuperar Força de Vontade\n\nOs Garou',
+).replace('pelas quai personagens', 'pelas quais os personagens')
+recovery = [excerpt(start, start + 1)['text'] for start in (7193, 7195, 7197, 7199)]
+refs['Força de Vontade'] = {'text': '\n\n'.join([willpower, *recovery]), 'lines': '7139–7199'}
+
+# Strip the repeated running title and preserve the surrounding reading order.
+for passage in [*refs.values(), *gifts, *rituals]:
+    passage['text'] = re.sub(
+        r'(?<=\S)\n+Lobisomen: O Apocalipse (?=[a-zà-ú])', ' ', passage['text'],
+    )
+    passage['text'] = re.sub(
+        r'^Lobisomen: O Apocalipse(?:[ \t]+|\n*)', '', passage['text'], flags=re.M,
+    ).strip()
 
 (root / 'data/w3Book.json').write_text(json.dumps({'references': refs, 'gifts': gifts, 'rituals': rituals}, ensure_ascii=False, indent=2) + '\n')

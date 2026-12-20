@@ -48,3 +48,26 @@ test('V20 abre Auspícios e Dominação com a introdução da própria Disciplin
   expect(heightened).toContain('de notar.');
   expect(heightened).not.toContain('•• Percepção da Aura');
 });
+
+test('remove folios explícitos sem apagar custos e mantém graduações separadas', () => {
+  expect(referenceParagraphs('=== Página 127 ===\nDescrição.\n• • Primeiro efeito.\n• • • Segundo efeito.\n\n8\n\n=== Página 128 ===')).toEqual([
+    'Descrição.', '•• Primeiro efeito.', '••• Segundo efeito.', '8',
+  ]);
+});
+
+test('isola Tecnologia de V20 e restaura a regra de Fúria do Sangue', () => {
+  expect(v20Reference('Tecnologia').text).not.toContain('Conhecimento Especializado');
+  expect(v20Reference('Aliados').text).not.toContain('identidade alternativa');
+  const text = v20Reference('Fúria do Sangue').text;
+  expect(text).toContain('o mais leve toque');
+  expect(text).toContain('Cada sucesso força o alvo');
+  expect(text).not.toContain('Força Elemental');
+});
+
+test('restaura a conclusão dos verbetes de Lobisomem sem misturar blocos', () => {
+  expect(wolf.references['Manipulação'].text).toContain('explorar até mesmo seus inimigos');
+  expect(wolf.references['Manipulação'].text).not.toContain('Dra. Karel');
+  expect(wolf.references['Totem · Fenris'].text).toMatch(/misericórdia\.[\s\S]+\n\nDogma: Fenris exige/);
+  expect(wolf.references['Totem · Raposa'].text).toContain('Renome por Honra.');
+  expect(wolf.references['Fetiche · Dissimulador'].text).toContain('aprisionar um fantasma');
+});

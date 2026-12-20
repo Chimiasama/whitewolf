@@ -1,6 +1,17 @@
 type Ideas = readonly (readonly [string, string])[];
 
 export const extraConcepts = {
+  exalted: [
+    ['Guardiã de um santuário que desperta ao amanhecer', 'Guardian of a shrine that wakes at dawn'],
+    ['Diplomata que jurou reconciliar duas cidades em guerra', 'Diplomat sworn to reconcile two warring cities'],
+    ['Cartógrafa que mapeia rotas esquecidas da Primeira Era', 'Cartographer mapping lost routes of the First Age'],
+  ],
+  forsaken: [
+    ['Guarda que passou pela Primeira Transformação durante a ronda', 'Guard who first Changed while on patrol'],
+    ['Agente ambiental que vigia um locus à beira do rio', 'Park ranger who watches a locus by the river'],
+    ['Técnica de rádio que ouve os espíritos do bairro', 'Radio technician who hears the spirits of the neighborhood'],
+    ['Mediador que precisa renegociar as fronteiras da alcateia', 'Mediator renegotiating their pack’s borders'],
+  ],
   wraith: [
     ['Arquivista que encontrou o próprio nome no livro dos mortos', 'Archivist who found their own name in the book of the dead'],
     ['Mensageira que atravessa a Tempestade para proteger um Grilhão', 'Messenger crossing the Tempest to protect a Fetter'],

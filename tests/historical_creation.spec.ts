@@ -121,9 +121,9 @@ for (const edition of [1, 2]) {
     await expect(page.getByRole('button', { name: 'Diminuir Geração', exact: true })).toBeDisabled();
     await expect(page.getByText(/linhagem Salubri investe os cinco/)).toBeVisible();
     await nav.getByRole('button', { name: 'Pontos de bônus', exact: true }).click();
-    await page.getByText('Qualidades e Defeitos · Guia dos Jogadores', { exact: true }).click();
-    await choiceTrigger(page, 'Guia dos Jogadores').click();
-    await expect(choiceOptions(page, 'Guia dos Jogadores').getByRole('button', { name: 'Consultar Código de Honra', exact: true })).toBeVisible();
+    await page.getByText('Qualidades e Defeitos · Guias do Jogador e do Sabá', { exact: true }).click();
+    await choiceTrigger(page, 'Guias do Jogador e do Sabá').click();
+    await expect(choiceOptions(page, 'Guias do Jogador e do Sabá').getByRole('button', { name: 'Consultar Código de Honra', exact: true })).toBeVisible();
   });
 }
 
