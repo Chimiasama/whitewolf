@@ -61,7 +61,7 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
     catch { setStatus('Falha ao salvar no navegador. Exporte o JSON para guardar a ficha.'); }
   }
   function consult(name: string) {
-    const entry = exaltedReference(c, solarTrackFamily(name));
+    const entry = exaltedReference(c, name) ?? exaltedReference(c, solarTrackFamily(name));
     return entry ? () => setReference(entry) : undefined;
   }
   function help(name: string) {
@@ -224,9 +224,11 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
           {charm.kind === 'Encanto' && <label>Encantos em consulta<select className={field} value={listedCharm?.name ?? ''} onChange={event => {
             const entry = solarCharms[edition].find(item => item.name === event.target.value);
             const requiredStyle = entry?.style ? `Artes Marciais · ${entry.style}` : '';
+            const craft = entry?.skill === 'Ofícios' ? skills.filter(name => solarTrackFamily(name) === 'Ofícios')
+              .sort((a, b) => solarRating(c, 'skills', b) - solarRating(c, 'skills', a))[0] : undefined;
             const skill = !entry ? '' : requiredStyle
               ? skills.find(name => name.toLocaleLowerCase('pt-BR') === requiredStyle.toLocaleLowerCase('pt-BR')) ?? requiredStyle
-              : skills.find(name => solarTrackFamily(name) === entry.skill && solarRating(c, 'skills', name) > 0) ?? entry.skill;
+              : craft ?? skills.find(name => solarTrackFamily(name) === entry.skill && solarRating(c, 'skills', name) > 0) ?? entry.skill;
             setCharm({ ...charm, name: entry?.name ?? '', skill, health: '' });
           }}><option value="">Informar pelo nome</option>{charmGroups.map(group => <optgroup label={group} key={group}>
             {options(solarCharms[edition].filter(item => (item.style ? `Artes Marciais · ${item.style}` : item.skill) === group).map(item => item.name))}

@@ -82,9 +82,30 @@ const attributes: Record<string,string> = {
 const virtues = ['Empatia e disposição a perdoar.', 'Resistência emocional diante de dificuldades.', 'Autocontrole e clareza sob pressão.', 'Coragem diante de perigo.'];
 const backgrounds = ['Amigos que prestam ajuda.', 'Dispositivo maravilhoso, geralmente da Primeira Era.', 'Posição e posto numa organização.', 'Fontes de informação em lugares úteis.', 'Mortais que veneram o personagem.', 'Companheiro animal.', 'Mortais que seguem o personagem.', 'Alcance do personagem na sociedade.', 'Local de poder e Essência.', 'Professor e conselheiro.', 'Dinheiro e bens materiais.'];
 
+const martialStyleReferences: Record<string, { line: number; text: string }> = {
+  'Serpente': { line: 31975, text: 'Enfatiza velocidade e precisão.\n\nArmas · Golpes desarmados, bastão de sete seções e espada de gancho.\n\nArmadura · Leve.' },
+  'Tigre': { line: 32254, text: 'Combina investidas, derrubadas e garras.\n\nArmas · Golpes desarmados e garras de tigre.\n\nArmadura · Leve.' },
+  'Rouxinol de Voz Prateada': { line: 33570, text: 'Usa o canto para influenciar aliados e adversários. O primeiro Encanto permite atacar com kiai.\n\nArmas · Golpes desarmados e ataques vocais habilitados pelo Encanto Voz do Pássaro Noturno.\n\nArmadura · Leve.' },
+  'Demônio Justo': { line: 33883, text: 'Estilo de armas de descarga de chamas, frequentemente associado a um código de justiça.\n\nArmas · Bastões de fogo e outras armas de descarga de chamas.\n\nArmadura · Leve ou média.' },
+  'Garra Negra': { line: 34153, text: 'Usa a aparência de vulnerabilidade para influenciar adversários e testemunhas. Todo praticante tem um Vínculo de amor com seu mestre. Consulte o Narrador para registrá-lo.\n\nArmas · Golpes desarmados.\n\nArmadura · Incompatível com armadura.' },
+  'Cortesã da Pérola Sonhadora': { line: 34446, text: 'Combina movimentos de dança, influência e ataques de surpresa.\n\nArmas · Golpes desarmados, leques de guerra e chicotes. Repertório de Armas Elegantes permite armas improvisadas.\n\nArmadura · Incompatível com armadura.' },
+  'Demônio de Aço': { line: 34813, text: 'Estilo de duas espadas. Seus Encantos usam cargas da mão secundária.\n\nArmas · Um par de espadas, uma em cada mão.\n\nArmadura · Leve ou média.' },
+  'Ponto Luminoso no Vazio': { line: 32524, text: 'Esgrima de saque rápido. Seus praticantes buscam a abertura para encerrar o duelo com um golpe preciso.\n\nArmas · Espadas de corte e seus equivalentes em artefato, como daiklaves ceifadoras.\n\nArmadura · Leve ou média.' },
+  'Ceifador Branco': { line: 32862, text: 'Usa o alcance das armas de haste para enfrentar adversários numerosos. Seus Encantos podem acumular e consumir halos de Essência.\n\nArmas · Foice, lança, bastão e ataques desarmados que imitam movimentos de armas de haste.\n\nArmadura · Qualquer tipo.' },
+  'Sombra Ébano': { line: 33088, text: 'Combina Furtividade, deslocamento entre esconderijos e ataques de surpresa.\n\nArmas · Correntes de combate, sais, garras de tigre, facas e ataques desarmados.\n\nArmadura · Incompatível com armadura.' },
+  Grou: { line: 33286, text: 'Estilo defensivo que combina esquivas, contra-ataques e tentativas de resolver o conflito pela influência social.\n\nArmas · Leques de guerra, espadas de gancho e golpes desarmados.\n\nArmadura · Incompatível com armadura.' },
+};
+
 export function exaltedReference(c: ExaltedCharacter, name: string) {
   const second = isSolar2(c);
   const source = second ? 'Exalted 2ª edição · capítulos 2 e 3' : 'Exalted 3ª edição · capítulos 3 e 4';
+  const styleName = name.startsWith('Artes Marciais · ') ? name.slice('Artes Marciais · '.length) : '';
+  const style = !second && Object.hasOwn(martialStyleReferences, styleName) ? martialStyleReferences[styleName] : undefined;
+  if (style) return {
+    title: styleName, text: style.text,
+    source: `Exalted 3ª edição · capítulo 7 · transcrição em docs, linha ${style.line} · consulta em PT-BR`,
+    language: 'pt-BR' as const,
+  };
   if (!second && name === 'Cura Exaltada') return {
     title: name, text: 'Todo Exaltado possui este Mérito gratuitamente. As feridas não infeccionam e o corpo se recupera sem as complicações usuais, respeitando os limites de lesões que destroem ou separam partes do corpo.',
     source: 'Exalted 3ª edição · pp. 165–166', language: 'pt-BR' as const,
@@ -104,7 +125,7 @@ export function exaltedReference(c: ExaltedCharacter, name: string) {
     return { title: name, text: [charm.text, `Requisitos · ${charm.style ?? charm.skill} ${charm.minimum}, Essência ${charm.essence}.`,
       prerequisites.length ? `Encantos anteriores · ${prerequisites.join(', ')}.` : '',
       ...(charm.repurchases ?? []).map((upgrade, index) => `Recompra ${index + 1} · ${charm.skill} ${upgrade.minimum ?? charm.minimum}, Essência ${upgrade.essence}${upgrade.prerequisite ? ' e ' + upgrade.prerequisite : ''}.`),
-      charm.choice ? `Escolha ${charm.choice.count} entre: ${charm.choice.names.join(', ')}.` : ''].filter(Boolean).join('\n\n'), source: `${second ? 'Exalted 2ª edição · capítulo 5' : 'Exalted 3ª edição · capítulo 6'}${charm.sourceLine ? ` · transcrição em docs, linha ${charm.sourceLine}` : ''} · consulta em PT-BR`, language: 'pt-BR' as const };
+      charm.choice ? `Escolha ${charm.choice.count} entre: ${charm.choice.names.join(', ')}.` : ''].filter(Boolean).join('\n\n'), source: `${second ? 'Exalted 2ª edição · capítulo 5' : `Exalted 3ª edição · capítulo ${charm.style ? 7 : 6}`}${charm.sourceLine ? ` · transcrição em docs, linha ${charm.sourceLine}` : ''} · consulta em PT-BR`, language: 'pt-BR' as const };
   }
   const text = castes[name]?.[second ? 0 : 1] ?? attributes[name] ?? (exaltedSkills(c.edition).includes(name) ? skills[name] : undefined)
     ?? (second ? virtues[exaltedVirtues.indexOf(name)] ?? backgrounds[exaltedBackgrounds.indexOf(name)] : solarMerits[name]?.text);

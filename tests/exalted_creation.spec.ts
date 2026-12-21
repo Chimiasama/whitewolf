@@ -238,3 +238,41 @@ test('Briga exige a segunda compra de Punhos de Adamante para Punhos de Oricalco
   expect(solarPowerIssue(c, adamant)).toBe('');
   expect(solarPowerIssue(c, orichalcum)).toBe('');
 });
+
+test('Erudição conta apenas Encantos adicionais distintos e aplica o mínimo de Linguística', () => {
+  const c = newExalted('exalted3');
+  c.initial.skills.Erudição = 5;
+  c.supernal = 'Erudição';
+  const charm = (name: string, skill = 'Erudição') => ({ name, skill, kind: 'Encanto' as const, bonus: false });
+  const sleeper = charm('Despertar o Adormecido');
+  const tome = charm('Gesto que Cria Tomos');
+  c.charms = [charm('Compreensão da Relíquia Sagrada'), charm('Poder Além da Razão'), charm('Poder Além da Razão'),
+    charm('Método da Inscrição Mental', 'Linguística')];
+  expect(solarPowerIssue(c, sleeper)).toContain('mais 2 Encantos distintos de Erudição');
+  c.charms.push(charm('Método de Ceder Essência'));
+  expect(solarPowerIssue(c, sleeper)).toBe('');
+  c.charms.push(charm('Técnica de Moldar a Wyld'));
+  expect(solarPowerIssue(c, tome)).toContain('Linguística 5');
+  c.initial.skills.Linguística = 5;
+  expect(solarPowerIssue(c, tome)).toBe('');
+});
+
+test('Ofícios valida o pré-requisito repetido sem exigir cópia extra dos demais', () => {
+  const c = newExalted('exalted3');
+  const skill = 'Ofícios · Ferraria';
+  c.skillTracks = [skill];
+  c.initial.skills[skill] = 5;
+  c.supernal = 'Ofícios';
+  const charm = (name: string) => ({ name, skill, kind: 'Encanto' as const, bonus: false });
+  const focus = charm('Foco da Obra-Prima Suprema');
+  const vision = charm('Visão que Renova a Inspiração');
+  c.charms = [charm('Kata da Forja de Essência'), focus];
+  expect(solarPowerIssue(c, vision)).toContain('2 compras de Foco da Obra-Prima Suprema');
+  c.charms.push(focus);
+  expect(solarPowerIssue(c, vision)).toBe('');
+  const emergence = charm('Emergência da Alma do Dragão');
+  c.charms = [charm('Sabedoria que Ecoa as Eras'), emergence];
+  expect(solarPowerIssue(c, emergence)).toBe('');
+  c.charms.push(emergence);
+  expect(solarPowerIssue(c, emergence)).toContain('Essência real');
+});

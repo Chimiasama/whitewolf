@@ -130,6 +130,9 @@ export function solarPowerIssue(c: ExaltedCharacter, charm: SolarCharm) {
     !solarSorceryCircles.slice(1).some(circle => charm.name === solarSorceryInitiation(circle)) ? 5 : solarSecondary(c).essence;
   if (charm.kind !== 'Encanto' || solarTrackFamily(charm.skill) !== entry.skill || solarRating(c, 'skills', charm.skill) < entry.minimum || essence < entry.essence)
     return `Exige ${entry.skill} ${entry.minimum} e Essência ${entry.essence}.`;
+  if (entry.secondarySkill && solarRating(c, 'skills', entry.secondarySkill.name) < entry.secondarySkill.minimum) {
+    return `Exige ${entry.secondarySkill.name} ${entry.secondarySkill.minimum}.`;
+  }
   if (entry.style) {
     if (charm.skill.toLocaleLowerCase('pt-BR') !== `Artes Marciais · ${entry.style}`.toLocaleLowerCase('pt-BR')) {
       return `Exige o estilo ${entry.style}.`;
@@ -139,12 +142,21 @@ export function solarPowerIssue(c: ExaltedCharacter, charm: SolarCharm) {
     }
   }
   const prerequisites = typeof entry.prerequisite === 'string' ? [entry.prerequisite] : entry.prerequisite ?? [];
-  const requiredCopies = entry.prerequisiteCopies ?? 1;
-  const missing = prerequisites.filter(name => c.charms.filter(known => known.name === name && known.kind === 'Encanto' &&
-    (!entry.style || known.skill === charm.skill)).length < requiredCopies);
-  if (missing.length) {
-    const requirements = missing.map(name => requiredCopies === 1 ? name : `${requiredCopies} compras de ${name}`);
-    return `Exige ${requirements.join(', ')}.`;
+  const missing = prerequisites.flatMap(name => {
+    const requiredCopies = entry.prerequisiteCopies?.[name] ?? 1;
+    const knownCopies = c.charms.filter(known => known.name === name && known.kind === 'Encanto' &&
+      (!entry.style || known.skill === charm.skill)).length;
+    if (knownCopies >= requiredCopies) return [];
+    return [requiredCopies === 1 ? name : `${requiredCopies} compras de ${name}`];
+  });
+  if (missing.length) return `Exige ${missing.join(', ')}.`;
+  if (entry.additionalCharms) {
+    const otherCharms = new Set(c.charms.filter(known => known.kind === 'Encanto' &&
+      solarTrackFamily(known.skill) === entry.skill && known.name !== charm.name && !prerequisites.includes(known.name))
+      .map(known => known.name));
+    if (otherCharms.size < entry.additionalCharms) {
+      return `Exige mais ${entry.additionalCharms} Encantos distintos de ${entry.skill}.`;
+    }
   }
   if (entry.choice) {
     const available = new Set(c.charms.filter(known => known.kind === 'Encanto' && known.skill === charm.skill &&
@@ -160,6 +172,8 @@ export function solarPowerIssue(c: ExaltedCharacter, charm: SolarCharm) {
   if (charm.name === solarOxBody) {
     if (copies > solarRating(c, 'skills', 'Resistência')) return 'O máximo de compras é igual à Resistência.';
     if (isSolar2(c) && !Object.hasOwn(solarWoundChoices, charm.health ?? '')) return 'Escolha os níveis de Vitalidade do Encanto.';
+  } else if (entry.copiesByEssence) {
+    if (copies > solarSecondary(c).essence) return 'O máximo de compras é igual à Essência real.';
   } else if (copies > 1) {
     const upgrades = entry.repurchases?.slice(0, copies - 1) ?? [];
     if (upgrades.length !== copies - 1) return 'O Encanto atingiu o máximo de compras.';
