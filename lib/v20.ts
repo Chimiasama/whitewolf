@@ -1,3 +1,4 @@
+import { camarillaCombinations } from '../data/camarillaCombinations';
 import { dhampirXpCosts, revisedThinBloodXpCosts } from '../data/revisedThinBlood';
 import { earlySabbatAbilities, earlySabbatBackgrounds, earlySabbatClans, earlySabbatPaths } from '../data/earlySabbat';
 import { medievalAbilities, medievalClans, medievalFirstRituals, medievalPaths, medievalThaumaturgyPaths } from '../data/medievalVampire';
@@ -214,6 +215,7 @@ export type V20XpEntry =
   | { type: 'award'; points: number; note: string }
   | { type: 'trait'; category: BonusCategory; name: string; power: string }
   | { type: 'path'; art: string; name: string }
+  | { type: 'combination'; name: string }
   | { type: 'power'; discipline: string; level: number; name: string };
 
 export type V20Character = ReturnType<typeof newV20Character>;
@@ -622,6 +624,7 @@ export function evaluateXp(character: V20Character) {
       forms.slice(0, ratings.Disciplinas.Taumaturgia - 1).map(form => [form, 1]),
     ));
   }
+  const combinations: string[] = [];
   const powers: { discipline: string; level: number; name: string }[] = [];
   let balance = 0;
   const history: { label: string; points: number }[] = [];
@@ -642,8 +645,17 @@ export function evaluateXp(character: V20Character) {
     }
     let cost: number;
     let label: string;
-    if (entry.type === 'power') {
-      if (secondEdition || entry.discipline === 'Voo' || !disciplines.includes(entry.discipline) || magicArts.includes(entry.discipline) || !Number.isInteger(entry.level) ||
+    if (entry.type === 'combination') {
+      const item = Object.hasOwn(camarillaCombinations, entry.name) ? camarillaCombinations[entry.name] : undefined;
+      if (character.edition !== 'v3' || character.dhampir || !item || combinations.includes(entry.name) ||
+        Object.entries(item.needs).some(([discipline, dots]) => dots > traitMax || (ratings.Disciplinas[discipline] ?? 0) < dots)) {
+        throw new Error('O poder combinado exige as Disciplinas e graduações indicadas.');
+      }
+      cost = item.cost;
+      label = entry.name;
+      combinations.push(entry.name);
+    } else if (entry.type === 'power') {
+      if (secondEdition && !isEarlySabbat(character) || entry.discipline === 'Voo' || !disciplines.includes(entry.discipline) || magicArts.includes(entry.discipline) || !Number.isInteger(entry.level) ||
         entry.level < 6 || entry.level > ratings.Disciplinas[entry.discipline] || !entry.name.trim()) throw new Error('Escolha um nível avançado já alcançado.');
       if (powers.some(power => power.discipline === entry.discipline && power.name.toLowerCase() === entry.name.trim().toLowerCase())) throw new Error('Poder avançado já registrado.');
       cost = (entry.level - 1) * disciplineMultiplier(entry.discipline);
@@ -725,7 +737,7 @@ export function evaluateXp(character: V20Character) {
     balance -= cost;
     history.push({ label, points: -cost });
   }
-  return { balance, ratings, paths, powers, history };
+  return { balance, ratings, paths, powers, combinations, history };
 }
 
 export function rollStoryteller(dice: number[], difficulty: number, specialty: boolean) {
@@ -849,6 +861,7 @@ export function parseV20Character(input: unknown): V20Character {
   character.xp = list(raw.xp ?? [], 2000, value => {
     const entry = record(value);
     if (entry.type === 'award') return { type: 'award', points: integer(entry.points, 1, 10000), note: string(entry.note) };
+    if (entry.type === 'combination') return { type: 'combination', name: string(entry.name) };
     if (entry.type === 'power') return { type: 'power', discipline: string(entry.discipline), level: integer(entry.level, 6, 9), name: string(entry.name) };
     if (entry.type === 'path') return { type: 'path', art: string(entry.art), name: string(entry.name) };
     if (entry.type === 'trait' && typeof entry.category === 'string' && Object.keys(bonusCosts).includes(entry.category)) {

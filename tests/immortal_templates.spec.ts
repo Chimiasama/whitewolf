@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { creationIssues, derived, effectiveMerits, mummyExperienceSpent, newOtherCharacter, parseOtherCharacter, rating, spentMerits } from '../lib/otherClassic';
-import { demonFormSlots, immortalSummary, mummyUtteranceCount, pillarCost } from '../lib/immortalTemplates';
+import { creationIssues, derived, effectiveMerits, mummyExperienceSpent, newOtherCharacter, parseOtherCharacter, rating, spentMerits, vigilAdvancement } from '../lib/otherClassic';
+import { demonFormSlots, firstMummyJudgeGrant, immortalSummary, mummyUtteranceCount, pillarCost, selectFirstMummyJudge } from '../lib/immortalTemplates';
 
 test('Múmia mantém as diferenças de Pilares, Afinidades e XP', () => {
   const first = newOtherCharacter('mummy1');
@@ -50,4 +50,16 @@ test('Múmia 2 e Demônio estão na gaveta e o modelo atualizado aparece na fich
   await expect(page.getByText('Afinidade gratuita de Decreto: Touro Guardião.')).toBeVisible();
   await page.getByRole('button',{name:'Revisão',exact:true}).click();
   await expect(page.getByText('Sonhos dos Deuses Mortos',{exact:true})).toBeVisible();
+});
+
+test('Múmia 1ª vincula o Decreto ao Juiz, concede a Afinidade e aplica o desconto', () => {
+  const c = newOtherCharacter('mummy1');
+  Object.assign(c.immortal, selectFirstMummyJudge(c.immortal, 'Am-Khaibit', 3));
+  expect(c.immortal.decree).toBe('Ashem');
+  expect(firstMummyJudgeGrant(c.immortal)).toBe('Criatura da Noite');
+  expect(selectFirstMummyJudge(c.immortal, 'Arem-Abfu', 1).decree).toBe('Kheru');
+  expect(selectFirstMummyJudge(c.immortal, 'Usekh-Nemtet', 7).decree).toBe('Ashem');
+  c.immortal.pillars.Sheut = 3;
+  c.vigil.experience = [{ type: 'purchase', group: 'affinity', name: 'Afinidade', target: 1, practical: false, detail: 'Lenda Eterna' }];
+  expect(vigilAdvancement(parseOtherCharacter(c)).regular).toBe(5);
 });

@@ -6,7 +6,7 @@ import { isVigil, type VigilEdition } from '../lib/vigil';
 import { vigilReference } from './vigilReferences';
 import { forsakenReference } from './forsakenReferences';
 import darkness2Traits from './darkness2Traits.json' with { type: 'json' };
-import darkness2Merits from './darkness2Merits.json' with { type: 'json' };
+import { revisedMeritCatalog as darkness2Merits } from './darkness2MeritRules';
 import darkness1Excerpts from './darkness1BookExcerpts.json' with { type: 'json' };
 import darkness1ScannedExcerpts from './darkness1ScannedExcerpts.json' with { type: 'json' };
 import { darkness1Label } from './darkness1Labels';

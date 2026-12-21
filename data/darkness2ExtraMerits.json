@@ -1,0 +1,941 @@
+{
+  "Boa Gestão do Tempo": {
+    "dots": [
+      1
+    ],
+    "first": 3505,
+    "last": 3506,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Erudição •• ou Ciências ••"
+  },
+  "Bom Senso": {
+    "dots": [
+      3
+    ],
+    "first": 3511,
+    "last": 3511,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Conhecimento Enciclopédico": {
+    "dots": [
+      2
+    ],
+    "first": 3526,
+    "last": 3526,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Consumido por Vícios": {
+    "dots": [
+      2
+    ],
+    "first": 3541,
+    "last": 3541,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Consciência Holística": {
+    "dots": [
+      1
+    ],
+    "first": 3546,
+    "last": 3546,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Especialista Multidisciplinar": {
+    "dots": [
+      1
+    ],
+    "first": 3558,
+    "last": 3560,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Habilidade ••• ou superior com uma Especialização"
+  },
+  "Formação Profissional": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 3569,
+    "last": 3569,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Idioma": {
+    "dots": [
+      1
+    ],
+    "first": 3612,
+    "last": 3612,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Indomável": {
+    "dots": [
+      2
+    ],
+    "first": 3617,
+    "last": 3622,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Perseverança ••• Seu personagem possui uma vontade de ferro. Os poderes sobrenaturais têm pouca influência sobre seu comportamento. Ele pode suportar o controle da mente de um vampiro, os encantos de uma bruxa, ou os dons de mdo de um"
+  },
+  "Mente Meditativa": {
+    "dots": [
+      1,
+      2,
+      4
+    ],
+    "first": 3639,
+    "last": 3639,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Observador Treinado": {
+    "dots": [
+      1,
+      3
+    ],
+    "first": 3655,
+    "last": 3656,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Raciocínio ••• ou Autocontrole •••"
+  },
+  "Olho para o Estranho": {
+    "dots": [
+      2
+    ],
+    "first": 3664,
+    "last": 3665,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Perseverança ••, Ocultismo •"
+  },
+  "Paciente": {
+    "dots": [
+      1
+    ],
+    "first": 3679,
+    "last": 3679,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Perito": {
+    "dots": [
+      1
+    ],
+    "first": 3684,
+    "last": 3686,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Perseverança •• e uma Especialização de Habilidade."
+  },
+  "Poliglota": {
+    "dots": [
+      1
+    ],
+    "first": 3691,
+    "last": 3691,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Prodígio Investigativo": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 3702,
+    "last": 3703,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Raciocínio •••, Investigação •••"
+  },
+  "Senso do Perigo": {
+    "dots": [
+      2
+    ],
+    "first": 3725,
+    "last": 3725,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Tolerante à Biologia": {
+    "dots": [
+      2
+    ],
+    "first": 3731,
+    "last": 3732,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Perseverança •••"
+  },
+  "Virtuoso": {
+    "dots": [
+      2
+    ],
+    "first": 3743,
+    "last": 3743,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Ambidestro": {
+    "dots": [
+      3
+    ],
+    "first": 3753,
+    "last": 3753,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Aproveitar a Vantagem": {
+    "dots": [
+      2
+    ],
+    "first": 3757,
+    "last": 3758,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Raciocínio •••, Autocontrole •••"
+  },
+  "Ás do Volante": {
+    "dots": [
+      2,
+      3
+    ],
+    "first": 3768,
+    "last": 3769,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Condução •••"
+  },
+  "Demolidor": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "first": 3778,
+    "last": 3779,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Força ••• ou Inteligência •••"
+  },
+  "Flexibilidade nas Juntas": {
+    "dots": [
+      2
+    ],
+    "first": 3784,
+    "last": 3785,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Destreza •••"
+  },
+  "Galgo": {
+    "dots": [
+      1
+    ],
+    "first": 3792,
+    "last": 3794,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Esportes •••, Raciocínio •••, Vigor •••"
+  },
+  "Gênio Automotivo": {
+    "dots": [
+      1
+    ],
+    "first": 3799,
+    "last": 3800,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Ofícios •••, Condução •, Ciências •"
+  },
+  "Implacável": {
+    "dots": [
+      2
+    ],
+    "first": 3876,
+    "last": 3877,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Esportes ••, Vigor •••"
+  },
+  "Inquebrável": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "first": 3883,
+    "last": 3884,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Vigor •••"
+  },
+  "Mãos Leves": {
+    "dots": [
+      2
+    ],
+    "first": 3895,
+    "last": 3896,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Furto •••"
+  },
+  "Parkour": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 3903,
+    "last": 3908,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Destreza •••, Esportes •• Seu personagem é um corredor livre treinado e proficiente. A Corrida Livre é a arte de se mover fluidamente através de ambientes urbanos com saltos complexos, limites, truques e abóbadas. Este é o tipo de esporte popularizado em filmes"
+  },
+  "Proeza Automotiva": {
+    "dots": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "first": 3959,
+    "last": 3961,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Destreza •••, Condução •••, Raciocínio •••"
+  },
+  "Resistência Férrea": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "first": 3983,
+    "last": 3984,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Vigor ••• ou Perseverança •••"
+  },
+  "Saque Rápido": {
+    "dots": [
+      1
+    ],
+    "first": 3996,
+    "last": 3998,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Raciocínio •••, uma Especialização na arma ou estilo de luta escolhido"
+  },
+  "Amigo Verdadeiro": {
+    "dots": [
+      3
+    ],
+    "first": 4052,
+    "last": 4052,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Anonimato": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4067,
+    "last": 4068,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Não pode ter a Vantagem Fama"
+  },
+  "Aparência Surpreendente": {
+    "dots": [
+      1,
+      2
+    ],
+    "first": 4080,
+    "last": 4080,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Bom Gosto": {
+    "dots": [
+      1
+    ],
+    "first": 4094,
+    "last": 4096,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Ofícios •• e Especialização em Ofícios ou Expressão."
+  },
+  "Contatos": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4116,
+    "last": 4116,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Eloquência": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4147,
+    "last": 4151,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Manipulação •••, Astúcia •• Seu personagem fala pelos cotovelos ao redor dos ouvintes. Ele fala sem parar por minuto e muitas vezes deixa seus alvos enrolados, mas concordando com a cabeça."
+  },
+  "Equipe": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4181,
+    "last": 4181,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Fama": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "first": 4195,
+    "last": 4195,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Filiação": {
+    "dots": [
+      2
+    ],
+    "first": 4214,
+    "last": 4217,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Ser membro de um grupo. Todos os membros devem possuir esta Vantagem, e a Habilidade escolhida em •• ou mais."
+  },
+  "Fonte de Inspiração": {
+    "dots": [
+      3
+    ],
+    "first": 4230,
+    "last": 4231,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Presença •••"
+  },
+  "Habitué": {
+    "dots": [
+      2
+    ],
+    "first": 4241,
+    "last": 4242,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Socialização ••"
+  },
+  "Identidade Alternativa": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "first": 4249,
+    "last": 4249,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Iniciado em Culto": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4272,
+    "last": 4272,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Intocável": {
+    "dots": [
+      1
+    ],
+    "first": 4355,
+    "last": 4356,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Manipulação •••, Astúcia ••"
+  },
+  "Livro Fechado": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4362,
+    "last": 4363,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Manipulação •••, Perseverança •••"
+  },
+  "Marqueteiro": {
+    "dots": [
+      1
+    ],
+    "first": 4376,
+    "last": 4377,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Manipulação •••, Astúcia ••"
+  },
+  "Local Seguro": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4388,
+    "last": 4388,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Negociante": {
+    "dots": [
+      2
+    ],
+    "first": 4444,
+    "last": 4445,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Contatos ••, Raciocínio •••"
+  },
+  "Servidor": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4476,
+    "last": 4476,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Simpático": {
+    "dots": [
+      2
+    ],
+    "first": 4502,
+    "last": 4502,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Status": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 4509,
+    "last": 4509,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Suborno": {
+    "dots": [
+      1
+    ],
+    "first": 4626,
+    "last": 4627,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Persuasão ••"
+  },
+  "Táticas Militares": {
+    "dots": [
+      2
+    ],
+    "first": 4633,
+    "last": 4634,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Presença •••"
+  },
+  "Um Conhece o Outro": {
+    "dots": [
+      1
+    ],
+    "first": 4643,
+    "last": 4643,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Confira a descrição da Vantagem no livro-base."
+  },
+  "Virar o Jogo": {
+    "dots": [
+      1
+    ],
+    "first": 4653,
+    "last": 4658,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Autocontrole •••, Manipulação •••, Raciocínio ••• Efeitos: Seu personagem pode transformar qualquer tentativa de se aproveitar dele em uma oportunidade. Toda vez que um personagem inicia uma ação de Manobra Social"
+  },
+  "Vontade de Ferro": {
+    "dots": [
+      2
+    ],
+    "first": 4662,
+    "last": 4663,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisito: Perseverança ••••"
+  },
+  "Aprisionamento": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "first": 5112,
+    "last": 5114,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Vigor •••, Força ••, Esportes •• e Briga ••."
+  },
+  "Armas Improvisadas": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "first": 5135,
+    "last": 5136,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Raciocínio ••• e Armamento •."
+  },
+  "Armas Leves": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 5192,
+    "last": 5194,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Raciocínio ••• ou Luta Rápida, Destreza •••, Armamento •• e Esportes ••."
+  },
+  "Armas Pesadas": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 5233,
+    "last": 5235,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Vigor •••, Força ••• Armamento •• e Esportes ••."
+  },
+  "Artes Marciais": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 5281,
+    "last": 5283,
+    "style": true,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Perseverança •••, Destreza •••, Briga •• e Esportes ••."
+  },
+  "Atirador": {
+    "dots": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "first": 5319,
+    "last": 5321,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Autocontrole •••, Perseverança •••, Armas de Fogo ••."
+  },
+  "Briga de Rua": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 5356,
+    "last": 5358,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Vigor •••, Autocontrole •••, Briga •• e Manha ••."
+  },
+  "Combate Defensivo": {
+    "dots": [
+      1
+    ],
+    "first": 5457,
+    "last": 5459,
+    "style": false,
+    "choice": true,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Armamento • ou Briga •, escolha um quando comprar esta vantagem."
+  },
+  "Defesa Armada": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 5467,
+    "last": 5472,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Destreza •••, Armamento ••, Combate Defensivo: Armamento. Você é capaz de usar sua arma branca para se defender efetivamente contra atentados à sua pessoa. Frequentemente aprendida por policiais que fazem uso de escudos e cassete-"
+  },
+  "Defesa Desarmada": {
+    "dots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": 5513,
+    "last": 5515,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Destreza •••, Briga •• e Combate Defensivo: Briga."
+  },
+  "Golpe Baixo": {
+    "dots": [
+      2
+    ],
+    "first": 5568,
+    "last": 5570,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Briga de Rua •••, Astúcia ••."
+  },
+  "Luta Rápida": {
+    "dots": [
+      2
+    ],
+    "first": 5585,
+    "last": 5587,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Destreza •••, especialização em Armamento ou Briga."
+  },
+  "Mata Leão": {
+    "dots": [
+      2
+    ],
+    "first": 5599,
+    "last": 5600,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Briga ••."
+  },
+  "Navalha": {
+    "dots": [
+      1,
+      2
+    ],
+    "first": 5609,
+    "last": 5610,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Armamento • e Briga de Rua ••."
+  },
+  "Pele de Aço": {
+    "dots": [
+      2,
+      4
+    ],
+    "first": 5619,
+    "last": 5621,
+    "style": false,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Vigor •••, Artes Marciais •• ou Briga de Rua ••."
+  },
+  "Pistoleiro": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "first": 5632,
+    "last": 5634,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Autocontrole •••, Destreza •••, Esportes •• e Armas de Fogo ••."
+  },
+  "Táticas Policiais": {
+    "dots": [
+      1,
+      2,
+      3
+    ],
+    "first": 5664,
+    "last": 5665,
+    "style": true,
+    "choice": false,
+    "mortalOnly": false,
+    "text": "Pré-requisitos: Armamento • e Briga ••."
+  }
+}

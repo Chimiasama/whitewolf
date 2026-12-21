@@ -1,3 +1,4 @@
+import { vigilCatalogOrganization, vigilTactics } from './vigilCatalog';
 import { professions, slasherTraits, undertakingOf, type VigilEdition } from '../lib/vigil';
 
 const slasherRules: Record<string, [string, string]> = {
@@ -16,7 +17,7 @@ const slasherRules: Record<string, [string, string]> = {
 export function vigilReference(edition: VigilEdition, title: string) {
   const slasher = edition === 'slasher';
   const second = edition === 'vigil2';
-  const source = slasher ? 'Slasher · capítulo 2, pp. 88–116' : second ? 'Hunter: The Vigil 2ª edição · capítulo 3' : 'Hunter: The Vigil 1ª edição · capítulo 2, pp. 54–64';
+  let source = slasher ? 'Slasher · capítulo 2, pp. 88–116' : second ? 'Hunter: The Vigil 2ª edição · capítulo 3' : 'Hunter: The Vigil 1ª edição · capítulo 2, pp. 54–64';
   let text = '';
   if (title === 'Criação de personagem') text = slasher
     ? 'O suplemento usa a base humana da primeira edição. Distribua Atributos em 5/4/3 e Habilidades em 11/7/4. A Senda concede um Atributo característico inicial de 4 para Retalhador ou 5 para Flagelo. O quinto ponto do Retalhador custa dois da categoria. Escolha duas Habilidades da Senda com pelo menos dois pontos e dedique pelo menos uma das três Especialidades a uma delas. Distribua sete pontos de Vantagens. A Moralidade inicial vai de zero a quatro, sem conversão em experiência. O mesmo modelo pode representar um personagem de jogador, antagonista ou coadjuvante.'
@@ -30,5 +31,22 @@ export function vigilReference(edition: VigilEdition, title: string) {
       [trait, slasherRules[entry.prior && index < 2 ? entry.prior : title][index % 2]].join('\n\n')).join('\n\n')}`;
   }
   if (edition === 'vigil1' && Object.hasOwn(professions, title)) text = `Habilidades associadas à Profissão: ${professions[title].join(' e ')}. Escolha uma Especialidade adicional em uma delas.`;
+  const organization = slasher ? undefined : vigilCatalogOrganization(edition, title);
+  if (organization) {
+    source = second ? 'Hunter: The Vigil 2ª edição · Dons, pp. 102–124' : 'Hunter: The Vigil 1ª edição · Dons das conspirações';
+    text = `Dom da conspiração ${organization}.`;
+    const details: Record<string, string> = {
+      'Óculos Etéricos': 'Durante uma cena, permitem ver entidades no Crepúsculo. Não concedem a capacidade de tocá-las ou falar com elas. Concedem +3 em testes de Investigação para localizar uma Âncora.',
+      'Dádiva de Lázaro': 'Ritual prolongado, com oito sucessos e perda de um círculo permanente de Força de Vontade. Traz o recém-falecido de volta com Vitalidade plena e sem pontos de Força de Vontade.',
+      'Bênção do Pastor': 'Ritual de seis sucessos. Durante a cena, as pessoas enxergam o caçador, mas deixam de registrar sua presença. Câmeras continuam a gravá-lo normalmente.',
+      'Água de Amon': 'Elixir que torna o caçador invisível a olho nu. Custa um ponto de Força de Vontade.',
+    };
+    if (second && Object.hasOwn(details, title)) text += '\n\n' + details[title];
+  }
+  if (vigilTactics[edition].some(name => name === title)) {
+    source = second ? 'Hunter: The Vigil 2ª edição · Táticas, pp. 154–161' : 'Hunter: The Vigil 1ª edição · Táticas, pp. 211–228';
+    text = 'Tática da célula.';
+    if (second && title === 'Identificação') text += '\n\nO agente principal precisa de Ocultismo 2. Os demais caçadores seguem o alvo, coletam provas ou pesquisam. Cada teste leva uma hora.';
+  }
   return text ? { title, text, source, language: 'pt-BR' as const } : undefined;
 }

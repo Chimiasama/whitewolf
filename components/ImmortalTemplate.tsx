@@ -1,9 +1,12 @@
+import { firstMummyJudge, firstMummyJudges } from '../data/mummyJudges';
+import { firstMummySoulPowers, mummySoulAffinities, mummyUtterances } from '../data/mummyPowers';
+import { demonCatalogEntry } from '../data/demonCatalog';
 import React from 'react';
 import { ClassicRating, classicButton } from './ClassicSheetUI';
 import { attributeGroups, meritRequirement, mummyExperienceBase, mummyExperienceSpent, requiemMerits, skillGroups, type OtherCharacter } from '../lib/otherClassic';
 import {
-  demonAgendas, demonExamples, demonFormGroups, demonFormSlots, demonIncarnations, demonPowerKinds, mummyDecree, mummyDecrees,
-  mummyGuild, mummyGuildAffinity1, mummyGuilds, mummyJudges, mummyUtteranceCount, mummyExperienceBudget, mummyExperienceGroups, mummyExperiencePrice, pillarCost, pillars, type ImmortalTraits, type MummyExperienceGroup,
+  firstMummyJudgeGrant, selectFirstMummyJudge, demonAgendas, demonExamples, demonFormGroups, demonFormSlots, demonIncarnations, demonPowerKinds, mummyDecree, mummyDecrees,
+  mummyGuild, mummyGuildAffinity1, mummySecondaryProfiles, mummyGuilds, mummyJudges, mummyUtteranceCount, mummyExperienceBudget, mummyExperienceGroups, mummyExperiencePrice, pillarCost, pillars, type ImmortalTraits, type MummyExperienceGroup,
 } from '../lib/immortalTemplates';
 
 export function ImmortalTemplate({ character, update, field, label, help, meritLeft }: {
@@ -34,12 +37,19 @@ export function ImmortalTemplate({ character, update, field, label, help, meritL
         {!!character.merits['Múltiplas Agendas'] && select('Segunda Agenda', t.secondAgenda, demonAgendas.filter(name => name !== t.agenda), secondAgenda => change({ secondAgenda }))}
         <label>Primum<select aria-label="Primum" className={field} value={t.primum} onChange={event => {
           const primum = Number(event.target.value);
-          change({ primum, covers: t.covers.slice(0,primum) });
+          change({ primum, covers: t.covers.slice(0,primum),
+            coverMerits: Object.fromEntries(Object.entries(t.coverMerits).filter(([, cover]) => cover <= primum)),
+            activeCover: t.activeCover <= primum ? t.activeCover : 0 });
+
         }}>{[1,2,3,4].filter(level => level <= t.primum || (level - t.primum) * 3 <= meritLeft)
           .map(level => <option key={level} value={level}>{level} · {(level - 1) * 3} pontos de Vantagem</option>)}</select></label>
         {t.covers.map((value, index) => <div key={index} className="flex items-end gap-2">
           {input(`Cobertura ${index + 1}`, value, name => change({ covers: t.covers.map((item, at) => at === index ? name : item) }))}
-          {index > 0 && <button type="button" className={classicButton} onClick={() => change({ covers: t.covers.filter((_, at) => at !== index) })}>Remover</button>}
+          {index > 0 && <button type="button" className={classicButton} onClick={() => change({ covers: t.covers.filter((_, at) => at !== index),
+            coverMerits: Object.fromEntries(Object.entries(t.coverMerits).filter(([, cover]) => cover !== index + 1)
+              .map(([name, cover]) => [name, cover > index + 1 ? cover - 1 : cover])),
+            activeCover: t.activeCover === index + 1 ? 0 : t.activeCover > index + 1 ? t.activeCover - 1 : t.activeCover,
+          })}>Remover</button>}
         </div>)}
         <button type="button" className={classicButton} disabled={meritLeft < 1 || t.covers.length >= t.primum}
           onClick={() => change({ covers: [...t.covers, ''] })}>Comprar Cobertura adicional · 1 ponto</button>
@@ -52,8 +62,10 @@ export function ImmortalTemplate({ character, update, field, label, help, meritL
         {t.powers.map((power, index) => {
           const set = (patch: Partial<typeof power>) => change({ powers: t.powers.map((item, at) => at === index ? { ...item, ...patch } : item) });
           return <div key={index} className="grid gap-2 sm:grid-cols-2">
-            {select(`Categoria do poder ${index+1}`, power.kind, demonPowerKinds, kind => set({ kind, prerequisite: '' }))}
+            {select(`Categoria do poder ${index+1}`, power.kind, demonPowerKinds, kind => set({ kind, name: '', prerequisite: '' }))}
             <div>{input(`Poder ${index+1}`, power.name, name => set({ name }), demonExamples[power.kind])}{help(power.name)}</div>
+            {power.kind === 'Exploração' && !!demonCatalogEntry(power.name)?.prerequisites?.length &&
+              <p>Embutidos sugeridos · {demonCatalogEntry(power.name)!.prerequisites!.join(', ')}. O Narrador pode aprovar outro.</p>}
             {power.kind === 'Exploração' && select(`Embutido pré-requisito ${index+1}`, power.prerequisite, embeds, prerequisite => set({ prerequisite }))}
           </div>;
         })}
@@ -71,8 +83,34 @@ export function ImmortalTemplate({ character, update, field, label, help, meritL
       </fieldset>
     </div>;
   }
+  const profile = mummySecondaryProfiles[t.secondaryProfile];
+  const profileSelect = edition === 'mummy2' && <label>Modelo de personagem<select className={field} value={t.secondaryProfile} onChange={event => {
+    const secondaryProfile = event.target.value;
+    const merits = { ...character.merits };
+    if (secondaryProfile) {
+      delete merits.Culto;
+      delete merits.Tumba;
+    } else {
+      merits.Culto = 1;
+      merits.Tumba = 1;
+    }
+    update({ merits, immortal: { ...t, secondaryProfile, sekhem: secondaryProfile ? 1 : 10, favored: '',
+      experience: { attributes: {}, skills: {}, merits: {}, pillars: {} } } });
+  }}><option value="">Ressurgido</option>{Object.keys(mummySecondaryProfiles).map(name => <option key={name}>{name}</option>)}</select></label>;
+  if (profile) return <section className="classic-group space-y-2">
+    {profileSelect}
+    {profile.favored && <p>{profile.favored} +1 · Potência dos Eternos 1 · Sekhem inicial 1</p>}
+    {profile.favored && input('Maldição ou rito de imortalidade', t.curse, curse => change({ curse }))}
+    {input('Arisen patrono', t.patron, patron => change({ patron }))}
+    {t.secondaryProfile === 'Sadikh' && <label>Sekhem do patrono<select className={field} value={t.patronSekhem}
+      onChange={event => change({ patronSekhem: Number(event.target.value) })}>
+      {Array.from({ length: 11 }, (_, index) => <option key={index}>{index}</option>)}</select></label>}
+    <ul>{profile.aspects.map(name => <li key={name}>{name}</li>)}</ul>
+  </section>;
   const first = edition === 'mummy1', decree = mummyDecree(t.decree), guild = mummyGuild(t.guild);
   const spent = Object.values(t.pillars).reduce((sum, dots) => sum + pillarCost(edition,dots),0);
+  const judgeGrant = first ? firstMummyJudgeGrant(t) : '';
+  const judge = first ? firstMummyJudge(t.judge) : undefined;
   const budget = 9 + (first ? t.pillarExtra : 0);
   const affinities = first ? [1,2] : [0,1,2];
   const meritCatalog = requiemMerits(edition);
@@ -85,8 +123,16 @@ export function ImmortalTemplate({ character, update, field, label, help, meritL
   return <div className="space-y-3">
     <fieldset className="classic-group space-y-2">
       <legend>Modelo Ressurgido {help('Criação de personagem')}</legend>
-      {select('Decreto', t.decree, Object.keys(mummyDecrees), decree => change({ decree, favored: '' }))}{help(t.decree)}
-      {input('Juiz', t.judge, judge => change({ judge }), first ? undefined : mummyJudges)}
+      {profileSelect}
+      {first ? <label>Juiz<select aria-label="Juiz" className={field} value={t.judge}
+        onChange={event => change(selectFirstMummyJudge(t, event.target.value, 1 + Math.floor(Math.random() * 10)))}>
+        <option value="">A cargo do Narrador</option>
+        {t.judge && !judge && <option value={t.judge}>{t.judge}</option>}
+        {Object.keys(firstMummyJudges).map(name => <option key={name}>{name}</option>)}
+      </select>{help(t.judge)}</label> : <>{input('Juiz', t.judge, value => change({ judge: value }), mummyJudges)}{help(t.judge)}</>}
+      {select('Decreto', t.decree, Object.keys(mummyDecrees).filter(name =>
+        !first || (!judge?.pillar && t.judge !== 'Arem-Abfu') || name === t.decree),
+      decree => change({ decree, favored: '' }))}{help(t.decree)}
       {select('Guilda', t.guild, Object.keys(mummyGuilds), guild => change({ guild, affinities: ['', ...t.affinities.slice(1)] }))}{help(t.guild)}
       {guild && <p>Receptáculo: {guild.vessel}</p>}
       {select('Atributo favorecido', t.favored, decree?.attributes ?? [], favored => change({ favored }))}
@@ -118,12 +164,16 @@ export function ImmortalTemplate({ character, update, field, label, help, meritL
         <p>Afinidade gratuita de Decreto: {decree?.affinity || 'escolha um Decreto'}.</p>}
       {affinities.map(index => {
         const set = (value: string) => change({ affinities: t.affinities.map((item, at) => at === index ? value : item) });
-        return <div key={index}>{index === 0 ? select('Afinidade de Guilda', t.affinities[index], guild?.affinities ?? [], set)
-          : input(index === 1 ? first ? 'Afinidade da Alma do Juiz e Decreto' : 'Afinidade da Alma do Pilar' : 'Outra Afinidade', t.affinities[index], set)}
+        return <div key={index}>{first && index === 1 && judgeGrant ? <p>Afinidade do Juiz · {judgeGrant} {help(judgeGrant)}</p> : index === 0 ? select('Afinidade de Guilda', t.affinities[index], guild?.affinities ?? [], set)
+          : input(index === 1 ? first ? 'Afinidade da Alma do Juiz e Decreto' : 'Afinidade da Alma do Pilar' : 'Outra Afinidade', t.affinities[index], set, first ? index === 1 ? judge?.affinities ?? Object.keys(firstMummySoulPowers)
+            : Object.keys(firstMummySoulPowers).filter(name => name !== judgeGrant && name !== t.affinities[1]) : index === 1
+            ? mummySoulAffinities[decree?.pillar ?? '']?.slice()
+            : Object.entries(mummySoulAffinities).filter(([pillar]) => pillar === 'Todos' || (t.pillars[pillar] ?? 0) > 0)
+              .flatMap(([, names]) => names))}
           {help(t.affinities[index])}</div>;
       })}
       {t.utterances.slice(0,mummyUtteranceCount(edition,t)).map((value,index) => <div key={index}>
-        {input(`Elocução ${index+1}`,value,name => change({ utterances: t.utterances.map((item,at) => at === index ? name : item) }))}{help(value)}
+        {input(`Elocução ${index+1}`,value,name => change({ utterances: t.utterances.map((item,at) => at === index ? name : item) }), mummyUtterances[first ? 'mummy1' : 'mummy2'].filter(entry => first || entry.name !== 'Sonhos dos Deuses Mortos').map(entry => entry.name))}{help(value)}
       </div>)}
       {!first && <p>Elocução inata: Sonhos dos Deuses Mortos.</p>}
     </fieldset>

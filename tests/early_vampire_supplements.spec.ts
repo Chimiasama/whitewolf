@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { earlySabbatReference, medievalVampireReference } from '../data/earlyVampireReferences';
 import { generateClassicNpc } from '../lib/classicNpc';
 import {
-  backgroundBudgetFor, bonusGroups, clanDisciplines, creationGeneration, disciplineBudgetFor, newV20Character, parseV20Character,
+  backgroundBudgetFor, bonusGroups, clanDisciplines, creationGeneration, disciplineBudgetFor, evaluateXp, newV20Character, parseV20Character,
   ratingTotal, selectMoralPath, vampireBonusPrice, vampireRules, vampireVirtueBudget, virtueNames,
 } from '../lib/v20';
 
@@ -133,4 +133,18 @@ test('as três Disciplinas consultam regras de sua própria edição', () => {
   expect(earlySabbatReference('Demência', true)?.text).toContain('Percepção + Medicina');
   expect(medievalVampireReference('Tenebrosidade')?.text).toContain('Força e Destreza iguais ao nível de Tenebrosidade');
   expect(earlySabbatReference('Tenebrosidade', true)?.text).toContain('Força 4, Destreza 3 e Briga 2');
+});
+
+test('Guia da Camarilla compra poder combinado pelo custo publicado e respeita a geração', () => {
+  const character = newV20Character('v3');
+  character.clan = 'Ventrue';
+  character.disciplines = { Fortitude: 8, Ofuscação: 4 };
+  character.play.generation = 5;
+  character.xp = [
+    { type: 'award', points: 40, note: 'Crônica' },
+    { type: 'combination', name: 'Estoicismo Rudimentar' },
+  ];
+  expect(evaluateXp(character)).toMatchObject({ balance: 0, combinations: ['Estoicismo Rudimentar'] });
+  character.play.generation = 6;
+  expect(() => evaluateXp(character)).toThrow(/graduações/);
 });

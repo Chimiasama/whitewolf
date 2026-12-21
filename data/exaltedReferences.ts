@@ -1,7 +1,13 @@
+import { solarSorcerySpells } from './exaltedSorcery';
 import { solarCharms } from './exaltedCharms';
 import { exaltedBackgrounds, exaltedSkills, exaltedVirtues, isSolar2, type ExaltedCharacter } from '../lib/exalted';
 
 export const solarMerits: Record<string, { dots: number[]; text: string }> = {
+  Aliados: { dots: [1, 3, 5], text: 'Um aliado ativo com poder e influência proporcionais à graduação. Pode ser comprado para pessoas distintas.' },
+  Contatos: { dots: [1, 3, 5], text: 'Uma rede de informantes de um meio específico, da comunidade local a organizações de grande alcance.' },
+  Comando: { dots: [2, 3, 4, 5], text: 'Comando reconhecido sobre uma força militar organizada. A graduação mede o porte da força.' },
+  'Resistência Ilimitada': { dots: [2], text: 'Exige Vigor 3 ou Resistência 3. Reduz em dois a dificuldade para resistir à fadiga ou permanecer acordado.' },
+  'Concepção Seletiva': { dots: [1], text: 'Permite controlar a própria fertilidade conscientemente.' },
   Ambidestria: { dots: [1, 2], text: 'Remove a penalidade de −1 por usar a mão não dominante. No nível dois, os pés também são preênseis.' },
   Artefato: { dots: [2, 3, 4, 5], text: 'Um objeto de poder da Criação. Armas e armaduras de materiais mágicos normalmente começam em três pontos. Um artefato pode dar acesso a Evocações.' },
   Apoio: { dots: [2, 3, 4], text: 'Posição formal numa organização. O nível mede sua autoridade e acesso aos meios dela.' },
@@ -17,6 +23,19 @@ export const solarMerits: Record<string, { dots: number[]; text: string }> = {
   Idioma: { dots: [1], text: 'Cada aquisição representa um idioma adicional.' },
   Santuário: { dots: [3, 5], text: 'Estrutura erguida num foco de Essência para canalizar seu poder.' },
   Mentor: { dots: [1, 2, 3], text: 'Um mestre que compartilha conhecimento e orientação.' },
+  'Sentido de Perigo': { dots: [3], text: 'Percepção instintiva de ameaças iminentes.' },
+  Domínio: { dots: [2, 4], text: 'Lugar natural em que a Essência se concentra. O grau indica a força do local.' },
+  'Reflexos Rápidos': { dots: [3], text: 'O personagem reage rapidamente diante de uma ameaça.' },
+  'Pés Ligeiros': { dots: [4], text: 'O personagem se desloca com velocidade incomum.' },
+  'Estômago de Ferro': { dots: [1], text: 'Tolerância a alimentos e água impróprios.' },
+  'Força Muscular': { dots: [1, 2, 3], text: 'Força excepcional para proezas de levantar, empurrar e quebrar.' },
+  'Imunidade Natural': { dots: [2], text: 'Resistência natural a doenças.' },
+  'Tolerância à Dor': { dots: [4], text: 'Resistência às penalidades causadas por ferimentos.' },
+  'Saque Rápido': { dots: [1, 4], text: 'Treinamento para sacar uma arma rapidamente. Confira os efeitos da graduação escolhida.' },
+  Servidores: { dots: [2, 4], text: 'Um ajudante individual, com competência conforme a graduação.' },
+  'Fôlego Forte': { dots: [1], text: 'Prenda a respiração por minutos iguais a Vigor + Esportes.' },
+  'Temperado pelos Elementos': { dots: [2], text: 'Adaptação a condições ambientais severas.' },
+  'Resistência a Toxinas': { dots: [3], text: 'Resistência aos efeitos de toxinas e venenos.' },
   'Artista Marcial': { dots: [4], text: 'Permite adquirir pontos em Artes Marciais e aprender os Encantos dos estilos para os quais o personagem se qualificar.' },
   Recursos: { dots: [1, 2, 3, 4, 5], text: 'Riqueza, renda e acesso a bens. O nível estabelece o que o personagem pode adquirir regularmente.' },
 };
@@ -66,14 +85,27 @@ const backgrounds = ['Amigos que prestam ajuda.', 'Dispositivo maravilhoso, gera
 export function exaltedReference(c: ExaltedCharacter, name: string) {
   const second = isSolar2(c);
   const source = second ? 'Exalted 2ª edição · capítulos 2 e 3' : 'Exalted 3ª edição · capítulos 3 e 4';
+  if (!second && name === 'Cura Exaltada') return {
+    title: name, text: 'Todo Exaltado possui este Mérito gratuitamente. As feridas não infeccionam e o corpo se recupera sem as complicações usuais, respeitando os limites de lesões que destroem ou separam partes do corpo.',
+    source: 'Exalted 3ª edição · pp. 165–166', language: 'pt-BR' as const,
+  };
   if (name === 'Experiência') return {
     title: name, language: 'pt-BR' as const, source: second ? 'Exalted 2ª edição · capítulo 6' : 'Exalted 3ª edição · pp. 177–178',
     text: second
       ? 'Atributo: nível atual × 4. Habilidade de Casta ou Favorecida: nível atual × 2, menos 1. Outra Habilidade: nível atual × 2. Habilidade nova: 3. Essência: nível atual × 8. Virtude: nível atual × 3. Força de Vontade: nível atual × 2. Encanto Solar: 8 se associado a uma Habilidade de Casta ou Favorecida e 10 nos demais casos. Feitiço: 8 com Ocultismo de Casta ou Favorecido e 10 nos demais casos. O livro também estabelece períodos de treinamento.'
       : 'Cada personagem recebe cinco pontos de experiência por sessão. Atributo: nível atual × 4. Habilidade de Casta ou Favorecida: nível atual × 2, menos 1. Outra Habilidade: nível atual × 2. Habilidade nova ou Especialização: 3. Mérito do tipo Comprado: novo nível × 3. Força de Vontade: 8. Encanto Solar: 8 para Habilidade de Casta ou Favorecida e 10 nos demais casos. Encantos de Artes Marciais usam Briga para o desconto e feitiços usam Ocultismo. Evocação: 10. A experiência Solar pode comprar outras características, mas não Encantos Solares.',
   };
+  const spell = !second && solarSorcerySpells.find(item => item.name === name);
+  if (spell) return { title: name, text: `Círculo ${spell.circle}. Custo · ${spell.cost}`,
+    source: 'Exalted 3ª edição · capítulo 7, feitiçaria', language: 'pt-BR' as const };
   const charm = solarCharms[c.edition].find(item => item.name === name);
-  if (charm) return { title: name, text: charm.text, source: `${second ? 'Exalted 2ª edição · capítulo 5' : 'Exalted 3ª edição · capítulo 6'} · consulta em PT-BR`, language: 'pt-BR' as const };
+  if (charm) {
+    const prerequisites = typeof charm.prerequisite === 'string' ? [charm.prerequisite] : charm.prerequisite ?? [];
+    return { title: name, text: [charm.text, `Requisitos · ${charm.style ?? charm.skill} ${charm.minimum}, Essência ${charm.essence}.`,
+      prerequisites.length ? `Encantos anteriores · ${prerequisites.join(', ')}.` : '',
+      ...(charm.repurchases ?? []).map((upgrade, index) => `Recompra ${index + 1} · ${charm.skill} ${upgrade.minimum ?? charm.minimum}, Essência ${upgrade.essence}${upgrade.prerequisite ? ' e ' + upgrade.prerequisite : ''}.`),
+      charm.choice ? `Escolha ${charm.choice.count} entre: ${charm.choice.names.join(', ')}.` : ''].filter(Boolean).join('\n\n'), source: `${second ? 'Exalted 2ª edição · capítulo 5' : 'Exalted 3ª edição · capítulo 6'}${charm.sourceLine ? ` · transcrição em docs, linha ${charm.sourceLine}` : ''} · consulta em PT-BR`, language: 'pt-BR' as const };
+  }
   const text = castes[name]?.[second ? 0 : 1] ?? attributes[name] ?? (exaltedSkills(c.edition).includes(name) ? skills[name] : undefined)
     ?? (second ? virtues[exaltedVirtues.indexOf(name)] ?? backgrounds[exaltedBackgrounds.indexOf(name)] : solarMerits[name]?.text);
   return typeof text === 'string' && text ? { title: name, text, source: source + ' · consulta em PT-BR', language: 'pt-BR' as const } : undefined;

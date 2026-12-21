@@ -70,8 +70,9 @@ export function ForsakenTemplate({ character, update, help, label, field, meritL
           const slotName = ['Auspício', character.faction === 'Lobos Fantasmas' ? 'Lista comum' : 'Tribo', 'Escolha livre'][slot];
           const catalog = (firstEditionGifts[gift.group] ?? []).slice(0, classicGiftLimit(character));
           const knownGift = catalog.indexOf(gift.name);
-          const options = catalog.filter(name => !t.classicGifts.some((selected, index) => index !== slot &&
-            index < (t.ritualTraining ? 2 : 3) && selected.name === name));
+          const others = t.classicGifts.slice(0, t.ritualTraining ? 2 : 3).filter((_, index) => index !== slot);
+          const options = catalog.filter((name, level) => name === gift.name ||
+            !others.some(selected => selected.name === name) && catalog.slice(0, level).every(earlier => others.some(selected => selected.name === earlier)));
           return <div key={slot} className="grid gap-2 sm:grid-cols-3">
             {select(`Lista de Dom · ${slotName}`, gift.group, firstGiftGroups(character, slot), group => setGift({ group, name: '', level: 1 }))}
             <ClassicChoice label={`Dom · ${slotName}`} value={gift.name} disabled={!gift.group} custom help={help}

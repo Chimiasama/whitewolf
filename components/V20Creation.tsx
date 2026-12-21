@@ -1,3 +1,4 @@
+import { camarillaCombinations } from '../data/camarillaCombinations';
 import { revisedThinBloodFlaws, revisedThinBloodQualities, revisedThinBloodReference } from '../data/revisedThinBlood';
 import { earlySabbatClans, earlySabbatTraits } from '../data/earlySabbat';
 import { medievalArchetypes, medievalFirstRituals, medievalThaumaturgyPaths } from '../data/medievalVampire';
@@ -74,6 +75,10 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
       if (osirisEntry) return osirisEntry;
       const core = firstEdition ? v1Reference(name, locale) : v2Reference(name, locale);
       return core.source?.startsWith('Vampir') ? core : historicalReference('guide', name) ?? core;
+    }
+    if (edition === 'v3' && Object.hasOwn(camarillaCombinations, name)) {
+      const power = camarillaCombinations[name];
+      return { title: name, text: power.text, source: 'Guia da Camarilla · p. 118', language: 'pt-BR' as const };
     }
     const supplement = medieval ? medievalVampireReference(name) : edition === 'v3' ? (thinBlood || !['Décima Quarta Geração', 'Décima Quinta Geração'].includes(name) ? revisedThinBloodReference(name) : undefined) ?? camarillaReference(name)
       : ghoul ? historicalReference('ghoul', name) ?? historicalReference('guide', name)

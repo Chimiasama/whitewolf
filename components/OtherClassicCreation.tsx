@@ -1,9 +1,14 @@
+import { chosenCoil, evolvedKrewe, requiem2Coils } from '../lib/otherClassic';
+import { revisedMeritCatalog } from '../data/darkness2MeritRules';
+import { kreweRows } from '../lib/geistKrewe';
+import { GeistKrewe } from './GeistKrewe';
+import { VigilAdvancement } from './VigilAdvancement';
 import { ImmortalTemplate } from './ImmortalTemplate';
 import { immortalSummary, isImmortalTemplate, isMummy } from '../lib/immortalTemplates';
 import { RevisedTemplate } from './RevisedTemplate';
 import { isRevisedTemplate, revisedSummary } from '../lib/revisedTemplates';
 import { VigilTemplate } from './VigilTemplate';
-import { isVigil, slasherTraits } from '../lib/vigil';
+import { usesExperienceLedger, isVigil, slasherTraits } from '../lib/vigil';
 import { ForsakenTemplate } from './ForsakenTemplate';
 import { forsakenPowerNames, isForsakenEdition } from '../lib/forsaken';
 import { PdfFormatSelect } from './PdfFormatSelect';
@@ -19,7 +24,7 @@ import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './Classic
 import { useI18n } from '../lib/i18n';
 import { otherReference } from '../data/otherClassicReferences';
 import {
-  allocationCost, allowedPowers, allocationLabels, attributeBudget, attributeGroups, baseDots, changelingBackgrounds, changelingCosts,
+  evolvedRevisedTraits, learnedExperienceTraits, vigilPurchasedRating, vigilEndowments, vigilSpecialties, allocationCost, allowedPowers, allocationLabels, attributeBudget, attributeGroups, baseDots, changelingBackgrounds, changelingCosts,
   covenants, creationIssues, customMeritAllowed, derived, effectiveMerits, dotSum, favoredAttributes, forsakenForms, hasChangelingTrait, houses, isChangeling, isMortal, isRequiem, kiths, meritBudget, meritRequirement, newOtherCharacter, usesDarkness1,
   otherTitles, parseOtherCharacter, purchasedCost, rating, realms, requiemArchetypes, requiemClans, requiemMerits, seelie,
   seemings, selectFavoredAttribute, skillBudget, skillGroups, spentBonus, spentMerits, unseelie, vices, virtues,
@@ -146,7 +151,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
     </>;
   }
 
-  const backgroundPowers = allowedPowers(character);
+  const backgroundPowers = allowedPowers(character).filter(name => complete || !requiem2Coils.includes(name) || name === chosenCoil(character));
   const ownedPowers = [...new Set([...backgroundPowers, ...Object.keys(character.powers).filter(name => character.powers[name])])];
   const purchasedNames = {
     attributes: allAttributes, skills: allSkills, powers: backgroundPowers, realms, backgrounds: changelingBackgrounds,
@@ -207,7 +212,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             {choice('Legado Unseelie', character.demeanor, unseelie, demeanor => update({ demeanor }))}
           </> : <>
             {revisedMortal || forsaken2 ? <>{([
-              ['nature', edition === 'mummy2' ? 'Equilíbrio' : edition === 'geist2' ? 'Raiz' : forsaken2 ? 'Sangue' : 'Virtude'], ['demeanor', edition === 'mummy2' ? 'Fardo' : edition === 'geist2' ? 'Florescimento' : forsaken2 ? 'Osso' : 'Vício'],
+              ['nature', edition === 'mummy2' && !character.immortal.secondaryProfile ? 'Equilíbrio' : edition === 'geist2' ? 'Raiz' : forsaken2 ? 'Sangue' : 'Virtude'], ['demeanor', edition === 'mummy2' && !character.immortal.secondaryProfile ? 'Fardo' : edition === 'geist2' ? 'Florescimento' : forsaken2 ? 'Osso' : 'Vício'],
             ] as const).map(([key, name]) => <label key={key}>{name} {help(name)}
               <input aria-label={name} className={field} maxLength={4000} value={character[key]} onChange={event => update({[key]: event.target.value})} />
             </label>)}</> : <>
@@ -269,9 +274,11 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
           {choice('Facção', character.faction, [unselected, ...covenants], faction => {
             if (faction !== character.faction) {
               const next = { ...character, faction };
-              update({ faction, powers: Object.fromEntries(Object.entries<number>(character.powers).filter(([name]) => allowedPowers(next).includes(name))), ritual: '' });
+              update({ faction, coilMystery: '', powers: Object.fromEntries(Object.entries<number>(character.powers).filter(([name]) => allowedPowers(next).includes(name))), ritual: '' });
             }
           })}
+          {edition === 'requiem2' && character.faction === 'Ordo Dracul' && choice('Mistério do Ordo Dracul', chosenCoil(character), requiem2Coils, coilMystery =>
+            update({ coilMystery, powers: Object.fromEntries(Object.entries<number>(character.powers).filter(([name]) => !requiem2Coils.includes(name) || name === coilMystery)) }))}
           {choice('Atributo favorecido', character.favored, favoredAttributes(character), favored => update({ favored }))}
           {character.favored && favoredAttributes(character).includes(character.favored) &&
             <p>{label(character.favored)} · {1 + (character.attributes[character.favored] ?? 0)} + 1 do clã = {rating(character, 'attributes', character.favored)}</p>}
@@ -321,8 +328,15 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             const adjust = (value: number) => update({ merits: { ...character.merits, [name]: value } });
             return <div key={name}><ClassicRating name={label(name)} value={value} maximum={dots.at(-1) ?? 0} help={consult(name)}
               add={!requirement && allowed && next !== undefined && purchasedCost(character, next) - purchasedCost(character, value) <= meritLeft ? () => adjust(next) : undefined}
-              remove={index > ((edition === 'vigil2' && name === 'Treinamento Profissional') || (edition === 'mummy2' && ['Culto','Tumba'].includes(name)) ? 1 : 0) ? () => adjust(levels[index - 1]) : undefined} />
-              {requirement && <p className="text-xs text-gray-300">Exige {requirement}.</p>}</div>;
+              remove={index > ((edition === 'vigil2' && name === 'Treinamento Profissional') || (edition === 'mummy2' && !character.immortal.secondaryProfile && ['Culto','Tumba'].includes(name)) ? 1 : 0) ? () => adjust(levels[index - 1]) : undefined} />
+              {requirement && <p className="text-xs text-gray-300">Exige {requirement}.</p>}
+              {value > 0 && (revisedMortal || edition === 'requiem2') && revisedMeritCatalog[name]?.choice && <label className="block">{label(name)} · detalhe
+                {name === 'Combate Defensivo' ? <select className={field} value={character.meritDetails[name] ?? ''} onChange={event =>
+                  update({ meritDetails: { ...character.meritDetails, [name]: event.target.value } })}>
+                  <option value="">Escolha</option><option>Briga</option><option>Armamento</option></select> :
+                  <input className={field} maxLength={4000} value={character.meritDetails[name] ?? ''} onChange={event =>
+                    update({ meritDetails: { ...character.meritDetails, [name]: event.target.value } })} />}
+              </label>}</div>;
           })}
           {firstRequiem && <fieldset className="classic-group">
             <legend>{label('Idioma')} {help('Idioma')}</legend>
@@ -376,8 +390,8 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
           ['Atributo favorecido', requiem && character.favored ? `${label(character.favored)} (+1)` : ''],
           [changeling ? 'Corte' : forsaken ? 'Tribo' : 'Facção', character.faction, help(character.faction)],
           ['Aparência', character.seeming, help(character.seeming)], ['Casa', character.house, help(character.house)],
-          [changeling ? 'Legado Seelie' : edition === 'mummy2' ? 'Equilíbrio' : edition === 'geist2' ? 'Raiz' : forsaken2 ? 'Sangue' : firstRequiem || revisedMortal ? 'Virtude' : 'Máscara', character.nature, help(revisedMortal ? 'Virtude' : character.nature)],
-          [changeling ? 'Legado Unseelie' : edition === 'mummy2' ? 'Fardo' : edition === 'geist2' ? 'Florescimento' : forsaken2 ? 'Osso' : firstRequiem || revisedMortal ? 'Vício' : 'Réquiem', character.demeanor, help(revisedMortal ? 'Vício' : character.demeanor)],
+          [changeling ? 'Legado Seelie' : edition === 'mummy2' && !character.immortal.secondaryProfile ? 'Equilíbrio' : edition === 'geist2' ? 'Raiz' : forsaken2 ? 'Sangue' : firstRequiem || revisedMortal ? 'Virtude' : 'Máscara', character.nature, help(revisedMortal ? 'Virtude' : character.nature)],
+          [changeling ? 'Legado Unseelie' : edition === 'mummy2' && !character.immortal.secondaryProfile ? 'Fardo' : edition === 'geist2' ? 'Florescimento' : forsaken2 ? 'Osso' : firstRequiem || revisedMortal ? 'Vício' : 'Réquiem', character.demeanor, help(revisedMortal ? 'Vício' : character.demeanor)],
           [forsaken ? 'Pedra de Toque da Carne' : 'Pedra de Toque', character.touchstone],
           ...(forsaken2 ? [['Pedra de Toque da Sombra', character.forsaken.boneTouchstone], ['Gatilhos de Kuruth', character.forsaken.kuruth]] as const : []),
           ...character.extraTouchstones.slice(0, character.merits['Pedras de Toque adicionais'] ?? 0)
@@ -414,10 +428,10 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             </li>)}</ul>
           </section>)}
           {!changeling && <section className="classic-summary-card"><h3>{firstRequiem ? 'Vantagens' : 'Méritos'} e {label('Especialidades')}</h3>
-            <ul>{Object.entries(effectiveMerits(character)).filter(([, dots]) => dots).map(([name, dots]) => <li key={name}>{label(name)} · {dots} {help(name)}</li>)}
+            <ul>{Object.entries(effectiveMerits(character)).filter(([, dots]) => dots).map(([name, dots]) => <li key={name}>{label(name)} · {dots}{character.meritDetails[name] ? ` · ${character.meritDetails[name]}` : ''} {help(name)}</li>)}
               {character.meritLanguages.map((language, index) => <li key={index}>{language || 'Idioma a especificar'} · 1 {index === 0 && help('Idioma')}</li>)}
               {character.customMerits.map(item => <li key={item.name}>{item.name} · {item.dots}</li>)}
-              {character.specialties.filter(item => item.name).map((item, index) => <li key={index}>{label(item.skill)} · <em>{item.name}</em></li>)}</ul>
+              {(usesExperienceLedger(edition) ? vigilSpecialties(character) : character.specialties).filter(item => item.name).map((item, index) => <li key={index}>{label(item.skill)} · <em>{item.name}</em></li>)}</ul>
           </section>}
         </div>
         {!complete && specialtyTraits.length > 0 && <fieldset className="classic-group grid gap-2 sm:grid-cols-2">
@@ -440,8 +454,14 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         </section>}
         {isRevisedTemplate(edition) && <section className="classic-summary-card">
           <h3>{edition === 'awakening2' ? 'Modelo Desperto' : 'Modelo Devorador de Pecados'}</h3>
-          <SheetIdentity fields={revisedSummary(edition, character.revised).map(([name, value]) => [name, value, help(value)])} />
+          <SheetIdentity fields={revisedSummary(edition, evolvedRevisedTraits(character)).map(([name, value]) => [name, value, help(value)])} />
         </section>}
+        {edition === 'geist2' && (!character.vigil.experience.some(entry => entry.type === 'purchase' && (entry.group.startsWith('krewe') || entry.group === 'esotery')) ? <GeistKrewe krewe={character.revised.krewe}
+          update={krewe => update({ revised: { ...character.revised, krewe } })} /> : character.revised.krewe.name && <details className="classic-group">
+          <summary>Krewe · {character.revised.krewe.name}</summary>
+          <dl>{kreweRows(evolvedKrewe(character)).filter(([, value]) => value).map(([title, value], index) =>
+            <div key={index}><dt>{title}</dt><dd>{value}</dd></div>)}</dl>
+        </details>)}
         {isVigil(edition) && <section className="classic-summary-card">
           <h3>{edition === 'slasher' ? 'Senda e papel na crônica' : 'Vigília'}</h3>
           <SheetIdentity fields={edition === 'slasher' ? [
@@ -451,12 +471,34 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
           ] : [
             ['Patamar', character.vigil.tier], ['Organização', character.vigil.organization], ['Status', character.vigil.status || ''],
             ['Profissão', character.vigil.profession], ['Especialidade da Profissão', character.vigil.specialty ? `${label(character.vigil.specialtySkill)} · ${character.vigil.specialty}` : ''],
-            ['Habilidades profissionais', edition === 'vigil2' ? character.vigil.trainingSkills.slice(0, (character.merits['Treinamento Profissional'] ?? 0) >= 3 ? 3 : 2).filter(Boolean).map(label).join(', ') : ''],
-            ['Especialidades profissionais', edition === 'vigil2' && (character.merits['Treinamento Profissional'] ?? 0) >= 3 ? character.vigil.trainingSpecialties.filter(item => item.name).map(item => `${label(item.skill)} · ${item.name}`).join('; ') : ''],
-            ['Táticas', character.vigil.tactics.filter(Boolean).join(', ')], ['Dons', character.vigil.endowments.filter(Boolean).join(', ')],
+            ['Habilidades profissionais', edition === 'vigil2' ? character.vigil.trainingSkills.slice(0, (effectiveMerits(character)['Treinamento Profissional'] ?? 0) >= 3 ? 3 : 2).filter(Boolean).map(label).join(', ') : ''],
+            ['Especialidades profissionais', edition === 'vigil2' && (effectiveMerits(character)['Treinamento Profissional'] ?? 0) >= 3 ? character.vigil.trainingSpecialties.filter(item => item.name).map(item => `${label(item.skill)} · ${item.name}`).join('; ') : ''],
+            ['Táticas', [...character.vigil.tactics.filter(Boolean), ...learnedExperienceTraits(character, 'tactic')].join(', ')], ['Dons', vigilEndowments(character).join(', ')],
           ]} />
           {edition === 'slasher' && <ul>{slasherTraits(character.vigil.undertaking).map(item => <li key={item}>{item}</li>)}</ul>}
         </section>}
+        {complete && usesExperienceLedger(edition) && [...learnedExperienceTraits(character, 'praxis'), ...learnedExperienceTraits(character, 'freePraxis'), ...learnedExperienceTraits(character, 'ritual'), ...learnedExperienceTraits(character, 'freeRitual'), ...learnedExperienceTraits(character, 'classicGift'), ...learnedExperienceTraits(character, 'classicFreeGift'), ...learnedExperienceTraits(character, 'classicFreeRite'), ...learnedExperienceTraits(character, 'devotion'), ...learnedExperienceTraits(character, 'scale'), ...learnedExperienceTraits(character, 'facet'), ...learnedExperienceTraits(character, 'renownFacet'), ...learnedExperienceTraits(character, 'affinity'), ...learnedExperienceTraits(character, 'utterance'), ...learnedExperienceTraits(character, 'embed'), ...learnedExperienceTraits(character, 'legacy'), ...learnedExperienceTraits(character, 'attainment')].map(name =>
+          <p key={name}>{name} {help(name)}</p>)}
+        {complete && usesExperienceLedger(edition) && <VigilAdvancement character={character} update={update} label={label} />}
+        {edition === 'demon' && <details className="classic-group">
+          <summary>Vantagens por Cobertura</summary>
+          {character.immortal.covers.filter(Boolean).map((name, index) => <p key={index}>{name} · Cobertura {vigilPurchasedRating(character, 'cover', name, 7)}</p>)}
+          <label>Cobertura ativa<select className={field} value={character.immortal.activeCover} onChange={event =>
+            update({ immortal: { ...character.immortal, activeCover: Number(event.target.value) } })}>
+            <option value={0}>Identidade Desacorrentada</option>
+            {character.immortal.covers.map((cover, index) => <option key={index} value={index + 1}>{cover || `Cobertura ${index + 1}`}</option>)}
+          </select></label>
+          {[...Object.keys(effectiveMerits(character)), ...character.customMerits.map(item => item.name)].map(name =>
+            <label key={name}>{label(name)}<select className={field} value={character.immortal.coverMerits[name] ?? 0} onChange={event => {
+              const next = { ...character.immortal.coverMerits };
+              const selected = Number(event.target.value);
+              if (selected) next[name] = selected;
+              else delete next[name];
+              update({ immortal: { ...character.immortal, coverMerits: next } });
+            }}><option value={0}>Identidade Desacorrentada</option>
+              {character.immortal.covers.map((cover, index) => <option key={index} value={index + 1}>{cover || `Cobertura ${index + 1}`}</option>)}
+            </select></label>)}
+        </details>}
         {character.ritual && <p>Ritual · {character.ritual}</p>}
         {character.notes && <p>{character.notes}</p>}
         <details className="classic-group">
@@ -465,7 +507,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
           {help('Experiência')} {edition === 'requiem2' && help('Batidas')} {revisedMortal && help('Atos')}
         </details>
         {!complete && pending.length > 0 && <ul className="list-disc pl-5">{pending.map(issue => <li key={issue}>{issue}</li>)}</ul>}
-        {complete ? <button type="button" className={button} onClick={() => update({ complete: false })}>Editar criação</button> :
+        {complete ? <button type="button" className={button} disabled={usesExperienceLedger(edition) && character.vigil.experience.length > 0} onClick={() => update({ complete: false })}>Editar criação</button> :
           <button type="button" className={`${button} classic-primary`} disabled={pending.length > 0} onClick={() => {
             const roll = 1 + Math.floor(Math.random() * 10);
             const vitae = changeling || mortal || forsaken ? null : Math.min(derived(character)['Reserva de Vitae'] ?? 10, roll + (firstRequiem ? 0 : character.merits['Território de caça'] ?? 0));

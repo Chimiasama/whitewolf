@@ -1,3 +1,4 @@
+import { firstEditionGiftCatalog, firstEditionRiteCatalog } from './forsaken1Powers';
 import { auspices, forsakenPowers, tribes } from '../lib/forsaken';
 
 const first: Record<string, string> = {
@@ -7,7 +8,7 @@ const first: Record<string, string> = {
   Dons: 'Escolha um Dom de uma lista de Augúrio, um de uma lista da Tribo e um de escolha livre. Lobos Fantasmas usam uma lista comum no lugar da lista tribal. O círculo mais alto de Dom não pode ultrapassar o maior Renome primário. Os Dons lunares são restritos ao próprio Augúrio.',
   Ritos: 'Você pode trocar a escolha livre de Dom por Rituais 1 e um rito de nível 1. O exemplo de criação também compra um segundo rito de nível 1 por um círculo de Vantagem.',
   'Odor Verdadeiro': 'Dom de primeiro círculo da Meia-Lua. É a escolha de Augúrio no exemplo de criação do Elodoth.',
-  Camuflagem: 'Dom de primeiro círculo de Dissimulação. É a escolha tribal no exemplo de criação de um Uratha que Caça nas Trevas.',
+  Camuflagem: 'Dom de segundo círculo de Dissimulação. É a escolha tribal no exemplo de criação de um Uratha que Caça nas Trevas.',
   'Rastro Compartilhado': 'Rito de primeiro círculo que permite compartilhar o odor da presa. É o rito escolhido no exemplo de criação.',
   Harmonia: 'Harmonia mede a relação do personagem com os lados humano e lupino de sua existência. O valor inicial padrão é 7 e a Essência inicial é igual a essa Harmonia.',
   'Instinto Primitivo': 'O Instinto Primitivo começa em 1 e pode ser aumentado com pontos de Vantagem.',
@@ -46,6 +47,12 @@ export function forsakenReference(edition: 'forsaken1' | 'forsaken2', name: stri
     title: power.name, text: `${power.original} no original. ${power.renown ? `Renome associado: ${power.renown}.` : `Círculo: ${power.level}.`}`,
     language: 'pt-BR' as const, source: `Werewolf: The Forsaken, 2ª edição · linha ${power.id}`,
   };
+  if (!revised && !text) {
+    const gift = firstEditionGiftCatalog.find(item => item.name === name);
+    const rite = firstEditionRiteCatalog[name];
+    if (gift) text = `Dom de ${gift.group} · ${'●'.repeat(gift.level)}.`;
+    else if (rite) text = `Rito · ${'●'.repeat(rite)}.`;
+  }
   if (!text) return;
   return { title: name, text, language: 'pt-BR' as const, source: revised
     ? 'Werewolf: The Forsaken, 2ª edição · criação de personagem · tradução resumida'

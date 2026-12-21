@@ -1,8 +1,15 @@
-import { demonIssues, immortalMeritCost, isImmortalTemplate, isMummy, mummyDecree, mummyExperienceBudget, mummyExperienceGroups, mummyExperiencePrice, mummyIssues, type MummyExperienceGroup, newImmortalTraits, pillars, type ImmortalEdition } from './immortalTemplates';
-import { geistAttributes, geistHaunts, geistIssues, hasMageOrder, isRevisedTemplate, mageArcana, mageIssues, mageResistance, newRevisedTraits, revisedMeritCost, type RevisedTemplateEdition } from './revisedTemplates';
-import { isVigil, newVigilTraits, professions, undertakingOf, vigilExperienceProfiles, type VigilEdition } from './vigil';
+import { firstMummyJudge } from '../data/mummyJudges';
+import { firstMummySoulPowers } from '../data/mummyPowers';
+import { demonCatalogEntry } from '../data/demonCatalog';
+import { awakeningLegacies, eleventhQuestionAttainments, eleventhQuestionSkills } from '../data/awakeningLegacies';
+import { firstEditionGiftCatalog, firstEditionGifts, firstEditionRiteCatalog } from '../data/forsaken1Powers';
+import { ephemeralAttributes, kreweArchetypes, kreweAttributeCaps, kreweMeritCaps, parseKrewe } from './geistKrewe';
+import awakeningSpells from '../data/awakening2SpellIndex.json' with { type: 'json' };
+import { firstMummyJudgeGrant, demonIssues, immortalMeritCost, mummySecondaryProfiles, isImmortalTemplate, isMummy, mummyDecree, mummyExperienceBudget, mummyExperienceGroups, mummyExperiencePrice, mummyIssues, type MummyExperienceGroup, newImmortalTraits, pillars, type ImmortalEdition } from './immortalTemplates';
+import { geistAttributes, geistBurdens, geistCeremonies, geistHaunts, magePaths, geistIssues, hasMageOrder, isRevisedTemplate, mageArcana, mageIssues, mageResistance, newRevisedTraits, revisedMeritCost, type RevisedTemplateEdition } from './revisedTemplates';
+import { hasRevisedExperience, usesExperienceLedger, isVigil, scalableVigilEndowments, newVigilTraits, professions, undertakingOf, vigilExperienceProfiles, vigilExperienceStart, vigilPurchaseGroups, vigilPurchasePrice, type VigilExperienceEntry, type VigilPurchaseGroup, type VigilEdition } from './vigil';
 import { auspiceOf, classicGiftLimit, firstGiftGroups, forsakenPowers, forsakenRenown, isForsakenEdition, newForsakenTraits, renownNames, riteCost, secondGiftOptions, skillDot, tribeOf } from './forsaken';
-import darkness2Merits from '../data/darkness2Merits.json' with { type: 'json' };
+import { revisedMeritCatalog, revisedMeritRequirement } from '../data/darkness2MeritRules';
 import { darkness1Label } from '../data/darkness1Labels';
 import { darkness1Merits } from '../data/darkness1Merits';
 import { changeling2Traits } from '../data/changeling2Traits';
@@ -40,7 +47,7 @@ export const covenantArts: Record<string, string[]> = {
   'Círculo da Anciã': ['Crúac'], 'Lancea et Sanctum': ['Feitiçaria Tebana'],
   'Ordo Dracul': ['Espiral das Maldições', 'Espiral da Besta', 'Espiral do Sangue'],
 };
-const requiem2Coils = ['Espiral do Ascendente', 'Espiral da Serpe', 'Espiral do Voivoda'];
+export const requiem2Coils = ['Espiral do Ascendente', 'Espiral da Serpe', 'Espiral do Voivoda'];
 export const requiemDisciplines = [...new Set(Object.values(requiemClans).flatMap(clan => clan.disciplines))].sort();
 export const virtues = ['Caridade', 'Fé', 'Fortaleza', 'Esperança', 'Justiça', 'Prudência', 'Temperança'];
 export const vices = ['Avareza', 'Gula', 'Inveja', 'Ira', 'Luxúria', 'Orgulho', 'Preguiça'];
@@ -101,11 +108,11 @@ export function requiemMerits(edition: OtherEdition): Record<string, number[]> {
   }
   if (isVigil(edition)) return {
     ...requiemMerits(edition === 'vigil2' ? 'darkness2' : 'darkness1'),
-    ...(edition === 'vigil2' ? { 'Treinamento Profissional': [1, 2, 3, 4, 5] } : {}),
+    ...(edition === 'vigil2' ? { 'Treinamento Profissional': [1, 2, 3, 4, 5], Contatos: [1, 2, 3, 4, 5] } : {}),
   };
   if (edition === 'darkness2' || edition === 'forsaken2') {
-    const base = Object.fromEntries(Object.entries(darkness2Merits)
-      .filter(([, merit]) => edition === 'darkness2' || merit.first < 4670).map(([name, merit]) => [name, merit.dots]));
+    const base = Object.fromEntries(Object.entries(revisedMeritCatalog)
+      .filter(([, merit]) => edition === 'darkness2' || merit.first < 4670 || merit.first >= 5112).map(([name, merit]) => [name, merit.dots]));
     return edition === 'darkness2' ? base : { ...base, Totem: [1, 2, 3, 4], Fama: [1, 2, 3], Servidor: [1, 2, 3, 4, 5] };
   }
   if (edition === 'darkness1' || edition === 'requiem1' || edition === 'forsaken1') {
@@ -130,9 +137,9 @@ export function newOtherCharacter(edition: OtherEdition) {
     attributeOrder: [] as string[], skillOrder: [] as string[],
     breakingPoints: [] as string[], immortal: newImmortalTraits(), revised: newRevisedTraits(), forsaken: newForsakenTraits(), vigil: { ...newVigilTraits(), morality: edition === 'vigil1' ? 7 : 4 },
     specialties: ['', '', ''].map(() => ({ skill: '', name: '' })),
-    meritLanguages: [] as string[], merits: (edition === 'vigil2' ? { 'Treinamento Profissional': 1 } : edition === 'mummy2' ? { Culto: 1, Tumba: 1 } : {}) as Ratings, customMerits: [] as { name: string; dots: number }[],
+    meritDetails: {} as Record<string, string>, meritLanguages: [] as string[], merits: (edition === 'vigil2' ? { 'Treinamento Profissional': 1 } : edition === 'mummy2' ? { Culto: 1, Tumba: 1 } : {}) as Ratings, customMerits: [] as { name: string; dots: number }[],
     traits: [] as { kind: 'quality' | 'flaw'; name: string; dots: number }[],
-    bonus: {} as Partial<Record<Bonus, Ratings>>, potency: 1, vitae: null as number | null, ritual: '',
+    bonus: {} as Partial<Record<Bonus, Ratings>>, potency: 1, vitae: null as number | null, ritual: '', coilMystery: '',
     step: 0, complete: false,
   };
 }
@@ -173,7 +180,8 @@ export function baseDots(c: OtherCharacter, key: Bonus, name: string) {
     if (undertaking?.attributes.includes(name) && c.vigil.attribute === name) return undertaking.prior ? 5 : 4;
     const awakened = c.edition === 'awakening2' && mageResistance.includes(name) && c.revised.resistance === name && (c.attributes[name] ?? 0) < 4;
     const mummy = isMummy(c.edition) && c.immortal.favored === name && mummyDecree(c.immortal.decree)?.attributes.includes(name);
-    return 1 + heritage + Number(awakened || mummy);
+    const secondary = c.edition === 'mummy2' && c.immortal.secondaryProfile;
+    return 1 + heritage + Number(awakened || (secondary ? mummySecondaryProfiles[secondary]?.favored === name : mummy));
   }
   if (key === 'glamour' || key === 'willpower') return seemings[c.seeming]?.[key === 'glamour' ? 0 : 1] ?? 0;
   return 0;
@@ -181,19 +189,21 @@ export function baseDots(c: OtherCharacter, key: Bonus, name: string) {
 export const hasChangelingTrait = (c: OtherCharacter, kind: 'quality' | 'flaw', name: string) =>
   isChangeling(c) && c.traits.some(trait => trait.kind === kind && trait.name === name);
 
-export function rating(c: OtherCharacter, key: Bonus, name: string) {
+export function rating(c: OtherCharacter, key: Bonus, name: string, includeExperience = true) {
   if (key === 'attributes' && name === 'Aparência' && hasChangelingTrait(c, 'flaw', 'Desfigurado')) return 0;
   const allocation = key === 'glamour' || key === 'willpower' ? 0 : (key === 'attributes' && c.edition === 'slasher' ? Math.min(c[key][name] ?? 0, 5 - baseDots(c, key, name)) : c[key][name] ?? 0) + (key === 'skills' ? skillDot(c, name) + Number(c.edition === 'awakening2' && name === 'Ocultismo' &&
     hasMageOrder(c.revised.order) && (c.skills[name] ?? 0) < 5) + Number(
-    c.edition === 'vigil2' && (c.merits['Treinamento Profissional'] ?? 0) >= 4 &&
+    c.edition === 'vigil2' && (includeExperience ? vigilPurchasedRating(c, 'merits', 'Treinamento Profissional', c.merits['Treinamento Profissional'] ?? 0) : c.merits['Treinamento Profissional'] ?? 0) >= 4 &&
     c.vigil.trainingDot === name && c.vigil.trainingSkills.includes(name)) : 0);
   const xp = isMummy(c.edition) && (key === 'attributes' || key === 'skills') ? c.immortal.experience[key][name] ?? 0 : 0;
-  return baseDots(c, key, name) + allocation + (c.bonus[key]?.[name] ?? 0) + xp;
+  const created = baseDots(c, key, name) + allocation + (c.bonus[key]?.[name] ?? 0) + xp;
+  return includeExperience && usesExperienceLedger(c.edition) && (key === 'attributes' || key === 'skills' || key === 'powers')
+    ? vigilPurchasedRating(c, key === 'powers' ? 'power' : key, name, created) : created;
 }
 export function allowedPowers(c: OtherCharacter) {
   if (isMortal(c) || isForsakenEdition(c.edition)) return [];
   if (isChangeling(c)) return arts;
-  const restricted = c.merits['Status na facção'] > 0
+  const restricted = effectiveMerits(c)['Status na facção'] > 0
     ? c.faction === 'Ordo Dracul' && c.edition === 'requiem2' ? requiem2Coils : covenantArts[c.faction] ?? [] : [];
   return [...requiemDisciplines, ...restricted];
 }
@@ -205,25 +215,599 @@ export function spentMerits(c: OtherCharacter) {
   return Object.values(c.merits).concat(c.customMerits.map(item => item.dots))
     .reduce((sum, dots) => sum + purchasedCost(c, dots), 0) + c.meritLanguages.length + (c.potency - 1) * (usesDarkness1(c) ? 3 : 5)
     + (isImmortalTemplate(c.edition) ? immortalMeritCost(c.edition, c.immortal) : 0)
-    - (c.edition === 'mummy2' ? Number(!!c.merits.Culto) + Number(!!c.merits.Tumba) : 0)
+    - (c.edition === 'mummy2' && !c.immortal.secondaryProfile ? Number(!!c.merits.Culto) + Number(!!c.merits.Tumba) : 0)
     + vigilStatusCost(c)
     + (isRevisedTemplate(c.edition) ? revisedMeritCost(c.revised) : 0)
     - (c.edition === 'slasher' && ['Incomum', 'Mutante'].includes(c.vigil.undertaking) ? (c.merits['Senso de Direção'] ?? 0) : 0)
     - (c.edition === 'vigil2' && c.merits['Treinamento Profissional'] ? 1 : 0)
     + (isForsakenEdition(c.edition) ? c.forsaken.ritePoints : 0);
 }
-export const meritBudget = (c: OtherCharacter) => usesDarkness1(c) || (isMortal(c) && !isRevisedTemplate(c.edition) && !isImmortalTemplate(c.edition)) ? 7 : 10;
+export const meritBudget = (c: OtherCharacter) => usesDarkness1(c) || (isMortal(c) && !isRevisedTemplate(c.edition) && !isImmortalTemplate(c.edition)) ? 7 : c.edition === 'mummy2' && c.immortal.secondaryProfile && !mummySecondaryProfiles[c.immortal.secondaryProfile]?.favored ? 7 : 10;
 export function spentBonus(c: OtherCharacter) {
   return (Object.keys(changelingCosts) as Bonus[]).reduce((sum, key) => sum + dotSum(c.bonus[key] ?? {}) * changelingCosts[key], 0)
     + c.traits.filter(t => t.kind === 'quality').reduce((sum, t) => sum + t.dots, 0)
     - c.traits.filter(t => t.kind === 'flaw').reduce((sum, t) => sum + t.dots, 0);
 }
+export function vigilPurchasedRating(c: OtherCharacter, group: VigilPurchaseGroup, name: string, base: number) {
+  return c.vigil.experience.reduce((value, item) =>
+    item.type === 'purchase' && item.group === group && item.name === name ? item.target : value, base);
+}
+
+export function vigilSpecialties(c: OtherCharacter) {
+  return [...c.specialties, ...c.vigil.experience.flatMap(item =>
+    item.type === 'purchase' && item.group === 'specialty' ? [{ skill: item.name, name: item.detail }] : [])];
+}
+
+export function vigilEndowments(c: OtherCharacter) {
+  const rated = c.edition === 'vigil2' && c.vigil.tier === 3 ? scalableVigilEndowments[c.vigil.organization] : '';
+  return [...(rated ? [`${rated} ${vigilPurchasedRating(c, 'endowmentRating', rated, 2)}`] : []),
+    ...c.vigil.endowments.filter(Boolean), ...c.vigil.experience.flatMap(item =>
+    item.type === 'purchase' && item.group === 'endowment' ? [item.detail] : [])];
+}
+
 export function effectiveMerits(c: OtherCharacter): Ratings {
+  if (usesExperienceLedger(c.edition)) {
+    const merged = { ...c.merits };
+    if (c.edition === 'mummy2' && c.immortal.secondaryProfile === 'Eterno') merged.Relíquia = (merged.Relíquia ?? 0) + 1;
+    if (isMummy(c.edition)) for (const [name, dots] of Object.entries(c.immortal.experience.merits)) merged[name] = (merged[name] ?? 0) + dots;
+    for (const entry of c.vigil.experience) if (entry.type === 'purchase' && entry.group === 'merits') merged[entry.name] = entry.target;
+    return merged;
+  }
   if (!isMummy(c.edition)) return c.merits;
   const merged = { ...c.merits };
   for (const [name, dots] of Object.entries(c.immortal.experience.merits)) merged[name] = (merged[name] ?? 0) + dots;
   return merged;
 }
+
+const lostWillpower = (c: OtherCharacter) => c.vigil.experience.reduce((total, item) => total +
+  (item.type !== 'purchase' ? 0 : item.group === 'willpowerLoss' ? 1 : item.group === 'willpowerRestore' ? -1 : 0), 0);
+
+const mageLegacy = (c: OtherCharacter) => c.vigil.experience.find(
+  (item): item is Extract<VigilExperienceEntry, { type: 'purchase' }> => item.type === 'purchase' && item.group === 'legacy');
+const mageRuling = (c: OtherCharacter, arcana: string) => !!magePaths[c.revised.path]?.ruling.includes(arcana) || mageLegacy(c)?.affinity === arcana;
+
+const requiemScales: Record<string, [number, number]> = {
+  'Condicionamento para Vigília Diurna': [0, 1], 'Banho de Proteção Epidérmica': [0, 5], 'Tratamento por Enxerto': [0, 4],
+  'Dose de Vitae Aprimorada': [1, 4], 'Dádiva dos Sentidos dos Membros': [1, 2], 'Remoção Cirúrgica do Coração': [1, 5],
+  'Ritual de Purificação do Sangue': [2, 1], 'Recompensa da Lealdade': [2, 3], 'Abraço em Massa': [2, 5], 'Revigoramento Sanguíneo': [2, 2],
+};
+
+export function chosenCoil(c: OtherCharacter) {
+  return c.coilMystery || requiem2Coils.find(coil => c.powers[coil] > 0) || '';
+}
+
+const requiemDevotions: Record<string, { cost: number; prerequisites: Ratings }> = {
+  'Corpo de Vontade': { cost: 2, prerequisites: { Resiliência: 3, Ímpeto: 1 } },
+  'Cadeia de Comando': { cost: 2, prerequisites: { Dominação: 3, Ímpeto: 1 } },
+  'Manto da Reunião': { cost: 2, prerequisites: { Ofuscação: 5 } },
+  Condicionamento: { cost: 2, prerequisites: { Dominação: 4 } },
+  'Contaminação Cruzada': { cost: 1, prerequisites: { Majestade: 1, Pesadelo: 1 } },
+  'Culto da Personalidade': { cost: 4, prerequisites: { Majestade: 4, Ímpeto: 3 } },
+  Encantamento: { cost: 2, prerequisites: { Majestade: 4, Ofuscação: 2 } },
+  'Aura Debilitante': { cost: 3, prerequisites: { Majestade: 1, Resiliência: 1 } },
+  'Sepultura Profana': { cost: 1, prerequisites: { Metamorfose: 1, Pesadelo: 1 } },
+  'Força da Natureza': { cost: 5, prerequisites: { Metamorfose: 4, Resiliência: 4, Ímpeto: 2 } },
+  'Vigilância da Gárgula': { cost: 1, prerequisites: { Auspícios: 1, Resiliência: 2 } },
+  'Resquício de Medo': { cost: 2, prerequisites: { Celeridade: 2, Pesadelo: 2 } },
+  'Marcha Irrefreável': { cost: 4, prerequisites: { Resiliência: 5, Ímpeto: 3 } },
+  'Visão Acelerada': { cost: 1, prerequisites: { Auspícios: 1, Celeridade: 1 } },
+  'Salão da Razão': { cost: 3, prerequisites: { Animalismo: 4, Resiliência: 2 } },
+  Tumulto: { cost: 5, prerequisites: { Animalismo: 4, Majestade: 5 } },
+  'Visão Compartilhada': { cost: 2, prerequisites: { Auspícios: 4, Dominação: 1 } },
+  'Romper o Véu': { cost: 2, prerequisites: { Auspícios: 2, Ímpeto: 1 } },
+  'Servo Resistente': { cost: 2, prerequisites: { Dominação: 3, Resiliência: 1 } },
+  'Subjugar a Besta Menor': { cost: 3, prerequisites: { Animalismo: 4, Dominação: 2 } },
+  'Toque da Privação': { cost: 3, prerequisites: { Ofuscação: 4, Dominação: 2 } },
+  'Familiar Imortal': { cost: 1, prerequisites: { Animalismo: 2, Resiliência: 2 } },
+  'Sonho Erótico': { cost: 2, prerequisites: { Majestade: 2, Pesadelo: 2 } },
+  'Enxurrada de Vermes': { cost: 4, prerequisites: { Animalismo: 3, Celeridade: 2, Ímpeto: 2 } },
+};
+
+const requiemRituals = {
+  Crúac: [
+    ['Dores de Prosérpina', 'Rigor Mortis'], ['Cheval', 'A Vitae da Hidra'],
+    ['Desvio da Ruína de Madeira', 'Toque da Morrigan'],
+    ['Preço do Sangue', 'Vitae Obstinada', 'Praga do Sangue', 'Alimentar a Anciã'],
+  ],
+  'Feitiçaria Tebana': [
+    ['Flagelo de Sangue', 'Relicário de Vitae', 'Seduções do Pecado'], ['Maldição de Babel', 'Praga do Mentiroso'],
+    ['Maldição do Desespero'], ['Dádiva de Lázaro', 'Estigmas'], ['Transubstanciação'],
+  ],
+};
+
+function availableRequiemRituals(c: OtherCharacter, free: boolean) {
+  if (!(effectiveMerits(c)['Status na facção'] > 0)) return [];
+  const path = c.faction === 'Círculo da Anciã' ? 'Crúac' : c.faction === 'Lancea et Sanctum' ? 'Feitiçaria Tebana' : null;
+  if (!path) return [];
+  const dots = rating(c, 'powers', path);
+  const purchased = c.vigil.experience.flatMap(entry =>
+    entry.type === 'purchase' && (entry.group === 'ritual' || entry.group === 'freeRitual') ? [entry] : []);
+  if (free && dots <= Number(Boolean(c.ritual.trim())) + purchased.filter(entry => entry.group === 'freeRitual').length) return [];
+  return requiemRituals[path].slice(0, dots).flat().filter(name =>
+    meritName(name) !== meritName(c.ritual) && !purchased.some(entry => entry.name === name));
+}
+
+export function evolvedKrewe(c: OtherCharacter) {
+  const krewe = c.revised.krewe;
+  const merits = { 'Lugar Seguro': 1, ...Object.fromEntries(krewe.merits.map(item =>
+    [item.name, item.dots + Number(item.name === 'Lugar Seguro')])) };
+  for (const name of Object.keys(kreweMeritCaps)) merits[name] = vigilPurchasedRating(c, 'kreweMerit', name, merits[name] ?? 0);
+  return {
+    ...krewe,
+    esotery: vigilPurchasedRating(c, 'esotery', 'Esoteria', 1),
+    attributes: ephemeralAttributes.map((name, index) => vigilPurchasedRating(c, 'kreweAttribute', name, krewe.attributes[index])),
+    merits: Object.entries(merits).filter(([, dots]) => dots > 0)
+      .map(([name, dots]) => ({ name, dots: dots - Number(name === 'Lugar Seguro') })),
+    learnedCeremonies: learnedExperienceTraits(c, 'kreweRitual'),
+  };
+}
+
+function classicRelatedGifts(c: OtherCharacter) {
+  return new Set([...firstGiftGroups(c, 0), ...firstGiftGroups(c, 1), 'Pai Lobo', 'Mãe Luna']);
+}
+
+const classicGiftRenown = (c: OtherCharacter) => [auspiceOf(c)?.renown, tribeOf(c)?.renown].filter(Boolean);
+const classicRitualRating = (c: OtherCharacter) => vigilPurchasedRating(c, 'ritualTraining', 'Rituais', Number(c.forsaken.ritualTraining));
+
+function classicGiftOptions(c: OtherCharacter, free: boolean) {
+  const related = classicRelatedGifts(c);
+  const experience = c.vigil.experience;
+  const initial = c.forsaken.classicGifts.slice(0, c.forsaken.ritualTraining ? 2 : 3).map(item => item.name);
+  const known = new Set([...initial, ...learnedExperienceTraits(c, 'classicGift'), ...learnedExperienceTraits(c, 'classicFreeGift')]);
+  const limit = Math.max(0, ...classicGiftRenown(c).map(name => vigilPurchasedRating(c, 'renown', name!, forsakenRenown(c)[name!] ?? 0)));
+  return firstEditionGiftCatalog.filter(gift => {
+    if (known.has(gift.name) || (!related.has(gift.group) && /Lua (Cheia|Crescente|Gibosa|Nova)|Meia-Lua/.test(gift.group))) return false;
+    if (!free) return gift.level <= limit;
+    if (!related.has(gift.group)) return false;
+    const earned = experience.filter(entry => entry.type === 'purchase' && entry.group === 'renown' && entry.target === gift.level).length;
+    const spent = experience.filter(entry => entry.type === 'purchase' && entry.group === 'classicFreeGift' && entry.target === gift.level).length;
+    return earned > spent;
+  }).map(gift => gift.name);
+}
+
+export function learnedDemonEmbeds(c: OtherCharacter) {
+  return [
+    ...c.immortal.powers.filter(entry => entry.name.trim() && entry.kind !== 'Exploração').map(entry => entry.name),
+    ...c.vigil.experience.flatMap(entry => entry.type === 'purchase' && entry.group === 'embed' && entry.name === 'Embutido' ? [entry.detail] : []),
+  ];
+}
+
+export function vigilPurchaseOptions(c: OtherCharacter, group: VigilPurchaseGroup) {
+  if (c.edition === 'forsaken1') {
+    if (group === 'ritualTraining') return ['Rituais'];
+    if (group === 'morality') return ['Harmonia'];
+    if (group === 'classicGift' || group === 'classicFreeGift') return classicGiftOptions(c, group === 'classicFreeGift');
+    if (group === 'ritual' || group === 'classicFreeRite') {
+      const known = new Set([...c.forsaken.classicRites, ...learnedExperienceTraits(c, 'ritual'), ...learnedExperienceTraits(c, 'classicFreeRite')]);
+      return Object.entries(firstEditionRiteCatalog).filter(([name, dots]) => !known.has(name) && dots <= classicRitualRating(c) &&
+        (group !== 'classicFreeRite' || (dots > Number(c.forsaken.ritualTraining) && !c.vigil.experience.some(entry =>
+          entry.type === 'purchase' && entry.group === 'classicFreeRite' && entry.target === dots)))).map(([name]) => name);
+    }
+  }
+  if (c.edition === 'geist2' && c.revised.krewe.name.trim()) {
+    if (group === 'esotery') return ['Esoteria'];
+    if (group === 'kreweAttribute') return [...ephemeralAttributes];
+    if (group === 'kreweMerit') return Object.keys(kreweMeritCaps);
+    if (group === 'kreweRitual') return Object.keys(geistCeremonies).filter(name =>
+      !(kreweArchetypes[c.revised.krewe.archetype] ?? []).includes(name) && !learnedExperienceTraits(c, 'kreweRitual').includes(name));
+  }
+  if (group === 'willpowerLoss' && (hasRevisedExperience(c.edition) || c.edition === 'forsaken1') &&
+    rating(c, 'attributes', 'Determinação') + rating(c, 'attributes', 'Autocontrole') > lostWillpower(c)) return ['Força de Vontade'];
+  if (group === 'willpowerRestore' && (hasRevisedExperience(c.edition) || c.edition === 'forsaken1') && lostWillpower(c) > 0) return ['Força de Vontade'];
+  if (group === 'attributes') return Object.values(attributeGroups(c)).flat();
+  if (group === 'skills' || group === 'specialty') return Object.values(skillGroups(c)).flat()
+    .filter(name => group === 'skills' || rating(c, 'skills', name) > 0);
+  if (group === 'merits') return Object.keys(requiemMerits(c.edition)).filter(name => name !== 'Idioma');
+  if (group === 'morality') {
+    const name = { requiem2: 'Humanidade', awakening2: 'Sabedoria', mummy2: c.immortal.secondaryProfile ? 'Integridade' : '', darkness2: 'Integridade', vigil2: 'Integridade' }[c.edition as string];
+    return name ? [name] : hasRevisedExperience(c.edition) || c.edition === 'mummy1' ? [] : ['Moralidade'];
+  }
+  if (group === 'power') {
+    if (c.edition === 'requiem2') return [...new Set([...allowedPowers(c), ...Object.keys(c.powers).filter(name => c.powers[name] > 0)])];
+    if (c.edition === 'awakening2') return mageArcana;
+    if (c.edition === 'geist2') return geistHaunts;
+  }
+  if (group === 'potency' && c.edition === 'mummy2' && mummySecondaryProfiles[c.immortal.secondaryProfile]?.favored) return ['Sekhem'];
+  if (group === 'potency') return [{ requiem2: 'Potência do Sangue', forsaken1: 'Instinto Primitivo', forsaken2: 'Instinto Primitivo', awakening2: 'Gnose',
+    geist2: 'Sinergia', demon: 'Primum' }[c.edition as string]].filter((name): name is string => !!name);
+  if (group === 'tactic' && c.edition === 'vigil1') return ['Tática'];
+  if (group === 'legacy' && c.edition === 'awakening2' && !mageLegacy(c) && evolvedPotency(c) >= 2) return ['Legado'];
+  if (group === 'attainment' && c.edition === 'awakening2' && mageLegacy(c)) return ['Dote'];
+  if (group === 'affinity' && isMummy(c.edition) && !c.immortal.secondaryProfile) return ['Afinidade'];
+  if (group === 'utterance' && isMummy(c.edition) && !c.immortal.secondaryProfile) return ['Elocução'];
+  if (group === 'pillar' && isMummy(c.edition) && !c.immortal.secondaryProfile) return [...pillars];
+  if (group === 'memory' && c.edition === 'mummy2' && !c.immortal.secondaryProfile) return ['Memória'];
+  if (group === 'cover' && c.edition === 'demon') return c.immortal.covers.filter(name =>
+    name.trim() && c.immortal.covers.filter(cover => cover === name).length === 1);
+  if (group === 'embed' && c.edition === 'demon') return ['Embutido', 'Exploração'];
+  if (group === 'renown' && isForsakenEdition(c.edition)) return renownNames;
+  if ((group === 'praxis' || group === 'freePraxis') && c.edition === 'awakening2') {
+    const gained = learnedExperienceTraits(c, 'freePraxis');
+    if (group === 'freePraxis' && evolvedPotency(c) - c.revised.potency <= gained.length) return [];
+    const known = new Set([...c.revised.praxes.map(item => item.name), ...gained, ...learnedExperienceTraits(c, 'praxis')].map(meritName));
+    return awakeningSpells.filter(spell =>
+      !known.has(meritName(spell.name)) && vigilPurchasedRating(c, 'power', spell.arcana, c.revised.dots[spell.arcana] ?? 0) >= spell.dots)
+      .map(spell => spell.name);
+  }
+  if ((group === 'facet' || group === 'renownFacet') && c.edition === 'forsaken2') {
+    const prior = c.vigil.experience;
+    const owned = forsakenPowers.filter(power => c.forsaken.gifts.includes(power.id) ||
+      prior.some(item => item.type === 'purchase' && ['facet', 'renownFacet'].includes(item.group) && item.name === power.name));
+    return forsakenPowers.filter(power => {
+      if (power.kind !== 'shadow' && power.kind !== 'wolf' || !power.renown || owned.includes(power)) return false;
+      const base = forsakenRenown(c)[power.renown] ?? 0;
+      if (group === 'facet') return vigilPurchasedRating(c, 'renown', power.renown, base) > 0;
+      const unlocked = power.kind === 'wolf' || owned.some(entry => entry.group === power.group);
+      const earned = prior.filter(item => item.type === 'purchase' && item.group === 'renown' && item.name === power.renown).length;
+      const used = prior.filter(item => item.type === 'purchase' && item.group === 'renownFacet' &&
+        forsakenPowers.some(facet => facet.name === item.name && facet.renown === power.renown)).length;
+      return unlocked && earned > used;
+    }).map(power => power.name);
+  }
+  if (c.edition === 'requiem2' && group === 'scale' && c.faction === 'Ordo Dracul' && effectiveMerits(c)['Status na facção'] > 0) {
+    return Object.keys(requiemScales).filter(name => !learnedExperienceTraits(c, 'scale').includes(name));
+  }
+  if (c.edition === 'requiem2' && group === 'devotion') return Object.entries(requiemDevotions)
+    .filter(([name, { prerequisites }]) => Object.entries(prerequisites).every(([discipline, dots]) =>
+      rating(c, 'powers', discipline) >= dots) && !learnedExperienceTraits(c, 'devotion').includes(name))
+    .map(([name]) => name);
+  if (c.edition === 'requiem2' && (group === 'ritual' || group === 'freeRitual')) return availableRequiemRituals(c, group === 'freeRitual');
+  if (group === 'ritual' && c.edition === 'forsaken2') return forsakenPowers.filter(power =>
+    power.kind === 'rite' && !c.forsaken.rites.includes(power.id)).map(power => power.name);
+  if (group === 'ritual' && c.edition === 'geist2') return Object.keys(geistCeremonies).filter(name => !c.revised.ceremonies.some(item => item.name === name));
+  if (group === 'endowmentRating' && c.edition === 'vigil2' && c.vigil.tier === 3 && c.vigil.status > 0) {
+    const rated = scalableVigilEndowments[c.vigil.organization];
+    return rated ? [rated] : [];
+  }
+  if (group === 'endowment') return isVigil(c.edition) && c.vigil.tier === 3 && c.vigil.status > 0 ? ['Dom'] : [];
+  return [];
+}
+
+export function evolvedPotency(c: OtherCharacter) {
+  const name = vigilPurchaseOptions(c, 'potency')[0];
+  if (!name) return c.potency;
+  const initial = c.edition === 'mummy2' && c.immortal.secondaryProfile ? c.immortal.sekhem : c.edition === 'demon' ? c.immortal.primum : isRevisedTemplate(c.edition) ? c.revised.potency : c.potency;
+  return vigilPurchasedRating(c, 'potency', name, initial);
+}
+
+export function vigilPurchaseTargets(c: OtherCharacter, group: VigilPurchaseGroup, name: string) {
+  if (group === 'classicGift' || group === 'classicFreeGift') {
+    const level = firstEditionGiftCatalog.find(gift => gift.name === name)?.level;
+    return level ? [level] : [];
+  }
+  if (group === 'classicFreeRite') return firstEditionRiteCatalog[name] ? [firstEditionRiteCatalog[name]] : [];
+  if (group === 'ritualTraining') return classicRitualRating(c) < 5 ? [classicRitualRating(c) + 1] : [];
+  if (group === 'esotery' || group === 'kreweAttribute' || group === 'kreweMerit') {
+    const krewe = evolvedKrewe(c);
+    const current = group === 'esotery' ? krewe.esotery : group === 'kreweAttribute' ? krewe.attributes[ephemeralAttributes.indexOf(name as typeof ephemeralAttributes[number])]
+      : (krewe.merits.find(item => item.name === name)?.dots ?? 0) + Number(name === 'Lugar Seguro');
+    const maximum = group === 'esotery' ? 10 : group === 'kreweAttribute' ? kreweAttributeCaps[krewe.esotery - 1] : kreweMeritCaps[name];
+    return current < maximum ? [current + 1] : [];
+  }
+  if (group === 'attributes' || group === 'skills') {
+    const current = rating(c, group, name);
+    const limit = c.edition === 'awakening2' ? Math.max(5, evolvedPotency(c)) : 5;
+    return current < limit ? [current + 1] : [];
+  }
+  if (group === 'merits') return (requiemMerits(c.edition)[name] ?? []).filter(value => value > (effectiveMerits(c)[name] ?? 0)).slice(0, 1);
+  if (group === 'endowmentRating') {
+    const current = vigilPurchasedRating(c, group, name, 2);
+    return current < 5 ? [current + 1] : [];
+  }
+  if (group === 'attainment') {
+    const rank = 2 + c.vigil.experience.filter(item => item.type === 'purchase' && item.group === 'attainment').length;
+    return rank <= 5 ? [rank] : [];
+  }
+  if (group === 'potency') return evolvedPotency(c) < (c.edition === 'mummy2' ? 5 : 10) ? [evolvedPotency(c) + 1] : [];
+  if (group === 'pillar' || group === 'cover' || group === 'memory') {
+    const initial = group === 'pillar' ? (c.immortal.pillars[name] ?? 0) + (c.immortal.experience.pillars[name] ?? 0)
+      : group === 'cover' ? 7 : 3;
+    const current = vigilPurchasedRating(c, group, name, initial);
+    return current < (group === 'pillar' ? 5 : 10) ? [current + 1] : [];
+  }
+  if (group === 'renown') {
+    const current = vigilPurchasedRating(c, group, name, forsakenRenown(c)[name] ?? 0);
+    return current < 5 ? [current + 1] : [];
+  }
+  if (group === 'power') {
+    const base = c.edition === 'requiem2' ? c.powers[name] : c.revised.dots[name];
+    const current = vigilPurchasedRating(c, group, name, base ?? 0);
+    const gnosis = evolvedPotency(c);
+    const ruling = mageRuling(c, name);
+    const cap = c.edition === 'requiem2' && requiem2Coils.includes(name) && name !== chosenCoil(c)
+      ? Math.min(5, effectiveMerits(c)['Status na facção'] ?? 0) : c.edition === 'awakening2' ? ruling ? Math.min(5, 3 + Math.floor((gnosis - 1) / 2)) : gnosis < 2 ? 2 : gnosis < 4 ? 3 : gnosis < 6 ? 4 : 5 : 5;
+    return current < cap ? [current + 1] : [];
+  }
+  if (group === 'morality') {
+    const starting = c.edition === 'mummy2' && c.immortal.secondaryProfile ? mummySecondaryProfiles[c.immortal.secondaryProfile]?.integrity ?? 7
+      : hasRevisedExperience(c.edition) || c.edition === 'forsaken1' ? 7 : c.vigil.morality;
+    const current = vigilPurchasedRating(c, group, name, starting);
+    return current < (c.edition === 'slasher' ? 4 : 10) ? [current + 1] : [];
+  }
+  if (group === 'praxis' || group === 'ritual') {
+    if (c.vigil.experience.some(item => item.type === 'purchase' && item.group === group && item.name === name) ||
+      group === 'praxis' && c.revised.praxes.some(item => item.name === name)) return [];
+  }
+  return [1];
+}
+
+export function vigilAdvancement(c: OtherCharacter) {
+  if (!usesExperienceLedger(c.edition)) throw new Error('Ficha sem registro de evolução.');
+  const edition = c.edition;
+  const initial = isMummy(edition) && !c.immortal.secondaryProfile ? mummyExperienceBudget(edition) - mummyExperienceSpent(c)
+    : edition === 'mummy2' && mummySecondaryProfiles[c.immortal.secondaryProfile]?.favored ? 10 : 0;
+  const balances = { ...(isVigil(edition) ? vigilExperienceStart(edition, c.vigil) : { regular: initial, practical: 0 }), arcane: 0, special: 0, krewe: 0 };
+  let beats = 0, arcaneBeats = 0, specialBeats = 0, kreweBeats = 0;
+  const prior: VigilExperienceEntry[] = [];
+  const history: { label: string; points: number; practical: boolean; beats?: boolean; arcane?: number; special?: boolean; krewe?: number; synergy?: number }[] = [];
+  for (const item of c.vigil.experience) {
+    const pool = item.practical ? 'practical' : 'regular';
+    if (item.practical && edition !== 'vigil1') throw new Error('Experiência Prática é exclusiva de Vigília 1ª edição.');
+    if (item.special && edition !== 'demon' && edition !== 'mummy2' && edition !== 'geist2') throw new Error('Reserva especial indisponível nesta edição.');
+    if (item.type === 'award') {
+      if (item.krewe && (edition !== 'geist2' || item.special || item.arcane)) throw new Error('Reserva da Krewe indisponível.');
+      const threshold = item.players === undefined ? 5 : 5 * item.players;
+      if (item.players !== undefined && (edition !== 'geist2' || !item.beats || !Number.isInteger(item.players) || item.players < 1 || item.players > 20)) {
+        throw new Error('Informe de 1 a 20 jogadores para a reserva coletiva de Atos.');
+      }
+      if (!Number.isSafeInteger(item.points) || item.points < 1 || item.points > 10000 || !item.note.trim()) throw new Error('Informe a quantidade e a origem da experiência.');
+      if (item.beats) {
+        if (!hasRevisedExperience(edition) || item.practical) throw new Error('A ficha não usa Atos nesta reserva.');
+        if (item.krewe) {
+          kreweBeats += item.points;
+          balances.krewe += Math.floor(kreweBeats / threshold);
+          kreweBeats %= threshold;
+        } else if (item.special) {
+          specialBeats += item.points;
+          balances.special += Math.floor(specialBeats / threshold);
+          specialBeats %= threshold;
+        } else if (item.arcane) {
+          if (edition !== 'awakening2') throw new Error('Atos Arcanos exigem Despertar 2ª edição.');
+          arcaneBeats += item.points;
+          balances.arcane += Math.floor(arcaneBeats / 5);
+          arcaneBeats %= 5;
+        } else {
+          beats += item.points;
+          balances.regular += Math.floor(beats / threshold);
+          beats %= threshold;
+        }
+      } else {
+        if (item.arcane && (edition !== 'awakening2' || item.practical)) throw new Error('Reserva de Experiências Arcanas indisponível.');
+        balances[item.krewe ? 'krewe' : item.special ? 'special' : item.arcane ? 'arcane' : pool] += item.points;
+      }
+      history.push({ label: item.note, points: item.points, practical: item.practical, beats: item.beats, arcane: item.arcane ? item.points : undefined, special: item.special, krewe: item.krewe ? item.points : undefined });
+    } else {
+      const sheet = { ...c, vigil: { ...c.vigil, experience: prior } };
+      if (!vigilPurchaseOptions(sheet, item.group).includes(item.name) || !vigilPurchaseTargets(sheet, item.group, item.name).includes(item.target)) {
+        throw new Error('Característica indisponível ou graduação já atingida.');
+      }
+      if (item.practical && !['skills', 'merits', 'endowment', 'tactic'].includes(item.group)) throw new Error('Experiência Prática compra Habilidades, Vantagens e Dons.');
+      let current = 0;
+      let title = item.name;
+      if (item.group === 'attributes' || item.group === 'skills') current = rating(sheet, item.group, item.name);
+      if (item.group === 'merits') {
+        current = effectiveMerits(sheet)[item.name] ?? 0;
+        const requirement = meritRequirement(sheet, item.name, true);
+        if (requirement) throw new Error(`Requisito: ${requirement}.`);
+        if (edition === 'vigil2' && item.name === 'Treinamento Profissional' && item.target === 3) {
+          const trained = c.vigil.trainingSkills;
+          const options = Object.values(skillGroups(c)).flat();
+          if (new Set(trained).size !== 3 || trained.some(name => !options.includes(name)) ||
+            c.vigil.trainingSpecialties.some(specialty => !specialty.name.trim() || !trained.includes(specialty.skill) || rating(sheet, 'skills', specialty.skill) < 1) ||
+            new Set(c.vigil.trainingSpecialties.map(specialty => specialty.skill + ':' + meritName(specialty.name))).size !== 2) {
+            throw new Error('Escolha a terceira Habilidade profissional e duas Especialidades distintas.');
+          }
+        }
+        if (edition === 'vigil2' && item.name === 'Treinamento Profissional' && item.target === 4 &&
+          (!c.vigil.trainingSkills.includes(c.vigil.trainingDot) || rating(sheet, 'skills', c.vigil.trainingDot) >= 5)) {
+          throw new Error('Escolha a Habilidade profissional que recebe o círculo gratuito.');
+        }
+      }
+      if (item.group === 'morality') current = item.target - 1;
+      if (item.group === 'specialty' || item.group === 'endowment') {
+        if (!item.detail.trim()) throw new Error('Informe o nome da Especialidade ou do Dom.');
+        const key = meritName(item.detail);
+        if (item.group === 'specialty' && vigilSpecialties(sheet).some(entry => entry.skill === item.name && meritName(entry.name) === key) ||
+          item.group === 'endowment' && vigilEndowments(sheet).some(name => meritName(name) === key)) {
+          throw new Error('Esta compra já foi registrada.');
+        }
+        title = `${item.name} · ${item.detail}`;
+      }
+      let arcaneLimit = 0;
+      let arcaneOnly = false;
+      let cost: number;
+      if (item.group === 'esotery' || item.group === 'kreweAttribute' || item.group === 'kreweMerit' || item.group === 'kreweRitual') {
+        cost = item.group === 'esotery' ? 5 : item.group === 'kreweAttribute' ? 6 : item.group === 'kreweMerit' ? 1 : 2 * geistCeremonies[item.name];
+      } else if (item.group === 'potency') {
+        cost = edition === 'forsaken1' ? item.target * 8 : 5;
+        if (edition === 'awakening2') arcaneLimit = 5;
+      } else if (item.group === 'power') {
+        if (edition === 'requiem2') {
+          const natural = ['Animalismo', 'Celeridade', 'Ofuscação', 'Resiliência', 'Ímpeto'];
+          if (!requiemClans[c.lineage]?.disciplines.includes(item.name) && !natural.includes(item.name) && !(covenantArts[c.faction] ?? []).includes(item.name) && !requiem2Coils.includes(item.name) && !item.detail.trim()) {
+            throw new Error('Registre o tutor e, quando exigida, a vitae necessária para aprender este poder.');
+          }
+          cost = requiemClans[c.lineage]?.disciplines.includes(item.name) || item.name === chosenCoil(c) ? 3 : 4;
+        } else if (edition === 'geist2') {
+          cost = geistBurdens[c.revised.burden]?.includes(item.name) ? 3 : 4;
+        } else {
+          const path = magePaths[c.revised.path];
+          const threshold = mageRuling(sheet, item.name) ? 5 : path?.inferior === item.name ? 2 : 4;
+          cost = item.target <= threshold ? 4 : 5;
+          arcaneLimit = cost === 4 ? 4 : 0;
+          if (cost === 5 && !item.detail.trim()) throw new Error('Registre o tutor com a graduação necessária neste Arcano.');
+        }
+      } else if (item.group === 'willpowerLoss' || item.group === 'willpowerRestore') {
+        cost = item.group === 'willpowerLoss' ? 0 : edition === 'forsaken1' ? 8 : 1;
+        title = item.group === 'willpowerLoss' ? 'Perda permanente de Força de Vontade' : 'Recompra de Força de Vontade';
+      } else if (item.group === 'endowmentRating') {
+        cost = 3;
+      } else if (item.group === 'tactic') {
+        if (!item.practical || !item.approvedCost || !Number.isInteger(item.approvedCost) || item.approvedCost > 100 ||
+          !item.detail.trim() || c.vigil.tactics.some(name => meritName(name) === meritName(item.detail)) ||
+          prior.some(entry => entry.type === 'purchase' && entry.group === 'tactic' && meritName(entry.detail) === meritName(item.detail))) {
+          throw new Error('Registre uma Tática inédita, com o custo em Experiência Prática aprovado pela célula.');
+        }
+        cost = item.approvedCost;
+        title = item.detail;
+      } else if (item.group === 'legacy' || item.group === 'attainment') {
+        const legacy = mageLegacy(sheet);
+        const founding = item.method === 'Fundação';
+        const methods = item.group === 'legacy' ? ['Tutela', 'Fundação', 'Demonomicom', 'Estudo de alma'] : ['Tutela', 'Desenvolvimento próprio'];
+        if (!methods.includes(item.method ?? '') || !item.detail.trim()) throw new Error('Registre o nome e o método aprovado de aprendizado.');
+        const affinity = item.group === 'legacy' ? item.affinity : legacy?.affinity;
+        const rank = item.target;
+        const selfTaught = item.method !== 'Tutela';
+        const minimum = item.group === 'legacy' ? founding ? 3 : 2 : [0, 2, 2, 4, 6, 8][rank] + Number(selfTaught);
+        if (!affinity || !mageArcana.includes(affinity) || evolvedPotency(sheet) < minimum ||
+          vigilPurchasedRating(sheet, 'power', affinity, c.revised.dots[affinity] ?? 0) < rank) {
+          throw new Error(`Este aprendizado exige Gnose ${minimum} e Arcano Regente ${rank}.`);
+        }
+        const canonical = item.group === 'legacy' && Object.hasOwn(awakeningLegacies, item.detail) ? awakeningLegacies[item.detail] : undefined;
+        if (canonical && affinity !== canonical) throw new Error(`Este Legado tem ${canonical} como Arcano Regente.`);
+        if (item.group === 'legacy' && item.detail === 'A Décima Primeira Questão') {
+          if (affinity !== 'Tempo' || !['Moros', 'Guardiões do Véu', 'Mysterium'].some(value => [c.revised.path, c.revised.order].includes(value)) ||
+            vigilPurchasedRating(sheet, 'power', 'Tempo', c.revised.dots.Tempo ?? 0) < 2 || rating(sheet, 'skills', 'Investigação') < 2 ||
+            !eleventhQuestionSkills.some(name => rating(sheet, 'skills', name) >= 2)) {
+            throw new Error('Décima Primeira Questão exige sua filiação, Tempo 2, Investigação 2 e outra Habilidade indicada no livro em 2.');
+          }
+        }
+        if (item.group === 'attainment' && legacy?.detail === 'A Décima Primeira Questão') {
+          const levels = eleventhQuestionSkills.map(name => rating(sheet, 'skills', name)).sort((a, b) => b - a);
+          const additional = rank < 3 || (rank < 5 ? levels[0] >= 3 || levels[1] >= 2 : levels[0] >= 4 || levels[1] >= 3 || levels[2] >= 2);
+          if (item.detail !== eleventhQuestionAttainments[rank - 1] || rating(sheet, 'skills', 'Investigação') < (rank < 4 ? 3 : 4) || !additional) {
+            throw new Error(`O Dote ${eleventhQuestionAttainments[rank - 1]} exige Investigação ${rank < 4 ? 3 : 4} e as Habilidades complementares do Legado.`);
+          }
+        }
+        cost = 1;
+        arcaneLimit = 1;
+        arcaneOnly = selfTaught;
+        title = item.group === 'legacy' ? `${item.detail} · ${affinity}` : item.detail;
+      } else if (item.group === 'cover' || item.group === 'memory') {
+        if (!item.special) throw new Error('Use a reserva específica da característica.');
+        cost = 3;
+      } else if (item.group === 'pillar') {
+        cost = mummyExperiencePrice(edition, 'pillars', item.name, item.target, c.immortal.decree);
+      } else if (['affinity', 'utterance', 'embed'].includes(item.group)) {
+        const existing = [...c.immortal.affinities, firstMummyJudgeGrant(c.immortal), ...c.immortal.utterances, ...c.immortal.powers.map(power => power.name)];
+        if (!item.detail.trim() || [...existing, ...prior.flatMap(entry => entry.type === 'purchase' ? [entry.detail] : [])].some(name => meritName(name) === meritName(item.detail))) {
+          throw new Error('Informe um poder aprovado que ainda não esteja na ficha.');
+        }
+        if (item.group === 'embed') {
+          const power = demonCatalogEntry(item.detail);
+          if (power && (power.group === 'Exploração' ? item.name !== 'Exploração' : ['Modificações', 'Tecnologias', 'Propulsões', 'Processos'].includes(power.group) || item.name !== 'Embutido')) {
+            throw new Error('Selecione a categoria correta do poder demoníaco.');
+          }
+          if (item.name === 'Exploração' && item.affinity !== undefined && !learnedDemonEmbeds(sheet).includes(item.affinity)) {
+            throw new Error('Escolha um Embutido conhecido como pré-requisito da Exploração.');
+          }
+        }
+        title = item.detail;
+        if (item.group === 'affinity' && edition === 'mummy1') {
+          const soul = Object.hasOwn(firstMummySoulPowers, item.detail) ? firstMummySoulPowers[item.detail] : undefined;
+          const favored = item.method?.startsWith('Favorecida') || soul?.pillar === mummyDecree(c.immortal.decree)?.pillar && !!soul ||
+            firstMummyJudge(c.immortal.judge)?.affinities.includes(item.detail);
+          const fate = item.method === 'Pelo Destino' || item.method === 'Favorecida, pelo Destino';
+          cost = 17 - (favored ? 2 : 0) - (fate ? 2 : 0);
+        } else {
+          cost = item.group === 'embed' ? 2 : edition === 'mummy2' ? 4 : 15;
+        }
+      } else if (item.group === 'renown') {
+        cost = edition === 'forsaken1' ? item.target * (classicGiftRenown(c).includes(item.name) ? 6 : 8) : 3;
+      } else if (item.group === 'ritualTraining') {
+        cost = item.target * 5;
+      } else if (item.group === 'classicGift' || item.group === 'classicFreeGift') {
+        const gift = firstEditionGiftCatalog.find(candidate => candidate.name === item.name)!;
+        const known = new Set([...c.forsaken.classicGifts.slice(0, c.forsaken.ritualTraining ? 2 : 3).map(entry => entry.name),
+          ...learnedExperienceTraits(sheet, 'classicGift'), ...learnedExperienceTraits(sheet, 'classicFreeGift')]);
+        const missing = firstEditionGifts[gift.group].slice(0, gift.level - 1).filter(name => !known.has(name)).length;
+        cost = item.group === 'classicFreeGift' ? 0 : gift.level * (classicRelatedGifts(c).has(gift.group) ? 5 : 7) + missing * 3;
+      } else if (item.group === 'classicFreeRite') {
+        cost = 0;
+      } else if (item.group === 'facet' || item.group === 'renownFacet') {
+        const power = forsakenPowers.find(entry => entry.name === item.name)!;
+        const affinities = [...(auspiceOf(c)?.second ?? []), ...(tribeOf(c)?.gifts ?? [])];
+        const unlocked = forsakenPowers.some(entry => entry.group === power.group &&
+          (c.forsaken.gifts.includes(entry.id) || prior.some(purchase => purchase.type === 'purchase' &&
+            ['facet', 'renownFacet'].includes(purchase.group) && purchase.name === entry.name)));
+        cost = item.group === 'renownFacet' ? 0 : power.kind === 'wolf' ? 1 : unlocked ? 2 : affinities.includes(power.group) ? 3 : 5;
+      } else if (item.group === 'ritual') {
+        cost = edition === 'forsaken1' ? 2 * firstEditionRiteCatalog[item.name] : edition === 'requiem2' ? 2 : edition === 'geist2' ? 2 * geistCeremonies[item.name]
+          : forsakenPowers.find(power => power.kind === 'rite' && power.name === item.name)?.level ?? 1;
+      } else if (item.group === 'scale') {
+        const [coil, dots] = requiemScales[item.name];
+        cost = rating(sheet, 'powers', requiem2Coils[coil]) >= dots ? 1 : 2;
+      } else if (item.group === 'devotion') {
+        cost = requiemDevotions[item.name].cost;
+      } else if (item.group === 'freeRitual' || item.group === 'freePraxis') {
+        cost = 0;
+      } else if (item.group === 'praxis') {
+        cost = 1;
+        arcaneLimit = 1;
+        arcaneOnly = true;
+      } else {
+        cost = edition === 'forsaken1' && item.group === 'merits' && item.name === 'Totem' ? 3 * (item.target - current) : edition === 'mummy1' && (item.group === 'attributes' || item.group === 'skills' || item.group === 'merits')
+          ? Array.from({ length: item.target - current }, (_, index) => mummyExperiencePrice(edition, item.group as MummyExperienceGroup, item.name, current + index + 1, c.immortal.decree)).reduce((sum, price) => sum + price, 0)
+          : vigilPurchasePrice(hasRevisedExperience(edition) ? 'vigil2' : edition as VigilEdition, item.group, current, item.target);
+        if (edition === 'awakening2' && item.group === 'morality') {
+          arcaneLimit = cost;
+          arcaneOnly = true;
+        }
+      }
+      if (item.special && !['cover', 'memory'].includes(item.group)) throw new Error('Esta compra não usa a reserva especial.');
+      const chargedPool = item.special ? 'special' : pool;
+      const arcane = item.arcane ?? 0;
+      const kreweShare = item.kreweShare ?? 0;
+      if (!Number.isInteger(kreweShare) || kreweShare < 0 || kreweShare > cost ||
+        (kreweShare > 0 && !['esotery', 'kreweAttribute', 'kreweMerit', 'kreweRitual'].includes(item.group)) ||
+        (item.group === 'esotery' && kreweShare !== cost)) throw new Error('Use a reserva da Krewe para comprar Esoteria.');
+
+      const synergy = item.synergy ?? 0;
+      if (!Number.isInteger(synergy) || synergy < 0 || (synergy > 0 && (edition !== 'geist2' || item.group !== 'potency' || synergy > cost))) {
+        throw new Error('Experiências de Sinergia só podem ser gastas em Sinergia.');
+      }
+      if (!Number.isInteger(arcane) || arcane < 0 || arcane > arcaneLimit || arcaneOnly && arcane !== cost) {
+        throw new Error(arcaneOnly ? 'Esta compra é paga integralmente com Experiências Arcanas.' : 'Parcela arcana incompatível com a compra.');
+      }
+      if (cost - arcane - synergy - kreweShare > balances[chargedPool] || arcane > balances.arcane || synergy > balances.special || kreweShare > balances.krewe) throw new Error(`Saldo insuficiente para a compra de ${cost}.`);
+      balances[chargedPool] -= cost - arcane - synergy - kreweShare;
+      balances.krewe -= kreweShare;
+      balances.special -= synergy;
+      balances.arcane -= arcane;
+      if (edition === 'vigil2' && item.group === 'skills' && (effectiveMerits(sheet)['Treinamento Profissional'] ?? 0) >= 4 &&
+        c.vigil.trainingSkills.includes(item.name)) {
+        beats++;
+        if (beats >= 5) { balances.regular++; beats -= 5; }
+        history.push({ label: 'Treinamento Profissional', points: 1, beats: true, practical: false });
+      }
+      if (item.group === 'power' && mageLegacy(sheet)?.affinity === item.name && magePaths[c.revised.path]?.ruling.includes(item.name)) {
+        balances.arcane += 1;
+        history.push({ label: 'Afinidade reforçada pelo Legado', points: 1, practical: false, arcane: 1 });
+      }
+      history.push({ label: `${title}${['specialty', 'endowment'].includes(item.group) ? '' : ` ${item.target}`}`, points: -cost, practical: item.practical, arcane: arcane || undefined, special: item.special, krewe: kreweShare || undefined, synergy: synergy || undefined });
+    }
+    prior.push(item);
+  }
+  return { ...balances, beats, arcaneBeats, specialBeats, kreweBeats, history };
+}
+
+export function evolvedRevisedTraits(c: OtherCharacter) {
+  const t = c.revised;
+  if (!isRevisedTemplate(c.edition)) return t;
+  return {
+    ...t,
+    dots: Object.fromEntries(vigilPurchaseOptions(c, 'power').map(name => [name, vigilPurchasedRating(c, 'power', name, t.dots[name] ?? 0)])),
+  };
+}
+
+export function learnedExperienceTraits(c: OtherCharacter, group: 'praxis' | 'freePraxis' | 'kreweRitual' | 'ritual' | 'freeRitual' | 'classicGift' | 'classicFreeGift' | 'classicFreeRite' | 'devotion' | 'scale' | 'facet' | 'renownFacet' | 'affinity' | 'utterance' | 'embed' | 'legacy' | 'attainment' | 'tactic' | 'power') {
+  return c.vigil.experience.flatMap(item => {
+    if (item.type !== 'purchase') return [];
+    if (group === 'attainment' && item.group === 'legacy' && item.detail === 'A Décima Primeira Questão') return [eleventhQuestionAttainments[0]];
+    return item.group === group ? [group === 'power' ? item.name : item.detail || item.name] : [];
+  });
+}
+
 export function mummyExperienceBase(c: OtherCharacter, group: MummyExperienceGroup, name: string) {
   if (group === 'attributes' || group === 'skills') return baseDots(c, group, name) + (c[group][name] ?? 0);
   if (group === 'merits') return c.merits[name] ?? 0;
@@ -239,7 +823,12 @@ export function mummyExperienceSpent(c: OtherCharacter) {
 export function derived(c: OtherCharacter): Record<string, number> {
   const attr = (name: string) => rating(c, 'attributes', name);
   const merits = effectiveMerits(c);
-  const bonusResilience = c.edition === 'requiem2' ? c.powers.Resiliência ?? 0 : 0;
+  if (c.edition === 'demon') {
+    for (const [name, cover] of Object.entries(c.immortal.coverMerits)) {
+      if (cover !== c.immortal.activeCover) delete merits[name];
+    }
+  }
+  const bonusResilience = c.edition === 'requiem2' ? rating(c, 'powers', 'Resiliência') : 0;
   const revisedMortal = c.edition === 'darkness2' || c.edition === 'vigil2' || c.edition === 'forsaken2' || isRevisedTemplate(c.edition) || (isImmortalTemplate(c.edition) && c.edition !== 'mummy1');
   const size = 5 + Number((usesDarkness1(c) || revisedMortal) && !!merits.Gigante)
     - Number(revisedMortal && !!merits.Pequeno);
@@ -247,18 +836,22 @@ export function derived(c: OtherCharacter): Record<string, number> {
   const speedBonus = usesDarkness1(c) || c.edition === 'requiem2' ? merits['Pés Ligeiros'] ?? 0 : revisedMortal ? merits.Ligeiro ?? 0 : 0;
   if (isMortal(c) || isForsakenEdition(c.edition)) {
     return {
-      ...(isForsakenEdition(c.edition) ? { Harmonia: 7, Essência: 7, 'Instinto Primitivo': c.potency,
-        ...(c.edition === 'forsaken2' ? { Totem: 1 + (merits.Totem ?? 0), 'Língua Primeva': 1 } : { Rituais: Number(c.forsaken.ritualTraining) }), ...forsakenRenown(c) }
-        : c.edition === 'demon' ? { Cobertura: 7, Primum: c.immortal.primum, 'Éter inicial': 7, 'Éter máximo': 9 + c.immortal.primum }
+      ...(isForsakenEdition(c.edition) ? { Harmonia: vigilPurchasedRating(c, 'morality', 'Harmonia', 7), Essência: 7, 'Instinto Primitivo': evolvedPotency(c),
+        ...(c.edition === 'forsaken2' ? { Totem: 1 + (merits.Totem ?? 0), 'Língua Primeva': 1 } : { Rituais: classicRitualRating(c) }), ...Object.fromEntries(Object.entries(forsakenRenown(c)).map(([name, value]) => [name, vigilPurchasedRating(c, 'renown', name, value)])) }
+        : c.edition === 'demon' ? { Cobertura: 7, Primum: evolvedPotency(c), 'Éter inicial': 7, 'Éter máximo': 9 + evolvedPotency(c) }
         : c.edition === 'mummy1' ? { Memória: 3, Sekhem: c.immortal.sekhem, 'XP disponível': 20 - mummyExperienceSpent(c) }
-        : c.edition === 'mummy2' ? { Memória: 3, Sekhem: c.immortal.sekhem, 'Experiências disponíveis': 10 - mummyExperienceSpent(c) }
-        : c.edition === 'awakening2' ? { Sabedoria: 7, Gnose: c.revised.potency, Mana: 9 + c.revised.potency,
+        : c.edition === 'mummy2' && c.immortal.secondaryProfile ? {
+          Integridade: vigilPurchasedRating(c, 'morality', 'Integridade', mummySecondaryProfiles[c.immortal.secondaryProfile]?.integrity ?? 7),
+          ...(mummySecondaryProfiles[c.immortal.secondaryProfile]?.favored ? { Sekhem: evolvedPotency(c), 'Potência dos Eternos': 1 } :
+            c.immortal.secondaryProfile === 'Sadikh' ? { 'Sekhem defensivo': Math.ceil(c.immortal.patronSekhem / 2) } : {}),
+        } : c.edition === 'mummy2' ? { Memória: vigilPurchasedRating(c, 'memory', 'Memória', 3), Sekhem: c.immortal.sekhem, 'Experiências disponíveis': 10 - mummyExperienceSpent(c) }
+        : c.edition === 'awakening2' ? { Sabedoria: vigilPurchasedRating(c, 'morality', 'Sabedoria', 7), Gnose: evolvedPotency(c), Mana: [0,10,11,12,13,15,20,25,30,50,75][evolvedPotency(c)],
             ...(hasMageOrder(c.revised.order) ? { 'Status na Ordem': 1, 'Língua Sublime': 1 } : {}) }
-          : c.edition === 'geist2' ? { Sinergia: c.revised.potency, Plasma: 9 + c.revised.potency, 'Tolerância à Biologia': 1, 'Posto do Geist': merits['Geist Temível'] ? 4 : 3 }
-          : revisedMortal ? { Integridade: 7, ...(c.edition === 'vigil2' ? { 'Experiências iniciais': 3, 'Contatos da Profissão': 2 } : {}) } : { Moralidade: c.edition === 'slasher' || c.edition === 'vigil1' ? c.vigil.morality : 7,
+          : c.edition === 'geist2' ? { Sinergia: evolvedPotency(c), Plasma: 9 + evolvedPotency(c), 'Tolerância à Biologia': 1, 'Posto do Geist': merits['Geist Temível'] ? 4 : 3 }
+          : revisedMortal ? { Integridade: vigilPurchasedRating(c, 'morality', 'Integridade', 7), ...(c.edition === 'vigil2' ? { 'Experiências iniciais': 3, 'Contatos da Profissão': 2 } : {}) } : { Moralidade: c.edition === 'slasher' || c.edition === 'vigil1' ? vigilPurchasedRating(c, 'morality', 'Moralidade', c.vigil.morality) : 7,
           ...(c.edition === 'slasher' && ['Incomum','Mutante'].includes(c.vigil.undertaking) ? { 'Senso de Direção': 1 } : {}),
           ...(c.edition === 'vigil1' ? { 'Experiência inicial': vigilExperienceProfiles[c.vigil.experienceProfile].experience + (7 - c.vigil.morality) * 5,
-            'Experiência Prática inicial': vigilExperienceProfiles[c.vigil.experienceProfile].practical } : {}) }), 'Força de Vontade': attr('Determinação') + attr('Autocontrole'),
+            'Experiência Prática inicial': vigilExperienceProfiles[c.vigil.experienceProfile].practical } : {}) }), 'Força de Vontade': Math.max(0, Math.min(10, attr('Determinação') + attr('Autocontrole') + Number(c.edition === 'mummy2' && c.immortal.secondaryProfile === 'Sadikh')) - lostWillpower(c)),
       Vitalidade: size + attr('Vigor'), Tamanho: size, Defesa: Math.min(attr('Destreza'), attr('Raciocínio')) + (revisedMortal ? rating(c, 'skills', 'Esportes') : 0),
       Iniciativa: attr('Destreza') + attr('Autocontrole') + initiativeBonus,
       Deslocamento: 5 + attr('Força') + attr('Destreza') + speedBonus,
@@ -270,11 +863,11 @@ export function derived(c: OtherCharacter): Record<string, number> {
     Vitalidade: 7 + (c.lineage === 'Troll' ? c.seeming === 'Grump' ? 2 : c.seeming === 'Wilder' ? 1 : 0 : 0) + Number(hasChangelingTrait(c, 'quality', 'Corpo Grande')),
     'Vitalidade mortal': 7 + Number(hasChangelingTrait(c, 'quality', 'Corpo Grande')),
   } : {
-    Humanidade: 7, 'Força de Vontade': attr('Determinação') + attr('Autocontrole'),
+    Humanidade: vigilPurchasedRating(c, 'morality', 'Humanidade', 7), 'Força de Vontade': Math.max(0, Math.min(10, attr('Determinação') + attr('Autocontrole')) - lostWillpower(c)),
     Vitalidade: size + attr('Vigor') + bonusResilience, Tamanho: size,
-    Defesa: Math.min(attr('Destreza'), attr('Raciocínio')) + (c.edition === 'requiem2' ? (c.skills.Esportes ?? 0) + (c.powers.Celeridade ?? 0) : 0),
-    Iniciativa: attr('Destreza') + attr('Autocontrole') + initiativeBonus, Deslocamento: 5 + attr('Força') + attr('Destreza') + speedBonus + (c.edition === 'requiem2' ? c.powers.Ímpeto ?? 0 : 0),
-    'Potência do Sangue': c.potency, 'Reserva de Vitae': [0, 10, 11, 12][c.potency],
+    Defesa: Math.min(attr('Destreza'), attr('Raciocínio')) + (c.edition === 'requiem2' ? rating(c, 'skills', 'Esportes') + rating(c, 'powers', 'Celeridade') : 0),
+    Iniciativa: attr('Destreza') + attr('Autocontrole') + initiativeBonus, Deslocamento: 5 + attr('Força') + attr('Destreza') + speedBonus + (c.edition === 'requiem2' ? rating(c, 'powers', 'Ímpeto') : 0),
+    'Potência do Sangue': evolvedPotency(c), 'Reserva de Vitae': [0, 10, 11, 12, 13, 15, 20, 25, 30, 50, 75][evolvedPotency(c)],
   };
 }
 export function forsakenForms(c: OtherCharacter) {
@@ -294,17 +887,22 @@ export function forsakenForms(c: OtherCharacter) {
     defense: Math.min(dexterity + Number(dexterityModifier), wits) + athletics,
   }));
 }
-export function meritRequirement(c: OtherCharacter, name: string) {
+export function meritRequirement(c: OtherCharacter, name: string, experience = false) {
+  const merits = experience ? effectiveMerits(c) : c.merits;
+  const skill = (name: string) => experience ? rating(c, 'skills', name) : c.skills[name] ?? 0;
   if (c.edition === 'darkness2' || c.edition === 'forsaken2' || c.edition === 'vigil2' || isRevisedTemplate(c.edition) || c.edition === 'mummy2' || c.edition === 'demon') {
-    if (name === 'Gigante' && c.merits.Pequeno) return 'remover Pequeno';
-    if (name === 'Pequeno' && c.merits.Gigante) return 'remover Gigante';
-    if (!Object.hasOwn(darkness2Merits, name)) return;
-    const merit = darkness2Merits[name as keyof typeof darkness2Merits];
+    if (name === 'Gigante' && merits.Pequeno) return 'remover Pequeno';
+    if (name === 'Pequeno' && merits.Gigante) return 'remover Gigante';
+    const attrs = Object.values(attributeGroups(c)).flat();
+    const requirement = revisedMeritRequirement(name, trait => attrs.includes(trait) ? rating(c, 'attributes', trait, experience)
+      : skill(trait) || (merits[trait] ?? 0), c.meritDetails);
+    if (requirement) return requirement;
+    if (!Object.hasOwn(revisedMeritCatalog, name)) return;
+    const merit = revisedMeritCatalog[name];
     if (!('requires' in merit)) return;
     const requirements = merit.requires as [string, number][];
-    const attrs = Object.values(attributeGroups(c)).flat();
     if (!requirements.some(([trait, minimum]) => (attrs.includes(trait)
-      ? rating(c, 'attributes', trait) : c.skills[trait] ?? 0) >= minimum)) {
+      ? rating(c, 'attributes', trait, experience || !usesExperienceLedger(c.edition)) : skill(trait)) >= minimum)) {
       return requirements.map(([trait, minimum]) => `${darkness1Label(trait)} ${minimum}`).join(' ou ');
     }
     return;
@@ -315,7 +913,7 @@ export function meritRequirement(c: OtherCharacter, name: string) {
   if (!requires) return;
   const attrs = Object.values(attributeGroups(c)).flat();
   if (requires.some(group => group.every(([trait, minimum]) =>
-    (attrs.includes(trait) ? rating(c, 'attributes', trait) : c.skills[trait] ?? c.merits[trait] ?? 0) >= minimum))) return;
+    (attrs.includes(trait) ? rating(c, 'attributes', trait, experience || !usesExperienceLedger(c.edition)) : skill(trait) || merits[trait] || 0) >= minimum))) return;
   return requires.map(group => group.map(([trait, minimum]) => `${darkness1Label(trait)} ${minimum}`).join(' e ')).join(' ou ');
 }
 
@@ -324,7 +922,7 @@ export function customMeritAllowed(c: OtherCharacter, name: string) {
   const key = meritName(name);
   if (!key) return false;
   if (isVigil(c.edition) || isImmortalTemplate(c.edition)) return !Object.keys(requiemMerits(c.edition)).some(merit => meritName(merit) === key || meritName(darkness1Label(merit)) === key);
-  if (c.edition === 'darkness2' || c.edition === 'forsaken2') return ![...Object.keys(darkness2Merits), ...Object.keys(vampireMerits)].some(merit => meritName(merit) === key);
+  if (c.edition === 'darkness2' || c.edition === 'forsaken2') return ![...Object.keys(revisedMeritCatalog), ...Object.keys(vampireMerits)].some(merit => meritName(merit) === key);
   if (!usesDarkness1(c)) return !Object.hasOwn(requiemMerits(c.edition), name);
   const reserved = [...Object.keys(darkness1Merits), ...Object.keys(vampireMerits)];
   return !reserved.some(name => meritName(name) === key || meritName(darkness1Label(name)) === key) &&
@@ -357,7 +955,11 @@ export function creationIssues(c: OtherCharacter) {
     if (c.specialties.some(item => !item.name.trim() || !c.skills[item.skill]) ||
         new Set(c.specialties.map(item => `${item.skill}:${item.name.trim().toLowerCase()}`)).size !== 3) errors.push('Registre três Especialidades distintas em Habilidades que você possui.');
   }
-  if (c.edition === 'mummy1' || c.edition === 'mummy2') {
+  if (c.edition === 'mummy2' && c.immortal.secondaryProfile) {
+    const profile = mummySecondaryProfiles[c.immortal.secondaryProfile];
+    if (!profile || profile.favored && !c.immortal.curse.trim() ||
+      c.immortal.secondaryProfile === 'Sadikh' && (!c.immortal.patron.trim() || c.immortal.patronSekhem < 1)) errors.push('Complete o modelo secundário de Múmia.');
+  } else if (c.edition === 'mummy1' || c.edition === 'mummy2') {
     errors.push(...mummyIssues(c.edition, c.immortal));
     const merits = effectiveMerits(c);
     const purchases = c.immortal.experience;
@@ -368,6 +970,8 @@ export function creationIssues(c: OtherCharacter) {
     if (c.edition === 'mummy2' && (!c.merits.Culto || !c.merits.Tumba)) errors.push('Registre os pontos gratuitos de Culto e Tumba.');
   }
   if (c.edition === 'demon') {
+    if (Object.entries(c.immortal.coverMerits).some(([, cover]) => cover > c.immortal.covers.length)) errors.push('Revise os vínculos das Vantagens às Coberturas.');
+    if ((c.merits['Identidade Alternativa'] ?? 0) > 0 && !c.immortal.coverMerits['Identidade Alternativa']) errors.push('Identidade Alternativa deve pertencer a uma Cobertura.');
     errors.push(...demonIssues(c.immortal, c.skills, !!c.merits['Múltiplas Agendas']));
     if (c.specialties.some(item => item.skill === c.immortal.coverSpecialty.skill && item.name.trim().toLowerCase() === c.immortal.coverSpecialty.name.trim().toLowerCase())) errors.push('A Especialidade de Cobertura deve ser distinta das outras três.');
   }
@@ -394,7 +998,7 @@ export function creationIssues(c: OtherCharacter) {
           new Set(v.trainingSpecialties.map(item => `${item.skill}:${item.name.trim().toLowerCase()}`)).size < 2)) errors.push('Registre duas Especialidades do Treinamento Profissional.');
         if (training >= 4 && !trained.includes(v.trainingDot)) errors.push('Escolha a Habilidade que recebe o ponto do Treinamento Profissional.');
       }
-      if (c.edition === 'vigil2' && v.tier === 3 && (v.endowments.some(value => !value.trim()) || new Set(v.endowments.map(value => value.trim().toLowerCase())).size < 2)) errors.push('Registre os dois Dons da conspiração.');
+      if (c.edition === 'vigil2' && v.tier === 3 && !scalableVigilEndowments[v.organization] && (v.endowments.some(value => !value.trim()) || new Set(v.endowments.map(value => value.trim().toLowerCase())).size < 2)) errors.push('Registre os dois Dons da conspiração.');
     }
   }
   for (const [key, order, groups, budget] of [
@@ -404,7 +1008,7 @@ export function creationIssues(c: OtherCharacter) {
     const valid = order.length === 3 && new Set(order).size === 3 && order.every((group, index) =>
       groups[group]?.reduce((sum, name) => sum + allocationCost(c, key, name), 0) === budget[index]);
     const capped = Object.values(groups).flat().every(name =>
-      rating(c, key, name) <= (isMummy(c.edition) && key === 'attributes' && c.immortal.favored === name ? 6 : isChangeling(c) && key === 'attributes' && !(c.bonus.attributes?.[name] ?? 0) ? 4 + baseDots(c, key, name) : 5));
+      rating(c, key, name, !usesExperienceLedger(c.edition)) <= (isMummy(c.edition) && key === 'attributes' && c.immortal.favored === name ? 6 : isChangeling(c) && key === 'attributes' && !(c.bonus.attributes?.[name] ?? 0) ? 4 + baseDots(c, key, name) : 5));
     if (!valid || !capped) errors.push(`Complete as prioridades e a distribuição de ${allocationLabels[key]}.`);
   }
   if (dotSum(c.powers) !== (isMortal(c) || isForsakenEdition(c.edition) ? 0 : 3) || Object.entries(c.powers).some(([name, value]) => value && !allowedPowers(c).includes(name))) errors.push(isChangeling(c) ? 'Distribua os três pontos de Artes.' : 'Distribua os três pontos em Disciplinas permitidas.');
@@ -433,6 +1037,9 @@ export function creationIssues(c: OtherCharacter) {
     }
     if (c.merits.Altar && (c.faction !== 'Círculo da Anciã' || !c.merits['Status na facção'])) errors.push('Altar exige Status no Círculo da Anciã.');
     if (c.merits['Status na facção'] && !c.faction) errors.push('Status na facção exige escolher uma facção.');
+    if (c.edition === 'requiem2' && requiem2Coils.some(name => (c.powers[name] ?? 0) > (name === chosenCoil(c) ? 1 : 0))) {
+      errors.push('Na criação, compre no máximo um círculo da Espiral do seu Mistério.');
+    }
     if ((c.powers.Crúac || c.powers['Feitiçaria Tebana']) && !c.ritual.trim()) errors.push('Registre o ritual de nível inicial.');
   }
   if (isForsakenEdition(c.edition)) {
@@ -489,7 +1096,7 @@ export function parseOtherCharacter(input: unknown): OtherCharacter {
       return [name, integer(value, 0, cap)];
     }));
   };
-  for (const key of ['name', 'concept', 'lineage', 'faction', 'favored', 'nature', 'demeanor', 'seeming', 'house', 'touchstone', 'notes', 'ritual'] as const) c[key] = text(raw[key]);
+  for (const key of ['name', 'concept', 'lineage', 'faction', 'favored', 'nature', 'demeanor', 'seeming', 'house', 'touchstone', 'notes', 'ritual', 'coilMystery'] as const) c[key] = text(raw[key]);
   c.potency = integer(raw.potency, 1, 3);
   c.vitae = raw.vitae === null ? null : integer(raw.vitae, 1, 12);
   if (isForsakenEdition(c.edition)) {
@@ -529,12 +1136,30 @@ export function parseOtherCharacter(input: unknown): OtherCharacter {
         merits: Object.keys(requiemMerits(c.edition)), pillars };
       for (const group of mummyExperienceGroups) c.immortal.experience[group] = ratings(xp[group] ?? {}, options[group], 5);
     }
-    c.immortal.sekhem = integer(t.sekhem ?? 10, c.edition === 'mummy1' ? 1 : 8, 10);
+    if (c.edition === 'mummy2') {
+      c.immortal.secondaryProfile = text(t.secondaryProfile ?? '');
+      if (c.immortal.secondaryProfile && !Object.hasOwn(mummySecondaryProfiles, c.immortal.secondaryProfile)) throw new Error('Perfil secundário desconhecido.');
+      c.immortal.curse = text(t.curse ?? '');
+      c.immortal.patron = text(t.patron ?? '');
+      c.immortal.patronSekhem = integer(t.patronSekhem ?? 0, 0, 10);
+    }
+    c.immortal.sekhem = integer(t.sekhem ?? (c.immortal.secondaryProfile ? 1 : 10),
+      c.edition === 'mummy1' || c.immortal.secondaryProfile ? 1 : 8, c.immortal.secondaryProfile ? 5 : 10);
     c.immortal.primum = integer(t.primum ?? 1, 1, 4);
     c.immortal.pillarExtra = integer(t.pillarExtra ?? 0, 0, 2);
     for (const key of ['affinities','utterances','covers'] as const) {
       const values = list(t[key] ?? [], key === 'covers' ? 4 : c.immortal[key].length).map(text);
       c.immortal[key] = key === 'covers' && values.length ? values : c.immortal[key].map((_, index) => values[index] ?? '');
+    }
+    if (c.edition === 'demon') {
+      c.immortal.activeCover = integer(t.activeCover ?? 0, 0, c.immortal.covers.length);
+      if (t.coverMerits !== undefined) {
+        if (!t.coverMerits || typeof t.coverMerits !== 'object' || Array.isArray(t.coverMerits)) throw new Error('Vínculos de Cobertura inválidos.');
+        c.immortal.coverMerits = Object.fromEntries(Object.entries(t.coverMerits).filter(([name]) => !!name.trim()).map(([name, cover]) =>
+          [text(name), integer(cover, 1, c.immortal.covers.length)]));
+      } else if ((raw.merits as Ratings | undefined)?.['Identidade Alternativa']) {
+        c.immortal.coverMerits['Identidade Alternativa'] = 1;
+      }
     }
     const specialty = t.coverSpecialty as Record<string, unknown> | undefined;
     c.immortal.coverSpecialty = { skill: text(specialty?.skill ?? ''), name: text(specialty?.name ?? '') };
@@ -564,6 +1189,7 @@ export function parseOtherCharacter(input: unknown): OtherCharacter {
         return item ? { name: text(item.name), arcana: text(item.arcana), dots: integer(item.dots, 1, 3) } : fallback;
       });
     }
+    if (c.edition === 'geist2') c.revised.krewe = parseKrewe(t.krewe);
     if (c.edition === 'geist2') c.revised.ceremonies = list(t.ceremonies ?? [], 10).map(item => ({
       name: text(item?.name), dots: integer(item?.dots, 1, 5),
     }));
@@ -602,6 +1228,10 @@ export function parseOtherCharacter(input: unknown): OtherCharacter {
   if (isRequiem(c) && !c.complete) c.favored = selectFavoredAttribute(c);
   const meritKeys = isChangeling(c) ? [] : Object.keys(requiemMerits(c.edition));
   c.merits = ratings(raw.merits, usesDarkness1(c) ? [...meritKeys, 'Idioma'] : meritKeys, 5);
+  if (raw.meritDetails && typeof raw.meritDetails === 'object' && !Array.isArray(raw.meritDetails)) {
+    c.meritDetails = Object.fromEntries(Object.entries(raw.meritDetails).filter(([name]) => meritKeys.includes(name))
+      .map(([name, choice]) => [name, text(choice)]));
+  }
   c.meritLanguages = list(raw.meritLanguages ?? [], usesDarkness1(c) ? 7 : 0).map(text);
   if (usesDarkness1(c) && Object.hasOwn(c.merits, 'Idioma')) {
     if (c.meritLanguages.length && c.merits.Idioma) throw new Error('Aquisições de Idiomas duplicadas.');
@@ -627,10 +1257,27 @@ export function parseOtherCharacter(input: unknown): OtherCharacter {
       return false;
     });
   }
+  if (hasRevisedExperience(c.edition)) c.customMerits = c.customMerits.filter(item => {
+    const merit = meritKeys.find(name => meritName(name) === meritName(item.name));
+    if (!merit || c.merits[merit] || !requiemMerits(c.edition)[merit].includes(item.dots)) return true;
+    c.merits[merit] = item.dots;
+    return false;
+  });
   c.traits = list(raw.traits, isChangeling(c) ? 30 : 0).map(item => {
     if (item?.kind !== 'quality' && item?.kind !== 'flaw') throw new Error('Tipo de traço inválido.');
     return { kind: item.kind, name: text(item.name), dots: integer(item.dots, 1, 7) };
   });
+  if (usesExperienceLedger(c.edition) && raw.vigil && typeof raw.vigil === 'object') {
+    const entries = (raw.vigil as Record<string, unknown>).experience;
+    c.vigil.experience = list(entries ?? [], 1000).map(entry => {
+      if (typeof entry?.practical !== 'boolean') throw new Error('Reserva de experiência inválida.');
+      if (entry.type === 'award') return { type: 'award', practical: entry.practical, points: integer(entry.points, 1, 10000), note: text(entry.note), ...(entry.krewe === undefined ? {} : { krewe: entry.krewe === true }), ...(entry.beats === undefined ? {} : { beats: entry.beats === true }), ...(entry.players === undefined ? {} : { players: integer(entry.players, 1, 20) }), ...(entry.arcane === undefined ? {} : { arcane: entry.arcane === true }), ...(entry.special === undefined ? {} : { special: entry.special === true }) };
+      if (entry.type !== 'purchase' || typeof entry.group !== 'string' || !Object.hasOwn(vigilPurchaseGroups, entry.group)) throw new Error('Compra de experiência inválida.');
+      return { type: 'purchase', practical: entry.practical, group: entry.group as VigilPurchaseGroup,
+        name: text(entry.name), target: integer(entry.target, 1, entry.group === 'kreweAttribute' ? 15 : 10), detail: text(entry.detail), ...(entry.kreweShare === undefined ? {} : { kreweShare: integer(entry.kreweShare, 0, 10) }), ...(entry.method === undefined ? {} : { method: text(entry.method) }), ...(entry.affinity === undefined ? {} : { affinity: text(entry.affinity) }), ...(entry.approvedCost === undefined ? {} : { approvedCost: integer(entry.approvedCost, 1, 100) }), ...(entry.arcane === undefined ? {} : { arcane: integer(entry.arcane, 0, 10) }), ...(entry.synergy === undefined ? {} : { synergy: integer(entry.synergy, 0, 5) }), ...(entry.special === undefined ? {} : { special: entry.special === true }) };
+    });
+    vigilAdvancement(c);
+  }
   if (c.complete && creationIssues(c).length) throw new Error('A ficha finalizada contém pendências.');
   return c;
 }

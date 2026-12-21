@@ -1,6 +1,7 @@
+import { vigilCatalogEndowments, vigilTactics } from '../data/vigilCatalog';
 import React from 'react';
 import { meritBudget, rating, skillGroups, spentMerits, vigilStatusCost, type OtherCharacter } from '../lib/otherClassic';
-import { isVigil, professions, slasherTraits, undertakingOf, undertakings, vigilExperienceProfiles, vigilOrganizations, type VigilTraits } from '../lib/vigil';
+import { scalableVigilEndowments, isVigil, professions, slasherTraits, undertakingOf, undertakings, vigilExperienceProfiles, vigilOrganizations, type VigilTraits } from '../lib/vigil';
 
 export function VigilTemplate({ character, update, field, label, help }: {
   character: OtherCharacter; update: (patch: Partial<OtherCharacter>) => void; field: string;
@@ -101,9 +102,15 @@ export function VigilTemplate({ character, update, field, label, help }: {
           <option value="">Escolha</option>{options(trained.filter(name => name && (character.skills[name] ?? 0) < 5))}
         </select></label>}
         <label>Pedra de Toque<input className={field} value={character.touchstone} maxLength={4000} onChange={event => update({ touchstone: event.target.value })} /></label>
-        {v.tactics.map((value, index) => <label key={index}>Tática favorecida da célula {index+1}<input className={field} value={value} maxLength={4000}
+        <datalist id="vigil-tactics">{vigilTactics[edition].map(name => <option key={name} value={name} />)}</datalist>
+        <datalist id="vigil-endowments">{vigilCatalogEndowments(edition, v.organization).map(name => <option key={name} value={name} />)}</datalist>
+        {v.tactics.map((value, index) => <label key={index}>Tática favorecida da célula {index+1}<input className={field} list="vigil-tactics" value={value} maxLength={4000}
           onChange={event => set({ tactics: v.tactics.map((item, at) => index === at ? event.target.value : item) })} /></label>)}
-        {v.tier === 3 && v.endowments.map((value, index) => <label key={index}>Dom da conspiração {index+1}<input className={field} value={value} maxLength={4000}
+        {v.tier === 3 && edition === 'vigil2' && scalableVigilEndowments[v.organization] && <details className="classic-group">
+          <summary>{scalableVigilEndowments[v.organization]} · opções do livro</summary>
+          <ul>{vigilCatalogEndowments(edition, v.organization).map(name => <li key={name}>{name} {help(name)}</li>)}</ul>
+        </details>}
+        {v.tier === 3 && (edition === 'vigil2' && scalableVigilEndowments[v.organization] ? [] : v.endowments).map((value, index) => <label key={index}>Dom da conspiração {index+1}<input className={field} list="vigil-endowments" value={value} maxLength={4000}
           onChange={event => set({ endowments: v.endowments.map((item, at) => index === at ? event.target.value : item) })} /></label>)}
       </>}
     </>}

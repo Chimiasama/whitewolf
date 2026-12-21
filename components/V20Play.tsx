@@ -1,12 +1,16 @@
+import { camarillaCombinations } from '../data/camarillaCombinations';
+import { medievalElderPowerNames, sabbatElderPowerNames } from '../data/sabbatElderPowers';
 import { v1FirstRituals, v1Forms } from '../data/v1';
 import { ClassicMarkers, classicButton as button, classicField as field } from './ClassicSheetUI';
 import React, { useState } from 'react';
 import { v2FirstRituals, v2Paths } from '../data/v2';
 import { firstRituals, primaryPaths } from '../data/v20';
-import { revisedBloodUse, vampireDisciplineLabel, camarillaDisciplineAllowed, bonusGroups, BonusCategory, evaluateXp, generationRules, vampireHealthTrack, magicArts as v20MagicArts, rollStoryteller, rollRevisedEdition, rollSecondEdition, V20Character, V20XpEntry } from '../lib/v20';
+import { isEarlySabbat, revisedBloodUse, vampireDisciplineLabel, camarillaDisciplineAllowed, bonusGroups, BonusCategory, evaluateXp, generationRules, vampireHealthTrack, magicArts as v20MagicArts, rollStoryteller, rollRevisedEdition, rollSecondEdition, V20Character, V20XpEntry } from '../lib/v20';
 
 
 export function V20Play({ character, update, help }: { character: V20Character; update: (patch: Partial<V20Character>) => void; help: (name: string) => React.ReactNode }) {
+  const bookElderPowers = (name: string, level: number) => character.edition === 'medieval'
+    ? medievalElderPowerNames(name, level) : isEarlySabbat(character) ? sabbatElderPowerNames(name, level) : [];
   const firstEdition = character.edition === 'v1';
   const secondEdition = character.edition === 'v1' || character.edition === 'v2';
   const magicArts = secondEdition ? ['Taumaturgia'] : v20MagicArts;
@@ -36,7 +40,7 @@ export function V20Play({ character, update, help }: { character: V20Character; 
   const [roll, setRoll] = useState('');
   const [damage, setDamage] = useState(secondEdition ? 'Normal' : 'Letal');
 
-  const { balance, ratings, paths, powers, history } = evaluateXp(character);
+  const { balance, ratings, paths, powers, combinations, history } = evaluateXp(character);
   const { generation, bloodCapacity, bloodPerTurn } = generationRules(character);
   const bloodCost = revisedBloodUse(character)?.multiplier ?? 1;
   const blood = Math.min(character.play.blood ?? character.blood, bloodCapacity);
@@ -85,7 +89,7 @@ export function V20Play({ character, update, help }: { character: V20Character; 
     try { return `${purchaseState(entry, patch).cost} XP`; }
     catch (failure) { return (failure as Error).message; }
   };
-  const elderDisciplines = secondEdition ? [] : Object.keys(ratings.Disciplinas).filter(key => key !== 'Voo' && ratings.Disciplinas[key] >= 6 && !magicArts.includes(key));
+  const elderDisciplines = secondEdition && !isEarlySabbat(character) ? [] : Object.keys(ratings.Disciplinas).filter(key => key !== 'Voo' && ratings.Disciplinas[key] >= 6 && !magicArts.includes(key));
   const alternatePower: V20XpEntry = { type: 'power', discipline: otherDiscipline, level: otherLevel, name: otherPower.trim() };
   const pathEntry: V20XpEntry = { type: 'path', art, name: path.trim() };
 
@@ -196,7 +200,9 @@ export function V20Play({ character, update, help }: { character: V20Character; 
           <label>Característica de XP<select aria-label="Característica de XP" className={field} value={name} onChange={event => { setName(event.target.value); setPower(''); setPrimary(''); setInitialRitual(''); }}>
             <option value="">Escolha</option>{traitChoices.map(key => <option key={key} value={key}>{key === 'Humanidade' && character.morality ? character.morality : vampireDisciplineLabel(character, key)} · {ratings[category][key]}</option>)}
           </select></label>
-          {category === 'Disciplinas' && name !== 'Voo' && !(secondEdition && name === 'Bardo') && ratings.Disciplinas[name] >= 5 && (!secondEdition || generation < 8) && <label>{!secondEdition && name === 'Taumaturgia' ? 'Linha secundária para o ponto adicional' : 'Poder avançado aprovado'}<input className={field} value={power} required onChange={event => setPower(event.target.value)} /></label>}
+          {category === 'Disciplinas' && name !== 'Voo' && !(secondEdition && name === 'Bardo') && ratings.Disciplinas[name] >= 5 && (!secondEdition || generation < 8) && <label>{!secondEdition && name === 'Taumaturgia' ? 'Linha secundária para o ponto adicional' : 'Poder avançado aprovado'}<input list="sabbat-elder-next" className={field} value={power} required onChange={event => setPower(event.target.value)} /></label>}
+          {<datalist id="sabbat-elder-next">{bookElderPowers(name, (ratings.Disciplinas[name] ?? 0) + 1)
+            .map(value => <option key={value} value={value} />)}</datalist>}
           {firstEdition && category === 'Disciplinas' && name === 'Taumaturgia' && ratings.Disciplinas[name] > 0 && ratings.Disciplinas[name] < 5 &&
             <label>Nova Forma<select className={field} value={power} required onChange={event => setPower(event.target.value)}>
               <option value="">Escolha</option>{v1Forms.filter(form => !paths.Taumaturgia?.[form]).map(form => <option key={form}>{form}</option>)}
@@ -245,11 +251,25 @@ export function V20Play({ character, update, help }: { character: V20Character; 
           <label>Nível<select aria-label="Nível do poder alternativo" className={field} disabled={!otherDiscipline} value={otherLevel} onChange={event => setOtherLevel(Number(event.target.value))}>
             {Array.from({ length: (ratings.Disciplinas[otherDiscipline] ?? 5) - 5 }, (_, i) => <option key={i}>{i + 6}</option>)}
           </select></label>
-          <label>Poder aprovado<input className={field} required value={otherPower} onChange={event => setOtherPower(event.target.value)} /></label>
+          <label>Poder aprovado<input list="sabbat-elder-alternatives" className={field} required value={otherPower} onChange={event => setOtherPower(event.target.value)} /></label>
         </div>
+        {<datalist id="sabbat-elder-alternatives">{bookElderPowers(otherDiscipline, otherLevel)
+          .map(value => <option key={value} value={value} />)}</datalist>}
         <button className={button} disabled={!otherDiscipline}>Comprar poder alternativo</button>
         {otherPower.trim() && <p>{preview(alternatePower)}</p>}
       </form>}
+      {character.edition === 'v3' && !character.dhampir && <details className="classic-group">
+        <summary>Poderes combinados</summary>
+        {Object.entries(camarillaCombinations).map(([name, power]) => {
+          const bought = combinations.includes(name);
+          const ready = Object.entries(power.needs).every(([discipline, dots]) => (ratings.Disciplinas[discipline] ?? 0) >= dots);
+          return <div key={name} className="space-y-1">
+            <p>{name} {help(name)} · {Object.entries(power.needs).map(([discipline, dots]) => `${discipline} ${dots}`).join(', ')}</p>
+            <button type="button" className={button} disabled={bought || !ready || balance < power.cost}
+              onClick={() => post({ type: 'combination', name })}>{bought ? 'Adquirido' : `Comprar por ${power.cost} XP`}</button>
+          </div>;
+        })}
+      </details>}
       {powers.map(power => <p key={`${power.discipline}-${power.level}-${power.name}`}>{power.discipline} {power.level} · {power.name}{help(power.name)}</p>)}
       <ol aria-label="Histórico de XP" className="list-disc space-y-1 pl-5">
         {history.map((item, index) => <li key={index}>{item.label} · {item.points > 0 ? '+' : ''}{item.points} XP</li>)}

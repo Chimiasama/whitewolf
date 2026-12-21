@@ -1,3 +1,4 @@
+import { newKrewe } from './geistKrewe';
 export type RevisedTemplateEdition = 'awakening2' | 'geist2';
 export const isRevisedTemplate = (edition: string): edition is RevisedTemplateEdition => edition === 'awakening2' || edition === 'geist2';
 
@@ -42,6 +43,7 @@ export const newRevisedTraits = () => ({
   rotes: Array.from({ length: 3 }, revisedSpell), praxes: Array.from({ length: 3 }, revisedSpell), obsessions: ['', ''],
   burden: '', burdenAspiration: '', key: '', secondTouchstone: '', companion: '', remembrance: '', remembranceTrait: '',
   geistVirtue: '', geistVice: '', geistTrigger: '', geistBan: '', geistBane: '', geistKey: '',
+  krewe: newKrewe(),
   geistStats: {} as Record<string, number>, ceremonies: [] as { name: string; dots: number }[],
 });
 export type RevisedTraits = ReturnType<typeof newRevisedTraits>;

@@ -1,15 +1,16 @@
+import { solarSorcerySpells } from '../data/exaltedSorcery';
 import React, { useState } from 'react';
 import { ClassicHeader, ClassicRating, SheetIdentity, SheetTraitColumns, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ClassicIdentityField } from './ClassicIdentityField';
 import { ReferenceButton, ReferenceDialog, type ReferenceEntry } from './ClassicReference';
 import { PdfFormatSelect } from './PdfFormatSelect';
 import type { PdfRatingFormat } from '../lib/characterPdf';
-import { solarCharms, solarOxBody } from '../data/exaltedCharms';
+import { solarCharms, solarMasterHorseman, solarHorsemanTechniques, solarOxBody } from '../data/exaltedCharms';
 import { exaltedReference, solarMerits } from '../data/exaltedReferences';
 import {
   casteOptions, exaltedAttributes, exaltedBackgrounds, exaltedBudget, exaltedSkills, exaltedTitles,
   exaltedVirtues, isSolar2, newExalted, parseExalted, solarBonus, solarCastes, solarCasteSkills, solarCharmKinds,
-  solarDiscount, solarExcellencies, solarPowerIssue, solarWoundChoices, solarWounds, solarIntimacyKinds, solarIntimacyMoods, solarIntimacyStrengths, solarIssues, solarRating, solarSecondary,
+  solarInitiatedCircles, solarSkillNames, solarTrackFamily, solarDiscount, solarExcellencies, solarPowerIssue, solarWoundChoices, solarWounds, solarIntimacyKinds, solarIntimacyMoods, solarIntimacyStrengths, solarIssues, solarRating, solarSecondary,
   sumRatings, type ExaltedCharacter, type ExaltedEdition, type ExaltedGroup, type SolarCharm,
 } from '../lib/exalted';
 
@@ -35,7 +36,9 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
   const second = isSolar2(c);
   const ratings = bonus ? c.bonus : c.initial;
   const plane = bonus ? 'bonus' : 'initial';
-  const skills = exaltedSkills(edition);
+  const skills = solarSkillNames(c);
+  const [trackFamily, setTrackFamily] = useState('Ofícios');
+  const [trackName, setTrackName] = useState('');
   const caste = solarCasteSkills(c);
   const issues = solarIssues(c);
   const stats = solarSecondary(c);
@@ -44,6 +47,9 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
   const withCharm = { ...c, charms: [...c.charms, pendingCharm] };
   const powerIssue = solarPowerIssue(withCharm, pendingCharm);
   const listedCharm = solarCharms[edition].find(item => item.name === charm.name);
+  const charmGroups = [...new Set(solarCharms[edition].map(item => item.style ? `Artes Marciais · ${item.style}` : item.skill))]
+    .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const martialStyles = [...new Set(solarCharms[edition].flatMap(entry => entry.style ? [entry.style] : []))];
   const advantages = second ? exaltedBackgrounds : [...new Set([...Object.keys(solarMerits), ...Object.keys(c.initial.advantages), ...Object.keys(c.bonus.advantages)])];
   const advantageTitle = second ? 'Antecedentes' : 'Méritos';
 
@@ -55,7 +61,7 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
     catch { setStatus('Falha ao salvar no navegador. Exporte o JSON para guardar a ficha.'); }
   }
   function consult(name: string) {
-    const entry = exaltedReference(c, name);
+    const entry = exaltedReference(c, solarTrackFamily(name));
     return entry ? () => setReference(entry) : undefined;
   }
   function help(name: string) {
@@ -147,11 +153,27 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
               supernal: casteSkills.includes(c.supernal === 'Artes Marciais' ? 'Briga' : c.supernal) ? c.supernal : '' }))}
         </section>
         <section className="classic-group"><h3>Habilidades Favorecidas · {c.favored.length}/5</h3>
-          {chooseSkills(skills.filter(name => !caste.includes(name) && (second || name !== 'Artes Marciais')), c.favored, favored => update({ favored }))}
+          {chooseSkills(exaltedSkills(edition).filter(name => !caste.includes(name) && (second || name !== 'Artes Marciais')), c.favored, favored => update({ favored }))}
         </section>
         {!second && <label>Habilidade Superna<select className={field} value={c.supernal} onChange={event => update({ supernal: event.target.value })}>
           <option value="">Selecione</option>{options(caste.includes('Briga') ? [...caste, 'Artes Marciais'] : caste)}
         </select></label>}
+        {!second && <form className="classic-group grid gap-2 sm:grid-cols-3" onSubmit={event => {
+          event.preventDefault();
+          const label = `${trackFamily} · ${trackName.trim()}`;
+          if (!trackName.trim() || c.skillTracks.length >= 30 || c.skillTracks.some(name => name.toLocaleLowerCase('pt-BR') === label.toLocaleLowerCase('pt-BR'))) return;
+          update({ skillTracks: [...c.skillTracks, label] });
+          setTrackName('');
+        }}>
+          <label>Tipo de Habilidade<select className={field} value={trackFamily} onChange={event => setTrackFamily(event.target.value)}>
+            <option>Ofícios</option><option>Artes Marciais</option></select></label>
+          <label>{trackFamily === 'Ofícios' ? 'Área de ofício' : 'Estilo marcial'}<input required className={field} maxLength={120}
+            value={trackName} list={trackFamily === 'Artes Marciais' ? 'solar-martial-styles' : undefined}
+            onChange={event => setTrackName(event.target.value)} />
+            {trackFamily === 'Artes Marciais' && <datalist id="solar-martial-styles">{martialStyles.map(style => <option key={style} value={style} />)}</datalist>}
+          </label>
+          <button className={button}>Adicionar Habilidade</button>
+        </form>}
         <p>{sumRatings(c.initial.skills)} de 28 gastos</p>
         <div className="grid gap-2 md:grid-cols-2">{skills.map(name => rating('skills', name, 5, 3, 28))}</div>
         <section className="classic-group space-y-2"><h3>Especializações</h3>
@@ -171,6 +193,7 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
       </>}
       {c.step === 3 && <>
         <section className="classic-group"><h3>{advantageTitle} · {sumRatings(c.initial.advantages)} de {second ? 7 : 10} gastos</h3>
+          {!second && <p>Cura Exaltada {help('Cura Exaltada')}</p>}
           {advantages.map(name => rating('advantages', name, solarMerits[name] && !second ? Math.max(...solarMerits[name].dots) : 5,
             second ? 3 : 5, second ? 7 : 10, undefined, second ? undefined : solarMerits[name]?.dots))}
           {!second && <label>Outro Mérito aprovado pelo Narrador<input className={field} value={customMerit} onChange={event => setCustomMerit(event.target.value)} /></label>}
@@ -200,22 +223,53 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
             {options(second ? solarCharmKinds.slice(0, 2) : solarCharmKinds)}</select></label>
           {charm.kind === 'Encanto' && <label>Encantos em consulta<select className={field} value={listedCharm?.name ?? ''} onChange={event => {
             const entry = solarCharms[edition].find(item => item.name === event.target.value);
-            setCharm({ ...charm, name: entry?.name ?? '', skill: entry?.skill ?? '', health: '' });
-          }}><option value="">Informar pelo nome</option>{options(solarCharms[edition].map(item => item.name))}</select></label>}
+            const requiredStyle = entry?.style ? `Artes Marciais · ${entry.style}` : '';
+            const skill = !entry ? '' : requiredStyle
+              ? skills.find(name => name.toLocaleLowerCase('pt-BR') === requiredStyle.toLocaleLowerCase('pt-BR')) ?? requiredStyle
+              : skills.find(name => solarTrackFamily(name) === entry.skill && solarRating(c, 'skills', name) > 0) ?? entry.skill;
+            setCharm({ ...charm, name: entry?.name ?? '', skill, health: '' });
+          }}><option value="">Informar pelo nome</option>{charmGroups.map(group => <optgroup label={group} key={group}>
+            {options(solarCharms[edition].filter(item => (item.style ? `Artes Marciais · ${item.style}` : item.skill) === group).map(item => item.name))}
+          </optgroup>)}</select></label>}
+          {!second && charm.kind === 'Feitiço' && <label>Feitiços em consulta<select className={field}
+            value={solarSorcerySpells.some(item => item.name === charm.name) ? charm.name : ''}
+            onChange={event => setCharm({ ...charm, name: event.target.value, skill: 'Ocultismo' })}>
+            <option value="">Informar pelo nome</option>
+            {solarSorcerySpells.map(item => <option key={item.name} value={item.name}>{item.circle} · {item.name}</option>)}
+          </select></label>}
           <label>Nome do poder<input className={field} value={charm.name} onChange={event => setCharm({ ...charm, name: event.target.value })} /></label>
-          {listedCharm && help(listedCharm.name)}
+          {charm.name && help(charm.name)}
           {second && listedCharm?.name === solarOxBody && <label>Níveis de Vitalidade<select className={field} value={charm.health ?? ''} onChange={event => setCharm({ ...charm, health: event.target.value })}>
             <option value="">Selecione</option>{options(Object.keys(solarWoundChoices))}</select></label>}
+          {!second && charm.name === solarMasterHorseman && <fieldset className="classic-group">
+            <legend>Escolha três técnicas gratuitas. Cada técnica adicional custa um ponto de bônus.</legend>
+            {solarHorsemanTechniques.map(name => <label key={name}>
+              <input type="checkbox" checked={charm.techniques?.includes(name) ?? false} onChange={event =>
+                setCharm({ ...charm, techniques: event.target.checked ? [...(charm.techniques ?? []), name] : charm.techniques?.filter(item => item !== name) })} /> {name}
+            </label>)}
+          </fieldset>}
           {charm.kind === 'Encanto' && <label>Habilidade do Encanto<select className={field} value={charm.skill} onChange={event => setCharm({ ...charm, skill: event.target.value })}>
             <option value="">Selecione</option>{options(skills.filter(name => solarRating(c, 'skills', name) > 0))}</select></label>}
           {charm.name && powerIssue && <p role="status">{powerIssue}</p>}
-          <button className={button} disabled={!charm.name.trim() || !!powerIssue || (charm.kind === 'Encanto' && !charm.skill) || (bonus
-            ? solarBonus({ ...c, charms: [...c.charms, { ...charm, bonus }] }) > 15 : c.charms.filter(item => !item.bonus).length >= (second ? 10 : 15))}
+          <button className={button} disabled={!charm.name.trim() || !!powerIssue || (charm.kind === 'Encanto' && !charm.skill) || solarBonus(withCharm) > 15 || (!bonus && c.charms.filter(item => !item.bonus).length >= (second ? 10 : 15))}
             onClick={() => {
               update({ charms: withCharm.charms });
-              setCharm({ ...charm, name: '' });
+              setCharm({ ...charm, name: '', techniques: undefined });
             }}>Adicionar poder</button>
         </section>
+        {solarInitiatedCircles(c).map(circle => {
+          const initiation = c.sorcery[circle] ?? { spell: '', ritual: '' };
+          const save = (patch: Partial<typeof initiation>) => update({ sorcery: { ...c.sorcery, [circle]: { ...initiation, ...patch } } });
+          return <fieldset className="classic-group" key={circle}>
+            <legend>Iniciação · Círculo {circle}</legend>
+            <label>Feitiço de controle gratuito<input className={field} list={`solar-spells-${circle}`} value={initiation.spell}
+              onChange={event => save({ spell: event.target.value })} /></label>
+            {help(initiation.spell)}
+            <datalist id={`solar-spells-${circle}`}>{solarSorcerySpells.filter(item => item.circle === circle)
+              .map(item => <option key={item.name} value={item.name} />)}</datalist>
+            <label>Ritual de moldagem<input className={field} value={initiation.ritual} onChange={event => save({ ritual: event.target.value })} /></label>
+          </fieldset>;
+        })}
         <section className="classic-group space-y-2"><h3>Intimidades</h3>
           {c.intimacies.map((item, index) => <div key={index} className="flex justify-between gap-2"><span>{item.text}{!second && ` · ${item.kind}, ${item.strength}, ${item.mood}`}</span>
             <button className={button} onClick={() => update({ intimacies: c.intimacies.filter((_, i) => i !== index) })}>Remover</button></div>)}
@@ -242,7 +296,11 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
           render={name => <li key={name}>{rating(exaltedVirtues.includes(name) ? 'virtues' : 'advantages', name, 5, 5, 0, undefined, undefined, true)}</li>} />
         <h3>Poderes e Intimidades {help('Experiência')}</h3>
         {!second && solarExcellencies(c).length > 0 && <p>Excelências automáticas: {solarExcellencies(c).join(', ')}.</p>}
-        <ul>{c.charms.map((item, index) => <li key={index}>{item.name} · {item.kind}</li>)}</ul>
+        <ul>{c.charms.map((item, index) => <li key={index}>{item.name} · {item.kind}{item.techniques?.length ? ` · ${item.techniques.join(', ')}` : ''}</li>)}</ul>
+        {solarInitiatedCircles(c).map(circle => {
+          const initiation = c.sorcery[circle];
+          return initiation && <p key={circle}>Círculo {circle} · {initiation.spell} {help(initiation.spell)} · {initiation.ritual}</p>;
+        })}
         <ul>{c.intimacies.map((item, index) => <li key={index}>{item.text}{!second && ` · ${item.strength}`}</li>)}</ul>
         {second ? <p>{c.flawVirtue} · {c.flaw}</p> : <p>{c.limit}</p>}
         {textField('notes', 'Anotações')}

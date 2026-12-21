@@ -1,3 +1,6 @@
+import { firstMummyJudge } from './mummyJudges';
+import { firstMummySoulPowers, mummySoulAffinities, mummyUtterances } from './mummyPowers';
+import { demonCatalogEntry } from './demonCatalog';
 import { demonIncarnations, mummyDecree, mummyGuild, mummyGuildAffinity1, type ImmortalEdition } from '../lib/immortalTemplates';
 
 const demonNotes: Record<string,string> = {
@@ -14,14 +17,57 @@ const demonNotes: Record<string,string> = {
   'Placas Blindadas': 'A forma tem armadura 3/2 em todo o corpo. As placas integram o corpo e aplicam −1 à Defesa e ao Deslocamento enquanto ativas.',
   Asas: 'O demônio pode voar. Ao voar, use fator de espécie 10 no cálculo do Deslocamento.',
 };
+const revisedJudges: Record<string, string> = {
+  'Am-Khaibit': 'O Devorador de Sombras julga crimes contra a humanidade, em especial o assassinato em massa.',
+  'Arem-Abfu': 'O Juiz Final julga crimes contra o cosmos, sobretudo quando a feitiçaria ou a ciência ultrapassa o lugar reservado à humanidade.',
+  Kenemti: 'O Penitente condena a blasfêmia e a profanação do que é sagrado.',
+  Nebha: 'A Chama julga a mentira e o engano.',
+  'Neheb-Ka': 'Aquele que Une julga as faltas nascidas do orgulho e da arrogância humana.',
+  'Unem-Besek': 'O Devorador de Entranhas julga a usurpação de terras, a privação de sustento e a ruptura do domínio legítimo.',
+  'Usekh-Nemtet': 'O Primeiro Juiz julga aqueles que desafiam os Juízes na busca da imortalidade, inclusive os Ressurgidos.',
+};
 export function immortalReference(edition: ImmortalEdition, name: string) {
   const first = edition === 'mummy1';
   let source = edition === 'demon' ? 'Demon: The Descent · pp. 76–89 e 196' : first ? 'Mummy: The Curse 1ª edição · pp. 64–74' : 'Mummy: The Curse 2ª edição · pp. 93–102';
   let text = '';
   if (edition === 'demon') {
+    const power = demonCatalogEntry(name);
+    if (power) {
+      source = `Demon: The Descent · transcrição em docs, linha ${power.line}`;
+      const prerequisites = power.prerequisites?.length ? `\n\nEmbutidos sugeridos · ${power.prerequisites.join(', ')}. Outro Embutido pode servir com aprovação do Narrador.` : '';
+      text = `Categoria · ${power.group}.${prerequisites}`;
+    }
     if (Object.hasOwn(demonNotes, name)) text = demonNotes[name];
     if (Object.hasOwn(demonIncarnations, name)) text = `Categoria favorecida de Embutidos: ${demonIncarnations[name]}. Registre pelo menos um Embutido dessa categoria.`;
   } else {
+    const judge = first ? firstMummyJudge(name) : undefined;
+    if (judge) {
+      source = `Mummy: The Curse 1ª edição · Juízes de Duat, linha ${judge.line}`;
+      const decree = judge.pillar ? `Pilar definidor: ${judge.pillar}. Afinidade inicial: ${judge.affinities[0]}.`
+        : name === 'Arem-Abfu' ? 'Role um dado de dez faces e divida por dois, arredondando para cima, para obter o Decreto.'
+        : 'O jogador escolhe o Decreto.';
+      text = `${decree}\n\nAfinidades favorecidas: ${judge.affinities.join(', ')}.`;
+    }
+    if (!first && Object.hasOwn(revisedJudges, name)) {
+      source = 'Mummy: The Curse 2ª edição · pp. 55–61 e 97';
+      text = revisedJudges[name];
+    }
+    const utterance = mummyUtterances[first ? 'mummy1' : 'mummy2'].find(entry => entry.name === name);
+    if (utterance) {
+      source = `Mummy: The Curse ${first ? '1ª' : '2ª'} edição · transcrição em docs, linha ${utterance.line}`;
+      text = 'Elocução.' + utterance.tiers.map((tier, index) =>
+        `\n\nGrau ${index + 1} · ${tier.pillar} ${'●'.repeat(tier.dots)}`).join('');
+    }
+    if (first && Object.hasOwn(firstMummySoulPowers, name)) {
+      const power = firstMummySoulPowers[name];
+      source = `Mummy: The Curse 1ª edição · Afinidades, linha ${power.line}`;
+      text = `Afinidade da Alma. Requisito para uso · ${power.pillar} ${'●'.repeat(power.minimum)}.`;
+    }
+    if (!first) {
+      const pillar = Object.entries(mummySoulAffinities).find(([, names]) => names.includes(name))?.[0];
+      if (pillar) text = pillar === 'Todos' ? 'Afinidade da Alma comum a todos os Decretos.'
+        : `Afinidade da Alma do Pilar ${pillar}. Exige pelo menos um círculo no Pilar para uso.`;
+    }
     const decree = mummyDecree(name), guild = mummyGuild(name);
     if (decree) text = `Pilar definidor: ${decree.pillar}. Escolha entre ${decree.attributes.join(' e ')} para receber um ponto gratuito.${first ? '' : ` Afinidade gratuita: ${decree.affinity}.`}`;
     if (guild) text = `Receptáculo favorecido: ${guild.vessel}. ${first ? 'Afinidade gratuita: ' + mummyGuildAffinity1[name] : 'Escolha uma Afinidade de Guilda: ' + guild.affinities.join(', ')}.`;

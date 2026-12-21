@@ -1,8 +1,9 @@
+import { solarSorceryInitiation } from '../data/exaltedSorcery';
 import type { MageEdition } from '../data/ascensionClassic';
 import { isImmortalTemplate, mummyDecree, mummyGuild } from './immortalTemplates';
 import awakening2Spells from '../data/awakening2Spells.json' with { type: 'json' };
 import { isVigil, professions, undertakingOf } from './vigil';
-import { solarCharms, solarOxBody } from '../data/exaltedCharms';
+import { solarCharms, solarMasterHorseman, solarHorsemanTechniques, solarOxBody } from '../data/exaltedCharms';
 import { casteOptions, exaltedAttributes, exaltedBudget, exaltedSkills, isExalted, newExalted, solarPowerIssue, type ExaltedEdition, type SolarCharm } from './exalted';
 import { medievalFirstRituals, medievalThaumaturgyPaths } from '../data/medievalVampire';
 import { auspiceOf, forsakenPowers, isForsakenEdition, secondGiftOptions } from './forsaken';
@@ -497,7 +498,7 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
     } else if (edition === 'vigil2') {
       c.vigil.profession = ['Segurança','Mediação','Pesquisa'][ctx.focus];
       c.vigil.trainingSkills = [
-        ['Prontidão','Esportes',''], ['Empatia','Persuasão',''], ['Acadêmicos','Ciência',''],
+        ['Briga','Esportes',''], ['Empatia','Persuasão',''], ['Acadêmicos','Ciência',''],
       ][ctx.focus];
       c.aspirations = [ctx.goal, 'Conquistar a confiança da célula.', 'Manter sua promessa a um antigo aliado.'];
       c.touchstone = 'Colega que o ajudou a sair de sua primeira crise.';
@@ -721,8 +722,17 @@ function exaltedNpc(edition: ExaltedEdition, ctx: Context) {
   }
   for (const entry of solarCharms[edition]) {
     const power: SolarCharm = { name: entry.name, kind: 'Encanto', skill: entry.skill, bonus: false,
-      health: second && entry.name === solarOxBody ? 'Dois níveis −1' : undefined };
-    if (!solarPowerIssue(c, power)) c.charms.push(power);
+      health: second && entry.name === solarOxBody ? 'Dois níveis −1' : undefined,
+      techniques: !second && entry.name === solarMasterHorseman ? solarHorsemanTechniques.slice(0, 3) : undefined };
+    if (!solarPowerIssue(c, power)) {
+      c.charms.push(power);
+      if (!second && power.name === solarSorceryInitiation('Terrestre')) {
+        c.sorcery.Terrestre = {
+          spell: 'Mensageiro Infalível',
+          ritual: 'Talismã dos Dez Mil Olhos · Moldar o feitiço através do talismã',
+        };
+      }
+    }
   }
   c.step = 5;
   return c;

@@ -1,3 +1,4 @@
+import { sabbatElderReference } from './sabbatElderPowers';
 import excerpts from './earlyVampireExcerpts.json' with { type: 'json' };
 import { earlySabbatAbilities, earlySabbatClans, earlySabbatPaths } from './earlySabbat';
 import { medievalAbilities, medievalClans, medievalPaths } from './medievalVampire';
@@ -61,7 +62,7 @@ function bookExcerpt(book: 'sabbat' | 'medieval', name: string) {
   return { title: name, text, language: 'pt-BR' as const, source: attribution };
 }
 export function earlySabbatReference(name: string, sabbat: boolean) {
-  const excerpt = bookExcerpt('sabbat', name);
+  const excerpt = bookExcerpt('sabbat', name) ?? (sabbat ? sabbatElderReference(name) : undefined);
   const clan = Object.hasOwn(earlySabbatClans, name) ? earlySabbatClans[name as keyof typeof earlySabbatClans] : undefined;
   const special = ['Frieza', 'Instinto', 'Moral', 'Trilha da Sabedoria'];
   const text = clan ? clan.length ? `Disciplinas do clã: ${clan.join(', ')}.` : 'Os Panders seguem as regras de Disciplinas dos Caitiff.'

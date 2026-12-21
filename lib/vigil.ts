@@ -47,6 +47,7 @@ export const newVigilTraits = () => ({
   tier: 1, organization: '', status: 0, profession: '', specialtySkill: '', specialty: '',
   trainingSkills: ['', '', ''], trainingSpecialties: [{ skill: '', name: '' }, { skill: '', name: '' }], trainingDot: '',
   endowments: ['', ''], tactics: ['', '', ''], undertaking: '', attribute: '', skills: [] as string[],
+  experience: [] as VigilExperienceEntry[],
   morality: 4, experienceProfile: 0, role: 'Personagem de jogador', pastProfession: '', tell: '',
 });
 export type VigilTraits = ReturnType<typeof newVigilTraits>;
@@ -57,3 +58,42 @@ export const vigilExperienceProfiles = [
   { name: 'Experiente', experience: 60, practical: 30 },
   { name: 'Veterano', experience: 100, practical: 50 },
 ];
+
+export const scalableVigilEndowments: Record<string, string> = {
+  'Força-Tarefa VALKYRIE': 'Arsenal Avançado',
+  'Malleus Maleficarum': 'Bênção',
+  'Os Ascendentes': 'Elixir',
+};
+
+export const vigilPurchaseGroups = {
+  attributes: 'Atributo', skills: 'Habilidade', merits: 'Vantagem', specialty: 'Especialidade',
+  morality: 'Moralidade', endowment: 'Dom', power: 'Poder', potency: 'Potência', renown: 'Renome', praxis: 'Práxis', freePraxis: 'Práxis por círculo de Gnose', kreweAttribute: 'Atributo da Krewe', kreweMerit: 'Vantagem da Krewe', kreweRitual: 'Cerimônia da Krewe', esotery: 'Esoteria da Krewe', ritual: 'Ritual', freeRitual: 'Ritual por círculo de Disciplina', classicGift: 'Dom Uratha', classicFreeGift: 'Dom recebido pelo Renome', ritualTraining: 'Rituais', classicFreeRite: 'Rito recebido por Rituais', devotion: 'Devoção', scale: 'Escala do Dragão', facet: 'Faceta', renownFacet: 'Faceta pelo Renome', affinity: 'Afinidade', utterance: 'Elocução', pillar: 'Pilar', cover: 'Cobertura', memory: 'Memória', embed: 'Embutido ou Exploração', legacy: 'Iniciação em Legado', attainment: 'Dote de Legado', tactic: 'Tática da célula', endowmentRating: 'Graduação de Dom', willpowerLoss: 'Perda permanente de Força de Vontade', willpowerRestore: 'Recompra de Força de Vontade',
+} as const;
+export type VigilPurchaseGroup = keyof typeof vigilPurchaseGroups;
+export type VigilExperienceEntry =
+  | { type: 'award'; points: number; practical: boolean; note: string; krewe?: boolean; players?: number; beats?: boolean; arcane?: boolean; special?: boolean }
+  | { type: 'purchase'; group: VigilPurchaseGroup; name: string; target: number; practical: boolean; detail: string; kreweShare?: number; arcane?: number; synergy?: number; special?: boolean; method?: string; affinity?: string; approvedCost?: number };
+
+export const hasRevisedExperience = (edition: string) =>
+  ['darkness2', 'requiem2', 'forsaken2', 'awakening2', 'geist2', 'demon', 'mummy2', 'vigil2'].includes(edition);
+export const usesExperienceLedger = (edition: string) => isVigil(edition) || hasRevisedExperience(edition) || edition === 'mummy1' || edition === 'forsaken1';
+
+export const vigilExperienceStart = (edition: VigilEdition, traits: VigilTraits) => edition === 'vigil2'
+  ? { regular: 3, practical: 0 }
+  : edition === 'vigil1' ? {
+    regular: vigilExperienceProfiles[traits.experienceProfile].experience + (7 - traits.morality) * 5,
+    practical: vigilExperienceProfiles[traits.experienceProfile].practical,
+  } : { regular: 0, practical: 0 };
+
+export function vigilPurchasePrice(edition: VigilEdition, group: VigilPurchaseGroup, current: number, target: number) {
+  if (group === 'power' || group === 'potency' || group === 'renown' || group === 'praxis' || group === 'ritual' || group === 'facet' || group === 'renownFacet' || group === 'affinity' || group === 'utterance' || group === 'pillar' || group === 'cover' || group === 'memory' || group === 'embed' || group === 'legacy' || group === 'attainment' || group === 'tactic' || group === 'endowmentRating' || group === 'willpowerLoss' || group === 'willpowerRestore') throw new Error('Esta compra usa a tabela sobrenatural.');
+  if (edition === 'vigil2') {
+    const perDot = { attributes: 4, skills: 2, merits: 1, specialty: 1, morality: 2, endowment: 3 };
+    return (target - current) * perDot[group];
+  }
+  if (group === 'specialty') return 3;
+  const multiplier = { attributes: 5, skills: 3, merits: 2, morality: 3, endowment: 3 };
+  let price = 0;
+  for (let dot = current + 1; dot <= target; dot++) price += dot * multiplier[group];
+  return price;
+}
