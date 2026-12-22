@@ -1,47 +1,53 @@
-import { isMageEdition } from './data/ascensionClassic';
-import { exaltedLibrary, exaltedSaveKey, isExalted, parseExalted, type ExaltedEdition } from './lib/exalted';
-import { darkMageLibrary, darkMageSaveKey, parseDarkMage } from './lib/darkMage';
-import { isExpansionEdition, expansionEditions, expansionLibrary, expansionKey, type ExpansionEdition } from './lib/expansionEditions';
-import { isWraithEdition, wraithEditions, wraithLibrary, wraithSaveKey, type WraithEdition } from './lib/wraithEditions';
-import { w2Library, w2SaveKey, type GarouEdition } from './lib/garouEditions';
+import { darkMageSaveKey } from './lib/darkMage';
+import { exaltedSaveKey } from './lib/exalted';
+import { expansionKey } from './lib/expansionEditions';
+import { w2SaveKey } from './lib/garouEditions';
+import { mageKey } from './lib/m20';
+import { orientSaveKey } from './lib/orient';
+import { otherSaveKey } from './lib/otherClassic';
+import { fighterKey } from './lib/sf20';
+import { newV20SaveKey } from './lib/v20';
+import { wraithSaveKey } from './lib/wraithEditions';
+import { importClassicCharacter, loadClassicLibraries, type ClassicSession } from './lib/classicSessions';
+import { clearFifthDraft, deleteFifthSave, fifthSaveExists, listFifthSaves, readFifthSaveRaw, readStorage, removeStorage, STORAGE_KEYS, writeStorage } from './lib/storage';
 import { FifthEditionReference } from './components/FifthEditionReference';
-import { orientLibrary, orientSaveKey, parseOrient } from './lib/orient';
-import { isOtherEdition, otherLibrary, otherSaveKey, otherTitles, parseOtherCharacter, type OtherEdition } from './lib/otherClassic';
-import { fighterKey, listFighters, parseFighter } from './lib/sf20';
-import { listMages, mageKey, parseMage } from './lib/m20';
-import { isVampireEdition, listV20Characters, newV20SaveKey, parseV20Character } from './lib/v20';
-import {PredatorBenefits} from './components/PredatorBenefits';
-import {powerPrerequisitesMet} from "./lib/powerRequirements";
-import {PdfButton} from './components/PdfButton';
-import {DiceRoller} from './components/DiceRoller';
-import {reconcileHighHumanity} from './lib/advancedCreation';
-import {setRemaining,synchronizeDamage,characterDamage,trackCapacity} from './lib/damage';
-import {BookSources,BookReferenceScope} from './lib/bookReferences';
-import {RulesLibrary} from './components/RulesLibrary';
-import {HelpLabel} from './components/HelpLabel';
-import {DisciplineReference} from './components/DisciplineReference';
-import {HuntingReference} from './components/HuntingReference';
-import {generateStoryIdea} from './data/storyIdeas';
-import {withNpcTemplate} from './lib/npcTemplates';
-import {BloodRitualPicker} from './components/BloodRitualPicker';
-import {useTheme,ThemeControl,MoonGlyph} from './lib/theme';
-import {characterPredator,changePredator} from './lib/predatorRules';
-import {PredatorCustomization} from './components/PredatorCustomization';
-import {SkillDistribution} from './components/SkillDistribution';
-import {StartScreen} from './components/StartScreen';
-import {CreationTabs} from './components/CreationTabs';
-import {CatalogPicker} from './components/CatalogPicker';
-import {ResourceChoices,SpecialtyEditor} from './components/ResourceChoices';
-import {CREATION_STEPS,REVIEW_STEP,creationIssues,issueDestination} from './lib/creationFlow';
+import { PredatorBenefits } from './components/PredatorBenefits';
+import { powerPrerequisitesMet } from './lib/powerRequirements';
+import { PdfButton } from './components/PdfButton';
+import { DiceRoller } from './components/DiceRoller';
+import { reconcileHighHumanity } from './lib/advancedCreation';
+import { setRemaining, synchronizeDamage, characterDamage, trackCapacity } from './lib/damage';
+import { BookSources, BookReferenceScope } from './lib/bookReferences';
+import { RulesLibrary } from './components/RulesLibrary';
+import { HelpLabel } from './components/HelpLabel';
+import { DisciplineReference } from './components/DisciplineReference';
+import { HuntingReference } from './components/HuntingReference';
+import { generateStoryIdea } from './data/storyIdeas';
+import { withNpcTemplate } from './lib/npcTemplates';
+import { BloodRitualPicker } from './components/BloodRitualPicker';
+import { useTheme, ThemeControl, MoonGlyph } from './lib/theme';
+import { characterPredator, changePredator } from './lib/predatorRules';
+import { PredatorCustomization } from './components/PredatorCustomization';
+import { SkillDistribution } from './components/SkillDistribution';
+import { StartScreen } from './components/StartScreen';
+import { CreationTabs } from './components/CreationTabs';
+import { CatalogPicker } from './components/CatalogPicker';
+import { ResourceChoices, SpecialtyEditor } from './components/ResourceChoices';
+import { CREATION_STEPS, REVIEW_STEP, creationIssues, issueDestination } from './lib/creationFlow';
 import { ThinBloodCreation } from './components/ThinBloodCreation';
 import { WerewolfCreation } from './components/WerewolfCreation';
-import { parseCharacter, finishingIssues, validAttributes, playerIssues, SCHEMA_VERSION } from './lib/characterValidation';
+import { parseCharacter, SCHEMA_VERSION } from './lib/characterValidation';
 import { W5_TRIBES } from './data/w5';
 import { createNarrativeNpc } from './lib/npc';
+import { StorageModal } from './components/StorageModal';
+import { PointAllocator } from './components/PointAllocator';
+import { DisciplinePowerSelector } from './components/DisciplinePowerSelector';
+import { Notification } from './components/Notification';
+import { CheckCircle, DiceIcon, TrashIcon, BloodIcon, ClawIcon, WolfCubIcon } from './components/ui/Icons';
 
 import React, { useState, useCallback, useMemo, useEffect, useRef, Suspense, lazy } from 'react';
-import { Character, Clan, Attribute, Skill, DisciplineDetail, PredatorTypeDetail, AdvantageFlaw, Specialty, DisciplinePower, GameType, Tribe, Auspice, Disciplines } from './types';
-import { fnGetClanDetails, oInitialCharacter, fnGetPredatorTypes, aSkillList, aAttributeList, fnGetDisciplineDetails, fnGetAdvantagesAndFlaws, aMandatorySpecialtySkills, fnGetTribeDetails, fnGetAuspiceDetails, fnGetLoresheets, fnGetRituals, fnGetTalismans, oSkillPaths, oDisciplineCreationPools, VAMPIRE_DISCIPLINES, WEREWOLF_GIFTS, fnTranslateAdvantageFlaw } from './constants';
+import { Character, Clan, Attribute, Skill, GameType, Tribe, Auspice } from './types';
+import { fnGetClanDetails, oInitialCharacter, fnGetPredatorTypes, aSkillList, aAttributeList, fnGetDisciplineDetails, fnGetAdvantagesAndFlaws, aMandatorySpecialtySkills, fnGetTribeDetails, fnGetAuspiceDetails, fnGetLoresheets, fnGetRituals, fnGetTalismans, oSkillPaths, oDisciplineCreationPools, VAMPIRE_DISCIPLINES, fnTranslateAdvantageFlaw } from './constants';
 import { Card } from './components/ui/Card';
 import { Button } from './components/ui/Button';
 import { Input, TextArea } from './components/ui/Input';
@@ -55,438 +61,10 @@ import { StepIndicator } from './components/StepIndicator';
 import { fnGenerateIdentity, fnGenerateName, fnGenerateConcept } from './lib/generators';
 import { fnProcessImage } from './lib/imageUtils';
 
-// --- ICONS --- //
-const CheckCircle = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-green-500">
-        <path fillRule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clipRule="evenodd" />
-    </svg>
-);
-
-const ExclamationCircle = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-red-500">
-        <path fillRule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zM12 8.25a.75.75 0 01.75.75v3.75a.75.75 0 01-1.5 0V9a.75.75 0 01.75-.75zm0 8.25a.75.75 0 100-1.5.75.75 0 000 1.5z" clipRule="evenodd" />
-    </svg>
-);
-
-const ResetIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-    </svg>
-);
-
-const FloppyDiskIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
-    </svg>
-);
-
-const FolderOpenIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
-  </svg>
-);
-
-const TrashIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-    </svg>
-);
-
-const BloodIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-        <path fillRule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
-    </svg>
-);
-
-const ClawIcon = ({ className, filled }: { className?: string, filled?: boolean }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
-        <path d="M12,2C12,2 10,6 10,10C10,14 12,18 12,18C12,18 14,14 14,10C14,6 12,2 12,2M17,4C17,4 15,8 15,12C15,16 17,20 17,20C17,20 19,16 19,12C19,8 17,4 17,4M7,4C7,4 5,8 5,12C5,16 7,20 7,20C7,20 9,16 9,12C9,8 7,4 7,4Z" />
-    </svg>
-);
-
-const WolfCubIcon = ({ className }: { className?: string }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
-        <path d="M12,2C10.89,2 10,2.89 10,4C10,5.11 10.89,6 12,6C13.11,6 14,5.11 14,4C14,2.89 13.11,2 12,2M12,8C9.79,8 8,9.79 8,12C8,14.21 9.79,16 12,16C14.21,16 16,14.21 16,12C16,9.79 14.21,8 12,8M12,18C10.34,18 9,19.34 9,21H15C15,19.34 13.66,18 12,18Z" />
-    </svg>
-);
-
-const DiceIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 01-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 00.663-.658v0c0-.355-.186-.676-.401-.959a1.585 1.585 0 00-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.401.604-.401.959v0c0 .333.137.633.36.851 2.246.133 4.518-.091 6.69-.654.196-.99.317-2.02.317-3.078 0-1.058-.121-2.088-.317-3.078a.645.645 0 01-.663.658v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.369 0 .713.128 1.003.349.283.215.604.401.959.401v0c.328 0 .583-.28.525-.604a47.82 47.82 0 00-2.31-9.336c-.958-.113-1.933-.113-2.89 0a48.044 48.044 0 00-.642 5.056c-.023.31.222.57.532.57v0z" />
-    </svg>
-);
-
-// --- STATIC CONSTANTS TO AVOID RE-ALLOCATION --- //
-const DOTS_ARRAY_5 = [0, 1, 2, 3, 4];
-const DOTS_ARRAY_6 = [0, 1, 2, 3, 4, 5];
+// --- STATIC CONSTANTS --- //
 const ATTRIBUTE_POOL_DISTR = [4, 3, 3, 3, 2, 2, 2, 2];
-const SAVE_PREFIX = 'whitewolf_save_';
-const LEGACY_SAVE_PREFIX = 'vtm_save_';
+const gothicBackgroundStyle = { background: 'var(--app-bg)' };
 
-// --- HELPER COMPONENTS --- //
-interface StorageModalProps {
-    mode: 'save' | 'load';
-    onClose: () => void;
-    currentName?: string;
-    onSave: (name: string) => void;
-    onLoad: (name: string) => void;
-    onDelete: (name: string) => void;
-}
-
-const StorageModal: React.FC<StorageModalProps> = ({ mode: sMode, onClose: fnOnClose, currentName: sCurrentName, onSave: fnOnSave, onLoad: fnOnLoad, onDelete: fnOnDelete }) => {
-    const { t: fnT } = useI18n();
-    const [sNameInput, fnSetNameInput] = useState(sCurrentName || '');
-    const [aSavedFiles, fnSetSavedFiles] = useState<string[]>([]);
-    
-    useEffect(() => {
-        if (typeof window !== 'undefined') {
-            const aKeys = [];
-            for (let nI = 0; nI < localStorage.length; nI++) {
-                const sKey = localStorage.key(nI);
-                if (sKey && sKey.startsWith(SAVE_PREFIX)) {
-                    aKeys.push(sKey.replace(SAVE_PREFIX, ''));
-                } else if (sKey && sKey.startsWith(LEGACY_SAVE_PREFIX)) {
-                    aKeys.push(sKey.replace(LEGACY_SAVE_PREFIX, ''));
-                }
-            }
-            fnSetSavedFiles(Array.from(new Set(aKeys)).sort());
-        }
-    }, []);
-
-    const fnHandleSave = () => {
-        if (!sNameInput.trim()) return;
-        if (aSavedFiles.includes(sNameInput) && !window.confirm(fnT('storage.overwriteWarning'))) {
-            return;
-        }
-        fnOnSave(sNameInput);
-        fnOnClose();
-    };
-
-    const fnHandleDelete = (sName: string, e: React.MouseEvent) => {
-        e.stopPropagation();
-        if (window.confirm(fnT('storage.deleteConfirm'))) {
-            fnOnDelete(sName);
-            fnSetSavedFiles(prev => prev.filter(f => f !== sName));
-        }
-    };
-
-    return (
-        <InfoModal title={sMode === 'save' ? fnT('storage.saveMode') : fnT('storage.loadMode')} onClose={fnOnClose}>
-            <div className="space-y-6">
-                {sMode === 'save' && (
-                    <div className="storage-save-form grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] items-end">
-                        <Input 
-                            label={fnT('storage.enterName')} 
-                            value={sNameInput} 
-                            onChange={e => fnSetNameInput(e.target.value)}
-                            placeholder={fnT('storage.namePlaceholder')}
-                        />
-                        <Button onClick={fnHandleSave} disabled={!sNameInput.trim()} className="min-h-11">
-                            {fnT('buttons.save')}
-                        </Button>
-                    </div>
-                )}
-                
-                <div className="border-t border-gray-700 pt-4">
-                    <h4 className="text-gray-400 font-bold mb-3 uppercase text-xs tracking-wider">{fnT('storage.savedCharacters')}</h4>
-                    {aSavedFiles.length === 0 ? (
-                        <p className="text-gray-500 italic text-center py-4">{fnT('storage.noSaves')}</p>
-                    ) : (
-                        <ul className="space-y-2 max-h-64 overflow-y-auto pr-2 custom-scrollbar">
-                            {aSavedFiles.map(sName => (
-                                <li 
-                                    key={sName} 
-                                    className={`
-                                        flex justify-between items-center rounded border transition-colors overflow-hidden
-                                        ${sMode === 'save' && sNameInput === sName 
-                                            ? 'bg-red-900/30 border-red-500 text-white' 
-                                            : 'bg-gray-800 border-gray-700 hover:border-gray-600'}
-                                    `}
-                                >
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            if (sMode === 'load') {
-                                                fnOnLoad(sName);
-                                                fnOnClose();
-                                            } else {
-                                                fnSetNameInput(sName);
-                                            }
-                                        }}
-                                        className="flex-1 min-w-0 break-words text-left font-bold p-3 focus:outline-none focus-visible:bg-gray-750 focus-visible:text-red-400"
-                                        aria-label={sMode === 'load' ? `${fnT('buttons.load')}: ${sName}` : `${fnT('buttons.activate')}: ${sName}`}
-                                    >
-                                        {sName}
-                                    </button>
-                                    <button 
-                                        type="button"
-                                        onClick={(e) => fnHandleDelete(sName, e)}
-                                        className="shrink-0 p-3 mr-1 hover:bg-red-900 rounded text-gray-500 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-                                        title={fnT('buttons.delete')}
-                                        aria-label={`${fnT('buttons.delete')}: ${sName}`}
-                                    >
-                                        <TrashIcon />
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </div>
-            </div>
-        </InfoModal>
-    );
-};
-
-interface PointAllocatorProps {
-    items: string[];
-    values: Record<string, number>;
-    onChange: (item: string, value: number) => void;
-    pool: number[];
-    translationPrefix?: string;
-    baseValue?: number;
-    customRenderer?: (item: string) => React.ReactNode;
-    renderAfterItem?: (item: string, value: number) => React.ReactNode;
-    colorClass?: string;
-    accentColorClass?: string;
-}
-
-const PointAllocator: React.FC<PointAllocatorProps> = ({ 
-    items: aItems, 
-    values: oValues, 
-    onChange: fnOnChange, 
-    pool: aPool, 
-    translationPrefix: sTranslationPrefix, 
-    baseValue: nBaseValue = 0, 
-    customRenderer: fnCustomRenderer, 
-    renderAfterItem: fnRenderAfterItem,
-    colorClass = "bg-red-900/40",
-    accentColorClass = "border-red-500 shadow-[0_0_15px_rgba(220,38,38,0.5)] ring-1 ring-red-400"
-}) => {
-    const { t: fnT } = useI18n();
-    const [sActiveItem, fnSetActiveItem] = useState<string | null>(null);
-
-    const aSortedPool = useMemo(() => [...aPool].sort((a: number, b: number) => b - a), [aPool]);
-    const aAssignedValues = useMemo(() => aItems.map(sItem => oValues[sItem] || nBaseValue).filter(v => v > nBaseValue), [oValues, aItems, nBaseValue]);
-
-    const oPoolUsage = useMemo(() => {
-        const oCounts = aSortedPool.reduce((oAcc, nVal) => {
-            oAcc[nVal] = (oAcc[nVal] || 0) + 1;
-            return oAcc;
-        }, {} as Record<number, number>);
-        const oUsed = aAssignedValues.reduce((oAcc, nVal) => {
-            oAcc[nVal] = (oAcc[nVal] || 0) + 1;
-            return oAcc;
-        }, {} as Record<number, number>);
-        const oAvailable = { ...oCounts };
-        Object.keys(oUsed).forEach(k => {
-            const nKey = parseInt(k);
-            if (oAvailable[nKey]) {
-                 oAvailable[nKey] = Math.max(0, oAvailable[nKey] - oUsed[nKey]);
-            }
-        });
-        return { counts: oCounts, used: oUsed, available: oAvailable };
-    }, [aSortedPool, aAssignedValues]);
-
-    const oGroups = useMemo((): Record<string, string[]> => {
-        if (aItems.length <= 3) return { [fnT('finishingTouches.disciplines.title')]: aItems };
-        if (aItems.length === 9) {
-            return {
-                [fnT('characterSheet.attributes.physical')]: aItems.slice(0, 3),
-                [fnT('characterSheet.attributes.social')]: aItems.slice(3, 6),
-                [fnT('characterSheet.attributes.mental')]: aItems.slice(6, 9)
-            };
-        }
-        return {
-            [fnT('characterSheet.skills.physical')]: aItems.slice(0, 9),
-            [fnT('characterSheet.skills.social')]: aItems.slice(9, 18),
-            [fnT('characterSheet.skills.mental')]: aItems.slice(18, 27)
-        };
-    }, [aItems, fnT]);
-
-    const oItemNames = useMemo(() => {
-        const oNames: Record<string, string> = {};
-        aItems.forEach(sItem => {
-            oNames[sItem] = sTranslationPrefix ? fnT(`${sTranslationPrefix}.${sItem}`) : sItem;
-        });
-        return oNames;
-    }, [aItems, sTranslationPrefix, fnT]);
-
-    const bIsPoolComplete = Object.values(oPoolUsage.available).every(val => val === 0);
-
-    const remainingSummary=Object.entries(oPoolUsage.available).filter(([,n])=>Number(n)>0).sort(([a],[b])=>Number(b)-Number(a)).map(([dots,count])=>`${count} de ${dots}`).join(' · ');
-
-    const fnHandleItemInteraction = (sItem: string) => {
-        fnSetActiveItem(sActiveItem === sItem ? null : sItem);
-    };
-
-    return (
-        <div className="space-y-2">
-            <p className="mb-4 rounded-lg border border-gray-700 p-3 text-sm text-gray-300" role="status">{remainingSummary?`Falta distribuir: ${remainingSummary}`:'Distribuição preenchida'}</p>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                {Object.entries(oGroups).map(([sGroupName, aGroupItems]) => (
-                    <div key={sGroupName} className={Object.keys(oGroups).length === 1 ? "lg:col-span-3" : ""}>
-                         {Object.keys(oGroups).length > 1 && (
-                            <h3 className="text-red-500 font-bold text-lg mb-1 border-b border-gray-700 pb-1 font-cinzel">{sGroupName}</h3>
-                         )}
-                        <div className="space-y-2">
-                            {(aGroupItems as string[]).map(sItem => {
-                                const nValue = oValues[sItem] || nBaseValue;
-                                return (
-                                <div key={sItem} className="relative group">
-                                    <HelpLabel block title={oItemNames[sItem]||sItem} content={<FifthEditionReference id={sItem}/>}><button
-                                        onClick={() => fnHandleItemInteraction(sItem)}
-                                        className={`
-                                            w-full flex justify-between items-center p-2 rounded-md border transition-all duration-200
-                                            ${sActiveItem === sItem
-                                                ? 'bg-gray-800 border-red-500 ring-1 ring-red-500 shadow-lg'
-                                                : 'bg-gray-800/60 border-gray-700 hover:border-gray-500 hover:bg-gray-700'
-                                            }
-                                        `}
-                                    >
-                                        <span className="font-bold text-gray-200 text-sm">
-                                            {fnCustomRenderer ? fnCustomRenderer(sItem) : oItemNames[sItem]}
-                                        </span>
-                                        <div className="flex items-center gap-3">
-                                            <span className={`text-xl font-bold w-6 text-right ${nValue > nBaseValue ? 'text-red-400' : 'text-gray-600'}`}>
-                                                {nValue}
-                                            </span>
-                                            <div className="flex flex-shrink-0 space-x-1">
-                                                 {DOTS_ARRAY_5.map((nI) => (
-                                                    <div 
-                                                        key={nI} 
-                                                        className={`
-                                                            w-2.5 h-2.5 rounded-full border transition-all duration-300
-                                                            ${nValue > nI ? 'bg-red-600 border-red-400 shadow-[0_0_6px_rgba(220,38,38,0.7)]' : 'bg-transparent border-gray-600'}
-                                                        `}
-                                                    ></div>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </button></HelpLabel>
-                                    {(oValues[sItem] || 0) > 0 && fnRenderAfterItem && (
-                                        <div className="mt-2 ml-2">
-                                            {fnRenderAfterItem(sItem, oValues[sItem])}
-                                        </div>
-                                    )}
-                                    {sActiveItem === sItem && (
-                                        <InfoModal title={sTranslationPrefix ? oItemNames[sItem] : sItem} onClose={() => fnSetActiveItem(null)}>
-                                            <div className="space-y-6">
-                                                <details><summary>Consultar descrição</summary><FifthEditionReference id={sItem}/></details>
-                                                <div className="flex justify-center gap-3 flex-wrap">
-                                                    {DOTS_ARRAY_6.map((nVal) => {
-                                                        const nCount = oPoolUsage.available[nVal] || 0;
-                                                        const bIsCurrent = (oValues[sItem] || nBaseValue) === nVal;
-                                                        const bIsDisabled = nCount === 0 && !bIsCurrent && nVal > 0;
-                                                        if (nVal === 0 && nBaseValue > 0) return null;
-                                                        return (
-                                                            <button
-                                                                key={nVal}
-                                                                disabled={bIsDisabled}
-                                                                onClick={() => { fnOnChange(sItem, nVal); fnSetActiveItem(null); }}
-                                                                className={`
-                                                                    w-14 h-14 rounded-full border-2 font-bold flex flex-col items-center justify-center transition-all duration-200
-                                                                    ${bIsCurrent
-                                                                        ? 'bg-red-600 border-red-400 text-white shadow-[0_0_20px_rgba(220,38,38,0.5)] scale-110'
-                                                                        : bIsDisabled
-                                                                            ? 'bg-gray-800 border-gray-700 text-gray-700 cursor-not-allowed opacity-30'
-                                                                            : 'bg-gray-700 border-gray-500 text-gray-300 hover:border-red-500 hover:text-white hover:bg-gray-600'}
-                                                                `}
-                                                            >
-                                                                <span className="text-xl">{nVal}</span>
-                                                                <span className="text-[10px] font-bold">{nCount}</span>
-                                                            </button>
-                                                        );
-                                                    })}
-                                                </div>
-
-                                            </div>
-                                        </InfoModal>
-                                    )}
-                                </div>
-                            )})}
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
-};
-
-// --- DISCIPLINE POWER SELECTOR --- //
-interface DisciplinePowerSelectorProps {
-    disciplineKey: string;
-    dots: number;
-    selectedPowerIds: string[];
-    onSelectPowers: (ids: string[]) => void;
-    disciplineDetails: DisciplineDetail;
-    allDisciplines: Disciplines;
-}
-
-const DisciplinePowerSelector: React.FC<DisciplinePowerSelectorProps> = ({ disciplineKey: sDisciplineKey, dots: nDots, selectedPowerIds: aSelectedPowerIds, onSelectPowers: fnOnSelectPowers, disciplineDetails: oDisciplineDetails, allDisciplines: oAllDisciplines }) => {
-    const { t: fnT } = useI18n();
-    const fnCheckValidity = useCallback((sTestId: string) => {
-        const oPower = oDisciplineDetails.powers.find(p => p.id === sTestId);
-        if (!oPower) return false;
-
-        // Check prerequisites
-        if (!powerPrerequisitesMet(oPower,aSelectedPowerIds)) return false;
-
-        // Check amalgams
-        if (oPower.amalgam) {
-            for (const oReq of oPower.amalgam) {
-                if ((oAllDisciplines[oReq.discipline] || 0) < oReq.level) return false;
-            }
-        }
-
-        const aTestList = [...aSelectedPowerIds, sTestId];
-        const aLevels = aTestList.map(id => {
-            return oDisciplineDetails.powers.find(p => p.id === id)?.level || 0;
-        });
-        aLevels.sort((a: number, b: number) => b - a);
-        for (let i = 0; i < aLevels.length; i++) {
-            if (aLevels[i] > nDots - i) return false;
-        }
-        return true;
-    }, [aSelectedPowerIds, nDots, oDisciplineDetails, oAllDisciplines]);
-
-    const fnTogglePower = (sPowerId: string) => {
-        if (aSelectedPowerIds.includes(sPowerId)) {
-            fnOnSelectPowers(aSelectedPowerIds.filter(id => id !== sPowerId));
-        } else {
-            if (aSelectedPowerIds.length < nDots && fnCheckValidity(sPowerId)) {
-                fnOnSelectPowers([...aSelectedPowerIds, sPowerId]);
-            }
-        }
-    };
-
-    return <div className="mt-4"><p className="mb-2 text-sm text-gray-300">{aSelectedPowerIds.length} / {nDots} {sDisciplineKey==='thinbloodalchemy'?'fórmulas escolhidas':'poderes escolhidos'}</p><CatalogPicker label={`${oDisciplineDetails.name} — ${sDisciplineKey==='thinbloodalchemy'?'fórmulas':'poderes'}`} multiple selected={aSelectedPowerIds} onToggle={fnTogglePower} options={oDisciplineDetails.powers.map(p=>({id:p.id,name:p.name,summary:`Nível ${p.level} · ${p.cost||'Consulte o sistema'}`,unavailable:aSelectedPowerIds.includes(p.id)?undefined:p.level>nDots?`Exige ${p.level} pontos nesta Disciplina.`:aSelectedPowerIds.length>=nDots?'Todos os espaços de poder foram preenchidos.':!fnCheckValidity(p.id)?'Exige pré-requisito, amálgama ou espaço de nível compatível.':undefined,details:<><p>{p.description}</p><p className="mt-2">{p.system}</p>{p.amalgam?.map((r,i)=><p key={i}>Amálgama: {r.discipline} {r.level}</p>)}{p.prerequisite&&<p>Pré-requisito: {oDisciplineDetails.powers.find(x=>x.id===p.prerequisite)?.name||p.prerequisite}</p>}{p.prerequisiteAny?.length&&<p>Pré-requisito (um deles): {p.prerequisiteAny.map(id=>oDisciplineDetails.powers.find(item=>item.id===id)?.name||id).join(" ou ")}</p>}</>}))}/></div>;
-};
-
-// --- NOTIFICATION COMPONENT --- //
-const Notification: React.FC<{ message: string; type: 'success' | 'error'; onClose: () => void }> = ({ message: sMessage, type: sType, onClose: fnOnClose }) => {
-    const fnOnCloseRef = useRef(fnOnClose);
-    useEffect(() => { fnOnCloseRef.current = fnOnClose; }, [fnOnClose]);
-
-    useEffect(() => {
-        const timer = setTimeout(() => fnOnCloseRef.current(), 3000);
-        return () => clearTimeout(timer);
-        // Only restart the auto-dismiss countdown when the toast's content actually changes,
-        // not on every parent re-render (which would otherwise recreate fnOnClose and reset the timer).
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [sMessage, sType]);
-
-    return (
-        <div role="status" aria-live="polite" className={`fixed bottom-4 right-4 px-6 py-3 rounded-lg shadow-2xl border flex items-center gap-3 z-50 animate-fadeInUp ${
-            sType === 'success' ? 'bg-gray-900 border-green-500 text-green-400' : 'bg-gray-900 border-red-500 text-red-400'
-        }`}>
-            {sType === 'success' ? <CheckCircle /> : <ExclamationCircle />}
-            <span className="font-bold">{sMessage}</span>
-        </div>
-    );
-};
-
-// --- GOTHIC BACKGROUND STYLE --- //
-const gothicBackgroundStyle = {background:'var(--app-bg)'};
 
 // --- APP COMPONENT --- //
 const SF20Creation = lazy(() => import('./components/SF20Creation').then(module => ({ default: module.SF20Creation })));
@@ -503,11 +81,10 @@ const OtherClassicCreation = lazy(() => import('./components/OtherClassicCreatio
 })));
 
 const App: React.FC = () => {
-    const { t: fnT, locale: sLocale, setLocale: fnSetLocale } = useI18n();
-    const theme=useTheme();
+    const { t: fnT } = useI18n();
+    const theme = useTheme();
 
     // Performance Optimization: Memoize core data objects to avoid redundant translation lookups and object reconstructions on every render.
-    // These objects are relatively large and expensive to build, so memoizing them provides a measurable speed boost during state updates.
     const oClanDetails = useMemo(() => fnGetClanDetails(fnT), [fnT]);
     const oDisciplineDetails = useMemo(() => fnGetDisciplineDetails(fnT), [fnT]);
     const aPredatorTypes = useMemo(() => fnGetPredatorTypes(fnT), [fnT]);
@@ -534,23 +111,14 @@ const App: React.FC = () => {
 
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, [nStep,view]);
+    }, [nStep, view]);
     const [oCharacter, fnSetCharacter] = useState<Character>(oInitialCharacter);
-    const [activeSaveName,setActiveSaveName]=useState<string|null>(null);
-    const [sf20Session, setSF20Session] = useState<string | null>(null);
-    const [m20Session, setM20Session] = useState<string | null>(null);
-    const [expansionSession, setExpansionSession] = useState<{ key: string; edition: ExpansionEdition } | null>(null);
-    const [wraithSession, setWraithSession] = useState<{ key: string; edition: WraithEdition } | null>(null);
-    const [orientSession, setOrientSession] = useState<string | null>(null);
-    const [w2Session, setW2Session] = useState<{ key: string; edition: GarouEdition } | null>(null);
-    const [otherSession, setOtherSession] = useState<{ key: string; edition: OtherEdition } | null>(null);
-    const [exaltedSession, setExaltedSession] = useState<{edition: ExaltedEdition; key: string} | null>(null);
-    const [darkMageSession, setDarkMageSession] = useState<string | null>(null);
-    const [v20Session, setV20Session] = useState<string | null>(null);
-    useEffect(() => theme.setGame(v20Session ? GameType.Vampire : oCharacter.gameType), [v20Session, oCharacter.gameType]);
-    const characterRef=useRef(oCharacter);
-    characterRef.current=oCharacter;
-    const fnApplyTransaction=(transform:(current:Character)=>Character)=>{
+    const [activeSaveName, setActiveSaveName] = useState<string | null>(null);
+    const [classicSession, setClassicSession] = useState<ClassicSession | null>(null);
+    useEffect(() => theme.setGame(classicSession?.kind === 'v20' ? GameType.Vampire : oCharacter.gameType), [classicSession, oCharacter.gameType]);
+    const characterRef = useRef(oCharacter);
+    characterRef.current = oCharacter;
+    const fnApplyTransaction = (transform: (current: Character) => Character) => {
         const current = characterRef.current;
         let next = reconcileHighHumanity(transform(current));
         const oldCapacity = trackCapacity(current, 'health');
@@ -567,67 +135,83 @@ const App: React.FC = () => {
         characterRef.current = next;
         fnSetCharacter(next);
     };
-    useEffect(()=>setCompleted(Boolean(oCharacter.creationCompletedAt)),[oCharacter.creationCompletedAt]);
+    useEffect(() => setCompleted(Boolean(oCharacter.creationCompletedAt)), [oCharacter.creationCompletedAt]);
 
-    useEffect(()=>{
-        if(view!=='home'&&oCharacter.gameType){
-            try {localStorage.setItem('whitewolf_draft_v2',JSON.stringify({...oCharacter,schemaVersion:SCHEMA_VERSION}));localStorage.setItem('whitewolf_draft_save_v1',activeSaveName||'');setDraftSummary({name:oCharacter.name,gameType:oCharacter.gameType});setSaveStatus('Rascunho salvo neste navegador');} catch {setSaveStatus('Não foi possível salvar o rascunho. Exporte JSON para preservar suas escolhas.');}
+    useEffect(() => {
+        if (view !== 'home' && oCharacter.gameType) {
+            const savedDraft = writeStorage(STORAGE_KEYS.draft, JSON.stringify({ ...oCharacter, schemaVersion: SCHEMA_VERSION }));
+            if (savedDraft.ok) {
+                writeStorage(STORAGE_KEYS.draftSaveName, activeSaveName || '');
+                setDraftSummary({ name: oCharacter.name, gameType: oCharacter.gameType });
+                setSaveStatus('Rascunho salvo neste navegador');
+            } else if (savedDraft.quotaExceeded) {
+                setSaveStatus('Armazenamento local cheio. Exporte JSON para preservar suas escolhas.');
+            } else {
+                setSaveStatus('Não foi possível salvar o rascunho. Exporte JSON para preservar suas escolhas.');
+            }
         }
-    },[oCharacter,view,activeSaveName]);
+    }, [oCharacter, view, activeSaveName]);
     const fnNormalizeCharacter = useCallback(parseCharacter, []);
     const aAdvantagesAndFlaws = useMemo(() => fnGetAdvantagesAndFlaws(fnT, oCharacter.gameType), [fnT, oCharacter.gameType]);
     const [bShowStorage, fnSetShowStorage] = useState(false);
     const [sStorageMode, fnSetStorageMode] = useState<'save' | 'load'>('save');
-    const [oNotification, fnSetNotification] = useState<{message: string, type: 'success' | 'error'} | null>(null);
-    const [oActiveDetail, fnSetActiveDetail] = useState<{title: string, content: React.ReactNode} | null>(null);
+    const [oNotification, fnSetNotification] = useState<{ message: string, type: 'success' | 'error' } | null>(null);
+    const [oActiveDetail, fnSetActiveDetail] = useState<{ title: string, content: React.ReactNode } | null>(null);
 
     const aSteps = CREATION_STEPS;
-    const [panels,setPanels]=useState({nature:'tribe',capacities:'attributes',powers:'predator',resources:'advantages'});
-    const [draftSummary,setDraftSummary]=useState<{name:string;gameType:GameType}|null>(()=>{
-        try{const raw=localStorage.getItem('whitewolf_draft_v2');if(raw){const c=parseCharacter(JSON.parse(raw));return {name:c.name,gameType:c.gameType};}}catch{}return null;
+    const [panels, setPanels] = useState({ nature: 'tribe', capacities: 'attributes', powers: 'predator', resources: 'advantages' });
+    const [draftSummary, setDraftSummary] = useState<{ name: string; gameType: GameType } | null>(() => {
+        try {
+            const raw = readStorage(STORAGE_KEYS.draft);
+            if (raw) {
+                const c = parseCharacter(JSON.parse(raw));
+                return { name: c.name, gameType: c.gameType };
+            }
+        } catch {}
+        return null;
     });
-    const [completed,setCompleted]=useState(false);
-    const [completionRequested,setCompletionRequested]=useState(false);
-    const [saveStatus,setSaveStatus]=useState('');
-    const [showExit,setShowExit]=useState(false);
-    const [exitName,setExitName]=useState('');
-    const [exitError,setExitError]=useState('');
-    const requestHome=()=>{
-        setExitName(activeSaveName||oCharacter.name || 'Personagem sem nome');
+    const [completed, setCompleted] = useState(false);
+    const [completionRequested, setCompletionRequested] = useState(false);
+    const [saveStatus, setSaveStatus] = useState('');
+    const [showExit, setShowExit] = useState(false);
+    const [exitName, setExitName] = useState('');
+    const [exitError, setExitError] = useState('');
+    const requestHome = () => {
+        setExitName(activeSaveName || oCharacter.name || 'Personagem sem nome');
         setExitError('');
         setShowExit(true);
     };
-    const returnHome=(save:boolean)=>{
-        const name=exitName.trim();
-        if(save){
-            if(!name)return;
+    const returnHome = (save: boolean) => {
+        const name = exitName.trim();
+        if (save) {
+            if (!name) return;
             try {
-                if(name!==activeSaveName&&(localStorage.getItem(`${SAVE_PREFIX}${name}`)||localStorage.getItem(`${LEGACY_SAVE_PREFIX}${name}`))&&!window.confirm(fnT('storage.overwriteWarning')))return;
-            } catch {setExitError('Não foi possível acessar os arquivos salvos. Exporte JSON antes de sair.');return;}
-            if(!fnSaveCharacter(name)){setExitError('Não foi possível salvar. Tente novamente ou exporte JSON antes de sair.');return;}
+                if (name !== activeSaveName && fifthSaveExists(name) && !window.confirm(fnT('storage.overwriteWarning'))) return;
+            } catch { setExitError('Não foi possível acessar os arquivos salvos. Exporte JSON antes de sair.'); return; }
+            if (!fnSaveCharacter(name)) { setExitError('Não foi possível salvar. Tente novamente ou exporte JSON antes de sair.'); return; }
         }
         try {
-            if(!save){localStorage.removeItem('whitewolf_draft_v2');localStorage.removeItem('whitewolf_flow_v1');localStorage.removeItem('whitewolf_draft_save_v1');setDraftSummary(null);}
-        } catch {setExitError('Não foi possível remover o rascunho. Tente novamente.');return;}
+            if (!save) { clearFifthDraft(); setDraftSummary(null); }
+        } catch { setExitError('Não foi possível remover o rascunho. Tente novamente.'); return; }
         setShowExit(false);
         fnSetShowStorage(false);
         fnSetActiveDetail(null);
         setCompletionRequested(false);
         setView('home');
-        window.scrollTo({top:0});
+        window.scrollTo({ top: 0 });
     };
-    const allIssues=creationIssues(oCharacter);
-    useEffect(()=>{
-        if(view==='creator')try{localStorage.setItem('whitewolf_flow_v1',JSON.stringify({step:nStep,panels}));}catch{}
-    },[view,nStep,panels]);
-    const goToIssue=(issue:string)=>{const destination=issueDestination(issue,oCharacter);fnSetStep(destination.step);if(destination.panel)setPanels(prev=>({...prev,[destination.step===3?'capacities':destination.step===4?'powers':'resources']:destination.panel}));};
-    const displayIssue=(issue:string)=>aSkillList.reduce((text,skill)=>text.replace(skill,fnT('skills.list.'+skill)),issue);
-    const aValidationIssues=allIssues.filter(issue=>issueDestination(issue,oCharacter).step===nStep);
-    const setPanel=(key:keyof typeof panels,value:string)=>setPanels(prev=>({...prev,[key]:value}));
+    const allIssues = creationIssues(oCharacter);
+    useEffect(() => {
+        if (view === 'creator') writeStorage(STORAGE_KEYS.flowMeta, JSON.stringify({ step: nStep, panels }));
+    }, [view, nStep, panels]);
+    const goToIssue = (issue: string) => { const destination = issueDestination(issue, oCharacter); fnSetStep(destination.step); if (destination.panel) setPanels(prev => ({ ...prev, [destination.step === 3 ? 'capacities' : destination.step === 4 ? 'powers' : 'resources']: destination.panel })); };
+    const displayIssue = (issue: string) => aSkillList.reduce((text, skill) => text.replace(skill, fnT('skills.list.' + skill)), issue);
+    const aValidationIssues = allIssues.filter(issue => issueDestination(issue, oCharacter).step === nStep);
+    const setPanel = (key: keyof typeof panels, value: string) => setPanels(prev => ({ ...prev, [key]: value }));
 
     useEffect(() => {
         if (!oCharacter.name) {
-            const oIdentity = fnGenerateIdentity(sLocale, oCharacter.gameType); 
+            const oIdentity = fnGenerateIdentity('pt', oCharacter.gameType);
             fnSetCharacter(prev => ({
                 ...prev,
                 name: oIdentity.name,
@@ -636,7 +220,7 @@ const App: React.FC = () => {
                 concept: oIdentity.concept
             }));
         }
-    }, [sLocale]);
+    }, []);
 
     const fnUpdateCharacter = (field: keyof Character, value: any) => {
         if(field==='attributes'){
@@ -663,7 +247,7 @@ const App: React.FC = () => {
     };
 
     const fnRandomizeIdentity = () => {
-        const oIdentity = fnGenerateIdentity(sLocale, oCharacter.gameType); 
+        const oIdentity = fnGenerateIdentity('pt', oCharacter.gameType);
         fnSetCharacter(prev => ({
             ...prev,
             name: oIdentity.name,
@@ -673,62 +257,61 @@ const App: React.FC = () => {
         }));
     };
 
-    const fnSaveCharacter = (sName: string,finish=false) => {
+    const fnSaveCharacter = (sName: string, finish = false) => {
         if (typeof window !== 'undefined') {
             try {
-                const next=fnNormalizeCharacter({...oCharacter,schemaVersion:SCHEMA_VERSION,...((finish||completionRequested)&&allIssues.length===0?{creationCompletedAt:oCharacter.creationCompletedAt||new Date().toISOString()}:{})});
-                localStorage.setItem(`${SAVE_PREFIX}${sName}`, JSON.stringify(next));
+                const next = fnNormalizeCharacter({ ...oCharacter, schemaVersion: SCHEMA_VERSION, ...((finish || completionRequested) && allIssues.length === 0 ? { creationCompletedAt: oCharacter.creationCompletedAt || new Date().toISOString() } : {}) });
+                const result = writeStorage(`${STORAGE_KEYS.fifthSavePrefix}${sName}`, JSON.stringify(next));
+                if (!result.ok) {
+                    fnShowNotification(result.quotaExceeded ? 'Armazenamento local cheio. Exporte JSON para preservar a ficha.' : fnT('storage.saveError'), 'error');
+                    return false;
+                }
                 fnSetCharacter(next);
                 setActiveSaveName(sName);
                 fnShowNotification(fnT('storage.saveSuccess'));
-                if((finish||completionRequested)&&allIssues.length===0){setCompleted(true);setView('sheet');fnSetStep(REVIEW_STEP);}
-                else if(oCharacter.creationCompletedAt){setView('sheet');fnSetStep(REVIEW_STEP);}
+                if ((finish || completionRequested) && allIssues.length === 0) { setCompleted(true); setView('sheet'); fnSetStep(REVIEW_STEP); }
+                else if (oCharacter.creationCompletedAt) { setView('sheet'); fnSetStep(REVIEW_STEP); }
                 setCompletionRequested(false);
                 return true;
-            } catch (e) {
-                fnShowNotification(fnT('storage.saveError'), "error");
+            } catch {
+                fnShowNotification(fnT('storage.saveError'), 'error');
             }
         }
         return false;
     };
 
-    const fnRequestSave=()=>{
-        if(activeSaveName){fnSaveCharacter(activeSaveName);return;}
-        fnSetStorageMode('save');fnSetShowStorage(true);
+    const fnRequestSave = () => {
+        if (activeSaveName) { fnSaveCharacter(activeSaveName); return; }
+        fnSetStorageMode('save'); fnSetShowStorage(true);
     };
 
     const fnLoadCharacter = (sName: string) => {
-        if (typeof window !== 'undefined') {
-            const sData = localStorage.getItem(`${SAVE_PREFIX}${sName}`) || localStorage.getItem(`${LEGACY_SAVE_PREFIX}${sName}`);
-            if (sData) {
-                try {
-                    const oLoaded = JSON.parse(sData) as Partial<Character>;
-                    const normalized=fnNormalizeCharacter(oLoaded);
-                    fnSetCharacter(normalized);
-                    setActiveSaveName(sName);
-                    setView('sheet');
-                    fnSetStep(REVIEW_STEP);
-                    fnShowNotification(fnT('storage.loadSuccess'));
-                } catch (e) {
-                    console.error("Failed to parse save", e);
-                    fnShowNotification(fnT('storage.loadError'), "error");
-                }
+        const sData = readFifthSaveRaw(sName);
+        if (sData) {
+            try {
+                const oLoaded = JSON.parse(sData) as Partial<Character>;
+                const normalized = fnNormalizeCharacter(oLoaded);
+                fnSetCharacter(normalized);
+                setActiveSaveName(sName);
+                setView('sheet');
+                fnSetStep(REVIEW_STEP);
+                fnShowNotification(fnT('storage.loadSuccess'));
+            } catch (e) {
+                console.error('Failed to parse save', e);
+                fnShowNotification(fnT('storage.loadError'), 'error');
             }
         }
     };
 
     const fnDeleteCharacter = (sName: string) => {
-        if (typeof window !== 'undefined') {
-            localStorage.removeItem(`${SAVE_PREFIX}${sName}`);
-            localStorage.removeItem(`${LEGACY_SAVE_PREFIX}${sName}`);
-            fnShowNotification(fnT('storage.deleteSuccess', { name: sName }));
-        }
+        deleteFifthSave(sName);
+        fnShowNotification(fnT('storage.deleteSuccess', { name: sName }));
     };
 
     const fnResetCharacter = () => {
         if (window.confirm(fnT('common.resetWarning'))) {
             setActiveSaveName(null);
-            const oIdentity = fnGenerateIdentity(sLocale, oCharacter.gameType); 
+            const oIdentity = fnGenerateIdentity('pt', oCharacter.gameType);
             fnSetCharacter({
                 ...oInitialCharacter,
                 name: oIdentity.name,
@@ -737,13 +320,13 @@ const App: React.FC = () => {
                 concept: oIdentity.concept
             });
             fnSetStep(1);
-            setView('home'); 
+            setView('home');
             fnShowNotification(fnT('common.resetSuccess'));
         }
     };
 
     const fnExportJSON = () => {
-        const sData = JSON.stringify({...oCharacter,schemaVersion:SCHEMA_VERSION}, null, 2);
+        const sData = JSON.stringify({ ...oCharacter, schemaVersion: SCHEMA_VERSION }, null, 2);
         const blob = new Blob([sData], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -756,92 +339,11 @@ const App: React.FC = () => {
     const [, refreshClassicLibrary] = useState(0);
 
     async function openClassicCharacter(oLoaded: Record<string, unknown> | null) {
-        if (oLoaded?.edition === 'sf20') {
-            const imported = parseFighter(oLoaded);
-            const key = fighterKey();
-            localStorage.setItem(key, JSON.stringify(imported));
-            setView('home');
-            setSF20Session(key);
-            return true;
-        }
-        if (isMageEdition(oLoaded?.edition)) {
-            const imported = parseMage(oLoaded);
-            const key = mageKey(imported.edition);
-            localStorage.setItem(key, JSON.stringify(imported));
-            setView('home');
-            setM20Session(key);
-            return true;
-        }
-        if (isExpansionEdition(oLoaded?.edition)) {
-            const { loadExpansionBook, parseExpansion } = await import('./lib/expansions');
-            await loadExpansionBook(oLoaded.edition);
-            const imported = parseExpansion(oLoaded);
-            const key = expansionKey(imported.edition);
-            localStorage.setItem(key, JSON.stringify(imported));
-            setView('home');
-            setExpansionSession({ key, edition: imported.edition });
-            return true;
-        }
-        if (isWraithEdition(oLoaded?.edition)) {
-            const { parseWraith } = await import('./lib/wraith');
-            const imported = parseWraith(oLoaded);
-            const key = wraithSaveKey(imported.edition);
-            localStorage.setItem(key, JSON.stringify(imported));
-            setView('home');
-            setWraithSession({ key, edition: imported.edition });
-            return true;
-        }
-        if (oLoaded?.edition === 'orient') {
-            const imported = parseOrient(oLoaded);
-            const key = orientSaveKey();
-            localStorage.setItem(key, JSON.stringify(imported));
-            setView('home');
-            setOrientSession(key);
-            return true;
-        }
-        if (oLoaded?.edition === 'w2' || oLoaded?.edition === 'w3') {
-            const {parseW2} = await import('./lib/w2');
-            const imported = parseW2(oLoaded);
-            const key = w2SaveKey(imported.edition);
-            localStorage.setItem(key, JSON.stringify(imported));
-            setView('home');
-            setW2Session({ key, edition: imported.edition });
-            return true;
-        }
-        if (isOtherEdition(oLoaded?.edition)) {
-            const imported = parseOtherCharacter(oLoaded);
-            const key = otherSaveKey(imported.edition);
-            localStorage.setItem(key, JSON.stringify(imported));
-            setView('home');
-            setOtherSession({ key, edition: imported.edition });
-            return true;
-        }
-        if (isExalted(oLoaded?.edition)) {
-            const edition = oLoaded.edition;
-            const imported = parseExalted(oLoaded, edition);
-            const key = exaltedSaveKey(edition);
-            localStorage.setItem(key, JSON.stringify(imported));
-            setView('home');
-            setExaltedSession({ edition, key });
-            return true;
-        }
-        if (oLoaded?.edition === 'darkMage') {
-            const imported = parseDarkMage(oLoaded);
-            const key = darkMageSaveKey();
-            localStorage.setItem(key, JSON.stringify(imported));
-            setView('home');
-            setDarkMageSession(key);
-            return true;
-        }
-        if (isVampireEdition(oLoaded?.edition)) {
-            const imported = parseV20Character(oLoaded);
-            const key = newV20SaveKey(imported.edition);
-            localStorage.setItem(key, JSON.stringify(imported));
-            setView('home');
-            setV20Session(key);
-            return true;
-        }
-        return false;
+        const session = await importClassicCharacter(oLoaded);
+        if (!session) return false;
+        setView('home');
+        setClassicSession(session);
+        return true;
     }
 
     const fnImportJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -965,10 +467,10 @@ const App: React.FC = () => {
                         </div>
                         <p className="text-gray-400 mb-6 italic">{fnT('concept.subtitle')}</p>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-                            <Input id="char-name" onGenerate={()=>fnUpdateCharacter('name',fnGenerateName(sLocale,undefined,oCharacter.gameType,oCharacter.name))} label={fnT('concept.name')} value={oCharacter.name} onChange={e => fnUpdateCharacter('name', e.target.value)} isWerewolf={oCharacter.gameType === GameType.Werewolf} />
-                            <Input id="char-mentor" onGenerate={()=>{const key=oCharacter.gameType===GameType.Werewolf?'mentor':'sire';fnUpdateCharacter(key,fnGenerateName(sLocale,undefined,oCharacter.gameType,oCharacter[key]||''));}} label={oCharacter.gameType === GameType.Werewolf ? fnT('characterSheet.mentor') : fnT('concept.sire')} value={oCharacter.gameType === GameType.Werewolf ? (oCharacter.mentor || '') : oCharacter.sire} onChange={e => fnUpdateCharacter(oCharacter.gameType === GameType.Werewolf ? 'mentor' : 'sire', e.target.value)} placeholder={oCharacter.gameType === GameType.Werewolf ? fnT('concept.mentorPlaceholder') : fnT('concept.sirePlaceholder')} isWerewolf={oCharacter.gameType === GameType.Werewolf} />
+                            <Input id="char-name" onGenerate={()=>fnUpdateCharacter('name',fnGenerateName('pt',undefined,oCharacter.gameType,oCharacter.name))} label={fnT('concept.name')} value={oCharacter.name} onChange={e => fnUpdateCharacter('name', e.target.value)} isWerewolf={oCharacter.gameType === GameType.Werewolf} />
+                            <Input id="char-mentor" onGenerate={()=>{const key=oCharacter.gameType===GameType.Werewolf?'mentor':'sire';fnUpdateCharacter(key,fnGenerateName('pt',undefined,oCharacter.gameType,oCharacter[key]||''));}} label={oCharacter.gameType === GameType.Werewolf ? fnT('characterSheet.mentor') : fnT('concept.sire')} value={oCharacter.gameType === GameType.Werewolf ? (oCharacter.mentor || '') : oCharacter.sire} onChange={e => fnUpdateCharacter(oCharacter.gameType === GameType.Werewolf ? 'mentor' : 'sire', e.target.value)} placeholder={oCharacter.gameType === GameType.Werewolf ? fnT('concept.mentorPlaceholder') : fnT('concept.sirePlaceholder')} isWerewolf={oCharacter.gameType === GameType.Werewolf} />
                             <div className="md:col-span-2">
-                                <TextArea autoGrow id="char-concept" onGenerate={()=>fnUpdateCharacter('concept',fnGenerateConcept(sLocale,undefined,oCharacter.gameType,oCharacter.concept).concept)} label={fnT('concept.concept')} value={oCharacter.concept} onChange={e => fnUpdateCharacter('concept', e.target.value)} placeholder={fnT('concept.conceptPlaceholder')} isWerewolf={oCharacter.gameType === GameType.Werewolf} />
+                                <TextArea autoGrow id="char-concept" onGenerate={()=>fnUpdateCharacter('concept',fnGenerateConcept('pt',undefined,oCharacter.gameType,oCharacter.concept).concept)} label={fnT('concept.concept')} value={oCharacter.concept} onChange={e => fnUpdateCharacter('concept', e.target.value)} placeholder={fnT('concept.conceptPlaceholder')} isWerewolf={oCharacter.gameType === GameType.Werewolf} />
                             </div>
                             <div><TextArea autoGrow id="char-ambition" onGenerate={()=>fnUpdateCharacter('ambition',generateStoryIdea(oCharacter.gameType,'ambition',oCharacter.ambition))} label={fnT('concept.ambition')} value={oCharacter.ambition} onChange={e => fnUpdateCharacter('ambition', e.target.value)} placeholder={fnT('concept.ambitionPlaceholder')} isWerewolf={oCharacter.gameType === GameType.Werewolf} /></div>
                             <div><TextArea autoGrow id="char-desire" onGenerate={()=>fnUpdateCharacter('desire',generateStoryIdea(oCharacter.gameType,'desire',oCharacter.desire))} label={fnT('concept.desire')} value={oCharacter.desire} onChange={e => fnUpdateCharacter('desire', e.target.value)} placeholder={fnT('concept.desirePlaceholder')} isWerewolf={oCharacter.gameType === GameType.Werewolf} /></div>
@@ -1458,178 +960,145 @@ const App: React.FC = () => {
         }
     };
 
-    if (sf20Session) return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <Suspense fallback={<p role="status">Carregando criação…</p>}><SF20Creation storageKey={sf20Session} onBack={() => setSF20Session(null)} /></Suspense>
-    </div>;
-    let sf20Characters: ReturnType<typeof listFighters> = [];
-    if (view === 'home' && !m20Session && !v20Session) {
-        try { sf20Characters = listFighters(localStorage); } catch { /* Storage may be disabled. */ }
-    }
-    let m20Characters: ReturnType<typeof listMages> = [];
-    let mage2Characters: ReturnType<typeof listMages> = [];
-    let mage3Characters: ReturnType<typeof listMages> = [];
-    if (view === 'home' && !m20Session && !v20Session) {
-        try {
-            m20Characters = listMages(localStorage);
-            mage2Characters = listMages(localStorage, 'mage2');
-            mage3Characters = listMages(localStorage, 'mage3');
-        } catch { /* Storage may be disabled. */ }
-    }
-    if (m20Session) return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <Suspense fallback={<p role="status">Carregando criação…</p>}><M20Creation key={m20Session} storageKey={m20Session} onBack={() => setM20Session(null)} /></Suspense>
-    </div>;
-
-    if (expansionSession) return <div key={expansionSession.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <Suspense fallback={<p role="status">Carregando criação…</p>}>
-            <ExpansionCreation edition={expansionSession.edition} storageKey={expansionSession.key} onBack={() => setExpansionSession(null)} />
-        </Suspense>
-    </div>;
-
-    if (wraithSession) return <div key={wraithSession.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <Suspense fallback={<p role="status">Carregando Aparição…</p>}>
-            <WraithCreation edition={wraithSession.edition} storageKey={wraithSession.key} onBack={() => setWraithSession(null)} />
-        </Suspense>
-    </div>;
-
-    if (orientSession) return <div key={orientSession} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <Suspense fallback={<p role="status">Carregando ficha…</p>}>
-            <OrientCreation storageKey={orientSession} onBack={() => setOrientSession(null)} />
-        </Suspense>
-    </div>;
-
-    if (w2Session) return <div key={w2Session.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <Suspense fallback={<p role="status">Carregando ficha…</p>}>
-            <W2Creation edition={w2Session.edition} storageKey={w2Session.key} onBack={() => setW2Session(null)} />
-        </Suspense>
-    </div>;
-    if (otherSession) return <div key={otherSession.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <Suspense fallback={<p role="status">Carregando ficha…</p>}>
-            <OtherClassicCreation edition={otherSession.edition} storageKey={otherSession.key} onBack={() => setOtherSession(null)} />
-        </Suspense>
-    </div>;
-
-    if (exaltedSession) return <div key={exaltedSession.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <Suspense fallback={<p role="status">Carregando criação…</p>}>
-            <ExaltedCreation edition={exaltedSession.edition} storageKey={exaltedSession.key} onBack={() => setExaltedSession(null)} />
-        </Suspense>
-    </div>;
-    if (darkMageSession) return <div key={darkMageSession} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <Suspense fallback={<p role="status">Carregando criação…</p>}><DarkMageCreation storageKey={darkMageSession} onBack={() => setDarkMageSession(null)} /></Suspense>
-    </div>;
-    let v20Characters: ReturnType<typeof listV20Characters> = [];
-    let w2Characters: typeof v20Characters = [];
-    let w3Characters: typeof v20Characters = [];
-    let orientCharacters: typeof v20Characters = [];
-    let ebonyCharacters: typeof v20Characters = [];
-    let ghoulCharacters: typeof v20Characters = [];
-    let medievalCharacters: typeof v20Characters = [];
-    let victorianCharacters: typeof v20Characters = [];
-    let exaltedCharacters: Record<ExaltedEdition, { key: string; name: string; complete: boolean }[]> = { exalted2: [], exalted3: [] };
-    let darkMageCharacters: typeof v20Characters = [];
-    let v3Characters: typeof v20Characters = [];
-    let v2Characters: typeof v20Characters = [];
-    let v1Characters: typeof v20Characters = [];
-    const expansionCharacters: Record<ExpansionEdition, typeof v20Characters> = { hunted1: [], awakening1: [], hunter1: [], daFae: [], lost1: [], promethean1: [], geist1: [] };
-    const wraithCharacters: Record<WraithEdition, typeof v20Characters> = { wr1: [], wr2: [], wr20: [] };
-    const otherCharacters: Record<OtherEdition, typeof v20Characters> = { mummy1: [], mummy2: [], demon: [], awakening2: [], geist2: [], vigil1: [], vigil2: [], slasher: [], darkness1: [], darkness2: [], forsaken1: [], forsaken2: [], requiem1: [], requiem2: [], changeling2: [] };
-    if (view === 'home' && !v20Session) {
-        try { v20Characters = listV20Characters(localStorage); v2Characters = listV20Characters(localStorage, 'v2');
-            for (const edition of expansionEditions) expansionCharacters[edition] = expansionLibrary(localStorage, edition);
-            for (const edition of wraithEditions) wraithCharacters[edition] = wraithLibrary(localStorage, edition);
-            w2Characters = w2Library(localStorage);
-            w3Characters = w2Library(localStorage, 'w3');
-            orientCharacters = orientLibrary(localStorage);
-            ebonyCharacters = listV20Characters(localStorage, 'ebony');
-            ghoulCharacters = listV20Characters(localStorage, 'ghoul');
-            medievalCharacters = listV20Characters(localStorage, 'medieval');
-            victorianCharacters = listV20Characters(localStorage, 'victorian');
-            exaltedCharacters = { exalted2: exaltedLibrary(localStorage, 'exalted2'), exalted3: exaltedLibrary(localStorage, 'exalted3') };
-            darkMageCharacters = darkMageLibrary(localStorage);
-            v3Characters = listV20Characters(localStorage, 'v3');
-            v1Characters = listV20Characters(localStorage, 'v1');
-            for (const edition of Object.keys(otherTitles).filter(isOtherEdition)) otherCharacters[edition] = otherLibrary(localStorage, edition); } catch { /* Storage may be disabled. */ }
-    }
-    if (v20Session) return <div key={v20Session} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <Suspense fallback={<p role="status">Carregando criação…</p>}><V20Creation storageKey={v20Session} onBack={() => setV20Session(null)} /></Suspense>
-    </div>;
-
-    const fifthSaves: {name:string; game:string; complete:boolean}[] = [];
-    if (view === 'home') try {
-        const names = new Set<string>();
-        for (let index = 0; index < localStorage.length; index++) {
-            const key = localStorage.key(index);
-            const prefix = key?.startsWith(SAVE_PREFIX) ? SAVE_PREFIX : key?.startsWith(LEGACY_SAVE_PREFIX) ? LEGACY_SAVE_PREFIX : undefined;
-            if (key && prefix) names.add(key.slice(prefix.length));
-        }
-        for (const name of [...names].sort()) {
-            try {
-                const value = JSON.parse(localStorage.getItem(SAVE_PREFIX + name) ?? localStorage.getItem(LEGACY_SAVE_PREFIX + name) ?? 'null');
-                if (value) fifthSaves.push({name, game:value.gameType === GameType.Werewolf ? 'Lobisomem: O Apocalipse' : 'Vampiro: A Máscara', complete:!!value.creationCompletedAt});
-            } catch { /* Ignore unreadable records. */ }
-        }
-    } catch { /* Storage may be disabled. */ }
-
-    if(view==='home')return <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
-        <StartScreen onLibraryOpen={() => refreshClassicLibrary(value => value + 1)} fifthSaves={fifthSaves} onOpenFifth={fnLoadCharacter} onDeleteFifth={name => {fnDeleteCharacter(name); refreshClassicLibrary(value => value + 1);}} draft={draftSummary} v1Characters={v1Characters} otherCharacters={otherCharacters}
-            onStartClassicNpc={async (edition, role, scale) => {
-                const { generateClassicNpc } = await import('./lib/classicNpc');
-                if (!await openClassicCharacter(await generateClassicNpc(edition, role, scale, sLocale))) {
-                    throw new Error('A edição escolhida não tem um criador de fichas associado.');
-                }
-            }}
-            expansionCharacters={expansionCharacters} onStartExpansion={(edition, key) => setExpansionSession({ edition, key: key ?? expansionKey(edition) })}
-            wraithCharacters={wraithCharacters} onStartWraith={(edition, key) => setWraithSession({ edition, key: key ?? wraithSaveKey(edition) })}
-            w2Characters={w2Characters} w3Characters={w3Characters} onStartW2={async (edition, key) => {
-                if (key) try {
-                    const { parseW2 } = await import('./lib/w2');
-                    parseW2(JSON.parse(localStorage.getItem(key) ?? 'null'));
-                } catch {
-                    fnShowNotification('Não foi possível abrir a ficha de Lobisomem. O arquivo salvo foi preservado.', 'error');
-                    return;
-                }
-                setW2Session({ edition, key: key ?? w2SaveKey(edition) });
-            }}
-            orientCharacters={orientCharacters} onStartOrient={key => setOrientSession(key ?? orientSaveKey())}
-            ebonyCharacters={ebonyCharacters} onStartEbony={key => setV20Session(key ?? newV20SaveKey('ebony'))}
-            exaltedCharacters={exaltedCharacters} onStartExalted={(edition, key) => setExaltedSession({ edition, key: key ?? exaltedSaveKey(edition) })}
-            historicalCharacters={{ medieval: medievalCharacters, ghoul: ghoulCharacters, victorian: victorianCharacters, darkMage: darkMageCharacters }}
-            onStartHistorical={(edition, key) => edition === 'darkMage'
-                ? setDarkMageSession(key ?? darkMageSaveKey()) : setV20Session(key ?? newV20SaveKey(edition))}
-            v3Characters={v3Characters} onStartV3={key => setV20Session(key ?? newV20SaveKey('v3'))}
-            onStartV1={key => setV20Session(key ?? newV20SaveKey('v1'))}
-            onStartOther={(edition, key) => setOtherSession({ edition, key: key ?? otherSaveKey(edition) })} sf20Characters={sf20Characters} onStartSF20={key => setSF20Session(key ?? fighterKey())} onDeleteSF20={key => {
-            try {
-                localStorage.removeItem(key);
-                refreshClassicLibrary(revision => revision + 1);
-            } catch {
-                fnShowNotification('Não foi possível excluir a ficha SF20.', 'error');
+    if (classicSession) {
+        const closeClassic = () => setClassicSession(null);
+        const renderClassic = () => {
+            switch (classicSession.kind) {
+                case 'sf20': return <SF20Creation storageKey={classicSession.key} onBack={closeClassic} />;
+                case 'm20': return <M20Creation key={classicSession.key} storageKey={classicSession.key} onBack={closeClassic} />;
+                case 'expansion': return <ExpansionCreation edition={classicSession.edition} storageKey={classicSession.key} onBack={closeClassic} />;
+                case 'wraith': return <WraithCreation edition={classicSession.edition} storageKey={classicSession.key} onBack={closeClassic} />;
+                case 'orient': return <OrientCreation storageKey={classicSession.key} onBack={closeClassic} />;
+                case 'w2': return <W2Creation edition={classicSession.edition} storageKey={classicSession.key} onBack={closeClassic} />;
+                case 'other': return <OtherClassicCreation edition={classicSession.edition} storageKey={classicSession.key} onBack={closeClassic} />;
+                case 'exalted': return <ExaltedCreation edition={classicSession.edition} storageKey={classicSession.key} onBack={closeClassic} />;
+                case 'darkMage': return <DarkMageCreation storageKey={classicSession.key} onBack={closeClassic} />;
+                case 'v20': return <V20Creation storageKey={classicSession.key} onBack={closeClassic} />;
             }
-        }} m20Characters={m20Characters} mage2Characters={mage2Characters} mage3Characters={mage3Characters} onStartM20={(key, edition) => setM20Session(key ?? mageKey(edition))} onDeleteM20={key => {
-            try {
-                localStorage.removeItem(key);
+        };
+        return (
+            <div key={classicSession.key} className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+                <Suspense fallback={<p role="status">Carregando criação…</p>}>{renderClassic()}</Suspense>
+            </div>
+        );
+    }
+
+    if (view === 'home') {
+        const libs = loadClassicLibraries();
+        const fifthSaves = listFifthSaves();
+        const deleteClassicKey = (key: string, label: string) => {
+            if (removeStorage(key)) {
                 refreshClassicLibrary(revision => revision + 1);
-            } catch {
-                fnShowNotification('Não foi possível excluir a ficha M20.', 'error');
+            } else {
+                fnShowNotification(`Não foi possível excluir a ficha ${label}.`, 'error');
             }
-        }} v2Characters={v2Characters} onStartV2={key => setV20Session(key ?? newV20SaveKey('v2'))} v20Characters={v20Characters} onStartV20={key => setV20Session(key ?? newV20SaveKey())} onDeleteV20={key => {
-            try {
-                localStorage.removeItem(key);
-                refreshClassicLibrary(revision => revision + 1);
-            } catch {
-                fnShowNotification('Não foi possível excluir a ficha de Vampiro.', 'error');
-            }
-        }} onStart={(mode,game,role,scale,template,options)=>{
-            setActiveSaveName(null);
-            const identity=fnGenerateIdentity(sLocale,game);
-            if(mode==='npc'){
-                const base=createNarrativeNpc(sLocale,scale as any,fnT,game,role,options);
-                const c=template?withNpcTemplate(base,template as any):base;
-                fnSetCharacter(c);fnSetStep(REVIEW_STEP);
-            }else{fnSetCharacter({...oInitialCharacter,gameType:game,profile:'player',name:identity.name,concept:identity.concept});fnSetStep(1);setPanels({nature:'tribe',capacities:'attributes',powers:'predator',resources:'advantages'});}
-            setView('creator');
-        }} onContinue={()=>{try{const raw=localStorage.getItem('whitewolf_draft_v2');if(!raw)return;const c=parseCharacter(JSON.parse(raw));fnSetCharacter(c);setActiveSaveName(localStorage.getItem('whitewolf_draft_save_v1')||null);let step=1;try{const meta=JSON.parse(localStorage.getItem('whitewolf_flow_v1')||'{}');if(Number.isInteger(meta.step)&&meta.step>=1&&meta.step<=REVIEW_STEP)step=meta.step;if(meta.panels&&typeof meta.panels==='object')setPanels(prev=>Object.fromEntries(Object.entries(prev).map(([key,value])=>[key,typeof meta.panels[key]==='string'?meta.panels[key]:value])) as typeof prev);}catch{}fnSetStep(c.creationCompletedAt?REVIEW_STEP:step);setView(c.creationCompletedAt?'sheet':'creator');}catch(err){fnShowNotification(err instanceof Error?err.message:'Não foi possível abrir o rascunho.','error');}}} onImport={fnImportJSON}/>
-        {oNotification&&<Notification message={oNotification.message} type={oNotification.type} onClose={()=>fnSetNotification(null)}/>}
-    </div>;
+        };
+        return (
+            <div className="min-h-screen clean-creation" style={gothicBackgroundStyle}>
+                <StartScreen
+                    onLibraryOpen={() => refreshClassicLibrary(value => value + 1)}
+                    fifthSaves={fifthSaves}
+                    onOpenFifth={fnLoadCharacter}
+                    onDeleteFifth={name => { fnDeleteCharacter(name); refreshClassicLibrary(value => value + 1); }}
+                    draft={draftSummary}
+                    v1Characters={libs.v1Characters}
+                    otherCharacters={libs.otherCharacters}
+                    onStartClassicNpc={async (edition, role, scale) => {
+                        const { generateClassicNpc } = await import('./lib/classicNpc');
+                        if (!await openClassicCharacter(await generateClassicNpc(edition, role, scale, 'pt'))) {
+                            throw new Error('A edição escolhida não tem um criador de fichas associado.');
+                        }
+                    }}
+                    expansionCharacters={libs.expansionCharacters}
+                    onStartExpansion={(edition, key) => setClassicSession({ kind: 'expansion', edition, key: key ?? expansionKey(edition) })}
+                    wraithCharacters={libs.wraithCharacters}
+                    onStartWraith={(edition, key) => setClassicSession({ kind: 'wraith', edition, key: key ?? wraithSaveKey(edition) })}
+                    w2Characters={libs.w2Characters}
+                    w3Characters={libs.w3Characters}
+                    onStartW2={async (edition, key) => {
+                        if (key) try {
+                            const { parseW2 } = await import('./lib/w2');
+                            parseW2(JSON.parse(readStorage(key) ?? 'null'));
+                        } catch {
+                            fnShowNotification('Não foi possível abrir a ficha de Lobisomem. O arquivo salvo foi preservado.', 'error');
+                            return;
+                        }
+                        setClassicSession({ kind: 'w2', edition, key: key ?? w2SaveKey(edition) });
+                    }}
+                    orientCharacters={libs.orientCharacters}
+                    onStartOrient={key => setClassicSession({ kind: 'orient', key: key ?? orientSaveKey() })}
+                    ebonyCharacters={libs.ebonyCharacters}
+                    onStartEbony={key => setClassicSession({ kind: 'v20', key: key ?? newV20SaveKey('ebony') })}
+                    exaltedCharacters={libs.exaltedCharacters}
+                    onStartExalted={(edition, key) => setClassicSession({ kind: 'exalted', edition, key: key ?? exaltedSaveKey(edition) })}
+                    historicalCharacters={{
+                        medieval: libs.medievalCharacters,
+                        ghoul: libs.ghoulCharacters,
+                        victorian: libs.victorianCharacters,
+                        darkMage: libs.darkMageCharacters,
+                    }}
+                    onStartHistorical={(edition, key) => edition === 'darkMage'
+                        ? setClassicSession({ kind: 'darkMage', key: key ?? darkMageSaveKey() })
+                        : setClassicSession({ kind: 'v20', key: key ?? newV20SaveKey(edition) })}
+                    v3Characters={libs.v3Characters}
+                    onStartV3={key => setClassicSession({ kind: 'v20', key: key ?? newV20SaveKey('v3') })}
+                    onStartV1={key => setClassicSession({ kind: 'v20', key: key ?? newV20SaveKey('v1') })}
+                    onStartOther={(edition, key) => setClassicSession({ kind: 'other', edition, key: key ?? otherSaveKey(edition) })}
+                    sf20Characters={libs.sf20Characters}
+                    onStartSF20={key => setClassicSession({ kind: 'sf20', key: key ?? fighterKey() })}
+                    onDeleteSF20={key => deleteClassicKey(key, 'SF20')}
+                    m20Characters={libs.m20Characters}
+                    mage2Characters={libs.mage2Characters}
+                    mage3Characters={libs.mage3Characters}
+                    onStartM20={(key, edition) => setClassicSession({ kind: 'm20', key: key ?? mageKey(edition) })}
+                    onDeleteM20={key => deleteClassicKey(key, 'M20')}
+                    v2Characters={libs.v2Characters}
+                    onStartV2={key => setClassicSession({ kind: 'v20', key: key ?? newV20SaveKey('v2') })}
+                    v20Characters={libs.v20Characters}
+                    onStartV20={key => setClassicSession({ kind: 'v20', key: key ?? newV20SaveKey() })}
+                    onDeleteV20={key => deleteClassicKey(key, 'de Vampiro')}
+                    onStart={(mode, game, role, scale, template, options) => {
+                        setActiveSaveName(null);
+                        const identity = fnGenerateIdentity('pt', game);
+                        if (mode === 'npc') {
+                            const base = createNarrativeNpc('pt', scale as any, fnT, game, role, options);
+                            const c = template ? withNpcTemplate(base, template as any) : base;
+                            fnSetCharacter(c);
+                            fnSetStep(REVIEW_STEP);
+                        } else {
+                            fnSetCharacter({ ...oInitialCharacter, gameType: game, profile: 'player', name: identity.name, concept: identity.concept });
+                            fnSetStep(1);
+                            setPanels({ nature: 'tribe', capacities: 'attributes', powers: 'predator', resources: 'advantages' });
+                        }
+                        setView('creator');
+                    }}
+                    onContinue={() => {
+                        try {
+                            const raw = readStorage(STORAGE_KEYS.draft);
+                            if (!raw) return;
+                            const c = parseCharacter(JSON.parse(raw));
+                            fnSetCharacter(c);
+                            setActiveSaveName(readStorage(STORAGE_KEYS.draftSaveName) || null);
+                            let step = 1;
+                            try {
+                                const meta = JSON.parse(readStorage(STORAGE_KEYS.flowMeta) || '{}');
+                                if (Number.isInteger(meta.step) && meta.step >= 1 && meta.step <= REVIEW_STEP) step = meta.step;
+                                if (meta.panels && typeof meta.panels === 'object') {
+                                    setPanels(prev => Object.fromEntries(Object.entries(prev).map(([key, value]) => [key, typeof meta.panels[key] === 'string' ? meta.panels[key] : value])) as typeof prev);
+                                }
+                            } catch {}
+                            fnSetStep(c.creationCompletedAt ? REVIEW_STEP : step);
+                            setView(c.creationCompletedAt ? 'sheet' : 'creator');
+                        } catch (err) {
+                            fnShowNotification(err instanceof Error ? err.message : 'Não foi possível abrir o rascunho.', 'error');
+                        }
+                    }}
+                    onImport={fnImportJSON}
+                />
+                {oNotification && <Notification message={oNotification.message} type={oNotification.type} onClose={() => fnSetNotification(null)} />}
+            </div>
+        );
+    }
 
     return (
         <BookReferenceScope.Provider value={oCharacter.gameType}>
@@ -1653,7 +1122,6 @@ const App: React.FC = () => {
                             <label className="cursor-pointer">Importar JSON<input type="file" accept=".json" className="sr-only" onChange={fnImportJSON}/></label>
                             <button type="button" onClick={()=>{fnSetStorageMode('load');fnSetShowStorage(true);}}>Meus personagens</button>
                             <button type="button" onClick={fnResetCharacter}>Reiniciar personagem</button>
-                            <button type="button" onClick={()=>fnSetLocale(sLocale==='en'?'pt':'en')}>{sLocale==='en'?'EN':'PT'}</button>
                         </div></details>
                     </div>
                 </div>

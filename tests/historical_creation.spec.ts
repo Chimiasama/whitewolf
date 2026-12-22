@@ -180,7 +180,7 @@ test('Guia da Camarilla integra a edição revisada e Voo gratuito não consome 
   const groups = bonusGroups(restored);
   expect(ratingTotal(restored, groups.find(g => g.category === 'Atributos')!, 'Aparência')).toBe(0);
   expect(ratingTotal(restored, groups.find(g => g.category === 'Disciplinas')!, 'Voo')).toBe(1);
-  expect(creationIssues({ ...restored, backgrounds: { Mentor: 1 } })).toContain('Gárgulas não podem comprar o Antecedente Mentor.');
+  expect(creationIssues({ ...restored, backgrounds: { Mentor: 1 } })).toContain('Revise os Antecedentes restritos pelo clã ou pela geração.');
   expect(creationIssues(restored).some(issue => issue.includes('pontos iniciais em Disciplinas'))).toBe(false);
   await page.goto('/');
   await page.locator('input[type=file]').first().setInputFiles({

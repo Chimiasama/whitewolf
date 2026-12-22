@@ -1,9 +1,8 @@
 {
-  "name": "Vampire: The Masquerade 5e Character Creator",
-  "description": "An application to create character sheets for Vampire: The Masquerade 5th Edition and Werewolf: The Apocalypse 5th Edition.",
+  "name": "Whitewolf — Criador de Personagens",
+  "description": "Criador offline de personagens e NPCs para Mundo das Trevas, Crônicas das Trevas, Exalted e Street Fighter RPG.",
   "requestFramePermissions": [],
   "locales": [
-    "en",
     "pt"
   ]
 }

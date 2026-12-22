@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { suggestClassicIdentity, type IdentityField, type IdentitySetting } from '../lib/classicIdentity';
-import { useI18n } from '../lib/i18n';
 import { classicButton, classicField } from './ClassicSheetUI';
 import { Input, TextArea } from './ui/Input';
 
@@ -15,14 +14,13 @@ export function ClassicIdentityField({ setting, kind, label, value, onChange, ma
   multiline?: boolean;
   help?: React.ReactNode;
 }) {
-  const { locale } = useI18n();
   const [suggestion, setSuggestion] = useState('');
   const quick = kind === 'name' || kind === 'concept';
   const generateLabel = quick
-    ? locale === 'pt' ? `Gerar ${kind === 'name' ? 'nome' : 'conceito'}` : `Generate ${kind}`
-    : locale === 'pt' ? `Sugerir ${label.split(' · ')[0].toLocaleLowerCase('pt-BR')}` : `Suggest ${label.split(' · ')[0].toLowerCase()}`;
+    ? `Gerar ${kind === 'name' ? 'nome' : 'conceito'}`
+    : `Sugerir ${label.split(' · ')[0].toLocaleLowerCase('pt-BR')}`;
   function generate() {
-    const idea = suggestClassicIdentity(setting, kind, locale, suggestion || value).slice(0, maxLength);
+    const idea = suggestClassicIdentity(setting, kind, 'pt', suggestion || value).slice(0, maxLength);
     if (quick && !suggestion && !value) onChange(idea);
     else setSuggestion(idea);
   }
@@ -36,10 +34,10 @@ export function ClassicIdentityField({ setting, kind, label, value, onChange, ma
       <p role="status" className="whitespace-pre-wrap break-words">{suggestion}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" className={classicButton} onClick={() => { onChange(suggestion); setSuggestion(''); }}>
-          {locale === 'pt' ? 'Usar sugestão' : 'Use suggestion'}
+          Usar sugestão
         </button>
         <button type="button" className={classicButton} onClick={() => setSuggestion('')}>
-          {locale === 'pt' ? 'Fechar sugestão' : 'Close suggestion'}
+          Fechar sugestão
         </button>
       </div>
     </div>}

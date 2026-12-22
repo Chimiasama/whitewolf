@@ -164,9 +164,9 @@ test('consulta os trechos da segunda edição no idioma do app sem mudar a ficha
   await page.reload();
   await page.getByRole('button', { name: /Continuar personagem Vampiro · 2ª edição/ }).click();
   await consult.click();
-  await expect(dialog.locator('[lang="en"]')).toHaveText(englishExcerpts.Rapidez.text);
-  await expect(dialog.locator('[lang="pt-BR"]')).toHaveCount(0);
-  await expect(dialog).toContainText('docs/Vampire2ed, lines 10184–10197');
+  await expect(dialog.locator('[lang="pt-BR"]')).toHaveText(portugueseExcerpts.Rapidez.text);
+  await expect(dialog.locator('[lang="en"]')).toHaveCount(0);
+  await expect(dialog).toContainText('docs/Vampiro2edPTBR, linhas 11361–11376');
 });
 
 test('todos os verbetes da edição em inglês têm o correspondente do livro em português', () => {

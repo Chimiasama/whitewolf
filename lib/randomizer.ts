@@ -176,7 +176,7 @@ export const fnCreateRandomCharacter = (sLocale: string, sLevel: XPLevel, fnT: (
         const specialties: { skill: Skill, name: string }[] = [];
         const highSkills = Object.entries(skills).filter(([_, v]) => v >= 3).map(([k]) => k as Skill);
         if (highSkills.length > 0) {
-            const aSpecialtyNames = GENERIC_SPECIALTY_NAMES[sLocale] || GENERIC_SPECIALTY_NAMES.en;
+            const aSpecialtyNames = GENERIC_SPECIALTY_NAMES[sLocale] || GENERIC_SPECIALTY_NAMES.pt;
             specialties.push({ skill: highSkills[0], name: aSpecialtyNames[Math.floor(Math.random() * aSpecialtyNames.length)] });
         }
 

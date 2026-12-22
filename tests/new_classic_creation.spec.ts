@@ -258,7 +258,7 @@ test('a tela inicial abre somente as edições da família escolhida', async ({ 
   await page.getByRole('button', { name: 'Crônicas das Trevas', exact: true }).click();
   await expect(vampire).toBeHidden();
   const darkness = page.getByRole('group', { name: 'Edições de Crônicas das Trevas' });
-  await expect(darkness.getByRole('radio')).toHaveCount(10);
+  await expect(darkness.getByRole('radio')).toHaveCount(18);
   for (const edition of ['darkness1', 'darkness2', 'forsaken1', 'forsaken2', 'requiem1', 'requiem2'] as const) {
     await expect(darkness.getByRole('radio', { name: otherTitles[edition] })).toBeVisible();
   }

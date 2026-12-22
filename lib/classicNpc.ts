@@ -1,10 +1,12 @@
+import { demonCatalog } from '../data/demonCatalog';
+import { mummySoulAffinities, mummyUtterances } from '../data/mummyPowers';
 import { solarSorceryInitiation } from '../data/exaltedSorcery';
 import type { MageEdition } from '../data/ascensionClassic';
-import { isImmortalTemplate, mummyDecree, mummyGuild } from './immortalTemplates';
+import { demonFormGroups, demonFormSlots, demonIncarnations, isImmortalTemplate, mummyDecree, mummyGuild, mummyUtteranceCount } from './immortalTemplates';
 import awakening2Spells from '../data/awakening2Spells.json' with { type: 'json' };
 import { isVigil, professions, undertakingOf } from './vigil';
 import { solarCharms, solarMasterHorseman, solarHorsemanTechniques, solarOxBody } from '../data/exaltedCharms';
-import { casteOptions, exaltedAttributes, exaltedBudget, exaltedSkills, isExalted, newExalted, solarPowerIssue, type ExaltedEdition, type SolarCharm } from './exalted';
+import { casteOptions, exaltedAttributes, exaltedBudget, exaltedSkills, isExalted, newExalted, solarIssues, solarPowerIssue, type ExaltedEdition, type SolarCharm } from './exalted';
 import { medievalFirstRituals, medievalThaumaturgyPaths } from '../data/medievalVampire';
 import { auspiceOf, forsakenPowers, isForsakenEdition, secondGiftOptions } from './forsaken';
 import { classicNpcFamilies, npcInfluence, type ClassicNpcEdition, type NpcInfluence } from '../data/classicNpcRoles';
@@ -413,12 +415,17 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
       c.immortal.agenda = ['Sabotador','Inquisidor','Integrador'][ctx.focus];
       c.immortal.covers = [ctx.name];
       c.immortal.coverSpecialty = { skill: Object.keys(c.skills).find(name => c.skills[name] > 0) ?? '', name: 'Protocolos de outra época' };
-      c.immortal.powers[0] = [
-        { name: 'Ler Hostilidade', kind: 'Instrumental' },
-        { name: 'Desejo do Coração', kind: 'Vocal' },
-        { name: 'Nunca Estive Aqui', kind: 'Mundano' },
-      ].map(item => ({ ...item, prerequisite: '' }))[ctx.focus];
-      c.immortal.firstKey = c.immortal.powers[0].name;
+      const category = demonIncarnations[c.immortal.incarnation];
+      const primary = demonCatalog.find(entry => entry.group === category)!;
+      const others = demonCatalog
+        .filter(entry => ['Cacofônico','Instrumental','Vocal','Mundano'].includes(entry.group) && entry.name.toLowerCase() !== primary.name.toLowerCase())
+        .slice(0, 3);
+      c.immortal.powers = [primary, ...others].map(entry => ({ name: entry.name, kind: entry.group, prerequisite: '' }));
+      c.immortal.firstKey = primary.name;
+      const slots = demonFormSlots(c.immortal.primum);
+      c.immortal.form = demonFormGroups.map((group, index) =>
+        demonCatalog.filter(entry => entry.group === group).slice(0, slots[index]).map(entry => entry.name),
+      );
       c.immortal.compromises = ctx.goal;
       c.merits = { Aliados: 4, Recursos: 3, Contatos: 3 };
     } else {
@@ -430,10 +437,18 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
       c.immortal.favored = decree.attributes[0];
       c.immortal.pillars = { Ab: 1, Ba: 2, Ka: 1, Ren: 2, Sheut: 1, [decree.pillar]: 3 };
       if (Object.values(c.immortal.pillars).reduce((sum,value) => sum + value, 0) === 8) c.immortal.pillars.Ab += 1;
-      if (!first) c.immortal.affinities[0] = mummyGuild(c.immortal.guild)!.affinities[0];
+      const guildAff = mummyGuild(c.immortal.guild)!.affinities[0];
+      const soulPool = (mummySoulAffinities[decree.pillar] ?? []).filter(name => name.toLowerCase() !== guildAff.toLowerCase());
+      c.immortal.affinities = first ? ['', soulPool[0], soulPool[1]] : [guildAff, soulPool[0], soulPool[1]];
+      const neededUtterances = mummyUtteranceCount(edition, c.immortal);
+      const utterancePool = mummyUtterances[first ? 'mummy1' : 'mummy2']
+        .filter(item => item.name !== 'Sonhos dos Deuses Mortos' || first)
+        .map(item => item.name);
+      c.immortal.utterances = [utterancePool[0], neededUtterances > 1 ? utterancePool[1] : ''];
       c.merits = first ? { Culto: 2, Tumba: 2, 'Status na Guilda': 1, Recursos: 2 } : { Culto: 2, Tumba: 2, 'Status na Guilda': 2, Recursos: 3, Aliados: 3 };
       c.touchstone = 'Uma pessoa do culto que ainda preserva seus relatos.';
     }
+    c.complete = !other.creationIssues(c).length;
     return other.parseOtherCharacter(c);
   }
   if (edition === 'awakening2' || edition === 'geist2') {
@@ -490,7 +505,22 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
       c.vigil.undertaking = ['Bruto','Sedutor','Gênio'][ctx.focus];
       const undertaking = undertakingOf(c.vigil.undertaking)!;
       c.vigil.attribute = undertaking.attributes[0];
-      c.attributes[c.vigil.attribute] = Math.min(c.attributes[c.vigil.attribute] ?? 0, 1);
+      const attrVal = c.attributes[c.vigil.attribute] ?? 0;
+      if (attrVal > 0) {
+        let excess = other.purchasedCost(c, attrVal, true);
+        c.attributes[c.vigil.attribute] = 0;
+        const group = Object.values(other.attributeGroups(c)).find(names => names.includes(c.vigil.attribute)) ?? [];
+        for (const sibling of group) {
+          if (sibling === c.vigil.attribute || excess <= 0) continue;
+          while ((c.attributes[sibling] ?? 0) < 3 && excess > 0) {
+            const current = c.attributes[sibling] ?? 0;
+            const stepCost = other.purchasedCost(c, current + 1, true) - other.purchasedCost(c, current, true);
+            if (stepCost > excess) break;
+            c.attributes[sibling] = current + 1;
+            excess -= stepCost;
+          }
+        }
+      }
       c.vigil.skills = undertaking.skills.filter(name => (c.skills[name] ?? 0) >= 2).slice(0,2);
       const skill = c.vigil.skills[0];
       if (skill) c.specialties[0] = { skill, name: 'Em seu ambiente habitual' };
@@ -613,14 +643,27 @@ Cresceu com uma alcateia. Reconhece trilhas, cheiros e sinais de espíritos por 
   const backgrounds = lupine ? ['Parentes','Totem','Mentor','Aliados','Rituais','Ritos'] : ['Contatos','Aliados','Recursos','Mentor','Parentes'];
   const legal = backgrounds.filter(name => rules.backgrounds.includes(name) && garou.backgroundAllowed(c,name));
   c.backgrounds = career(5,ctx,legal[0],legal[1]);
-  const chosen = new Set<string>();
-  for (const source of garou.giftSources) {
-    const gifts = rules.gifts.filter(gift => garou.giftAllowed(c,gift.id,source) && !chosen.has(garou.giftKey(gift.name)));
+  const giftPools = garou.giftSources.map(source => {
+    const gifts = rules.gifts.filter(gift => garou.giftAllowed(c, gift.id, source));
     const names = lupine ? ['Sentidos Aguçados','Sentir a Caça','Visão Olfativa','Senso do Sobrenatural','Salto da Lebre']
       : [['Garras Afiadas','Inspiração','Salto da Lebre'],['Persuasão','Verdade de Gaia','Voz da Razão'],['Sentir a Wyrm','Comunicação com Espíritos']][ctx.focus];
-    const gift = prefer(gifts,names,item => item.name)[0];
-    c.initialGifts[source] = gift.id;
-    chosen.add(garou.giftKey(gift.name));
+    return { source, gifts: prefer(gifts, names, item => item.name) };
+  });
+  const pickDistinct = (index: number, chosen: Set<string>): boolean => {
+    if (index === giftPools.length) return true;
+    const { source, gifts } = giftPools[index];
+    for (const gift of gifts) {
+      const key = garou.giftKey(gift.name);
+      if (chosen.has(key)) continue;
+      chosen.add(key);
+      c.initialGifts[source] = gift.id;
+      if (pickDistinct(index + 1, chosen)) return true;
+      chosen.delete(key);
+    }
+    return false;
+  };
+  if (!pickDistinct(0, new Set())) {
+    throw new Error(`Não há combinação de Dons distintos para ${c.race} / ${c.auspice} / ${c.tribe}.`);
   }
   c.bonus.attributes = {[rules.groups.attributes[base.attributeOrder[0]][0]]:1};
   c.bonus.skills = distribute(Object.keys(c.skills),3,1,roleSkills);
@@ -720,7 +763,9 @@ function exaltedNpc(edition: ExaltedEdition, ctx: Context) {
     ];
     c.bonus.secondary = { 'Força de Vontade': ctx.rank };
   }
+  const charmLimit = second ? 10 : 15;
   for (const entry of solarCharms[edition]) {
+    if (c.charms.length >= charmLimit) break;
     const power: SolarCharm = { name: entry.name, kind: 'Encanto', skill: entry.skill, bonus: false,
       health: second && entry.name === solarOxBody ? 'Dois níveis −1' : undefined,
       techniques: !second && entry.name === solarMasterHorseman ? solarHorsemanTechniques.slice(0, 3) : undefined };
@@ -735,6 +780,7 @@ function exaltedNpc(edition: ExaltedEdition, ctx: Context) {
     }
   }
   c.step = 5;
+  c.complete = !solarIssues(c).length;
   return c;
 }
 

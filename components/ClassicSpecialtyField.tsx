@@ -1,5 +1,4 @@
 import React from 'react';
-import { useI18n } from '../lib/i18n';
 import { classicField } from './ClassicSheetUI';
 import { Input } from './ui/Input';
 
@@ -16,29 +15,25 @@ function examplesFrom(text: string) {
     .filter(value => value.length > 1 && value.length <= 55);
 }
 
-export function ClassicSpecialtyField({ trait, value, onChange, bookText = '', locale: preferredLocale }: {
+export function ClassicSpecialtyField({ trait, value, onChange, bookText = '' }: {
   key?: React.Key;
   trait: string;
   value: string;
   onChange: (value: string) => void;
   bookText?: string;
-  locale?: 'pt' | 'en';
+  locale?: 'pt';
 }) {
-  const i18n = useI18n();
-  const locale = preferredLocale ?? i18n.locale;
   const examples = [...new Set(examplesFrom(bookText))];
-  const label = locale === 'pt' ? `Especialização de ${trait}` : `Specialty for ${trait}`;
-  const generateLabel = locale === 'pt' ? 'Sortear exemplo' : 'Random example';
   return <div className="min-w-0 space-y-1">
-    <Input label={label} className={`${classicField} italic`} maxLength={4000} value={value}
-      onChange={event => onChange(event.target.value)} generateLabel={generateLabel}
+    <Input label={`Especialização de ${trait}`} className={`${classicField} italic`} maxLength={4000} value={value}
+      onChange={event => onChange(event.target.value)} generateLabel="Sortear exemplo"
       onGenerate={examples.length > 1 ? () => {
         const candidates = examples.filter(name => name !== value);
         onChange(candidates[Math.floor(Math.random() * candidates.length)]);
       } : undefined} />
-    {examples.length > 0 && <select className={classicField} aria-label={locale === 'pt' ? `Exemplos para ${trait}` : `Examples for ${trait}`}
+    {examples.length > 0 && <select className={classicField} aria-label={`Exemplos para ${trait}`}
       value="" onChange={event => { if (event.target.value) onChange(event.target.value); }}>
-      <option value="">{locale === 'pt' ? 'Escolher exemplo do livro' : 'Choose a book example'}</option>
+      <option value="">Escolher exemplo do livro</option>
       {examples.map(name => <option key={name} value={name}>{name}</option>)}
     </select>}
   </div>;

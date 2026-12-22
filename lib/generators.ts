@@ -273,9 +273,9 @@ DATA.en.contexts.werewolf.push(...[["defending a threatened river", "defending a
 
 const getRandomGender = (): Gender => Math.random() > 0.5 ? 'male' : 'female';
 
-const generateName = (sLocale: string = 'en', gender?: Gender, gameType: GameType = GameType.Vampire, includeTitle = true): string => {
+const generateName = (sLocale: string = 'pt', gender?: Gender, gameType: GameType = GameType.Vampire, includeTitle = true): string => {
     const selectedGender = gender || getRandomGender();
-    const oData = DATA[sLocale as keyof typeof DATA] || DATA.en;
+    const oData = DATA[sLocale as keyof typeof DATA] || DATA.pt;
     const bHasTitle = includeTitle && Math.random() < 0.20;
     
     let sTitle = "";
@@ -292,10 +292,10 @@ const generateName = (sLocale: string = 'en', gender?: Gender, gameType: GameTyp
     return `${sTitle ? sTitle + " " : ""}${sFirst} ${sLast}`;
 };
 
-const generateConcept = (sLocale: string = 'en', gender?: Gender, gameType: GameType = GameType.Vampire) => {
+const generateConcept = (sLocale: string = 'pt', gender?: Gender, gameType: GameType = GameType.Vampire) => {
     const selectedGender = gender || getRandomGender();
     const genderIndex = selectedGender === 'male' ? 0 : 1; 
-    const oData = DATA[sLocale as keyof typeof DATA] || DATA.en;
+    const oData = DATA[sLocale as keyof typeof DATA] || DATA.pt;
     const nTemplate = Math.random();
     
     const typeKey = gameType === GameType.Werewolf ? 'werewolf' : 'vampire';
@@ -342,14 +342,14 @@ const generateConcept = (sLocale: string = 'en', gender?: Gender, gameType: Game
     };
 };
 
-export const fnGenerateName = (locale='en',gender?:Gender,game=GameType.Vampire,current='',includeTitle=true) => freshGenerated(`name:${locale}:${game}:${includeTitle}`,()=>generateName(locale,gender,game,includeTitle),current);
-export const fnGenerateConcept = (locale='en',gender?:Gender,game=GameType.Vampire,current='') => {
+export const fnGenerateName = (locale='pt',gender?:Gender,game=GameType.Vampire,current='',includeTitle=true) => freshGenerated(`name:${locale}:${game}:${includeTitle}`,()=>generateName(locale,gender,game,includeTitle),current);
+export const fnGenerateConcept = (locale='pt',gender?:Gender,game=GameType.Vampire,current='') => {
     let result=generateConcept(locale,gender,game);
     const concept=freshGenerated(`concept:${locale}:${game}`,()=>{result=generateConcept(locale,gender,game);return result.concept;},current);
     return {...result,concept};
 };
 
-export const fnGenerateIdentity = (sLocale: string = 'en', gameType: GameType = GameType.Vampire) => {
+export const fnGenerateIdentity = (sLocale: string = 'pt', gameType: GameType = GameType.Vampire) => {
     const charGender = getRandomGender();
     const mentorGender = getRandomGender();
     const conceptData = fnGenerateConcept(sLocale, charGender, gameType);
