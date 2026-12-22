@@ -893,6 +893,8 @@ export function meritRequirement(c: OtherCharacter, name: string, experience = f
   if (c.edition === 'darkness2' || c.edition === 'forsaken2' || c.edition === 'vigil2' || isRevisedTemplate(c.edition) || c.edition === 'mummy2' || c.edition === 'demon') {
     if (name === 'Gigante' && merits.Pequeno) return 'remover Pequeno';
     if (name === 'Pequeno' && merits.Gigante) return 'remover Gigante';
+    if (name === 'Anonimato' && merits.Fama) return 'remover Fama';
+    if (name === 'Fama' && merits.Anonimato) return 'remover Anonimato';
     const attrs = Object.values(attributeGroups(c)).flat();
     const requirement = revisedMeritRequirement(name, trait => attrs.includes(trait) ? rating(c, 'attributes', trait, experience)
       : skill(trait) || (merits[trait] ?? 0), c.meritDetails);

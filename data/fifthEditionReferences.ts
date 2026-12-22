@@ -1,3 +1,4 @@
+import clanReferences from './v5ClanReferences.json' with { type: 'json' };
 import originals from './ptReviewOriginals.json' with { type: 'json' };
 import translations from './ptReviewTranslations.json' with { type: 'json' };
 import { GameType } from '../types';
@@ -24,3 +25,25 @@ function source(group: Group, id: string, locale: string) {
 export const fifthEditionTrait = (id: string, game: string, locale: string) =>
   source(game === GameType.Werewolf ? 'werewolf' : 'vampire', id, locale);
 export const fifthEditionBane = (id: string, locale: string) => source('banes', id, locale);
+
+export interface FifthEditionClanEntry {
+  source: string;
+  file: string;
+  line: number;
+  whoAre: string;
+  archetypes: string;
+  disciplines: string;
+  bane: string;
+  compulsion: string;
+  url: string;
+}
+
+export function fifthEditionClan(id: string): FifthEditionClanEntry | undefined {
+  if (!Object.hasOwn(clanReferences, id)) return undefined;
+  const entry = clanReferences[id as keyof typeof clanReferences];
+  return {
+    ...entry,
+    url: `https://github.com/Chimiasama/whitewolf/blob/main/docs/${entry.file}#L${entry.line}`,
+  };
+}
+

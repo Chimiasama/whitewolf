@@ -10,7 +10,8 @@ import { newV20SaveKey } from './lib/v20';
 import { wraithSaveKey } from './lib/wraithEditions';
 import { importClassicCharacter, loadClassicLibraries, type ClassicSession } from './lib/classicSessions';
 import { clearFifthDraft, deleteFifthSave, fifthSaveExists, listFifthSaves, readFifthSaveRaw, readStorage, removeStorage, STORAGE_KEYS, writeStorage } from './lib/storage';
-import { FifthEditionReference } from './components/FifthEditionReference';
+import { FifthEditionClanReference, FifthEditionReference } from './components/FifthEditionReference';
+import { fifthEditionClan } from './data/fifthEditionReferences';
 import { PredatorBenefits } from './components/PredatorBenefits';
 import { powerPrerequisitesMet } from './lib/powerRequirements';
 import { PdfButton } from './components/PdfButton';
@@ -545,14 +546,23 @@ const App: React.FC = () => {
                                                 </div>
                                             </div>
                                             <p className="text-gray-300 leading-relaxed italic text-lg">{oClanDetails[oCharacter.clan as Clan].description}</p>
+                                            <FifthEditionClanReference id={oCharacter.clan} />
                                         </div>
 
                                         <div className="space-y-6 bg-black/40 p-6 rounded-xl border border-red-900/20">
                                             <ReferenceDisclosure title={fnT('characterSheet.clanBane')}>
-                                                <p className="text-sm text-gray-400 leading-relaxed">{oClanDetails[oCharacter.clan as Clan].bane}</p>
+                                                <div className="space-y-2 text-sm text-gray-300 leading-relaxed">
+                                                    {(fifthEditionClan(oCharacter.clan)?.bane ?? oClanDetails[oCharacter.clan as Clan].bane).split('\n\n').map((paragraph, idx) => (
+                                                        <p key={idx}>{paragraph}</p>
+                                                    ))}
+                                                </div>
                                             </ReferenceDisclosure>
                                             <ReferenceDisclosure title={fnT('characterSheet.clanCompulsion')}>
-                                                <p className="text-sm text-gray-400 leading-relaxed">{oClanDetails[oCharacter.clan as Clan].compulsion}</p>
+                                                <div className="space-y-2 text-sm text-gray-300 leading-relaxed">
+                                                    {(fifthEditionClan(oCharacter.clan)?.compulsion ?? oClanDetails[oCharacter.clan as Clan].compulsion).split('\n\n').map((paragraph, idx) => (
+                                                        <p key={idx}>{paragraph}</p>
+                                                    ))}
+                                                </div>
                                             </ReferenceDisclosure>
                                         </div>
                                     </div>
