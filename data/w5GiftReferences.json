@@ -225,7 +225,7 @@
       "Duration": "One session"
     },
     "description": "The werewolf can home in on anyone and track that individual, as long as the user knows the target’s name and face. Targets actively hiding are harder to track, but even they can be found, given enough time and effort. A dog-spirit grants this Gift.",
-    "system": "No roll is required to track a human who isn’t in hiding. Tracking a supernatural creature, or a human who is actively hiding, requires an Intelligence + WisCHAPTER\n\nSIX: GIFTS , R ITES, AND GEAR\n\ndom test against Intelligence + Streetwise (for urban hiding places) or Intelligence + Survival (in rural areas). The Difficulty rises if a target has supernatural ways to conceal themselves. The time required depends both on the distance to the target and the result of the roll. The higher the margin, the quicker the target can be located. This Gift can also be used in lupus form."
+    "system": "No roll is required to track a human who isn’t in hiding. Tracking a supernatural creature, or a human who is actively hiding, requires an Intelligence + Wisdom test against Intelligence + Streetwise (for urban hiding places) or Intelligence + Survival (in rural areas). The Difficulty rises if a target has supernatural ways to conceal themselves. The time required depends both on the distance to the target and the result of the roll. The higher the margin, the quicker the target can be located. This Gift can also be used in lupus form."
   },
   "ragabash-scent-of-running-water": {
     "line": 9981,

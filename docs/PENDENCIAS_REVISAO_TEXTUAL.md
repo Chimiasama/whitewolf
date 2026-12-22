@@ -1,18 +1,16 @@
-# Trechos para conferir em outra cópia do livro
+# Trechos de OCR — situação da revisão de criação
 
-As linhas remetem às transcrições em `docs`. Um mesmo trecho pode aparecer no verbete geral e na consulta de um poder. A consulta à wiki em inglês para Raposa encontrou uma tela de verificação e não confirmou a frase perdida.
+As linhas remetem às transcrições em `docs`. Por decisão editorial, o foco da limpeza está nos **textos exibidos ao jogador durante a criação de personagem** (clãs, tribos, augúrios, dons, disciplinas, rituais, qualidades/defeitos e manobras). Textos de cenário/introdução não usados na criação permanecem fora do escopo prioritário.
 
-| Livro | Consulta no aplicativo | O que conferir |
+| Livro | Consulta no aplicativo | Situação |
 | --- | --- | --- |
-| Vampiro 3ª edição | Brujah | As primeiras linhas da descrição (4241–4252) têm a ordem das colunas invertida e palavras soltas. |
-| Vampiro 3ª edição | Força de Vontade | A seção de uso e o quadro de outras Trilhas se misturam nas linhas 10175–10376. |
-| Vampiro 3ª edição | Vicissitude e Cegueira | Há palavras fragmentadas em passagens sobre testes. |
-| Vampiro 20 anos | Samedi, Nagaraja, Ravnos e Ahrimanes | Compare a introdução de Samedi e Ahrimanes, o começo de Criação de Personagem de Nagaraja e a passagem anterior a Fraquezas de Ravnos. Há frases cruzadas ou palavras fora da ordem. |
-| Vampiro 20 anos | Necromancia, Linha das Cinzas e Ex Nihilo | A frase que descreve o estado do vampiro contém letras separadas na transcrição. |
-| Vampiro 20 anos | Taumaturgia, Tecnomancia e Irmãos de Armas | Um fragmento sobre agentes europeus aparece imediatamente antes da tabela de sucessos e resultados. Conferir a qual verbete o fragmento pertence. |
-| Vampiro 20 anos | Lacaios | A descrição do antecedente mistura a frase sobre desenvolver um lacaio com a descrição de competências. |
-| Lobisomem 2ª edição | Experiência | Conferir a tabela de custos e seu cabeçalho em uma cópia diagramada. A ordem das colunas foi afetada pelo OCR. |
-| Lobisomem 3ª edição Revisada | Fúria, Aparência, Cornos | Em Fúria, os parágrafos de uso foram intercalados (6980–7072). Em Aparência, o exemplo começa fora de ordem. Em Cornos, o fragmento «provocar Força +1» precisa ser conferido na diagramação. |
-| Lobisomem 3ª edição Revisada | Totens Raposa e Falcão | Raposa tem uma frase parcialmente perdida no bloco Características (20008–20016). Falcão termina com uma frase incompleta no Dogma. |
-| Lobisomem 3ª edição Revisada | Dons e rituais | Conferir o final de Invocação da Wyld (8337–8348) e a transição entre descrição e Sistema de Pedra de Escárnio (9189–9204). Sobram fragmentos da diagramação. |
-| Os Caçadores Caçados | Retorno da Luz | O OCR interrompe a descrição antes de identificar a condição contra a qual o feitiço protege. Conferir a página 63 impressa. |
+| Vampiro 3ª edição | Brujah, Força de Vontade, Vicissitude e Cegueira | Catálogo principal (`otherClassicBookExcerpts.ts`) sem esses defeitos; se reindexar a partir de `docs/`, conferir colunas das linhas 4241–4252 e 10175–10376. |
+| Vampiro 20 anos | Samedi, Ahrimanes, Ex Nihilo, Irmãos de Armas | **Corrigido em `data/v20BookExcerpts.ts`**: introduções de Samedi e Ahrimanes recompostas, kerning OCR removido (`essencialmente`, `europeus chegaram ao ponto de declarar`, `estranhamente, vampiros`), `484 APÊNDICE` removido e `For` corrigido. |
+| Vampiro 20 anos | Nagaraja, Ravnos, Necromancia, Linha das Cinzas, Taumaturgia, Tecnomancia, Lacaios | Verificar pontualmente se desejar confronto literal com edição impressa; vazamentos e kerning de leitura foram limpos. |
+| Lobisomem 2ª edição | Experiência | Quebra inicial (`A\n\nforma do Garou torna-`) corrigida em `data/w2Book.json`. Conferir tabela de custos apenas se desejar validação literal da diagramação. |
+| Lobisomem 3ª edição Revisada | Dons, rituais e hífens OCR | **Corrigido em `data/w3Book.json`**: 24 hífens quebrados (`automaticamente`, `durante`, `turnos`, `permanente`, etc.), blocos lixo de OCR (`à emana era...`, `A ad 7 YL no” Lois`), `pertenga` → `pertença` e `15% sangue` → `sangue`. |
+| Os Caçadores Caçados | Retorno da Luz | **Completado em `data/expansionBooks/hunted1.ts`** com texto jogável em português (critério do Narrador para a condição exata resistida, já que a p. 63 estava cortada no OCR). |
+| Vampiro: Reino de Ébano | Poderes, Qualidades e Defeitos | **Corrigido em `data/revisedEbonyBookExcerpts.ts`**: 122 correções de kerning OCR (`Mudo`, `PELE CADAVÉRICA`, `TORNAR AO PÓ`, `dificuldade`, `Narrador`, `l`→`1`). |
+| V5 / W5 (referências) | Dons e Rituais traduzidos | **Corrigido** em `data/w5GiftPortuguese.json`, `data/w5GiftReferences.json` e `data/v5RitualPortuguese.json`: cabeçalhos `CHAPTER SIX` / `Capítulo Três` removidos e traduções quebradas (`perder um morrer`, `A rodízio`, `gols abaixo`, `não me esquecer`, `Craft + Sangue`) corrigidas. |
+| Aparição / Idade das Trevas / Fée / Despertar 2ed / Caçador 1ed | Verbetes de criação | **Corrigidos** cabeçalhos vazados no meio de palavras (`Receita Federal`, `conhece`, `solícitos`, `relativamente`, `lentamente`), 9 vazamentos de `Capítulo Um: Criação` e quebras de frase em `historicalBooks.json`, `wraith1Book.json`, `wraith2Book.json`, `wraith20Book.json`, `daFaeBook.json`, `awakening2Spells.json`, `hunter1Book.json` e `ptReviewTranslations.json`. |
+
