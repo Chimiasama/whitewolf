@@ -20,13 +20,14 @@ test('as edições derivam suas reservas e os custos de forma independente', () 
   expect(solarWounds(third)).toHaveLength(11);
 });
 
-test('o NPC Solar mantém prioridades de sua edição e marca o que falta revisar', async () => {
+test('o NPC Solar mantém prioridades de sua edição e gera ficha válida', async () => {
   const raw = await generateClassicNpc('exalted3', 'Erudito da Primeira Era', 'neonate', 'pt');
   const c = parseExalted(raw, 'exalted3');
   expect(c.caste).toBe('Crepúsculo');
   expect(c.supernal).toBe('Ocultismo');
   expect(c.initial.skills.Ocultismo).toBe(3);
-  expect(solarIssues(c)).toEqual(['Selecione quinze poderes iniciais.']);
+  expect(c.complete).toBe(true);
+  expect(solarIssues(c)).toEqual([]);
 });
 
 test('abre Exalted pelas gavetas, guarda o rascunho e exporta a ficha', async ({ page }) => {
