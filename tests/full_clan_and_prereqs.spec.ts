@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { solarCharms } from '../data/exaltedCharms';
-import { fifthEditionClan } from '../data/fifthEditionReferences';
+import { fifthEditionAuspice, fifthEditionClan, fifthEditionTribe } from '../data/fifthEditionReferences';
 import { meritRequirement, newOtherCharacter } from '../lib/otherClassic';
-import { Clan } from '../types';
+import { Auspice, Clan, Tribe } from '../types';
 
 test('todos os 16 clãs V5 possuem transcrição completa em PT-BR sem asteriscos', () => {
   for (const clan of Object.values(Clan)) {
@@ -84,3 +84,43 @@ test('Exalted 2e possui 84 Encantos completos sem placeholders ou pré-requisito
     }
   }
 });
+
+test('todas as 11 tribos e 5 augúrios W5 possuem transcrição completa em PT-BR sem asteriscos', () => {
+  for (const tribe of Object.values(Tribe)) {
+    const entry = fifthEditionTribe(tribe);
+    expect(entry, `Tribo ausente: ${tribe}`).toBeTruthy();
+    expect(entry!.whoAre.length).toBeGreaterThan(250);
+    expect(entry!.favor.length).toBeGreaterThan(100);
+    expect(entry!.bane.length).toBeGreaterThan(100);
+    expect(entry!.archetypes.length).toBeGreaterThan(150);
+    expect(JSON.stringify(entry)).not.toMatch(/\*/);
+  }
+  for (const auspice of Object.values(Auspice)) {
+    const entry = fifthEditionAuspice(auspice);
+    expect(entry, `Augúrio ausente: ${auspice}`).toBeTruthy();
+    expect(entry!.text.length).toBeGreaterThan(250);
+    expect(entry!.moon.length).toBeGreaterThan(3);
+    expect(JSON.stringify(entry)).not.toMatch(/\*/);
+  }
+});
+
+test('selecionar tribo e augúrio na criação W5 exibe os textos completos do livro', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem', exact: true }).click();
+  await page.getByRole('button', { name: 'Lobisomem', exact: true }).click();
+  await page.getByRole('radio', { name: 'Lobisomem: O Apocalipse', exact: true }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+
+  await page.getByRole('button', { name: /Natureza/i }).first().click();
+  await page.getByRole('button', { name: 'Fúrias Negras', exact: true }).click();
+  await expect(page.getByText(/Espírito Patrono: Górgona/)).toBeVisible();
+  await page.getByText('Quem são (texto completo do livro)').click();
+  await expect(page.getByText(/importância suprema à justiça/)).toBeVisible();
+
+  await page.getByRole('tab', { name: 'Augúrio', exact: true }).click();
+  await page.getByRole('button', { name: 'Ragabash', exact: true }).click();
+  await expect(page.getByText(/Fase da lua: Lua Nova/)).toBeVisible();
+  await page.getByText('Descrição completa do augúrio (livro)').click();
+  await expect(page.getByText(/trapaceiros da sociedade Garou/)).toBeVisible();
+});
+

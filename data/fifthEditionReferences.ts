@@ -1,4 +1,6 @@
 import clanReferences from './v5ClanReferences.json' with { type: 'json' };
+import tribeReferences from './w5TribeReferences.json' with { type: 'json' };
+import auspiceReferences from './w5AuspiceReferences.json' with { type: 'json' };
 import originals from './ptReviewOriginals.json' with { type: 'json' };
 import translations from './ptReviewTranslations.json' with { type: 'json' };
 import { GameType } from '../types';
@@ -46,4 +48,44 @@ export function fifthEditionClan(id: string): FifthEditionClanEntry | undefined 
     url: `https://github.com/Chimiasama/whitewolf/blob/main/docs/${entry.file}#L${entry.line}`,
   };
 }
+
+export interface FifthEditionTribeEntry {
+  source: string;
+  file: string;
+  line: number;
+  patron: string;
+  whoAre: string;
+  favor: string;
+  bane: string;
+  archetypes: string;
+  url: string;
+}
+
+export function fifthEditionTribe(id: string): FifthEditionTribeEntry | undefined {
+  if (!Object.hasOwn(tribeReferences, id)) return undefined;
+  const entry = tribeReferences[id as keyof typeof tribeReferences];
+  return {
+    ...entry,
+    url: `https://github.com/Chimiasama/whitewolf/blob/main/docs/${entry.file}#L${entry.line}`,
+  };
+}
+
+export interface FifthEditionAuspiceEntry {
+  source: string;
+  file: string;
+  line: number;
+  moon: string;
+  text: string;
+  url: string;
+}
+
+export function fifthEditionAuspice(id: string): FifthEditionAuspiceEntry | undefined {
+  if (!Object.hasOwn(auspiceReferences, id)) return undefined;
+  const entry = auspiceReferences[id as keyof typeof auspiceReferences];
+  return {
+    ...entry,
+    url: `https://github.com/Chimiasama/whitewolf/blob/main/docs/${entry.file}#L${entry.line}`,
+  };
+}
+
 

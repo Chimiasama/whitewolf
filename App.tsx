@@ -10,8 +10,8 @@ import { newV20SaveKey } from './lib/v20';
 import { wraithSaveKey } from './lib/wraithEditions';
 import { importClassicCharacter, loadClassicLibraries, type ClassicSession } from './lib/classicSessions';
 import { clearFifthDraft, deleteFifthSave, fifthSaveExists, listFifthSaves, readFifthSaveRaw, readStorage, removeStorage, STORAGE_KEYS, writeStorage } from './lib/storage';
-import { FifthEditionClanReference, FifthEditionReference } from './components/FifthEditionReference';
-import { fifthEditionClan } from './data/fifthEditionReferences';
+import { FifthEditionAuspiceReference, FifthEditionClanReference, FifthEditionReference, FifthEditionTribeReference } from './components/FifthEditionReference';
+import { fifthEditionClan, fifthEditionTribe } from './data/fifthEditionReferences';
 import { PredatorBenefits } from './components/PredatorBenefits';
 import { powerPrerequisitesMet } from './lib/powerRequirements';
 import { PdfButton } from './components/PdfButton';
@@ -620,14 +620,23 @@ const App: React.FC = () => {
                                                 </div>
                                             </div>
                                             <p className="text-gray-300 leading-relaxed italic text-lg">{oTribeDetails[oCharacter.tribe as Tribe].description}</p>
+                                            <FifthEditionTribeReference id={oCharacter.tribe} />
                                         </div>
 
                                         <div className="space-y-6 bg-black/40 p-6 rounded-xl border border-emerald-900/20">
                                             <ReferenceDisclosure title={fnT('compendium.favor')}>
-                                                <p className="text-sm text-gray-400 leading-relaxed">{oTribeDetails[oCharacter.tribe as Tribe].favor}</p>
+                                                <div className="space-y-2 text-sm text-gray-300 leading-relaxed">
+                                                    {(fifthEditionTribe(oCharacter.tribe)?.favor ?? oTribeDetails[oCharacter.tribe as Tribe].favor).split('\n\n').map((paragraph, idx) => (
+                                                        <p key={idx}>{paragraph}</p>
+                                                    ))}
+                                                </div>
                                             </ReferenceDisclosure>
                                             <ReferenceDisclosure title={fnT('compendium.bane')}>
-                                                <p className="text-sm text-gray-400 leading-relaxed">{oTribeDetails[oCharacter.tribe as Tribe].bane}</p>
+                                                <div className="space-y-2 text-sm text-gray-300 leading-relaxed">
+                                                    {(fifthEditionTribe(oCharacter.tribe)?.bane ?? oTribeDetails[oCharacter.tribe as Tribe].bane).split('\n\n').map((paragraph, idx) => (
+                                                        <p key={idx}>{paragraph}</p>
+                                                    ))}
+                                                </div>
                                             </ReferenceDisclosure>
                                         </div>
                                     </div>
@@ -677,6 +686,7 @@ const App: React.FC = () => {
                                             <h3 className="text-4xl font-cinzel text-emerald-500">{oAuspiceDetails[oCharacter.auspice as Auspice].name}</h3>
                                         </div>
                                         <p className="text-gray-300 leading-relaxed italic text-lg">{oAuspiceDetails[oCharacter.auspice as Auspice].description}</p>
+                                        <FifthEditionAuspiceReference id={oCharacter.auspice} />
                                     </div>
                                     <BookSources sourceKey={'auspice:'+oCharacter.auspice}/>
                                 </GothicFrame>
