@@ -1,16 +1,19 @@
 import { Clan, Loresheet } from "../types";
 import references from "./v5LoresheetReferences.json";
+import supplementReferences from "./v5SupplementLoresheets.json";
 
 /**
- * PT-BR corebook, pp. 382–406. Text restored from the supplied OCR and
- * cross-checked against the English corebook; editorial decisions are recorded
- * in docs/LORESHEET_REFERENCE.md. IDs remain stable for existing characters.
+ * PT-BR corebook, pp. 382–406 (25 sheets), plus Anarch & Camarilla supplements
+ * (12 sheets in v5SupplementLoresheets.json). Text restored from the supplied
+ * OCR and cross-checked against the English books; editorial decisions are
+ * recorded in docs/LORESHEET_REFERENCE.md. IDs remain stable for existing characters.
  */
-export const V5_LORESHEETS: Loresheet[] = references.map((sheet) => ({
+const allLoresheets = [...references, ...supplementReferences];
+export const V5_LORESHEETS: Loresheet[] = allLoresheets.map((sheet) => ({
   id: sheet.id,
   name: sheet.name,
   description: sheet.description,
-  allowedClans: sheet.allowedClans as Clan[] | undefined,
+  allowedClans: 'allowedClans' in sheet ? (sheet.allowedClans as Clan[] | undefined) : undefined,
   levels: sheet.levels,
 }));
 

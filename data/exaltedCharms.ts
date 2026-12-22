@@ -180,6 +180,10 @@ export const solarCharms: Record<ExaltedEdition, Charm[]> = {
       text: 'Custo · 5 partículas, 1 Força de Vontade. Simples (Uma história). Identifica rapidamente pistas ocultas e vestígios cruciais.' },
     { name: 'Presença Incitadora de Fúria', skill: 'Guerra', minimum: 3, essence: 3, prerequisite: 'Repreensão que Dispersa a Multidão', sourceLine: 14087,
       text: 'Custo · 10 partículas, 1 Força de Vontade. Simples (Uma cena). Teste Carisma + (Performance ou Guerra) para organizar ouvintes persuadidos em unidade de combate.' },
+    { name: 'Feitiçaria do Círculo Celestial', skill: 'Ocultismo', minimum: 4, essence: 4, prerequisite: 'Feitiçaria do Círculo Terrestre', sourceLine: 15768,
+      text: 'Custo · —. Permanente. Palavras-chave: Nenhuma. Duração: Instantâneo. Permite realizar ações de Feitiçaria do Segundo Círculo (Celestial/Safira), capaz de dizimar milhares, derrubar fortalezas e vincular demônios de 2º Círculo.' },
+    { name: 'Feitiçaria do Círculo Solar', skill: 'Ocultismo', minimum: 5, essence: 5, prerequisite: 'Feitiçaria do Círculo Celestial', sourceLine: 15784,
+      text: 'Custo · —. Permanente. Palavras-chave: Nenhuma. Duração: Instantâneo. A mais alta iniciação mágica acessível aos Solares, liberando feitiços do Terceiro Círculo (Solar/Adamante).' },
   ],
   exalted3: [
     {name: "Método do Trabalhador Incansável", skill: "Ofícios", minimum: 2, essence: 1, sourceLine: 19642, text: "Sem custo de ativação."},

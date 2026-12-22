@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { solarCharms } from '../data/exaltedCharms';
 import { fifthEditionAuspice, fifthEditionClan, fifthEditionTribe } from '../data/fifthEditionReferences';
+import { newExalted, solarPowerIssue } from '../lib/exalted';
 import { meritRequirement, newOtherCharacter } from '../lib/otherClassic';
 import { Auspice, Clan, Tribe } from '../types';
 
@@ -71,11 +72,11 @@ test('Crônicas das Trevas 2e valida automaticamente pré-requisitos e exclusõe
   expect(meritRequirement(c, 'Fama')).toBe('remover Anonimato');
 });
 
-test('Exalted 2e possui 84 Encantos completos sem placeholders ou pré-requisitos quebrados', () => {
+test('Exalted 2e possui 86 Encantos completos sem placeholders ou pré-requisitos quebrados', () => {
   const charms = solarCharms.exalted2;
-  expect(charms).toHaveLength(84);
+  expect(charms).toHaveLength(86);
   const names = new Set(charms.map(item => item.name));
-  expect(names.size).toBe(84);
+  expect(names.size).toBe(86);
   for (const charm of charms) {
     expect(charm.text, `Placeholder em ${charm.name}`).not.toMatch(/^Exige [^.]+\.$/);
     const prereqs = typeof charm.prerequisite === 'string' ? [charm.prerequisite] : charm.prerequisite ?? [];
@@ -123,4 +124,28 @@ test('selecionar tribo e augúrio na criação W5 exibe os textos completos do l
   await page.getByText('Descrição completa do augúrio (livro)').click();
   await expect(page.getByText(/trapaceiros da sociedade Garou/)).toBeVisible();
 });
+
+test('Exalted 2e valida iniciações de Feitiçaria, círculos de feitiços e Excelências', () => {
+  const c = newExalted('exalted2');
+  c.initial.skills.Ocultismo = 4;
+  c.initial.skills['Armas Brancas'] = 3;
+  const spell1 = { name: 'Morte das Borboletas de Obsidiana', kind: 'Feitiço' as const, skill: 'Ocultismo', bonus: false };
+  const spell2 = { name: 'Sangue de Óleo Fervente', kind: 'Feitiço' as const, skill: 'Ocultismo', bonus: false };
+  const exc = { name: 'Primeira Excelência (Armas Brancas)', kind: 'Encanto' as const, skill: 'Armas Brancas', bonus: false };
+  const mastery = { name: 'Maestria Infinita (Armas Brancas)', kind: 'Encanto' as const, skill: 'Armas Brancas', bonus: false };
+
+  expect(solarPowerIssue(c, exc)).toBe('');
+  expect(solarPowerIssue(c, mastery)).toContain('Armas Brancas 4');
+  expect(solarPowerIssue(c, spell1)).toContain('iniciação');
+
+  c.charms.push({ name: 'Feitiçaria do Círculo Terrestre', kind: 'Encanto', skill: 'Ocultismo', bonus: false });
+  expect(solarPowerIssue(c, spell1)).toBe('');
+  expect(solarPowerIssue(c, spell2)).toContain('Círculo Celestial');
+  expect(solarPowerIssue(c, { name: 'Feitiçaria do Círculo Celestial', kind: 'Encanto', skill: 'Ocultismo', bonus: false })).toContain('Essência 4');
+  c.bonus.secondary.Essência = 2;
+  expect(solarPowerIssue(c, { name: 'Feitiçaria do Círculo Celestial', kind: 'Encanto', skill: 'Ocultismo', bonus: false })).toBe('');
+  c.charms.push({ name: 'Feitiçaria do Círculo Celestial', kind: 'Encanto', skill: 'Ocultismo', bonus: false });
+  expect(solarPowerIssue(c, spell2)).toBe('');
+});
+
 

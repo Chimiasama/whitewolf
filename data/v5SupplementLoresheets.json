@@ -1,0 +1,977 @@
+[
+  {
+    "id": "v5-anarch-salvador-garcia",
+    "name": "Salvador Garcia",
+    "source": "Vampire: The Masquerade — Anarch (p. 190)",
+    "file": "Vampire5edAnarch",
+    "line": 11509,
+    "description": "Salvador Garcia não é célebre por matar Membros da Camarilla ou quebrar a Máscara de modo imprudente, mas muitos Príncipes temem sua chegada mais do que a de qualquer arruaceiro violento. Ele trava a guerra das ideias, viajando de cidade em cidade para despertar os marginalizados Anarquistas a lutar por seus direitos — um \"Che Guevara morto-vivo\" que ajudou a derrubar o antigo Príncipe de Los Angeles e hoje escapa da Camarilla.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Jeito com as Palavras",
+        "description": "Você estudou não só o pensamento de Salvador Garcia, mas o de todos os grandes ideólogos Anarquistas. Veterano de debates políticos do Movimento, você recebe 2 dados extras em qualquer teste envolvendo debate político em que invoque princípios Anarquistas.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Velha Guarda",
+        "description": "Você conheceu Garcia e defendeu a abolição dos Príncipes em favor de domínios descentralizados. Isso lhe dá prestígio entre os Anarquistas antigos da geração dos Estados Livres da Califórnia: você possui o equivalente a um Mawla de 3 pontos representando Anarquistas veteranos que só o ajudam em assuntos do Movimento.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Inimigo do Estado",
+        "description": "A Camarilla o despreza por sua defesa aberta dos ideais Anarquistas e espalha boatos bizarros para desacreditá-lo (que você se vendeu a vampiros orientais, forjou seus feitos ou é infiltrado do Sabá). Como efeito colateral, toda tentativa de descobrir fatos reais sobre você sofre penalidade de 2 dados, e qualquer dado obtido vem contaminado por mentiras, salvo em sucesso crítico.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "A Guerra das Ideias",
+        "description": "Você escreveu uma visão de como a sociedade dos mortos-vivos deveria se organizar, e esse texto passou a integrar o discurso padrão de Garcia. Por isso é conhecido por todos os territórios Anarquistas e pode usar essa fama como o equivalente a 3 pontos de Aliados em qualquer domínio Anarquista.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Erguer-se",
+        "description": "Você sabe falar com outros Anarquistas e, quando convoca a revolução, coisas acontecem — embora sem controle exato. Uma vez por história, faça um teste de Política para incendiar os Anarquistas locais. A escala depende dos sucessos (3 podem gerar um ataque espontâneo ao refúgio do Príncipe; 6 podem desencadear uma revolta ampla na cidade).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-anarch-agata-starek",
+    "name": "Agata Starek",
+    "source": "Vampire: The Masquerade — Anarch (p. 191)",
+    "file": "Vampire5edAnarch",
+    "line": 11591,
+    "description": "Para um ancilla Ventrue, o nome Agata Starek evoca terror niilista; para os neófitos Anarquistas sob regras cruéis, ela é a personificação da revolução como vingança. Apesar de líderes ideológicos condenarem sua prática de diablerie, Starek segue um único princípio: sempre bate para cima, muitas vezes voltando-se contra aliados para defender um carniçal maltratado ou mortal em sofrimento.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Aterrorizando os Poderosos",
+        "description": "Como Agata, você sabe incutir medo em Membros mais poderosos e influentes. Uma vez por história, pode rolar novamente um teste de Intimidação contra um vampiro de recursos, idade ou Status de seita superiores aos seus (a critério do Narrador).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Aprendiz",
+        "description": "Você conheceu Starek pessoalmente e despertou seu interesse. De tempos em tempos ela lhe envia segredos sobre fraquezas e vícios dos poderosos da cidade. Uma vez por história, você recebe o equivalente a um Contato de 4 pontos para deduzir a fraqueza de um inimigo mais forte (hábito de alimentação, Pedras de Toque ou falha no refúgio).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Um Favor Devido",
+        "description": "Por causa de sua história compartilhada com Starek, uma vez por história você pode cobrar um favor devido a ela por alguém na cidade. Os favores devidos a ela sempre envolvem acesso a um tipo específico de sangue vampírico compatível com o domínio (não um Matusalém, mas talvez o sangue do Príncipe).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Aliados Improváveis",
+        "description": "Assim como Starek, você é visto como alguém capaz de dificultar a vida dos poderosos. Uma vez por história, um servo ou lacaio oprimido de seus inimigos o ajuda em um aperto (desde que não seja pego), seja por decisão do Narrador ou mediante teste de Persuasão com 4 dados extras.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "A Alegria da Transgressão",
+        "description": "Você internalizou a doutrina de Starek de que diablerizar vampiros poderosos da Camarilla é dever e deleite revolucionário. Você não sofre mais perda automática de 1 ponto de Humanidade ao diablerizar alguém com Status de seita superior ao seu (a perda potencial ao rolar os efeitos da diablerie ainda pode se aplicar).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-anarch-hesha-ruhadze",
+    "name": "Hesha Ruhadze",
+    "source": "Vampire: The Masquerade — Anarch (p. 192)",
+    "file": "Vampire5edAnarch",
+    "line": 11679,
+    "description": "Embora O Ministério tenha se alinhado amplamente aos Anarquistas, o arqueólogo núbio Hesha Ruhadze despreza a política sectária como desperdício para seres imortais. Dedica-se à história, às origens dos vampiros e ao destino deles — ouvindo os encontros Anarquistas em silêncio enquanto afirma escutar a voz de Sutekh ressoando em sua própria vitae.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Uma das Obras de Hesha",
+        "description": "Você possui um dos tratados de Hesha sobre a história dos Membros, obra controversa que contesta o mito cainita tradicional. Recebe 1 dado extra em paradas de Ocultismo ou relacionadas às origens vampíricas. O livro também pode ser vendido por 1 ponto de Recursos.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Algo que Hesha Deseja",
+        "description": "Você sabe o que Hesha procura atualmente e tem acesso (ou posse) desse item ou informação. Ele concede 3 dados extras em paradas de Persuasão ou Intimidação envolvendo Hesha ou seu culto, ou pode ser vendido para somar 3 pontos de Recursos (até 5) pela duração da história.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Museu dos Fiéis",
+        "description": "Você integra um dos museus subterrâneos do Ministério sobre história vampírica. Enquanto entregar um novo tesouro por ano (e nunca roubar do acervo), recebe 3 dados extras em todos os testes de pesquisa sobre vampiros e história vampírica.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Culto de Sangue (Ministério)",
+        "description": "Exclusivo para personagens de O Ministério. Hesha ensinou os antigos caminhos dos Seguidores de Set: você comanda um culto com guerreiro, sacerdote, erudito e receptáculos voluntários, equivalente a 3 pontos divididos entre Rebanho ou Lacaios, com +1 dado em interações com vampiros.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Ouvir o Sangue Cantar (Ministério)",
+        "description": "Exclusivo para personagens de O Ministério. Você escuta a voz de Sutekh mais alto que a Besta, recebendo enigmas e visões do Narrador. Uma vez por sessão, pode resistir automaticamente a um Frenesi, tratando-o como uma Compulsão do Ministério.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-anarch-church-of-set",
+    "name": "A Igreja de Set",
+    "source": "Vampire: The Masquerade — Anarch (p. 193)",
+    "file": "Vampire5edAnarch",
+    "line": 11763,
+    "description": "Enquanto a maioria dos Ministros redescobriu raízes cosmopolitas e multirreligiosas, os membros da Igreja de Set mantêm a ortodoxia setita. Acreditam que devem enfraquecer todos os outros clãs e seus fundadores para preparar a ressurreição de Set e libertar os Membros das correntes dos demais Antediluvianos.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Congregação",
+        "description": "Você tem acesso a um rebanho mortal unido por fé religiosa (convencional ou marginal). Liderando-o ou atuando como mais um fiel, alimenta-se com facilidade: equivale a 2 pontos de Rebanho, exigindo presença regular para sustentar a fé.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Tocar a Veia Secreta",
+        "description": "Por meio de uma simples conversa, você percebe se um mortal ou Membro esconde um segredo. Recebe bônus de 2 dados em testes de Perspicácia voltados a descobrir se alguém oculta algo.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Liberdade dos Éons",
+        "description": "Os setitas consideram os demais fundadores Éons e cultivam resistência aos seus poderes. Você recebe 2 dados extras em testes para resistir a tentativas de Dominação e Presença vindas de vampiros de outros clãs.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Processo Degenerativo",
+        "description": "A Igreja ensina que alguém precisa tocar o fundo antes de erguer-se diante de Sutekh. Com sucesso em Manipulação + Persuasão, você pode levar um indivíduo a quebrar um Princípio ou Convicção (ganhando ao menos 1 Mácula); após o ato, o alvo se sente purificado e recupera até 3 pontos de dano Superficial ou 1 Agravado em Força de Vontade.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Corpo de Set",
+        "description": "Você guarda um fragmento do esqueleto, sarcófago ou mortalha de Set. A relíquia confere 4 pontos de Status entre outros Ministros e, uma vez por história, permite reduzir em 1 as Máculas ganhas por quebrar um Princípio ao seguir a vontade percebida de seu deus.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-anarch-carthage",
+    "name": "Ruínas de Cartago",
+    "source": "Vampire: The Masquerade — Anarch (p. 196)",
+    "file": "Vampire5edAnarch",
+    "line": 12004,
+    "description": "Você traça sua linhagem até o auge de Cartago ou busca reconstruir o império que desafiou Roma controlada por Ventrue e Malkavian. Frequentemente Brujah ou Banu Haqim, carrega o fogo contra a tirania e o anseio por uma era em que mortais e vampiros coexistam sem a Máscara — uma obsessão que costuma atrair intrigas e pactos inescapáveis.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Historiador do Clã",
+        "description": "Você estudou a trajetória de Brujah, Lasombra e Filhos de Haqim desde antes de Cartago até a fundação da Camarilla, recitando nomes e datas com facilidade. Recebe 1 dado bônus em testes sociais em que esse conhecimento seja útil.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Orgulho Púnico",
+        "description": "Você sente imenso orgulho de sua herança cartaginesa (mortal ou de sangue), falando com confiança inspiradora para rebeldes. Recebe 2 dados extras em testes de Liderança ao conduzir outros contra opressão percebida.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Morte aos Tiranos",
+        "description": "Você canaliza a força dos que caíram contra Roma sempre que enfrenta uma figura de autoridade. Recebe 1 dado bônus em todas as disputas contra alguém que reivindique autoridade sobre você.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Vontade de Moloch / Desejo de Troile",
+        "description": "Escolha uma das duas heranças de Cartago: Vontade de Moloch (ao realizar rituais vis para alimentar a Besta sem perder controle, desenvolve charme infernal para atrair jovens vampiros e mortais ao serviço) ou Desejo de Troile (acreditando no governo benevolente de Troile, recebe 2 dados bônus em testes sociais com servos vampíricos, lacaios ou rebanho).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Cartago Renascida",
+        "description": "Você já escolheu uma cidade Anarquista onde a Máscara cairá sem atrair retaliação mortal (pactos definidos com o Narrador). Até esse momento, uma vez por história nessa cidade, pode quebrar a Máscara — qualquer que seja a gravidade — e sair impune.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-anarch-blood-plague",
+    "name": "Praga do Sangue",
+    "source": "Vampire: The Masquerade — Anarch (p. 197)",
+    "file": "Vampire5edAnarch",
+    "line": 12105,
+    "description": "Vampiros são imunes à maioria das doenças, mas algumas pragas alcançam a vitae e se espalham ou mutam em ameaças aos próprios Membros — como a Maldição do fim do século XX que derrubou Gustav Breidenstein. Talvez não tenha morrido, apenas entrado em torpor como muitas de suas vítimas.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Detecção",
+        "description": "Você reconhece todos os sintomas das variações da Praga do Sangue, podendo identificar portadores ou semear pânico sobre sua presença. Recebe 2 dados extras em testes de Medicina ou Ocultismo envolvendo a praga.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "A Ciência do Sangue",
+        "description": "Seu estudo minucioso permite rastrear o trajeto recente da praga, analisando onde um infectado esteve, quem o contaminou e quando. Recebe 2 dados extras em testes de Investigação para rastrear vítimas ativas.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Rastrear Vítimas em Torpor",
+        "description": "Você sente a aura profana das linhagens da praga no solo. Com um teste de Determinação + Ocultismo (Dificuldade 4, ajustada pela região), localiza o corpo de uma vítima infectada ainda em torpor (identidade e contágio ficam a cargo do Narrador).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Vitae Curativa",
+        "description": "Sua vitae é limpa da Praga do Sangue apesar da exposição constante. Doando sangue suficiente para exigir um Teste de Despertar, você adiciona 2 dados a qualquer tentativa de fabricar uma cura temporária ou permanente (a critério do Narrador).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Vetor",
+        "description": "Você porta a Praga do Sangue e pode infectar outros sem apresentar sintomas — derramando vitae no Elísio, contaminando um receptáculo ou oferecendo amostras para pesquisa de cura ou arma. Os efeitos exatos da sua cepa são definidos com o Narrador.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-anarch-revolt",
+    "name": "A Revolta Anarquista",
+    "source": "Vampire: The Masquerade — Anarch (p. 198)",
+    "file": "Vampire5edAnarch",
+    "line": 12198,
+    "description": "Você reivindica linhagem de um vampiro importante da Revolta Anarquista dos séculos XIV e XV — ou guarda registros da queda de Príncipes tiranos e da diablerie de Antediluvianos. Esse saber permite enxergar a história se repetindo nas noites atuais e prever como os jovens se erguerão contra os velhos.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Ancestral Crucial",
+        "description": "Um de seus ancestrais foi peça-chave na Revolta (instigador, cronista ou opositor), dando-lhe credibilidade em debates sobre o tema. Recebe 1 ponto de Status Anarquista e o Defeito Suspeito (Camarilla), ou vice-versa.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Falar as Palavras",
+        "description": "Você carrega a mesma chama dos antigos rebeldes e sabe apontar exatamente onde a opressão exige revolta. Soma 2 dados em testes sociais envolvendo instigação ao ativismo Anarquista.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Inimigo do Sistema",
+        "description": "Considerado um Anarquista das antigas pelo ethos, você se opõe abertamente aos métodos vitorianos da Camarilla. Recebe o equivalente a 4 pontos de Mawla (camaradas Anarquistas) e 1 ponto de Adversário (alguém encarregado de vigiá-lo ou derrubá-lo).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Ícone",
+        "description": "Você adotou o nome de um participante original da Revolta e honrou o papel com ações reais. Recebe 2 pontos de Status, 2 de Rebanho e 2 de Recursos enquanto colocar a causa Anarquista acima de tudo; qualquer deslize suspende esses benefícios até sua redenção.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Reacender a Revolta",
+        "description": "Você conhece as fraquezas da cidade e os alvos essenciais da Camarilla. Uma vez por história, pode usar a ameaça de guerra aberta como chantagem ou contenção para ganhar 4 dados em qualquer conflito social contra um membro do establishment da Camarilla; se falhar, precisa cumprir a ameaça ou perde esta Vantagem permanentemente.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cam-fatima-al-faqadi",
+    "name": "Fatima al-Faqadi",
+    "source": "Vampire: The Masquerade — Camarilla (p. 185)",
+    "file": "Vapire5edCamarilla",
+    "line": 11634,
+    "description": "Abraçada no século XII, Fatima al-Faqadi — a Mão da Vingança — é uma das assassinas mais perigosas da história dos Membros. Muçulmana devota e inimiga jurada dos cultistas de sangue de Ur-Shulgi, ela hoje lidera os Banu Haqim aliados à Camarilla na Guerra da Gehenna.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Depósito de Armas",
+        "description": "Sua ligação com Fatima ou sua rede Banu Haqim concede acesso a um depósito oculto no domínio atual ou visitado. Uma vez por crônica, você pode equipar-se com uma arma portátil à sua escolha (sujeita à aprovação do Narrador).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Teia Estendida",
+        "description": "Alguns cultistas da Teia de Facas acompanharam Fatima na aproximação com a Camarilla. Você pode distribuir 3 pontos entre Aliados, Contatos e Mentor ligados à Teia Estendida — mas, diferente dos Antecedentes comuns, usá-los exige pagamento, muitas vezes severo.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Alvo Perdido",
+        "description": "Você é um dos raros Membros que sobreviveram a uma tentativa de assassinato da Mão da Vingança. Além de conceder 2 pontos de Status, garante 1 dado bônus em paradas Sociais quando sua história de sobrevivência puder ser bem explorada.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Juiz Reconhecido",
+        "description": "Treinado nos modos de julgamento de Fatima ou nos ditames de Ur-Shulgi, em qualquer domínio fora da Camarilla você pode anunciar julgamento formal e executar um Membro sem retaliação aberta da seita governante (embora represálias sutis ainda possam ocorrer).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Contrato Aberto",
+        "description": "Sua relação com Fatima é tamanha que ela concordou em eliminar um oponente à sua escolha sem fazer perguntas. O sucesso não é garantido, mas é provável.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cam-pure-ventrue-lineage",
+    "name": "Linhagem Pura Ventrue",
+    "allowedClans": [
+      "ventrue"
+    ],
+    "source": "Vampire: The Masquerade — Camarilla (p. 187)",
+    "file": "Vapire5edCamarilla",
+    "line": 11806,
+    "description": "Exclusiva para personagens Ventrue. Mais do que qualquer outro clã, os Ventrue são obcecados por linhagem, recitando ancestrais, feitos e quedas dramáticas diante de cortes inteiras para provar a pureza de sua vitae e conquistar o respeito dos pares.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Senhor de Renome",
+        "description": "Seu senhor é um Ventrue notável por nobreza e apego aos valores do clã. Você ganha 1 dado em testes Sociais apropriados nos quais citar seu senhor tenha impacto (se ainda vivo, ele pode ressentir-se do uso constante do próprio nome).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Linhagem de Títulos",
+        "description": "Você descende de uma linhagem de Príncipes, Primógenos ou talvez Barões. Sempre que tentar conquistar um título em um domínio, os Ventrue — mesmo os que nunca o viram — apoiarão automaticamente sua reivindicação, salvo motivo forte em contrário.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Recitação",
+        "description": "Você sabe nomear seus ancestrais até um Matusalém de 4ª Geração e narrar suas histórias. Uma vez por história, recitar a linhagem inteira (cerca de 30 minutos) concede +1 dado em todos os testes Sociais contra outros Membros pelo resto da cena.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Linhagem Lendária",
+        "description": "Escolha uma: Alexandre de Paris (+2 dados em Persuasão e Performance diante de multidão; frenesi de fúria Dif. 3 se interrompido), Antonius (+2 dados em Acadêmicos e Liderança ao planejar defesa ou construção de domínio; frenesi Dif. 3 se perturbado) ou Mitra (−2 na Dificuldade contra frenesi de medo por fogo; −2 dados para resistir à Dominação de ancestrais da mesma linha).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Nomear o Antediluviano",
+        "description": "Você conhece um dos epítetos secretos do Antediluviano Ventrue. Uma vez por crônica, pode anunciar-se como descendente dele para forçar todos os Ventrue próximos a parar imediatamente (até em combate), silenciar e às vezes ajoelhar-se enquanto ouvem. O nome se apaga da memória dos ouvintes em seguida.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cam-cult-of-mithras",
+    "name": "O Culto de Mitra",
+    "source": "Vampire: The Masquerade — Camarilla (p. 188)",
+    "file": "Vapire5edCamarilla",
+    "line": 11900,
+    "description": "Depois de Set, Mitra é talvez o mais célebre dos deuses-cainitas. Ventrue milenar e Príncipe histórico de Londres, ergueu uma religião de mistérios hoje liderada na sua ausência por seu senescal Roger de Camden. Você integra o culto ou talvez acredite que ele é a chave para dominar a Jyhad.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Neófito",
+        "description": "Seu serviço a Mitra ainda é inicial, mas você aprendeu a conduzir um pequeno culto mortal com discurso de religião e grandeza. Recebe +1 dado em todos os testes Sociais ao interagir com seu rebanho ou lacaios.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Nymphus",
+        "description": "Título concedido a novos senhores no culto. Concede conhecimento dos costumes Ventrue e mitraicos, +2 dados em testes que discutam ou estudem essas tradições e o equivalente a 2 pontos de Status entre os Ventrue.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Leo",
+        "description": "Membros honrados encarregados de mensagens clandestinas entre mitraistas e aliados externos. Os fiéis confiam segredos a você, e você recebe +1 dado em todos os testes sem Disciplinas para conquistar a confiança de outros vampiros.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Perses",
+        "description": "Mestre de sacrifícios e rituais de sangue, autorizado a eliminar inimigos do culto com garantia de álibis, refúgios e proteção. Recebe 3 pontos de Antecedentes para alocar em qualquer domínio onde o Culto de Mitra esteja presente.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Invencível",
+        "description": "Você carrega a centelha de Mitra em si (talvez via Monty Coven ou antigo Laço de Sangue). Ele ocasionalmente o orienta sem poder compeli-lo; quando você o agrada, ganha +3 dados em testes de Dominação, Fortitude ou Presença (escolha uma) pelo restante da noite.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cam-pyramid",
+    "name": "A Pirâmide",
+    "source": "Vampire: The Masquerade — Camarilla (p. 189)",
+    "file": "Vapire5edCamarilla",
+    "line": 11978,
+    "description": "Não faz tanto tempo que os Tremere eram o clã mais organizado graças à Pirâmide — uma hierarquia perfeita sustentada por Laços de Sangue e juramentos. Você conhece seus mecanismos internos, seja para tentar reconstruí-la ou ajudar a corroê-la de vez.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Aprendiz",
+        "description": "Mesmo após a queda, a maioria dos senhores Tremere ainda concede o posto de aprendiz aos neófitos. Você é um aprendiz (ou mestre de um), recebendo o equivalente a um Mawla de 1 ponto.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Erudito",
+        "description": "Você chamou a atenção de superiores por um experimento ousado, um novo ritual menor ou uma descoberta perdida. Uma vez por crônica, pode pedir um favor maior a um Regente e permanecer em bons termos se não for insultuoso.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Regente",
+        "description": "Você é o Regente de uma capela, responsável pela instrução e segurança dos Tremere do domínio. Recebe 1 ponto de Status Tremere e 3 pontos em Refúgio representando a capela.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Pontífice",
+        "description": "Você representa uma grande área temática do clã (arte, economia, estudos sobre lobisomens, etc.). Recebe +3 dados em testes de coleta de informações ligados à sua especialidade (com acesso à sua biblioteca) e 3 pontos de Status Tremere.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "O Novo Conselho",
+        "description": "Após a explosão em Viena, um novo Conselho dos Sete foi montado em emergência. Você é um dos potenciais membros por oferecer algo único ao clã (definido com o Narrador) e possui 4 pontos de Status Tremere.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cam-victoria-ash",
+    "name": "Victoria Ash",
+    "source": "Vampire: The Masquerade — Camarilla (p. 190)",
+    "file": "Vapire5edCamarilla",
+    "line": 12058,
+    "description": "Abraçada no século XVII quando se chamava Victorine de Perpignan, Victoria Ash ascendeu na Camarilla por carisma, diplomacia, etiqueta e estratégia. Recentemente escolhida pelos Justicares para selar o Casamento Vermilion com Tegyrius da Ashirra, é exaltada como exemplo de tudo a que os Membros deveriam aspirar.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Beijo de Cinzas",
+        "description": "Você já dançou, beijou ou dormiu com Victoria Ash — e ela possui memória perfeita para rostos e encontros íntimos ao longo de séculos. A Dificuldade de testes Sociais envolvendo Victoria Ash ou alguém ligado a ela é reduzida em 1.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Convite Vermilion",
+        "description": "Convidado do Casamento Vermilion (ou bem informado sobre ele), você reconhece os presentes e suas posições. Uma vez por história, pode usar esse saber para chantagear ou influenciar participantes com +3 dados em um teste Social (com explicação plausível).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "O Que os Move",
+        "description": "Victoria é mestra em ler pessoas e explorar vulnerabilidades — e lhe ensinou alguns truques. Você recebe +2 dados em testes de Perspicácia ao examinar um alvo em busca de fraquezas.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Afetações de Celebridade",
+        "description": "Seguindo o estilo de Victoria, você dispõe de um ônibus de turnê bem equipado e uma pequena equipe de estrada (como cantor, mágico, ator ou outro artista). Equivale a 2 pontos em Refúgio (móvel) e 2 pontos em Rebanho ou Lacaios (equipe).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Mecenas, Amante, Companheira",
+        "description": "Você ocupa um lugar especial no coração de Victoria. Uma vez por crônica, ela moverá céus e terras para protegê-lo: durante uma sessão inteira conta como Mawla de 5 pontos e lhe concede 3 pontos de Status.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fol-justicar-parr",
+    "name": "Agente da Justicar Parr",
+    "source": "Vampire: The Masquerade — Fall of London (p. 231)",
+    "file": "Vampire5edFallofLondom",
+    "line": 14187,
+    "description": "Juliette Parr é a atual Justicar Malkavian, encarregada de investigar traidores da Camarilla e punir violações às Tradições. Como confidente dela, você atua como seus olhos e ouvidos, autorizado a acionar recursos da Camarilla em seu nome.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Entrega de Informações",
+        "description": "Você repassa informações rotineiramente à Justicar Parr sobre movimentos de outros Membros. Uma vez por história, pode pedir ao Narrador uma pista relevante para uma investigação em curso vinda da rede de informantes dela.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Condicionamento da Camarilla",
+        "description": "Além do compromisso pessoal, você recebeu treinamento e doutrinação de lealdade à seita. Soma 1 dado em testes de Força de Vontade no cumprimento de suas funções e +1 dado para resistir a tentativas de intimidá-lo ou desviá-lo do dever.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Solicitar Reforço",
+        "description": "Uma vez por história, pode acionar um Aliado de 5 pontos da rede de Parr por uma cena para abrir acessos restritos, apresentar contatos, cumprir tarefa especializada ou garantir proteção física e fuga.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Protegido Favorito",
+        "description": "Você mantém contato pessoal com Juliette Parr; ela confia em você, mas demonstra certa possessividade. Conte-a como um Mawla de 5 pontos, embora faça exigências constantes.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Arconte da Camarilla",
+        "description": "Nomeado publicamente como Arconte sob a Justicar Parr, você porta um mandado capaz de exigir cooperação de qualquer Membro da Camarilla em suas investigações — atraindo bajuladores, ressentidos e inimigos da seita.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fol-court-of-shadows",
+    "name": "Corte das Sombras",
+    "source": "Vampire: The Masquerade — Fall of London (p. 232)",
+    "file": "Vampire5edFallofLondom",
+    "line": 14221,
+    "description": "O Rei das Sombras é uma figura enigmática que domina os cantos mais sombrios e humildes de Londres. Seus agentes oferecem alimento, rumores, contrabando e santuário a quem serve à Corte — e poucos sindicatos criminosos ousam desafiá-lo.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Refeições Grátis",
+        "description": "Uma vez por sessão, pode recorrer à Corte das Sombras para obter um receptáculo mortal voluntário, de Ressonância aleatória sem Discrasia (compatível com suas restrições alimentares).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Moinho de Rumores",
+        "description": "Uma vez por sessão, pode usar a rede para trocar informações úteis; a precisão depende do valor do que oferecer em troca (ou de um favor prestado ao Rei).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Contrabando",
+        "description": "Uma vez por história, pode adquirir drogas, armas, explosivos ou outro contrabando pela Corte, pagando em dinheiro, informações ou mercadorias de alto valor.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Santuário",
+        "description": "Uma vez por história, pode pedir refúgio à Corte. Vendado e levado a um esconderijo secreto acima ou abaixo da terra, permanecerá seguro pelo tempo necessário.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Favorecido pelo Rei",
+        "description": "Um dos poucos a comparecer diante do Rei das Sombras mascarado, você corresponde-se regularmente com ele. Uma vez por história, pode pedir auxílio direto do Rei (a critério material do Narrador).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fol-hunt-club",
+    "name": "Clube da Caça",
+    "source": "Vampire: The Masquerade — Fall of London (p. 232)",
+    "file": "Vampire5edFallofLondom",
+    "line": 14353,
+    "description": "Operando clandestinamente em Londres desde o fim da Segunda Guerra Mundial, o Clube da Caça dedica-se a caçar outros Membros por esporte — usando pseudônimos, disfarces e cerimoniais barrocos sob a liderança do enigmático Conde.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Boletim do Caçador",
+        "description": "Como membro iniciante, você recebe avisos de eventos importantes, incluindo Caçadas de Sangue em Avalon e na Europa Ocidental (normalmente uma vez por história, a critério do Narrador).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Diablerista Experiente",
+        "description": "Você já participou de uma caçada que culminou em diablerie. Soma 1 dado em testes futuros de Força + Determinação ao tentar o ato novamente (mas sinais podem permanecer visíveis em sua aura).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Dossiê do Caçador",
+        "description": "Uma vez por história, pode consultar os registros do Clube para descobrir o paradeiro atual ou locais favoritos de um Membro nomeado no domínio local.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Corcel do Caçador",
+        "description": "Você possui um veículo adaptado (van ou furgão discreto com vidros escuros, blindagem sutil, isolamento acústico e jaula metálica reforçada para conter um vampiro furioso), registrado em seu nome ou Máscara.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Líder da Caçada",
+        "description": "Uma vez por história, pode circular o nome de qualquer Membro como próxima presa do Clube, fazendo-o ser perseguido, provocado e atacado pelos membros da organização.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fol-london-under-london",
+    "name": "Londres sob Londres",
+    "allowedClans": [
+      "nosferatu"
+    ],
+    "source": "Vampire: The Masquerade — Fall of London (p. 233)",
+    "file": "Vampire5edFallofLondom",
+    "line": 14406,
+    "description": "Exclusiva para personagens Nosferatu. A paisagem subterrânea sob Londres — metrô, criptas antigas, porões, túneis de água, energia e Crossrail — forma uma cidade paralela que permite cruzar os pontos mais antigos sem pisar na rua.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Segurança no Metrô",
+        "description": "Você conhece cada estação e os pontos cegos das câmeras. Com um teste de Raciocínio + Furtividade (Dificuldade 3), atravessa ou caça em qualquer estação do metrô sem ser detectado (podendo guiar acompanhantes).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Lugar para Esconder-se",
+        "description": "Com um teste de Raciocínio + Furto (Dificuldade 3), encontra rapidamente um esconderijo subterrâneo (tubo de esgoto, alçapão ou túnel pouco usado) que passa despercebido por quem não conhece a rede.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Rede de Vermes",
+        "description": "Encontra criaturas úteis com mais facilidade em cenas subterrâneas e soma 1 dado ao usar poderes de Animalismo envolvendo animais abaixo da superfície de Londres.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Esconderijo Pessoal",
+        "description": "Além do refúgio normal, mantém um abrigo secreto subterrâneo imune à luz solar e à busca mundana para guardar bens valiosos (não protege contra Auspícios ou Feitiçaria do Sangue).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Liberdade da Cidade",
+        "description": "Uma vez por história, pode deslocar-se entre dois pontos da superfície usando rotas subterrâneas sem ser detectado por vigilância externa — inclusive para acessar cofres, escritórios ou refúgios alheios (sujeito à segurança interna).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fol-operation-antigen",
+    "name": "Operação Antígeno",
+    "source": "Vampire: The Masquerade — Fall of London (p. 234)",
+    "file": "Vampire5edFallofLondom",
+    "line": 14490,
+    "description": "A Operação Antígeno é a coalizão policial, militar e de inteligência que expurgou os vampiros de Londres e segue ativa impedindo seu retorno. Você cultivou contatos e influência limitados sobre ela — sempre sob risco de entrar na mira.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Alerta Antecipado",
+        "description": "Um informante confiável prometeu avisá-lo uma única vez caso a Antígeno o identifique ou planeje sua captura (não interrompe o ataque, mas avisa que estão chegando).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Dossiê Tático",
+        "description": "Você obteve procedimentos operacionais da Antígeno (vigilância, batidas e táticas contra vampiros), podendo antecipar e ludibriar suas ações em uma cena; se perceberem a manobra, mudam os protocolos e o dossiê torna-se inútil.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Informante Simpático",
+        "description": "Contato de 4 pontos no alto escalão da Antígeno. Uma vez por história, por métodos clandestinos, pode interrogá-lo sobre operações e alvos atuais da organização.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Carta para Sair da Prisão",
+        "description": "Você possui material de chantagem de uso único contra alguém no alto escalão da Antígeno, forçando um serviço (soltar um prisioneiro, desviar recursos ou apagar dados). Após o uso, perde a alavanca e entra na lista de vigilância.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Credenciais Oficiais",
+        "description": "Você obteve credenciais falsas de uso único que permitem assumir temporariamente o comando de agentes em campo, assumir custódia de provas/prisioneiros ou infiltrar-se em instalação da Antígeno antes que o disfarce caia.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fol-oskar-anasov",
+    "name": "Oskar Anasov",
+    "source": "Vampire: The Masquerade — Fall of London (p. 235)",
+    "file": "Vampire5edFallofLondom",
+    "line": 14657,
+    "description": "Nosferatu abraçado na Prússia no século XIX e ex-arauto de Londres, Oskar Anasov sobreviveu à queda da cidade e mantém a rede analógica de comunicação (incluindo pombos-correio) que conecta os senhores de domínio, além de contrabando seguro de entrada e saída.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Serviço de Mensagens",
+        "description": "Acesso à rede confiável de mensagens de Anasov para contatar outros Membros em Londres sem risco de interceptação pela Operação Antígeno.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Apresentação Pessoal",
+        "description": "Uma vez por história (mediante pagamento), Anasov organiza um encontro presencial com qualquer Membro residente ou visitante de Londres. Se virar violência, ele recusa pedidos futuros.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Passagem Segura",
+        "description": "Uma vez por história, pode pedir a Anasov que contrabandeie até 6 pessoas (mortais ou Membros) para dentro ou fora de Londres sem detecção por vampiros ou pela Antígeno (trânsito internacional custa mais).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Mentor",
+        "description": "Mais que negócios: conte Anasov como Mawla de 4 pontos com desconto em seus serviços, embora ele possa convocá-lo ao menos uma vez por história para entregas ou escoltas.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Conselho dos Senhores",
+        "description": "Você recebe convite para reuniões dos senhores de domínio de Londres e, uma vez por história (com boa justificativa), pode pedir a Anasov que convoque o Conselho — arriscando inimizades se desperdiçar o tempo deles.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fr-1444-chamber",
+    "name": "Câmara 1444",
+    "allowedClans": [
+      "hecata"
+    ],
+    "source": "Vampire: The Masquerade — Forbidden Religions (p. 88)",
+    "file": "Vampire5edForbiddenReligions",
+    "line": 6573,
+    "description": "Exclusiva para personagens Hecata. Antigos conselheiros de Augustus Giovanni, os membros da Câmara 1444 seguem sendo o coração sombrio do poder necromântico e financeiro do Clã da Morte. Como agente de confiança, você executa a vontade do Conselho Diretor.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Sombra da Câmara",
+        "description": "Outros Hecata sabem que você tem a confiança de um membro da Câmara. Equivale a +2 pontos de Status dentro do clã Hecata apenas para impor obediência ou intimidar outros Hecata.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Trabalho Mercenário",
+        "description": "Uma vez por história, pode intermediar os serviços mercenários de outros Hecata para um vampiro de fora do clã ou círculo, mobilizando até 3 pontos em Antecedentes apropriados.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Promessas Douradas",
+        "description": "Enquanto agradar à Câmara, tem acesso a 4 pontos de Recursos; se decepcionar seu patrono, perde esses pontos até reparar a falha.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Escravo Mortal",
+        "description": "Uma vez por história, pode solicitar o serviço de um espectro ou aparição para uma tarefa específica, desde que não contrarie a agenda do seu patrono.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Patrono Anziani",
+        "description": "Você serve diretamente a um anziani do Conselho. Uma vez por crônica, pode acionar a Câmara 1444 para convocar todos os Hecata leais da região em seu auxílio — gerando uma dívida a ser paga depois.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fr-blood-asceticism",
+    "name": "Ascetismo de Sangue",
+    "source": "Vampire: The Masquerade — Forbidden Religions (p. 89)",
+    "file": "Vampire5edForbiddenReligions",
+    "line": 6666,
+    "description": "Inspirados por ascetas mortais, alguns vampiros tentam submeter a Besta pela privação e pelo jejum de sangue — um caminho severo de mortificação e isolamento que uns consideram rota para a Golconda e outros consideram loucura.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Caminho do Faminto",
+        "description": "Uma vez por sessão, desde que não tenha se alimentado naquela noite, soma 2 dados em qualquer teste para provar força de vontade ou convencer outros de sua devoção.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Clareira da Besta Adormecida",
+        "description": "Enquanto estiver sozinho em seu local de contemplação (seu refúgio ou local remoto), pode rolar novamente um Teste de Despertar por cena.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Receptáculos Menores",
+        "description": "Quando sozinho, alimentar-se de animais sacia 1 nível de Fome a mais (máximo 1 nível extra por cena), mas você ganha o Defeito Infâmia (•): Bebedor de Animais se o fato vier a público.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Pedestal Exangue",
+        "description": "Suas demonstrações de renúncia lhe conferem 5 pontos de Status apenas entre vampiros que o considerem uma figura sagrada (perde o benefício durante qualquer cena em que o vejam beber sangue e na cena seguinte).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Acorrentar a Besta",
+        "description": "A Dificuldade de seus testes para resistir ao frenesi de fome é sempre 2, independentemente da provocação.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fr-gehenna-cults",
+    "name": "Cultos da Gehenna",
+    "source": "Vampire: The Masquerade — Forbidden Religions (p. 90)",
+    "file": "Vampire5edForbiddenReligions",
+    "line": 6757,
+    "description": "O milenarismo febril fez surgir incontáveis cultos de sangue e heresias apocalípticas. Mapear essas seitas subversivas exige mente ágil e estômago forte — e oferece verdades perigosas escondidas sob montes de mentiras.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Marcar a Trilha Sangrenta",
+        "description": "Uma vez por sessão, ao iniciar investigação sobre um culto de sangue ainda não analisado com esta ficha, o Narrador lhe fornece uma pista gratuita para localizar o culto ou seus planos.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Cão de Caça Fiel",
+        "description": "A Camarilla ou os Anarquistas confiam em você como especialista em cultos da Gehenna. Você exerce 3 pontos de Status ao investigar ou perseguir um culto em nome dessa seita.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Dogma",
+        "description": "Uma vez por sessão, ao conversar sobre a fé de um vampiro ou observá-lo praticá-la, pode deduzir a natureza geral de suas doutrinas, Convicções e código (temas e limites principais).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Quebrador de Cultos",
+        "description": "Uma vez por história, por uma cena, membros de culto não se beneficiam do Status interno ao interagir socialmente com você; se perderem um conflito, perdem esse Status pelo resto da história.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Verdades Vermelhas",
+        "description": "Após estudar as práticas ou textos de qualquer culto de sangue, pode aprender seus Rituais ou capacidades sobrenaturais incomuns sem precisar de mestre (pagando os custos de Experiência normalmente).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fr-plagues-of-gehenna",
+    "name": "Pragas da Gehenna",
+    "source": "Vampire: The Masquerade — Forbidden Religions (p. 91)",
+    "file": "Vampire5edForbiddenReligions",
+    "line": 6856,
+    "description": "Vampiro e doença sempre caminharam juntos. Grupos apocalípticos espalham infecções para apressar a Gehenna ou corromper o rebanho dos Membros — enquanto vigilantes lutam para conter surtos antes que dizimem domínios inteiros.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Marcas da Peste",
+        "description": "Sempre que passar em um teste de Medicina examinando um mortal (vivo ou morto), também identifica se alguma doença foi infligida por um Membro.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Autoclave",
+        "description": "Você mantém 3 pontos de Rebanho limpo e imune mesmo em surtos. Ninguém pode usá-lo mais de uma vez por história; compartilhá-lo com qualquer pessoa bloqueia seu próprio acesso pelo resto da história.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Fogo no Sangue",
+        "description": "Uma vez por cena, ao alimentar-se de um mortal e contrair uma doença transmissível, cura 1 dano Superficial de Vitalidade e 1 de Força de Vontade, além de perceber imediatamente quando o sangue de uma presa carrega infecção.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Aceiro",
+        "description": "Você possui 5 pontos de Influência dedicados exclusivamente a controlar e conter surtos entre mortais que afetariam os Membros; ter sucesso concede 2 pontos de Status na seita pelo resto da história.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Amostra da Praga",
+        "description": "Você guarda um frasco de sangue retirado de um ancião adoecido durante o Chamado, carregando uma praga letal para Membros (efeitos e origem ficam a critério do Narrador).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fr-praepositor",
+    "name": "Praepositor",
+    "allowedClans": [
+      "tremere"
+    ],
+    "source": "Vampire: The Masquerade — Forbidden Religions (p. 92)",
+    "file": "Vampire5edForbiddenReligions",
+    "line": 6959,
+    "description": "Exclusiva para personagens Tremere. Os Praepositores integram o ala militante do Praesidium, dedicados a restaurar o antigo poder do clã — pela força, se preciso — atuando como soldados arcanos da fortuna em busca de recursos e do retorno dos antigos Laços.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Castigar os Desviantes",
+        "description": "Você pode rolar novamente um único dado em qualquer parada destinada a causar dano direto a outro personagem Tremere que acredite ser renegado.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Profissionalismo Discreto",
+        "description": "Uma vez por história, pode cobrar favores ou dívidas para obter 2 pontos de Status em qualquer seita ou clã por uma única interação (com cobrança futura esperada).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Guardar o Clã",
+        "description": "Sempre que despertar o Sangue para proteger membros ou segredos do clã Tremere, role 2 dados e escolha o resultado mais alto.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Segurança Especializada",
+        "description": "Uma vez por história, pode gastar uma cena montando um refúgio fortificado com até 5 pontos de Refúgio até o fim da cena (consumindo o uso de 3 pontos de Recursos pelo resto da história).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Lealdade de Sangue",
+        "description": "Contratos escritos com sangue/vitae e assinados por você e outro participante (Mediante 1 Teste de Despertar por nível de Laço) vinculam o signatário ao serviço contratado como se estivesse em Laço de Sangue até o término ou destruição do contrato.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-fr-spear-of-orthia",
+    "name": "Lança de Orthia",
+    "allowedClans": [
+      "ventrue"
+    ],
+    "source": "Vampire: The Masquerade — Forbidden Religions (p. 93)",
+    "file": "Vampire5edForbiddenReligions",
+    "line": 7043,
+    "description": "Exclusiva para personagens Ventrue. Os cultistas da Lança Estilhaçada veneram Artemis Orthia — tida como primeira cria de Ventrue e deusa guerreira de Esparta — preparando-se para combater a Segunda Inquisição, o Sabá e qualquer ameaça aos Membros.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Ponta da Lança",
+        "description": "Uma vez por sessão, ao interagir com outro Ventrue, pode perguntar ao Narrador se ele será receptivo, tolerante ou hostil à sua fé caso revele sua afiliação.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Código do Soldado",
+        "description": "Escolha uma Convicção da Lança. Uma vez por história, pode usá-la para mitigar Máculas como se fosse uma das suas próprias Convicções.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "A Fé Duradoura",
+        "description": "Você sabe quais Ventrue da região seguem Orthia em segredo; contatá-los e pedir apoio concede 4 pontos em Aliados ou Mawla.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Testemunha de Orthia",
+        "description": "Uma vez por cena, após rolar os dados para convencer um ou mais Ventrue de suas crenças, incitá-los à violência ou liderá-los em batalha, pode transformar todos os resultados 1 em 10.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Lasca da Lança",
+        "description": "Você porta um fragmento da própria Lança de Orthia, ganhando 2 sucessos automáticos em testes de Armas Brancas com lanças ou armas perfurantes (inclusive estacas). Recuar em covardia ou cair em frenesi de terror causa 1 dano Agravado em Força de Vontade.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  }
+]

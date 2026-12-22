@@ -1,4 +1,4 @@
-import { solarSorceryCircles, solarSorceryInitiation, solarSorcerySpells, type SolarSorceryCircle } from '../data/exaltedSorcery';
+import { solarSorceryCircles, solarSorceryInitiation, solarSorcerySpells, solarSorcerySpells2e, type SolarSorceryCircle } from '../data/exaltedSorcery';
 import { solarMeritPrerequisites } from '../data/exaltedMeritRules';
 import { solarCharms, solarMasterHorseman, solarHorsemanTechniques, solarOxBody } from '../data/exaltedCharms';
 export const exaltedTitles = { exalted2: 'Exalted — 2ª edição', exalted3: 'Exalted — 3ª edição' };
@@ -111,19 +111,31 @@ export function solarWounds(c: ExaltedCharacter) {
   if (!second && solarRating(c, 'advantages', 'Gigante') === 4 && stamina >= 3) levels.push('0');
   return levels.sort((a, b) => exaltedLevels.indexOf(a) - exaltedLevels.indexOf(b));
 }
-export const solarInitiatedCircles = (c: ExaltedCharacter) => isSolar2(c) ? [] :
+export const solarInitiatedCircles = (c: ExaltedCharacter) =>
   solarSorceryCircles.filter(circle => c.charms.some(charm => charm.kind === 'Encanto' && charm.name === solarSorceryInitiation(circle)));
 
 export function solarPowerIssue(c: ExaltedCharacter, charm: SolarCharm) {
   const entry = solarCharms[c.edition].find(item => item.name === charm.name);
   if (charm.kind === 'Evocação' && !solarRating(c, 'advantages', 'Artefato')) return 'Evocações exigem Artefato.';
   if (charm.kind === 'Encanto' && !solarRating(c, 'skills', charm.skill)) return 'A Habilidade do Encanto precisa ter pelo menos um ponto.';
-  if (!isSolar2(c) && charm.kind === 'Feitiço') {
-    const spell = solarSorcerySpells.find(item => item.name === charm.name);
+  if (charm.kind === 'Feitiço') {
+    const spellList = isSolar2(c) ? solarSorcerySpells2e : solarSorcerySpells;
+    const spell = spellList.find(item => item.name === charm.name);
     const circles = solarInitiatedCircles(c);
     if (!circles.length) return 'Feitiços exigem iniciação em Feitiçaria.';
     if (spell && !circles.includes(spell.circle)) return `Exige iniciação no Círculo ${spell.circle}.`;
-    if (circles.some(circle => c.sorcery[circle]?.spell === charm.name)) return 'O feitiço já é seu feitiço de controle gratuito.';
+    if (!isSolar2(c) && circles.some(circle => c.sorcery[circle]?.spell === charm.name)) return 'O feitiço já é seu feitiço de controle gratuito.';
+  }
+  if (isSolar2(c) && charm.kind === 'Encanto' && !entry) {
+    if (/^(Primeira|Segunda|Terceira) Excelência\b/.test(charm.name)) {
+      if (solarRating(c, 'skills', charm.skill) < 1 || solarSecondary(c).essence < 1) {
+        return `Exige ${charm.skill} 1 e Essência 1.`;
+      }
+    } else if (/^Maestria Infinita\b/.test(charm.name)) {
+      if (solarRating(c, 'skills', charm.skill) < 4 || solarSecondary(c).essence < 3) {
+        return `Exige ${charm.skill} 4 e Essência 3.`;
+      }
+    }
   }
   if (!entry) return '';
   const essence = !isSolar2(c) && c.supernal === solarTrackFamily(charm.skill) &&
@@ -224,7 +236,7 @@ export function solarIssues(c: ExaltedCharacter) {
   if (Object.keys(c.bonus.advantages).some(name => solarRating(c, 'advantages', name) > 5) ||
       exaltedVirtues.some(name => solarRating(c, 'virtues', name) > 5) || stats.essence > 5) issues.push('Revise os limites máximos de Essência, Virtudes e Vantagens.');
   if (solarBonus(c) > 15 || stats.willpower > stats.willpowerMax) issues.push('Revise os custos de bônus e o limite da Força de Vontade.');
-  for (const circle of solarInitiatedCircles(c)) {
+  if (!second) for (const circle of solarInitiatedCircles(c)) {
     const initiation = c.sorcery[circle];
     const spell = solarSorcerySpells.find(item => item.name === initiation?.spell);
     if (!initiation?.ritual.trim() || !initiation.spell.trim() || spell && spell.circle !== circle) {

@@ -11,9 +11,13 @@ test('125 benefícios têm descrição revisada, custo independente e referênci
       sources: sheet.levels.map(level => getBookReferences('', `loresheet:${sheet.id}:${level.level}`)),
     }));
   });
-  expect(data).toHaveLength(25);
-  expect(new Set(data.map(row => row.id)).size).toBe(25);
-  for (const sheet of data) {
+  const isSupp = (id: string) => /^v5-(anarch|cam|fol|fr)-/.test(id);
+  const core = data.filter(row => !isSupp(row.id));
+  const supplements = data.filter(row => isSupp(row.id));
+  expect(core).toHaveLength(25);
+  expect(supplements).toHaveLength(24);
+  expect(new Set(data.map(row => row.id)).size).toBe(49);
+  for (const sheet of core) {
     expect(sheet.levels.map(level => level.level)).toEqual([1, 2, 3, 4, 5]);
     for (const [index, level] of sheet.levels.entries()) {
       expect(level.description.length).toBeGreaterThan(100);
@@ -23,6 +27,15 @@ test('125 benefícios têm descrição revisada, custo independente e referênci
       expect(sheet.sources[index]).toEqual(expect.arrayContaining([
         expect.objectContaining({ language: 'pt-BR', file: 'Vampiro5edptbr' }),
       ]));
+    }
+  }
+  for (const sheet of supplements) {
+    expect(sheet.levels.map(level => level.level)).toEqual([1, 2, 3, 4, 5]);
+    for (const [index, level] of sheet.levels.entries()) {
+      expect(level.description.length).toBeGreaterThan(80);
+      expect(level.system).toContain(`Custo: ${index + 1} `);
+      expect(level.system).toContain('não exige nem concede');
+      expect(level.description).not.toMatch(/\*/);
     }
   }
   expect(data.find(sheet => sheet.id === 'v5-cainite-heresy')!.levels[1].name).toBe('Mão da Heresia');

@@ -1,4 +1,4 @@
-import { solarSorcerySpells } from '../data/exaltedSorcery';
+import { solarSorcerySpells, solarSorcerySpells2e } from '../data/exaltedSorcery';
 import React, { useState } from 'react';
 import { ClassicHeader, ClassicRating, SheetIdentity, SheetTraitColumns, classicButton as button, classicField as field } from './ClassicSheetUI';
 import { ClassicIdentityField } from './ClassicIdentityField';
@@ -233,12 +233,36 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
           }}><option value="">Informar pelo nome</option>{charmGroups.map(group => <optgroup label={group} key={group}>
             {options(solarCharms[edition].filter(item => (item.style ? `Artes Marciais · ${item.style}` : item.skill) === group).map(item => item.name))}
           </optgroup>)}</select></label>}
-          {!second && charm.kind === 'Feitiço' && <label>Feitiços em consulta<select className={field}
-            value={solarSorcerySpells.some(item => item.name === charm.name) ? charm.name : ''}
-            onChange={event => setCharm({ ...charm, name: event.target.value, skill: 'Ocultismo' })}>
-            <option value="">Informar pelo nome</option>
-            {solarSorcerySpells.map(item => <option key={item.name} value={item.name}>{item.circle} · {item.name}</option>)}
-          </select></label>}
+          {charm.kind === 'Feitiço' && (() => {
+            const spellCatalog = second ? solarSorcerySpells2e : solarSorcerySpells;
+            const selected2e = second ? solarSorcerySpells2e.find(item => item.name === charm.name) : undefined;
+            return <>
+              <label>Feitiços em consulta<select className={field}
+                value={spellCatalog.some(item => item.name === charm.name) ? charm.name : ''}
+                onChange={event => setCharm({ ...charm, name: event.target.value, skill: 'Ocultismo' })}>
+                <option value="">Informar pelo nome</option>
+                {spellCatalog.map(item => <option key={item.name} value={item.name}>{item.circle} · {item.name}</option>)}
+              </select></label>
+              {selected2e && <p className="text-sm text-gray-300"><strong>Círculo {selected2e.circle} · {selected2e.cost}:</strong> {selected2e.text}</p>}
+            </>;
+          })()}
+          {second && charm.kind === 'Encanto' && <details className="rounded border border-white/15 bg-black/20 p-3 text-sm">
+            <summary className="cursor-pointer font-semibold">Excelências e Maestria Infinita (2ª edição)</summary>
+            <div className="mt-2 space-y-1 text-gray-300">
+              <p>Primeira Excelência (Essência Avassaladora): 1m/dado · Habilidade 1, Essência 1.</p>
+              <p>Segunda Excelência (Essência Triunfante): 2m/sucesso · Habilidade 1, Essência 1.</p>
+              <p>Terceira Excelência (Essência Ressurgente): 4m (rolar novamente) · Habilidade 1, Essência 1.</p>
+              <p>Maestria Infinita: 2m+, 1 FV · Habilidade 4, Essência 3.</p>
+              <div className="flex flex-wrap gap-2 pt-2">
+                {['Primeira Excelência', 'Segunda Excelência', 'Terceira Excelência', 'Maestria Infinita'].map(prefix => (
+                  <button key={prefix} type="button" className={button}
+                    onClick={() => setCharm({ ...charm, name: `${prefix}${charm.skill ? ` (${charm.skill})` : ''}` })}>
+                    Usar {prefix}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </details>}
           <label>Nome do poder<input className={field} value={charm.name} onChange={event => setCharm({ ...charm, name: event.target.value })} /></label>
           {charm.name && help(charm.name)}
           {second && listedCharm?.name === solarOxBody && <label>Níveis de Vitalidade<select className={field} value={charm.health ?? ''} onChange={event => setCharm({ ...charm, health: event.target.value })}>
