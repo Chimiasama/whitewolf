@@ -135,6 +135,10 @@ export function solarPowerIssue(c: ExaltedCharacter, charm: SolarCharm) {
       if (solarRating(c, 'skills', charm.skill) < 4 || solarSecondary(c).essence < 3) {
         return `Exige ${charm.skill} 4 e Essência 3.`;
       }
+    } else if (/^Fluxo de Essência\b/.test(charm.name)) {
+      if (solarRating(c, 'skills', charm.skill) < 5 || solarSecondary(c).essence < 4) {
+        return `Exige ${charm.skill} 5 e Essência 4.`;
+      }
     }
   }
   if (!entry) return '';
@@ -145,7 +149,7 @@ export function solarPowerIssue(c: ExaltedCharacter, charm: SolarCharm) {
   if (entry.secondarySkill && solarRating(c, 'skills', entry.secondarySkill.name) < entry.secondarySkill.minimum) {
     return `Exige ${entry.secondarySkill.name} ${entry.secondarySkill.minimum}.`;
   }
-  if (entry.style) {
+  if (!isSolar2(c) && entry.style) {
     if (charm.skill.toLocaleLowerCase('pt-BR') !== `Artes Marciais · ${entry.style}`.toLocaleLowerCase('pt-BR')) {
       return `Exige o estilo ${entry.style}.`;
     }

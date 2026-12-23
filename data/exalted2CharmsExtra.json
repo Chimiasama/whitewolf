@@ -1,0 +1,1336 @@
+[
+  {
+    "name": "Não Há Vento",
+    "skill": "Arquearia",
+    "minimum": 4,
+    "essence": 1,
+    "sourceLine": 13479,
+    "text": "Custo · 3 partículas (ou 5 partículas em Essência 3+). Pré-requisito adicional: qualquer Excelência de Arquearia. O Solar dispara uma flecha impecável ignorando todas as penalidades externas (distância, visibilidade, clima etc.), exceto penalidades de ferimento e de ações múltiplas. Não precisa ser Óbvio se respeitar a Cadência normal do arco. Em Essência 3+, pagar 2 partículas extras estende o Alcance da arma até a visibilidade máxima do Exaltado."
+  },
+  {
+    "name": "Invocar o Arco Leal",
+    "skill": "Arquearia",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 13615,
+    "text": "Custo · 1 partícula. Bane para Outro Lugar uma arma à distância (inclusive artefato) que o Solar possua e já tenha usado para causar dano em batalha. O Solar pode sacá-la diretamente de Outro Lugar usando uma ação diversa (encerrando o Encanto). Se cancelar o compromisso enquanto guardada, a arma cai ao chão a seu lado.",
+    "prerequisite": "Técnica da Flecha Fantasma"
+  },
+  {
+    "name": "Arco Dourado Imaculado",
+    "skill": "Arquearia",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 13636,
+    "text": "Custo · 5 partículas, 1 Força de Vontade. O Solar molda sua Essência em um arco mortal de aparência única: Alcance 300 jardas, Cadência e Precisão iguais à Essência permanente, dano letal com bônus igual à Essência permanente (dano bruto = Força + Essência + sucessos extras + bônus de flechas).",
+    "prerequisite": "Técnica da Flecha Fantasma"
+  },
+  {
+    "name": "Raio Solar Flamejante",
+    "skill": "Armas Brancas",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 13778,
+    "text": "Custo · 3 partículas, 1 Força de Vontade. Dispara fogo solar da arma com parada (Destreza + Armas Brancas + Essência) e Alcance (Essência × 10) jardas. Não pode ser bloqueado nem esquivado sem Encantos ou magia, e ignora cobertura (incluindo escudos), mas não contorna obstáculos sólidos. Causa dano letal base (Força + Força de Vontade + sucessos do ataque) — agravado contra criaturas das trevas.",
+    "prerequisite": "Técnica da Ave de Rapina de Ferro"
+  },
+  {
+    "name": "Golpe do Sincelo Cadente",
+    "skill": "Arremesso",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 14037,
+    "text": "Custo · 1 partícula. Aprimora um ataque inesperado (pp. 155–156) feito com Arremesso: conta os sucessos de dano duas vezes (ex.: 2 sucessos na rolagem de dano removem 4 níveis de Vitalidade).",
+    "prerequisite": "Ataque que Engana o Observador"
+  },
+  {
+    "name": "Técnica do Ataque a Tripla Distância",
+    "skill": "Arremesso",
+    "minimum": 2,
+    "essence": 2,
+    "sourceLine": 14060,
+    "text": "Custo · 3 partículas. Pré-requisito adicional: qualquer Excelência de Arremesso. Triplica o Alcance da arma arremessada. Em Essência 4+, também anula penalidades externas causadas por condições ambientais."
+  },
+  {
+    "name": "Chamar a Lâmina (Arremesso)",
+    "skill": "Arremesso",
+    "minimum": 2,
+    "essence": 2,
+    "sourceLine": 14065,
+    "text": "Custo · 1 partícula. Funciona exatamente como a versão de Armas Brancas (Chamar a Lâmina), puxando uma arma de arremesso possuída pelo Solar a até (Essência × 10) jardas para sua mão.",
+    "prerequisite": "Concentração da Arma que Retorna"
+  },
+  {
+    "name": "Gesto que Contém a Debandada",
+    "skill": "Guerra",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 14105,
+    "text": "Custo · 4 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Guerra. Alveja até (Essência) unidades militares ou (Essência × 100) indivíduos dispersos que possam ver ou ouvir o Solar (ou seu sinal): todos têm sucesso automático em testes de Valor até a próxima ação do Exaltado. Se usado no instante em que falharem, permite rerrolar o teste de Valor (sem sucesso automático)."
+  },
+  {
+    "name": "General do Sol Onividente",
+    "skill": "Guerra",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 14109,
+    "text": "Custo · 1 partícula. Informa a posição estratégica e o estado (fadiga, ordem e Magnitude atual) de todas as unidades em um raio de (Essência × 10) milhas que contenham comandante, herói, mensageiro ou feiticeiro leal ao Solar ou à sua causa (incluindo unidades solo não figurantes), além dos principais marcos geográficos a até 1 milha de cada unidade.",
+    "prerequisite": "Presença Incitadora de Fúria"
+  },
+  {
+    "name": "Comandar o Exército Celestial Ideal",
+    "skill": "Guerra",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 14135,
+    "text": "Custo · 3 partículas. Transmite instantaneamente uma ordem ou mensagem de até 12 palavras para uma ou mais unidades leais a até (Essência × 100) jardas, garantindo compreensão perfeita. Se usado imediatamente antes de um teste para verificar se a unidade hesita ou muda de ordem rapidamente, o teste é automaticamente bem-sucedido.",
+    "prerequisite": "Gesto que Contém a Debandada"
+  },
+  {
+    "name": "Presença que Encoraja o Heroísmo",
+    "skill": "Guerra",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 14151,
+    "text": "Custo · 8 partículas, 1 Força de Vontade. Afeta qualquer unidade ou grupo social comandado pelo Solar e todo aliado a até (Essência × 5) jardas. Os alvos não precisam fazer testes de Valor; em guerra, impede debandada e reduz a chance de fadiga (p. 374).",
+    "prerequisite": [
+      "Gesto que Contém a Debandada",
+      "Presença Incitadora de Fúria"
+    ]
+  },
+  {
+    "name": "Técnica de Treinamento do Guerreiro Tigre",
+    "skill": "Guerra",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 14175,
+    "text": "Custo · 10 partículas, 2 Força de Vontade. Exige 5+ horas de esforço por semana para treinar uma unidade militar. Aumenta o Treinamento (Drill) da unidade em +1 por semana (máx. 5) e permite elevar em +1 ponto (máx. 4, sem ultrapassar o Solar) um traço escolhido por semana entre Valor, Força, Destreza, Vigor, Arquearia, Esquiva, Artes Marciais ou Armas Brancas.",
+    "prerequisite": "Presença que Encoraja o Heroísmo"
+  },
+  {
+    "name": "Currículo do Guerreiro Lendário",
+    "skill": "Guerra",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 14195,
+    "text": "Custo · —. Amplia Técnica de Treinamento do Guerreiro Tigre para treinar: Habilidades militares que o Solar tenha em 4+ (incluindo Arremesso, Guerra, Integridade, Resistência, Sobrevivência, Ofícios relevante, Medicina, Esportes, Prontidão, Furtividade, Cavalgar e Navegação); Força de Vontade até 7; ou uma semana dedicada a técnica rara que concede +2 dados bônus ou +1 sucesso bônus (não acumulável, apenas não Exaltados; custa 4 pontos de bônus ou 8 XP para não figurantes).",
+    "prerequisite": "Técnica de Treinamento do Guerreiro Tigre"
+  },
+  {
+    "name": "Prana do Conhecimento Ideal de Batalha",
+    "skill": "Guerra",
+    "minimum": 5,
+    "essence": 5,
+    "sourceLine": 14247,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Concede ao Solar e às unidades sob seu comando direto ou indireto em um raio de (Essência × 10) milhas um instinto afiado do campo de batalha: reduz pela metade o número de relés necessários para comandar cada unidade e aumenta em +1 o Treinamento (Drill) e em +1 o Poder (Might, máximo 3) dessas unidades.",
+    "prerequisite": [
+      "Comandar o Exército Celestial Ideal",
+      "General do Sol Onividente"
+    ]
+  },
+  {
+    "name": "Método de Manifestar o Destino",
+    "skill": "Integridade",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 14234,
+    "text": "Custo · —. Aumenta em +2 a dificuldade de qualquer efeito de Moldagem (Shaping, p. 217) rolado contra o Solar (quem tentar conciliá-lo com o destino do Legislador via stunt pode anular essa penalidade). No Caos (Wyld) ou no Labirinto, reduz em 10× a frequência de incidentes aleatórios desafortunados.",
+    "prerequisite": "Prana da Proteção da Integridade"
+  },
+  {
+    "name": "Defesa do Javali Teimoso",
+    "skill": "Integridade",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 14287,
+    "text": "Custo · —. Enquanto estiver em Ruptura de Limite, o Solar trata todas as ordens vindas de influência mental não natural como ordens inaceitáveis."
+  },
+  {
+    "name": "Postura que Resiste à Tentação",
+    "skill": "Integridade",
+    "minimum": 2,
+    "essence": 1,
+    "sourceLine": 14312,
+    "text": "Custo · 6 partículas. Pré-requisito adicional: qualquer Excelência de Integridade. Aumenta o DV Mental de Esquiva pelo valor de Temperança pelo resto da cena (o Narrador pode permitir usar Convicção, Compaixão ou Valor conforme a motivação)."
+  },
+  {
+    "name": "Tática da Renovação da Fênix",
+    "skill": "Integridade",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 14316,
+    "text": "Custo · —. Pré-requisito adicional: qualquer Excelência de Integridade. Escolha uma Virtude ao adquirir (comprável várias vezes para Virtudes distintas). Sempre que for recuperar Força de Vontade por stunts ou recuperação natural, pode optar por recuperar 1 ponto (canal) da Virtude escolhida no lugar (sujeito a veto do Narrador caso o stunt contrarie a Virtude)."
+  },
+  {
+    "name": "Defesa do Sonho Esquivo",
+    "skill": "Integridade",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 14337,
+    "text": "Custo · 5 partículas. Nega perfeitamente uma tentativa de influência mental (natural ou não natural) forjando na hora uma Intimidade misticamente blindada (ou reforçando uma existente) que dura até o fim da história. Testemunhas podem rolar (Percepção + Investigação) contra dificuldade Temperança para notar a nova convicção.",
+    "prerequisite": "Postura que Resiste à Tentação"
+  },
+  {
+    "name": "Meditação do Herói Transcendente",
+    "skill": "Integridade",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 14389,
+    "text": "Custo · 10 partículas, 4 Força de Vontade. Estilhaça todos os efeitos prolongados de Compulsão, Ilusão e Servidão sobre o Solar, ignorando influências mentais que tentem impedir seu uso. Pode substituir o custo de partículas por 1 nível de dano agravado inabsorvível caso não possa pagá-lo.",
+    "prerequisite": "Defesa do Sonho Esquivo"
+  },
+  {
+    "name": "Radiância do Rei Solar",
+    "skill": "Integridade",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 14414,
+    "text": "Custo · —. Personagens leais ao Solar substituem a própria Essência pela Integridade do Solar ao calcular defesa mental e sofrem penalidade interna −2 ao tentar trair essa lealdade. Não afeta outros Solares nem Abissais.",
+    "prerequisite": "Defesa do Sonho Esquivo"
+  },
+  {
+    "name": "Manobra de Manter o Espírito",
+    "skill": "Integridade",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 14436,
+    "text": "Custo · 5 partículas por 1wp. Pré-requisito adicional: qualquer Excelência de Integridade. Reduz em 1 o custo de Força de Vontade para resistir a controle mental não natural ou compulsão de Virtude para cada 5 partículas gastas. Se pagar o custo inteiro em Essência, não acumula Limite."
+  },
+  {
+    "name": "Dedicação Inabalável",
+    "skill": "Integridade",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 14468,
+    "text": "Custo · 4 partículas, 1 Força de Vontade. Dedica o Solar a um novo ideal (criando a Intimidade instantaneamente se não existir) e permite tratá-lo como uma Motivação adicional, com todos os bônus e desvantagens. O número máximo de Motivações adicionais é igual à Convicção.",
+    "prerequisite": "Defesa do Leão Justo"
+  },
+  {
+    "name": "Performance que Conjura Fantasmas",
+    "skill": "Performance",
+    "minimum": 3,
+    "essence": 3,
+    "sourceLine": 14457,
+    "text": "Custo · —. Pré-requisito adicional: qualquer Excelência de Performance. Permite criar imagens fantasmagóricas, clarões de Essência, música etérea e efeitos sensoriais a até (Essência × 10) jardas ao usar uma Excelência de Performance ou Presença (sem enganar sem stunt)."
+  },
+  {
+    "name": "Método que Compela o Coração",
+    "skill": "Performance",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 14478,
+    "text": "Custo · 6 partículas. Pré-requisito adicional: qualquer Excelência de Performance. Suplementa uma rolagem de Performance para despertar emoção: alvos válidos com DV Mental inferior aos sucessos extras sentem a emoção intensamente pela cena (influência mental não natural; resistir custa 2 Força de Vontade)."
+  },
+  {
+    "name": "Disciplina de Retecer Memórias",
+    "skill": "Performance",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 14500,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Ataque social de Performance que encoraja uma crença específica (ex.: reescrever memórias do público). Alvos com DV Mental menor que os sucessos extras passam a acreditar e adquirem compromisso instantâneo (p. 201). Sacudir a ilusão custa 1wp por cena até quebrar o compromisso.",
+    "prerequisite": [
+      "Performance que Conjura Fantasmas",
+      "Método que Compela o Coração"
+    ]
+  },
+  {
+    "name": "Dança Demoníaca que Seduz Maridos",
+    "skill": "Performance",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 14540,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Role ([Carisma ou Manipulação] + Performance + Aparência). Testemunhas com DV Mental inferior aos sucessos devem gastar 2wp ou se apaixonam instantaneamente pelo Solar ou pelo que ele representa (quem não sente atração sexual sofre encantamento idealizado ou devoção à causa; quebrar o compromisso exige 1wp por cena).",
+    "prerequisite": "Método que Compela o Coração"
+  },
+  {
+    "name": "Armadura Solar Gloriosa",
+    "skill": "Resistência",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 14658,
+    "text": "Custo · 10 partículas, 1 Força de Vontade (ou 13m, 1wp com escudo). Exige não vestir armadura ou warstrider. Cria armadura dourada brilhante (10L/10B de absorção, Dureza 5, mobilidade −1, fadiga 0, luz de 3 jardas). Por +3m (sem escudo equipado), cria um escudo brilhante (+1 DV corpo a corpo, +3 DV à distância).",
+    "prerequisite": "Gesto que Alivia a Cota"
+  },
+  {
+    "name": "Vigor do Batedor Blindado",
+    "skill": "Resistência",
+    "minimum": 4,
+    "essence": 1,
+    "sourceLine": 14697,
+    "text": "Custo · 3 partículas por redução de fadiga/mobilidade. Para cada 3m gastos, reduz em 1 tanto o valor de fadiga quanto a penalidade de mobilidade da armadura (mínimo 0) até o Solar retirá-la. Aplica-se a armaduras, escudos, vestes e warstriders.",
+    "prerequisite": "Gesto que Alivia a Cota"
+  },
+  {
+    "name": "Meditação da Durabilidade do Carvalho",
+    "skill": "Resistência",
+    "minimum": 2,
+    "essence": 1,
+    "sourceLine": 14742,
+    "text": "Custo · 3 partículas. Invocado após um ataque acertar e antes da rolagem de dano: define a Dureza do Solar como 8 contra aquele ataque."
+  },
+  {
+    "name": "Técnica da Pele de Adamante",
+    "skill": "Resistência",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 14759,
+    "text": "Custo · 4 partículas. Defesa perfeita contra o dano bruto de um ataque físico (reduz a 0 após todos os outros efeitos). Possui uma das Quatro Falhas de Invulnerabilidade (p. 194).",
+    "prerequisite": [
+      "O Espírito Fortalece a Pele",
+      "Concentração da Pele de Ferro"
+    ]
+  },
+  {
+    "name": "O Espírito Fortalece a Pele",
+    "skill": "Resistência",
+    "minimum": 2,
+    "essence": 2,
+    "sourceLine": 14782,
+    "text": "Custo · 1 partícula por dado de dano pré-absorção removido. Após um ataque acertar e antes da rolagem de dano, reduz o dano bruto (pré-absorção) em 1 dado por partícula gasta (até 0).",
+    "prerequisite": "Meditação da Durabilidade do Carvalho"
+  },
+  {
+    "name": "Concentração da Pele de Ferro",
+    "skill": "Resistência",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 14801,
+    "text": "Custo · 2 partículas. Após um ataque acertar e antes do dano, role (Vigor + Resistência) contra dificuldade igual à Essência do atacante (máx. 6). Em sucesso, anula todo o dano; em falha, concede +4A/+8L/+8B de absorção.",
+    "prerequisite": "Meditação da Durabilidade do Carvalho"
+  },
+  {
+    "name": "Corpo de Chaleira de Ferro",
+    "skill": "Resistência",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 14825,
+    "text": "Custo · 4 partículas, 1 Força de Vontade. Concede +4A/+8L/+8B de absorção pela cena (não utilizável se vestir armadura). Compatível com Concentração da Pele de Ferro.",
+    "prerequisite": "Concentração da Pele de Ferro"
+  },
+  {
+    "name": "Espírito que Fortalece a Vontade",
+    "skill": "Resistência",
+    "minimum": 3,
+    "essence": 1,
+    "sourceLine": 14827,
+    "text": "Custo · 4 partículas. Invocado ao sofrer dano (ao menos 1 nível de Vitalidade perdido). Role 1 dado por nível perdido; restaura 1 ponto de Força de Vontade temporária + 1 por sucesso (sem exceder o máximo).",
+    "prerequisite": "Temperamento que Reúne Essência"
+  },
+  {
+    "name": "Foco da Fúria de Batalha",
+    "skill": "Resistência",
+    "minimum": 3,
+    "essence": 1,
+    "sourceLine": 14848,
+    "text": "Custo · 5 partículas. Pré-requisito adicional: qualquer Excelência de Resistência. Concede +1 dado em todas as paradas de combate e reduz penalidades de ferimento em 1. O Solar não pode se afastar do inimigo, pronunciar frases longas nem realizar ações complexas. Encerrar antes exige 1wp."
+  },
+  {
+    "name": "Maestria do Guerreiro Inquebrável",
+    "skill": "Resistência",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 14866,
+    "text": "Custo · 3 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Resistência. Quando afetado por um efeito Aleijador, role (Vigor + Resistência) contra a Essência do atacante; em sucesso, anula o efeito.",
+    "prerequisite": "Técnica do Corpo de Boi"
+  },
+  {
+    "name": "Espírito do Dançarino de Espadas Sedento de Sangue",
+    "skill": "Resistência",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 14878,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Como Foco da Fúria de Batalha, mas concede +3 dados em todas as paradas de combate e anula todas as penalidades de ferimento. Em transe de batalha, não pode falar coerentemente nem recuar, atacando o inimigo mais próximo até não restar nenhum. Encerrar antes custa 3wp e 1 Limite (ou 1wp sem Limite se um ente querido tentar contê-lo).",
+    "prerequisite": "Foco da Fúria de Batalha"
+  },
+  {
+    "name": "Técnica da Imunidade a Tudo",
+    "skill": "Resistência",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 14882,
+    "text": "Custo · 6 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Resistência. Interrompe danos contínuos de veneno e doença e impede novos efeitos de Veneno ou Doença pela cena (sem consequências posteriores)."
+  },
+  {
+    "name": "Amizade com os Animais",
+    "skill": "Sobrevivência",
+    "minimum": 1,
+    "essence": 2,
+    "sourceLine": 14939,
+    "text": "Custo · 3 partículas. Ativável mesmo inativo. Impede animais naturais de atacar o Solar (salvo provocação, dor ou medo extremo) e permite comunicar-se com eles por sons e gestos como em um idioma comum (respeitando sua compreensão limitada).",
+    "prerequisite": "Presença Radiante Majestosa"
+  },
+  {
+    "name": "Animal Ligado pelo Espírito",
+    "skill": "Sobrevivência",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 14945,
+    "text": "Custo · 10 partículas, 1 Força de Vontade, 1 XP. Ação dramática de várias horas sobre um animal leal (somente se não possuir familiar). Eleva o Antecedente Familiar em +1 ponto (máx. 5); ao atingir o nível exigido pela espécie, torna-se seu familiar.",
+    "prerequisite": "Amizade com os Animais"
+  },
+  {
+    "name": "Técnica dos Traços Bestiais",
+    "skill": "Sobrevivência",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 14983,
+    "text": "Custo · 10 partículas, 2 Força de Vontade. Treina um animal natural ou familiar (5+ horas por semana), elevando em +1 por semana: Força, Destreza, Vigor ou Percepção (máx. média da espécie + 2); Valor (máx. 4); Esportes, Prontidão, Artes Marciais, Resistência ou Sobrevivência (máx. Solar); 1 nível −1 e +10% tamanho (máx. Vigor extras); ou Inteligência de criança de 6 anos. Em familiares, todos os limites aumentam em +1 e Inteligência chega à adulta.",
+    "prerequisite": "Amizade com os Animais"
+  },
+  {
+    "name": "Prana que Resiste aos Elementos",
+    "skill": "Sobrevivência",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 14992,
+    "text": "Custo · —. Aprimora Espírito Mendicante que Sobrevive às Privações: enquanto ativo, torna o Solar imune a perigos ambientais (fogueira, submersão, caldeira de vulcão, ácido fervente), sofrendo apenas efeitos diretos de ações hostis.",
+    "prerequisite": "Espírito Mendicante que Sobrevive às Privações"
+  },
+  {
+    "name": "Harmonia Elemental Eterna",
+    "skill": "Sobrevivência",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 15012,
+    "text": "Custo · —. Reduz o custo de Espírito Mendicante que Sobrevive às Privações para 5 partículas (0m em Essência 6+) e permite ativá-lo mesmo quando inativo.",
+    "prerequisite": "Espírito Mendicante que Sobrevive às Privações"
+  },
+  {
+    "name": "Exercício de Coletar Alimentos",
+    "skill": "Sobrevivência",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 15027,
+    "text": "Custo · 3 partículas. Pré-requisito adicional: qualquer Excelência de Sobrevivência. Permite que o Solar ou um grupo de Magnitude até sua Essência encontre alimento suficiente para uma refeição pequena cada (5 usos/dia mantêm bem alimentados; pode sustentar dependentes)."
+  },
+  {
+    "name": "Navegação em Regiões sem Trilhas",
+    "skill": "Sobrevivência",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 15049,
+    "text": "Custo · 7 partículas. Pré-requisito adicional: qualquer Excelência de Sobrevivência. Afeta o Solar ou um grupo de Magnitude até sua Essência: percorre 10 milhas/dia no terreno mais hostil e 20 milhas/dia em terreno selvagem normal, com sucesso automático em rolagens válidas de Sobrevivência para achar o caminho."
+  },
+  {
+    "name": "Segredos de Mover Cidades",
+    "skill": "Sobrevivência",
+    "minimum": 5,
+    "essence": 5,
+    "sourceLine": 15053,
+    "text": "Custo · —. Pré-requisito adicional: qualquer Excelência de Sobrevivência. Aumenta em +1 a Magnitude permitida de Encantos de Sobrevivência que beneficiam grupos de Magnitude 1+ (comprável até Essência vezes)."
+  },
+  {
+    "name": "Técnica do Cão de Caça Inabalável",
+    "skill": "Sobrevivência",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 15069,
+    "text": "Custo · 8 partículas, 1 Força de Vontade. Suplementa uma rolagem de rastreamento garantindo ao menos (sucessos do alvo + 1) após todas as penalidades. Se outro Encanto contestar (como Passagem sem Rastros), adiciona a Essência do Solar em sucessos automáticos à disputa.",
+    "prerequisite": "Navegação em Regiões sem Trilhas"
+  },
+  {
+    "name": "Camuflagem que Engana o Olhar",
+    "skill": "Sobrevivência",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 15110,
+    "text": "Custo · 6 partículas. Ação dramática (normalmente 1 hora) para camuflar o Solar, outra pessoa ou objeto. Role (Inteligência + Sobrevivência). Torna impossível detectar com Prontidão comum; sentidos desumanos aguçados ou busca detalhada de Investigação opõem a rolagem.",
+    "prerequisite": "Navegação em Regiões sem Trilhas"
+  },
+  {
+    "name": "O Artesão Dispensa Ferramentas",
+    "skill": "Ofícios",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 15216,
+    "text": "Custo · 7 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Ofícios. Remove a necessidade e penalidades por falta de ferramentas em uma ação de Ofícios (matérias-primas ainda são necessárias) e realiza (Essência × 3) horas de trabalho por hora investida."
+  },
+  {
+    "name": "Técnica do Ouvido do Juiz",
+    "skill": "Investigação",
+    "minimum": 2,
+    "essence": 1,
+    "sourceLine": 15244,
+    "text": "Custo · 3 partículas. Pré-requisito adicional: qualquer Excelência de Investigação. Permite reconhecer todas as mentiras deliberadas e meias-verdades apresentadas ao Solar (sem indicar qual parte da meia-verdade é real). Contra magia contestadora, adiciona a Essência em sucessos automáticos a (Percepção + Investigação)."
+  },
+  {
+    "name": "Método da Observação Astuta",
+    "skill": "Investigação",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 15254,
+    "text": "Custo · 5 partículas. Pré-requisito adicional: qualquer Excelência de Investigação. Executa em poucos segundos uma ação dramática de Investigação de até 15 minutos, sem precisar revirar a cena."
+  },
+  {
+    "name": "Técnica do Interrogatório Irresistível",
+    "skill": "Investigação",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 15273,
+    "text": "Custo · 4 partículas. Role ([Atributo Social] + Investigação) contra o DV Mental do alvo. Em sucesso, impõe influência mental não natural compelindo-o a responder honestamente às perguntas pela cena (resistir custa 1wp por 5 minutos, máx. 3wp). O DV Mental do alvo sobe em +3 contra usos repetidos na mesma história.",
+    "prerequisite": "Técnica do Ouvido do Juiz"
+  },
+  {
+    "name": "Olhar que Avalia o Consumidor",
+    "skill": "Investigação",
+    "minimum": 3,
+    "essence": 1,
+    "sourceLine": 15285,
+    "text": "Custo · 2 partículas. Imediatamente após interagir com um alvo, role (Percepção + Investigação) com penalidade externa ([Manipulação + Socialização] + 2). Em sucesso, força o jogador do alvo a declarar suas intenções na interação.",
+    "prerequisite": "Técnica do Olhar do Cortesão"
+  },
+  {
+    "name": "Conhecer o Preço da Alma",
+    "skill": "Investigação",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 15307,
+    "text": "Custo · 5 partículas, 1 Força de Vontade. Role (Percepção + Investigação) com penalidade externa ([Manipulação + Socialização] + 2) após interagir. Em sucesso, revela o preço do alvo. Se o Solar pagar esse preço, impõe Servidão não natural (1wp/cena para agir com deslealdade; dura até o Solar trair o acordo ou o alvo gastar 10wp no total).",
+    "prerequisite": [
+      "Técnica do Olhar do Cortesão",
+      "Técnica do Ouvido do Juiz"
+    ]
+  },
+  {
+    "name": "Currículo do Erudito Lendário",
+    "skill": "Erudição",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 15344,
+    "text": "Custo · —. Amplia Metodologia Acadêmica Harmoniosa para treinar: Habilidades sociais/eruditas que o Solar possua em 4+ (incluindo Prontidão, Burocracia, Ofícios exóticos, Integridade, Furto, Medicina e Ocultismo); Virtudes (máx. 4); Carisma, Manipulação e Raciocínio (máx. 4, ou Aparência com justificativa); e especialidades.",
+    "prerequisite": "Metodologia Acadêmica Harmoniosa"
+  },
+  {
+    "name": "Metodologia Acadêmica Harmoniosa",
+    "skill": "Erudição",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 15360,
+    "text": "Custo · 10 partículas, 2 Força de Vontade. Pré-requisito adicional: quaisquer duas Excelências de Erudição. Treina um grupo social organizado (5+ horas/semana), elevando em +1 por semana (máx. 4, sem ultrapassar o Solar) um traço escolhido: Convicção, Temperança, Percepção, Inteligência, Ofícios elementais, Investigação, Erudição, Linguística, Performance, Presença ou Socialização."
+  },
+  {
+    "name": "Técnica de Moldar o Caos",
+    "skill": "Erudição",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 15398,
+    "text": "Custo · 20 partículas, 1 Força de Vontade. Pré-requisito adicional: quaisquer duas Excelências de Erudição. Ação estendida de (Inteligência + Erudição), 5h e pagamento por rolagem. Dificuldade: Caos Puro 1, Caos Profundo 3, Marcas Médias 5, Fronteiras 10. Permite gastar sucessos para criar terra, demesnes, mansões/artefatos (acelera até 10×), servos/extras ou riqueza portátil (sujeitos a perda de realidade sem interação com a Criação).",
+    "prerequisite": "Padrão que Repele o Caos"
+  },
+  {
+    "name": "Tecnologia do Caldeirão do Caos",
+    "skill": "Erudição",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 15451,
+    "text": "Custo · —. Aprimora Técnica de Moldar o Caos para criar coisas permanentes e reais: terra/riqueza sacrificando oricalco/jade equivalente (ou Recursos × 2 em XP); mansões/artefatos com materiais da Criação; e alterar Motivação/impor mutações do Wyld a pessoas ou grupos (resistível por 4wp, ou 2wp com condição).",
+    "prerequisite": "Técnica de Moldar o Caos"
+  },
+  {
+    "name": "Método de Fortalecer a Vontade",
+    "skill": "Erudição",
+    "minimum": 3,
+    "essence": 1,
+    "sourceLine": 15523,
+    "text": "Custo · 5 partículas, 1 Força de Vontade. Transfere até (Essência) pontos de Força de Vontade para o alvo (além do custo de ativação), sem ultrapassar o máximo do alvo e sem contar contra o limite normal de gasto de FV.",
+    "prerequisite": "Método de Ceder Essência"
+  },
+  {
+    "name": "Prana da Concessão de Poder",
+    "skill": "Erudição",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 15545,
+    "text": "Custo · 15 partículas, 1 Força de Vontade. Alveja um personagem de Essência 1 incapaz de canalizar Essência: eleva sua Essência efetiva para 2, concede reserva de 15m (inicialmente vazia) com recuperação Solar e permite aprender Encantos Solares por 10 XP cada enquanto o compromisso durar.",
+    "prerequisite": "Método de Ceder Essência"
+  },
+  {
+    "name": "Golpe que Afirma a Ordem",
+    "skill": "Erudição",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 15568,
+    "text": "Custo · 15 partículas, 1 Força de Vontade por Essência do alvo. Estilhaça todos os efeitos de Moldagem no alvo tocado (incluindo mutações do Wyld e astrologia Sideral) e o imuniza pelo resto da cena. Fora do Wyld, destrói Povo Feérico (transformando-o em estátua, sonho, objeto, animal ou mortal).",
+    "prerequisite": [
+      "Técnica de Moldar o Caos",
+      "Método de Fortalecer a Vontade"
+    ]
+  },
+  {
+    "name": "Glória Solar Imanente",
+    "skill": "Erudição",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 15603,
+    "text": "Custo · —. Pré-requisito adicional: qualquer Excelência de Erudição. Cada hora cuidando da administração ou inspirando uma unidade/reino que o Solar lidera recupera partículas iguais à Magnitude da unidade. Cada compra também aumenta a reserva periférica em +10m (não comprometível em artefatos; comprável até Essência vezes)."
+  },
+  {
+    "name": "Toque do Alívio Abençoado",
+    "skill": "Medicina",
+    "minimum": 2,
+    "essence": 2,
+    "sourceLine": 15549,
+    "text": "Custo · 5 partículas. Pré-requisito adicional: qualquer Excelência de Medicina. Provoca euforia temporária (não viciante) que cancela até 3 pontos de penalidades de Doença, Veneno, Aleijamento e ferimentos (persiste 5 min após o término)."
+  },
+  {
+    "name": "Toque que Cura Contágio",
+    "skill": "Medicina",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 15613,
+    "text": "Custo · 2 partículas. Pré-requisito adicional: qualquer Excelência de Medicina. Permite tratar pacientes em condições desfavoráveis e sem remédios, penalidades ou stunt (sem reduzir o tempo do tratamento)."
+  },
+  {
+    "name": "Unção da Saúde Milagrosa",
+    "skill": "Medicina",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 15642,
+    "text": "Custo · 10 partículas. Concede ao alvo níveis temporários de Vitalidade −1 iguais à Essência do Solar (perdidos primeiro, nunca curados; desaparecem quando o compromisso termina ou o Encanto é reaplicado).",
+    "prerequisite": "Técnica de Cuidar e Curar Feridas"
+  },
+  {
+    "name": "Técnica de Cuidar e Curar Feridas",
+    "skill": "Medicina",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 15646,
+    "text": "Custo · 10 partículas. Pré-requisito adicional: qualquer Excelência de Medicina. Ação dramática de 1 hora (Inteligência + Medicina): ao fim do dia, o paciente recupera níveis letais ou contundentes iguais aos sucessos (mais Essência permanente se passar o dia descansando). Limite de 1x/dia por paciente."
+  },
+  {
+    "name": "Meditação que Purifica Feridas",
+    "skill": "Medicina",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 15671,
+    "text": "Custo · 10 partículas. Ação dramática de 1 hora (Inteligência + Medicina): em caso de sucesso, converte os níveis de dano agravado do paciente em dano letal.",
+    "prerequisite": [
+      "Toque que Cura Contágio",
+      "Técnica de Cuidar e Curar Feridas"
+    ]
+  },
+  {
+    "name": "Meditação que Restaura a Integridade Física",
+    "skill": "Medicina",
+    "minimum": 3,
+    "essence": 3,
+    "sourceLine": 15684,
+    "text": "Custo · —. Torna sobrenatural qualquer tentativa de curar efeitos Aleijadores (incluindo membros decepados ou paralisia mágica). Com 5+ sucessos em rolagem dramática de Medicina (1h), gastar 5 partículas restaura o paciente após alguns dias de convalescença.",
+    "prerequisite": "Técnica do Diagnóstico Impecável"
+  },
+  {
+    "name": "Metodologia do Tratamento Instantâneo",
+    "skill": "Medicina",
+    "minimum": 2,
+    "essence": 2,
+    "sourceLine": 15711,
+    "text": "Custo · 7 partículas. Pré-requisito adicional: qualquer Excelência de Medicina. Executa em poucos segundos uma ação dramática de Medicina que levaria até 1 hora (não elimina necessidade de ferramentas ou tempo de convalescença).",
+    "prerequisite": "Técnica do Diagnóstico Impecável"
+  },
+  {
+    "name": "Método que Retifica Moléstias",
+    "skill": "Medicina",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 15725,
+    "text": "Custo · —. Torna sobrenatural qualquer tentativa de tratar Doenças e reduz a convalescença pela metade. Com 5+ sucessos em Medicina (1h), gastar 5m cura até moléstias incuráveis como o Grande Contágio.",
+    "prerequisite": "Técnica do Diagnóstico Impecável"
+  },
+  {
+    "name": "Admoestações que Purificam o Corpo",
+    "skill": "Medicina",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 15745,
+    "text": "Custo · —. Torna sobrenatural qualquer tentativa de tratar Venenos. Com 5+ sucessos em Medicina (20 min), gastar 5m expulsa até venenos incuráveis, mácula espiritual, impregnação Yozi ou Sangue de Óleo Fervente.",
+    "prerequisite": "Técnica do Diagnóstico Impecável"
+  },
+  {
+    "name": "Ataque Corta-Espíritos",
+    "skill": "Ocultismo",
+    "minimum": 2,
+    "essence": 2,
+    "sourceLine": 15822,
+    "text": "Custo · 1 partícula. Suplementa um ataque (mesmo de outras Habilidades), tornando criaturas desmaterializadas alvos válidos e causando dano agravado contra espíritos (materializados ou não). Atacar sem ver o espírito mantém penalidade externa −2.",
+    "prerequisite": "Olhar que Detecta Espíritos"
+  },
+  {
+    "name": "Técnica de Devorar Fantasmas",
+    "skill": "Ocultismo",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 15846,
+    "text": "Custo · 2 partículas. Após ataque que fira ou dissipe um espírito, transfere (Essência permanente × 2) partículas dele para o Solar. Se o espírito perder seu último nível de Vitalidade, é completamente devorado e nunca mais será refeito.",
+    "prerequisite": "Ataque Corta-Espíritos"
+  },
+  {
+    "name": "Diagrama que Repele Espíritos",
+    "skill": "Ocultismo",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 15859,
+    "text": "Custo · 10 partículas. Cria um círculo luminoso de raio (Essência) jardas centrado no Solar pela cena. Impõe Compulsão impedindo espíritos desmaterializados de entrar ou permanecer no círculo (resistir custa Força de Vontade igual à Essência do Solar).",
+    "prerequisite": "Ataque Corta-Espíritos"
+  },
+  {
+    "name": "Visão Abrangente do Feiticeiro",
+    "skill": "Ocultismo",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 15886,
+    "text": "Custo · 6 partículas. Permite enxergar padrões de Essência: todos os Encantos parecem Óbvios, criaturas invisíveis/desmaterializadas ficam visíveis, identifica artefatos/mansões/demesnes e criaturas de Essência 4+ (identificar efeito exato de Encanto/feitiço desconhecido tem dif. 5; graduação tem dif. 2) e soma a Essência do alvo em dados contra Furtividade.",
+    "prerequisite": "Olhar que Detecta Espíritos"
+  },
+  {
+    "name": "Encanto do Chakra Ardente do Feiticeiro",
+    "skill": "Ocultismo",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 15885,
+    "text": "Custo · —. Concede os benefícios de Visão Abrangente do Feiticeiro gratuitamente sempre que a anima estiver em 4–7 partículas ou acima. Em outros momentos, pode comprometer 1 partícula reflexivamente (fazendo a marca de Casta arder) para ativá-la.",
+    "prerequisite": "Visão Abrangente do Feiticeiro"
+  },
+  {
+    "name": "Salto da Garça Planadora",
+    "skill": "Esportes",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 15941,
+    "text": "Custo · 2 partículas. Até a próxima ação, permite saltar com uma ação de Movimento (em vez de diversa) e multiplica por 5 o comprimento de todos os saltos (não acumula com Técnica do Salto do Macaco).",
+    "prerequisite": "Técnica do Salto do Macaco"
+  },
+  {
+    "name": "Técnica do Salto que Atravessa Montanhas",
+    "skill": "Esportes",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 15949,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Ação dramática de salto (cerca de 5 minutos) cobrindo até (Essência × 5) milhas. Se interrompido em pleno ar por ação não reflexiva, continua na trajetória e aterrissa sofrendo queda de grande altura.",
+    "prerequisite": "Salto da Garça Planadora"
+  },
+  {
+    "name": "Método de Saltar sobre o Inimigo",
+    "skill": "Esportes",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 15959,
+    "text": "Custo · 1 partícula. Pelo resto da cena, soma a graduação de Esportes em dados a quaisquer tentativas de restabelecer surpresa (p. 156) graças aos movimentos imprevisíveis e velozes.",
+    "prerequisite": "Técnica do Salto do Macaco"
+  },
+  {
+    "name": "Prana do Ataque do Relâmpago",
+    "skill": "Esportes",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 15968,
+    "text": "Custo · 3 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Esportes. Aprimora um ataque de assinatura (escolhido na compra; extras custam 1 XP ou 1 ponto de bônus), mesmo de outras Habilidades: concede +1 sucesso bônus na Etapa 3 e dobra o dano pós-absorção na Etapa 7."
+  },
+  {
+    "name": "Velocidade do Relâmpago",
+    "skill": "Esportes",
+    "minimum": 2,
+    "essence": 1,
+    "sourceLine": 16001,
+    "text": "Custo · 3 partículas. Pré-requisito adicional: qualquer Excelência de Esportes. Aumenta a distância percorrida com ações de Mover ou Disparar (Dash) em (Esportes) jardas (ampliável com Excelências de Esportes)."
+  },
+  {
+    "name": "Método da Lebre Corredora",
+    "skill": "Esportes",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 16012,
+    "text": "Custo · 5 partículas, 1 Força de Vontade. Ação dramática única que permite percorrer ([Vigor + Essência] × 10) milhas em uma hora. Se reativado na ação seguinte, ignora o custo de Força de Vontade.",
+    "prerequisite": "Velocidade do Relâmpago"
+  },
+  {
+    "name": "Estilo dos Pés de Aranha",
+    "skill": "Esportes",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 16038,
+    "text": "Custo · 4 partículas. Permite correr (Mover e Disparar) em qualquer superfície, inclusive vertical ou invertida (exige ação de movimento a cada tique para não cair). Em Essência 4+, gastar 1m por ação permite ficar parado em superfícies verticais ou no teto.",
+    "prerequisite": "Postura da Garça Graciosa"
+  },
+  {
+    "name": "Estilo dos Pés de Pluma",
+    "skill": "Esportes",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 16053,
+    "text": "Custo · 4 partículas. Permite caminhar ou correr sobre superfícies instáveis (papel de arroz, água, lava, insetos) como se fossem sólidas (ainda não inofensivas). Parar exige teste reflexivo (Destreza + Esportes) dif. 2 por ação.",
+    "prerequisite": "Postura da Garça Graciosa"
+  },
+  {
+    "name": "Estilo das Asas de Águia",
+    "skill": "Esportes",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 16076,
+    "text": "Custo · 4 partículas, 1 Força de Vontade. Permite voar até o fim da cena (3× taxa de Mover e Disparar; deve mover ao menos metade do Mover por tique) permanecendo a até ([Força + Esportes] × 3) jardas de uma superfície. Exige uma mão estendida à frente (impede arcos e armas de duas mãos).",
+    "prerequisite": [
+      "Estilo dos Pés de Aranha",
+      "Estilo dos Pés de Pluma"
+    ]
+  },
+  {
+    "name": "Técnica do Sentido Aguçado",
+    "skill": "Prontidão",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 16070,
+    "text": "Custo · 3 partículas. Pré-requisito adicional: qualquer Excelência de Prontidão. Trata-se de três Encantos distintos (Visão; Audição e Tato; Olfato e Paladar). Concede +2 sucessos bônus em testes de Prontidão daquele sentido e permite captar impressões tênues demais para humanos (ver detalhes a 500 jardas à noite, ouvir através de pedra espessa, rastrear pelo cheiro, provar venenos)."
+  },
+  {
+    "name": "Disciplina do Sentido Insuperável",
+    "skill": "Prontidão",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 16122,
+    "text": "Custo · 2 partículas. Trata-se de três Encantos distintos (Visão; Audição e Tato; Olfato e Paladar), cada um exigindo a Técnica do Sentido Aguçado correspondente. Dobra os sucessos em rolagens de Prontidão antes de subtrair penalidades externas.",
+    "prerequisite": "Técnica do Sentido Aguçado"
+  },
+  {
+    "name": "Olho do Sol Inconquistado",
+    "skill": "Prontidão",
+    "minimum": 5,
+    "essence": 5,
+    "sourceLine": 16118,
+    "text": "Custo · 12 partículas, 1 Força de Vontade. Enxerga tudo deliberadamente oculto no alcance visual normal (anula Furtividade, invisibilidade, disfarces mundanos ou mágicos, Compulsão e Ilusão contra a realidade). Eleva a anima para o nível 16+ e soma (Essência × 2) sucessos automáticos contra Encantos contestadores.",
+    "prerequisite": "Disciplina do Sentido Insuperável"
+  },
+  {
+    "name": "Fluir como Sangue",
+    "skill": "Esquiva",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16160,
+    "text": "Custo · 5 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Esquiva. Pelo resto da cena, anula as penalidades de investida múltipla (onslaught) e ataque coordenado impostas pelos inimigos ao DV do Solar.",
+    "prerequisite": [
+      "Esquiva das Sete Sombras",
+      "Técnica de Passo Lateral Reflexo"
+    ]
+  },
+  {
+    "name": "Método da Esquiva Saltitante",
+    "skill": "Esquiva",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 16177,
+    "text": "Custo · 3 partículas. Após usar o DV de Esquiva contra um ataque, salta para longe até ([Força + Esquiva] × 3) jardas verticalmente ou o dobro horizontalmente. Tratado como contra-ataque (Etapa 9, reduz DV em 1, incompatível com outro contra-ataque).",
+    "prerequisite": "Sombra sobre a Água"
+  },
+  {
+    "name": "Esquiva das Sete Sombras",
+    "skill": "Esquiva",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 16181,
+    "text": "Custo · 3 partículas. Defesa perfeita de Esquiva contra um ataque esperado (mesmo inesquivável). Possui uma das Quatro Falhas de Invulnerabilidade (p. 194).",
+    "prerequisite": "Sombra sobre a Água"
+  },
+  {
+    "name": "Disfarce Impecavelmente Impenetrável",
+    "skill": "Furto",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 16201,
+    "text": "Custo · 7 partículas. Pré-requisito adicional: qualquer Excelência de Furto. Role ([Raciocínio ou Manipulação] + Furto). Altera coloração, pele, cabelo, olhos, idade aparente (metade ao dobro), etnia, gênero, altura (±10%), voz, sotaque e cheiro. Indetectável por Prontidão/Investigação comuns; sentidos desumanos sofrem +4 de dificuldade. Não imita pessoas específicas."
+  },
+  {
+    "name": "Espelho Perfeito",
+    "skill": "Furto",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16255,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Como Disfarce Impecavelmente Impenetrável, com dois poderes extras: (1) divide pela metade ou dobra a Essência aparente e simula efeitos visuais místicos (sem efeito real); (2) imita perfeitamente uma pessoa específica (sentidos desumanos sofrem +4 de dificuldade).",
+    "prerequisite": "Disfarce Impecavelmente Impenetrável"
+  },
+  {
+    "name": "Técnica de Evitar Portas",
+    "skill": "Furto",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 16289,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Ação de Mover que atravessa um único portal fechado (porta, rastrilho, grade selada) como se não existisse. Não atravessa paredes sólidas, seteiras nem o interior de baús selados.",
+    "prerequisite": "Toque que Abre Fechaduras"
+  },
+  {
+    "name": "Espírito do Furto à Vista de Todos",
+    "skill": "Furto",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 16302,
+    "text": "Custo · 5 partículas (ou 5m, 1wp para itens fora de alcance físico). Furta automaticamente um item carregável à vista de todos a até (Essência) jardas (não em uso nem artefato sintonizado, salvo de figurantes). Sentidos comuns não veem o furto nem notam a ausência até o DV atualizar (Essência) vezes (+4 dif. oposta / +8 não oposta para sentidos desumanos).",
+    "prerequisite": "Técnica do Furto Impecável"
+  },
+  {
+    "name": "Espírito da Estátua Invisível",
+    "skill": "Furtividade",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 16361,
+    "text": "Custo · 5 partículas. Torna impossível detectar o Solar por qualquer sentido exceto tato. Encerra-se instantaneamente se Entrar em Combate ou se mover (Mover/Disparar), ou 5 tiques após alguém tocá-lo.",
+    "prerequisite": "Método da Presença Despercebida"
+  },
+  {
+    "name": "Técnica da Invisibilidade Mental",
+    "skill": "Furtividade",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 16368,
+    "text": "Custo · 5 partículas, 1 Força de Vontade. Role ([Destreza ou Manipulação] + Furtividade) + Essência em sucessos automáticos. Observadores com DV Mental inferior sofrem influência mental não natural compelindo-os a ignorar o Solar enquanto não estiver em combate (resistir custa 4wp, ou 1wp se alguém apontar para ele).",
+    "prerequisite": "Método da Presença Despercebida"
+  },
+  {
+    "name": "Método de Desaparecer da Mente",
+    "skill": "Furtividade",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16391,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Furtividade retroativa nas memórias alheias. Role ([Raciocínio ou Manipulação] + Furtividade) + Essência em sucessos automáticos. Na primeira vez por dia em que alguém tentar lembrar ou reconhecer o Solar, deve vencer em (Raciocínio + Erudição) reflexivo ou o Solar é esquecido/apagado da memória.",
+    "prerequisite": "Técnica da Invisibilidade Mental"
+  },
+  {
+    "name": "Acelerar as Engrenagens",
+    "skill": "Burocracia",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 16449,
+    "text": "Custo · 8 partículas. Pré-requisito adicional: qualquer Excelência de Burocracia. Role ([Inteligência ou Carisma] + Burocracia) + Essência em sucessos automáticos (penalidade se o responsável atrasar). Em sucesso, divide o tempo para iniciar um projeto burocrático por (Essência + 1), até o máximo de 1 estação."
+  },
+  {
+    "name": "Método de Retificar a Repartição",
+    "skill": "Burocracia",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16445,
+    "text": "Custo · 8 partículas, 1 Força de Vontade. Suplementa um esforço organizacional liderado pelo Solar: reduz penalidades externas pela Essência e reduz permanentemente em 1 penalidades internas por corrupção ou ineficiência endêmica.",
+    "prerequisite": "Acelerar as Engrenagens"
+  },
+  {
+    "name": "Encanto do Oficial Indolente",
+    "skill": "Burocracia",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 16474,
+    "text": "Custo · 4 partículas. Pré-requisito adicional: qualquer Excelência de Burocracia. Role ([Inteligência ou Carisma] + Burocracia) + Essência em sucessos automáticos. Multiplica o tempo restante para iniciar um projeto por (Essência + 1, mínimo Essência horas) ou aplica penalidade externa igual à Essência se já iniciado."
+  },
+  {
+    "name": "Técnica do Ar Fétido da Discussão",
+    "skill": "Burocracia",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16514,
+    "text": "Custo · 4 partículas, 1 Força de Vontade. Suplementa sabotagem a uma organização. Role ([Inteligência ou Carisma] + Burocracia) + Essência em sucessos automáticos contra penalidade externa ([Inteligência + Burocracia do líder] + 2). Em sucesso, impõe penalidade interna permanente de −2 (máximo combinado: Inteligência + Burocracia do Solar).",
+    "prerequisite": "Encanto do Oficial Indolente"
+  },
+  {
+    "name": "Disciplina do Pincel Impecável",
+    "skill": "Linguística",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16476,
+    "text": "Custo · 8 partículas. Pré-requisito adicional: qualquer Excelência de Linguística. Adiciona a Essência permanente à Linguística para beleza caligráfica. Ao redigir, role (Carisma + Performance): leitores com DV Mental menor sofrem admiração ou amor não natural (resistir custa 3wp ou compromisso com 1wp/cena; imune por 1 ano após afetado)."
+  },
+  {
+    "name": "Técnica da Carta Dentro da Carta",
+    "skill": "Linguística",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 16526,
+    "text": "Custo · 6 partículas. Pré-requisito adicional: qualquer Excelência de Linguística. Oculta uma mensagem secreta dentro de outra obra escrita, visível apenas aos destinatários pretendidos. Pode conter influência mental (ataque surpresa com +Linguística sucessos automáticos em Socialização)."
+  },
+  {
+    "name": "Olho Perspicaz do Sábio",
+    "skill": "Linguística",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 16549,
+    "text": "Custo · 6 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Linguística. Compreende comunicações codificadas, ocultas ou danificadas (tábuas erodidas, cifras, sinais) e opõe Técnica da Carta Dentro da Carta. Impede surpresa contra ataques sociais enquanto ativo."
+  },
+  {
+    "name": "Estilo da Expressão Poética",
+    "skill": "Linguística",
+    "minimum": 2,
+    "essence": 1,
+    "sourceLine": 16580,
+    "text": "Custo · 3 partículas. Remove penalidades externas em ações dramáticas e de combate causadas por não conhecer o idioma dos outros (não remove penalidades em ações sociais ou militares).",
+    "prerequisite": "Leitura Sagaz de Intenções"
+  },
+  {
+    "name": "Língua do Emissário Excelente",
+    "skill": "Linguística",
+    "minimum": 3,
+    "essence": 3,
+    "sourceLine": 16601,
+    "text": "Custo · —. Pré-requisito adicional: qualquer Excelência de Linguística. Permite comunicar conceitos básicos em idiomas desconhecidos exigindo rolagem de (Inteligência + Linguística) com Excelência a cada 5 tiques longos ou página (dif. 5 se dias de exposição, 7 se uma cena, 10 se poucas palavras). Em conflito social, ambos os lados recebem +3 no DV Mental.",
+    "prerequisite": "Estilo da Expressão Poética"
+  },
+  {
+    "name": "Técnica das Palavras Distorcidas",
+    "skill": "Linguística",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 16636,
+    "text": "Custo · 6 partículas, 1 Força de Vontade. Torna não natural uma tentativa escrita de compelir ou enganar (Manipulação + Habilidade social). Leitores com DV Mental superado devem gastar 3wp ou assumem compromisso (1wp/cena para resistir). O DV Mental do alvo sobe em +3 contra usos repetidos na mesma história.",
+    "prerequisite": [
+      "Técnica da Carta Dentro da Carta",
+      "Leitura Sagaz de Intenções"
+    ]
+  },
+  {
+    "name": "Método do Fascínio Inquebrável",
+    "skill": "Linguística",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 16666,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Eleva a anima a 16+ partículas. Exerce influência mental não natural compelindo ouvintes a ouvir extasiados (automático salvo defesa mágica). Role (Carisma + Linguística): quem tiver DV Mental batido ajoelha-se ou chora em êxtase. Resistir por uma ação exige Temperança ou 1wp (máx. Essência wp por cena). Encerra ao tomar outra ação.",
+    "prerequisite": [
+      "Estilo da Expressão Poética",
+      "Técnica das Palavras Distorcidas"
+    ]
+  },
+  {
+    "name": "Técnica da Montaria Digna",
+    "skill": "Cavalgar",
+    "minimum": 3,
+    "essence": 3,
+    "sourceLine": 16668,
+    "text": "Custo · —. Pré-requisito adicional: qualquer Excelência de Cavalgar. Permite usar seus Encantos reflexivos em benefício de um animal leal que esteja montando (+1m ao custo). Encantos auto-ativáveis (como Método de Antecipar Surpresas) também protegem a montaria."
+  },
+  {
+    "name": "Método do Espírito Único",
+    "skill": "Cavalgar",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 16705,
+    "text": "Custo · —. Aprimora Técnica da Montaria Digna: permite usar Encantos Suplementares para aprimorar as ações da montaria (+2m ao custo), exceto em Combos que incluam Encanto Simples.",
+    "prerequisite": "Técnica da Montaria Digna"
+  },
+  {
+    "name": "Corcel Fantasma",
+    "skill": "Cavalgar",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16725,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Cria um cavalo de guerra branco puro de crina dourada ardente (não precisa dormir, descansar ou comer; leal, Controle 2). Estatísticas: Per/Int/Raciocínio/FV 1/3/6 (Mordida 5/6/8L/1; Casco 6/6/13B perfurante/2; Esquiva 6, Absorção 3L/6B).",
+    "prerequisite": "Técnicas do Cavaleiro Mestre"
+  },
+  {
+    "name": "Corcel do Relâmpago Reluzente",
+    "skill": "Cavalgar",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16737,
+    "text": "Custo · 5 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Cavalgar. Concede energia infinita à montaria: corre sem fadiga, ganha +1 sucesso automático para manter o equilíbrio ou saltar obstáculos e percorre (Vigor do cavalo × 10) milhas/hora."
+  },
+  {
+    "name": "Infusão de Essência que Corre com o Vento",
+    "skill": "Cavalgar",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 16755,
+    "text": "Custo · —. Aprimora Corcel do Relâmpago Reluzente para permitir que a montaria percorra ([Vigor da criatura + Essência do Solar] × 10) milhas/hora.",
+    "prerequisite": "Corcel do Relâmpago Reluzente"
+  },
+  {
+    "name": "Método dos Cavalos que Voam",
+    "skill": "Cavalgar",
+    "minimum": 5,
+    "essence": 4,
+    "sourceLine": 16794,
+    "text": "Custo · 5 partículas, 1 Força de Vontade (ou 5m em montaria invocada por Corcel Fantasma). Permite que o cavalo corra sobre água, nuvens e ar com ações de Mover ou Disparar (2 jardas horizontais para subir 1 jarda).",
+    "prerequisite": [
+      "Corcel do Relâmpago Reluzente",
+      "Método do Espírito Único"
+    ]
+  },
+  {
+    "name": "Método do Almirante Invencível",
+    "skill": "Navegação",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 16761,
+    "text": "Custo · 12 partículas, 1 Força de Vontade. Estando a bordo, remove 1 ponto de penalidade externa de ações navais de combate, sociais, dramáticas e militares para todas as unidades em raio de (Essência × 10) milhas que sigam o Solar.",
+    "prerequisite": "Método do Lobo do Mar"
+  },
+  {
+    "name": "Vigor que Sobrevive ao Naufrágio",
+    "skill": "Navegação",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16807,
+    "text": "Custo · 4 partículas. Acionado em resposta a ataque que afundaria ou despedaçaria a embarcação: mantém o navio inteiro enquanto o Solar estiver a bordo e mantiver o compromisso (reutilizável em compromissos múltiplos se sofrer novo dano).",
+    "prerequisite": "Técnica de Preservar o Casco"
+  },
+  {
+    "name": "Postura de Reivindicar o Navio",
+    "skill": "Navegação",
+    "minimum": 4,
+    "essence": 3,
+    "sourceLine": 16811,
+    "text": "Custo · 5 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Navegação. Torna o Solar dono instantâneo de um navio não possuído por outro canalizador de Essência. Outros sofrem −1 sucesso externo a bordo até serem formalmente recebidos em Alto Reino."
+  },
+  {
+    "name": "Técnica do Cálculo Perfeito",
+    "skill": "Navegação",
+    "minimum": 3,
+    "essence": 1,
+    "sourceLine": 16829,
+    "text": "Custo · 4 partículas. Pré-requisito adicional: qualquer Excelência de Navegação. A bordo e autorizado a navegar, conduz o navio em velocidade máxima com sucesso automático em rolagens válidas de Navegação para contornar perigos conhecidos."
+  },
+  {
+    "name": "Técnica de Preservar o Casco",
+    "skill": "Navegação",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16841,
+    "text": "Custo · 8 partículas, 1 nível de Vitalidade. Estando a bordo, nega perfeitamente um ataque contra o navio (abalroamento, recife, monstro marinho), garantindo dano pós-absorção 0.",
+    "prerequisite": "Postura de Reivindicar o Navio"
+  },
+  {
+    "name": "Infusão de Essência que Resiste à Tempestade",
+    "skill": "Navegação",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 16850,
+    "text": "Custo · 6 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Navegação. O Solar e sua tripulação ganham +2 sucessos bônus em toda ação diretamente voltada à sobrevivência do navio."
+  },
+  {
+    "name": "Técnica da Emboscada Marítima",
+    "skill": "Navegação",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 16879,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Navegação. Dobra os sucessos em uma ação de Furtividade de uma unidade naval comandada pelo Solar (antes de penalidades externas) e permite ocultá-la em mar aberto com dificuldade +4."
+  },
+  {
+    "name": "Abordagem da Folia Selvagem",
+    "skill": "Socialização",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 16915,
+    "text": "Custo · 3 partículas, 1 Força de Vontade. Funciona como Método do Cortesão Perspicaz contra grupos sociais de Magnitude 1+, mas impõe um efeito não natural de Emoção em vez de crença."
+  },
+  {
+    "name": "Diatribe que Impõe Tabus",
+    "skill": "Socialização",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 16924,
+    "text": "Custo · 3 partículas, 1 Força de Vontade. Ataque social contra grupo de Magnitude 1+ (após horas de preparo no último mês). Role ([Carisma ou Manipulação] + Socialização) contra (DV Mental do líder + metade da Magnitude). Em sucesso, integra um tabu ou moda à Política do grupo (e dissidentes); remover exige 10 de Lealdade (máx. 1/semana)."
+  },
+  {
+    "name": "Compreender a Corte",
+    "skill": "Socialização",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16958,
+    "text": "Custo · 20 partículas, 1 Força de Vontade. Pré-requisito adicional: qualquer Excelência de Socialização. Role ([Percepção ou Inteligência] + Socialização) + Essência dados para mapear relações de poder num ambiente social. Cada sucesso reduz penalidades externas em ações dramáticas e sociais para manipular grupos locais (máx. Essência, enquanto comprometido)."
+  },
+  {
+    "name": "Técnica dos Sussurros Venenosos",
+    "skill": "Socialização",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 16982,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Ataque social não natural contra indivíduo (toque) ou grupo. Em sucesso, pelo resto do dia o alvo deve gastar 1wp por cena para agir naturalmente ou sofre penalidade interna de −(Essência) dados em todas as paradas sociais.",
+    "prerequisite": "Diatribe que Impõe Tabus"
+  },
+  {
+    "name": "Domínio das Boas Maneiras",
+    "skill": "Socialização",
+    "minimum": 2,
+    "essence": 1,
+    "sourceLine": 17002,
+    "text": "Custo · 1 partícula. Em combate social, trata todos os grupos inimigos como tendo 1 ponto de Magnitude a menos (mínimo 0) e eleva a Aparência efetiva em +1. Outros tornam-se mais propensos a favores e hospitalidade, e o Solar compreende as motivações básicas de todos na cena (como se tivesse obtido 3 sucessos em Investigação)."
+  },
+  {
+    "name": "Reunir a Congregação",
+    "skill": "Socialização",
+    "minimum": 3,
+    "essence": 3,
+    "sourceLine": 17029,
+    "text": "Custo · 10 partículas, 1 Força de Vontade. Role (Carisma + [Performance ou Socialização]) para persuadir todos os ouvintes a se organizarem ao serviço do Solar, formando um grupo social sob sua direção (dissolve-se se abandonado por mais de um dia)."
+  },
+  {
+    "name": "Esquiva Serpentina",
+    "skill": "Artes Marciais",
+    "minimum": 3,
+    "essence": 1,
+    "sourceLine": 17025,
+    "text": "Custo · 3 partículas. Estilo da Serpente (armas de forma: espadas de gancho e bastão de sete seções). Concede +2 no DV de Esquiva ou de Aparo contra um único ataque.",
+    "prerequisite": "Técnica da Cobra Atacante",
+    "style": "Serpente"
+  },
+  {
+    "name": "Forma da Serpente",
+    "skill": "Artes Marciais",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 17041,
+    "text": "Custo · 5 partículas. Estilo da Serpente. Soma Artes Marciais à absorção contundente do Solar pela cena. Inimigos capazes de ver seus movimentos hipnóticos subtraem a Essência do Solar em dados de suas paradas de ataque. Incompatível com outros Encantos Tipo-Forma.",
+    "prerequisite": "Esquiva Serpentina",
+    "style": "Serpente"
+  },
+  {
+    "name": "Técnica das Presas e Escamas de Essência",
+    "skill": "Artes Marciais",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 17068,
+    "text": "Custo · 6 partículas. Estilo da Serpente. Torna os ataques desarmados de Artes Marciais letais e perfurantes (ignoram metade da absorção de armadura) e permite absorver dano letal com a absorção contundente.",
+    "prerequisite": "Forma da Serpente",
+    "style": "Serpente"
+  },
+  {
+    "name": "Golpe de Presa Perfurante",
+    "skill": "Artes Marciais",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 17084,
+    "text": "Custo · 4 partículas, 1 Força de Vontade. Estilo da Serpente. Aprimora um ataque desarmado de Artes Marciais para ignorar completamente a absorção de armadura do alvo (absorvível apenas com Vigor e Encantos).",
+    "prerequisite": "Técnica das Presas e Escamas de Essência",
+    "style": "Serpente"
+  },
+  {
+    "name": "Serpente Morde o Calcanhar",
+    "skill": "Artes Marciais",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 17107,
+    "text": "Custo · 4 partículas. Estilo da Serpente. Invocado ao ser atingido antes de aplicar o dano: concede um contra-ataque desarmado de Artes Marciais com parada igual a (Artes Marciais + sucessos extras do ataque inimigo). O dano original ainda é aplicado.",
+    "prerequisite": "Forma da Serpente",
+    "style": "Serpente"
+  },
+  {
+    "name": "Prana da Serpente Desenrolada",
+    "skill": "Artes Marciais",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 17099,
+    "text": "Custo · 3 partículas. Estilo da Serpente. Aprimora um ataque desarmado de Artes Marciais permitindo atingir um alvo a até (Essência × 2) jardas com a anima ou sombra da mão (exige trajeto desimpedido).",
+    "prerequisite": "Serpente Morde o Calcanhar",
+    "style": "Serpente"
+  },
+  {
+    "name": "Velocidade da Serpente Atacante",
+    "skill": "Artes Marciais",
+    "minimum": 5,
+    "essence": 2,
+    "sourceLine": 17129,
+    "text": "Custo · 6 partículas. Estilo da Serpente. Role (Essência × 2) dados: cria uma rajada mágica com 1 ação por sucesso (não precisam ser ataques, mas nenhuma ação pode exigir mais de 7 tiques sozinha).",
+    "prerequisite": "Prana da Serpente Desenrolada",
+    "style": "Serpente"
+  },
+  {
+    "name": "Golpe do Veneno de Essência",
+    "skill": "Artes Marciais",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 17142,
+    "text": "Custo · 7 partículas, 1 Força de Vontade. Estilo da Serpente. Desfere um ataque desarmado de Artes Marciais que causa dano agravado e soma a Essência permanente ao dano.",
+    "prerequisite": [
+      "Golpe de Presa Perfurante",
+      "Velocidade da Serpente Atacante"
+    ],
+    "style": "Serpente"
+  },
+  {
+    "name": "Soco de Marreta",
+    "skill": "Artes Marciais",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 17125,
+    "text": "Custo · 3 partículas. Estilo do Herói Solar (também chamado Golpe Quebra-Pilares). Suplementa um ataque desarmado de Artes Marciais contra um objeto inanimado, dobrando o dano bruto (pré-absorção).",
+    "prerequisite": "Técnica dos Punhos de Ferro",
+    "style": "Herói Solar"
+  },
+  {
+    "name": "Técnica da Espiral do Dragão",
+    "skill": "Artes Marciais",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 17142,
+    "text": "Custo · 3 partículas. Estilo do Herói Solar. Torna letal o dano de esmagamento em agarrão (clinch), adiciona a Essência em dados para iniciar/manter/controlar agarrão e soma a Essência ao dano do esmagamento. Incompatível em Combo com Encantos de Ação Extra.",
+    "prerequisite": "Técnica dos Punhos de Ferro",
+    "style": "Herói Solar"
+  },
+  {
+    "name": "Forma do Herói Solar",
+    "skill": "Artes Marciais",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 17169,
+    "text": "Custo · 6 partículas. Estilo do Herói Solar (armas de forma: cesto, manopla de combate, khatar, garras de tigre e armas improvisadas). Permite pagar 1m reflexivamente na Etapa 7 para contar os sucessos de ataque desarmado duas vezes no dano e permite aparar ataques à distância e letais desarmado sem stunt. Incompatível com outros Encantos Tipo-Forma.",
+    "prerequisite": [
+      "Soco de Marreta",
+      "Técnica da Espiral do Dragão"
+    ],
+    "style": "Herói Solar"
+  },
+  {
+    "name": "Golpe Nocauteador",
+    "skill": "Artes Marciais",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 13695,
+    "text": "Custo · 4 partículas, 1 Força de Vontade. Estilo do Herói Solar. Suplementa um ataque desarmado de Artes Marciais. Se acertar e causar ao menos 1 nível de dano, e (sucessos de dano × Essência) superar os níveis de Vitalidade restantes do alvo, deixa-o inconsciente por uma cena.",
+    "prerequisite": "Forma do Herói Solar",
+    "style": "Herói Solar"
+  },
+  {
+    "name": "Martelo do Trovão Celestial",
+    "skill": "Artes Marciais",
+    "minimum": 3,
+    "essence": 2,
+    "sourceLine": 17200,
+    "text": "Custo · 3 partículas. Estilo do Herói Solar. Suplementa um ataque desarmado arremessando o inimigo 1 jarda para trás por ponto de dano pré-absorção. Colidir contra objetos duros causa 1 dado de dano (normalmente contundente, ou letal se perigoso) por jarda restante.",
+    "prerequisite": "Forma do Herói Solar",
+    "style": "Herói Solar"
+  },
+  {
+    "name": "Arremesso da Onda Destruidora",
+    "skill": "Artes Marciais",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 17237,
+    "text": "Custo · 3 partículas. Estilo do Herói Solar. Ao encerrar um agarrão arremessando o oponente, aumenta a distância para (Artes Marciais × 5) jardas para cima ou (Artes Marciais × 10) horizontalmente (dano de colisão como Martelo do Trovão Celestial).",
+    "prerequisite": "Martelo do Trovão Celestial",
+    "style": "Herói Solar"
+  },
+  {
+    "name": "Técnica do Martelo sobre o Ferro",
+    "skill": "Artes Marciais",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 17247,
+    "text": "Custo · 3 partículas, 1 Força de Vontade. Estilo do Herói Solar. Rajada mágica de (Essência + 1) ataques desarmados de Artes Marciais contra o mesmo alvo, ignorando Cadência e penalidades de ações múltiplas (penalidade de DV igual apenas à maior individual).",
+    "prerequisite": "Forma do Herói Solar",
+    "style": "Herói Solar"
+  },
+  {
+    "name": "Golpe que Atordoa o Boi",
+    "skill": "Artes Marciais",
+    "minimum": 4,
+    "essence": 2,
+    "sourceLine": 17260,
+    "text": "Custo · 1 partícula por dado (máx. Força × 2). Estilo do Herói Solar. Ataque desarmado de Artes Marciais que substitui o dano normal por dano atordoante (ignora absorção natural e de armadura; absorvível por Encantos). Cada sucesso impõe −1 às paradas e ao DV do alvo pelas próximas 3 ações.",
+    "prerequisite": "Forma do Herói Solar",
+    "style": "Herói Solar"
+  },
+  {
+    "name": "Técnica da Onda de Choque",
+    "skill": "Artes Marciais",
+    "minimum": 5,
+    "essence": 3,
+    "sourceLine": 17269,
+    "text": "Custo · 3 partículas. Estilo do Herói Solar. Torna o DV de Aparo do alvo inaplicável. Ao acertar, permite arremessar o primeiro oponente contra outro (ataque imbloqueável a até Artes Marciais × 5 jardas, Precisão −3, Dano +4B; impedindo contra-ataques do alvo). Resolvido na Etapa 9 com penalidade cumulativa −1 no DV.",
+    "prerequisite": [
+      "Arremesso da Onda Destruidora",
+      "Golpe que Atordoa o Boi",
+      "Técnica do Martelo sobre o Ferro"
+    ],
+    "style": "Herói Solar"
+  }
+]

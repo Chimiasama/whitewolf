@@ -1,4 +1,5 @@
 import type { ExaltedEdition } from '../lib/exalted';
+import exalted2ExtraJson from './exalted2CharmsExtra.json' with { type: 'json' };
 
 type Charm = { name: string; skill: string; minimum: number; essence: number; prerequisite?: string | string[]; prerequisiteCopies?: Record<string, number>; copiesByEssence?: boolean; additionalCharms?: number; secondarySkill?: { name: string; minimum: number }; choice?: { count: number; names: string[] }; repurchases?: { minimum?: number; essence: number; prerequisite?: string }[]; style?: string; sourceLine?: number; text: string };
 const ox = 'Técnica do Corpo de Boi';
@@ -184,6 +185,7 @@ export const solarCharms: Record<ExaltedEdition, Charm[]> = {
       text: 'Custo · —. Permanente. Palavras-chave: Nenhuma. Duração: Instantâneo. Permite realizar ações de Feitiçaria do Segundo Círculo (Celestial/Safira), capaz de dizimar milhares, derrubar fortalezas e vincular demônios de 2º Círculo.' },
     { name: 'Feitiçaria do Círculo Solar', skill: 'Ocultismo', minimum: 5, essence: 5, prerequisite: 'Feitiçaria do Círculo Celestial', sourceLine: 15784,
       text: 'Custo · —. Permanente. Palavras-chave: Nenhuma. Duração: Instantâneo. A mais alta iniciação mágica acessível aos Solares, liberando feitiços do Terceiro Círculo (Solar/Adamante).' },
+    ...(exalted2ExtraJson as Charm[]),
   ],
   exalted3: [
     {name: "Método do Trabalhador Incansável", skill: "Ofícios", minimum: 2, essence: 1, sourceLine: 19642, text: "Sem custo de ativação."},

@@ -223,7 +223,7 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
             {options(second ? solarCharmKinds.slice(0, 2) : solarCharmKinds)}</select></label>
           {charm.kind === 'Encanto' && <label>Encantos em consulta<select className={field} value={listedCharm?.name ?? ''} onChange={event => {
             const entry = solarCharms[edition].find(item => item.name === event.target.value);
-            const requiredStyle = entry?.style ? `Artes Marciais · ${entry.style}` : '';
+            const requiredStyle = !second && entry?.style ? `Artes Marciais · ${entry.style}` : '';
             const craft = entry?.skill === 'Ofícios' ? skills.filter(name => solarTrackFamily(name) === 'Ofícios')
               .sort((a, b) => solarRating(c, 'skills', b) - solarRating(c, 'skills', a))[0] : undefined;
             const skill = !entry ? '' : requiredStyle
@@ -247,14 +247,15 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
             </>;
           })()}
           {second && charm.kind === 'Encanto' && <details className="rounded border border-white/15 bg-black/20 p-3 text-sm">
-            <summary className="cursor-pointer font-semibold">Excelências e Maestria Infinita (2ª edição)</summary>
+            <summary className="cursor-pointer font-semibold">Excelências, Maestria Infinita e Fluxo de Essência (2ª edição)</summary>
             <div className="mt-2 space-y-1 text-gray-300">
               <p>Primeira Excelência (Essência Avassaladora): 1m/dado · Habilidade 1, Essência 1.</p>
               <p>Segunda Excelência (Essência Triunfante): 2m/sucesso · Habilidade 1, Essência 1.</p>
               <p>Terceira Excelência (Essência Ressurgente): 4m (rolar novamente) · Habilidade 1, Essência 1.</p>
               <p>Maestria Infinita: 2m+, 1 FV · Habilidade 4, Essência 3.</p>
+              <p>Fluxo de Essência: Permanente (Excelências inatas) · Habilidade 5, Essência 4.</p>
               <div className="flex flex-wrap gap-2 pt-2">
-                {['Primeira Excelência', 'Segunda Excelência', 'Terceira Excelência', 'Maestria Infinita'].map(prefix => (
+                {['Primeira Excelência', 'Segunda Excelência', 'Terceira Excelência', 'Maestria Infinita', 'Fluxo de Essência'].map(prefix => (
                   <button key={prefix} type="button" className={button}
                     onClick={() => setCharm({ ...charm, name: `${prefix}${charm.skill ? ` (${charm.skill})` : ''}` })}>
                     Usar {prefix}

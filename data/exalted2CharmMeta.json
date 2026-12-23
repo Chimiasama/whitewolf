@@ -1,0 +1,1394 @@
+{
+  "Abordagem da Folia Selvagem": {
+    "t": "Simples (6 tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Emoção",
+    "l": 16915
+  },
+  "Acelerar as Engrenagens": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Indefinido",
+    "k": "Combo-OK",
+    "l": 16449
+  },
+  "Admoestações que Purificam o Corpo": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Toque",
+    "l": 15745
+  },
+  "Amizade com os Animais": {
+    "t": "Reflexivo (Etapa 1 ou 2)",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 14939
+  },
+  "Animal Ligado pelo Espírito": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Toque",
+    "l": 14945
+  },
+  "Aparição Aterrorizante da Glória": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Social",
+    "l": 14600
+  },
+  "Aperto Despedaçador": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 15150
+  },
+  "Aquisição do Lacaio Devoto": {
+    "t": "Simples (Velocidade 6 em tiques longos)",
+    "d": "Carisma do Solar em dias",
+    "k": "Combo-OK, Óbvio, Servidão, Social",
+    "l": 14624
+  },
+  "Arco Dourado Imaculado": {
+    "t": "Simples (Velocidade 5)",
+    "d": "Uma cena",
+    "k": "Óbvio",
+    "l": 13636
+  },
+  "Armadura Solar Gloriosa": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Óbvio",
+    "l": 14658
+  },
+  "Armas Espirituais": {
+    "t": "Reflexivo (Etapa 1)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Óbvio",
+    "l": 14081
+  },
+  "Arremesso da Onda Destruidora": {
+    "t": "Reflexivo",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 17237
+  },
+  "Ataque Corta-Espíritos": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 15822
+  },
+  "Ataque da Flor de Peônia": {
+    "t": "Ação Extra",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 13718
+  },
+  "Ataque da Névoa sobre as Águas": {
+    "t": "Suplementar",
+    "d": "Variável",
+    "k": "Combo-OK, Aleijador",
+    "l": 13995
+  },
+  "Ataque de Flecha de Essência": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 13523
+  },
+  "Ataque do Estrondo do Trovão": {
+    "t": "Simples (Velocidade 3, DV −0)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 13675
+  },
+  "Ataque do Redemoinho de Ferro": {
+    "t": "Ação Extra",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 13706
+  },
+  "Ataque que Engana o Observador": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 14001
+  },
+  "Ataque que Fere as Articulações": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Aleijador",
+    "l": 13969
+  },
+  "Atitude que Impõe Respeito": {
+    "t": "Simples (Velocidade 4 em tiques longos)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Compulsão, Social",
+    "l": 14488
+  },
+  "Camuflagem que Engana o Olhar": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Indefinido",
+    "k": "Combo-OK",
+    "l": 15110
+  },
+  "Cascata do Terror Cortante": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 14022
+  },
+  "Chamar a Lâmina": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Óbvio",
+    "l": 13762
+  },
+  "Chamar a Lâmina (Arremesso)": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Óbvio",
+    "l": 14065
+  },
+  "Chuva da Morte Emplumada": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 13640
+  },
+  "Comandar o Exército Celestial Ideal": {
+    "t": "Reflexivo",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Guerra",
+    "l": 14135
+  },
+  "Compreender a Corte": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16958
+  },
+  "Concentração da Arma que Retorna": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Nenhuma",
+    "l": 14039
+  },
+  "Concentração da Pele de Ferro": {
+    "t": "Reflexivo (Etapa 7)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 14801
+  },
+  "Conhecer o Preço da Alma": {
+    "t": "Reflexivo",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Servidão",
+    "l": 15307
+  },
+  "Contra-ataque Solar": {
+    "t": "Reflexivo (Etapa 9)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Contra-ataque",
+    "l": 13895
+  },
+  "Corcel do Relâmpago Reluzente": {
+    "t": "Simples",
+    "d": "Um dia",
+    "k": "Combo-OK, Toque",
+    "l": 16737
+  },
+  "Corcel Fantasma": {
+    "t": "Simples",
+    "d": "Um dia",
+    "k": "Combo-OK, Óbvio",
+    "l": 16725
+  },
+  "Corpo de Chaleira de Ferro": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Nenhuma",
+    "l": 14825
+  },
+  "Currículo do Erudito Lendário": {
+    "t": "Permanente",
+    "d": "Uma semana",
+    "k": "Óbvio",
+    "l": 15344
+  },
+  "Currículo do Guerreiro Lendário": {
+    "t": "Permanente",
+    "d": "Uma semana",
+    "k": "Óbvio",
+    "l": 14195
+  },
+  "Dança Demoníaca que Seduz Maridos": {
+    "t": "Simples (Velocidade 6 em tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Emoção, Óbvio, Social",
+    "l": 14540
+  },
+  "Dedicação Inabalável": {
+    "t": "Simples",
+    "d": "Indefinido",
+    "k": "Combo-OK, Acumulável",
+    "l": 14468
+  },
+  "Defesa da Andorinha Mergulhante": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 13847
+  },
+  "Defesa do Guardião Celestial": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 13871
+  },
+  "Defesa do Javali Teimoso": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Nenhuma",
+    "l": 14287
+  },
+  "Defesa do Leão Justo": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Nenhuma",
+    "l": 14253
+  },
+  "Defesa do Sonho Esquivo": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo (História)",
+    "k": "Combo-OK, Social",
+    "l": 14337
+  },
+  "Diagrama que Repele Espíritos": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Combo-OK, Compulsão, Óbvio",
+    "l": 15859
+  },
+  "Diatribe que Impõe Tabus": {
+    "t": "Simples (6 tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Compulsão",
+    "l": 16924
+  },
+  "Disciplina de Retecer Memórias": {
+    "t": "Simples (Velocidade 5 em tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Ilusão, Social",
+    "l": 14500
+  },
+  "Disciplina do Pincel Impecável": {
+    "t": "Simples",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Emoção",
+    "l": 16476
+  },
+  "Disciplina do Sentido Insuperável": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 16122
+  },
+  "Disfarce Impecavelmente Impenetrável": {
+    "t": "Simples (Velocidade 6 em tiques longos)",
+    "d": "Até o personagem dormir",
+    "k": "Combo-OK",
+    "l": 16201
+  },
+  "Domínio das Boas Maneiras": {
+    "t": "Reflexivo (Etapa 1 para atacante, Etapa 2 para defensor)",
+    "d": "Até próxima ação",
+    "k": "Combo-OK, Social",
+    "l": 17002
+  },
+  "Encanto do Chakra Ardente do Feiticeiro": {
+    "t": "Permanente",
+    "d": "Variável",
+    "k": "Nenhuma",
+    "l": 15885
+  },
+  "Encanto do Oficial Indolente": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Indefinido",
+    "k": "Combo-OK",
+    "l": 16474
+  },
+  "Espelho Perfeito": {
+    "t": "Simples (Velocidade 6 em tiques longos)",
+    "d": "Uma hora",
+    "k": "Combo-OK",
+    "l": 16255
+  },
+  "Espírito da Estátua Invisível": {
+    "t": "Simples",
+    "d": "Indefinido",
+    "k": "Combo-OK",
+    "l": 16361
+  },
+  "Espírito do Dançarino de Espadas Sedento de Sangue": {
+    "t": "Simples (Velocidade 7)",
+    "d": "Uma cena",
+    "k": "Óbvio",
+    "l": 14878
+  },
+  "Espírito do Furto à Vista de Todos": {
+    "t": "Simples",
+    "d": "Até o DV atualizar (Essência) vezes",
+    "k": "Combo-OK",
+    "l": 16302
+  },
+  "Espírito do Vendedor Irresistível": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-Basic, Social",
+    "l": 14609
+  },
+  "Espírito Mendicante que Sobrevive às Privações": {
+    "t": "Reflexivo",
+    "d": "Indefinido",
+    "k": "Combo-OK",
+    "l": 15025
+  },
+  "Espírito que Fortalece a Vontade": {
+    "t": "Reflexivo (Etapa 10)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 14827
+  },
+  "Esquiva das Sete Sombras": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 16181
+  },
+  "Esquiva Serpentina": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 17025
+  },
+  "Estilo da Expressão Poética": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 16580
+  },
+  "Estilo das Asas de Águia": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 16076
+  },
+  "Estilo dos Pés de Aranha": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK, Óbvio",
+    "l": 16038
+  },
+  "Estilo dos Pés de Pluma": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 16053
+  },
+  "Exercício de Coletar Alimentos": {
+    "t": "Simples (Velocidade 5 em tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 15027
+  },
+  "Exercício de Força Crescente": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Combo-OK, Óbvio, Acumulável",
+    "l": 16047
+  },
+  "Feitiçaria do Círculo Celestial": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Nenhuma",
+    "l": 15768
+  },
+  "Feitiçaria do Círculo Solar": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Nenhuma",
+    "l": 15784
+  },
+  "Feitiçaria do Círculo Terrestre": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Nenhuma",
+    "l": 15749
+  },
+  "Flecha Poderosa": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Recuo, Óbvio",
+    "l": 13438
+  },
+  "Fluir como Sangue": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Combo-OK, Óbvio",
+    "l": 16160
+  },
+  "Foco da Fúria de Batalha": {
+    "t": "Simples (Velocidade 7)",
+    "d": "Uma cena",
+    "k": "Nenhuma",
+    "l": 14848
+  },
+  "Forma da Serpente": {
+    "t": "Simples (Velocidade 3, DV −1)",
+    "d": "Uma cena",
+    "k": "Tipo-Forma, Óbvio",
+    "l": 17041
+  },
+  "Forma do Herói Solar": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Tipo-Forma, Óbvio",
+    "l": 17169
+  },
+  "Fúria Invencível da Aurora": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Nenhuma",
+    "l": 13722
+  },
+  "General do Sol Onividente": {
+    "t": "Reflexivo",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 14109
+  },
+  "Gesto que Alivia a Cota": {
+    "t": "Simples (Velocidade 3)",
+    "d": "Indefinido",
+    "k": "Combo-OK, Óbvio",
+    "l": 14642
+  },
+  "Gesto que Contém a Debandada": {
+    "t": "Reflexivo",
+    "d": "Até próxima ação",
+    "k": "Combo-OK, Óbvio, Guerra",
+    "l": 14105
+  },
+  "Glória Solar Imanente": {
+    "t": "Permanente",
+    "d": "Indefinido",
+    "k": "Óbvio",
+    "l": 15603
+  },
+  "Golpe de Presa Perfurante": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 17084
+  },
+  "Golpe do Fogo e das Pedras": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 13683
+  },
+  "Golpe do Sincelo Cadente": {
+    "t": "Reflexivo (Etapa 7)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 14037
+  },
+  "Golpe do Veneno de Essência": {
+    "t": "Simples (Velocidade 4, DV −1)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 17142
+  },
+  "Golpe Nocauteador": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Aleijador, Óbvio",
+    "l": 13695
+  },
+  "Golpe que Afirma a Ordem": {
+    "t": "Simples",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Moldagem, Toque",
+    "l": 15568
+  },
+  "Golpe que Atordoa o Boi": {
+    "t": "Simples",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Aleijador",
+    "l": 17260
+  },
+  "Harmonia Elemental Eterna": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Nenhuma",
+    "l": 15012
+  },
+  "Infusão de Essência que Corre com o Vento": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Óbvio",
+    "l": 16755
+  },
+  "Infusão de Essência que Resiste à Tempestade": {
+    "t": "Reflexivo (Etapa 1)",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 16850
+  },
+  "Invocar o Aço Leal": {
+    "t": "Simples (Velocidade 3)",
+    "d": "Indefinido",
+    "k": "Combo-OK",
+    "l": 13782
+  },
+  "Invocar o Arco Leal": {
+    "t": "Simples (Velocidade 3)",
+    "d": "Indefinido",
+    "k": "Combo-OK",
+    "l": 13615
+  },
+  "Julgamento Solar que Castiga o Inimigo": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Sagrado, Óbvio, Social",
+    "l": 14659
+  },
+  "Leitura Sagaz de Intenções": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Social",
+    "l": 16593
+  },
+  "Língua do Emissário Excelente": {
+    "t": "Permanente",
+    "d": "Variável",
+    "k": "Nenhuma",
+    "l": 16601
+  },
+  "Maestria do Guerreiro Inquebrável": {
+    "t": "Reflexivo (Etapa 10)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 14866
+  },
+  "Manobra de Manter o Espírito": {
+    "t": "Reflexivo",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Social",
+    "l": 14436
+  },
+  "Martelo do Trovão Celestial": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 17200
+  },
+  "Meditação da Durabilidade do Carvalho": {
+    "t": "Reflexivo (Etapa 7)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 14742
+  },
+  "Meditação de Cura do Corpo": {
+    "t": "Suplementar",
+    "d": "Até o fim do dia",
+    "k": "Combo-OK",
+    "l": 14910
+  },
+  "Meditação do Herói Transcendente": {
+    "t": "Simples (Velocidade 5 em tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio, Social",
+    "l": 14389
+  },
+  "Meditação que Purifica Feridas": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio, Toque",
+    "l": 15671
+  },
+  "Meditação que Restaura a Integridade Física": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Toque",
+    "l": 15684
+  },
+  "Método da Esquiva Saltitante": {
+    "t": "Reflexivo (Etapa 9)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Contra-ataque",
+    "l": 16177
+  },
+  "Método da Lebre Corredora": {
+    "t": "Simples (Ação Dramática, DV −6)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 16012
+  },
+  "Método da Observação Astuta": {
+    "t": "Simples (DV −1)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 15254
+  },
+  "Método da Presença Despercebida": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 16348
+  },
+  "Método de Antecipar Surpresas": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16156
+  },
+  "Método de Ceder Essência": {
+    "t": "Simples (Velocidade 4)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio, Toque",
+    "l": 15498
+  },
+  "Método de Desaparecer da Mente": {
+    "t": "Simples",
+    "d": "Indefinido",
+    "k": "Combo-OK",
+    "l": 16391
+  },
+  "Método de Discernir Evidências": {
+    "t": "Simples (Velocidade 5 em tiques longos)",
+    "d": "Uma história",
+    "k": "Combo-OK",
+    "l": 15189
+  },
+  "Método de Fortalecer a Vontade": {
+    "t": "Simples",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio, Toque",
+    "l": 15523
+  },
+  "Método de Manifestar o Destino": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Nenhuma",
+    "l": 14234
+  },
+  "Método de Retificar a Repartição": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16445
+  },
+  "Método de Saltar sobre o Inimigo": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK, Óbvio",
+    "l": 15959
+  },
+  "Método do Almirante Invencível": {
+    "t": "Reflexivo (Etapa 1 ou 2)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Social, Guerra",
+    "l": 16761
+  },
+  "Método do Cortesão Perspicaz": {
+    "t": "Simples (6 tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Ilusão",
+    "l": 16865
+  },
+  "Método do Espírito Único": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Nenhuma",
+    "l": 16705
+  },
+  "Método do Fascínio Inquebrável": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 16666
+  },
+  "Método do Lobo do Mar": {
+    "t": "Reflexivo (Etapa 1 ou 2)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Social, Guerra",
+    "l": 16741
+  },
+  "Método do Mercador Frugal": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16388
+  },
+  "Método do Pincel Giratório": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16547
+  },
+  "Método dos Cavalos que Voam": {
+    "t": "Simples",
+    "d": "Uma hora",
+    "k": "Combo-OK, Toque",
+    "l": 16794
+  },
+  "Método que Compela o Coração": {
+    "t": "Suplementar",
+    "d": "Uma cena",
+    "k": "Combo-OK, Emoção, Social",
+    "l": 14478
+  },
+  "Método que Retifica Moléstias": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Toque",
+    "l": 15725
+  },
+  "Metodologia Acadêmica Harmoniosa": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Uma semana",
+    "k": "Óbvio, Toque, Treinamento",
+    "l": 15360
+  },
+  "Metodologia do Clarão Solar": {
+    "t": "Simples (Velocidade 5)",
+    "d": "Uma cena",
+    "k": "Óbvio",
+    "l": 13619
+  },
+  "Metodologia do Tratamento Instantâneo": {
+    "t": "Simples (Velocidade 7, DV −1)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Toque",
+    "l": 15711
+  },
+  "Não Há Vento": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 13479
+  },
+  "Navegação em Regiões sem Trilhas": {
+    "t": "Reflexivo",
+    "d": "Indefinido",
+    "k": "Combo-OK",
+    "l": 15049
+  },
+  "O Artesão Dispensa Ferramentas": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 15216
+  },
+  "O Espírito Fortalece a Pele": {
+    "t": "Reflexivo (Etapa 7)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 14782
+  },
+  "Olhar que Avalia o Consumidor": {
+    "t": "Reflexivo",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Compulsão",
+    "l": 15285
+  },
+  "Olhar que Detecta Espíritos": {
+    "t": "Reflexivo (Etapa 1)",
+    "d": "Uma cena",
+    "k": "Nenhuma",
+    "l": 15800
+  },
+  "Olho do Sol Inconquistado": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK, Óbvio",
+    "l": 16118
+  },
+  "Olho Perspicaz do Sábio": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 16549
+  },
+  "Padrão que Repele o Caos": {
+    "t": "Simples",
+    "d": "Uma hora",
+    "k": "Combo-OK, Óbvio",
+    "l": 15388
+  },
+  "Passagem sem Rastros": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 15089
+  },
+  "Performance que Conjura Fantasmas": {
+    "t": "Permanente",
+    "d": "Variável",
+    "k": "Óbvio",
+    "l": 14457
+  },
+  "Postura da Garça Graciosa": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 15921
+  },
+  "Postura de Reivindicar o Navio": {
+    "t": "Simples (Velocidade 6 em tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 16811
+  },
+  "Postura do Baluarte": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Até próxima ação",
+    "k": "Combo-Basic",
+    "l": 13875
+  },
+  "Postura do Baluarte Cinco-Dobras": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 13949
+  },
+  "Postura Pronta nas Oito Direções": {
+    "t": "Reflexivo (Etapa 9)",
+    "d": "Até próxima ação",
+    "k": "Combo-Basic, Óbvio",
+    "l": 13916
+  },
+  "Postura que Irradia Autoridade": {
+    "t": "Simples (Velocidade 4 em tiques longos)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Social",
+    "l": 14588
+  },
+  "Postura que Resiste à Tentação": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Acumulável, Social",
+    "l": 14312
+  },
+  "Prana da Armadura em Redemoinho": {
+    "t": "Simples",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 14694
+  },
+  "Prana da Concessão de Poder": {
+    "t": "Simples",
+    "d": "Indefinido",
+    "k": "Combo-OK, Toque",
+    "l": 15545
+  },
+  "Prana da Proteção da Integridade": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Um dia",
+    "k": "Combo-OK",
+    "l": 14282
+  },
+  "Prana da Serpente Desenrolada": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 17099
+  },
+  "Prana do Ataque do Relâmpago": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 15968
+  },
+  "Prana do Conhecimento Ideal de Batalha": {
+    "t": "Simples (Velocidade 6 em tiques longos)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Óbvio, Guerra",
+    "l": 14247
+  },
+  "Prana que Resiste aos Elementos": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Nenhuma",
+    "l": 14992
+  },
+  "Precisão Sem Distância": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 13410
+  },
+  "Preparação de Resistência ao Caos": {
+    "t": "Simples (Velocidade 6 em tiques longos)",
+    "d": "Indefinido",
+    "k": "Combo-OK, Toque",
+    "l": 15148
+  },
+  "Presença Incitadora de Fúria": {
+    "t": "Simples (Velocidade 5 em tiques longos)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Óbvio, Guerra",
+    "l": 14087
+  },
+  "Presença que Encoraja o Heroísmo": {
+    "t": "Simples (Velocidade 6 em tiques longos)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Óbvio, Guerra",
+    "l": 14151
+  },
+  "Presença Radiante Majestosa": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Uma cena",
+    "k": "Óbvio, Social",
+    "l": 14570
+  },
+  "Proteção da Beatitude Celestial": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Nenhuma",
+    "l": 13933
+  },
+  "Radiância do Rei Solar": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Óbvio",
+    "l": 14414
+  },
+  "Raio Solar Flamejante": {
+    "t": "Simples (Velocidade 4)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Sagrado, Óbvio",
+    "l": 13778
+  },
+  "Repreensão que Dispersa a Multidão": {
+    "t": "Simples (Velocidade 3 em tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Social, Guerra",
+    "l": 14068
+  },
+  "Reunir a Congregação": {
+    "t": "Simples (Velocidade 5 em tiques longos)",
+    "d": "Uma semana",
+    "k": "Nenhuma",
+    "l": 17029
+  },
+  "Sabre Solar Glorioso": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Combo-OK, Sagrado, Óbvio",
+    "l": 13800
+  },
+  "Salto da Garça Planadora": {
+    "t": "Reflexivo",
+    "d": "Até próxima ação",
+    "k": "Combo-OK",
+    "l": 15941
+  },
+  "Saque da Vingança Reluzente": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-Basic",
+    "l": 13541
+  },
+  "Segredos de Mover Cidades": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Nenhuma",
+    "l": 15053
+  },
+  "Serpente Morde o Calcanhar": {
+    "t": "Reflexivo (Etapa 9)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Contra-ataque",
+    "l": 17107
+  },
+  "Setas Inesgotáveis de Fogo Solar": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Combo-OK, Óbvio",
+    "l": 13595
+  },
+  "Soco de Marreta": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 17125
+  },
+  "Sombra sobre a Água": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16164
+  },
+  "Tática da Renovação da Fênix": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Nenhuma",
+    "l": 14316
+  },
+  "Técnica da Ave de Rapina de Ferro": {
+    "t": "Simples (Velocidade 5)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 13844
+  },
+  "Técnica da Carta Dentro da Carta": {
+    "t": "Simples",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16526
+  },
+  "Técnica da Cobra Atacante": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 17009
+  },
+  "Técnica da Emboscada Marítima": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Guerra",
+    "l": 16879
+  },
+  "Técnica da Espiral do Dragão": {
+    "t": "Reflexivo (Etapa 1)",
+    "d": "Até próxima ação",
+    "k": "Combo-OK",
+    "l": 17142
+  },
+  "Técnica da Flecha Fantasma": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Óbvio",
+    "l": 13592
+  },
+  "Técnica da Imunidade a Tudo": {
+    "t": "Simples (Velocidade 4)",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 14882
+  },
+  "Técnica da Invisibilidade Mental": {
+    "t": "Simples",
+    "d": "Uma cena",
+    "k": "Combo-OK, Compulsão",
+    "l": 16368
+  },
+  "Técnica da Língua Hipnótica": {
+    "t": "Simples",
+    "d": "Carisma do Solar em dias",
+    "k": "Combo-OK, Social, Acumulável, Toque",
+    "l": 14520
+  },
+  "Técnica da Montaria Digna": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Nenhuma",
+    "l": 16668
+  },
+  "Técnica da Onda de Choque": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Contra-ataque, Recuo, Óbvio",
+    "l": 17269
+  },
+  "Técnica da Pele de Adamante": {
+    "t": "Reflexivo (Etapa 7)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 14759
+  },
+  "Técnica da Tempestade de Flechas": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-Basic, Óbvio",
+    "l": 13496
+  },
+  "Técnica das Palavras Distorcidas": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Compulsão, Ilusão",
+    "l": 16636
+  },
+  "Técnica das Presas e Escamas de Essência": {
+    "t": "Simples (Velocidade 5)",
+    "d": "Uma cena",
+    "k": "Nenhuma",
+    "l": 17068
+  },
+  "Técnica de Aumento de Durabilidade": {
+    "t": "Simples (Velocidade 6 em tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Toque",
+    "l": 15102
+  },
+  "Técnica de Cuidar e Curar Feridas": {
+    "t": "Suplementar",
+    "d": "Até o fim do dia",
+    "k": "Combo-OK, Toque",
+    "l": 15646
+  },
+  "Técnica de Devorar Fantasmas": {
+    "t": "Reflexivo (Etapa 10)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 15846
+  },
+  "Técnica de Evitar Portas": {
+    "t": "Reflexivo",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16289
+  },
+  "Técnica de Moldar o Caos": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio, Moldagem",
+    "l": 15398
+  },
+  "Técnica de Passo Lateral Reflexo": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16198
+  },
+  "Técnica de Preservar o Casco": {
+    "t": "Reflexivo (Etapa 2)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio, Toque",
+    "l": 16841
+  },
+  "Técnica de Remendar Fendas": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Toque",
+    "l": 15181
+  },
+  "Técnica de Treinamento do Guerreiro Tigre": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Uma semana",
+    "k": "Óbvio, Toque, Treinamento",
+    "l": 14175
+  },
+  "Técnica do Ar Fétido da Discussão": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16514
+  },
+  "Técnica do Ataque a Tripla Distância": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 14060
+  },
+  "Técnica do Cálculo Perfeito": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16829
+  },
+  "Técnica do Cão de Caça Inabalável": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 15069
+  },
+  "Técnica do Comprador Perspicaz": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Social",
+    "l": 16419
+  },
+  "Técnica do Corpo de Boi": {
+    "t": "Permanente",
+    "d": "Permanente",
+    "k": "Acumulável",
+    "l": 14928
+  },
+  "Técnica do Diagnóstico Impecável": {
+    "t": "Reflexivo",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 15698
+  },
+  "Técnica do Furto Impecável": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16265
+  },
+  "Técnica do Interrogatório Irresistível": {
+    "t": "Simples (Velocidade 6 em tiques longos)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Compulsão, Óbvio, Social",
+    "l": 15273
+  },
+  "Técnica do Martelo sobre o Ferro": {
+    "t": "Ação Extra",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 17247
+  },
+  "Técnica do Olhar do Cortesão": {
+    "t": "Simples",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 15311
+  },
+  "Técnica do Ouvido do Juiz": {
+    "t": "Reflexivo (Etapa 1)",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 15244
+  },
+  "Técnica do Salto do Macaco": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 15934
+  },
+  "Técnica do Salto que Atravessa Montanhas": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 15949
+  },
+  "Técnica do Sentido Aguçado": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 16070
+  },
+  "Técnica do Tigre Faminto": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 13672
+  },
+  "Técnica dos Punhos de Ferro": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 17207
+  },
+  "Técnica dos Sussurros Venenosos": {
+    "t": "Simples (6 tiques longos)",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Compulsão, Toque",
+    "l": 16982
+  },
+  "Técnica dos Traços Bestiais": {
+    "t": "Simples (Ação Dramática)",
+    "d": "Uma semana",
+    "k": "Óbvio, Toque, Treinamento",
+    "l": 14983
+  },
+  "Técnicas do Cavaleiro Mestre": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Nenhuma",
+    "l": 16624
+  },
+  "Tecnologia do Caldeirão do Caos": {
+    "t": "Permanente",
+    "d": "Instantâneo",
+    "k": "Nenhuma",
+    "l": 15451
+  },
+  "Temperamento que Reúne Essência": {
+    "t": "Reflexivo (Etapa 8)",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 14798
+  },
+  "Toque do Alívio Abençoado": {
+    "t": "Simples (Velocidade 5)",
+    "d": "Essência do Solar em horas",
+    "k": "Combo-OK, Toque",
+    "l": 15549
+  },
+  "Toque que Abre Fechaduras": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 16331
+  },
+  "Toque que Cura Contágio": {
+    "t": "Suplementar",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Toque",
+    "l": 15613
+  },
+  "Toque que Fortalece o Objeto": {
+    "t": "Simples (Velocidade 5)",
+    "d": "Uma cena",
+    "k": "Combo-OK, Toque",
+    "l": 15074
+  },
+  "Toque que Promove o Subalterno": {
+    "t": "Simples",
+    "d": "Uma história",
+    "k": "Óbvio, Toque",
+    "l": 14618
+  },
+  "Transe da Velocidade Inabalável": {
+    "t": "Ação Extra",
+    "d": "Instantâneo",
+    "k": "Combo-OK, Óbvio",
+    "l": 13465
+  },
+  "Uma Arma, Dois Golpes": {
+    "t": "Reflexivo (Etapa 1)",
+    "d": "Uma ação",
+    "k": "Combo-OK",
+    "l": 13702
+  },
+  "Unção da Saúde Milagrosa": {
+    "t": "Simples (Velocidade 5)",
+    "d": "Indefinido",
+    "k": "Combo-OK, Óbvio, Toque",
+    "l": 15642
+  },
+  "Velocidade da Serpente Atacante": {
+    "t": "Ação Extra",
+    "d": "Instantâneo",
+    "k": "Combo-OK",
+    "l": 17129
+  },
+  "Velocidade do Relâmpago": {
+    "t": "Reflexivo",
+    "d": "Uma cena",
+    "k": "Combo-OK",
+    "l": 16001
+  },
+  "Vigor do Batedor Blindado": {
+    "t": "Simples",
+    "d": "Indefinido",
+    "k": "Combo-OK",
+    "l": 14697
+  },
+  "Vigor que Sobrevive ao Naufrágio": {
+    "t": "Reflexivo (Etapa 10)",
+    "d": "Indefinido",
+    "k": "Combo-OK, Óbvio, Acumulável, Toque",
+    "l": 16807
+  },
+  "Visão Abrangente do Feiticeiro": {
+    "t": "Reflexivo (Etapa 1)",
+    "d": "Uma cena",
+    "k": "Óbvio",
+    "l": 15886
+  }
+}

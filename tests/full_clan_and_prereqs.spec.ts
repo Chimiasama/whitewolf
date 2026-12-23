@@ -80,18 +80,37 @@ test('Crônicas das Trevas 2e valida automaticamente pré-requisitos e exclusõe
   expect(meritRequirement(c, 'Reflexos Rápidos')).toBeUndefined();
 });
 
-test('Exalted 2e possui 86 Encantos completos sem placeholders ou pré-requisitos quebrados', () => {
+test('Exalted 2e possui 232 Encantos completos em PT-BR sem placeholders, asteriscos ou pré-requisitos quebrados', async () => {
+  const { exaltedReference } = await import('../data/exaltedReferences');
+  const meta2 = (await import('../data/exalted2CharmMeta.json', { with: { type: 'json' } })).default;
   const charms = solarCharms.exalted2;
-  expect(charms).toHaveLength(86);
+  expect(charms).toHaveLength(232);
+  expect(Object.keys(meta2)).toHaveLength(232);
   const names = new Set(charms.map(item => item.name));
-  expect(names.size).toBe(86);
+  expect(names.size).toBe(232);
   for (const charm of charms) {
     expect(charm.text, `Placeholder em ${charm.name}`).not.toMatch(/^Exige [^.]+\.$/);
+    expect(charm.text, `Asterisco em ${charm.name}`).not.toMatch(/\*/);
     const prereqs = typeof charm.prerequisite === 'string' ? [charm.prerequisite] : charm.prerequisite ?? [];
     for (const prereq of prereqs) {
       expect(names.has(prereq), `Pré-requisito ausente: ${charm.name} -> ${prereq}`).toBe(true);
     }
   }
+  const e2 = newExalted('exalted2');
+  expect(exaltedReference(e2, 'Não Há Vento')?.text).toContain('Tipo · Suplementar');
+  expect(exaltedReference(e2, 'Forma do Herói Solar')?.text).toContain('Estilo do Herói Solar');
+  expect(exaltedReference(e2, 'Forma da Serpente')?.text).toContain('Estilo da Serpente');
+  expect(exaltedReference(e2, 'Técnica de Moldar o Caos')?.text).toContain('Caos Puro 1');
+  expect(exaltedReference(e2, 'Olho do Sol Inconquistado')?.text).toContain('Essência × 2');
+  expect(exaltedReference(e2, 'Fluxo de Essência (Armas Brancas)')?.text).toContain('poderes inatos');
+  e2.initial.skills['Artes Marciais'] = 4;
+  e2.charms.push(
+    { name: 'Técnica dos Punhos de Ferro', kind: 'Encanto', skill: 'Artes Marciais', bonus: false },
+    { name: 'Soco de Marreta', kind: 'Encanto', skill: 'Artes Marciais', bonus: false },
+    { name: 'Técnica da Espiral do Dragão', kind: 'Encanto', skill: 'Artes Marciais', bonus: false },
+  );
+  expect(solarPowerIssue(e2, { name: 'Forma do Herói Solar', kind: 'Encanto', skill: 'Artes Marciais', bonus: false })).toBe('');
+  expect(solarPowerIssue(e2, { name: 'Fluxo de Essência (Artes Marciais)', kind: 'Encanto', skill: 'Artes Marciais', bonus: false })).toContain('Artes Marciais 5');
 });
 
 test('todas as 11 tribos e 5 augúrios W5 possuem transcrição completa em PT-BR sem asteriscos', () => {

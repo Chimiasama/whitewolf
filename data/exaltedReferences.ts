@@ -2,10 +2,47 @@ import { solarSorcerySpells, solarSorcerySpells2e } from './exaltedSorcery';
 import { solarCharms } from './exaltedCharms';
 import charmMetaJson from './exalted3CharmMeta.json' with { type: 'json' };
 import charmTextsJson from './exalted3CharmTexts.json' with { type: 'json' };
+import charmMeta2Json from './exalted2CharmMeta.json' with { type: 'json' };
+import charmTexts2Json from './exalted2CharmTexts.json' with { type: 'json' };
 import { exaltedBackgrounds, exaltedSkills, exaltedVirtues, isSolar2, type ExaltedCharacter } from '../lib/exalted';
 
 const charmMeta = charmMetaJson as Record<string, { t: string; k: string; d: string; l: number }>;
 const charmTexts = charmTextsJson as Record<string, string>;
+const charmMeta2 = charmMeta2Json as Record<string, { t: string; k: string; d: string; l: number }>;
+const charmTexts2 = charmTexts2Json as Record<string, string>;
+
+const universalSolar2eReferences: { match: RegExp; title: string; sourceLine: number; text: string }[] = [
+  {
+    match: /^Primeira Excelência\b/,
+    title: 'Primeira Excelência — Essência Avassaladora',
+    sourceLine: 13138,
+    text: 'Custo · 1 partícula por dado.\n\nTipo · Reflexivo (Etapa 1 para atacante, Etapa 2 para defensor) · Duração · Instantâneo · Palavras-chave · Combo-OK.\n\nRequisitos · Habilidade 1, Essência 1.\n\nAdiciona 1 dado à rolagem da Habilidade para cada partícula gasta (máximo: Atributo + Habilidade). Em valores estáticos como DV, role 1 dado por partícula gasta; cada sucesso eleva (Atributo + Habilidade) em +2 (ou +1 no DV).',
+  },
+  {
+    match: /^Segunda Excelência\b/,
+    title: 'Segunda Excelência — Essência Triunfante',
+    sourceLine: 13254,
+    text: 'Custo · 2 partículas por sucesso.\n\nTipo · Reflexivo (Etapa 1 para atacante, Etapa 2 para defensor) · Duração · Instantâneo · Palavras-chave · Combo-OK.\n\nRequisitos · Habilidade 1, Essência 1.\n\nAdiciona 1 sucesso automático para cada 2 partículas gastas (máximo: Atributo + Habilidade em partículas). Cada sucesso equivale a 2 dados comprados com a Primeira Excelência. Incompatível com a Terceira Excelência na mesma rolagem.',
+  },
+  {
+    match: /^Terceira Excelência\b/,
+    title: 'Terceira Excelência — Essência Ressurgente',
+    sourceLine: 13301,
+    text: 'Custo · 4 partículas.\n\nTipo · Reflexivo (Etapa 4 para atacante, Etapa 6 para defensor) · Duração · Instantâneo · Palavras-chave · Combo-OK.\n\nRequisitos · Habilidade 1, Essência 1.\n\nPermite repetir uma rolagem da Habilidade e escolher o melhor resultado. Em valores estáticos (DV), eleva (Atributo + Habilidade) pela graduação da Habilidade (+metade da Habilidade no DV). Incompatível com as duas primeiras Excelências.',
+  },
+  {
+    match: /^Maestria Infinita\b/,
+    title: 'Maestria Infinita',
+    sourceLine: 13324,
+    text: 'Custo · 2 partículas+, 1 Força de Vontade.\n\nTipo · Simples · Duração · Uma cena · Palavras-chave · Nenhuma.\n\nRequisitos · Habilidade 4, Essência 3 (e qualquer Excelência da Habilidade).\n\nCada 2 partículas comprometidas reduzem em 1 o custo das três primeiras Excelências da Habilidade (mínimo 0). Em Essência 3, compromete no máximo 6 partículas; em Essência 4+, sem limite. Incompatível com Fluxo de Essência.',
+  },
+  {
+    match: /^Fluxo de Essência\b/,
+    title: 'Fluxo de Essência',
+    sourceLine: 13425,
+    text: 'Custo · —.\n\nTipo · Permanente · Duração · Instantâneo · Palavras-chave · Nenhuma.\n\nRequisitos · Habilidade 5, Essência 4 (e qualquer Excelência da Habilidade).\n\nPermite invocar a Primeira, Segunda e Terceira Excelências da Habilidade como poderes inatos em vez de Encantos (combináveis com outros Encantos da Habilidade ou Combos sem precisar estar no Combo). Respeita limites de parada e incompatibilidade da Terceira Excelência; incompatível com descontos de Maestria Infinita.',
+  },
+];
 
 export const solarMerits: Record<string, { dots: number[]; text: string }> = {
   Aliados: { dots: [1, 3, 5], text: 'Um aliado ativo com poder e influência proporcionais à graduação. Pode ser comprado para pessoas distintas.' },
@@ -138,15 +175,25 @@ export function exaltedReference(c: ExaltedCharacter, name: string) {
       language: 'pt-BR' as const,
     };
   }
+  if (second) {
+    const universal = universalSolar2eReferences.find(item => item.match.test(name));
+    if (universal) return {
+      title: name,
+      text: universal.text,
+      source: `Exalted 2ª edição · capítulo 5 · transcrição em docs, linha ${universal.sourceLine} · consulta em PT-BR`,
+      sourceUrl: `https://github.com/Chimiasama/whitewolf/blob/main/docs/Exalted%202ed%20ingl%C3%AAs#L${universal.sourceLine}`,
+      language: 'pt-BR' as const,
+    };
+  }
   const charm = solarCharms[c.edition].find(item => item.name === name);
   if (charm) {
     const prerequisites = typeof charm.prerequisite === 'string' ? [charm.prerequisite] : charm.prerequisite ?? [];
-    const meta = !second ? charmMeta[charm.name] : undefined;
+    const meta = second ? charmMeta2[charm.name] : charmMeta[charm.name];
     const sourceLine = charm.sourceLine ?? meta?.l;
     return {
       title: name,
       text: [
-        (!second && charmTexts[charm.name]) || charm.text,
+        (second ? charmTexts2[charm.name] : charmTexts[charm.name]) || charm.text,
         meta ? `Tipo · ${meta.t} · Duração · ${meta.d} · Palavras-chave · ${meta.k}.` : '',
         `Requisitos · ${charm.style ?? charm.skill} ${charm.minimum}, Essência ${charm.essence}.`,
         prerequisites.length ? `Encantos anteriores · ${prerequisites.join(', ')}.` : '',
