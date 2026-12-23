@@ -5074,5 +5074,53 @@
     "k": "Nenhuma",
     "d": "Instantâneo",
     "l": 16721
+  },
+  "Olho Veloz do Sábio": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Um texto",
+    "l": 23226
+  },
+  "Técnica do Ataque Duplo": {
+    "t": "Simples",
+    "k": "Terrestre, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 34846
+  },
+  "Forma da Serpente": {
+    "t": "Simples",
+    "k": "Forma",
+    "d": "Uma cena",
+    "l": 32029
+  },
+  "Flecha Sábia": {
+    "t": "Suplementar",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 16632
+  },
+  "Visão sem Olhos": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um instante (tick)",
+    "l": 16650
+  },
+  "Sangue sem Equilíbrio": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 16668
+  },
+  "Força sem Fogo": {
+    "t": "Suplementar",
+    "k": "Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 16682
+  },
+  "Prana da Proteção da Integridade": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20966
   }
 }

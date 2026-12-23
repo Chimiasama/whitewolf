@@ -1,9 +1,11 @@
 import { solarSorcerySpells, solarSorcerySpells2e } from './exaltedSorcery';
 import { solarCharms } from './exaltedCharms';
 import charmMetaJson from './exalted3CharmMeta.json' with { type: 'json' };
+import charmTextsJson from './exalted3CharmTexts.json' with { type: 'json' };
 import { exaltedBackgrounds, exaltedSkills, exaltedVirtues, isSolar2, type ExaltedCharacter } from '../lib/exalted';
 
 const charmMeta = charmMetaJson as Record<string, { t: string; k: string; d: string; l: number }>;
+const charmTexts = charmTextsJson as Record<string, string>;
 
 export const solarMerits: Record<string, { dots: number[]; text: string }> = {
   Aliados: { dots: [1, 3, 5], text: 'Um aliado ativo com poder e influência proporcionais à graduação. Pode ser comprado para pessoas distintas.' },
@@ -144,7 +146,7 @@ export function exaltedReference(c: ExaltedCharacter, name: string) {
     return {
       title: name,
       text: [
-        charm.text,
+        (!second && charmTexts[charm.name]) || charm.text,
         meta ? `Tipo · ${meta.t} · Duração · ${meta.d} · Palavras-chave · ${meta.k}.` : '',
         `Requisitos · ${charm.style ?? charm.skill} ${charm.minimum}, Essência ${charm.essence}.`,
         prerequisites.length ? `Encantos anteriores · ${prerequisites.join(', ')}.` : '',

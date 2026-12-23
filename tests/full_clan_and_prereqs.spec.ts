@@ -184,14 +184,29 @@ test('W5 Wyrmtide possui 8 Dons, 6 Talismãs e 3 Loresheets em PT-BR acessíveis
   await expect(page.getByText(/Ficha de Conhecimento · Zhyzhak/)).toBeVisible();
 });
 
-test('Exalted 3e exibe Tipo, Duração e Palavras-chave em PT-BR e Exalted 2e exibe descrição dos feitiços', async () => {
+test('Exalted 3e possui 854/854 metadados PT-BR e 200 Encantos de Combate/Ocultismo com texto completo', async () => {
   const { exaltedReference, solarMerits } = await import('../data/exaltedReferences');
+  const meta = (await import('../data/exalted3CharmMeta.json', { with: { type: 'json' } })).default;
+  const texts = (await import('../data/exalted3CharmTexts.json', { with: { type: 'json' } })).default;
+  expect(Object.keys(meta)).toHaveLength(854);
+  expect(Object.keys(texts)).toHaveLength(200);
+  for (const name of Object.keys(texts)) {
+    expect(texts[name as keyof typeof texts]).not.toMatch(/\*/);
+  }
   const e3 = newExalted('exalted3');
   const ref3 = exaltedReference(e3, 'Método do Trabalhador Incansável');
   expect(ref3?.text).toContain('Tipo · Permanente');
   expect(ref3?.text).toContain('Duração · Permanente');
   expect(ref3?.text).toContain('Palavras-chave · Nenhuma');
   expect(ref3?.sourceUrl).toMatch(/Exalted%203ed%20ingl%C3%AAs#L\d+$/);
+
+  expect(exaltedReference(e3, 'Técnica de Devorar Fantasmas')?.text).toContain('dano agravado contra espíritos');
+  expect(exaltedReference(e3, 'Golpe Excelente')?.text).toContain('+1 sucesso automático');
+  expect(exaltedReference(e3, 'Esquiva das Sete Sombras')?.text).toContain('desvia perfeitamente');
+  expect(exaltedReference(e3, 'Placas Solares Gloriosas')?.text).toContain('+11 absorção');
+  expect(exaltedReference(e3, 'Martelo do Trovão Celestial')?.text).toContain('derruba o alvo');
+  expect(exaltedReference(e3, 'Chacram Solar Flamejante')?.text).toContain('criaturas noturnas');
+  expect(exaltedReference(e3, 'Previsão do Visionário da Batalha')?.text).toContain('dois estratagemas');
 
   const e2 = newExalted('exalted2');
   const spellRef2 = exaltedReference(e2, 'Morte das Borboletas de Obsidiana');
