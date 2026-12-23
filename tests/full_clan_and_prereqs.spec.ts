@@ -164,6 +164,20 @@ test('Werewolf: The Forsaken 2e possui 138 Facetas e Ritos completos em PT-BR co
   }
 });
 
+test('Lobisomem: Os Destituídos 1e possui 137 Dons e Ritos completos em PT-BR com link de origem', async () => {
+  const { firstEditionGiftCatalog, firstEditionRiteCatalog } = await import('../data/forsaken1Powers');
+  const { forsakenReference } = await import('../data/forsakenReferences');
+  expect(firstEditionGiftCatalog).toHaveLength(110);
+  expect(Object.keys(firstEditionRiteCatalog)).toHaveLength(27);
+  for (const item of [...firstEditionGiftCatalog.map(g => g.name), ...Object.keys(firstEditionRiteCatalog)]) {
+    const ref = forsakenReference('forsaken1', item);
+    expect(ref, `Referência 1e ausente: ${item}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto 1e em ${item}`).toBeGreaterThan(140);
+    expect(ref!.text, `Asterisco 1e em ${item}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl 1e em ${item}`).toMatch(/Lobisomem%20os%20Destitu%C3%ADdos%201ed.*#L\d+/);
+  }
+});
+
 test('Demon: The Descent possui 170 poderes completos em PT-BR com link de origem', async () => {
   const { demonCatalog } = await import('../data/demonCatalog');
   const { immortalReference } = await import('../data/immortalReferences');

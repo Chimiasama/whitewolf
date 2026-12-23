@@ -1,0 +1,550 @@
+{
+  "Convocar a Brisa": {
+    "line": 8274,
+    "text": "Custo: nenhum. Parada de dados: nenhuma (Manipulação + Ocultismo para direcionar). Ação: instantânea.\nConjura um vento forte (cerca de 40 km/h) ao ar livre ou em ambientes internos, útil para dispersar ou redirecionar chamas, insetos voadores ou gás lacrimogêneo e criar distração. Testes de percepção na área sofrem −1. Dura 1 turno por círculo de Instinto Primitivo."
+  },
+  "Nevoeiro Silente": {
+    "line": 8308,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Sobrevivência + Sagacidade. Ação: instantânea.\nFalha dramática: o nevoeiro obscurece também o conjurador e a alcatéia. Falha: sem alteração atmosférica. Êxito: em um turno, um nevoeiro denso cobre um raio igual a 20× o Instinto Primitivo do lobisomem, deslocando-se à vontade a 10× Instinto Primitivo m/turno. Enxergar além de 1 m exige percepção com −2; ataques à distância sofrem encobrimento considerável. Dura a cena inteira ou até ser dispensado. Êxito excepcional: penalidade sobe para −3."
+  },
+  "Geada Fatal": {
+    "line": 8355,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Sobrevivência + Pureza. Ação: instantânea. (Modificadores: +2 inverno; penalidade no verão.)\nFalha dramática: o lobisomem sofre 2 pontos de dano letal pelo frio. Falha: temperatura cai apenas 1–2 graus. Êxito: temperatura cai subitamente abaixo de zero num raio de 10 m por círculo de Instinto Primitivo, congelando superfícies e água. Criaturas vivas sofrem 2 pontos de dano contundente e −2 em Força e Destreza enquanto durar (1 turno por sucesso); o usuário é imune ao frio direto. Só pode ser usado uma vez por cena. Êxito excepcional: 3 pontos de dano em vez de 2."
+  },
+  "Dilúvio": {
+    "line": 8382,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Sobrevivência + Honra. Ação: prolongada (20 sucessos; 1 turno por teste; apenas ao ar livre). (Modificadores: +2 já chovendo/garoando; +1 nublado; penalidade céu claro; −5 deserto.)\nFalha dramática: o clima muda de forma inconveniente (neve, granizo ou vendaval) até o fim da cena. Falha: sem mudança. Êxito: chuva torrencial sobre 2,5 km² por sucesso durante uma cena; penalidade de −2 em percepção e combate à distância. Êxito excepcional: pode criar um olho com menos ou nenhuma chuva."
+  },
+  "Raio e Trovão": {
+    "line": 8414,
+    "text": "Custo: 1 Essência. Parada de dados: Inteligência + Sobrevivência + Glória − Defesa. Ação: instantânea. (Modificadores: +2 chuva ou vento; +1 nublado; penalidade céu limpo.)\nFalha dramática: o raio atinge aleatoriamente um alvo próximo (amigo ou inimigo). Falha: sem efeito. Êxito: invoca um raio sobre qualquer alvo visível ao ar livre ou perto de janela, causando 5 pontos de dano letal mais 1 por sucesso além do primeiro. Êxito excepcional: o estrondo também ensurdece o alvo por 2 turnos."
+  },
+  "Conhecer o Nome": {
+    "line": 8492,
+    "text": "Custo: nenhum. Parada de dados: Inteligência + Investigação + Sagacidade vs. Perseverança + Instinto Primitivo (se o alvo ocultar o nome). Ação: instantânea ou disputada (resistência reflexa).\nFalha dramática: descobre o nome errado (de outra pessoa no local). Falha: não descobre (não pode tentar no mesmo alvo na cena). Êxito: descobre o nome pelo qual o alvo se define (pessoalmente; não funciona por foto/vídeo). Êxito excepcional: descobre todos os nomes aos quais o alvo atende (batismo, nome Uratha, apelido)."
+  },
+  "Bênção do Viajante": {
+    "line": 8453,
+    "text": "Custo: 1 Força de Vontade por cena. Parada de dados: Raciocínio + Manha + Sabedoria. Ação: reflexa.\nFalha dramática: conhece apenas rudimentos do idioma e sofre −1 em testes Sociais na cena. Falha: não aprende nada novo. Êxito: fala fluentemente o idioma humano mais comum da área que ainda não conheça e compreende costumes locais (+1 em testes Sociais para influenciar habitantes). Não serve para línguas não humanas como a Primeira Língua. Êxito excepcional: bônus sobe para +2."
+  },
+  "Conhecer o Caminho": {
+    "line": 8585,
+    "text": "Custo: 1 Essência. Parada de dados: Raciocínio + Sobrevivência + Glória (vs. Perseverança + Instinto Primitivo se o local for mantido em segredo pelo dono presente). Ação: instantânea ou disputada (resistência reflexa).\nFalha dramática: rota enganosa/perigosa. Falha: não discerne (sem novo uso até o próximo nascer da lua). Êxito: visualiza a rota mais próxima e eficiente até o destino por uma cena (depois exige Inteligência + Autocontrole para lembrar). Não funciona para locais ocultos magicamente ou em outro plano, mas funciona na Sombra para outros locais espirituais. Êxito excepcional: revela também a rota mais segura."
+  },
+  "Perspicácia": {
+    "line": 8510,
+    "text": "Custo: 1 Essência. Parada de dados: Raciocínio + Ocultismo + Pureza. Ação: instantânea. (Modificadores: Sociais −3.)\nFalha dramática: −1 em todos os testes da Habilidade escolhida pelo resto da cena (cumulativo com penalidade de uso inepto). Falha: nenhum ganho. Êxito: ganha temporariamente círculos em uma Habilidade escolhida iguais aos sucessos (máximo 5) por 1 minuto por sucesso. Não pode usar esses círculos para ativar outros Dons nem elevar mais de uma Habilidade por vez. Êxito excepcional: duração sobe para 5 minutos por sucesso."
+  },
+  "Comunhão com o Terreno": {
+    "line": 8567,
+    "text": "Custo: 1 Essência. Parada de dados: Inteligência + Manha + Sagacidade. Ação: instantânea.\nFalha dramática: −1 em Iniciativa até o fim da cena ou deixar a área. Falha: nenhuma informação. Êxito: conhece instantaneamente entradas, saídas, número de criaturas maiores que um rato e características gerais do terreno numa área de cerca de 4.000 m² por sucesso; ganha +2 em Defesa e Iniciativa enquanto permanecer ali (dura uma cena). Êxito excepcional: bônus sobe para +3."
+  },
+  "Rastros Nublados": {
+    "line": 8645,
+    "text": "Custo: 1 Essência (opcional FV para ampliar). Parada de dados: nenhuma. Ação: reflexa.\nPenalidade automática de −1 em qualquer tentativa de rastrear ou detectar o lobisomem pelo faro, mesmo quando o Dom não está ativado (suprimível se desejar deixar rastro). Gastando 1 Força de Vontade, a penalidade sobe para −3."
+  },
+  "Camuflagem": {
+    "line": 8665,
+    "text": "Custo: nenhum. Parada de dados: Raciocínio + Dissimulação + Sagacidade vs. Raciocínio (+ Autocontrole para quem busca ativamente). Ação: instantânea ou disputada.\nFalha dramática: chama atenção imediatamente. Falha: depende apenas de abrigos físicos. Êxito: permanece imóvel para se misturar ao ambiente mesmo em campo aberto; menor movimento anula o Dom. Poderes sobrenaturais de observação precisam superar os sucessos do Dom."
+  },
+  "Sombra Veloz": {
+    "line": 8619,
+    "text": "Custo: 1 Essência. Parada de dados: nenhuma. Ação: reflexa.\nPelo restante da cena, testes normais de Dissimulação tornam-se ações reflexas mesmo correndo. Observadores sofrem −3 em disputas para percebê-lo pelo som (não protege contra detecção não sonora)."
+  },
+  "Corpo de Sombras": {
+    "line": 8651,
+    "text": "Custo: 1 Essência. Parada de dados: Raciocínio + Dissimulação + Sagacidade. Ação: instantânea (exige sombras disponíveis).\nFalha dramática: falha e projeta sombra de outra forma pelo resto da cena. Falha: não transforma. Êxito: transforma-se em sombra bidimensional (com roupas/fetiches, sem objetos grandes) por 1 minuto por sucesso (pode passar sob portas/frestas; ainda pode ser ferido). Ganha +3 em Dissimulação e +3 em Defesa, mas sofre −2 para afetar o ambiente físico. Escuridão total sem luz/sombras força retorno. Êxito excepcional: dura o resto da cena (+1 em Raciocínio + Perseverança para manter)."
+  },
+  "Desvanecer": {
+    "line": 8767,
+    "text": "Custo: 2 Essência. Parada de dados: Raciocínio + Dissimulação + Pureza. Ação: instantânea.\nFalha dramática: falha e não pode reinvocar por 24 horas. Falha: sem efeito. Êxito: desaparece da visão (inclusive câmeras e sensores térmicos; não protege contra olfato ou audição) pelo resto da cena, podendo mover-se e lutar (−5 para percebê-lo/avistá-lo; oponentes lutam às cegas). Ao sofrer dano, exige Raciocínio + Perseverança (mais sucessos que Vitalidade perdida) para manter; anulado se ficar inconsciente."
+  },
+  "Rosnado de Alerta": {
+    "line": 8759,
+    "text": "Restrição de Dominância: só funciona contra outros lobisomens (sem Renome primário tribal superior), pessoas de sangue lupino ou humanos normais.\nCusto: 1 Força de Vontade. Parada de dados: Presença + Intimidação + Glória vs. Autocontrole + Instinto Primitivo. Ação: disputada (resistência reflexa).\nFalha dramática: não pode afetar o alvo com Dons da Dominância na cena. Falha: sem efeito. Êxito: +2 na Defesa contra ataques corpo a corpo daquele alvo durante a cena (alvo precisa ouvir o rosnado). Êxito excepcional: bônus sobe para +3."
+  },
+  "Sentença de Luna": {
+    "line": 8814,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Presença + Intimidação + Glória vs. Autocontrole + Instinto Primitivo. Ação: disputada (resistência reflexa).\nFalha dramática: não pode afetar o alvo com Dons da Dominância na cena. Falha: não obedece. Êxito: impõe uma ordem específica e direta que leve até 1 minuto (não pode causar dano nem contrariar drasticamente a personalidade; não funciona em combate). O alvo justifica depois como momento de fraqueza. Êxito excepcional: o alvo certamente encontrará justificativa."
+  },
+  "Voz de Comando": {
+    "line": 8879,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Intimidação + Honra vs. Perseverança + Instinto Primitivo (−1 por alvo adicional, até 3 alvos). Ação: disputada (resistência reflexa).\nFalha dramática: não pode afetar o alvo com Dons da Dominância na cena. Falha: não obedece. Êxito: ordens diretas com 2 ou 3 instruções (sem causar dano direto nem violar identidade), obedecidas por até 5 minutos por sucesso (ferir o alvo encerra imediatamente; 1×/dia por alvo). Êxito excepcional: alvos não podem distorcer a intenção da ordem."
+  },
+  "Domar a Rebeldia": {
+    "line": 8845,
+    "text": "Custo: 1 Essência. Parada de dados: Presença + Intimidação + Pureza − Perseverança do alvo. Ação: instantânea.\nFalha dramática: não pode usar Dons da Dominância na cena. Falha: sem efeito. Êxito: o alvo perde imediatamente pontos de Força de Vontade iguais aos sucessos (1×/dia por alvo)."
+  },
+  "Titereiro da Alma": {
+    "line": 8879,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Persuasão + Sagacidade vs. Perseverança + Instinto Primitivo (+3 se a ordem causar perigo ou violar o código moral). Ação: disputada (resistência reflexa).\nFalha dramática: não pode usar Dons da Dominância na cena. Falha: não obedece. Êxito: obriga um alvo a executar um comando direto mesmo contra sua vontade, inclusive ferir outros ou correr perigo, por 10 minutos por sucesso ou até cumprir (1×/dia por alvo; perigo/oposição não aparente concede novo teste com +3). Êxito excepcional: sem direito a segundo teste."
+  },
+  "Convocar a Água": {
+    "line": 8996,
+    "text": "Custo: nenhum. Parada de dados: Vigor + Sobrevivência + Pureza. Ação: instantânea.\nCria 1 copo de água limpa por sucesso na concha das mãos, mesmo em um deserto (uso máximo: 1 vez por hora)."
+  },
+  "Manipular a Terra": {
+    "line": 8930,
+    "text": "Custo: 1 Essência. Parada de dados: Destreza + Ofícios + Sagacidade. Ação: instantânea.\nFalha dramática: espíritos da terra/rocha ficam hostis (−2 em testes Sociais e Dons/ritos ligados a eles por 24h). Falha: molda menos de 1 kg. Êxito: esculpe permanentemente cerca de 9 m² ou 1 m³ de terra (não pedra, concreto ou metal). Êxito excepcional: pode esculpir também pedra."
+  },
+  "Comandar o Fogo": {
+    "line": 8970,
+    "text": "Custo: 1 Essência. Parada de dados: Força + Sobrevivência + Glória (− Defesa e encobrimento). Ação: instantânea.\nNão cria fogo do nada, mas comanda chamas à vista (a até 20 m do alvo) para causar 1 ponto de dano por fogo por sucesso ao alvo. Também pode dobrar o avanço ou conter um incêndio enquanto se concentra (teste com −2)."
+  },
+  "Invocar a Ira do Vento": {
+    "line": 9017,
+    "text": "Custo: 2 Essência. Parada de dados: Força + Empatia + Honra. Ação: instantânea. (Modificadores: +1 dia tempestuoso; penalidade ventos moderados; −5 dia calmo.)\nFalha dramática: o usuário sofre consequências do vento descontrolado. Falha: apenas leve agitação. Êxito: gera um tufão de 3 m de raio a até 50 m que se move em linha reta no Deslocamento do usuário por 2 turnos, causando 1 dano letal por sucesso, −4 em todos os testes e podendo erguer alvos de até 75 kg (esquiva reflexa: Destreza + Esportes −4). O próprio usuário também é afetado se tocar. Êxito excepcional: dura +1 turno."
+  },
+  "Lamento do Rio": {
+    "line": 9059,
+    "text": "Custo: 3 Essência. Parada de dados: Vigor + Intimidação + Sabedoria. Ação: prolongada (50 sucessos; 1 minuto por teste).\nFalha dramática: perde todos os sucessos acumulados e não pode usar o Dom no mesmo mês. Falha: sem progresso. Êxito: ao atingir 50 sucessos, corpos d'água num raio de 2,5 km² transbordam com força devastadora (efeitos qualitativos/narrativos graves sobre a região e até na Sombra)."
+  },
+  "Língua Solta": {
+    "line": 9114,
+    "text": "Custo: nenhum. Parada de dados: Manipulação + Socialização + Sabedoria vs. Autocontrole + Instinto Primitivo. Ação: disputada (resistência reflexa; exige 30 s de conversa prévia).\nFalha dramática: o lobisomem sofre −3 em Empatia, Persuasão e Astúcia na cena. Falha: sem efeito. Êxito: até 1 alvo por sucesso sofre −2 em Empatia e Astúcia contra o usuário pela cena, ficando propenso a \"conversa amigável\". Êxito excepcional: inclui −2 em Autocontrole pela cena."
+  },
+  "Areia nos Olhos": {
+    "line": 9082,
+    "text": "Custo: nenhum. Parada de dados: Manipulação + Astúcia + Honra vs. Autocontrole + Instinto Primitivo. Ação: disputada (resistência reflexa; 1×/cena por alvo).\nFalha dramática: os alvos percebem imediatamente o predador oculto. Falha: sem efeito. Êxito: quem interagiu sofre −5 em Inteligência + Autocontrole para recordar detalhes sobre o lobisomem naquela cena (violência contra o alvo encerra o efeito). Êxito excepcional: −5 mesmo para lembrar que o personagem esteve ali."
+  },
+  "Fingir-se de Morto": {
+    "line": 9146,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Raciocínio + Astúcia + Sagacidade. Ação: reflexa.\nFalha dramática: batimentos e respiração aceleram (−1 em Vigor na cena). Falha: sinais vitais e regeneração não param. Êxito: parece morto (sem pulso/respiração; não regenera nem pode se mover sem encerrar) por até 1 dia; despertar é ação instantânea. Exame atento disputa Inteligência + Medicina. Êxito excepcional: mantém regeneração normal sem sinais externos."
+  },
+  "Névoa da Guerra": {
+    "line": 9199,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Expressão + Honra vs. Perseverança + Instinto Primitivo. Ação: disputada (resistência reflexa).\nFalha dramática: sem efeito e bloqueado na cena. Falha: ouvinte não afetado. Êxito: enquanto o lobisomem uivar/cantar/batucar (sem outra ação extenuante; ferimentos interrompem), ouvintes afetados sofrem −3 em todas as ações (não cumulativo entre vários usuários; pode isentar aliados visíveis no início). Êxito excepcional: não precisa manter o canto; dura o resto da cena."
+  },
+  "Olhos nas Costas": {
+    "line": 9216,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Inteligência + Investigação + Glória. Ação: reflexa.\nFalha dramática: percebe fraude inexistente. Falha: sem informações. Êxito: pelo resto da cena, detecta todas as tentativas físicas de engano no ambiente (provas ocultas, rastros escondidos, disfarces físicos, esconderijos; não detecta mentiras sociais nem ilusões místicas). Êxito excepcional: percebe também adulterações, fraudes e ocultações místicas."
+  },
+  "Golpe Esmagador": {
+    "line": 9303,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: nenhuma. Ação: reflexa.\nDurante uma cena, todo dano contundente causado pelo lobisomem (com mãos nuas ou arma obtusa) converte-se em dano letal."
+  },
+  "Salto Possante": {
+    "line": 9340,
+    "text": "Custo: nenhum (efeito permanente). Parada de dados: nenhuma.\nConcede permanentemente +6 dados extras em todos os testes de salto."
+  },
+  "Laceração do Ferro": {
+    "line": 9296,
+    "text": "Custo: 1 Essência. Parada de dados: Força + Ofícios + Glória. Ação: reflexa (apenas formas Dalu, Gauru e Urshul).\nFalha dramática: as garras se quebram causando 1 dano contundente ao usuário. Falha: sem efeito. Êxito: ignora pontos de Durabilidade ou Blindagem pessoal (não mística) iguais aos sucessos, por 1 turno por sucesso. Êxito excepcional: ganha também +1 em ataques desarmados corpo a corpo."
+  },
+  "Potência Selvagem": {
+    "line": 9386,
+    "text": "Custo: 1 Essência a cada +3 círculos de Força. Parada de dados: nenhuma. Ação: reflexa.\nPor 1 turno, soma +3 à Força por ponto de Essência gasto (podendo superar o limite do Instinto Primitivo) para façanhas e erguer peso."
+  },
+  "Força Lendária": {
+    "line": 9356,
+    "text": "Custo: 1 Essência. Parada de dados: nenhuma. Ação: reflexa.\nPermite desconsiderar o Tamanho ao calcular o alcance de arremesso de um objeto (e arremessar objetos de Tamanho até 2× a Força atual; combinável com Potência Selvagem)."
+  },
+  "Máscara de Fúria": {
+    "line": 9415,
+    "text": "Custo: 1 Essência. Parada de dados: nenhuma. Ação: instantânea (não usável na forma Gauru).\nIntensifica o Aluamento provocado pelo lobisomem: Dalu/Urshul induzem Aluamento de Gauru; Hishu/Urhan induzem Aluamento de Dalu/Urshul. Dura enquanto mantiver a forma ou até o fim da cena."
+  },
+  "Apurar a Fúria": {
+    "line": 9444,
+    "text": "Custo: 1 Essência. Parada de dados: Vigor + Sobrevivência + Pureza. Ação: reflexa (ativada em Gauru ou ao assumi-lo).\nFalha dramática: perde 1 turno de Gauru sem ganho. Falha: sem troca. Êxito: troca turnos restantes de forma Gauru por círculos temporários de Força ou Destreza (1 por 1, ignorando limite do Instinto Primitivo; desaparecem ao deixar Gauru). Êxito excepcional: pode incluir Vigor (aumenta Vitalidade, mas não a duração de Gauru)."
+  },
+  "Sorver a Fúria": {
+    "line": 9434,
+    "text": "Custo: 1 Essência. Parada de dados: Presença + Empatia + Sagacidade − Autocontrole do alvo. Ação: instantânea (contra outro lobisomem já em Gauru).\nFalha dramática: sem roubo e testa Resistência à Fúria Mortal (automática se já saiu de Gauru na cena). Falha: sem efeito. Êxito: assume Gauru reflexivamente (+1 Essência se ainda não usou na cena) e rouba 1 turno de Gauru do alvo por sucesso (se o alvo estiver em Fúria Mortal, pode testar Determinação + Autocontrole para encerrar Kuruth, mas o usuário testa para não sucumbir)."
+  },
+  "Fúria Reacesa": {
+    "line": 9550,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Vigor + Expressão + Glória. Ação: instantânea (após já ter usado Gauru na cena).\nFalha dramática: sucumbe automaticamente à Fúria Mortal. Falha: bloqueado na cena. Êxito: permite assumir Gauru uma segunda vez na cena (com teste de metamorfose ou 1 Essência) por Vigor + Instinto Primitivo − 2 turnos. Êxito excepcional: duração normal de Gauru."
+  },
+  "Fúria Exacerbada": {
+    "line": 9607,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Intimidação + Pureza vs. Autocontrole + Instinto Primitivo. Ação: disputada (resistência reflexa; alvo em Gauru, usuário fora de Gauru).\nFalha dramática: o alvo entra em Fúria Mortal destrutiva em vez de autopreservação. Falha: sem efeito (bloqueado contra o alvo na cena). Êxito: força o alvo a entrar em Fúria Mortal de autopreservação e fugir pelo restante da cena. Êxito excepcional: o alvo também perde 1 ponto de Força de Vontade."
+  },
+  "As Palavras Certas": {
+    "line": 9606,
+    "text": "Custo: nenhum. Parada de dados: nenhuma.\nConcede +2 dados em todos os testes Sociais para encorajar ou desanimar durante uma cena (não afeta intimidação ou ameaças)."
+  },
+  "Camaradagem": {
+    "line": 9628,
+    "text": "Custo: nenhum. Parada de dados: Manipulação + Persuasão + Sabedoria. Ação: reflexa.\nAo lembrar os colegas de deixar diferenças de lado por um objetivo maior, êxito concede +1 em Determinação + Autocontrole para resistir à Fúria Mortal e +1 em testes de trabalho de equipe na cena."
+  },
+  "Líder de Verdade": {
+    "line": 9661,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Expressão + Glória. Ação: instantânea (diante de perigo real ao menos equivalente).\nPara cada sucesso obtido, todos os aliados num raio de 30 m recebem 1 ponto temporário de Força de Vontade até o fim da cena (máx. 1×/dia por alvo)."
+  },
+  "Túnica Espiritual": {
+    "line": 9695,
+    "text": "Custo: 1 Essência. Parada de dados: nenhuma. Ação: instantânea.\nDurante uma cena, converte o maior Renome do personagem em bônus para testes Sociais de impressionar, persuadir, inspirar ou intimidar (não cumulativo com bônus normais de Renome). Oponentes precisam vencer Autocontrole + Instinto Primitivo (− maior Renome) para atacá-lo, salvo em legítima defesa."
+  },
+  "Canção do Vitorioso": {
+    "line": 9641,
+    "text": "Custo: 1 Essência. Parada de dados: Presença + Expressão + Honra. Ação: instantânea (apenas diante de adversidades avassaladoras).\nFalha dramática: espíritos ofendidos bloqueiam Dons da Inspiração pelo resto do dia. Falha: sem efeito. Êxito: todos os lobisomens aliados ao alcance da voz (exceto o usuário) ganham 1 ponto de Essência e +1 dado em todas as paradas até o fim da cena (1×/dia por alvo). Êxito excepcional: aliados também ganham +1 ponto de Força de Vontade temporário."
+  },
+  "Rastro da Maldade": {
+    "line": 9728,
+    "text": "Custo: nenhum. Parada de dados: Inteligência + Empatia + Sabedoria vs. Autocontrole + Instinto Primitivo. Ação: disputada (resistência reflexa). (Modificadores: +1 se Vício for Ira/Inveja; +3 se possuído por espírito de ódio/raiva; automático em tais espíritos.)\nFalha dramática: informação falsa. Falha: sem dados. Êxito: detecta agressividade, ódio ou inveja intensos em pessoas próximas (mesmo recinto), identificando o indivíduo. Êxito excepcional: compreende intuitivamente a fonte geral da emoção."
+  },
+  "Odor da Mácula": {
+    "line": 9728,
+    "text": "Custo: nenhum. Parada de dados: Raciocínio + Ocultismo + Pureza. Ação: instantânea. (Modificadores: +1 já encontrou; penalidade ao ar livre ou multidão.)\nFalha dramática: falso positivo ou negativo. Falha: nada detectado. Êxito: detecta a presença de seres sobrenaturais (vampiros, magos, carniçais etc. — não Uratha, sangue lupino, objetos ou espíritos desencarnados) num raio de 10 m por círculo de Raciocínio (+2 para rastrear). Êxito excepcional: aponta exatamente qual indivíduo é diferente, sem revelar o tipo."
+  },
+  "Leitura da Alma": {
+    "line": 9835,
+    "text": "Custo: 1 Essência. Parada de dados: Inteligência + Empatia + Pureza vs. Perseverança + Instinto Primitivo. Ação: disputada (resistência reflexa).\nFalha dramática: sobrecarregado, perde 1 ponto de Força de Vontade. Falha: não vê segredos. Êxito: descobre 1 segredo, temor ou ponto fraco do alvo por sucesso (não revela fatos já sabidos, mas pode confirmar deduções). Êxito excepcional: o alvo percebe instintivamente que o lobisomem sabe algo e sofre −1 em testes Sociais para influenciá-lo ou resistir a ele na cena."
+  },
+  "Sonho de Ecos Distantes": {
+    "line": 9846,
+    "text": "Custo: 1 Essência. Parada de dados: Raciocínio + Investigação + Honra. Ação: instantânea (não funciona em seres racionais; máx. 1 uso bem-sucedido por objeto/local por personagem).\nFalha dramática: perde 1 ponto de Força de Vontade diante de visões contraditórias. Falha: vislumbres inúteis ou nada. Êxito: recebe visão simbólica do evento mais marcante ligado ao objeto ou área (até uma sala média; ecos raramente duram mais de alguns anos, salvo trauma extremo). Êxito excepcional: visão excepcionalmente clara com detalhes extras."
+  },
+  "Contemplação de Presságios": {
+    "line": 9901,
+    "text": "Custo: 1 Essência. Parada de dados: Perseverança + Ocultismo + Glória. Ação: prolongada (15 sucessos; 1 minuto por teste; máx. 1×/24h).\nFalha dramática: visão falha e bloqueia por 24h. Falha: sem progresso (3 falhas seguidas encerram o transe). Êxito: vislumbre simbólico de um possível evento entre 24h e 1 semana adiante, durando cerca de 1 turno (interpretar pode exigir Inteligência + Ocultismo). Êxito excepcional: a visão pode durar até 1 minuto."
+  },
+  "Lucidez": {
+    "line": 9995,
+    "text": "Exclusivo dos Rahu.\nCusto: 1 Essência. Parada de dados: nenhuma. Ação: reflexa.\nAo usar, eleva o modificador de Iniciativa em +5 pelo restante do combate (se já iniciado, aplica-se a partir do turno seguinte)."
+  },
+  "Sintonia": {
+    "line": 9970,
+    "text": "Exclusivo dos Rahu.\nCusto: 1 Força de Vontade. Parada de dados: Raciocínio + Briga + Sabedoria − Perseverança do oponente. Ação: reflexa (após 1 turno inteiro de combate contra o alvo; apenas 1 oponente por vez).\nFalha dramática: perde Defesa contra o próximo ataque do alvo. Falha: não encontra brecha. Êxito: ignora parte da Defesa do oponente igual ao Instinto Primitivo (metade arredondada para cima ou valor integral conforme texto da pág.) pelo resto da cena em ataques próximos (inclusive armas e Armas de Fogo à queima-roupa). Êxito excepcional: soma +1 ao Instinto Primitivo para este cálculo."
+  },
+  "Mandíbulas Mortais": {
+    "line": 10073,
+    "text": "Exclusivo dos Rahu.\nCusto: 1 Essência por mordida. Parada de dados: Força + Briga + Glória. Ação: reflexa (apenas formas Urhan, Urshul e Gauru, em combate corpo a corpo agarrado).\nFalha dramática: desloca a mandíbula e sofre 1 dano contundente. Falha: sem dano nem penalidade. Êxito: duplica o dano da mordida e impõe penalidade igual aos sucessos recentes na próxima tentativa da vítima de escapar ou manobrar. Êxito excepcional: a vítima fica automaticamente imóvel na próxima ação (só pode tentar escapar)."
+  },
+  "Blindagem de Fúria": {
+    "line": 10059,
+    "text": "Exclusivo dos Rahu.\nCusto: 1 Essência. Parada de dados: Vigor + Sobrevivência + Honra. Ação: instantânea.\nFalha dramática: não ganha Blindagem e perde Defesa no primeiro turno. Falha: sem Blindagem. Êxito: ganha 1 ponto de Blindagem a cada 2 sucessos (contra ataques físicos e armas de fogo, não prata) por turnos iguais ao Instinto Primitivo."
+  },
+  "Fúria de Luna": {
+    "line": 10110,
+    "text": "Exclusivo dos Rahu.\nCusto: 1 Essência por turno. Parada de dados: Destreza + Empatia + Sagacidade. Ação: instantânea (impede ativar outros Dons enquanto ativo).\nFalha dramática: perde Defesa no próximo turno. Falha: sem efeito. Êxito: dura 1 turno por sucesso (pagando 1 Essência/turno); combina os benefícios da Esquiva (dobra Defesa contra ataques próximos) com Ataque Total (+2 em ataques corpo a corpo) ao mesmo tempo. Êxito excepcional: Defesa dobrada aplica-se também a Armas de Fogo."
+  },
+  "Olhos em Dois Mundos": {
+    "line": 10196,
+    "text": "Exclusivo dos Ithaeur.\nCusto: nenhum. Parada de dados: Raciocínio + Ocultismo + Sabedoria. Ação: instantânea.\nFalha dramática: sofre penalidades normais por ver através do Dromo pelo resto da cena. Falha: não enxerga através do Dromo. Êxito: enxerga e entende ambos os lados do Dromo simultaneamente sem penalidades por 1 turno por sucesso (não alerta entidades do outro lado). Êxito excepcional: divide também olfato ou audição entre os dois lados."
+  },
+  "Leitura Espiritual": {
+    "line": 10163,
+    "text": "Exclusivo dos Ithaeur.\nCusto: 1 Essência. Parada de dados: Inteligência + Ocultismo + Sagacidade. Ação: instantânea (1×/cena por espírito; exige contato prévio; não afeta fantasmas ou seres híbridos).\nFalha dramática: informação imprecisa. Falha: silêncio ou murmúrios sem sentido. Êxito: revela nome, tipo e Posto do espírito, mais 1 fato pertinente por sucesso adicional (Poder, Refinamento, Resistência, Força de Vontade, Essência, Deslocamento ou um Nume, em termos narrativos). Êxito excepcional: revela também um fato específico relevante para o enredo."
+  },
+  "Manto de Dromo": {
+    "line": 10298,
+    "text": "Exclusivo dos Ithaeur.\nCusto: 1 Essência. Parada de dados: Destreza + Ocultismo + Pureza. Ação: instantânea (não combinável no mesmo turno com Nas Entrelinhas/Portões Escancarados).\nFalha dramática: rasga brevemente o Dromo (um espírito hostil pode atravessar). Falha: sem efeito. Êxito: envolve-se parcialmente no Dromo por 1 turno por sucesso (−2 para avistá-lo, −1 para reconhecê-lo e −2 por encobrimento contra ataques à distância, cumulativo). Êxito excepcional: encobrimento −3 e +1 na Defesa corpo a corpo."
+  },
+  "Nas Entrelinhas": {
+    "line": 10270,
+    "text": "Exclusivo dos Ithaeur.\nCusto: 1 Essência. Parada de dados: nenhuma. Ação: reflexa (exige estar na área de influência de um locus).\nPermite atravessar o Dromo como ação reflexa e ainda realizar uma ação no mesmo turno (por exemplo, atacar surpreendendo o alvo, salvo Olhos em Dois Mundos ou Raciocínio + Autocontrole − 4)."
+  },
+  "Portões Escancarados": {
+    "line": 10328,
+    "text": "Exclusivo dos Ithaeur. (Custo de XP dobrado se não conhecer Nas Entrelinhas.)\nCusto: 1 Essência + 1 Essência por companheiro de alcatéia. Parada de dados: nenhuma. Ação: instantânea (exige locus; apenas companheiros presentes, conscientes e dispostos).\nEstende o efeito de Nas Entrelinhas à alcatéia, permitindo que todos atravessem o Dromo juntos na mesma direção com o Ithaeur."
+  },
+  "Percepção Coletiva": {
+    "line": 10419,
+    "text": "Exclusivo dos Cahalith.\nCusto: nenhum. Parada de dados: Raciocínio + Empatia + Sabedoria. Ação: reflexa.\nFalha dramática: distração (−1 em todas as ações por 1 turno por companheiro, bloqueado até cessar). Falha: sem percepção especial. Êxito: por uma cena, sabe inconscientemente a localização aproximada, forma, atividade e estado de ferimento/inconsciência dos companheiros de alcatéia num raio de 1,5× Instinto Primitivo km. Êxito excepcional: um companheiro à escolha recupera 1 ponto de Força de Vontade."
+  },
+  "Resistência à Dor": {
+    "line": 10396,
+    "text": "Exclusivo dos Cahalith.\nCusto: 1 Força de Vontade. Parada de dados: Vigor + Sobrevivência + Honra. Ação: instantânea.\nFalha dramática: penalidades de ferimento aumentam em 1 dado por 1 turno. Falha: penalidades normais. Êxito: pelo resto da cena, ignora penalidades de ferimento e não sofre teste de Fúria Mortal ao receber dano nas três últimas caixas de Vitalidade."
+  },
+  "Clamor Entusiástico": {
+    "line": 10465,
+    "text": "Exclusivo dos Cahalith.\nCusto: 1 Força de Vontade. Parada de dados: Manipulação + Expressão + Glória. Ação: instantânea (1×/dia por beneficiário).\nFalha dramática: companheiros perdem 1 ponto de Força de Vontade. Falha: sem efeito. Êxito: inspira os companheiros de alcatéia (não o próprio Cahalith) a recuperarem 1 ponto de Força de Vontade cada (sem ultrapassar o máximo). Êxito excepcional: o Cahalith também recupera o ponto de Força de Vontade gasto."
+  },
+  "Comunicação Tácita": {
+    "line": 10466,
+    "text": "Exclusivo dos Cahalith.\nCusto: 1 Essência (+1 para incluir novo membro depois). Parada de dados: Inteligência + Socialização + Pureza. Ação: instantânea (exige ver todos no início; não atravessa o Dromo).\nFalha dramática: −1 por 1 turno por companheiro conectado. Falha: sem elo. Êxito: pelo resto da cena, os companheiros conectados conversam telepaticamente com clareza, ganham +3 em Iniciativa e +1 em ataques e Dons contra inimigos do grupo. Êxito excepcional: cada conectado (exceto o Cahalith) recupera 1 ponto de Força de Vontade (1×/dia)."
+  },
+  "Brado de Glória": {
+    "line": 10558,
+    "text": "Exclusivo dos Cahalith.\nCusto: 1 Força de Vontade. Parada de dados: Presença + Expressão + Glória. Ação: instantânea (exige ouvir diretamente o uivo e venerar o mesmo totem; 1×/dia por alvo).\nFalha dramática: −2 em todos os testes da alcatéia no turno seguinte. Falha: sem efeito. Êxito: cada companheiro (exceto o Cahalith) repara 1 ponto de dano (contundente, letal ou agravado, da direita para a esquerda) por sucesso. Êxito excepcional: a cura se estende também ao próprio Cahalith."
+  },
+  "Sinal de Fraqueza": {
+    "line": 10540,
+    "text": "Exclusivo dos Irraka.\nCusto: nenhum. Parada de dados: Inteligência + Empatia + Sabedoria. Ação: instantânea (exige observar por 1 turno; 1×/dia por alvo).\nFalha dramática: falsa impressão. Falha: nada descoberto. Êxito: revela uma fraqueza pessoal (não típica da espécie) entre Vício, perturbações mentais ou Desvantagens físicas. Êxito excepcional: revela dois dos três tipos de fraqueza de uma vez."
+  },
+  "Escapulir-se": {
+    "line": 10604,
+    "text": "Exclusivo dos Irraka.\nCusto: 1 Força de Vontade. Parada de dados: nenhuma. Ação: reflexa (não funciona contra amarras mágicas).\nEscapa automaticamente de quaisquer grilhões físicos (algemas, cordas, correntes, camisa-de-força, fita) ou de agarrões em combate corpo a corpo (não serve para manobras ofensivas de submissão)."
+  },
+  "Distractes": {
+    "line": 10664,
+    "text": "Exclusivo dos Irraka. (No livro: Distrações.)\nCusto: 1 Essência. Parada de dados: Manipulação + Astúcia + Glória vs. Perseverança + Instinto Primitivo. Ação: instantânea (alvo visível; apenas 1 alvo por vez).\nFalha dramática: alvo imune até o próximo nascer da lua. Falha: sem efeito. Êxito: aparições espirituais visíveis só ao alvo impõem −2 em todas as ações enquanto o Irraka continuar ganindo (pode se mover, sem correr ou atacar; mantém Defesa). Êxito excepcional: o alvo também perde Defesa corpo a corpo no turno seguinte."
+  },
+  "Adaptação": {
+    "line": 10631,
+    "text": "Exclusivo dos Irraka.\nCusto: 1 Essência. Parada de dados: Raciocínio + Astúcia + Sagacidade vs. maior Raciocínio entre os observadores. Ação: disputada (resistência reflexa; apenas forma Hishu; exige transeuntes).\nFalha dramática: chama atenção imediatamente e fica bloqueado na cena. Falha: usa habilidades normais. Êxito: pelo resto da cena, parece perfeitamente pertencente ao ambiente até para câmeras e reconhecimento facial (não burla biometria/senhas). Poderes sobrenaturais iguais ou maiores podem furar o efeito. Êxito excepcional: −1 para lembrar do personagem depois."
+  },
+  "Caminhada Espectral": {
+    "line": 10759,
+    "text": "Exclusivo dos Irraka.\nCusto: 1 Essência. Parada de dados: Raciocínio + Sobrevivência + Pureza. Ação: instantânea.\nFalha dramática: entra em Crepúsculo cercado por fantasmas hostis (−1 turno seguro). Falha: sem efeito (gasta a Essência). Êxito: entra em condição Crepuscular (insubstancial, sem som/odor, −5 para ser detectado visualmente; pode interagir com espíritos e fantasmas, mas não com o mundo físico; leva posses pessoais e fetiches). Após turnos iguais à Harmonia, sofre −1 cumulativo por turno (termina voluntariamente ou se ficar inconsciente)."
+  },
+  "Transformação Parcial": {
+    "line": 10803,
+    "text": "Custo: nenhum (ação instantânea com teste de Vigor + Sobrevivência + Instinto Primitivo) ou 1 Essência (ação reflexa automática). Ação: instantânea ou reflexa.\nFalha dramática: transforma outra característica escolhida pelo Narrador (Aluamento +2 FV de resistência). Falha: sem mudança. Êxito: transforma apenas parte do corpo para ganhar traços de outra forma (ex.: faro lupino ou garras em Hishu, olhos humanos em Urhan). Desfazer exige novo uso."
+  },
+  "Ladrão de Peles": {
+    "line": 10957,
+    "text": "Custo: 1 Essência (2 Essência para imitar lobisomem acompanhando todas as 5 formas). Parada de dados: nenhuma. Ação: instantânea (apenas forma Hishu; exige ter provado o sangue do alvo).\nVeste uma pele idêntica (calor, suor, sangue, odor e até DNA) de humano ou mago (não mortos-vivos) por uma cena, dando +4 sucessos em testes de disfarce (olhos e obturações não mudam). Descartada ou rompida ao mudar de forma (salvo custo extra para lobisomem), vira pó rapidamente."
+  },
+  "Presas de Prata": {
+    "line": 10909,
+    "text": "Custo: 1 Essência. Parada de dados: nenhuma. Ação: instantânea (em Hishu exige Transformação Parcial).\nTransforma dentes e garras em prata pura, causando dano agravado a outros lobisomens (sem ferir o usuário) e +1 em Intimidação contra vulneráveis à prata. Usar contra outro lobisomem exige teste de degeneração se Harmonia for 4+."
+  },
+  "Alimária": {
+    "line": 10855,
+    "text": "Custo: 1 Essência. Parada de dados: nenhuma. Ação: instantânea (formas Dalu, Gauru, Urshul e Urhan).\nDisfarça a forma lupina/híbrida como outro animal carnívoro de tamanho compatível (ex.: hiena, urso, tigre em Urshul; híbrido em Dalu/Gauru) pelo restante da cena, mantendo exatamente as mesmas características mecânicas."
+  },
+  "Forma Primitiva": {
+    "line": 10944,
+    "text": "Custo: 1 Essência. Parada de dados: Vigor + Sobrevivência + Instinto Primitivo. Ação: instantânea (não pode ser acelerada para reflexa).\nFalha dramática: exausto, sem mudar de forma ou usar Dons de Mãe Luna por 5 turnos. Falha: sem transformação. Êxito: assume forma pré-histórica maior que Urshul por 1 turno por sucesso (Força +4, Destreza +2, Vigor +4, Manipulação −3, Tamanho +3, Vitalidade +7, Iniciativa +2, Deslocamento +9, Blindagem 2/1, Aluamento de Gauru, regenera 1 letal/turno e −3 para resistir à Fúria Mortal). Encerrar antes exige Determinação + Autocontrole −3. Êxito excepcional: recupera 1 ponto de Força de Vontade."
+  },
+  "Odor Verdadeiro": {
+    "line": 10966,
+    "text": "Exclusivo dos Elodoth.\nCusto: 1 Força de Vontade. Parada de dados: Raciocínio + Empatia + Pureza vs. Autocontrole + Instinto Primitivo. Ação: disputada (resistência reflexa; 1 alvo observado por 1 turno).\nFalha dramática: convence-se de que o alvo diz a verdade. Falha: sem certeza. Êxito: pelo resto da cena, detecta mentiras descaradas, omissões ou evasivas dirigidas ao Elodoth e a emoção geral sobre o assunto (não furta ocultação sobrenatural). Êxito excepcional: o alvo fica desconcertado e deixa escapar uma pista sobre a verdade."
+  },
+  "Rosnado Imperioso": {
+    "line": 11060,
+    "text": "Exclusivo dos Elodoth.\nCusto: 1 Força de Vontade. Parada de dados: Presença + Intimidação + Sagacidade vs. Autocontrole + Instinto Primitivo. Ação: disputada (resistência reflexa; cara a cara; 1×/dia por alvo).\nFalha dramática: bloqueado contra o alvo por 24h. Falha: o alvo se recusa a revelar. Êxito: obriga o alvo a revelar a verdade por trás de uma fraude ou remover disfarce sob controle (não revela o que não sabe nem aceita ordens aleatórias). Êxito excepcional: revela tudo o que sabe, com detalhes extras."
+  },
+  "Aura de Trégua": {
+    "line": 11150,
+    "text": "Exclusivo dos Elodoth.\nCusto: 1 Essência. Parada de dados: Manipulação + Persuasão + Honra. Ação: instantânea (apenas antes da violência começar; contato visual/auditivo direto).\nFalha dramática: ofende todos os lados (bloqueado contra eles até o próximo nascer da lua). Falha: sem efeito. Êxito: por uma cena, cria aura calmante; cometer ato hostil exige gastar 1 ponto de Força de Vontade reflexivamente (atacar sob efeito encerra para o Elodoth). Êxito excepcional: hostilidades exigem gastar 1 FV por turno, não apenas uma vez."
+  },
+  "Alimentar a Fúria": {
+    "line": 11123,
+    "text": "Exclusivo dos Elodoth.\nCusto: 1 Essência. Parada de dados: Vigor + Ocultismo + Pureza. Ação: instantânea (no turno anterior ou mesmo turno de assumir Gauru; máx. 1×/cena; não vale na Sombra).\nFalha dramática: impede assumir Gauru na cena (salvo Fúria Mortal). Falha: sem efeito. Êxito: amplia a permanência em Gauru em +1 turno por sucesso (ainda podendo voltar antes). Êxito excepcional: soma +1 turno extra."
+  },
+  "Unir ou Separar": {
+    "line": 11198,
+    "text": "Exclusivo dos Elodoth.\nCusto: 1 Essência. Parada de dados: Vigor + Ocultismo + Pureza (prolongar Gauru) ou Manipulação + Ocultismo + Sagacidade − Perseverança do alvo relutante (reduzir Gauru). Ação: instantânea (alvo visível; não vale no próprio Elodoth nem em Fúria Mortal).\nFalha dramática: efeito oposto (+1 turno se tentava encerrar; força retorno a Hishu se tentava prolongar). Falha: sem efeito. Êxito: prolonga ou reduz em 1 turno por sucesso o tempo do alvo em Gauru (em 0, retorna a Hishu). Êxito excepcional: +1 ou −1 turno adicional."
+  },
+  "Endireitar": {
+    "line": 11263,
+    "text": "Custo: 1 Essência. Parada de dados: nenhuma. Ação: instantânea (formas Hishu/Dalu, toque; até 1 m²/turno; não afeta prata, fetiches, talens ou objetos já Arruinados).\nDesamassa, desentorta e endireita dobras e imperfeições (não repara ferrugem, decomposição nem partes faltantes). Em dano estrutural, pode reparar até metade dos pontos perdidos (arredondando para cima; 1× por total de dano)."
+  },
+  "Arruinar": {
+    "line": 11297,
+    "text": "Custo: 1 Essência. Parada de dados: Raciocínio + Ofícios + Sagacidade (disputada por Perseverança + Instinto Primitivo se alguém segurar o objeto). Ação: instantânea (formas Hishu/Dalu, toque; até 1 m²; não afeta prata ou sobrenaturais).\nFalha dramática: usuário sofre 2 pontos de dano contundente. Falha: nada. Êxito: entorta e inutiliza um objeto discreto sem causar dano estrutural direto (não pode ser Endireitado depois). Êxito excepcional: recupera a Essência gasta."
+  },
+  "Despedaçar": {
+    "line": 11368,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Presença + Expressão + Glória (disputada se segurado por outrem). Ação: instantânea (formas Hishu/Dalu, toque; até 1 m³).\nFalha dramática: bloqueado nesse objeto por 24h. Falha: nada. Êxito: o objeto perde 1 ponto de Estrutura por sucesso, ignorando Durabilidade (não afeta prata nem sobrenaturais)."
+  },
+  "Esculpir": {
+    "line": 11343,
+    "text": "Custo: 1 Essência por meia hora de trabalho. Parada de dados: Inteligência + Ofícios + Sabedoria (seguido de Destreza + Ofícios para qualidade). Ação: instantânea (formas Hishu/Dalu, contato contínuo; até 1 m³ de substância indivisa).\nFalha dramática: efeito de Arruinar e bloqueado até o próximo nascer da lua. Falha: sem efeito. Êxito: torna o material maleável como argila por 30 min por Essência gasta (retoma dureza original ao soltar/expirar). Êxito excepcional: +2 em Destreza + Ofícios para moldar."
+  },
+  "Condensar ou Expandir": {
+    "line": 11436,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Inteligência + Ofícios + Pureza (formas Hishu/Dalu, toque; objeto discreto de até 1 m³; não afeta prata ou sobrenaturais). Ação: instantânea.\nFalha dramática: efeito invertido. Falha: sem alteração. Êxito: alterações permanentes — condensar reduz Tamanho em 1 e soma +2 em Durabilidade (+1 Estrutura; se contiver algo/alguém como algemas, causa 4 de dano letal e para se não mutilar); expandir soma +1 em Tamanho e reduz Durabilidade em 2 (−1 Estrutura). Se Tamanho ou Durabilidade chegarem a 0, evapora ou desmorona. Êxito excepcional: magnitude da mudança de Durabilidade sobe para ±3."
+  },
+  "Percepção da Morte": {
+    "line": 11570,
+    "text": "Custo: nenhum. Parada de dados: nenhuma para ativar (Inteligência + Ocultismo para manchas de morte). Ação: instantânea (apenas no mundo físico).\nDurante uma cena, enxerga fantasmas (mesmo os normalmente invisíveis) com os olhos brancos como leite. Testes de Inteligência + Ocultismo revelam \"manchas\" de sangue fantasmagóricas onde uma criatura de tamanho mínimo de gato morreu no último mês lunar (tamanho indica descarga emocional; mais escura = mais recente)."
+  },
+  "Faca Espectral": {
+    "line": 11528,
+    "text": "Custo: 1 Essência. Parada de dados: nenhuma. Ação: instantânea.\nImpregna uma arma tocada (ou armas naturais do próprio usuário, ou munição já carregada/aljava) pela cena: torna-se encantada para ferir fantasmas (escolhendo dano contundente ou letal) e concede +1 em ataques contra fantasmas e espíritos alcançáveis. Não permite atingir espíritos no Crepúsculo nem ver fantasmas."
+  },
+  "Testemunha Morta": {
+    "line": 11622,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Ocultismo + Pureza. Ação: instantânea (cadáver com alguma carne/cabeça).\nFalha dramática: perde 1 ponto de Força de Vontade e bloqueia o cadáver. Falha: bloqueado por 1 dia. Êxito: sopra na boca do cadáver para ouvir um relato dos eventos mais relevantes \"vistos\" nas últimas 24 horas (1× por dia). Êxito excepcional: pode fazer 1 pergunta por sucesso antes do cadáver silenciar."
+  },
+  "Palavra do Repouso Eterno": {
+    "line": 11716,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Presença + Ocultismo + Honra − Vigor/Resistência mais alto entre os mortos-vivos presentes. Ação: instantânea.\nTodas as criaturas vivas que ouvirem num raio de 10× Presença metros sofrem 1 ponto de dano contundente; todos os mortos-vivos (fantasmas, vampiros etc.) no mesmo raio e reino sofrem 1 ponto de dano letal por sucesso obtido."
+  },
+  "Vingança dos Assassinados": {
+    "line": 11649,
+    "text": "Custo: 1 Essência. Parada de dados: Vigor + Ocultismo + Sabedoria. Ação: instantânea (apenas Uratha morto há no máximo 24h com integridade estrutural razoável; 1× por indivíduo).\nFalha dramática: outro espírito possui o cadáver por uma cena. Falha: bloqueado para o indivíduo. Êxito: reanima o morto-vivo por 1 hora por sucesso (sem penalidades de ferimento, Vitalidade cheia, mesmas reservas/poderes, sem regeneração) até morrer novamente ou o tempo acabar. Êxito excepcional: retorna com Força de Vontade cheia."
+  },
+  "Falar com Animais": {
+    "line": 11756,
+    "text": "Custo: nenhum. Parada de dados: Manipulação + Trato com Animais + Pureza. Ação: reflexa. (Modificadores: +2 lobo; +0 predador; penalidade presa; −3 inseto/peixe.)\nFalha dramática: o animal foge ou ataca. Falha: sem comunicação. Êxito: comunica-se e compreende qualquer animal conhecido por 1 minuto (sem obrigá-lo a obedecer). Êxito excepcional: +1 em testes Sociais com animais durante o uso."
+  },
+  "Crescimento Vegetal": {
+    "line": 11805,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Raciocínio + Sobrevivência + Honra. Ação: instantânea.\nAumenta permanentemente o volume de uma planta ou grupo em 1 m³ por sucesso (à taxa de 1 m³/min), moldando a forma desejada (1–2 sucessos criam abrigo simples; 5 sucessos transformam muda em árvore de 6 m)."
+  },
+  "Comunhão com a Floresta": {
+    "line": 11748,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Sobrevivência + Sagacidade. Ação: instantânea (não funciona em ambiente urbano).\nFalha dramática: −1 em Raciocínio pelo resto da cena. Falha: sem contato. Êxito: entra em transe e detecta invasores e ameaças num raio de 500 m (+100 m e mais detalhes por sucesso adicional; sem perceber o exterior durante o transe)."
+  },
+  "Passeio Feral": {
+    "line": 11794,
+    "text": "Custo: 1 Essência. Parada de dados: Raciocínio + Trato com Animais + Sabedoria − Perseverança do animal. Ação: instantânea (mamíferos/aves normais visíveis; −2 para controlar ações; +2 se lobo).\nFalha dramática: −2 em testes Sociais por 24h. Falha: sem posse. Êxito: o corpo fica em coma enquanto a mente viaja pelos sentidos do animal por 1 hora por sucesso (ferimentos do animal surgem no corpo; se o corpo morrer, a identidade se perde no animal). Êxito excepcional: 1 dia por sucesso."
+  },
+  "Vingança da Natureza": {
+    "line": 11877,
+    "text": "Custo: 1 Essência. Parada de dados: Inteligência + Sobrevivência + Glória. Ação: instantânea.\nFalha dramática: as plantas atacam também a alcatéia. Falha: sem despertar. Êxito: cada sucesso anima 25 m² de vegetação visível pelo resto da cena (Força 2 para hera até 10+ para carvalho; −2 Deslocamento e −1 em testes aplicáveis; 1–3 pontos automáticos de dano contundente por turno ignorando armadura e Defesa). Êxito excepcional: penalidade e dano aumentam em 1."
+  },
+  "Chamariz Lupino": {
+    "line": 11864,
+    "text": "Custo: nenhum. Parada de dados: nenhuma. Ação: reflexa.\nDo nascer ao ocaso da lua (ou vice-versa), comunica-se com cães e lobos em qualquer forma e recebe +1 em todos os testes Sociais envolvendo canídeos."
+  },
+  "Rapidez de Pai Lobo": {
+    "line": 11911,
+    "text": "Custo: 1 Essência. Parada de dados: nenhuma. Ação: reflexa (exceto formas Hishu e Dalu).\nPelo restante da cena, duplica o Deslocamento (após modificadores de forma) e subtrai 2 dados das paradas de Armas de Fogo dos oponentes."
+  },
+  "Dilaceração Brutal": {
+    "line": 11985,
+    "text": "Custo: 1 Essência. Parada de dados: nenhuma. Ação: reflexa.\nPelo restante da cena, garras e mordida causam dano agravado (usar contra outro lobisomem é pecado contra a Harmonia equivalente a usar arma de prata)."
+  },
+  "Uivo Primitivo": {
+    "line": 11941,
+    "text": "Custo: 1 Essência. Parada de dados: Presença + Expressão + Pureza vs. Autocontrole (+ Resistência sobrenatural para vampiros/magos; metamorfos e espíritos são imunes). Ação: disputada (resistência reflexa).\nAfeta todos os ouvintes diretos num raio de 10 m por círculo de Instinto Primitivo (não funciona por telefone), induzindo medo como o Aluamento se o Autocontrole for menor que os sucessos."
+  },
+  "Alcateia Espiritual": {
+    "line": 12019,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Trato com Animais + Glória. Ação: instantânea.\nMaterializa 1 espírito Irmão-Lobo por sucesso para lutar ao lado do conjurador em grupo até não haver mais inimigos (se o conjurador morrer, lutam até matar o assassino ou serem derrotados)."
+  },
+  "Proteção contra Predadores": {
+    "line": 11970,
+    "text": "Custo: nenhum. Parada de dados: Presença + Intimidação + Honra. Ação: prolongada (5 sucessos por 2,5 km²; 1 hora/teste; área máx. 2,5 km² × Instinto Primitivo).\nDura 1 ciclo lunar: répteis, aves e mamíferos predadores precisam superar os sucessos em Perseverança + Autocontrole para entrar voluntariamente (não funciona em locais já com 10+ tipos de predadores por 2,5 km²)."
+  },
+  "Proteção contra Seres Humanos": {
+    "line": 12034,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Presença + Intimidação + Sabedoria. Ação: prolongada (5 sucessos por 2,5 km²; 1 hora/teste; área máx. 2,5 km² × Instinto Primitivo; não funciona em grandes áreas urbanas densas).\nDura 1 ciclo lunar: humanos (e sangue lupino, mas não magos/carniçais) precisam passar em Perseverança + Autocontrole para entrar, ou fogem apavorados."
+  },
+  "Proteção contra a Tecnologia": {
+    "line": 12104,
+    "text": "Custo: 1 Essência. Parada de dados: Presença + Ofícios + Sagacidade. Ação: instantânea.\nFalha dramática: espíritos tecnológicos ficam hostis. Falha: sem efeito. Êxito: ergue barreira por uma cena (raio 1,5 m por sucesso) que inutiliza eletrônicos e trava dispositivos mecânicos complexos (carros/armas puramente mecânicas viram teste de sorte). Êxito excepcional: raio sobe para 5 m por sucesso."
+  },
+  "Proteção contra a Sombra": {
+    "line": 12077,
+    "text": "Custo: 1 Essência. Parada de dados: Presença + Ocultismo + Glória. Ação: prolongada (30 sucessos; 1 hora/teste; área máx. 10× Instinto Primitivo m²).\nFalha dramática: altera o Dromo no sentido errado e zera sucessos. Êxito: por 1 ciclo lunar, aumenta em +1 a penalidade para atravessar ou ver através do Dromo (pode ser revertido pelo próprio ritual; afeta até um locus, enfurecendo espíritos locais)."
+  },
+  "Proteção do Sono Espiritual": {
+    "line": 12154,
+    "text": "Custo: 1 Essência. Parada de dados: Manipulação + Ocultismo + Pureza vs. Resistência (Perseverança + Instinto Primitivo + 3 para híbridos na Sombra). Ação: instantânea.\nFalha dramática: espíritos locais ganham +1 para resistir aos Dons do usuário na cena. Falha: sem efeito. Êxito: raio de 5 m por sucesso dos dois lados do Dromo por 1 turno por sucesso — espíritos que falharem adormecem por dias (acordam se atacados ou após vencer Resistência diário); os acordados sofrem −1 em todas as ações."
+  },
+  "Rebimboca da Parafuseta": {
+    "line": 12163,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Raciocínio + Ofícios + Pureza. Ação: instantânea (toque; aparelho industrializado com ao menos 3 partes, não maior que o usuário em Hishu).\nInutiliza temporariamente o dispositivo (sem causa externa aparente) por 1 turno por sucesso."
+  },
+  "Anoitecer": {
+    "line": 12207,
+    "text": "Custo: 1 Força de Vontade. Parada de dados: Raciocínio + Furto + Sagacidade. Ação: instantânea (área visível a olho nu).\nFalha dramática: espíritos tecnológicos ficam hostis por 1 mês lunar. Falha: nada. Êxito: apaga e impede de funcionar toda iluminação elétrica numa casa de ~180 m² (cada sucesso extra amplia para um andar inteiro) pelo resto da cena."
+  },
+  "Traição do Ferro": {
+    "line": 12263,
+    "text": "Custo: 1 Essência. Parada de dados: Raciocínio + Ofícios + Glória − Perseverança de quem usa o objeto. Ação: instantânea (raio 10× Instinto Primitivo m; dispositivo mecânico com ao menos 2 partes móveis).\nFalha dramática: espírito da máquina fica dócil (+1 para usar o objeto na cena). Falha: sem efeito. Êxito: desperta e enfurece o espírito da máquina por 1 turno por sucesso (qualquer tentativa de usá-la vira teste de sorte). Êxito excepcional: dura até o fim da cena."
+  },
+  "Maschinegeist": {
+    "line": 12313,
+    "text": "Custo: 1 Essência. Parada de dados: Raciocínio + Informática + Sabedoria. Ação: instantânea (espírito desperto) ou prolongada (10–20 sucessos, 1 min/teste, espírito adormecido; toque; aparelho intacto).\nFalha dramática: espírito ofendido (bloqueia união por 24h). Falha: sem contato. Êxito: o corpo entra em transe e a mente funde-se à máquina por turnos iguais à Harmonia (acessa sentidos e memórias/dados da máquina; dano estrutural reflete na Vitalidade; se o corpo morrer, a psique fica presa até expirar e se perde). Êxito excepcional: duração em horas iguais à Harmonia."
+  },
+  "Criar Tecnologia": {
+    "line": 12337,
+    "text": "Custo: 1 Essência + 1 Força de Vontade. Parada de dados: Inteligência + Ofícios + Sagacidade. Ação: prolongada (5–50 sucessos; 1 turno/teste; exige materiais em massa equivalente e conhecimento/instruções).\nCria ou duplica tecnologia a partir de matéria-prima (5 sucessos: ~12 balas; 15: pistola; 50: carro ou computador)."
+  },
+  "Banimento de Seres Humanos": {
+    "line": 12475,
+    "text": "Rito 1. Parada de dados: Harmonia vs. Perseverança do alvo (se mágico; modificador −3 se alvo tiver poderes sobrenaturais). Ação: instantânea ou disputada (resistência reflexa).\nFalha dramática: fracassa e bloqueia contra o alvo na cena. Falha: permanece no mundo espiritual. Êxito: expulsa instantaneamente um ser humano ou animal vivo do mundo espiritual para o local físico equivalente mais próximo. Êxito excepcional: o alvo não pode retornar ao mundo espiritual por dias iguais à Harmonia do ritualista."
+  },
+  "Rastro Compartilhado": {
+    "line": 12507,
+    "text": "Rito 1. Parada de dados: Harmonia. Ação: prolongada (5 sucessos por companheiro de alcatéia; 1 turno/teste; exige ter provado o sangue da presa nas últimas 2 horas).\nO ritualista corta a língua com faca consagrada para que a alcatéia prove o sangue. Êxito: todos os participantes passam a rastrear a presa como se tivessem provado seu sangue. Êxito excepcional: +1 dado em todos os testes de rastreamento dessa presa."
+  },
+  "Rito da Marca Espiritual": {
+    "line": 12577,
+    "text": "Rito 1. Parada de dados: Harmonia. Ação: prolongada (15 sucessos; 1 min/teste).\nFalha dramática: perde sucessos acumulados e precisa recomeçar (vergonhoso). Êxito: inscreve marcas espirituais prateadas invisíveis (visíveis na Sombra) atestando o Renome do alvo. Êxito excepcional (20+ sucessos): +1 em testes Sociais para influenciar espíritos pelo resto da cena."
+  },
+  "Rito de Dedicação": {
+    "line": 12639,
+    "text": "Rito 1. Parada de dados: Harmonia. Ação: prolongada (10 sucessos; 1 turno/teste; alguns minutos por item).\nFalha dramática: perde sucessos. Êxito: vincula ritualmente um objeto terreno (roupa, arma, mochila com conteúdo atual etc.) à Essência do lobisomem (máximo 1 objeto por círculo de Instinto Primitivo), fazendo-o adaptar-se/fundir-se na metamorfose e acompanhar na travessia para o mundo espiritual. Êxito excepcional: o item não conta no limite de Instinto Primitivo."
+  },
+  "Rito de Renúncia": {
+    "line": 12654,
+    "text": "Rito 1. Parada de dados: Harmonia. Ação: prolongada (50 sucessos; 10 min/teste; celebrado pelo próprio suplicante).\nFalha dramática: perde sucessos e insulta a tribo/totem. Êxito: permite abandonar formalmente a tribo perdendo 1 círculo de Renome tribal (ficando livre para outro Rito de Iniciação ou viver como Lobo Fantasma). Êxito excepcional (55+ sucessos): antigos irmãos de tribo encaram a saída com mais benevolência."
+  },
+  "Rito Fúnebre": {
+    "line": 12756,
+    "text": "Rito 1. Parada de dados: Harmonia. Ação: prolongada (10 sucessos; 15 min/teste; leva ~1 hora).\nFalha dramática: desonra o falecido (−1 Social com os presentes por 1 mês). Êxito: presta honras e entrega o espírito de um lobisomem morto ao destino final (sem efeito em mortos-vivos). Êxito excepcional (15+ sucessos): +1 Social com os presentes por 1 mês."
+  },
+  "Banimento de Espíritos": {
+    "line": 12726,
+    "text": "Rito 2. Parada de dados: Harmonia vs. Resistência do espírito (alvo precisa estar confinado/imobilizado). Ação: disputada e prolongada (10 sucessos; 1 min/teste).\nFalha dramática: perde sucessos; bloqueado contra o espírito por 1 mês lunar ou ele parte. Êxito: o primeiro a atingir 10 sucessos vence — se o ritualista vencer, bane o espírito do mundo físico para a Sombra; se o espírito vencer, fica imune a banimentos por 24 horas."
+  },
+  "Bênção da Caçada Espiritual": {
+    "line": 12820,
+    "text": "Rito 2. Custo: 1 Essência. Parada de dados: Harmonia. Ação: instantânea (apenas lobisomens).\nFalha dramática/Falha: perde a Essência (falha dramática bloqueia até a noite seguinte). Êxito: durante uma cena, os dentes e garras (não armas) do beneficiário tocam e ferem espíritos efêmeros no mundo físico como se fossem sólidos. Êxito excepcional: dura até o próximo nascer ou pôr do sol."
+  },
+  "Consagração da Pedra de Toque": {
+    "line": 12794,
+    "text": "Rito 2. Parada de dados: Harmonia. Ação: prolongada (40 sucessos; 5 min/teste; realizado no locus).\nFalha dramática: objeto fica inutilizável como pedra de toque. Êxito: cria uma pedra de toque portátil ligada ao locus capaz de armazenar até 3 pontos de Essência (exuda 1 Essência por dia; consumo reflexo rende só 1 ponto e apaga o item; ação padrão extrai 1 sem perda). Êxito excepcional (45+ sucessos): armazena até 5 pontos de Essência."
+  },
+  "Convocação de Gafaretes": {
+    "line": 12894,
+    "text": "Rito 2. Parada de dados: Harmonia vs. Resistência do espírito (se tentar resistir). Ação: prolongada (40 sucessos; 1 min/teste; exige chiminage de ~200 g e diferença de Posto modifica o teste).\nFalha dramática: perde sucessos acumulados. Êxito: convoca um espírito Gafarete do tipo escolhido (precisa negociar ou submetê-lo após chegar). Êxito excepcional: −1 cumulativo em testes subsequentes do oponente na disputa."
+  },
+  "Convocação de Seres Humanos": {
+    "line": 12949,
+    "text": "Rito 2. Parada de dados: Harmonia vs. Perseverança do alvo (apenas mundo físico; mortal mais próximo em 7,5 km; +2 se adormecido ou sangue lupino). Ação: prolongada e disputada (30 sucessos; 1 min/teste; exige chiminage mortal).\nFalha dramática: perde sucessos e arrisca convocar algo hostil não humano. Êxito: o mortal sente compulsão irresistível de ir até o ritualista (dissipa se levar mais de 1 hora). Raramente usado por questões éticas."
+  },
+  "Fortalecimento das Comarcas": {
+    "line": 12995,
+    "text": "Rito 2. Parada de dados: Harmonia. Ação: prolongada (20 sucessos; 10 min/teste; leva ~1 hora; máx. 225 m²).\nFalha dramática: altera o Dromo em 1 ponto no sentido oposto por 1 hora. Êxito: aumenta ou reduz o Dromo em 1 unidade na área designada por 1 hora (não cumulativo). Êxito excepcional (25+ sucessos): dura 1 mês lunar."
+  },
+  "Rito de Contrição": {
+    "line": 13082,
+    "text": "Rito 2. Parada de dados: Harmonia. Ação: prolongada (10 sucessos por Posto do espírito; 1 min/teste).\nFalha dramática: fracassa e ofende mais o alvo. Êxito: desculpa formalmente uma ofensa grave a outro lobisomem ou espírito (não obriga perdão mágico, mas testemunhas reconhecem o esforço; narrador pode reduzir penalidades Sociais em 1–2 dados). Êxito excepcional (5+ sucessos extras): +1 em testes Sociais com o alvo por 1 mês."
+  },
+  "Rito de Dormência": {
+    "line": 13182,
+    "text": "Rito 2. Parada de dados: Harmonia. Ação: prolongada (10 sucessos por círculo do locus; 1 min/teste).\nFalha dramática: bloqueado por 24 horas. Êxito: faz um locus adormecer por até 1 mês lunar (−4 para encontrá-lo misticamente; não fornece Essência; reativável ofertando 1 Essência). Êxito excepcional (5+ sucessos extras): dura +1 mês lunar."
+  },
+  "Sangue Purificado": {
+    "line": 13150,
+    "text": "Rito 2. Parada de dados: Harmonia. Ação: instantânea (às margens de água corrente; requer pêlo/cabelo/pena e sangue do alvo).\nFalha dramática: bloqueado para o alvo por 1 semana. Êxito: apaga o rastro espiritual de sangue do alvo (quem provou seu sangue antes perde o rastro; provar de novo recupera). Êxito excepcional: −1 em rastreamento por olfato comum até o fim da cena."
+  },
+  "Caçada Sagrada": {
+    "line": 13236,
+    "text": "Rito 3. Parada de dados: Harmonia. Ação: prolongada (10 sucessos; 1 min/teste; 1 caçada por noite; alvos até Jagrete inferior).\nFalha dramática: marca o espírito errado ou atrai algo pior (sem Essência). Êxito: marca um espírito como presa até o nascer do sol — o espírito não pode sair da área, usar Numes que custem Essência nem pedir ajuda, permitindo à alcatéia caçá-lo e dividir sua Essência (deixar 1 ponto é questão de honra; destruir totalmente exige teste de degeneração se Harmonia 5+). Êxito excepcional (15+ sucessos): cada participante recupera 1 ponto de Força de Vontade."
+  },
+  "Confinamento de Espíritos": {
+    "line": 13283,
+    "text": "Rito 3. Parada de dados: Harmonia vs. Resistência do espírito (exige círculo prévio — 20 sucessos de Inteligência + Ocultismo — ou fio de prata enrolado 3×; exige condição lógica de fuga revelada a 2 testemunhas). Ação: instantânea (após círculo).\nFalha dramática: círculo rompe e espírito ganha +1 Resistência na cena. Êxito: confina o espírito na área até ser liberado, o círculo quebrar ou a condição de fuga ser cumprida (não afeta fantasmas). Êxito excepcional (5+ sucessos): drena 1 Essência do espírito para o ritualista."
+  },
+  "Confinamento de Seres Humanos": {
+    "line": 13462,
+    "text": "Rito 3. Parada de dados: Harmonia. Ação: prolongada (20 sucessos; 10 min/teste; raio máx. 50 m; exige condição de fuga ao confinar um mortal).\nFalha dramática: bloqueado por 24 horas. Êxito: por 24 horas (+24h por Essência extra gasta), barra intrusos humanos ou confina um mortal na área (sair exige Perseverança + Ocultismo menos metade da Harmonia arredondada para cima; +1 a +3 se a condição violar código moral; 1 tentativa/hora com −1 cumulativo até −5). Êxito excepcional (25+ sucessos): +4 horas."
+  },
+  "Convocação de Jagretes": {
+    "line": 13513,
+    "text": "Rito 3. Parada de dados: Harmonia vs. Resistência do espírito (se resistir). Ação: prolongada (50 sucessos; 1 min/teste; exige chiminage generosa e uivo específico).\nFalha dramática: perde sucessos acumulados. Êxito: convoca um espírito Jagrete (que precisa ser negociado ou submetido). Êxito excepcional: −1 cumulativo nos testes subsequentes do oponente na disputa."
+  },
+  "Despertar do Espírito": {
+    "line": 13549,
+    "text": "Rito 3. Parada de dados: Harmonia. Ação: prolongada (15 sucessos; 1 min/teste; não funciona em seres racionais nem objetos já despertos).\nFalha dramática: bloqueado para o alvo por 24 horas. Êxito: desperta o espírito dormente de um objeto/local (ou gera um Gafarete ligado a um animal) de Posto 1, concedendo +1 em testes para influenciá-lo pelo resto da cena. Êxito excepcional (20+ sucessos): espírito mais favorável."
+  },
+  "Rito de Cura": {
+    "line": 13662,
+    "text": "Rito 3. Custo: 2 Essência por ponto de Vitalidade recuperado (pago antes). Parada de dados: Harmonia. Ação: prolongada (5 sucessos por ponto, máx. 5 pontos; 15 min/teste; 1×/dia por alvo; apenas lobisomens).\nFalha dramática: bloqueado para os beneficiários até a noite seguinte. Êxito: repara dano agravado (até 5 pontos, distribuíveis entre aliados ao alcance das mãos; inconscientes podem usar a própria Essência)."
+  },
+  "Rito de Iniciação": {
+    "line": 13662,
+    "text": "Rito 3. Parada de dados: Harmonia. Ação: prolongada (10 sucessos; 1 min/teste; após provação e exigindo ao menos 1 círculo no Renome tribal). (Modificadores: ±2 desempenho no ordálio.)\nFalha dramática: insulta o totem (−2 Social com a tribo/ninhada por 3 meses lunares). Falha: candidato recusado (nova tentativa após 1 mês lunar). Êxito: aceita formalmente o candidato na tribo após o Juramento da Lua. Êxito excepcional: +1 Social com a tribo/ninhada por 3 meses lunares."
+  },
+  "Rito do Amor da Lua": {
+    "line": 13729,
+    "text": "Rito 3. Parada de dados: Harmonia. Ação: prolongada (10 sucessos; 1 min/teste; apenas alvos com Vantagem Sangue Lupino; exige moeda de prata).\nFalha dramática: alvo reage ao Aluamento como se tivesse −2 em Força de Vontade (mín. 1; bloqueado na cena). Êxito: pela fase lunar atual (~3 noites), o alvo resiste ao Aluamento como se tivesse +2 em Força de Vontade (máx. 10; cumulativo). Êxito excepcional (15+ sucessos): bônus sobe para +3."
+  },
+  "Rito do Rincão Escolhido": {
+    "line": 13831,
+    "text": "Rito 4. Parada de dados: Harmonia. Ação: prolongada (50 sucessos; 1 teste/dia após 4h de rito diário; focado em um locus).\nFalha dramática: perde sucessos e pode atrair espírito hostil. Êxito: por 1 ano (raio 3× influência do locus), ajusta a ressonância local conferindo +1 a todos os testes apropriados para a alcatéia e espíritos aliados. Êxito excepcional (55+ sucessos): bônus de +2 nas primeiras 24 horas."
+  },
+  "Rito dos Fetiches": {
+    "line": 13916,
+    "text": "Rito 4. Custo: 1 Essência por nível do fetiche. Parada de dados: Harmonia. Ação: prolongada (15 + 10× nível do fetiche em sucessos; 1 min/teste; requer espírito cooperativo ou confinado de Posto compatível — não Incarnae).\nFalha dramática: perde sucessos, destrói o receptáculo e liberta o espírito. Êxito: cria um fetiche com os poderes do espírito confinado."
+  },
+  "Laceração do Dromo": {
+    "line": 13975,
+    "text": "Rito 5. Parada de dados: Harmonia (modificada pela espessura do Dromo). Ação: prolongada (20 sucessos; 1 min/teste; forma Dalu).\nFalha dramática: perde sucessos (um espírito hostil pode cruzar). Êxito: abre passagem temporária no Dromo por 1 turno longe de qualquer locus (humanos/vampiros sem Essência exigem 1 FV + Autocontrole + Perseverança). Êxito excepcional (25+ sucessos): maioria dos espíritos próximos foge ao sentir a abertura."
+  },
+  "Recolhimento da Sombra": {
+    "line": 13987,
+    "text": "Rito 5. Custo: 10 + 20× nível do locus em Essência (alcatéia colabora com 1/hora + até 3 no sangue e 1/hora por membro; exige pedras de toque e não funciona em Ermo). Parada de dados: Harmonia (e Vigor + Ocultismo por hora). Ação: prolongada (20 + 5× nível do locus em sucessos; 1 hora/teste).\nFalha dramática: perde sucessos e toda a Essência investida até ali. Êxito: cria um novo locus permanente no objeto focado. A cada hora após a primeira, todos testam Vigor + Ocultismo (−1 a cada duas horas após a primeira; falha = −2 no próximo; falha dramática = desmaia, e se for o ritualista o rito falha). Com 25 sucessos cria locus 1; cada +5 sucessos e +20 Essência eleva em +1 círculo."
+  }
+}

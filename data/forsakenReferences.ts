@@ -1,8 +1,11 @@
 import { firstEditionGiftCatalog, firstEditionRiteCatalog } from './forsaken1Powers';
+import forsaken1PowerTextsJson from './forsaken1PowerTexts.json' with { type: 'json' };
 import forsaken2PowerTextsJson from './forsaken2PowerTexts.json' with { type: 'json' };
 import { auspices, forsakenPowers, tribes } from '../lib/forsaken';
 
+const forsaken1PowerTexts = forsaken1PowerTextsJson as Record<string, { line: number; text: string }>;
 const forsaken2PowerTexts = forsaken2PowerTextsJson as Record<string, string>;
+const FORSAKEN1_DOC_URL = 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Lobisomem%20os%20Destitu%C3%ADdos%201ed%20ptbr%20ocr%20(Cr%C3%B4nica%20das%20Trevas)';
 
 const first: Record<string, string> = {
   'Criação de personagem': 'Distribua Atributos (5/4/3), Habilidades (11/7/4) e três Especializações como na base mortal de 2004. Aplique o modelo Uratha e então gaste sete círculos em Vantagens.',
@@ -10,9 +13,6 @@ const first: Record<string, string> = {
   Tribo: 'A Tribo concede um círculo de Renome primário e suas listas de Dons. Lobos Fantasmas são independentes e recebem o Renome do Augúrio e o Renome de escolha livre.',
   Dons: 'Escolha um Dom de uma lista de Augúrio, um de uma lista da Tribo e um de escolha livre. Lobos Fantasmas usam uma lista comum no lugar da lista tribal. O círculo mais alto de Dom não pode ultrapassar o maior Renome primário. Os Dons lunares são restritos ao próprio Augúrio.',
   Ritos: 'Você pode trocar a escolha livre de Dom por Rituais 1 e um rito de nível 1. O exemplo de criação também compra um segundo rito de nível 1 por um círculo de Vantagem.',
-  'Odor Verdadeiro': 'Dom de primeiro círculo da Meia-Lua. É a escolha de Augúrio no exemplo de criação do Elodoth.',
-  Camuflagem: 'Dom de segundo círculo de Dissimulação. É a escolha tribal no exemplo de criação de um Uratha que Caça nas Trevas.',
-  'Rastro Compartilhado': 'Rito de primeiro círculo que permite compartilhar o odor da presa. É o rito escolhido no exemplo de criação.',
   Harmonia: 'Harmonia mede a relação do personagem com os lados humano e lupino de sua existência. O valor inicial padrão é 7 e a Essência inicial é igual a essa Harmonia.',
   'Instinto Primitivo': 'O Instinto Primitivo começa em 1 e pode ser aumentado com pontos de Vantagem.',
   Experiência: 'Atributo: novo índice × 5. Habilidade: novo índice × 3. Especialização: 3. Dom ou Ritual relacionado: novo índice × 5. Outro Dom: novo índice × 7. Rito: nível × 2. Vantagem: novo índice × 2, salvo Totem, que custa 3 por círculo. Instinto Primitivo: novo índice × 8. Renome primário: novo índice × 6. Outro Renome: novo índice × 8. Harmonia: novo índice × 3. Força de Vontade: 8.',
@@ -60,8 +60,19 @@ export function forsakenReference(edition: 'forsaken1' | 'forsaken2', name: stri
   if (!revised && !text) {
     const gift = firstEditionGiftCatalog.find(item => item.name === name);
     const rite = firstEditionRiteCatalog[name];
-    if (gift) text = `Dom de ${gift.group} · ${'●'.repeat(gift.level)}.`;
-    else if (rite) text = `Rito · ${'●'.repeat(rite)}.`;
+    const entry = forsaken1PowerTexts[name];
+    if (gift || rite) {
+      const header = gift ? `Dom de ${gift.group} · ${'●'.repeat(gift.level)}.` : `Rito · ${'●'.repeat(rite)}.`;
+      return {
+        title: name,
+        text: entry ? `${header}\n\n${entry.text}` : header,
+        language: 'pt-BR' as const,
+        source: entry
+          ? `Lobisomem: Os Destituídos, 1ª edição · transcrição em docs, linha ${entry.line} · PT-BR revisado`
+          : 'Lobisomem: Os Destituídos, 1ª edição · criação de personagens · consulta resumida',
+        ...(entry ? { sourceUrl: `${FORSAKEN1_DOC_URL}#L${entry.line}` } : {}),
+      };
+    }
   }
   if (!text) return;
   return { title: name, text, language: 'pt-BR' as const, source: revised
