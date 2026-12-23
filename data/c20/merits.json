@@ -1,0 +1,1634 @@
+[
+  {
+    "id": "acute-sense",
+    "name": "Sentido Aguçado",
+    "originalName": "Acute Sense",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      1
+    ],
+    "page": 176,
+    "sourceLine": 9825,
+    "description": "Você possui um sentido excepcionalmente apurado: audição, tato, olfato, visão ou paladar. A dificuldade de todos os testes envolvendo o sentido em questão é reduzida em 2."
+  },
+  {
+    "id": "ambidextrous",
+    "name": "Ambidestro",
+    "originalName": "Ambidextrous",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      1
+    ],
+    "page": 177,
+    "sourceLine": 9870,
+    "description": "Você possui um alto grau de destreza na mão não dominante e pode realizar tarefas com a mão \"errada\" sem penalidade. As regras para realizar múltiplas ações continuam se aplicando, mas você não sofre penalidade de dificuldade ao usar duas armas ou quando for forçado a utilizar sua mão secundária."
+  },
+  {
+    "id": "double-jointed",
+    "name": "Dupla Articulação",
+    "originalName": "Double-Jointed",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      1
+    ],
+    "page": 177,
+    "sourceLine": 9877,
+    "description": "Você é extraordinariamente flexível. Reduza em 2 a dificuldade de qualquer teste que envolva flexibilidade corporal. Espremer-se por um espaço minúsculo é um exemplo de uso desta Qualidade.\n\nRestrição: um personagem não pode possuir esta Qualidade em conjunto com o Defeito Aleijado (Lame)."
+  },
+  {
+    "id": "friendly-face",
+    "name": "Rosto Amigável",
+    "originalName": "Friendly Face",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      1
+    ],
+    "page": 177,
+    "sourceLine": 9882,
+    "description": "Você tem um rosto em que estranhos tendem a confiar. O efeito não desaparece mesmo se você tentar ser autodepreciativo, concedendo dificuldade -2 em todos os testes Sociais apropriados (sim para primeiras impressões, não para Intimidação, por exemplo) quando um estranho estiver envolvido. Esta Qualidade funciona apenas no primeiro encontro."
+  },
+  {
+    "id": "poison-resistance",
+    "name": "Resistência a Veneno",
+    "originalName": "Poison Resistance",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      1
+    ],
+    "page": 177,
+    "sourceLine": 9891,
+    "description": "Pode ser que você tenha uma resistência natural ou que tenha desenvolvido defesas contra todos os tipos conhecidos de venenos. Sempre que precisar fazer um teste de absorção contra os efeitos de um veneno ou toxina, reduza sua dificuldade em 3."
+  },
+  {
+    "id": "wheelman",
+    "name": "Piloto Nato",
+    "originalName": "Wheelman",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      1
+    ],
+    "page": 177,
+    "sourceLine": 9832,
+    "description": "Você tem uma afinidade natural para dirigir veículos motorizados com rodas. A dificuldade de todos os testes que exijam manobras de direção arriscadas ou especialmente difíceis é reduzida em 2."
+  },
+  {
+    "id": "crack-shot",
+    "name": "Atirador de Elite",
+    "originalName": "Crack Shot",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      2
+    ],
+    "page": 177,
+    "sourceLine": 9840,
+    "description": "Seja empunhando uma arma de fogo, arco ou dardo, você acerta seu alvo com grande precisão. Você não recebe aumento de dificuldade ao mirar em qualquer região específica do corpo e reduz em 1 a dificuldade de testes que não envolvam mira localizada."
+  },
+  {
+    "id": "dexterous-toes",
+    "name": "Dedos dos Pés Hábeis",
+    "originalName": "Dexterous Toes",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      2
+    ],
+    "page": 177,
+    "sourceLine": 9846,
+    "description": "Qualquer coisa que você consiga fazer com as mãos (disparar uma arma, desenhar, tocar um instrumento musical etc.) pode ser feita igualmente bem usando os pés. A sociedade educada costuma desaprovar tal comportamento, mas sluagh e pooka riem dessa frescura."
+  },
+  {
+    "id": "granite-skin",
+    "name": "Pele de Granito",
+    "originalName": "Granite Skin",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      2
+    ],
+    "page": 177,
+    "sourceLine": 9852,
+    "description": "Uma característica mais comum entre trolls e barretes vermelhos (redcaps), a Pele de Granito é literalmente uma camada epidérmica de pedra fina e dura. Você é muito mais resistente do que normalmente seria, mas sofre o efeito indesejável de deixar pequenas lascas de pedra para trás toda vez que se dobra ou flexiona.\n\nVocê possui o equivalente a uma armadura cota de malha em tempo integral (ver p. 285 do livro básico). A Pele de Granito não causa penalidade de Destreza, mas impõe dificuldade +1 em todos os testes que envolvam mover-se silenciosamente."
+  },
+  {
+    "id": "murderous-mien",
+    "name": "Semblante Assassino",
+    "originalName": "Murderous Mien",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      2
+    ],
+    "page": 177,
+    "sourceLine": 9869,
+    "description": "Algo em seu semblante feérico (mien) grita perigo. Infâmias passadas marcam sua aparência como feridas abertas. Com um olhar ou gesto, você pode aterrorizar outro changeling até a obediência.\n\nQuaisquer testes que você fizer para ameaçar ou coagir changelings e humanos tocados pelas fadas (faetouched) têm sua dificuldade reduzida em 3. Outros seres acham você perturbador, impondo dificuldade +1 em tentativas de encantá-los ou cativá-los."
+  },
+  {
+    "id": "nightsight",
+    "name": "Visão Noturna",
+    "originalName": "Nightsight",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      2
+    ],
+    "page": 177,
+    "sourceLine": 9877,
+    "description": "A noite cega muitos olhos, mas não os seus. Independentemente das condições de iluminação, seus olhos se ajustam automaticamente, permitindo que você enxergue igualmente bem ao meio-dia, à meia-noite ou ao entrar na escuridão total. O ajuste é instantâneo: se você estiver em um quarto escuro e alguém acender uma vela, você não fica ofuscado."
+  },
+  {
+    "id": "surreal-beauty",
+    "name": "Beleza Surreal",
+    "originalName": "Surreal Beauty",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      2
+    ],
+    "page": 177,
+    "sourceLine": 9887,
+    "description": "Você possui uma beleza muito além da dos mortais comuns, perturbadora em sua perfeição. As pessoas ficam admiradas diante de sua forma ideal, porém alienígena, enquanto uma náusea inexplicável aflora subconscientemente.\n\nReduza em 3 a dificuldade de qualquer teste em que você tente atrair a atenção de um changeling ou indivíduo tocado pelas fadas (faetouched), ou conquistá-lo com sua aparência. Outros seres consideram sua beleza sobrenatural e artificial, impondo dificuldade +1 em tentativas de conquistar sua confiança."
+  },
+  {
+    "id": "increased-pain-threshold",
+    "name": "Limiar de Dor Elevado",
+    "originalName": "Increased Pain Threshold",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      3
+    ],
+    "page": 178,
+    "sourceLine": 9905,
+    "description": "Você sente dor tanto quanto os outros; ela apenas não o afeta no mesmo grau. As lendas estão repletas de contos de heróis que continuam lutando mesmo mortalmente feridos, desabando na morte somente depois que a batalha é vencida.\n\nA penalidade de dados para cada um dos seus Níveis de Vitalidade é reduzida em um nível. Por exemplo, um troll que esteja Machucado (Hurt) reage como se estivesse Escoriado (Bruised), e só fica incapaz de agir quando é morto."
+  },
+  {
+    "id": "perfect-balance",
+    "name": "Equilíbrio Perfeito",
+    "originalName": "Perfect Balance",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      3
+    ],
+    "page": 178,
+    "sourceLine": 9913,
+    "description": "Seja por treinamento constante ou habilidade herdada, seu senso de equilíbrio se assemelha ao de um artista de circo ou de um pássaro sobre um fio. É muito improvável que você caia durante a vida. Você pode tropeçar, mas sempre recuperará o apoio antes de perder completamente o pé ou a firmeza das mãos. Esta Qualidade funciona para ações como andar na corda bamba, atravessar gelo e escalar montanhas. Todas as dificuldades envolvendo tais feitos são reduzidas em 3."
+  },
+  {
+    "id": "prehensile-tongue-tail",
+    "name": "Língua ou Cauda Preênsil",
+    "originalName": "Prehensile Tongue/Tail",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      2,
+      4
+    ],
+    "page": 178,
+    "sourceLine": 9922,
+    "description": "Um membro preênsil adicional é uma característica útil, embora potencialmente repulsiva, de se possuir.\n\n2 pontos (Língua Preênsil): sua língua atua como um membro de 60 cm (2 pés) de comprimento, capaz de agarrar e empunhar objetos. Embora não seja a melhor das armas, pode ser usada para cutucar olhos ou desferir um tapa nojento. Enquanto a língua estiver estendida, a fala é incompreensível. Para usar a língua preênsil com sucesso, você deve testar Destreza + Atletismo (dificuldade 7). Um sucesso concede controle total do membro extra pela cena. Uma falha indica que a tentativa específica fracassa; uma falha crítica deixa a língua projetada e mole de forma repulsiva pela frente do rosto.\n\n4 pontos (Cauda Preênsil): você possui uma cauda semelhante à de um macaco, com 60 cm (2 pés) de comprimento, capaz de realizar tarefas manuais simples, como apertar botões e levantar objetos com uma Força igual à metade do valor do changeling (arredondado para cima). Uma cauda preênsil pode empunhar uma arma utilizando um valor de Armas Brancas (Melee) igual à metade da graduação do changeling (arredondado para cima). Você pode usar uma cauda preênsil com a mesma destreza de qualquer um de seus outros membros."
+  },
+  {
+    "id": "sex-appeal",
+    "name": "Apelo Sexual",
+    "originalName": "Sex Appeal",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      3
+    ],
+    "page": 178,
+    "sourceLine": 9944,
+    "description": "Você atribui isso à sua aparência e charme, mas a verdade sombria é que você possui um nível perigoso, e talvez inconsciente, de controle sobre seus feromônios. Sua sensualidade atrai amantes como mariposas para a chama. Você é o centro irresistível das atenções em qualquer reunião.\n\nTodos os testes em que a atração sexual for relevante têm sua dificuldade reduzida em 3. Esta Qualidade não pode ser usada para seduzir alguém que não possua uma base mínima de atração sexual pelo personagem."
+  },
+  {
+    "id": "huge-size",
+    "name": "Corpo Grande",
+    "originalName": "Huge Size",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      4
+    ],
+    "page": 178,
+    "sourceLine": 9954,
+    "description": "Seu aspecto mortal é anormalmente grande em estatura e massa, ultrapassando 2,08 m (6'10\") de altura e pesando mais de 136 kg (300 libras — bem acima de dois metros e mais de 130 kg). Você chama extremamente a atenção em público, mas ganha exatamente +1 Nível de Vitalidade Escoriado (Bruised) adicional."
+  },
+  {
+    "id": "eidetic-taste",
+    "name": "Paladar Eidético",
+    "originalName": "Eidetic Taste",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      4
+    ],
+    "page": 179,
+    "sourceLine": 9962,
+    "description": "Possuída mais comumente por barretes vermelhos (redcaps), o Paladar Eidético permite que você se lembre do sabor de tudo o que já comeu e seja capaz de identificá-lo instantaneamente se prová-lo novamente. Além disso, você recebe a habilidade de sentir onde está a fonte mais próxima daquele sabor. Se você já deu uma mordida em alguém, isso serve como uma excelente forma de rastrear aquela refeição. Changelings criativos encontraram outros usos para este poder, incluindo rastrear venenos."
+  },
+  {
+    "id": "blessing-of-atlas",
+    "name": "Bênção de Atlas",
+    "originalName": "Blessing of Atlas",
+    "kind": "merit",
+    "category": "Físico",
+    "costs": [
+      5
+    ],
+    "page": 179,
+    "sourceLine": 9972,
+    "description": "Notável entre trolls e vista como um verdadeiro milagre entre os demais kiths, a Bênção de Atlas aumenta permanentemente sua Força em 1 ponto e eleva em 1 o limite máximo potencial do Atributo Força. Você é apenas ligeiramente maior do que seus companheiros, mas esculpido como se fosse talhado em mármore. Caso outros descubram que você possui esta Qualidade, esperarão que você aja como um herói ou o temerão como um senhor da guerra em ascensão."
+  },
+  {
+    "id": "addiction",
+    "name": "Vício",
+    "originalName": "Addiction",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      1,
+      2,
+      3
+    ],
+    "page": 179,
+    "sourceLine": 9981,
+    "description": "Você sofre de um vício em uma substância ou experiência. Se o vício for em algo sedativo e não for possível obter uma dose, você deve testar para evitar disparar um ganho de Banalidade temporária, enquanto as brumas do torpor o corroem. Se o vício for em algo estimulante e não for possível obter uma dose, o Narrador pode optar por lhe atribuir um ponto de Pesadelo (Nightmare) ou até mesmo um Desequilíbrio (Imbalance).\n\n1 ponto: o vício deve ser saciado semanalmente.\n\n2 pontos: o vício deve ser saciado diariamente.\n\n3 pontos: o vício deve ser saciado após uma hora de sobriedade."
+  },
+  {
+    "id": "allergic",
+    "name": "Alérgico",
+    "originalName": "Allergic",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "page": 179,
+    "sourceLine": 9993,
+    "description": "Você é alérgico a uma substância.\n\n1 ponto: você apresenta urticária, espirros ou tontura após contato prolongado com seu alérgeno.\n\n2 pontos: a área afetada incha desconfortavelmente, aumentando todas as dificuldades em 1.\n\n3 pontos: sua reação o incapacita de fato, aumentando todas as dificuldades em 3.\n\n+1 ponto adicional (até 4 pontos): se a substância for realmente comum em sua crônica, acrescente 1 ponto ao valor deste Defeito.\n\nNota para barretes vermelhos (redcaps): um barrete vermelho que acidentalmente coma algo a que é alérgico está em apuros. Um teste de Vigor é exigido; caso contrário, ele vomitará imediatamente tudo o que estiver em seu estômago. Além disso, sempre que quiser realizar qualquer ação mais extenuante do que caminhar durante a próxima meia hora, será necessário um teste de Força de Vontade para ver se outro ataque de náusea ocorre."
+  },
+  {
+    "id": "asthma",
+    "name": "Asma",
+    "originalName": "Asthma",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      1
+    ],
+    "page": 179,
+    "sourceLine": 10008,
+    "description": "Você tem dificuldade em realizar tarefas extenuantes porque não consegue respirar adequadamente. Com asma, seus pulmões puxam apenas uma fração do ar necessário. Sempre que fizer um grande esforço físico, você deve fazer um teste de Vigor; em caso de falha, ficará incapaz de realizar qualquer ação na rodada seguinte enquanto tenta recuperar o fôlego."
+  },
+  {
+    "id": "bad-sight",
+    "name": "Visão Deficiente",
+    "originalName": "Bad Sight",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      1,
+      3,
+      6
+    ],
+    "page": 179,
+    "sourceLine": 9962,
+    "description": "Sua visão é defeituosa. A dificuldade de quaisquer testes envolvendo o uso da visão é aumentada em 2.\n\n1 ponto: a condição pode ser corrigida com óculos ou lentes de contato.\n\n3 pontos: a condição é severa demais para ser corrigida.\n\n6 pontos: você é cego; a dificuldade de todos os testes baseados em Destreza é aumentada em 2 e testes de Percepção baseados puramente na visão falham automaticamente."
+  },
+  {
+    "id": "impaired-hearing",
+    "name": "Audição Prejudicada",
+    "originalName": "Impaired Hearing",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      1,
+      2,
+      4
+    ],
+    "page": 179,
+    "sourceLine": 9971,
+    "description": "Sua audição é defeituosa. A dificuldade de quaisquer testes envolvendo escutar é aumentada em 2.\n\n1 ponto: a condição pode ser corrigida com aparelho auditivo ou implante auricular.\n\n2 pontos: a condição é severa demais para ser corrigida.\n\n4 pontos: você é completamente surdo e todos os testes baseados em audição falham automaticamente."
+  },
+  {
+    "id": "short",
+    "name": "Baixa Estatura",
+    "originalName": "Short",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      1
+    ],
+    "page": 179,
+    "sourceLine": 9979,
+    "description": "Você está bem abaixo da altura média e descobre que este mundo não foi construído para changelings de sua estatura. Você sofre uma penalidade de dificuldade +2 em todos os testes de perseguição, e você e o Narrador devem assegurar que sua altura seja levada em conta em todas as situações. Em certas circunstâncias, isso lhe concederá bônus para se esconder."
+  },
+  {
+    "id": "twitch",
+    "name": "Tique Nervoso",
+    "originalName": "Twitch",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      1
+    ],
+    "page": 179,
+    "sourceLine": 9986,
+    "description": "Você apresenta algum tipo de movimento repetitivo que se manifesta em momentos de estresse e entrega claramente sua identidade. Exemplos incluem uma tosse nervosa, torcer constantemente as mãos, estalar os nós dos dedos e assim por diante. Custa 1 ponto de Força de Vontade abster-se de manifestar seu tique."
+  },
+  {
+    "id": "deformed",
+    "name": "Deformado",
+    "originalName": "Deformed",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      2,
+      3
+    ],
+    "page": 179,
+    "sourceLine": 9993,
+    "description": "Uma desfiguração torna sua aparência perturbadora e memorável. Quando na presença daqueles que julgam com base na aparência, a dificuldade de testes relacionados à interação social é aumentada em 2. Você não pode possuir graduação de Aparência superior a 2.\n\n3 pontos: além do efeito anterior, sua deformidade também aumenta em 2 a dificuldade para testes de um Atributo Físico escolhido, pois ela afeta sua mobilidade."
+  },
+  {
+    "id": "too-human",
+    "name": "Humano Demais",
+    "originalName": "Too Human",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      2,
+      5
+    ],
+    "page": 179,
+    "sourceLine": 10002,
+    "description": "Seu lado feérico luta para atravessar seu aspecto mortal.\n\n2 pontos: todos os changelings o encaram com cautela e desconfiança. Testes Sociais aumentam de dificuldade em 2 até que você realize uma ação que prove indiscutivelmente sua natureza feérica.\n\n5 pontos: a cautela que outros changelings sentem em relação a você transforma-se em antipatia, e você também perde um dos Direitos de Nascimento (Birthrights) do seu kith. Você escolhe qual sacrificar."
+  },
+  {
+    "id": "lame",
+    "name": "Aleijado",
+    "originalName": "Lame",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      3
+    ],
+    "page": 179,
+    "sourceLine": 10011,
+    "description": "Suas pernas estão lesionadas ou impedidas de funcionar eficazmente. A dificuldade de todos os testes relacionados a movimento aumenta em 2.\n\nRestrição: um personagem não pode escolher este Defeito em conjunto com a Qualidade Dupla Articulação (Double-Jointed)."
+  },
+  {
+    "id": "parfum-de-goat",
+    "name": "Perfume de Bode",
+    "originalName": "Parfum de Goat",
+    "kind": "flaw",
+    "category": "Físico",
+    "costs": [
+      4
+    ],
+    "page": 180,
+    "sourceLine": 10020,
+    "description": "O almíscar de bode é um odor único e horrível que faz os olhos lacrimejarem. Você é um sachê ambulante de cheiro caprino. Este Defeito não se restringe aos sátiros (satyrs), mas é mais comum entre eles. Sátiros e barretes vermelhos (redcaps) não se incomodam com o seu almíscar.\n\nOutros kiths precisam ser convencidos a não manter distância de você, não importa a situação. Isso prejudica suas chances de romance, títulos e até conversas simples. A dificuldade de todos os testes Sociais envolvendo quaisquer seres dotados de olfato — exceto sátiros e barretes vermelhos — é aumentada em 3."
+  },
+  {
+    "id": "common-sense",
+    "name": "Bom Senso",
+    "originalName": "Common Sense",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      1
+    ],
+    "page": 180,
+    "sourceLine": 10033,
+    "description": "Você possui uma significativa sabedoria prática e cotidiana. Sempre que estiver prestes a agir de maneira contrária ao bom senso, o Narrador pode fazer sugestões ou alertas sobre as implicações daquela ação. Esta é uma Qualidade muito útil para jogadores iniciantes ainda não familiarizados com o jogo."
+  },
+  {
+    "id": "concentration",
+    "name": "Concentração",
+    "originalName": "Concentration",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      1
+    ],
+    "page": 180,
+    "sourceLine": 10040,
+    "description": "Nockers possuem uma maneira extraordinária de bloquear distrações, mas esta Qualidade não se limita a esse kith. Você não é afetado por quaisquer penalidades decorrentes de circunstâncias distrativas (por exemplo, ruídos altos, luzes estroboscópicas ou um troll segurando você de cabeça para baixo).\n\nRestrição: esta Qualidade não pode ser adquirida junto com o Defeito Distraído (Absent-Minded)."
+  },
+  {
+    "id": "higher-purpose",
+    "name": "Propósito Superior",
+    "originalName": "Higher Purpose",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      1
+    ],
+    "page": 180,
+    "sourceLine": 10046,
+    "description": "Todos os changelings têm alguma visão de seu caminho, mas você possui um comprometimento especial com o seu. Você não se preocupa com assuntos mesquinhos, porque seu propósito superior é tudo. Embora às vezes aja de maneira contrária às necessidades de sobrevivência, seu propósito lhe concede grande força pessoal. A dificuldade de qualquer teste que tenha relação com esse propósito superior é reduzida em 2. Decida qual é o seu propósito superior e certifique-se de discuti-lo com o Narrador."
+  },
+  {
+    "id": "introspection",
+    "name": "Introspecção",
+    "originalName": "Introspection",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      1
+    ],
+    "page": 180,
+    "sourceLine": 10056,
+    "description": "Você medita rotineiramente sobre seus próprios motivos ocultos, aplicando essa reflexão a outros semelhantes a você. Por meio desse exercício noturno, sua incrível percepção reduz em 2 a dificuldade quando você realiza uma ação baseada em Percepção contra alguém da sua Corte (Court)."
+  },
+  {
+    "id": "language",
+    "name": "Idioma",
+    "originalName": "Language",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      1
+    ],
+    "page": 180,
+    "sourceLine": 10064,
+    "description": "Você conhece um idioma adicional além do seu nativo. Você pode adquirir esta Qualidade múltiplas vezes, cada compra refletindo um idioma diferente."
+  },
+  {
+    "id": "lightning-calculator",
+    "name": "Calculadora Humana",
+    "originalName": "Lightning Calculator",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      1
+    ],
+    "page": 180,
+    "sourceLine": 10071,
+    "description": "Você é um prodígio quando se trata de aritmética mental, o que o torna talentoso para trabalhar com computadores ou fazer apostas em corridas. A dificuldade de todos os testes relevantes é reduzida em 2."
+  },
+  {
+    "id": "mechanical-aptitude",
+    "name": "Aptidão Mecânica",
+    "originalName": "Mechanical Aptitude",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      1
+    ],
+    "page": 180,
+    "sourceLine": 10020,
+    "description": "Você é naturalmente hábil com todos os tipos de dispositivos mecânicos. A dificuldade de todos os testes para compreender, reparar ou operar qualquer dispositivo mecânico é reduzida em 2. Esta Qualidade não ajuda você a dirigir. Ela afeta tanto sua aptidão com objetos mecânicos quiméricos quanto com os mundanos."
+  },
+  {
+    "id": "specific-interests",
+    "name": "Interesses Específicos",
+    "originalName": "Specific Interests",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      1
+    ],
+    "page": 180,
+    "sourceLine": 10027,
+    "description": "Você é especializado em um campo obscuro, arcano ou de nicho e, especificamente sobre esse assunto, é uma verdadeira enciclopédia. Escolha uma área rara de conhecimento. Nesse campo, reduza em 2 a dificuldade para todos os testes mentais. Exemplos incluem o estudo de uma língua morta, um hobby culturalmente específico, conhecimento especializado sobre nomes de demônios míticos e domínio biográfico profundo de uma celebridade."
+  },
+  {
+    "id": "eidetic-memory",
+    "name": "Memória Eidética",
+    "originalName": "Eidetic Memory",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      2
+    ],
+    "page": 180,
+    "sourceLine": 10036,
+    "description": "Você se lembra, com detalhes perfeitos, das coisas que vê e ouve. Documentos, fotografias, conversas etc. podem ser gravados na memória com mínima concentração. Se você, como jogador, esquecer uma informação importante que o Narrador acredita que seu personagem recordaria, o Narrador lhe relembrará. Sob condições estressantes envolvendo inúmeras distrações, você deve realizar um teste de Percepção + Prontidão para se concentrar e absorver o que seus sentidos detectam."
+  },
+  {
+    "id": "loyal-heart",
+    "name": "Coração Leal",
+    "originalName": "Loyal Heart",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      2
+    ],
+    "page": 180,
+    "sourceLine": 10046,
+    "description": "Embora todos os feéricos tenham consciência dos laços dos juramentos, para você eles possuem uma natureza quase religiosa. Sempre que estiver sobrecarregado, a lembrança de seus deveres basta para lhe dar força para perseverar.\n\nEm termos de jogo, você reduz em 3 a dificuldade de testes relacionados ao cumprimento dos seus juramentos. Da mesma forma, o poder do seu senso de dever pode ser suficiente para permitir imunidade temporária a outros efeitos sobrenaturais (a critério do Narrador). Nenhum ponto de Força de Vontade pode ser gasto em ações ligadas à quebra de juramentos. Este efeito não é cumulativo com a Qualidade Amor Verdadeiro (True Love, p. 186), embora ambos possam ser combinados para fins de interpretação."
+  },
+  {
+    "id": "natural-linguist",
+    "name": "Linguista Natural",
+    "originalName": "Natural Linguist",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      2
+    ],
+    "page": 180,
+    "sourceLine": 10061,
+    "description": "O changeling viajado conhece a utilidade de compreender muitos idiomas. Você pode reduzir em 3 a dificuldade de qualquer tarefa envolvendo o estudo de línguas escritas ou faladas, e cada compra da Qualidade Idioma (Language) lhe concede dois idiomas em vez de apenas um."
+  },
+  {
+    "id": "iron-will",
+    "name": "Vontade de Ferro",
+    "originalName": "Iron Will",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      3
+    ],
+    "page": 180,
+    "sourceLine": 10070,
+    "description": "Para seus detratores, sua cabeça é feita de pedra. Na verdade, sua determinação e teimosia o tornam inabalável assim que decide algo. Personagens que tentem qualquer magia de alteração mental contra você sofrem dificuldade +3, até uma dificuldade máxima de 9. Esta Qualidade não afeta poderes que lidam com emoções.\n\nPré-requisito: personagens com Força de Vontade inferior a 5 não podem adquirir esta Qualidade."
+  },
+  {
+    "id": "master-craftsman",
+    "name": "Mestre Artesão",
+    "originalName": "Master Craftsman",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      3
+    ],
+    "page": 181,
+    "sourceLine": 10086,
+    "description": "Ao projetar, construir ou consertar algo, a dificuldade dos seus testes é reduzida em 2. Além disso, você precisa de 3 sucessos a menos em quaisquer testes estendidos exigidos ao trabalhar em projetos grandes ou complexos."
+  },
+  {
+    "id": "gut-instincts",
+    "name": "Instintos Viscerais",
+    "originalName": "Gut Instincts",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      4
+    ],
+    "page": 181,
+    "sourceLine": 10092,
+    "description": "Você possui uma linha direta com seus instintos mais primitivos e se beneficia da capacidade de agir sem pensar primeiro. Você pode nem sempre saber por que faz o que faz, mas quando a poeira baixa percebe que tomou a decisão correta. Esta Qualidade anula os efeitos de surpresa e permite que você aja normalmente, embora possa apenas defender-se. Em casos nos quais não for surpreendido, você pode antecipar a ação do seu oponente."
+  },
+  {
+    "id": "jack-of-all-trades",
+    "name": "Pau para Toda Obra",
+    "originalName": "Jack-Of-All-Trades",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      5
+    ],
+    "page": 181,
+    "sourceLine": 10101,
+    "description": "Você possui uma vasta reserva de perícias e conhecimentos variados obtidos por meio de longas viagens, empregos que já teve ou pura versatilidade prática. Você possui automaticamente 1 ponto em todas as paradas de dados de Perícias e Conhecimentos. Trata-se de um nível ilusório, usado para simular um amplo leque de aptidões. Caso gaste experiência em qualquer Perícia ou Conhecimento não treinado, você ainda deve pagar o custo em pontos correspondente ao primeiro nível."
+  },
+  {
+    "id": "because-i-think-i-can",
+    "name": "Porque Eu Acho Que Consigo",
+    "originalName": "Because I Think I Can",
+    "kind": "merit",
+    "category": "Mental",
+    "costs": [
+      6
+    ],
+    "page": 181,
+    "sourceLine": 10110,
+    "description": "Quando você declara que vai gastar um ponto de Força de Vontade e rolar por sucessos, sua autoconfiança pode permitir que você receba o benefício desse gasto sem perder o ponto de Força de Vontade. Você não perde o ponto de Força de Vontade a menos que falhe no teste. Esta Qualidade também impede que você obtenha uma falha crítica. Ela só pode ser utilizada quando a dificuldade do seu teste for 6 ou maior."
+  },
+  {
+    "id": "impatient",
+    "name": "Impaciente",
+    "originalName": "Impatient",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      1
+    ],
+    "page": 181,
+    "sourceLine": 10118,
+    "description": "Agir sempre supera ficar parado, e esperar é coisa de Rabugentos (grumps). Uma vez por história, se você for forçado a ficar esperando em vez de agir, faça um teste de Força de Vontade (dificuldade 5). Uma falha o leva a insistir repetidamente na ação, para provável irritação do seu bando (motley). Se eles não seguirem seu conselho, você provavelmente agirá mesmo diante das tentativas deles de impedi-lo."
+  },
+  {
+    "id": "nightmares",
+    "name": "Pesadelos",
+    "originalName": "Nightmares",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      1
+    ],
+    "page": 181,
+    "sourceLine": 10126,
+    "description": "Você vivencia pesadelos terríveis sempre que dorme, sua consciência tocando alguma região proibida do Sonhar. Lembranças fragmentadas o assombram durante suas horas desperto. Ao acordar, você deve fazer um teste de Força de Vontade (dificuldade 7) ou somar +2 à dificuldade de todas as ações até dormir novamente. Uma falha crítica no teste de Força de Vontade indica que, mesmo acordado, você acredita estar preso em um pesadelo."
+  },
+  {
+    "id": "amnesia",
+    "name": "Amnésia",
+    "originalName": "Amnesia",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      2
+    ],
+    "page": 181,
+    "sourceLine": 10135,
+    "description": "Sua vida é uma página em branco. Contudo, seu passado sombrio pode um dia voltar para assombrá-lo, e o Narrador não tem obrigação de ser misericordioso. Você pode, se desejar, escolher até 5 pontos de outros Defeitos, deixando ao Narrador a tarefa de especificar posteriormente quais são eles. Ao longo da crônica, você e seu personagem irão descobri-los lentamente."
+  },
+  {
+    "id": "curiosity",
+    "name": "Curiosidade",
+    "originalName": "Curiosity",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      2
+    ],
+    "page": 182,
+    "sourceLine": 10149,
+    "description": "Você é naturalmente curioso, e sua curiosidade facilmente sobrepuja o bom senso. Para resistir à tentação, faça um teste de Força de Vontade. A dificuldade varia conforme a tentação: dificuldade 5 para coisas simples como \"O que será que há dentro desse armário?\", mas dificuldade 9 para coisas como \"Por que jovens estão desaparecendo perto da propriedade do barão? Vou entrar escondido para investigar.\""
+  },
+  {
+    "id": "phobia",
+    "name": "Fobia",
+    "originalName": "Phobia",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      2,
+      4
+    ],
+    "page": 182,
+    "sourceLine": 10165,
+    "description": "De medo de palhaços a pavor do escuro, toda a gama de fobias existe entre os Kithain, capaz de apavorar até o mais bravo dos changelings.\n\n2 pontos: um teste de Força de Vontade supera o objeto do seu medo toda vez que você o encontra. A dificuldade é determinada pelo Narrador. Se falhar, você deve recuar diante do objeto.\n\n4 pontos: até mesmo a menção à sua fobia exige o teste de Força de Vontade. Mesmo se você for bem-sucedido, todas as tarefas baseadas em destreza manual têm sua dificuldade aumentada em 2, enquanto você treme incontrolavelmente até retornar a um ambiente seguro."
+  },
+  {
+    "id": "short-fuse",
+    "name": "Pavio Curto",
+    "originalName": "Short Fuse",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      2
+    ],
+    "page": 182,
+    "sourceLine": 10185,
+    "description": "A menor provocação contra você ou um dos seus companheiros próximos o impele a atacar com punhos, pés ou o que quer que esteja ao alcance. Quando incitado, você deve fazer um teste de Força de Vontade para se recompor, com dificuldade decidida pelo Narrador com base na gravidade do insulto."
+  },
+  {
+    "id": "soft-hearted",
+    "name": "Coração Mole",
+    "originalName": "Soft-Hearted",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      2
+    ],
+    "page": 182,
+    "sourceLine": 10196,
+    "description": "Você não suporta ver outros sofrerem. Você se opõe a qualquer situação que envolva causar dor a alguém e deixará a área imediata, a menos que obtenha sucesso em um teste de Força de Vontade."
+  },
+  {
+    "id": "vengeful",
+    "name": "Vingativo",
+    "originalName": "Vengeful",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      2
+    ],
+    "page": 182,
+    "sourceLine": 10204,
+    "description": "Há uma conta a acertar com alguém em sua vida. O pensamento da doce vingança distorce cada plano que você faz, saiba você disso ou não. Sempre que encontrar o alvo da sua vingança, pouco poderá impedi-lo de cobrar reparações. Você pode resistir temporariamente a essa necessidade gastando 1 ponto de Força de Vontade."
+  },
+  {
+    "id": "wyld-mind",
+    "name": "Mente Selvagem",
+    "originalName": "Wyld Mind",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      2
+    ],
+    "page": 182,
+    "sourceLine": 10211,
+    "description": "Sua mente é extremamente caótica e imprevisível. Como resultado, você tem dificuldade em se concentrar em qualquer tarefa única. Você deve fazer um teste de Força de Vontade (dificuldade 4) para cada teste de ação estendida após o segundo."
+  },
+  {
+    "id": "absent-minded",
+    "name": "Distraído",
+    "originalName": "Absent-Minded",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      3
+    ],
+    "page": 182,
+    "sourceLine": 10219,
+    "description": "Embora você não esqueça coisas como Conhecimentos ou Perícias, esquece nomes, endereços e a última vez em que obteve Glamour. Para se lembrar de qualquer coisa além do próprio nome e da localização da sua propriedade (freehold), você precisa fazer um teste de Raciocínio ou, como último recurso, gastar 1 ponto de Força de Vontade.\n\nRestrição: este Defeito não pode ser escolhido junto com a Qualidade Concentração (Concentration)."
+  },
+  {
+    "id": "flashbacks",
+    "name": "Flashbacks",
+    "originalName": "Flashbacks",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      3
+    ],
+    "page": 182,
+    "sourceLine": 10146,
+    "description": "Você é propenso a flashbacks em situações de alta pressão ou circunstâncias semelhantes ao evento que causou o trauma. Tanto estímulos positivos quanto negativos podem desencadear um episódio. Retornar a uma visão boa e feliz pode ser tão perigoso ou distrativo quanto ver-se subitamente cercado por alucinações demoníacas.\n\nDurante o flashback, você não tem consciência do que realmente está ao seu redor. Mesmo pessoas falando com você serão percebidas como pessoas ou objetos da visão. Para você, a realidade mudou e você está de volta àquele momento. Esses flashbacks devem ser interpretados ou afastados por meio do gasto de 1 ponto de Força de Vontade."
+  },
+  {
+    "id": "lifesaver",
+    "name": "Salvador",
+    "originalName": "Lifesaver",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      3
+    ],
+    "page": 182,
+    "sourceLine": 10166,
+    "description": "Você acredita que a vida é uma dádiva sagrada e não tirará — nem permitirá que outro tire — a vida de uma pessoa, exceto nas circunstâncias mais extremas. Você não tem problemas em matar animais (pelos motivos certos) e matará criaturas inumanas para proteger outras pessoas se necessário. Mortes sem sentido em todas as formas lhe causam repulsa, e você sente que quem comete assassinato deve ser punido. Você deve resistir à inclinação de tratar os ferimentos de qualquer pessoa machucada em sua presença com um teste de Força de Vontade (dificuldade 7)."
+  },
+  {
+    "id": "weak-willed",
+    "name": "Vontade Fraca",
+    "originalName": "Weak-Willed",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      3
+    ],
+    "page": 182,
+    "sourceLine": 10185,
+    "description": "Você é altamente suscetível a magias de alteração mental, hipnose e intimidação por terceiros; suas dificuldades para resistir a habilidades Sociais como Intimidação ou Liderança, bem como a truques/feitiços de alteração mental, são aumentadas em 2. Sua graduação de Força de Vontade nunca pode subir acima de 4."
+  },
+  {
+    "id": "guilt-wracked",
+    "name": "Atormentado pela Culpa",
+    "originalName": "Guilt-Wracked",
+    "kind": "flaw",
+    "category": "Mental",
+    "costs": [
+      4
+    ],
+    "page": 182,
+    "sourceLine": 10196,
+    "description": "Você fez algo terrível o bastante para carregá-lo de culpa em cada hora desperto. Seja assassinato, negligência ou destruição de algo precioso, você cometeu um crime e não pode consertá-lo.\n\nSempre que se deparar com uma situação semelhante ao seu crime, você deve fazer um teste de Força de Vontade (dificuldade 8) para permanecer composto. Uma falha resulta em colapso pelo restante da cena, tornando a maioria das tarefas impossível e aumentando a dificuldade de todos os testes em 3. Mesmo em caso de sucesso, seu corpo reage nervosamente e a dificuldade de todos os testes aumenta em 1 enquanto você tenta esconder sua culpa. Poucos serão simpáticos caso sua culpa venha à tona."
+  },
+  {
+    "id": "benevolent-patron",
+    "name": "Patrono Benevolente",
+    "originalName": "Benevolent Patron",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      1
+    ],
+    "page": 182,
+    "sourceLine": 10217,
+    "description": "Você intriga um changeling de posição hierárquica mais elevada do que a sua. Enquanto o motivo desse interesse permanecer — seja sua aparência, uma área de especialização ou a maneira como você se portou na propriedade (freehold) —, você mantém a atenção desse changeling e ele tem interesse pessoal em mantê-lo por perto. Esta Qualidade deve ser interpretada como um Mentor de 1 ponto com um interesse específico. Contudo, diferentemente de um Mentor, Patrono Benevolente não implica uma relação permanente."
+  },
+  {
+    "id": "boon",
+    "name": "Favor",
+    "originalName": "Boon",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "page": 183,
+    "sourceLine": 10234,
+    "description": "Alguém está em dívida com você. Pode ser um humilde Novato (fledge) ou o conde de uma propriedade (freehold); tudo depende de quantos pontos a Qualidade custa (1 a 6 pontos). Você tem apenas esse único favor devido a você (a menos que compre a Qualidade múltiplas vezes), portanto usá-lo adequadamente é de suma importância. Dependendo da posição social e de outros fatores, o ser que lhe deve o favor pode muito bem sair do seu caminho para \"quitá-lo\" cedo — chegando ao ponto de criar situações das quais ele precise \"resgatá-lo\" para limpar a dívida."
+  },
+  {
+    "id": "calming-presence",
+    "name": "Presença Tranquilizadora",
+    "originalName": "Calming Presence",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      1
+    ],
+    "page": 183,
+    "sourceLine": 10244,
+    "description": "Comum entre os pooka é a habilidade de acalmar qualquer animal ou criança com uma palavra calma ou mesmo um olhar. Algo em sua aura transmite segurança e tranquilidade para o animal ou a criança. Cães de guarda e animais selvagens nunca o atacam, e bebês em sua presença se acalmam e o observam com fascínio e admiração."
+  },
+  {
+    "id": "good-listener",
+    "name": "Bom Ouvinte",
+    "originalName": "Good Listener",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      1
+    ],
+    "page": 183,
+    "sourceLine": 10251,
+    "description": "Os pooka se destacam na arte de fazer os outros se abrirem; contudo, você é um confidente magistral. Uma palavra aqui, um gesto ali, e você abre as pessoas como ostras, colhendo seus segredos como pérolas. Sua capacidade de ouvir faz os outros lhe contarem sentimentos, preocupações e sonhos ocultos. Eles não sabem por que estão lhe dizendo aquilo, mas geralmente se sentem melhor depois. Todos os testes relacionados à obtenção de informações de terceiros têm dificuldade -2."
+  },
+  {
+    "id": "i-know-you",
+    "name": "Eu Conheço Você",
+    "originalName": "I Know You",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      1
+    ],
+    "page": 183,
+    "sourceLine": 10234,
+    "description": "Você tem um daqueles rostos, ou um jeito de agir, que faz os outros simplesmente presumirem que você é alguém que eles já conhecem. Talvez você lembre alguém da infância deles ou de seu programa de televisão favorito. Ao se apresentar em reuniões sociais, você sempre consegue chamar a atenção de alguém e não pode ser imediatamente dispensado sem pelo menos algumas perguntas curiosas primeiro."
+  },
+  {
+    "id": "natural-leader",
+    "name": "Líder Natural",
+    "originalName": "Natural Leader",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      1
+    ],
+    "page": 183,
+    "sourceLine": 10243,
+    "description": "Você é dotado de certo magnetismo ao qual os outros naturalmente se submetem. A dificuldade de todas as tentativas de reunir ou mobilizar pessoas com suas palavras é reduzida em 2.\n\nPré-requisito: você deve ter Carisma 3 ou superior para adquirir esta Qualidade."
+  },
+  {
+    "id": "protege",
+    "name": "Protegido",
+    "originalName": "Protégé",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      1
+    ],
+    "page": 183,
+    "sourceLine": 10249,
+    "description": "Um changeling importante já foi seu mentor e falou muito bem de você para conhecidos. Outros podem ficar inclinados a vê-lo favoravelmente por força dessa recomendação; você recebe dificuldade -2 em testes Sociais com todos aqueles que ouviram coisas boas a seu respeito."
+  },
+  {
+    "id": "your-best-advocate",
+    "name": "Seu Melhor Advogado",
+    "originalName": "Your Best Advocate",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      1
+    ],
+    "page": 183,
+    "sourceLine": 10256,
+    "description": "Você é especialmente convincente ao contar histórias exageradas sobre suas façanhas. Você recebe dificuldade -2 em testes Sociais relacionados a relatar seus feitos, sejam verdadeiros ou não."
+  },
+  {
+    "id": "natures-child",
+    "name": "Filho da Natureza",
+    "originalName": "Nature’s Child",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      2
+    ],
+    "page": 184,
+    "sourceLine": 10264,
+    "description": "Você é um com a natureza e as feras. Você recebe dificuldade -2 em testes ao lidar com animais não sapientes em seu ambiente natural, seja treinando-os, rastreando-os ou simplesmente acariciando-os. Os changelings devem ter cuidado ao confiar nesta Qualidade quando lidam com quimeras, porém; algumas delas são muito mais inteligentes do que aparentam."
+  },
+  {
+    "id": "reputation",
+    "name": "Reputação",
+    "originalName": "Reputation",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      2
+    ],
+    "page": 184,
+    "sourceLine": 10277,
+    "description": "Você possui uma boa reputação entre os changelings da sua Corte (Court). Ela pode ser fruto de seus próprios atos ou derivada do seu mentor. Reduza em 2 a dificuldade de todos os tratos sociais com outros membros da sua Corte. Entretanto, aqueles que desejam derrubar a hierarquia procurarão manchar sua boa imagem."
+  },
+  {
+    "id": "scholar-of-others",
+    "name": "Estudioso dos Outros",
+    "originalName": "Scholar of Others",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      2
+    ],
+    "page": 184,
+    "sourceLine": 10288,
+    "description": "Você dedicou tempo a aprender e se especializar em um grupo específico fora do seu kith ou Corte (Court). Você conhece ao menos parte dos costumes, estratégias e objetivos de longo prazo desse grupo, podendo utilizar esse conhecimento a seu favor.\n\nEsta Qualidade concede dificuldade -2 em todos os testes que não sejam de combate relacionados especificamente ao objeto da sua especialização. Por outro lado, você sofre dificuldade +1 ao lidar com outros grupos, simplesmente por estar tão focado no seu campo. Esta Qualidade pode ser adquirida várias vezes para diferentes grupos."
+  },
+  {
+    "id": "voice-of-a-songbird",
+    "name": "Voz de Rouxinol",
+    "originalName": "Voice of a Songbird",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      2
+    ],
+    "page": 184,
+    "sourceLine": 10307,
+    "description": "Os sátiros (satyrs) dizem que sua voz poderia encantar as maçãs para caírem das árvores. Você possui ouvido absoluto e consegue cantar a cappella sem errar uma única nota ou desafinar. Mesmo ao apenas falar, sua voz tem uma qualidade sedutora que atrai as pessoas para você. Sempre que fizer um teste que envolva discurso inspirador ou canto, você recebe dificuldade -2."
+  },
+  {
+    "id": "sage",
+    "name": "Sábio",
+    "originalName": "Sage",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      2
+    ],
+    "page": 184,
+    "sourceLine": 10320,
+    "description": "Outros changelings vêm até você pedir conselho. Talvez acreditem em sua sabedoria, idade ou experiência; talvez pensem que você foi tocado por algo especial ou que consegue enxergar o quadro maior. A confiança que os outros depositam em você significa que, na maioria dos casos, você é abordado primeiro em assuntos que exigem discussão e pode usar essa vantagem para oferecer conselhos sábios ou para influenciar os outros a considerar sua própria agenda."
+  },
+  {
+    "id": "heir-to-the-throne",
+    "name": "Herdeiro ao Trono",
+    "originalName": "Heir to the Throne",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      3
+    ],
+    "page": 184,
+    "sourceLine": 10335,
+    "description": "Você pode apresentar uma reivindicação convincente de posse ou título sobre terras, pessoas ou bens. Essa posição permite influenciar seus pares e inferiores com facilidade, pois ao invocar seu título a dificuldade de testes Sociais é reduzida em 2. Nobres provavelmente o tratam com respeito e a maioria dos demais changelings lhe presta deferência. Um contingente — possivelmente composto por herdeiros rivais — o verá, contudo, como um alvo maduro para sequestro ou assassinato."
+  },
+  {
+    "id": "fake-it",
+    "name": "Fingir Até Conseguir",
+    "originalName": "Fake It",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      3
+    ],
+    "page": 184,
+    "sourceLine": 10350,
+    "description": "Você conta uma história convincente — às vezes convincente o bastante para torná-la realidade. Talvez você afirme que consegue \"fazer aquele salto\", \"gabaritar aquela prova\" ou \"acertar aquele alvo\". Você pode ter uma sorte criminosa ou possuir talentos ocultos. Quando mentir com sucesso sobre sua proficiência em uma tarefa usando um teste de Lábia + Manipulação e em seguida tentar provar sua afirmação, a dificuldade do teste para realizar a façanha é reduzida em 2."
+  },
+  {
+    "id": "rising-star",
+    "name": "Estrela em Ascensão",
+    "originalName": "Rising Star",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      3
+    ],
+    "page": 184,
+    "sourceLine": 10274,
+    "description": "Você é uma das promessas da propriedade (freehold). Todos querem conhecê-lo e ser seus amigos, enquanto os que detêm o poder o preparam para posições de maior responsabilidade. Você recebe dificuldade -3 em todos os testes Sociais contra quaisquer changelings que não estejam se opondo ativamente à sua ascensão."
+  },
+  {
+    "id": "soul-of-the-muse",
+    "name": "Alma da Musa",
+    "originalName": "Soul of the Muse",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      4
+    ],
+    "page": 184,
+    "sourceLine": 10285,
+    "description": "Você é uma inspiração para criadores de todos os tipos. Quer você seja artisticamente talentoso ou não, outros artistas acham muito mais fácil criar obras-primas quando você está por perto. Se você estiver na presença de qualquer criador — seja servindo de modelo, dando conselhos ou cantando uma canção —, esse criador reduz em 3 a dificuldade para criar sua obra. Essa estimulação criativa se aplica igualmente a obras de maravilha e de destruição, pois você inspira a todos."
+  },
+  {
+    "id": "trusty-companion",
+    "name": "Companheiro Fiel",
+    "originalName": "Trusty Companion",
+    "kind": "merit",
+    "category": "Social",
+    "costs": [
+      4
+    ],
+    "page": 184,
+    "sourceLine": 10300,
+    "description": "Você tem reputação de confiável, firme e inabalável em sua dedicação aos companheiros. Sua simples presença em um bando (motley) ou círculo fortalece a Força de Vontade dos aliados, concedendo a cada um deles 1 ponto adicional de Força de Vontade temporária por capítulo. Sempre contarão com você para arriscar a vida por eles, como só um companheiro de confiança faria. Caso você reclame do seu fardo, o bônus de Força de Vontade que você oferece desaparece até que volte a correr perigo físico ou de reputação por seus amigos."
+  },
+  {
+    "id": "dangerous-mentor",
+    "name": "Mentor Perigoso",
+    "originalName": "Dangerous Mentor",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      1
+    ],
+    "page": 184,
+    "sourceLine": 10318,
+    "description": "Seu mentor caiu no Desvario (Bedlam) ou se envolve em atos capazes de causar um tremor descomunal. Qualquer erro cometido por seu mentor pode afetar sua reputação, e alguns dos esquemas perigosos dele podem acabar envolvendo você."
+  },
+  {
+    "id": "dark-secret",
+    "name": "Segredo Sombrio",
+    "originalName": "Dark Secret",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      1
+    ],
+    "page": 184,
+    "sourceLine": 10328,
+    "description": "Você guarda um segredo que, se descoberto, causaria imenso constrangimento e o transformaria em pária entre seus pares. Pode ser qualquer coisa, desde ter assassinado um nobre até ser secretamente membro da Corte das Sombras (Shadow Court). Embora esse segredo pese em sua mente o tempo todo, ele só virá à tona em histórias ocasionais; do contrário, começaria a perder impacto."
+  },
+  {
+    "id": "enemy",
+    "name": "Inimigo",
+    "originalName": "Enemy",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "page": 184,
+    "sourceLine": 10341,
+    "description": "Você tem um inimigo, ou talvez um grupo de inimigos, que deseja vê-lo prejudicado. O valor do Defeito (1 a 5 pontos) determina quão poderosos são esses inimigos. Os adversários mais poderosos (reis ou horrores impossíveis do Sonhar) equivalem a Defeitos de 5 pontos, enquanto alguém próximo do seu próprio nível de poder valeria apenas 1 ponto. Você deve decidir quem é seu inimigo e como conquistou tal inimizade."
+  },
+  {
+    "id": "insubordinate",
+    "name": "Insubordinado",
+    "originalName": "Insubordinate",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      1
+    ],
+    "page": 185,
+    "sourceLine": 10356,
+    "description": "Seguir ordens de líderes que você não respeita o irrita mais do que qualquer outra coisa. Sempre que um líder desses lhe der uma ordem ou pedido, faça um teste de Força de Vontade (dificuldade 5); em caso de falha, você agirá contra o decreto dele."
+  },
+  {
+    "id": "intolerance",
+    "name": "Intolerância",
+    "originalName": "Intolerance",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      2
+    ],
+    "page": 185,
+    "sourceLine": 10362,
+    "description": "Você tem uma aversão irracional por algo específico. Pode ser uma classe de pessoas, uma situação ou praticamente qualquer outra coisa. A dificuldade de todos os testes envolvendo o assunto — como conflitos, lidar com as classes inferiores ou ter de partir o pão com um determinado kith — é aumentada em 2. Note que algumas aversões podem ser triviais demais para justificar este Defeito; o Narrador é o árbitro final sobre o que pode ser escolhido."
+  },
+  {
+    "id": "foul-mouth",
+    "name": "Boca Suja",
+    "originalName": "Foul Mouth",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      2
+    ],
+    "page": 185,
+    "sourceLine": 10371,
+    "description": "A maioria das pessoas xinga, mas o seu uso de palavrões deixa até os nockers envergonhados. Sua boca despeja uma torrente interminável de obscenidades. Os outros sabem quando parar, mas você simplesmente continua. Este Defeito impede você de manter qualquer emprego respeitável na sociedade humana e aumenta em 2 a dificuldade de testes Sociais sempre que a educação for necessária."
+  },
+  {
+    "id": "possessive",
+    "name": "Possessivo",
+    "originalName": "Possessive",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      2
+    ],
+    "page": 185,
+    "sourceLine": 10379,
+    "description": "Você fica obcecado e guarda zelosamente suas posses. Quando outros tentam usar seu equipamento — seja seu carro, espada, roupas ou cama —, você deve fazer um teste de Força de Vontade (dificuldade 7). Em caso de falha, recusa-se veementemente a permitir que alguém toque em suas coisas e atacará verbal ou fisicamente se insistirem. Em caso de falha crítica, você age imediatamente com violência quando alguém tenta manusear qualquer coisa que lhe pertença."
+  },
+  {
+    "id": "shrinking-violet",
+    "name": "Tímido",
+    "originalName": "Shrinking Violet",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      2
+    ],
+    "page": 185,
+    "sourceLine": 10388,
+    "description": "Você só se sente confortável entre os seus. Perto de outros, você está constantemente consciente das diferenças entre vocês e, consequentemente, fica desconfortável. Isso se manifesta como desajeitamento (medo de quebrar coisas e pessoas), dificuldade em falar em situações sociais (só conseguindo falar das coisas como elas literalmente são) etc. Em termos de jogo, este Defeito adiciona +2 à dificuldade de todos os testes Sociais quando você não estiver principalmente entre membros do seu próprio kith ou bando (motley)."
+  },
+  {
+    "id": "fallen-noble",
+    "name": "Nobre Decaído",
+    "originalName": "Fallen Noble",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      3
+    ],
+    "page": 185,
+    "sourceLine": 10398,
+    "description": "Outrora, você detinha poder quase absoluto em uma propriedade (freehold), mas esses dias se foram. Talvez você tenha abdicado ou sua cidade tenha caído para uma Corte rival; pouco importa agora. O que importa é que seu substituto está ciente da sua posição anterior e teme que você esteja tentando retornar ao poder. Se a nova governante vir uma oportunidade de se livrar de você, ela pode muito bem aproveitá-la."
+  },
+  {
+    "id": "recruitment-target",
+    "name": "Alvo de Recrutamento",
+    "originalName": "Recruitment Target",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      3
+    ],
+    "page": 185,
+    "sourceLine": 10409,
+    "description": "Uma organização inimiga quer você, e o quer muito. Todos os esforços estão sendo feitos para recrutá-lo, por bem ou por mal, e as gangues de recrutamento forçado costumam aparecer no pior momento possível. Para cada amigo que o defende, outro se perguntará o que você tem de tão especial para atrair esse grupo malévolo até a sua porta."
+  },
+  {
+    "id": "sleeping-with-the-enemy",
+    "name": "Dormindo com o Inimigo",
+    "originalName": "Sleeping With the Enemy",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      3
+    ],
+    "page": 185,
+    "sourceLine": 10356,
+    "description": "Você possui algum tipo de ligação íntima com um membro de uma facção oposta que a sua própria tem motivos para desprezar. Você pode ter um amante, um amigo ou um contato trabalhando do outro lado da cerca, mas, independentemente da política, mantém um relacionamento amigável (ou mais do que amigável) com seu suposto inimigo. Seus superiores considerariam seus laços estreitos com alguém do outro lado como traição e, se você for descoberto, a punição será severa."
+  },
+  {
+    "id": "ward",
+    "name": "Protegido (Tutelado)",
+    "originalName": "Ward",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      3
+    ],
+    "page": 185,
+    "sourceLine": 10365,
+    "description": "Você se dedica à proteção de um mortal ou Kinain. Esse personagem pode ser um amigo ou parente dos seus dias pré-Crisálida. Tutelados acabam envolvidos na ação das histórias e são catalisadores frequentes de situações perigosas. Descreva seu tutelado para o Narrador antes do início da crônica."
+  },
+  {
+    "id": "indecisive",
+    "name": "Indeciso",
+    "originalName": "Indecisive",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      3
+    ],
+    "page": 185,
+    "sourceLine": 10372,
+    "description": "Quando recebe uma oportunidade, você sabe que precisa agir rápido ou ela poderá passar. Ainda assim, você parece incapaz de se decidir com rapidez suficiente; leva um bom tempo para examinar todas as opções, pesar os prós e contras e então decidir qual é a melhor escolha. Você deve fazer um teste de Força de Vontade sempre que seu personagem precisar tomar uma decisão; do contrário, permanece indeciso sobre o que fazer."
+  },
+  {
+    "id": "hunted",
+    "name": "Caçado",
+    "originalName": "Hunted",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      4,
+      5
+    ],
+    "page": 185,
+    "sourceLine": 10381,
+    "description": "Um caçador de monstros fanático que acredita (talvez corretamente) que você é um anátema para a humanidade persegue você. Todos aqueles com quem você se associa, sejam mortais ou Kithain, também podem acabar sendo caçados.\n\n4 pontos: o caçador é mortal.\n\n5 pontos: o caçador é um tipo diferente de monstro, como um vampiro ou lobisomem."
+  },
+  {
+    "id": "on-probation",
+    "name": "Em Liberdade Condicional",
+    "originalName": "On Probation",
+    "kind": "flaw",
+    "category": "Social",
+    "costs": [
+      4
+    ],
+    "page": 185,
+    "sourceLine": 10389,
+    "description": "Você desertou de uma facção inimiga e ainda tem muito a provar antes que o grupo ao qual se juntou o aceite. Outros changelings o tratam com desconfiança e até hostilidade, e sua reputação chegará a manchar até mesmo aqueles que se associam regularmente a você."
+  },
+  {
+    "id": "faerie-eternity",
+    "name": "Eternidade Feérica",
+    "originalName": "Faerie Eternity",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      1
+    ],
+    "page": 186,
+    "sourceLine": 10427,
+    "description": "Depois de passar pela Crisálida, você fez um aniversário, depois outro, e mais outro. Estranhamente, porém, você não parecia estar crescendo ou envelhecendo. Você foi tocado por um vestígio da imortalidade que era o direito de nascimento de todos os feéricos.\n\nEnquanto seu aspecto feérico (fae seeming) estiver ativo, você envelhecerá a um décimo da velocidade de um humano ou changeling normal e permanecerá uma Criança (childling). Caso seu aspecto feérico seja destruído permanentemente ou você recue para a Banalidade, voltará a envelhecer normalmente."
+  },
+  {
+    "id": "true-love",
+    "name": "Amor Verdadeiro",
+    "originalName": "True Love",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      1
+    ],
+    "page": 186,
+    "sourceLine": 10437,
+    "description": "Você descobriu — e possivelmente perdeu — o amor verdadeiro, o que lhe proporciona uma alegria autêntica, ainda que dolorosa. Sempre que estiver sofrendo, em perigo ou abatido, a lembrança do seu amor verdadeiro basta para lhe dar forças para perseverar.\n\nEm termos de jogo, esse amor permite que você tenha sucesso automático em qualquer teste de Força de Vontade, mas apenas quando estiver se esforçando ativamente para proteger seu amor verdadeiro ou aproximar-se dele. Além disso, a força desse amor pode ser poderosa o bastante para protegê-lo de outras forças sobrenaturais (a critério do Narrador). Contudo, seu amor verdadeiro também pode se tornar um obstáculo e precisar de ajuda de tempos em tempos."
+  },
+  {
+    "id": "danger-sense",
+    "name": "Senso de Perigo",
+    "originalName": "Danger Sense",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      2
+    ],
+    "page": 186,
+    "sourceLine": 10424,
+    "description": "Você possui um sexto sentido que o alerta sobre o perigo. Quando você estiver em perigo, o Narrador fará um teste com sua parada de Percepção + Prontidão; a dificuldade depende da distância ou quão iminente é a ameaça. Se o teste for bem-sucedido, o Narrador informará que você sente um mau pressentimento. Múltiplos sucessos podem refinar a sensação e fornecer uma indicação de direção, distância ou natureza."
+  },
+  {
+    "id": "medium",
+    "name": "Médium",
+    "originalName": "Medium",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      2
+    ],
+    "page": 186,
+    "sourceLine": 10432,
+    "description": "Você possui uma afinidade natural para sentir e ouvir fantasmas. Embora não possa vê-los, você pode senti-los, falar com eles e, por meio de súplicas ou persuasão, atraí-los à sua presença. Você pode chamá-los para obter ajuda ou conselhos, mas sempre haverá um preço. Sua dificuldade é reduzida em 2 para todos os testes envolvendo os espíritos dos mortos."
+  },
+  {
+    "id": "poetic-heart",
+    "name": "Coração Poético",
+    "originalName": "Poetic Heart",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      2
+    ],
+    "page": 186,
+    "sourceLine": 10440,
+    "description": "Você possui uma alma verdadeiramente inspirada em seu interior, cujo Glamour repele os estragos da Banalidade. Uma vez por história, você pode fazer um teste de Força de Vontade (dificuldade igual à sua Banalidade permanente) para evitar ganhar um ponto de Banalidade temporária."
+  },
+  {
+    "id": "animalistic-favor",
+    "name": "Favor Animalístico",
+    "originalName": "Animalistic Favor",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      3,
+      4,
+      5
+    ],
+    "page": 187,
+    "sourceLine": 10450,
+    "description": "Seu semblante feérico (mien) possui uma característica animalística secundária escolhida na tabela abaixo. Quando a característica permitir um ataque especial, você usa sua parada de dados padrão.\n\nTabela de Características Animais (p. 185):\n\nVisão 360° (3 pts): dificuldade -2 ao procurar algo ou alguém; dificuldade +2 em tentativas de surpreendê-lo.\n\nCouro Resistente (3 pts): dificuldade -1 para absorver dano.\n\nCauda de Chicote (3 pts): arma natural com alcance; causa 2 dados de dano contundente (2C / 2B).\n\nPernas Extras (4 pts): quase impossível de ser derrubado ou tropeçar; pode correr ao dobro da velocidade normal.\n\nDedos de Mosca (4 pts): seus dedos terminam em minúsculos ganchos rígidos capazes de sustentar seu peso; você pode escalar paredes lisas e pendurar-se em tetos, desde que a superfície suporte seu peso.\n\nFerrão (4 pts): arma natural; causa 1 dado de dano letal (1L) e paralisa os oponentes por 1 turno, a menos que sejam bem-sucedidos em um teste de Vigor (dificuldade 4).\n\nMordida Venenosa (5 pts): arma natural; causa 3 dados de dano letal (3L) e 1 dado de dano letal (1L) em cada turno subsequente por 6 horas (pode ser absorvido)."
+  },
+  {
+    "id": "lucky",
+    "name": "Sortudo",
+    "originalName": "Lucky",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      3
+    ],
+    "page": 187,
+    "sourceLine": 10455,
+    "description": "Você nasceu com sorte — ou então o Diabo cuida dos seus. Seja como for, você pode repetir quaisquer três testes que resultaram em falha ou falha crítica por história, mas só pode tentar uma vez por teste falho."
+  },
+  {
+    "id": "blood-of-the-wolf",
+    "name": "Sangue do Lobo",
+    "originalName": "Blood of the Wolf",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      4
+    ],
+    "page": 187,
+    "sourceLine": 10460,
+    "description": "Sua conexão com os Pródigos metamorfos lupinos (lobisomens) é mais forte do que a dos seus pares. Você carrega o sangue dos lobisomens nas veias, e alguns metamorfos o chamam de parente (kin). A tribo de lobisomens cujo sangue você compartilha pode convocá-lo para realizar certas tarefas e, em troca, ajudá-lo quando necessário. Pode ser que esperem que você se case com um lobisomem, de modo a fortalecer ainda mais sua linhagem."
+  },
+  {
+    "id": "iron-resistance",
+    "name": "Resistência ao Ferro",
+    "originalName": "Iron Resistance",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      4
+    ],
+    "page": 187,
+    "sourceLine": 10469,
+    "description": "O ferro frio não tem efeito físico sobre você, embora a exposição constante ao metal ainda faça você sofrer Banalidade. Trata-se de uma faca de dois gumes, pois você pode não perceber quando estiver sentado em um banco de ferro frio ou apoiado em uma cerca feita desse metal vil. Um teste de Percepção + Kenning (dificuldade 7) é necessário para evitar expor-se ao elemento perigoso."
+  },
+  {
+    "id": "art-affinity",
+    "name": "Afinidade com Arte",
+    "originalName": "Art Affinity",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      5
+    ],
+    "page": 187,
+    "sourceLine": 10477,
+    "description": "Você é capaz de utilizar uma das Artes com maior facilidade do que outros changelings. Em uma encarnação anterior, você era extremamente proficiente em uma das Artes — tanto que consegue puxar parte desse conhecimento para a vida atual. Selecione uma Arte; a dificuldade para usar essa Arte em particular é sempre reduzida em 2. Esta Qualidade só pode ser adquirida uma única vez."
+  },
+  {
+    "id": "living-legend",
+    "name": "Lenda Viva",
+    "originalName": "Living Legend",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      5
+    ],
+    "page": 187,
+    "sourceLine": 10485,
+    "description": "Você é a encarnação viva de um grande herói ou heroína; não precisa ser uma figura histórica real, podendo ser um personagem mitológico ou até da ficção mais contemporânea. Note que você é uma encarnação, não uma reencarnação — você é a personificação de uma lenda individual. Seu semblante feérico (mien) corresponde perfeitamente à sua herança.\n\nQualquer Kithain com ao menos o mais leve conhecimento da história original o reconhecerá imediatamente, e você provavelmente atrairá muita atenção das culturas que deram origem à lenda. Quando as pessoas o reconhecem, a dificuldade dos seus testes Sociais é reduzida em 2. Uma vez por capítulo, você obtém acesso a uma graduação de Atributo ou Habilidade do seu ancestral. A critério do Narrador, esta Qualidade também pode conceder conhecimento, se não acesso, a certas quimeras ou Tesouros relacionados à sua lenda. Sua aparência e memórias podem dificultar passar despercebido na sociedade comum, e também pode ser muito difícil corresponder às expectativas depositadas em você."
+  },
+  {
+    "id": "regeneration",
+    "name": "Regeneração",
+    "originalName": "Regeneration",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      7
+    ],
+    "page": 187,
+    "sourceLine": 10450,
+    "description": "Sua natureza feérica é resistente e, como resultado, você se cura muito mais rápido do que outros Kithain. A cada turno descansando, você recupera 1 Nível de Vitalidade de dano quimérico. O dano físico se regenera à taxa de 1 Nível de Vitalidade por hora. Enquanto estiver em uma propriedade (freehold), seus ferimentos cicatrizam ao dobro dessa velocidade. Esta Qualidade não cura ferimentos infligidos por ferro frio."
+  },
+  {
+    "id": "winged-merit",
+    "name": "Alado",
+    "originalName": "Winged",
+    "kind": "merit",
+    "category": "Sobrenatural",
+    "costs": [
+      4
+    ],
+    "page": 188,
+    "sourceLine": 10542,
+    "description": "Você possui belas asas — sejam asas emplumadas de ave, asas de morcego ou asas coloridas de borboleta. Elas são quiméricas, mas precisam ficar livres; caso contrário, aumentam a dificuldade de testes de Destreza em 1. Você talvez precise explicar por que abriu rasgos nas costas de todos os seus casacos.\n\nComo Qualidade de 4 pontos, você realmente pode voar por curtos períodos de tempo. (Também pode ser adquirida como Defeito de 2 pontos, caso em que as asas não permitem voar.) Consulte Quimeras Inanimadas na p. 55 do livro básico para os perigos de usar essas asas à vista dos humanos."
+  },
+  {
+    "id": "bards-tongue",
+    "name": "Língua do Bardo",
+    "originalName": "Bard’s Tongue",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      1
+    ],
+    "page": 187,
+    "sourceLine": 10458,
+    "description": "Você fala a verdade — e de maneira perturbadoramente profética. As coisas que você diz tendem a se tornar realidade. Não se trata de uma facilidade para abençoar ou amaldiçoar, nem de um efeito sujeito a controle consciente. Ao menos uma vez por história, uma verdade desconfortável a respeito de qualquer situação atual surgirá em sua mente e sairá pelos seus lábios. Para evitar proferir a profecia, você deve gastar 1 ponto de Força de Vontade e sofrer 1 Nível de Vitalidade de dano contundente pelo esforço de resistir."
+  },
+  {
+    "id": "changelings-eyes",
+    "name": "Olhos de Changeling",
+    "originalName": "Changeling’s Eyes",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      1
+    ],
+    "page": 187,
+    "sourceLine": 10467,
+    "description": "Seus olhos possuem uma cor surpreendente — talvez verde-esmeralda, violeta ou amarelo. Trata-se de um sinal de que você é um changeling, reconhecível por aqueles que conhecem as tradições antigas."
+  },
+  {
+    "id": "cursed",
+    "name": "Amaldiçoado",
+    "originalName": "Cursed",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "page": 187,
+    "sourceLine": 10472,
+    "description": "Você é alvo de uma maldição sobrenatural. A força e a abrangência da maldição dependem de quantos pontos você escolher receber. Seguem exemplos:\n\n1 ponto: se você revelar um segredo que lhe foi confiado, sua traição voltará para prejudicá-lo de alguma maneira.\n\n2 pontos: você gagueja incontrolavelmente sempre que tenta descrever o que viu ou ouviu.\n\n3 pontos: ferramentas quebram ou apresentam mau funcionamento quando você tenta usá-las.\n\n4 pontos: você está fadado a transformar em inimigos aqueles que mais ama ou admira.\n\n5 pontos: cada uma de suas realizações ou triunfos acabará sendo manchada ou fracassará de algum modo."
+  },
+  {
+    "id": "geas",
+    "name": "Geas",
+    "originalName": "Geas",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "page": 187,
+    "sourceLine": 10485,
+    "description": "Você começa o jogo sob um geas — muito provavelmente uma Proibição (Ban), mas possivelmente uma busca de longo prazo. Esse geas pode ser uma maldição familiar ou dever herdado, ou ter sido imposto por uma Arte changeling. A dificuldade do geas determina quão grande é o Defeito. Algo menor, como uma Proibição contra ferir animais, valeria apenas 1 ponto. Geas mais difíceis valem mais pontos. Um geas de 5 pontos é algo que rege toda a sua vida, como uma missão exigindo que você preste auxílio a qualquer necessitado que encontrar. O Narrador decide o valor exato do geas escolhido."
+  },
+  {
+    "id": "oathbound",
+    "name": "Preso a Juramento",
+    "originalName": "Oathbound",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "page": 187,
+    "sourceLine": 10497,
+    "description": "Sua vida depende de algo que você deve ou não deve fazer. Pode ser algo que sempre recaiu sobre você ou um juramento sagrado que prestou. Alguém que o testemunhou sempre o cobrará por ele. Se desobedecer, as consequências serão terríveis. Você pode possuir vários juramentos, e eles podem entrar em conflito. A maioria dos changelings mantém suas proibições e imperativos em segredo, para que inimigos não os usem como armas.\n\nOs Narradores devem examinar cada juramento e atribuir um valor em pontos tanto à condição quanto à punição por violá-lo:\n\nCircunstâncias: situações facilmente evitáveis, como \"Nunca partir o pão com um homem ruivo\", valem 1 ponto; coisas mais comuns ou difíceis, como \"Parar e acariciar todo gato que vir\", valem 2 pontos; circunstâncias particularmente drásticas ou perigosas, como \"Nunca recuar de uma luta\", valem 3 (ou mais) pontos.\n\nConsequências: sofrer automaticamente uma falha crítica no próximo truque (cantrip) importante vale 1 ponto; ter má sorte pelo resto da vida vale 2 pontos; perder todos os amigos e bens materiais vale 3 pontos; morrer vale 4 pontos; e ser abandonado pela sua alma feérica vale 5 pontos.\n\nSe você violar acidentalmente seu juramento, pode tentar expiar o erro reparando o que fez. Contudo, se violar um juramento voluntariamente e com pleno conhecimento — e sobreviver —, você se torna um quebra-juramento (oathbreaker), um dos epítetos mais desprezíveis entre os changelings."
+  },
+  {
+    "id": "slipped-seeming",
+    "name": "Aspecto Vazado",
+    "originalName": "Slipped Seeming",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "page": 188,
+    "sourceLine": 10525,
+    "description": "Seu aspecto feérico vaza para o seu aspecto mortal e o torna óbvio aos mundanos que sabem o que procurar. Como Defeito de 1 ponto, poderia ser um leve tom azulado na pele de um troll; como Defeito de 5 pontos, um par de chifres de sátiro. Isso pode dificultar muito explicar-se diante dos mortais."
+  },
+  {
+    "id": "bizarre-quality",
+    "name": "Qualidade Bizarra",
+    "originalName": "Bizarre Quality",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      2
+    ],
+    "page": 188,
+    "sourceLine": 10532,
+    "description": "Os mortais acham algo em você perturbadoramente fascinante. Em momentos inoportunos, mortais o encaram e puxam conversa na esperança de conhecê-lo melhor. Pior ainda, mortais de natureza menos escrupulosa escolherão você em detrimento de outros alvos em potencial para seus atos ilícitos."
+  },
+  {
+    "id": "echoes",
+    "name": "Ecos",
+    "originalName": "Echoes",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "page": 188,
+    "sourceLine": 10539,
+    "description": "Sua conexão com o Sonhar é forte. Por causa desse vínculo poderoso, você é mais suscetível às lendas sobre coisas que tradicionalmente afetam as fadas. Embora Ecos seja comprado como um Defeito, ele frequentemente traz efeitos colaterais benéficos. Os pontos recebidos refletem o nível de sua conexão com o Sonhar e até mesmo com Arcádia. Os efeitos deste Defeito são cumulativos: um personagem com 5 pontos também sofre as desvantagens dos níveis de 2 a 4 pontos.\n\nMenor (2 pts): sal jogado sobre o ombro para dar sorte protege um mortal de poderes feéricos; o mesmo vale para o pão. Seus truques (cantrips) não podem afetar nenhum mortal que faça isso pela duração da cena — os truques simplesmente não funcionam e podem sair pela culatra. Qualquer mortal que saiba seu nome completo pode ordenar três tarefas de você, as quais você deve cumprir antes de ficar livre da influência daquele mortal. No entanto, você só precisa seguir o texto exato do pedido do mortal, não o desejo por trás dele.\n\nModerado (3 pts): você não pode entrar em uma residência sem convite, a menos que realize algum pequeno favor para os moradores. O convite pode vir de qualquer pessoa, não precisando ser do dono. Ferro frio em uma residência impede sua entrada no prédio; símbolos religiosos têm o mesmo efeito e o impedem de afetar os mortais física ou magicamente. O som de sinos de igreja lhe causa dor, exatamente como o ferro frio (neste nível apenas dor; no nível de 4 pontos, você ganha 1 ponto de Banalidade por turno em que suportar o som).\n\nSério (4 pts): trevos de quatro folhas em posse de um mortal impedem você de usar suas Artes contra esse mortal. Contudo, trevos de quatro folhas colhidos por você certamente trazem boa sorte (você não pode sofrer falha crítica) enquanto as pétalas do trevo permanecerem intactas e você o estiver usando. Qualquer mortal vestindo o casaco do avesso é invisível para você. Você não pode atravessar água corrente, salvo por meio de uma ponte. Símbolos religiosos agora o repelem, forçando-o a se afastar de quem os usa; a sombra de um símbolo assim caindo sobre você causa 1 Nível de Vitalidade de dano quimérico por turno de contato. Você não pode mais entrar em solo sagrado sem sofrer ferimentos quiméricos (1 Nível de Vitalidade por turno, embora esse dano possa ser absorvido). Além disso, sinos de igreja agora lhe impõem 1 ponto de Banalidade por turno.\n\nExtremo (5 pts): onde quer que você more, cogumelos brotam em um círculo das fadas — até mesmo sobre seu tapete felpudo. As Brumas não ocultam mais seus poderes: muitas pessoas se lembrarão de você se usar seu Glamour perto delas. Criaturas quiméricas tendem a tornar-se mais reais para você do que para outros, e seus ataques causam ferimentos reais e permanentes; em contrapartida, suas armas quiméricas podem ferir qualquer um, até mesmo mortais. As pessoas tendem a segui-lo se você pedir, muitas vezes assumindo um olhar atordoado e seguindo-o até mesmo para situações perigosas. Sua dificuldade para lançar truques pode ser reduzida substancialmente (a critério do Narrador), mas aqueles que usam ferro frio ou símbolos religiosos são imunes a quaisquer Artes que você possa usar. Você deve fazer um teste de Força de Vontade (dificuldade 7) para entrar em solo sagrado; mesmo se tiver sucesso, sofre dano físico real (1 Nível de Vitalidade por turno) sempre que estiver em solo sagrado."
+  },
+  {
+    "id": "winged-flaw",
+    "name": "Alado",
+    "originalName": "Winged",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      2
+    ],
+    "page": 188,
+    "sourceLine": 10542,
+    "description": "Você possui belas asas — sejam asas emplumadas de ave, asas de morcego ou asas coloridas de borboleta. Elas são quiméricas, mas precisam ficar livres; caso contrário, aumentam a dificuldade de testes de Destreza em 1. Você talvez precise explicar por que abriu rasgos nas costas de todos os seus casacos.\n\nComo Defeito de 2 pontos, você não é capaz de voar com essas asas. (Também pode ser adquirida como Qualidade de 4 pontos, caso em que permite voar por curtos períodos.) Consulte Quimeras Inanimadas na p. 55 do livro básico para os perigos de usar essas asas à vista dos humanos."
+  },
+  {
+    "id": "cleared-mists",
+    "name": "Brumas Dissipadas",
+    "originalName": "Cleared Mists",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      3
+    ],
+    "page": 188,
+    "sourceLine": 10552,
+    "description": "Sua magia e habilidades não são de modo algum ocultadas pelas Brumas. Se um mortal testemunhar suas ações, não esquecerá os efeitos das suas habilidades feéricas. Você pode, portanto, revelar inadvertidamente sua natureza ao mundo mortal, desencadeando consequências potencialmente desastrosas."
+  },
+  {
+    "id": "haunted",
+    "name": "Assombrado",
+    "originalName": "Haunted",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      3
+    ],
+    "page": 188,
+    "sourceLine": 10559,
+    "description": "Um fantasma assombra você, podendo ser visto e ouvido apenas por você (e por médiuns). Ele ativamente não gosta de você e sente prazer em tornar sua vida miserável. Ele possui diversos poderes que pode usar contra você, escolhidos pelo Narrador, que pode consultar os Pródigos aparições (wraiths) na p. 352 do livro básico como inspiração."
+  },
+  {
+    "id": "iron-allergy",
+    "name": "Alergia ao Ferro",
+    "originalName": "Iron Allergy",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      3,
+      4,
+      5
+    ],
+    "page": 189,
+    "sourceLine": 10569,
+    "description": "A maioria dos Kithain sofre apenas dor ao entrar em contato com ferro frio. Você sofre ferimentos reais. O ferro frio reage como uma brasa em brasa ao tocar sua pele.\n\n3 pontos: para cada turno em contato com o ferro, você sofre 1 Nível de Vitalidade de dano quimérico.\n\n4 pontos: você sofre 1 Nível de Vitalidade de dano real a cada três turnos em contato com o ferro frio.\n\n5 pontos: você sofre esse dano se ficar a menos de 30 cm (1 pé) do ferro, e sofre 1 Nível de Vitalidade de dano agravado para cada turno em contato com o ferro frio."
+  },
+  {
+    "id": "chimerical-magnet",
+    "name": "Ímã Quimérico",
+    "originalName": "Chimerical Magnet",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      5
+    ],
+    "page": 189,
+    "sourceLine": 10580,
+    "description": "As quimeras notam você com mais frequência do que o normal. Em alguns casos isso é benéfico, mas na maioria das vezes causa problemas. Feras quiméricas enfurecidas tenderão a se voltar contra você antes de atacar os demais. Nervosa o acham irresistível, e duendes (sprites) de todos os tipos vivem pregando peças em você."
+  },
+  {
+    "id": "dark-fate",
+    "name": "Destino Sombrio",
+    "originalName": "Dark Fate",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      5
+    ],
+    "page": 189,
+    "sourceLine": 10587,
+    "description": "Você está condenado a vivenciar um fim terrível. No final, todos os seus esforços, lutas e sonhos darão em nada. Seu destino é certo e nada pode ser feito a respeito. Ainda mais assustador, você possui conhecimento parcial disso por meio de visões ocasionais do seu destino — e elas são profundamente perturbadoras. O mal-estar inspirado por essas visões só pode ser superado usando Força de Vontade, retornando após cada visão. Em algum momento da crônica, você de fato enfrentará seu destino. Embora não possa impedi-lo, ainda pode tentar alcançar algum objetivo antes que ele aconteça."
+  },
+  {
+    "id": "psychic-vampire",
+    "name": "Vampiro Psíquico",
+    "originalName": "Psychic Vampire",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      5
+    ],
+    "page": 189,
+    "sourceLine": 10572,
+    "description": "A centelha da vida está morrendo dentro de você e só pode ser alimentada por forças externas. Plantas e insetos murcham ou morrem em sua presença enquanto você suga suas energias, e qualquer pessoa que você toque por mais de uma hora sofrerá 1 Nível de Vitalidade de dano não agravado à medida que você drena sua vida. Aqueles que já estiverem feridos (incluindo aqueles cujo nível Escoriado tenha sido drenado) não se curam enquanto estiverem em sua presença.\n\nSe você não alimentar o vazio dentro de si ao menos uma vez por dia, começará a morrer. A taxa na qual sofre ferimentos segue a progressão de cura natural ao contrário: você sofre 1 Nível de Vitalidade após 1 dia, um segundo em 3 dias, um terceiro em 1 semana, um quarto em 1 mês e, finalmente, 1 ferimento a cada 3 meses."
+  },
+  {
+    "id": "sidhes-curse",
+    "name": "Maldição dos Sidhe",
+    "originalName": "Sidhe’s Curse",
+    "kind": "flaw",
+    "category": "Sobrenatural",
+    "costs": [
+      5
+    ],
+    "page": 189,
+    "sourceLine": 10586,
+    "description": "Os sidhe vivem em terror mortal da Banalidade, pois ela cria raízes em suas almas com mais facilidade do que em qualquer outro kith. Embora você não seja um sidhe, também está sujeito a essa fragilidade. Sempre que você ganharia 1 ponto de Banalidade, ganha 2 em vez disso.\n\nRestrição: personagens sidhe não podem adquirir este Defeito."
+  }
+]

@@ -4,7 +4,7 @@ import { RoseIcon } from './ui/GothicFrame';
 import { ChevronLeft } from './ui/Icons';
 import { ThemeControl } from '../lib/theme';
 
-type Game = 'vampire' | 'mage' | 'fighter' | 'werewolf';
+type Game = 'vampire' | 'mage' | 'fighter' | 'werewolf' | 'changeling';
 type Marker = 'dot' | 'blood' | 'spark' | 'box';
 
 export const classicField = 'classic-field';
@@ -39,7 +39,7 @@ export function ClassicHeader({ game, title, step, steps, navigationLabel, compl
       </div>
       <div className="classic-title">
         <span className="classic-emblem" aria-hidden="true">
-          {game === 'vampire' ? <RoseIcon className="h-7 w-7" /> : game === 'mage' ? '✦' : game === 'werewolf' ? '☾' : '↗'}
+          {game === 'vampire' ? <RoseIcon className="h-7 w-7" /> : game === 'mage' ? '✦' : game === 'werewolf' ? '☾' : game === 'changeling' ? '❀' : '↗'}
         </span>
         <h1>{title}</h1>
       </div>

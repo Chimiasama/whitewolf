@@ -1,4 +1,5 @@
 import { isMageEdition } from '../data/ascensionClassic';
+import { c20Key, listC20, parseC20 } from './c20';
 import { darkMageLibrary, darkMageSaveKey, parseDarkMage } from './darkMage';
 import { exaltedLibrary, exaltedSaveKey, isExalted, parseExalted, type ExaltedEdition } from './exalted';
 import { expansionEditions, expansionKey, expansionLibrary, isExpansionEdition, type ExpansionEdition } from './expansionEditions';
@@ -15,6 +16,7 @@ export type ClassicCharacterEntry = { key: string; name: string; complete: boole
 export type ClassicSession =
   | { kind: 'sf20'; key: string }
   | { kind: 'm20'; key: string }
+  | { kind: 'c20'; key: string }
   | { kind: 'expansion'; key: string; edition: ExpansionEdition }
   | { kind: 'wraith'; key: string; edition: WraithEdition }
   | { kind: 'orient'; key: string }
@@ -25,6 +27,12 @@ export type ClassicSession =
   | { kind: 'v20'; key: string };
 
 export async function importClassicCharacter(loaded: Record<string, unknown> | null): Promise<ClassicSession | null> {
+  if (loaded?.edition === 'c20') {
+    const imported = parseC20(loaded);
+    const key = c20Key();
+    localStorage.setItem(key, JSON.stringify(imported));
+    return { kind: 'c20', key };
+  }
   if (loaded?.edition === 'sf20') {
     const imported = parseFighter(loaded);
     const key = fighterKey();
@@ -109,6 +117,7 @@ export function loadClassicLibraries() {
   const result = {
     sf20Characters: [] as ClassicCharacterEntry[],
     m20Characters: [] as ClassicCharacterEntry[],
+    c20Characters: [] as ClassicCharacterEntry[],
     mage2Characters: [] as ClassicCharacterEntry[],
     mage3Characters: [] as ClassicCharacterEntry[],
     v20Characters: [] as ClassicCharacterEntry[],
@@ -132,6 +141,7 @@ export function loadClassicLibraries() {
   try {
     result.sf20Characters = listFighters(localStorage);
     result.m20Characters = listMages(localStorage);
+    result.c20Characters = listC20(localStorage);
     result.mage2Characters = listMages(localStorage, 'mage2');
     result.mage3Characters = listMages(localStorage, 'mage3');
     result.v20Characters = listV20Characters(localStorage);

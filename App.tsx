@@ -1,3 +1,4 @@
+import { c20Key } from './lib/c20';
 import { darkMageSaveKey } from './lib/darkMage';
 import { exaltedSaveKey } from './lib/exalted';
 import { expansionKey } from './lib/expansionEditions';
@@ -70,6 +71,7 @@ const gothicBackgroundStyle = { background: 'var(--app-bg)' };
 // --- APP COMPONENT --- //
 const SF20Creation = lazy(() => import('./components/SF20Creation').then(module => ({ default: module.SF20Creation })));
 const M20Creation = lazy(() => import('./components/M20Creation').then(module => ({ default: module.M20Creation })));
+const C20Creation = lazy(() => import('./components/C20Creation').then(module => ({ default: module.C20Creation })));
 const DarkMageCreation = lazy(() => import('./components/DarkMageCreation').then(module => ({ default: module.DarkMageCreation })));
 const V20Creation = lazy(() => import('./components/V20Creation').then(module => ({ default: module.V20Creation })));
 const ExpansionCreation = lazy(() => import('./components/ExpansionCreation').then(module => ({ default: module.ExpansionCreation })));
@@ -986,6 +988,7 @@ const App: React.FC = () => {
             switch (classicSession.kind) {
                 case 'sf20': return <SF20Creation storageKey={classicSession.key} onBack={closeClassic} />;
                 case 'm20': return <M20Creation key={classicSession.key} storageKey={classicSession.key} onBack={closeClassic} />;
+                case 'c20': return <C20Creation key={classicSession.key} storageKey={classicSession.key} onBack={closeClassic} />;
                 case 'expansion': return <ExpansionCreation edition={classicSession.edition} storageKey={classicSession.key} onBack={closeClassic} />;
                 case 'wraith': return <WraithCreation edition={classicSession.edition} storageKey={classicSession.key} onBack={closeClassic} />;
                 case 'orient': return <OrientCreation storageKey={classicSession.key} onBack={closeClassic} />;
@@ -1068,9 +1071,11 @@ const App: React.FC = () => {
                     onStartSF20={key => setClassicSession({ kind: 'sf20', key: key ?? fighterKey() })}
                     onDeleteSF20={key => deleteClassicKey(key, 'SF20')}
                     m20Characters={libs.m20Characters}
+                    c20Characters={libs.c20Characters}
                     mage2Characters={libs.mage2Characters}
                     mage3Characters={libs.mage3Characters}
                     onStartM20={(key, edition) => setClassicSession({ kind: 'm20', key: key ?? mageKey(edition) })}
+                    onStartC20={key => setClassicSession({ kind: 'c20', key: key ?? c20Key() })}
                     onDeleteM20={key => deleteClassicKey(key, 'M20')}
                     v2Characters={libs.v2Characters}
                     onStartV2={key => setClassicSession({ kind: 'v20', key: key ?? newV20SaveKey('v2') })}

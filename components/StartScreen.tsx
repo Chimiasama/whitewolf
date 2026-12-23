@@ -1,3 +1,4 @@
+import { C20_TITLE } from '../lib/c20';
 import { ascensionTitles, type MageEdition } from '../data/ascensionClassic';
 import { exaltedTitles, isExalted, type ExaltedEdition } from '../lib/exalted';
 import { classicNpcFamilies, npcInfluence, type ClassicNpcEdition, type NpcInfluence } from '../data/classicNpcRoles';
@@ -16,7 +17,7 @@ import {fnGetClanDetails,fnGetTribeDetails,fnGetAuspiceDetails} from '../constan
 import {useI18n} from '../lib/i18n';
 import { Clan, Tribe, Auspice, GameType } from "../types";
 type HistoricalEdition = 'medieval' | 'ghoul' | 'victorian' | 'darkMage';
-type ClassicEdition = ClassicNpcEdition;
+type ClassicEdition = ClassicNpcEdition | 'c20';
 type GameChoice = { name: string; subtitle?: string } & ({ game: GameType } | { classic: ClassicEdition });
 
 const savedEditionTitles: Record<OtherEdition | ExpansionEdition | WraithEdition, string> = {
@@ -74,7 +75,11 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
   { title: 'Mago', art: 'mage', choices: [{ classic: 'm20', name: ascensionTitles.m20, subtitle: 'Edição de 20º Aniversário' },
     { classic: 'mage3', name: ascensionTitles.mage3 }, { classic: 'mage2', name: ascensionTitles.mage2 }, { classic: 'darkMage', name: darkMageTitle }] },
   { title: 'Aparição', art: 'wraith', choices: wraithEditions.map(classic => ({ classic, name: wraithTitles[classic] })) },
-  { title: 'Changeling', art: 'changeling', choices: [{ classic: 'changeling2', name: otherTitles.changeling2 }, { classic: 'daFae', name: expansionTitles.daFae }] },
+  { title: 'Changeling', art: 'changeling', choices: [
+    { classic: 'c20', name: C20_TITLE, subtitle: 'Edição de 20º Aniversário' },
+    { classic: 'changeling2', name: otherTitles.changeling2 },
+    { classic: 'daFae', name: expansionTitles.daFae },
+  ] },
   { title: 'Caçador', art: 'hunter', choices: [{ classic: 'hunter1', name: expansionTitles.hunter1 }] },
   { title: 'Exalted', art: 'exalted', choices: [
     { classic: 'exalted2', name: exaltedTitles.exalted2, subtitle: 'Exaltado Solar' },
@@ -108,11 +113,12 @@ export function StartScreen({
   otherCharacters,
   v2Characters,
   onStartM20,
+  onStartC20,
   onStartSF20,
   onDeleteSF20,
   sf20Characters,
   onDeleteM20,
-  m20Characters, mage2Characters, mage3Characters,
+  m20Characters, c20Characters, mage2Characters, mage3Characters,
   onDeleteV20,
   v20Characters,
   onContinue,
@@ -132,11 +138,13 @@ export function StartScreen({
   onDeleteSF20: (key: string) => void;
   sf20Characters: { key: string; name: string; complete: boolean }[];
   onStartM20: (key?: string, edition?: MageEdition) => void;
+  onStartC20: (key?: string) => void;
   onDeleteM20: (key: string) => void;
   m20Characters: { key: string; name: string; complete: boolean }[];
+  c20Characters: { key: string; name: string; complete: boolean }[];
   mage2Characters: { key: string; name: string; complete: boolean }[];
   mage3Characters: { key: string; name: string; complete: boolean }[];
-  onStartClassicNpc: (edition: ClassicEdition, role: string, scale: NpcInfluence) => Promise<void>;
+  onStartClassicNpc: (edition: ClassicNpcEdition, role: string, scale: NpcInfluence) => Promise<void>;
   onStartExpansion: (edition: ExpansionEdition, key?: string) => void;
   expansionCharacters: Record<ExpansionEdition, { key: string; name: string; complete: boolean }[]>;
   onStartWraith: (edition: WraithEdition, key?: string) => void;
@@ -183,9 +191,10 @@ export function StartScreen({
     [scale, setScale] = useState<NpcInfluence>("fledgling");
   const [generatingNpc,setGeneratingNpc] = useState(false);
   const [npcError,setNpcError] = useState('');
-  const currentRoles = classic ? classicNpcFamilies[classic].roles : null;
+  const currentRoles = classic && classic !== 'c20' ? classicNpcFamilies[classic].roles : null;
   async function startNpc() {
     if (!classic) return onStart("npc", game, role, scale, template, template ? {} : options);
+    if (classic === 'c20') return;
     setGeneratingNpc(true);
     setNpcError('');
     try { await onStartClassicNpc(classic,role,scale); }
@@ -201,6 +210,7 @@ export function StartScreen({
           { edition: ascensionTitles.mage2, shortTitle: 'Ascensão 2ed', characters: mage2Characters, open: (key: string) => onStartM20(key, 'mage2'), remove: onDeleteM20 },
           { edition: ascensionTitles.mage3, shortTitle: 'Ascensão 3ed', characters: mage3Characters, open: (key: string) => onStartM20(key, 'mage3'), remove: onDeleteM20 },
           { edition: 'M20', shortTitle: 'Mago 20 anos', characters: m20Characters, open: onStartM20, remove: onDeleteM20 },
+          { edition: 'C20', shortTitle: 'Changeling 20 anos', characters: c20Characters, open: onStartC20, remove: onDeleteV20 },
           ...Object.keys(otherTitles).filter(isOtherEdition).map(edition => ({
             edition: otherTitles[edition], shortTitle: savedEditionTitles[edition], characters: otherCharacters[edition], open: (key: string) => onStartOther(edition, key), remove: onDeleteV20,
           })),
@@ -281,6 +291,7 @@ export function StartScreen({
       case 'mage2':
       case 'mage3':
       case 'm20': return onStartM20(undefined, classic);
+      case 'c20': return onStartC20();
       case 'sf20': return onStartSF20();
       default: return onStart("player", game, role, scale, template, template ? {} : options);
     }
@@ -392,7 +403,7 @@ export function StartScreen({
             <legend className="mb-2">Escolha o jogo e a edição</legend>
             {mode === 'npc' && <div className="col-span-full grid gap-3 sm:grid-cols-2">{fifthEdition.map(editionChoice)}</div>}
             {gameGroups.map(({ title, art, choices: titles }, index) => {
-              const choices = mode === 'npc' ? titles.filter(choice => 'classic' in choice) : titles;
+              const choices = mode === 'npc' ? titles.filter(choice => 'classic' in choice && choice.classic !== 'c20') : titles;
               const expanded = openGroup === title;
               const selected = choices.find(isSelected);
               const id = `start-editions-${index}`;

@@ -1075,8 +1075,93 @@ export async function exportExaltedPdf(c: import('./exalted').ExaltedCharacter, 
  }
  const excellencies = solarExcellencies(c);
  if (excellencies.length) y = pdfColumns(doc, sheetHeading(doc, 'Excelências automáticas', y, color), [{ rows: excellencies }]);
- if (c.intimacies.length) y = pdfColumns(doc, sheetHeading(doc, 'Intimidades', y, color), [{ rows: c.intimacies.map(item => second ? item.text : `${item.text} · ${item.kind} · ${item.strength} · ${item.mood}`) }]);
+  if (c.intimacies.length) y = pdfColumns(doc, sheetHeading(doc, 'Intimidades', y, color), [{ rows: c.intimacies.map(item => second ? item.text : `${item.text} · ${item.kind} · ${item.strength} · ${item.mood}`) }]);
  if (c.notes) pdfColumns(doc, sheetHeading(doc, 'Anotações', y, color), [{ rows: [c.notes] }]);
  sheetFooter(doc, c.name, color);
  return deliverPdf(doc.output('blob'), c.name, `${c.edition}-ficha`);
 }
+
+export async function exportC20Pdf(c: import('./c20').C20Character, format: PdfRatingFormat = 'dots') {
+ const { C20_TITLE, c20AbilityDisplay, c20Advancement, c20HealthTrack, c20MaxFor, c20SeemingTempers } = await import('./c20');
+ const { c20Abilities, c20Arts, c20Attributes, c20Backgrounds, c20FindHouse, c20FindKith, c20Legacies, c20Realms, c20Seemings } = await import('../data/c20');
+ const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+ doc.addFileToVFS('DejaVuSans.ttf', await font());
+ doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
+ doc.setFont('Reference');
+ doc.setProperties({ title: `Ficha - ${c.name || 'Changeling'}`, subject: C20_TITLE });
+ const color = sheetColors.mage;
+ const { ratings, xp, history } = c20Advancement(c);
+ const kith = c20FindKith(c.kith);
+ const house = c20FindHouse(c.house);
+ const seeming = c20Seemings.find(s => s.id === c.seeming);
+ const tempers = c20SeemingTempers(c);
+ let y = pdfHeader(doc, c.name || 'Changeling', color, [
+  ['Conceito', c.concept],
+  ['Kith', kith?.name ?? ''],
+  ['Afinidade', kith?.affinity ?? ''],
+  ['Aspecto', seeming?.name ?? ''],
+  ['Corte', c.court],
+  ['Casa Nobre', house?.name ?? ''],
+  ['Legado Primário', c20Legacies.find(l => l.id === c.primaryLegacy)?.name ?? ''],
+  ['Legado Secundário', c20Legacies.find(l => l.id === c.secondaryLegacy)?.name ?? ''],
+ ]);
+ y = pdfTraits(doc, sheetHeading(doc, 'Atributos', y, color), format, c20Attributes, label => ({
+  label,
+  value: ratings.attributes[label] ?? 0,
+  max: Math.max(5, c20MaxFor(c, 'attributes', label)),
+  specialty: c.specialties[label],
+ }));
+ y = pdfTraits(doc, sheetHeading(doc, 'Habilidades', y, color), format, c20Abilities, label => ({
+  label: c20AbilityDisplay(c, label),
+  value: ratings.abilities[label] ?? 0,
+  specialty: c.specialties[label],
+ }));
+ y = pdfAdvantages(doc, y, [
+  { title: 'Antecedentes', rows: c20Backgrounds.filter(b => (ratings.backgrounds[b.name] ?? 0) > 0).map(b => ({ label: b.name, value: ratings.backgrounds[b.name] })) },
+  { title: 'Artes', rows: c20Arts.filter(a => (ratings.arts[a.name] ?? 0) > 0).map(a => ({ label: a.name, value: ratings.arts[a.name] })) },
+  { title: 'Reinos', rows: c20Realms.filter(r => (ratings.realms[r.name] ?? 0) > 0).map(r => ({ label: r.name, value: ratings.realms[r.name] })) },
+ ], color, format);
+ y = pdfTracks(doc, y, [
+  permanentTrack('Glamour', ratings.glamour.glamour),
+  permanentTrack('Força de Vontade', ratings.willpower.willpower),
+  { label: 'Banalidade', value: String(tempers.banality), dots: { capacity: 10, filled: tempers.banality } },
+ ], color, 3);
+ y = pdfWounds(doc, sheetHeading(doc, 'Vitalidade', y, color), c20HealthTrack(c).map(lvl => ({ label: lvl.label, penalty: lvl.penalty })), color);
+ if (kith || house || c.merits.length || c.flaws.length || c.notes || history.length) {
+  doc.addPage();
+  y = 20;
+  if (kith) {
+   y = pdfColumns(doc, sheetHeading(doc, `Heranças e Fraqueza — ${kith.name}`, y, color), [{
+    rows: [
+     ...kith.birthrights.map(b => `${b.name}: ${b.description}`),
+     `Fraqueza (${kith.frailty.name}): ${kith.frailty.description}`,
+    ],
+   }]);
+  }
+  if (house) {
+   y = pdfColumns(doc, sheetHeading(doc, `Casa Nobre — ${house.name}`, y, color), [{
+    rows: [
+     `Dádiva (${house.boon.name}): ${house.boon.description}`,
+     `Defeito (${house.flaw.name}): ${house.flaw.description}`,
+    ],
+   }]);
+  }
+  if (c.merits.length || c.flaws.length) {
+   y = pdfColumns(doc, sheetHeading(doc, 'Qualidades e Defeitos', y, color), [{
+    rows: [
+     ...c.merits.map(m => `Qualidade: ${m.name} (${m.cost} pt)${m.note ? ` · ${m.note}` : ''}`),
+     ...c.flaws.map(f => `Defeito: ${f.name} (+${f.cost} pt)${f.note ? ` · ${f.note}` : ''}`),
+    ],
+   }]);
+  }
+  if (c.notes) y = pdfColumns(doc, sheetHeading(doc, 'Anotações', y, color), [{ rows: [c.notes] }]);
+  if (history.length) {
+   pdfColumns(doc, sheetHeading(doc, `Experiência · ${xp} disponíveis`, y, color), [{
+    rows: history.map(entry => `${entry.name} · ${entry.points > 0 ? `+${entry.points}` : entry.points} XP`),
+   }]);
+  }
+ }
+ sheetFooter(doc, c.name || 'Changeling', color);
+ return deliverPdf(doc.output('blob'), c.name || 'Changeling', 'c20-ficha');
+}
+
