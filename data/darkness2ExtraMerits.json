@@ -4,66 +4,66 @@
       1
     ],
     "first": 3505,
-    "last": 3506,
+    "last": 3510,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Erudição •• ou Ciências ••"
+    "text": "Pré-requisito: Erudição •• ou Ciências ••\n\nEfeito: Seu personagem tem vasta experiência no gerenciamento de tarefas complexas, mantendo horários e cumprindo prazos. Ao realizar uma ação prolongada, reduza pela metade do tempo necessário entre os testes."
   },
   "Bom Senso": {
     "dots": [
       3
     ],
     "first": 3511,
-    "last": 3511,
+    "last": 3525,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem tem uma mente excepcionalmente sólida e racional. Com um momento reflexão, ele pode pesar possíveis cursos de ação e resultados. Uma vez por capítulo como uma ação instantânea, você pode perguntar ao Narrador uma das seguintes perguntas sobre uma tarefa ou curso de ação. Teste Raciocínio + Autocontrole. Se você tiver sucesso, o Narrador deve responder da melhor forma possível. Se você falhar, não receberá nenhuma resposta. Com um sucesso excepcional, você pode fazer uma pergunta adicional. • Qual seria a pior decisão? • O que eu tenho a perder nesta situação? • Qual é a decisão mais segura? • Estou perseguindo uma pista sem valor?"
   },
   "Conhecimento Enciclopédico": {
     "dots": [
       2
     ],
     "first": 3526,
-    "last": 3526,
+    "last": 3540,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Escolha uma Habilidade. Devido a uma imersão acadêmica, cultura pop, ou uma obsessão por diversão, seu personagem tem coletado ilimitadas factóides sobre o tema, mesmo se ela não tiver pontos na Habilidade. Você pode fazer um teste de Inteligência + Raciocínio a qualquer momento que seu personagem estiver lidando com sua área de interesse. Com sucesso no teste, o Narrador deve dar um fato relevante ou detalhe sobre o assunto em questão. Seu personagem sabe este fato, mas você deve explicar dentro do passado de seu personagem como ele sabe. Por exemplo, no caso de Conhecimento Enciclopédico: Medicina: \"Você lembra daquela temporada naquela série, quando o médico disse que os sintomas não se manifestam antes da adolescência?\""
   },
   "Consumido por Vícios": {
     "dots": [
       2
     ],
     "first": 3541,
-    "last": 3541,
+    "last": 3545,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem é um dos piores exemplos da humanidade nas Crônicas das Trevas. Ele tem dois Vícios, embora ainda que só possa recuperar um ponto de Força de Vontade por cena em que se entregue a seus instintos."
   },
   "Consciência Holística": {
     "dots": [
       1
     ],
     "first": 3546,
-    "last": 3546,
+    "last": 3557,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem é qualificado em métodos de cura não-tradicionais. Enquanto as mentes científicas podem zombar, ele pode fornecer cuidados médicos básicos com meios naturais. Ele sabe que ervas podem provocar uma infecção, e quais minerais afastarão uma pequena doença. A menos que seu paciente sofra penalidades causadas por dano letal ou agravado, você não precisa de equipamento médico tradicional para estabilizar e tratar lesões. Com acesso a florestas, uma estufa, ou outra fonte da flora diversa, um teste de Raciocínio + Sobrevivência permite que seu personagem reúna todos os suprimentos necessários para o tratamento."
   },
   "Especialista Multidisciplinar": {
     "dots": [
       1
     ],
     "first": 3558,
-    "last": 3560,
+    "last": 3568,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Pré-requisito: Habilidade ••• ou superior com uma Especialização"
+    "text": "Pré-requisito: Habilidade ••• ou superior com uma Especialização\n\nEfeito: Escolha uma Especialização que seu personagem possua ao comprar esta Vantagem. Você pode aplicar o +1 da Especialização em qualquer Habilidade com pelo menos um ponto, desde que seja justificável dentro da história. Por exemplo, um médico com uma Especialização em Medicina de Anatomia pode ser capaz de usá-la quando visar uma determinada parte do corpo com Armamento, mas não poderia usar quando atacasse de forma geral."
   },
   "Formação Profissional": {
     "dots": [
@@ -74,33 +74,33 @@
       5
     ],
     "first": 3569,
-    "last": 3569,
+    "last": 3611,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem tem um treinamento extensivo em uma profissão particular, que oferece vantagens distintas em vários campos. Ao escolher esta Vantagem, escolha ou crie uma Profissão para seu personagem (veja a tabela p. 47). Marque as duas Habilidades Ativas na sua ficha de personagem. As vantagens da formação profissional relacionam-se diretamente com estas Habilidades Ativas. • Rede: No primeiro nível de Treinamento Profissional, seu personagem constrói conexões dentro do seu campo profissional escolhido. Receba dois pontos em Contatos relacionados a essa profissão. •• Educação Contínua: Com os esforços repetidos na profissão de sua escolha, seu personagem tende a maiores sucessos. Ao fazer um teste com uma de suas Habilidades Ativas, ela se beneficia da Explosão do 9. ••• Conhecimento Especializado: Devido ao seu avanço em seu campo de trabalho, seu personagem tem acesso a um número específico de informações e habilidades únicas em seu trabalho. Escolha uma terceira Habilidade Ativa e ganhe duas Especializações nas suas Habilidades Ativas. •••• Treinamento no Trabalho: Com os recursos à sua disposição, o seu personagem tem acesso a extensas ferramentas educacionais e mentoria. Receba um ponto de Habilidade em uma de suas Habilidades Ativas. Sempre que você comprar um novo ponto de Habilidade Ativa, receba um Ato. ••••• Rotina: Com uma experiência tão extensa em seu campo, suas Habilidades Ativas foram aperfeiçoadas até o limite, e elas quase garantem pelo menos um sucesso marginal. Antes de fazer um teste, gaste um ponto de Força de Vontade para aplicar a qualidade da ação de Rotina a uma Habilidade Ativa. Isso permite que você refaça o teste usando todos os dados que falharam no primeiro teste."
   },
   "Idioma": {
     "dots": [
       1
     ],
     "first": 3612,
-    "last": 3612,
+    "last": 3616,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem é qualificado com uma língua adicional, além de sua língua nativa. Escolha um idioma cada vez que comprar esta Vantagem. Seu personagem pode falar, ler e escrever naquela língua."
   },
   "Indomável": {
     "dots": [
       2
     ],
     "first": 3617,
-    "last": 3622,
+    "last": 3631,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Perseverança ••• Seu personagem possui uma vontade de ferro. Os poderes sobrenaturais têm pouca influência sobre seu comportamento. Ele pode suportar o controle da mente de um vampiro, os encantos de uma bruxa, ou os dons de mdo de um"
+    "text": "Pré-requisito: Perseverança ••• Seu personagem possui uma vontade de ferro. Os poderes sobrenaturais têm pouca influência sobre seu comportamento. Ele pode suportar o controle da mente de um vampiro, os encantos de uma bruxa, ou os dons de medo de um fantasma. Toda vez que uma criatura sobrenatural usa um poder para influenciar os pensamentos ou emoções do seu personagem, adicione dois dados à sua parada para contestá- -lo. Se o teste for resistido, em vez disso, subtraia dois dados da parada de dados do monstro. Observe que isso só afeta influência mental e manipulação de uma origem sobrenatural. Um vampiro com uma pontuação notável de Manipulação + Persuasão é provável que convença seu personagem a fazer algo usando truques mundanos."
   },
   "Mente Meditativa": {
     "dots": [
@@ -109,11 +109,11 @@
       4
     ],
     "first": 3639,
-    "last": 3639,
+    "last": 3654,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: A meditação de seu personagem é muito mais gratificante do que para outros personagens. Com a versão de um ponto desta Vantagem, o personagem não sofre penalidades ambientais ao meditar (p. 75), nem mesmo penalidades por ferimentos. Com a versão de dois pontos, quando o personagem tem sucesso meditando, ele ganha um bônus de +3 em qualquer o rosto no espelho personagens Vantagens Mentais teste de Perseverança + Autocontrole no mesmo dia, quando ele se fortaleceu contra coisas que poderiam lhe desestabilizar. No nível de quatro pontos, ele só precisa de um único sucesso para obter os benefícios da meditação no dia, em vez dos quatro sucessos normais."
   },
   "Observador Treinado": {
     "dots": [
@@ -121,55 +121,55 @@
       3
     ],
     "first": 3655,
-    "last": 3656,
+    "last": 3663,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Raciocínio ••• ou Autocontrole •••"
+    "text": "Pré-requisito: Raciocínio ••• ou Autocontrole •••\n\nEfeito: Seu personagem passou anos no campo, pegando pequenos detalhes e desenterrando segredos. Ele pode não ter a melhor chance de encontrar coisas, mas tem uma melhor chance de encontrar coisas importantes. Toda vez que você faz um teste de Percepção (geralmente Raciocínio + Autocontrole), você se beneficia da Explosão do 9. Com a versão de três pontos, você obtém Explosão do 8."
   },
   "Olho para o Estranho": {
     "dots": [
       2
     ],
     "first": 3664,
-    "last": 3665,
+    "last": 3678,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Perseverança ••, Ocultismo •"
+    "text": "Pré-requisito: Perseverança ••, Ocultismo •\n\nEfeito: Apesar de seu personagem não possuir necessariamente um amplo conhecimento sobre o sobrenatural, ele reconhece o outro mundo quando vê. Examinando provas, ele pode determinar se algo tem origem natural ou sobrenatural. Teste Inteligência + Autocontrole. Com sucesso, o Narrador deve dizer se a cena tem alguma evidência sobrenatural, e fornecer um pedaço de informação que confirme a evidência. Com um sucesso excepcional, ele deve lhe contar um pouco do folclore local que sugere que tipo de criatura causou o problema. Se o problema for mundano, um sucesso excepcional dá um contínuo +2 a todos os testes para investigar o evento, devido à certeza redobrada em sua causa natural."
   },
   "Paciente": {
     "dots": [
       1
     ],
     "first": 3679,
-    "last": 3679,
+    "last": 3683,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem sabe como se controlar e tomar o tempo certo para fazer o trabalho da primeira vez. Ao realizar uma ação prolongada, você pode fazer dois testes adicionais, além do que seu Atributo + Habilidade permite."
   },
   "Perito": {
     "dots": [
       1
     ],
     "first": 3684,
-    "last": 3686,
+    "last": 3690,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Pré-requisito: Perseverança •• e uma Especialização de Habilidade."
+    "text": "Pré-requisito: Perseverança •• e uma Especialização de Habilidade.\n\nEfeito: Seu personagem é especializado em uma área de forma fora do comum. Escolha uma Especialização para atribuir a esta Vantagem. Substitua o bônus +1 oferecido pela Especialização por +2."
   },
   "Poliglota": {
     "dots": [
       1
     ],
     "first": 3691,
-    "last": 3691,
+    "last": 3701,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem tem uma forte afinidade para aquisição de idiomas. Cada vez que você compra esta Vantagem, escolha dois idiomas. Seu personagem pode falar com sotaque nessas duas línguas. Com um teste de Inteligência + Erudição, ele também pode ler o suficiente o idioma e entender o contexto. Se você comprar a Vantagem Idioma para qualquer uma dessas línguas, substitua o idioma Poliglota. Por exemplo, se você tem Poliglota (francês e italiano) e comprar Idioma: Italiano, você pode optar por Poliglota (francês e português)."
   },
   "Prodígio Investigativo": {
     "dots": [
@@ -180,66 +180,66 @@
       5
     ],
     "first": 3702,
-    "last": 3703,
+    "last": 3714,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Raciocínio •••, Investigação •••"
+    "text": "Pré-requisitos: Raciocínio •••, Investigação •••\n\nEfeito: Seu personagem investiga instintivamente e pode intuir detalhes e conexões em uma cena sem perder muito tempo. Ele é um verdadeiro Sherlock Holmes. Em vez de simplesmente descobrir Pistas ou não descobrir Pistas ao investigar (p. 79), seu personagem descobre múltiplas Pistas em uma única ação. Seu personagem pode descobrir Pistas iguais aos seus sucessos ou pontos de Vantagens como uma ação instantânea, o que for menor. Somente a primeira Pista se beneficia de elementos adicionais; Outras Pistas estabelecidas com esta Vantagem recebem apenas um único elemento cada."
   },
   "Senso do Perigo": {
     "dots": [
       2
     ],
     "first": 3725,
-    "last": 3725,
+    "last": 3730,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Você ganha um modificador de +2 nos testes reflexos de Raciocínio + Autocontrole para que seu personagem detecte uma emboscada iminente. Os reflexos do seu personagem são afiados até o ponto em que nada o surpreende."
   },
   "Tolerante à Biologia": {
     "dots": [
       2
     ],
     "first": 3731,
-    "last": 3732,
+    "last": 3742,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Perseverança •••"
+    "text": "Pré-requisito: Perseverança •••\n\nEfeito: A maioria das pessoas se viram quando veem sangue, outros fluidos corporais ou biologia exótica. Seu personagem já viu o bastante para que nada faça revirar seu estômago. Enquanto outros personagens devem resistir ao choque ou à repulsa física do repugnante e mórbido, seu personagem se mantém firme. Você não precisa fazer testes de Autocontrole, Vigor ou Perseverança para resistir ao que é biologicamente estranho. Isso não significa que ele seja imune ao medo; Ele é apenas aceita a natureza em todas as suas formas desagradáveis."
   },
   "Virtuoso": {
     "dots": [
       2
     ],
     "first": 3743,
-    "last": 3743,
+    "last": 3748,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem é um ponto de luz nas Crônicas das Trevas. Ele tem duas Virtudes. As limitações de quantas vezes ele pode recuperar a Força de Vontade usando uma Virtude permanecem as mesmas, mas cabe a você qual Virtude usar por vez."
   },
   "Ambidestro": {
     "dots": [
       3
     ],
     "first": 3753,
-    "last": 3753,
+    "last": 3756,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem não sofre a penalidade de -2 por usar sua mão inábil em combate ou por executar outras ações. Disponível somente na criação do personagem."
   },
   "Aproveitar a Vantagem": {
     "dots": [
       2
     ],
     "first": 3757,
-    "last": 3758,
+    "last": 3767,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Raciocínio •••, Autocontrole •••"
+    "text": "Pré-requisitos: Raciocínio •••, Autocontrole •••\n\nEfeito: Seu personagem está sempre pronto para uma perseguição. Se para escapar de uma ameaça ou caçar um rival, está sempre pronto. Ela sempre tem a Vantagem no primeiro turno de uma cena de perseguição (p. 84). Além disso, o oponente deve fazer um teste bem-sucedido de Raciocínio + Autocontrole, como se estivesse sendo emboscado, ou seu personagem não tem que contabilizar seu Deslocamento ou Iniciativa ao calcular os sucessos necessários no primeiro turno."
   },
   "Ás do Volante": {
     "dots": [
@@ -247,11 +247,11 @@
       3
     ],
     "first": 3768,
-    "last": 3769,
+    "last": 3777,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Condução •••"
+    "text": "Pré-requisito: Condução •••\n\nEfeito: Seu personagem é um ás ao volante, e nada distrai sua concentração. Contanto que não estiver fazendo nenhuma outra ação além de conduzir (e manter o carro seguro), adicione seu Autocontrole a todos os testes de Condução. Qualquer teste para desativar seu veículo também sofre uma penalidade igual ao seu Autocontrole. Com a versão de três pontos, uma vez por turno, ele pode fazer uma ação reflexa de Condução."
   },
   "Demolidor": {
     "dots": [
@@ -260,55 +260,55 @@
       3
     ],
     "first": 3778,
-    "last": 3779,
+    "last": 3783,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Força ••• ou Inteligência •••"
+    "text": "Pré-requisito: Força ••• ou Inteligência •••\n\nEfeito: Seu personagem tem uma sensação inata para os pontos fracos em objetos. Ao danificar um objeto, ele ignora um ponto da Durabilidade do objeto por ponto nesta Vantagem."
   },
   "Flexibilidade nas Juntas": {
     "dots": [
       2
     ],
     "first": 3784,
-    "last": 3785,
+    "last": 3791,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Destreza •••"
+    "text": "Pré-requisito: Destreza •••\n\nEfeito: Seu personagem pode ter sido um contorcionista, ou passou um tempo praticando yoga. Ele pode desalojar as articulações quando necessário. Ele automaticamente escapa de qualquer vínculo mundano sem um teste. Quando agarrado, subtraia sua Destreza de qualquer teste para dominá- -lo, desde que não esteja realizando nenhuma ação agressiva."
   },
   "Galgo": {
     "dots": [
       1
     ],
     "first": 3792,
-    "last": 3794,
+    "last": 3798,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Esportes •••, Raciocínio •••, Vigor •••"
+    "text": "Pré-requisitos: Esportes •••, Raciocínio •••, Vigor •••\n\nEfeito: Seu personagem funciona melhor quando persegue ou é perseguido; A caça está em seu sangue. Quando em uma perseguição (p. 84), você recebe os efeitos de um sucesso excepcional em três sucessos em vez de cinco."
   },
   "Gênio Automotivo": {
     "dots": [
       1
     ],
     "first": 3799,
-    "last": 3800,
+    "last": 3808,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Ofícios •••, Condução •, Ciências •"
+    "text": "Pré-requisitos: Ofícios •••, Condução •, Ciências •\n\nEfeito: Seu personagem sabe como ajustar um veículo ao extremo absoluto. Ao determinar quantas modificações ele pode adicionar em um veículo (p. 98), triplique seus pontos de Ofícios em vez de dobrá-los. Assim, um personagem com Ofícios •••• poderia suportar 12 modificações combinadas em um veículo em vez de oito. Adicionalmente, qualquer Especialização de Ofícios relevante adiciona mais uma modificação potencial ao total."
   },
   "Implacável": {
     "dots": [
       2
     ],
     "first": 3876,
-    "last": 3877,
+    "last": 3882,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Esportes ••, Vigor •••"
+    "text": "Pré-requisitos: Esportes ••, Vigor •••\n\nEfeito: Seu personagem não vai parar de correr, enquanto estiver fugindo de um perseguidor ou quando estiver em perseguindo alguém. Em qualquer perseguição (ver p. 84), seus oponentes devem alcançar dois sucessos adicionais contra os seus para pegá-lo ou para escapar dele."
   },
   "Inquebrável": {
     "dots": [
@@ -317,22 +317,22 @@
       3
     ],
     "first": 3883,
-    "last": 3884,
+    "last": 3888,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Vigor •••"
+    "text": "Pré-requisito: Vigor •••\n\nEfeito: O corpo de seu personagem aguenta mais do que deveria. Adicione os pontos nesta Vantagem a qualquer teste para resistir à doenças, venenos, privações, inconsciência ou sufocamento."
   },
   "Mãos Leves": {
     "dots": [
       2
     ],
     "first": 3895,
-    "last": 3896,
+    "last": 3902,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Furto •••"
+    "text": "Pré-requisito: Furto •••\n\nEfeito: Seu personagem pode abrir fechaduras e bolsos sem sequer pensar nisso. Ele pode realizar uma ação instantânea baseada em Furto de forma reflexa em um determinado turno. Além disso, suas ações de Furto passam despercebido, a menos que alguém esteja tentando especificamente pegá-lo."
   },
   "Parkour": {
     "dots": [
@@ -343,11 +343,11 @@
       5
     ],
     "first": 3903,
-    "last": 3908,
+    "last": 3946,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Destreza •••, Esportes •• Seu personagem é um corredor livre treinado e proficiente. A Corrida Livre é a arte de se mover fluidamente através de ambientes urbanos com saltos complexos, limites, truques e abóbadas. Este é o tipo de esporte popularizado em filmes"
+    "text": "Pré-requisitos: Destreza •••, Esportes •• Seu personagem é um corredor livre treinado e proficiente. A Corrida Livre é a arte de se mover fluidamente através de ambientes urbanos com saltos complexos, limites, truques e abóbadas. Este é o tipo de esporte popularizado em filmes de ação modernos, onde os personagens não são impedidos por cercas, paredes, equipamentos de construção, carros ou qualquer outra coisa que a cidade coloca em seu caminho.\n\nFoco (•): Seu personagem reage instintivamente a qualquer obstáculo com pulos, saltos e técnicas de escalada. Quando estiver em uma perseguição de pé, subtraia seu Parkour dos sucessos necessários para perseguir ou evadir. Além disso, ignore penalidades ambientais nos testes de Esportes igual ao seu nível em Parkour.\n\nPulo do Gato (••): Seu personagem cai com graça excepcional. Ao realizar um teste de Destreza + Esporte para atenuar os danos causados pela queda, seu personagem ganha um sucesso automático. Adicionalmente, some seu nível de Parkour ao limite de dano que pode ser removido através deste teste. O Parkour não pode prevenir os danos causados pela queda em velocidade terminal.\n\nCorrer pelas Paredes (•••): Ao escalar, seu personagem pode correr para cima por alguns metros antes de ter que escalar tradicionalmente. Sem testar, seu personagem escala 3 metros + 1,5 metro por ponto de Esportes como uma ação instantânea, ao invés dos 3 metros normais.\n\nTraceur Experiente (••••): Parkour tornou-se uma segunda natureza para o seu personagem. Ao gastar um ponto de Força de Vontade, você pode designar um teste de Esportes para correr, pular ou escalar como uma ação rote (refaça o teste usando todos os dados que não resultaram em sucessos). Em qualquer turno durante o qual você usa essa habilidade, você não pode aplicar a Defesa de seu personagem em ataques futuros.\n\nFluxo livre (•••••): O Parkour do seu personagem é agora memória muscular. Ele pode se mover sem pensar, num estado de Zen. O personagem deve meditar com sucesso (p. 75) para estabelecer o Fluxo Livre. Uma vez estabelecido, seu personagem é capaz de realizar ações de Esportes como ações reflexas uma vez por turno. Ao gastar um ponto de Força de Vontade em um teste de Esportes em uma perseguição pé, ganha três sucessos em vez de três dados."
   },
   "Proeza Automotiva": {
     "dots": [
@@ -357,11 +357,11 @@
       4
     ],
     "first": 3959,
-    "last": 3961,
+    "last": 3982,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Destreza •••, Condução •••, Raciocínio •••"
+    "text": "Pré-requisitos: Destreza •••, Condução •••, Raciocínio •••\n\nEfeito: Seu personagem é um especialista do asfalto, e pode levar um veículo além dos limites normais. Cada ponto desta Vantagem concede acesso a outra técnica de condução.\n\nCondução Defensiva (•): Seu personagem sabe como proteger a si mesmo e seu veículo enquanto estiver dirigindo. Subtraia seus pontos de Condução de qualquer tentativa de bater o veículo enquanto ele estiver em movimento.\n\nDemônio da Velocidade (••): Seu personagem é um especialista em elevar veículos a seu potencial em terreno plano. Cada sucesso em testes para acelerar um veículo (ver p.98) aumenta a Velocidade do veículo em 10 em vez de 5.\n\nDrift (•••): Seu personagem sabe como usar o impulso do seu veículo para fazer curvas eficientemente em altas velocidades. Ele nunca precisa fazer um teste de manobra para fazer curvas em altas velocidades.\n\nClipping (••••): Seu personagem tem experiência batendo em coisas com seu veículo de tal forma que não se machuque muito. Quando voluntariamente bater em outro personagem ou veículo com o dele, ignore danos ao seu próprio veículo igual ao seus pontos em Raciocínio. Isso é aplicado antes da Durabilidade."
   },
   "Resistência Férrea": {
     "dots": [
@@ -370,33 +370,33 @@
       3
     ],
     "first": 3983,
-    "last": 3984,
+    "last": 3995,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Vigor ••• ou Perseverança •••"
+    "text": "Pré-requisitos: Vigor ••• ou Perseverança •••\n\nEfeito: Cada ponto elimina um modificador negativo ao resistir aos efeitos de fadiga ou lesão. Por exemplo: Um personagem com Resistência Ferrea •• é capaz de ignorar até um modificador -2 provocado pela fadiga. A Vantagem também neutraliza os efeitos das penalidades por ferimentos. Assim, se todas as caixas de Vitalidade do seu personagem estiverem preenchidas (o que normalmente impõe uma penalidade de -3 a suas ações) e ele tem Resistência Ferrea, essas penalidades são reduzidas para -2. Esta Vantagem não pode ser usada para ganhar modificadores positivos em ações, apenas para cancelar negativos."
   },
   "Saque Rápido": {
     "dots": [
       1
     ],
     "first": 3996,
-    "last": 3998,
+    "last": 4008,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Raciocínio •••, uma Especialização na arma ou estilo de luta escolhido"
+    "text": "Pré-requisitos: Raciocínio •••, uma Especialização na arma ou estilo de luta escolhido\n\nEfeito: Escolha uma Especialização em Armamento ou Armas de Fogo quando comprar esta Vantagem. Seu personagem treinou com aquela arma ou estilo o suficiente para sacar a arma sendo o seu primeiro reflexo. Sacar ou guardar essa arma é considerado uma ação reflexa e pode ser feito a qualquer momento mantendo em que sua Defesa for aplicável. Muitas destas Vantagens usam as Regras Sociais (p. 81), influenciando Portas e outras facetas da interação."
   },
   "Amigo Verdadeiro": {
     "dots": [
       3
     ],
     "first": 4052,
-    "last": 4052,
+    "last": 4066,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem tem um Amigo Verdadeiro. Enquanto esse amigo pode ter funções específicas cobertas por outras Vantagens (Aliados, Contatos, Servidor, Mentor, etc.), o Amigo Verdadeiro representa uma relação mais profunda e verdadeiramente confiável que não pode ser violada. A menos que o seu personagem faça algo errático para causar isso, seu Amigo Verdadeiro não o trairá. Além disso, o Narrador não pode matar seu Amigo Verdadeiro como parte de um enredo sem sua permissão expressa. Qualquer teste para influenciar um Amigo Verdadeiro contra seu personagem sofre uma penalidade de cinco dados. Além disso, uma vez por história, seu personagem pode recuperar um ponto de Força de Vontade gasto por ter uma interação significativa com seu Amigo Verdadeiro."
   },
   "Anonimato": {
     "dots": [
@@ -407,11 +407,11 @@
       5
     ],
     "first": 4067,
-    "last": 4068,
+    "last": 4079,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Não pode ter a Vantagem Fama"
+    "text": "Pré-requisitos: Não pode ter a Vantagem Fama\n\nEfeito: Seu personagem vive fora do sistema. Isto significa que as compras devem ser feitas com dinheiro ou cartões de crédito falsificados. Ele evita a identificação. Ele evita qualquer influência de autoridades oficiais em seus assuntos. Qualquer tentativa de encontrá-lo através de documentos sofrerá uma penalidade de -1 por ponto comprado nesta Vantagem. Desvantagem: Seu personagem não pode comprar a Vantagem Fama. Isso também pode limitar comprar Status, se o personagem não pode fornecer identificação suficiente para as funções que ele deseja tomar."
   },
   "Aparência Surpreendente": {
     "dots": [
@@ -419,22 +419,22 @@
       2
     ],
     "first": 4080,
-    "last": 4080,
+    "last": 4093,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem ou tem uma ótima aparência, ou é ameaçador, ou é charmoso, ou é repulsivo, ou possui qualquer outra qualidade digna de atenção. Por um ponto, seu personagem recebe +1 em testes sociais que seriam influenciados pelo seu tipo de aparência. Por dois pontos, o bônus aumenta para +2. Dependendo do teste em particular, este bônus pode influenciar rolagens de Expressão, Intimidação, Persuasão, Astúcia, ou outros testes. Desvantagem: A atenção alheia é uma faca de dois gumes. Qualquer teste feito para encontrar, perceber ou se lembrar do seu personagem também recebe o bônus concedido por esta Vantagem. Algumas vezes, seu personagem irá atrair atenção indesejada, o que pode causar complicações adicionais."
   },
   "Bom Gosto": {
     "dots": [
       1
     ],
     "first": 4094,
-    "last": 4096,
+    "last": 4115,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Ofícios •• e Especialização em Ofícios ou Expressão."
+    "text": "Pré-requisito: Ofícios •• e Especialização em Ofícios ou Expressão.\n\nEfeito: Seu personagem tem gostos refinados e pode identificar pequenos detalhes na moda, alimentos, arquitetura e outras formas de arte e artesanato. Isso não só lhe dá um olho para os detalhes, como faz dele um centro de atenção em círculos críticos. Ele também pode avaliar itens dentro de sua área de experiência. Com um teste de Raciocínio + Habilidade, dependendo da criação em questão (Expressão para a poesia, Ofícios para a arquitetura, por exemplo), seu personagem pode escolher detalhes obscuros sobre o item que outras mentes menos exigentes não enxergariam. Para cada sucesso, faça uma das seguintes perguntas, ou receba um bônus de +1 em qualquer teste Social pertencente aos grupos interessados na arte avaliada para o restante da cena. • Qual é o significado oculto nisso? • O que o criador sentiu durante a sua criação? • Qual é o seu ponto mais fraco? • Qual outra testemunha está mais emocionada com essa peça? • Como se deve apreciar melhor esta peça?"
   },
   "Contatos": {
     "dots": [
@@ -445,11 +445,11 @@
       5
     ],
     "first": 4116,
-    "last": 4116,
+    "last": 4143,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Contatos fornecem informações ao seu personagem. Cada ponto nesta Vantagem representa uma pessoa ou organização com a qual o personagem pode reunir informações. Por exemplo, um personagem com Contatos ••• pode ter Blogueiros, Traficantes de Drogas e Especuladores Financeiros como fontes de informações. Contatos não fornece serviços, apenas informações. Isso pode ser cara a cara, por e-mail, telefone ou mesmo por sessão em alguns casos estranhos. Obter informações através de seus Contatos requer um teste de Manipulação + Habilidade Social, dependendo do método que o personagem use, e a relação entre os personagens. O Narrador deve dar um bônus ou penalidade, dependendo de quão relevante a informação é para aquele Contato em particular, se o acesso à informação é perigoso e se o personagem tem mantido boas relações ou feito favores para o Contato. Esses modificadores devem variar de -3 a +3 na maioria dos casos. Se bem-sucedido, o Contato fornece as informações. Um uso sugerido para a Vantagem é usar os seus Contatos para desenterrar a sujeira de outro personagem. Um Contato pode encontrar as Vantagens Sociais de outro personagem, e quaisquer Condições relevantes (Segredo Embaraçoso é um excelente exemplo). Um personagem pode ter mais de cinco Contatos, mas a classificação da Vantagem é limitada a cinco, para fins de bloqueio de Aliados."
   },
   "Eloquência": {
     "dots": [
@@ -460,11 +460,11 @@
       5
     ],
     "first": 4147,
-    "last": 4151,
+    "last": 4180,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Manipulação •••, Astúcia •• Seu personagem fala pelos cotovelos ao redor dos ouvintes. Ele fala sem parar por minuto e muitas vezes deixa seus alvos enrolados, mas concordando com a cabeça."
+    "text": "Pré-requisitos: Manipulação •••, Astúcia •• Seu personagem fala pelos cotovelos ao redor dos ouvintes. Ele fala sem parar por minuto e muitas vezes deixa seus alvos enrolados, mas concordando com a cabeça.\n\nSempre Fechando (•): Com as frases de condução corretas, seu personagem pode direcionar um alvo para dizer o que ele quiser, quando quiser. Isso coloca o alvo em posições vulneráveis. Quando um alvo contesta ou resiste às interações Sociais de seu personagem, aplique um -1 à sua Perseverança ou Autocontrole.\n\nJargão (••): Seu personagem confunde seu alvo usando terminologia complexa. Você pode aplicar uma Especialização relevante a qualquer teste Social que fizer, mesmo que a Especialização não esteja vinculada à Habilidade em uso.\n\nAdvogado do Diabo (•••): Seu personagem muitas vezes coloca argumentos com os quais ele não concorda, a fim de desafiar a posição de um alvo e impedi-lo de avançar na discussão. Você pode refazer um teste de Astúcia que tenha falhado por cena.\n\nSalgar (••••): Seu personagem pode posicionar-se de modo que um alvo persegue um assunto irrelevante ou algo sem importância para ele. Quando seu personagem abre uma Porta usando conversa (Persuasão, Astúcia, Empatia, etc.) você pode gastar um ponto de Força de Vontade para abrir imediatamente outra Porta.\n\nO Estelionato Nigeriano (•••••): Seu personagem pode tirar proveito da ganância e excesso de zelo do seu alvo. Quando o alvo faz algo muito bem, é porque o seu personagem estava lá para colocá-lo, e posteriormente, derrubá-lo. Se um alvo recuperar a Força de Vontade de seu Vício enquanto seu personagem estiver presente, você pode imediatamente testar Manipulação + Astúcia para abrir uma Porta, independentemente do intervalo ou nível de impressão."
   },
   "Equipe": {
     "dots": [
@@ -475,11 +475,11 @@
       5
     ],
     "first": 4181,
-    "last": 4181,
+    "last": 4194,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem possui um grupo de trabalhadores ao seu dispor. Eles podem ser serventes, designers, marqueteiros, animadores, capangas, assistentes de laboratório, ou que quer que faça sentido para o seu personagem. Para cada ponto gasto nesta Vantagem, escolha um tipo de empregado e uma Habilidade. Num período de tempo razoável, sua Equipe pode fazer ações envolvendo esta Habilidade. Estas ações geram um sucesso automático por tentativa. Mesmo não sendo muito úteis para uma ação contestada, eles garantem sucesso em ações mais mundanas. Note que você pode possuir empregados mesmo sem o uso da Vantagem, e que pontos em Equipe apenas geram um benefício em mecânica de jogo representando estes grupos."
   },
   "Fama": {
     "dots": [
@@ -488,44 +488,44 @@
       3
     ],
     "first": 4195,
-    "last": 4195,
+    "last": 4213,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem é reconhecido dentro de uma determinada esfera, por uma determinada habilidade, por causa de alguma ação passada ou golpe de sorte. Isso pode significar favores e atenção, também pode significar atenção negativa e escrutínio. Ao escolher a Vantagem, defina o porquê seu personagem é conhecido. Como regra geral, um ponto significa reconhecimento local ou reputação dentro de uma subcultura confinada. Dois pontos significam reconhecimento regional por uma ampla faixa de pessoas. Três pontos significa reconhecimento mundial para qualquer pessoa que possa ter sido exposta à fonte da fama. Cada ponto adiciona um dado a todos os testes sociais entre aqueles que são impressionados pela celebridade do seu personagem. Desvantagem: Qualquer teste para encontrar ou identificar o personagem desfrutam de um bônus de +1 por ponto na Vantagem. Se o personagem tem Identidade Alternativa, ele pode mitigar esse inconveniente. Um personagem com Fama não pode ter a Vantagem Anonimato."
   },
   "Filiação": {
     "dots": [
       2
     ],
     "first": 4214,
-    "last": 4217,
+    "last": 4229,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Pré-requisito: Ser membro de um grupo. Todos os membros devem possuir esta Vantagem, e a Habilidade escolhida em •• ou mais."
+    "text": "Pré-requisito: Ser membro de um grupo. Todos os membros devem possuir esta Vantagem, e a Habilidade escolhida em •• ou mais.\n\nEfeito: Seu personagem faz parte de um grupo de hobbistas que se especializam em uma área, representada por uma Habilidade. Pode ser um clube de livro, uma cabala, um partido político, ou qualquer grupo reunido por um interesse comum. Quando o apoio do grupo está disponível, você se beneficia da Explosão do 9 em testes envolvendo a Habilidade escolhida do grupo. Além disso, o grupo oferece dois dados adicionais em qualquer ação prolongada envolvendo essa Habilidade. Desvantagem: Esta Vantagem requer manutenção. Você deve participar pelo menos mensalmente de reuniões informais para manter os benefícios da Filiação."
   },
   "Fonte de Inspiração": {
     "dots": [
       3
     ],
     "first": 4230,
-    "last": 4231,
+    "last": 4240,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Presença •••"
+    "text": "Pré-requisito: Presença •••\n\nEfeito: A paixão do seu personagem inspira aqueles que o rodeiam a buscar a grandeza. Com algumas palavras, ele pode redobrar a confiança de um grupo ou movê-los para a ação. Faça um teste de Presença + Expressão. Um pequeno grupo de ouvintes causa uma penalidade de -1, uma pequena multidão de -2 e uma grande multidão de -3. Os ouvintes ganham a Condição Inspirado. O personagem não pode usar esta Vantagem em si mesmo."
   },
   "Habitué": {
     "dots": [
       2
     ],
     "first": 4241,
-    "last": 4242,
+    "last": 4248,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Socialização ••"
+    "text": "Pré-requisito: Socialização ••\n\nEfeito: Seu personagem é natural no ambiente dos bares noturnos, e pode obter um convite aberto onde quiser. Considerando que a maioria dos personagens exigiria testes para misturar-se em funções sociais as quais não pertencem, ele não; Testes para identificá-lo como um penetra sofrem sua Socialização como uma penalidade."
   },
   "Identidade Alternativa": {
     "dots": [
@@ -534,11 +534,11 @@
       3
     ],
     "first": 4249,
-    "last": 4249,
+    "last": 4271,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem estabeleceu uma identidade alternativa. O nível dessa Vantagem determina a quantidade de escrutínio que ele mantém. Com um ponto, a identidade é superficial e não oficial. Por exemplo, seu personagem usa uma alcunha com um traje simples e adota um sotaque. Ele não estabeleceu a documentação necessária para passar por uma checagem burocrática de antecedentes. Com dois pontos, ele apoiou sua identidade com documentos e identificação. Não é suficiente para resistir à pesquisa intensiva, mas suficiente para afastar detetives particulares e repórteres de Internet. Com três pontos, a identidade pode passar uma inspeção completa. A identidade tem sido profundamente entranhada em bases de dados relevantes, com sutis detalhes para torná-la real, até mesmo para profissionais treinados. Além disso, a Vantagem reflete o tempo que o personagem gastou aprimorando sua persona. Com um ou dois pontos, ela ganha +1 em todos os testes de Lábia para defender a identidade. Com três pontos, ela ganha +2. Esta Vantagem pode ser comprada várias vezes, cada vez representa uma identidade adicional."
   },
   "Iniciado em Culto": {
     "dots": [
@@ -549,22 +549,22 @@
       5
     ],
     "first": 4272,
-    "last": 4272,
+    "last": 4354,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Os cultos são muito mais comuns do que as pessoas gostariam de admitir. \"O Culto Misterioso\" é o termo genérico para um fenômeno que vai desde sociedades secretas expressadas em casas de fraternidade, passando por cabalas acadêmicas que estudam a magia do simbolismo clássico, até cultos místicos suicidas dedicados ao Deus-Máquina. A iniciação ao Culto Misterioso reflete a adesão a um desses grupos esotéricos. Os pontos gastos representam sua posição no culto. Um ponto para um iniciado, dois para um membro respeitado, três para um sacerdote ou organizador, Exemplo de Cultos Exemplo de Culto: Os Escolhidos de Mammon Mammon acredita no onipotente dólar e em seu poder inerente. Os seguidores de Mammon devem obter riqueza material e poder a qualquer custo. Felizmente, suas redes ajudam a iniciar rapidamente reivindicações, promoções e transferências nas áreas mais proeminentes de influência. Cultistas: Gestor de Fundos, Mailboy em missão, Terceirizador, Assistente Pessoal de Estrelas, Caçador de Talentos, CEO da Terceira Geração. Benefícios da Iniciação • Todos os iniciados aprendem a contornar a burocracia para cumprir seus deveres posteriores. Eles ganham a Especialização Burocracia em Política. •• Os membros plenos devem aprender a falar, ler e escrever em Aramaico. Eles ganham a Vantagem Idioma (•, Aramaico) gratuitamente. ••• Quando um cultista mergulha nos mistérios de Mammon, ele ganha acesso a maiores recursos do culto. Gaste dois pontos entre Contatos, Aliados, Recursos ou Servidores que reflitam esse relacionamento. •••• Os sacerdotes egocêntricos e obcecados pelo poder de Mammon ganham a Vantagem Ladrão do Destino (•••). Por esta razão, os padres são proibidos de tocar outros cultistas. ••••• O alto sacerdócio de Mammon se beneficia dos dízimos de seus já ricos seguidores. Ele ganha três pontos de Recursos. Além disso, ele pode fazer uma compra de Recursos • uma vez por mês, sem limitação, tirando dos cofres do culto. • Novos recrutas, embora ainda não confiados, recebem treinamento para melhor detectar a influência do Deus-Máquina. Eles ganham a Especialização Deus-Máquina em Ocultismo. •• Pequenas células dos Irmãos e Irmãs trabalham através de um punhado de iniciados ativos. Por esta razão, todos os iniciados ganham Contatos •, (Irmãos e Irmãs) gratuitamente. ••• Aos iniciados respeitados que provaram que são capazes de sobreviver mais do que alguns poucos anos são ensinados os segredos de reutilização de artefatos sagrados em armas. Ao destruir tal artefato, eles podem dar a uma arma a habilidade de machucar espíritos e fantasmas. •••• Nos escalões superiores dentro da organização, os membros são designados para alas e estudantes. Gaste três pontos em Servidores, alocados como o jogador bem entender (ou seja, um Servidor de três pontos, três Servidores de um ponto, etc.). ••••• Os Irmãos e Irmãs de mais alto escalão eram principalmente sobreviventes de primeiro contato. Eles têm visto mais da influência do Deus-Máquina do que a maioria das pessoas ainda vivas. Eles ganham uma versão modificada da Vantagem Conhecimento Enciclopédico, relacionada diretamente ao Deus-Máquina. Exemplo de Culto: Irmãs da Metralhadora, Irmãos da Bomba Os Irmãos e as Irmãs se unem com sua compreensão rudimentar de algo que eles chamam de \"o Deus-Máquina\", a fim de impedir sua ascendência e qualquer poder misterioso que este procure. Eles reutilizaram artefatos e transformaram seu poder em armas mais tecnológicas para combater a escuridão. Os Irmãos e Irmãs tendem a se reunir nas universidades e outros lugares de aprendizagem, onde um pouco de conhecimento esotérico pode sangrar através dos olhos mundanos e abertos para as verdades do universo. Cultistas: Sobrevivente do Deus-Máquina, Bibliotecária Transformada em Rede, Militante Defensor (Irmã da Metralhadora), Mentor de Segunda Geração, Especialista em Tecnologia (Irmão Bomba). Benefícios da Iniciação quatro para um líder de decisão e cinco seria um sumo sacerdote ou fundador. Se você deseja que seu personagem comece o jogo participando de um culto, trabalhe com seu Narrador para desenvolver os detalhes. Projetar um Culto Misterioso requer no mínimo três características. Primeiro, um Propósito. Esta é a razão que define a existência do culto. Geralmente é amarrado com o passado do culto e sua história recente. A segunda é uma relíquia. Um item que justifique a fé dos membros. Por exemplo, um pedaço do Deus-Máquina, um texto antigo escrito em carne humana, ou o corpo mumificado de um santo. A última é uma Doutrina. Cada culto é definido por suas regras e tradições. Além da sua posição no culto, a Vantagem Iniciação ao Culto Misterioso também oferece benefícios em cada nível de influência. Desenvolva os mesmos junto com o Narrador. Segue orientações; Use-os para criar seus próprios cultos: • Uma Especialização ou Vantagem de um ponto, que represente as lições ensinadas aos iniciados. •• Uma Vantagem de um ponto. ••• Um ponto de Habilidade, ou uma Vantagem de dois pontos (muitas vezes uma Vantagem Sobrenatural). •••• Uma Vantagem de três pontos, muitas vezes de origem sobrenatural. ••••• Uma Vantagem de três pontos, ou um grande benefício não abordado pelas regras do jogo."
   },
   "Intocável": {
     "dots": [
       1
     ],
     "first": 4355,
-    "last": 4356,
+    "last": 4361,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Manipulação •••, Astúcia ••"
+    "text": "Pré-requisitos: Manipulação •••, Astúcia ••\n\nEfeito: Seu personagem comete crimes e está sempre um passo à frente dos perseguidores. Por causa de seu planejamento metódico, qualquer teste para investigá-lo sofre um Pedaço de Pista Incompleta (p. 80) a menos que atinja um sucesso excepcional."
   },
   "Livro Fechado": {
     "dots": [
@@ -575,22 +575,22 @@
       5
     ],
     "first": 4362,
-    "last": 4363,
+    "last": 4375,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Manipulação •••, Perseverança •••"
+    "text": "Pré-requisitos: Manipulação •••, Perseverança •••\n\nEfeito: Seu personagem é particularmente difícil de quebrar. Quando um personagem usa a Manobra Social (p. 81) contra ela, adicione seus pontos nesta Vantagem como Portas adicionais. Em outras ações sociais para descobrir seus verdadeiros sentimentos, motivos e posição, adicione seus pontos de Vantagem a todos os testes disputados por ela. A critério do Narrador, isso pode se aplicar a efeitos sobrenaturais usados contra ele. Por exemplo, pode permitir que ele resista a um poder que o force a falar a verdade, já que ele pode manipular a redação. Entretanto, não afetaria alguém que olhe sua aura, desde que não possa manipular sua ressonância espiritual."
   },
   "Marqueteiro": {
     "dots": [
       1
     ],
     "first": 4376,
-    "last": 4377,
+    "last": 4387,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Manipulação •••, Astúcia ••"
+    "text": "Pré-requisitos: Manipulação •••, Astúcia ••\n\nEfeito: Seu personagem pode conversar rápido e vender histórias de merda como se fossem completamente impecáveis. Quando sofrer com Pistas Contaminadas (p. 80), seu personagem não ignora os sucessos. Em vez disso, aplique uma penalidade de -1 para cada Pista Contaminada relevante. Usar uma Pista Contaminada só impõe uma penalidade de -2 com essa Vantagem, que inclui o -1 tomadas em vez de ignorar sucessos."
   },
   "Local Seguro": {
     "dots": [
@@ -601,22 +601,22 @@
       5
     ],
     "first": 4388,
-    "last": 4388,
+    "last": 4413,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem possui um lugar onde ele pode se sentir (relativamente) seguro contra os perigos do mundo. Se os seus inimigos o atacarem ali, ele estará preparado. O custo em pontos representa a segurança do local. O endereço, o conforto e o tamanho do imóvel são representados como equipamentos. Um Local Seguro de um ponto pode ter instalado um alarme básico ou armadilhas simples nas portas e janelas. Um de cinco pontos teria uma equipe de segurança, sensores infravermelhos em cada entrada, ou cães treinados. Cada imóvel pode ser um apartamento, uma mansão ou um quarto de esconderijo. Diferente de outras Vantagens, diversos personagens podem contribuir com pontos para esta Vantagem, visando um local maior e melhor. Um Local Seguro concede um bônus de Iniciativa para personagens no local, igual ao seu valor em pontos, mas apenas para os personagens que investiram pontos nesta Vantagem. Tentativas de invadir o Local Seguro sofrem uma penalidade igual ao valor de pontos gastos na Vantagem. Se o personagem desejar, o Local Seguro pode possuir armadilhas que causam dano letal a intrusos, numa quantidade igual até o valor em postos gastos. Para fazer isto, o personagem precisa ter ao menos um ponto em Ofícios. As armadilhas podem ser evitadas com um teste de Destreza + Furto, penalizado pelo valor da Vantagem."
   },
   "Negociante": {
     "dots": [
       2
     ],
     "first": 4444,
-    "last": 4445,
+    "last": 4450,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Contatos ••, Raciocínio •••"
+    "text": "Pré-requisito: Contatos ••, Raciocínio •••\n\nEfeito: Seu personagem conhece muitas pessoas. Ele não só pode entrar em contato com as pessoas certas para fazer um trabalho, como pode obter os melhores preços possíveis. Ao contratar um serviço (p. 100), reduza a pontuação de Disponibilidade do serviço em um ponto."
   },
   "Servidor": {
     "dots": [
@@ -627,22 +627,22 @@
       5
     ],
     "first": 4476,
-    "last": 4476,
+    "last": 4498,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem possui um assistente, capanga, servo ou seguidor do qual ele pode contar. Defina junto ao narrador quem é este Servidor e como você aceitou o seu serviço. Pode ter sido simplesmente um contrato de trabalho. Ele pode dever a vida ao seu personagem. Seja qual for a razão, seu personagem têm grande influência sobre o Servidor. Um Servidor é mais confiável do que um Mentor e mais leal do que um Aliado. Por outro lado, um Servidor é apenas um, menos capaz e influente que as Vantagens anteriores. O valor em pontos determina a competência relativa do Servidor. Um Servidor de um ponto tem uso bastante limitado, como um animal de estimação que sabe fazer um truque, ou um velho morador de rua que faz bicos por comida. Um Servidor de três pontos é um profissional em sua linha de trabalho. Um de cinco pontos é um dos melhores de sua categoria. Se um Servidor precisar fazer um teste, e se este fizer parte de suas capacidades, dobre o seu valor em pontos e use isso como uma parada de dados. Para testes fora de suas capacidades, use apenas seu valor em pontos como a parada de dados. Esta Vantagem pode ser adquirida várias vezes, cada uma representando um Servidor diferente."
   },
   "Simpático": {
     "dots": [
       2
     ],
     "first": 4502,
-    "last": 4502,
+    "last": 4508,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem é muito bom em deixar os outros se aproximarem. Isso lhe dá uma vantagem em conseguir o que ele quer. No início de uma tentativa de Manobra Social, você pode optar por aceitar uma Condição como Pressionado ou Apaixonado para eliminar imediatamente duas das Portas do alvo."
   },
   "Status": {
     "dots": [
@@ -653,66 +653,66 @@
       5
     ],
     "first": 4509,
-    "last": 4509,
+    "last": 4625,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Seu personagem possui respeito, associação, autoridade ou controle sobre um grupo ou organização. Isso pode refletir a posição oficial ou simplesmente o respeito informal. Não importa a origem, seu personagem goza de certos privilégios dentro dessa estrutura. Cada vez que você comprar esta Vantagem, isso reflete posição em um grupo ou organização diferente. Seu personagem pode ter Status (A Gangue da Sorte) •••, Status (Circuito Ilegal de Rachas) ••, e Status (Polícia) •. Cada um oferece seus próprios benefícios exclusivos. À medida que você aumenta a pontuação, seu personagem sobe em destaque no grupo relevante. Status só permite vantagens dentro dos limites do grupo escolhido. Status (Crime Organizado) não vai ajudar se o seu personagem quer uma licença oficial oficial para portar armas de fogo, por exemplo. Status oferece uma série de vantagens: Em primeiro lugar, seu personagem pode aplicar seu status a qualquer teste Social com aqueles sobre os quais ela tem autoridade ou influência. Em segundo lugar, ele tem acesso às instalações do grupo, recursos e financiamento. Dependendo do grupo, isso poderia ser limitado pela burocracia e processos de requisição. Também depende dos recursos que o grupo específico tem disponíveis. Em terceiro lugar, ela tem influência. Se ele conhece o Mentor de um personagem, Recursos, Servidores, Contatos ou Aliados, ele pode bloquear seu uso. Uma vez por capítulo, ele pode impedir que uma única Vantagem seja usada, se for de nível menor que seu Status, e se fizer sentido para sua organização obstruir esse tipo de Vantagem. Em nosso exemplo de Crime Organizado, se seu personagem sabe que o chefe de polícia tem Contatos (Informante Criminal), você Exemplo da Vantagem Status Embora o Status possa ser aplicado em um número quase infinito de organizações, aqui está uma lista de alguns Status comuns e seus níveis sugeridos para dar um ponto de partida. Estes exemplos são ainda abstrações; Um personagem pode ter um nível mais baixo ou mais alto e ainda manter as posições sugeridas. Por exemplo, um detetive da polícia pode ter dois, três ou quatro pontos de Status Policial e a pontuação apenas mostrar sua influência relativa e respeito dentro do recinto. • •• ••• •••• ••••• • •• ••• •••• ••••• • •• ••• •••• ••••• • •• ••• •••• ••••• • •• ••• •••• ••••• • •• ••• •••• ••••• Informante Pago Policial de Ronda Detetive Sargento Chefe de Polícia Sangue Novo Soldado Raso Líder de Gangue Local Executor Regional Líder de Cartel Voluntário Enfermeiro Médico Residente Médico Chefe Presidente de Hospital Juramentado Iniciado Conselheiro Mestre Grande Mestre Soldado Cabo Sargento Coronel General Novo Contratado Empresário Gerente Conselheiro CEO Status: Polícia Status: Gangues Status: Médico Status: Clube Infernal Status: Militar Status: Empresarial pode optar por bloquear o seu uso ameaçando o informante para que ele fique em silêncio. Desvantagem: Status requer manutenção e deveres regulares. Faltar com estes compromissos pode fazer o seu personagemperder o Status. A Vantagem pode ser recuperada se ele fizer reparações ao grupo ofendido. No nosso exemplo de Crime Organizado, seu personagem pode precisar pagar o dinheiro da proteção, oferecer tributo a uma autoridade mais elevada ou participar de atividades ilegais."
   },
   "Suborno": {
     "dots": [
       1
     ],
     "first": 4626,
-    "last": 4627,
+    "last": 4632,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Persuasão ••"
+    "text": "Pré-requisito: Persuasão ••\n\nEfeito: Suborno e prevaricação são uma segunda natureza para seu personagem. Toda vez em que um alvo de sua interação Social aceitar um benefício (p. 82), abra uma Porta como se você tivesse satisfeito o Vício do alvo. Avance também um passo a Impressão do alvo por você."
   },
   "Táticas Militares": {
     "dots": [
       2
     ],
     "first": 4633,
-    "last": 4634,
+    "last": 4642,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Presença •••"
+    "text": "Pré-requisitos: Presença •••\n\nEfeito: Seu personagem é um líder competente em campo. Ele pode organizar esforços e dar ordens aos outros alcançando uma eficiência surpreendente. Uma vez por cena, ao fazer uma ação coordenada que foi planejada com antecedência, gaste um ponto de Força de Vontade e uma ação instantânea. Um número de personagens iguais ao valor da Presença do seu personagem pode se beneficiar do bônus de +3 obtido a partir do gasto da Força de Vontade."
   },
   "Um Conhece o Outro": {
     "dots": [
       1
     ],
     "first": 4643,
-    "last": 4643,
+    "last": 4652,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Confira a descrição da Vantagem no livro-base."
+    "text": "Efeito: Normalmente, ao Descobrir uma Pista (p. 79), seu personagem sofre uma penalidade de -2 se o crime alinhar com o seu Vício. No entanto, é preciso um criminoso para conhecer um criminoso, e seu personagem tem uma profunda compreensão de sua fraqueza particular. Em vez disso, receba um +2 e o benefício da Explosão do 9 em qualquer teste de investigação quando o crime alinhar com o Vício em particular do seu personagem. A investigação bem sucedida é considerada um cumprimento de seu Vício."
   },
   "Virar o Jogo": {
     "dots": [
       1
     ],
     "first": 4653,
-    "last": 4658,
+    "last": 4661,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Autocontrole •••, Manipulação •••, Raciocínio ••• Efeitos: Seu personagem pode transformar qualquer tentativa de se aproveitar dele em uma oportunidade. Toda vez que um personagem inicia uma ação de Manobra Social"
+    "text": "Pré-requisitos: Autocontrole •••, Manipulação •••, Raciocínio •••\n\nEfeitos: Seu personagem pode transformar qualquer tentativa de se aproveitar dele em uma oportunidade. Toda vez que um personagem inicia uma ação de Manobra Social contra a sua (p. 81), você pode gastar um ponto de Força de Vontade para antecipar essa tentativa com uma das suas próprias ou outra ação Social."
   },
   "Vontade de Ferro": {
     "dots": [
       2
     ],
     "first": 4662,
-    "last": 4663,
+    "last": 4683,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisito: Perseverança ••••"
+    "text": "Pré-requisito: Perseverança ••••\n\nEfeito: A determinação de seu personagem é inabalável. Ao gastar Força de Vontade para contestar ou resistir em uma interação Social, você pode substituir o bônus de Força de Vontade usual pela Perseverança do seu personagem. Se o teste for disputado, faça o teste com o benefício da Explosão do 8. Se o personagem se tornar um vampiro, carniçal, mago ou qualquer outro tipo de criatura sobrenatural, essas Vantagens desaparecem. Como mostrado na Integridade das Vantagens (p. 43), estes Pontos podem ser realocados. Estas Vantagens têm uma inclinação profundamente mística e podem não serem certas para todas as crônicas. Se você permitir certas Vantagens Sobrenaturais em sua crônica, discuta isso com seus jogadores antes que eles façam seus personagens. Algumas crônicas (incluindo as Crônicas do Deus-Máquina neste livro) sugerem certas Vantagens Sobrenaturais como parte de seus ganchos. Se este for o caso, mencione-as aos seus jogadores e incentive-os a considerar essas Vantagens."
   },
   "Aprisionamento": {
     "dots": [
@@ -721,11 +721,11 @@
       3
     ],
     "first": 5112,
-    "last": 5114,
+    "last": 5134,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Vigor •••, Força ••, Esportes •• e Briga ••."
+    "text": "Pré-requisitos: Vigor •••, Força ••, Esportes •• e Briga ••.\n\nEfeito: Seu personagem é perito em aprisionamentos, oriundos de vários estilos de artes marciais e esportes olímpicos, como a luta greco-romana ou judô.\n\nPostura Baixa (•): O personagem ajusta o seu centro de gravidade para melhor se defender de um agarrão. Some dois ao valor de sua Força para o propósito de resistir manobras de Sobrepujar.\n\nDerrubar (••): Seu personagem sabe como levar um oponente ao solo de modo rápido e doloroso. Numa rolagem para agarrar o oponente, você pode decidir por derrubá-lo em vez de começar um agarrão. Se sim, você também pode causar dano contundente a ele igual ao número de sucessos rolados.\n\nImobilizar (•••): Uma vez agarrado pelo seu personagem, seu oponente é imobilizado pela torção de seus membros. Qualquer tentativa de sobrepujar ou escapar de seu personagem causa um ponto de dano contundente ao seu oponente. Além disso, qualquer manobra de sobrepujar de sua parte causa um ponto de dano letal em adição de seus efeitos usuais."
   },
   "Armas Improvisadas": {
     "dots": [
@@ -734,11 +734,11 @@
       3
     ],
     "first": 5135,
-    "last": 5136,
+    "last": 5191,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Raciocínio ••• e Armamento •."
+    "text": "Pré-requisitos: Raciocínio ••• e Armamento •.\n\nEfeito: A maioria das pessoas não anda por aí armada. Sacar uma faca ou um revólver pode encerrar uma discussão, mas pode também colocar mais lenha na fogueira – um conflito que terminaria com apenas algumas trocas de frases ofensivas, de repente, acaba com três pessoas no necrotério. Portanto, se alguém puxar uma arma contra você, é melhor então você arrumar algo equivalente. E você é muito bom em se virar com o que aparece em sua frente. Se você estiver com sorte, você estará dentro de um bar quando a luta começar, com muitos copos de vidro e tacos de sinuca para usar. De qualquer modo, você sempre teve algo como um sexto sentido para encontrar armamento e pode achar uma arma em quase qualquer lugar.\n\nSempre Armado (•): Você sempre consegue achar algo útil para ser usado numa briga, e você possui um conhecimento instintivo de como usar a peça de forma letal. No começo de seu turno, faça um teste reflexo de Raciocínio + Armamento para achar um objeto a ser usado como arma branca. (O jogador é encorajado a discutir com o narrador o tipo de objeto encontrado – uma pedra pontuda em campo aberto, ou um pesado cinzeiro de vidro numa boate, por exemplo) Seja o que for que você encontrar, a arma possui um bônus de dano +0, uma penalidade de -1 na Iniciativa, Tamanho 1, Durabilidade 2 e Estrutura 4. No caso de um sucesso excepcional, aumente o dano e o tamanho da arma em um, mas a penalidade na Iniciativa aumenta para -2. Seja o que for usar, você não sofre a penalidade de -1 normalmente aplicada a armas improvisadas.\n\nAparar (••): Você tem um certo talento para usar sua arma como uma obstrução aos ataques de seus inimigos, não importando o quão pequena ou inapropriada seja a mesma. Enquanto você estiver usando uma arma improvisada adquirida com Sempre Armado, você pode tratar a estrutura de sua arma (4) como armadura contra um único ataque de Briga ou Armamento. Qualquer dano que você vier a sofrer é aplicado também na sua arma, ignorando a sua Durabilidade. Você pode atacar com esta mesma arma mais tarde neste mesmo turno, mas pode apenas usar Aparar se a sua Defesa estiver ativa contra o ataque do inimigo.\n\nPonto de Ruptura (•••): A melhor maneira de terminar uma briga é acertar o oponente com força o suficiente para que ele não se levante mais. Quando estiver fazendo um Ataque Total (+2 ataque, perde a sua Defesa) com uma arma improvisada adquirida com Sempre Armado, você pode reduzir o valor da Estrutura da arma até no máximo zero. Cada dois pontos de Estrutura gastos desta maneira somam +1 ao bônus de dano da arma durante apenas um ataque. Declare o uso de Estrutura antes de rolar o ataque. A Estrutura é gasta mesmo se o ataque não obtiver sucesso. Se a arma for reduzida a zero pontos de Estrutura, ela é automaticamente destruída após resolvido o ataque. Você pode usar esta técnica em conjunto com Aparar."
   },
   "Armas Leves": {
     "dots": [
@@ -749,11 +749,11 @@
       5
     ],
     "first": 5192,
-    "last": 5194,
+    "last": 5232,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Raciocínio ••• ou Luta Rápida, Destreza •••, Armamento •• e Esportes ••."
+    "text": "Pré-requisitos: Raciocínio ••• ou Luta Rápida, Destreza •••, Armamento •• e Esportes ••.\n\nEfeito: Seu personagem é treinado no uso de armas brancas leves, que favorecem o uso de destreza manual sobre o de força bruta. Estas manobras podem ser utilizadas apenas com armas de uma mão com bônus de dano de +2 ou menor.\n\nRapidez (•): Você pode desistir de seu bônus de dano concedido por sua arma em troca do mesmo bônus aplicado em sua Iniciativa, pela duração de um turno.\n\nInvestida (••): Seu personagem sabe qual é o momento para defesa e qual é o para ataque. A qualquer momento, você pode gastar pontos de sua Defesa para aumentar a sua parada de dados de ataque na mesma proporção. Você não pode usar esta manobra se já fez uso de sua Defesa este turno, ou se a perdeu para outra manobra como Ataque Total.\n\nFinta (•••): Com um floreio em uma direção, seu personagem pode distrair um oponente para, na sequência, causar um ataque mais limpo e mais efetivo. Os sucessos que você rolar neste turno não causam dano, mas são somados ao bônus de dano da arma no turno seguinte. Além disso, no próximo turno, o oponente sofre uma penalidade em sua Defesa igual ao número de sucessos que você rolou com a Finta mais o bônus de dano de sua arma.\n\nEnxurrada (••••): Seu personagem se defende tão rápido que é capaz de cortar e perfurar seus oponentes num piscar de olhos. Enquanto o seu personagem estiver com a sua Defesa ativa (não sacrificada em outra manobra ou negada por Surpresa), qualquer um que se aproximar dele sofre um ponto de dano letal. Este dano se repete uma vez por turno, enquanto o oponente estiver em alcance corpo a corpo, e ocorre no turno do mesmo. Esta manobra pode afetar múltiplos oponentes, mas não pode ser usada num turno onde o personagem usou a manobra Esquiva.\n\nTiro Vital (•••••): Seu personagem faz uso do pequeno tamanho de sua arma para atravessar as defesas de seu inimigo, perfurando seus órgãos vitais. Sacrifique a Defesa de seu personagem este turno para usar esta técnica. Se você obtiver sucesso na rolagem de ataque, você causa um ponto extra de dano agravado além do bônus concedido pela sua arma."
   },
   "Armas Pesadas": {
     "dots": [
@@ -764,11 +764,11 @@
       5
     ],
     "first": 5233,
-    "last": 5235,
+    "last": 5280,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Vigor •••, Força ••• Armamento •• e Esportes ••."
+    "text": "Pré-requisitos: Vigor •••, Força ••• Armamento •• e Esportes ••.\n\nEfeito: Seu personagem é perito no uso de armas brancas pesadas, que necessitam do uso de ambas as mãos. Estas requerem mais potência, espaço e força centrífuga do que apenas velocidade e precisão. Este estilo pode ser utilizado portando uma espada claymore, uma serra elétrica, uma lança pesada, ou um poste telefônico arrancado da calçada, por exemplo.\n\nAtaque Poderoso (•): Seu personagem pode não acertar com muita frequência, mas quando o faz, um golpe fatal é garantido. Como uma ação reflexa, você pode receber uma penalidade de -3 na sua rolagem de ataque para aumentar o bônus de dano de sua arma em +1. Estes dados devem ser removidos depois de aplicadas as quaisquer penalidades circunstanciais e a Defesa de seu oponente.\n\nÁrea de Ameaça (••): Sua arma é imensa e mantém os seus inimigos acuados. Se você optar por não esquivar ou se mover este turno, qualquer personagem que lhe engajar em combate próximo sofre um ponto de dano letal e uma penalidade na Defesa igual ao bônus de dano de sua arma. Esta penalidade dura por apenas um turno. Esta técnica não pode ser usada num turno onde o seu personagem estiver usando Esquiva.\n\nEsmaga Ossos (•••): Os golpes de seu personagem incapacitam seu inimigo, ao mesmo tempo em que causam um terrível trauma ao seu corpo. Sacrifique a Defesa de seu personagem para usar Esmaga Ossos. Faça uma rolagem de ataque normal. Cada ponto de dano que você rolar com Esmaga Ossos também conta como uma penalidade em todas as ações da vítima durante o próximo turno. Então, se você causar 4 pontos de dano letal, o oponente sofrerá -4 na rolagem de seu próximo ataque.\n\nPostura de Bloqueio (••••): Seu personagem empunha sua arma de tal maneira que ela se interpõe entre os ataques de seus inimigos. Se você tiver sua arma em mãos, gaste um ponto de Força de Vontade numa ação reflexa para adicionar o bônus de dano de sua arma como bônus de armadura neste turno. Esta técnica não tem efeito contra armas de fogo.\n\nDecepar (•••••): Os cortes feitos pelo seu personagem deixam ferimentos desfigurantes e permanentes. Ao gastar um ponto de Força de Vontade antes de fazer sua rolagem de ataque, você causa um ponto de dano agravado além do dano bônus concedido pela arma que estiver usando. Este ponto de Força de Vontade não aumenta a parada de dados usados."
   },
   "Artes Marciais": {
     "dots": [
@@ -779,11 +779,11 @@
       5
     ],
     "first": 5281,
-    "last": 5283,
+    "last": 5318,
     "style": true,
     "choice": true,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Perseverança •••, Destreza •••, Briga •• e Esportes ••."
+    "text": "Pré-requisitos: Perseverança •••, Destreza •••, Briga •• e Esportes ••.\n\nEfeito: Seu personagem é perito em um ou mais estilos formais de artes marciais. Esta Vantagem pode ter sido ensinada por um Mentor, um dojo, ou por aulas de defesa pessoal. Para você, isto pode ser usado como um exercício, como proteção, como uma performance artística, ou como uma tradição. Estas manobras podem ser usadas apenas com golpes desarmados, ou com armas incluídas na habilidade Briga como o katar ou uma arma criada pela Vantagem Navalha.\n\nAtaque Focado(•): Você treinou intensivamente para golpear áreas específicas no corpo de seu oponente. Reduza em um as penalidades por ataques localizados. Você também ignora um ponto da armadura de seu inimigo com seus golpes.\n\nPostura Defensiva (••): Seu estilo de luta ensina posturas de combate que minimizam o contra-ataque de seu oponente. Você pode aumentar sua Defesa em um ou dois pontos. Estes pontos são retirados de sua parada de dados de ataque este turno. Esta manobra pode ser usada apenas quando você pretende atacar neste turno, impedindo sua combinação com a manobra Esquiva.\n\nTempestade de Golpes (•••): Enquanto o seu personagem estiver com a sua Defesa ativa, e não estiver usando a manobra Esquiva, qualquer inimigo que estiver em alcance corpo a corpo sofre um ponto de dano contundente. Este dano ocorre uma vez por turno, no turno do inimigo. Se você gastar um ponto de Força de Vontade, este dano se torna 2C até o começo de seu próximo turno.\n\nMãos Como Armas (••••): Com este grau de perícia, os membros de seu personagem foram fortalecidos ao ponto de se tornarem letais. Seus ataques desarmados causa dano letal.\n\nO Toque da Morte (•••••): O domínio de seu personagem sobre a sua arte lhe concede a habilidade de matar com apenas um toque. Se quiser, os seus ataques desarmados contam como uma arma com bônus de dano 2."
   },
   "Atirador": {
     "dots": [
@@ -793,11 +793,11 @@
       4
     ],
     "first": 5319,
-    "last": 5321,
+    "last": 5355,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Autocontrole •••, Perseverança •••, Armas de Fogo ••."
+    "text": "Pré-requisitos: Autocontrole •••, Perseverança •••, Armas de Fogo ••.\n\nEfeito: Quando preparada e apontada, uma arma de fogo é a mais eficiente máquina de matar. Seu personagem treinou para tirar o máximo proveito desta máquina. Este estilo é geralmente usado em conjunto de rifles, mas pode ser usado com qualquer outro tipo e arma de fogo. Por causa da disciplina e paciência exigidas pelo estilo Atirador, seu personagem não pode usar a sua Defesa num turno onde ele usa uma das técnicas abaixo. Estas técnicas podem ser usadas apenas depois de um turno de uso da manobra Mirar.\n\nNa Mira (•): Seu personagem é um atirador competente, capaz de manter sua posição e com nervos de aço. Ao invés do valor máximo de três dados, o bônus máximo que o personagem pode acumular com a manobra Mirar é igual ao seu Autocontrole + Armas de Fogo.\n\nTiro de Precisão (••): Neste nível de treinamento, seu personagem sabe atirar para neutralizar seus alvos, sem necessariamente matá-los. Quando for atacar, você pode reduzir o bônus de dano de sua arma reduzir as penalidades por atirar em pontos específicos de seu alvo. Por exemplo, se você estiver usando um rifle com bônus de dano 4, e for atacar o braço de um alvo (-2 de penalidade), você pode reduzir o dano da arma para 2, eliminando completamente a penalidade na rolagem de ataque.\n\nUm Tiro Ecoa (•••): Sendo um atirador de elite, o que não falta ao seu personagem é confiança. Ele pode atirar em direção de uma multidão e não receber nenhuma penalidade para acertar seu alvo. Se ele errar, ele nunca acertará um espectador inocente, se não quiser.\n\nFantasma (••••): Seu personagem recebeu treinamento para atirar sem ser visto e desaparecer sem deixar rastros. Seu valor em Armas de Fogo conta como uma penalidade nas rolagens para identificar a posição de tiro de seu personagem, ou nas rolagens de Investigação e Percepção feitas no local de onde partiu o seu tiro."
   },
   "Briga de Rua": {
     "dots": [
@@ -808,22 +808,22 @@
       5
     ],
     "first": 5356,
-    "last": 5358,
+    "last": 5456,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Vigor •••, Autocontrole •••, Briga •• e Manha ••."
+    "text": "Pré-requisitos: Vigor •••, Autocontrole •••, Briga •• e Manha ••.\n\nEfeito: Seu personagem aprendeu a lutar da maneira mais difícil. Ele pode ter tido algum treinamento formal, mas sua metodologia provém de perigosas circunstâncias experimentadas no mundo real. Luta de Rua não trata de arte ou técnica. É sobre se manter vivo, custe o que custar. Estas manobras podem ser usadas apenas com ataques desarmados, com armas geradas pela Vantagem Navalha, ou com armas passíveis de uso com a Habilidade Briga (como o katar).\n\nInstinto de Defesa (•): Seu personagem já apanhou mais do que o suficiente para aprender a dura lição de que deve se esquivar usando seus instintos, evitando usar técnicas previsíveis. Como uma ação reflexiva, você pode reduzir sua parada de dados de ataque em um para usar o valor maior entre sua Destreza ou Raciocínio para calcular a sua Defesa. Se você já fez um ataque sem esta penalidade neste turno, você não pode usar Instinto de Defesa.\n\nSem Fôlego (••): Golpes visando o centro da massa de seu oponente forçam o ar para fora de seus pulmões, e seu personagem sabe muito bem disso. Ataques desarmados bem-sucedidos que você fizer contra o seu oponente causam uma penalidade de -1 na próxima rolagem do adversário.\n\nChute Quando Caírem (•••): O melhor inimigo é o caído. E seu personagem sabe como mantê-lo assim. Toda vez em que você rolar mais sucessos do que o alvo possui em Vigor, você pode aplicar a dificuldade Derrubado (veja em Combate) em seu inimigo. Além disso, se um inimigo a distância corpo-a-corpo tentar se levantar, você pode lhe causar dois pontos de dano contundente como uma ação reflexa.\n\nSoco Um-Dois (••••): Seu personagem é rápido e cada ataque que ele faz é uma combinação de golpes. Após um ataque bem-sucedido, você pode gastar um ponto de Força de Vontade para causar dois pontos extras de dano contundente.\n\nAnimal Acuado (•••••): Numa luta nas ruas, cada segundo pode ser o seu último. E um lutador é, no fim, um sobrevivente. Você morde, derruba e dá cabeçadas. Tudo o que for necessário para impedir o golpe final contra você. Toda a vez em que um personagem com este nível de Luta de Rua estiver para receber um golpe, e se ele já estiver sofrendo penalidades por ferimentos, ele pode gastar um ponto de Força de Vontade e sacrificar a sua Defesa neste turno para, como uma ação reflexa, fazer um ataque contra o seu algoz. Esta manobra pode ser usada mesmo se o seu personagem já agiu este turno, mas não se ele já gastou Força de Vontade neste turno. Resolva o seu ataque antes da ação de seu oponente. Combate em Espaços Fechados (• a •••••. Estilo)\n\nPré-requisitos: Raciocínio •••, Esportes ••, Briga •••.\n\nEfeito: Você sabe que acertar a cara de alguém com o seu punho é uma boa maneira de quebrar os pequenos ossos de sua mão. Sendo assim, você se aperfeiçoou na arte de usar o ambiente à sua volta para ferir outras pessoas.\n\nLinha de Fogo (•): Em certas situações, sua melhor opção é uma retirada estratégica – especialmente se quando você se encontra numa situação onde você trouxe uma faca para um tiroteio. Você pode correr para atrás de uma cobertura como uma reação a um ataque a distância, em vez de simplesmente se deitar no chão. Você desiste de sua ação este turno, mas pode alcançar qualquer área de cobertura numa distância igual até o dobro de seu Deslocamento.\n\nSuperfícies Sólidas (••): Como citado anteriormente, bater a cabeça de alguém num mictório, num monitor ou num muro de tijolos é uma ótima maneira de se evitar ferir as suas mãos. Quando você estiver agarrando alguém, você pode usar uma manobra de Causar Dano para arremessar o mesmo. Seus sucessos causa dano letal e você imediatamente termina o seu agarrão, soltando a sua vítima.\n\nCaixão à Prova de Bala (•••): O problema com armaduras é simples. O mesmo material usado para proteger pode ser usado contra você. Isto é tanto verdade para coletes a prova de bala, quanto para tudo o mais. É verdade que ela bloqueia tiros e facadas, mas entre em uma situação de luta confinada que logo ela se torna uma camisa de força. Quando você agarra um oponente, some o bônus geral de armadura dele ao seu teste. E você ignora a armadura de seu inimigo quando você usa a manobra Causar Dano, após Agarrar. Esta técnica não pode ser usada em conjunto com Superfícies Sólidas.\n\nPreparar o Terreno (••••): Se você tiver um momento para se preparar, você pode emboscar alguém em quase qualquer lugar. Quando fizer um ataque surpresa, sua rolagem de Destreza + Furtividade é considerada uma Ação Rotineira. Ou seja, você pode rolar novamente os dados que não resultaram em sucessos, apenas uma vez. Desvantagem: Você não pode usar esta Vantagem para preparar ataques com armas de fogo – sua emboscada precisa usar as habilidades Briga ou Armamento.\n\nReversão (•••••): Se você for pego desarmado, a arma de seu inimigo pode lhe servir perfeitamente. Quando for tentar desarmar um oponente, aumente em um nível o resultado obtido. Numa falha, seu inimigo deixa a arma cair. Num sucesso, você toma a arma de seu oponente. E num sucesso excepcional, além de ficar com a arma, você causa dois pontos de dano contundente em seu oponente."
   },
   "Combate Defensivo": {
     "dots": [
       1
     ],
     "first": 5457,
-    "last": 5459,
+    "last": 5466,
     "style": false,
     "choice": true,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Armamento • ou Briga •, escolha um quando comprar esta vantagem."
+    "text": "Pré-requisitos: Armamento • ou Briga •, escolha um quando comprar esta vantagem.\n\nEfeito: Você recebeu treinamento em evitar ataques corpo a corpo. Use sua Briga ou Armamento para calcular a sua Defesa, em vez de Atletismo. Você pode comprar as duas versões desta Vantagem, permitindo a escolha de qualquer uma destas três habilidades para definir a sua Defesa. Mas você não poderá usar Armamento se tiver uma arma branca em suas mãos."
   },
   "Defesa Armada": {
     "dots": [
@@ -834,11 +834,11 @@
       5
     ],
     "first": 5467,
-    "last": 5472,
+    "last": 5512,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Destreza •••, Armamento ••, Combate Defensivo: Armamento. Você é capaz de usar sua arma branca para se defender efetivamente contra atentados à sua pessoa. Frequentemente aprendida por policiais que fazem uso de escudos e cassete-"
+    "text": "Pré-requisitos: Destreza •••, Armamento ••, Combate Defensivo: Armamento. Você é capaz de usar sua arma branca para se defender efetivamente contra atentados à sua pessoa. Frequentemente aprendida por policiais que fazem uso de escudos e cassetetes, esta Vantagem é útil até com uma perna quebrada de cadeira, numa emergência.\n\nCobrir Aberturas (•): Toda vez em que você escolher a manobra Esquiva, reduza as penalidades causadas por múltiplos oponentes em um. Você pode aplicar a sua Defesa total contra os dois primeiros atacantes, e então recebe uma penalidade de -1 contra o terceiro, -2 contra o quarto, e assim por diante.\n\nPonto Fraco (••): Você concentra sua atenção no braço do oponente, além de apenas na sua arma. Use esta habilidade quando estiver se defendendo de um oponente portando arma branca. Se a sua defesa reduzir a rolagem dele a zero, ele será desarmado. Se você estiver esquivando, você desarma seu oponente se a sua rolagem de Defesa reduzir os sucessos do atacante a zero.\n\nGuarda Agressiva (•••): Qualquer um tolo o suficiente para se aproximar de você arrisca a se ferir seriamente. Quando você escolher a manobra Esquiva, se você obtiver mais sucessos que qualquer atacante, você causa um ponto de dano letal por sucesso extra. O bônus de dano de sua arma não se aplica nesta situação. Desvantagem: Você precisa gastar um ponto de Força de Vontade e declarar o uso de Guarda Agressiva no começo de seu turno. Você não pode combinar esta manobra com Ponto Fraco ou Aproveitar a Chance.\n\nGuarda Férrea (••••): Você e sua arma são um só. No começo de cada turno, você pode decidir por reduzir o bônus de dano de sua arma (máximo zero) para aumentar o mesmo valor em sua Defesa. Se você escolher a manobra Esquiva, some o bônus total de sua arma a sua Defesa após dobrar a sua parada de dados.\n\nAproveitar a Chance (•••••): Você cria uma abertura para atacar após bloquear o golpe do inimigo. Quando você escolher a manobra Esquiva, se a sua rolagem de Defesa reduzir os sucessos do oponente a zero, você pode fazer um ataque desarmado contra este oponente, com uma penalidade de -2. Seu oponente pode usar a sua própria Defesa, como o de costume. Desvantagem: Gaste um ponto de Força de Vontade para fazer este ataque. Você pode fazer apenas um ataque por turno desta maneira."
   },
   "Defesa Desarmada": {
     "dots": [
@@ -849,44 +849,44 @@
       5
     ],
     "first": 5513,
-    "last": 5515,
+    "last": 5567,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Destreza •••, Briga •• e Combate Defensivo: Briga."
+    "text": "Pré-requisitos: Destreza •••, Briga •• e Combate Defensivo: Briga.\n\nEfeito: Você se sai melhor evitando ameaças contra o seu bem-estar físico do que tentando ferir outros. Talvez você saiba uma arte marcial que redireciona a agressão de seus oponentes, ou você apenas é muito bom em não estar onde seus inimigos esperam que você esteja.\n\nComo Um Livro (•): Você lê os movimentos de seu oponente, prevendo seus ataques. Quando estiver lutando contra um oponente desarmado, e se você não estiver usando a manobra Esquiva, você pode aumentar sua Defesa no valor de metade dos pontos que você possui em Briga (arredondado para baixo).\n\nEstilo Desvendado (••): Focando sua atenção num oponente específico, é fácil frustrar seus ataques. Ataques deste inimigo não reduzem a sua Defesa, no caso de múltiplos oponentes. E se a sua Defesa reduzir a parada de dados dele para zero, os ataques dele não recebem a qualidade Explosão do 10.\n\nRedirecionar (•••): Quando estiver cercado por inimigos, você pode fazê-los atacar uns aos outros. Quando estiver usando a manobra Esquiva, se a sua rolagem de Defesa reduzir os sucessos de um ataque a zero, você pode fazer seu atacante rolar o ataque novamente contra um oponente próximo a sua escolha. Desvantagem: Você pode redirecionar apenas um ataque por turno. Você não pode fazer o atacante atingir a si mesmo.\n\nAtacar Articulações (••••): No último instante possível, você acerta o cotovelo ou o pulso de seu oponente, visando imobilizar a extremidade usada contra você. Durante a manobra Esquiva, role Força + Briga em vez de sua Defesa. Se você rolar mais sucessos que seu atacante, você causa um ponto de dano contundente e mais um por sucesso adicional. Você pode infligir os Desafios Braço Inútil ou Perna Inútil em seu oponente (veja na seção de Combate). Desvantagem: Gaste um ponto de Força de Vontade para usar esta manobra.\n\nComo a Brisa (•••••): Com um passo lateral e um pequeno empurrão, você evita seu agressor completamente e o faz perder o equilíbrio. Quando estiver esquivando, se a sua rolagem de Defesa reduzir os sucessos de seu oponente a zero, você pode lhe infligir o Estado Derrubado. Desvantagem: Como na manobra Esquiva, você deve anunciar esta manobra no começo do turno, antes de fazer qualquer ataque."
   },
   "Golpe Baixo": {
     "dots": [
       2
     ],
     "first": 5568,
-    "last": 5570,
+    "last": 5584,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Briga de Rua •••, Astúcia ••."
+    "text": "Pré-requisitos: Briga de Rua •••, Astúcia ••.\n\nEfeito: Seu personagem é um mestre da luta “desonesta”. Ele pode focar o olhar numa direção e induzir seu oponente a fazer o mesmo. Ou ele pode pisar nos dedos dos pés de seu oponente para distraí-lo. De qualquer maneira, ele luta sujo. Faça um teste de Destreza + Astúcia como uma ação reflexiva. O oponente resiste com Raciocínio + Autocontrole. Se você rolar mais sucessos, o oponente perde a sua Defesa pelo próximo turno. Para cada uso subsequente desta manobra numa cena, você recebe uma penalidade cumulativa de -2 na rolagem, representando o quanto o seu oponente “fica esperto”."
   },
   "Luta Rápida": {
     "dots": [
       2
     ],
     "first": 5585,
-    "last": 5587,
+    "last": 5595,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Destreza •••, especialização em Armamento ou Briga."
+    "text": "Pré-requisitos: Destreza •••, especialização em Armamento ou Briga.\n\nEfeito: Escolha uma de suas Especializações em Armamento ou Briga. Seu treinamento superior com esta arma ou estilo de luta lhe permite se beneficiar mais de sua rapidez e agilidade em seu uso do que apenas de força bruta. Você pode substituir sua Destreza pela sua Força ao fazer rolagens envolvendo a Especialização escolhida. Esta Vantagem pode ser adquirida várias vezes, uma para cada Especialização diferente."
   },
   "Mata Leão": {
     "dots": [
       2
     ],
     "first": 5599,
-    "last": 5600,
+    "last": 5608,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Briga ••."
+    "text": "Pré-requisitos: Briga ••.\n\nEfeito: Se você puder colocar as mãos em alguém durante uma briga, é o fim da luta. Após realizar uma manobra Agarrar, você pode usar o movimento Sufocar: • Sufocar: Se você rolar mais sucessos do que o dobro do Vigor da vítima, ele fica inconsciente por (seis - Vigor) minutos. Você deve primeiro ter conseguido um movimento Manter. Você pode usar esta manobra por vários turnos seguidos, e seus sucessos se acumulam rumo ao objetivo."
   },
   "Navalha": {
     "dots": [
@@ -894,11 +894,11 @@
       2
     ],
     "first": 5609,
-    "last": 5610,
+    "last": 5618,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Armamento • e Briga de Rua ••."
+    "text": "Pré-requisitos: Armamento • e Briga de Rua ••.\n\nEfeito: Seu personagem carrega pequenas armas escondidas, úteis num eventual conflito. Rolagens para detectar estas armas sofrem uma penalidade igual ao valor de seu Armamento. Com a versão de um ponto, ele pode carregar uma arma com bônus de dano 0. A versão de dois pontos permite carregar uma arma com bônus 1. Seu personagem pode usar esta arma com a habilidade Briga, ao invés de Armamento."
   },
   "Pele de Aço": {
     "dots": [
@@ -906,11 +906,11 @@
       4
     ],
     "first": 5619,
-    "last": 5621,
+    "last": 5631,
     "style": false,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Vigor •••, Artes Marciais •• ou Briga de Rua ••."
+    "text": "Pré-requisitos: Vigor •••, Artes Marciais •• ou Briga de Rua ••.\n\nEfeito: Através de um rigoroso treinamento ou uma terrível coleção de cicatrizes, seu personagem desenvolveu resistência natural a danos físicos. Ele sabe como redirecionar o impacto de um ataque, minimizando a dano sofrido. Ele possui armadura contra dano contuso; um ponto com a Vantagem de dois pontos, e dois pontos com a Vantagem de quatro pontos. Ao gastar um ponto de Força de Vontade quando for atingido, ele pode rebaixar parte do dano letal que ele sofreria para dano contundente. Você pode rebaixar um ponto de dano letal com ••, e dois pontos com ••••."
   },
   "Pistoleiro": {
     "dots": [
@@ -919,11 +919,11 @@
       3
     ],
     "first": 5632,
-    "last": 5634,
+    "last": 5663,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Autocontrole •••, Destreza •••, Esportes •• e Armas de Fogo ••."
+    "text": "Pré-requisitos: Autocontrole •••, Destreza •••, Esportes •• e Armas de Fogo ••.\n\nEfeito: Armas de fogo são uma segunda natureza para o seu personagem. Este estilo se trata de movimento constante e da capacidade de atirar enquanto outros atiram contra você. Estas não são técnicas de precisão – são sobre usar uma arma de forma prática numa real situação de troca de tiros.\n\nAtirar Primeiro (•): Num tiroteio, quem leva o primeiro tiro é geralmente o perdedor. Visando evitar tal destino, seu personagem praticou seu saque até se assegurar que o primeiro tiro seja o seu. Se ele estiver com sua arma em mãos, some o valor de sua habilidade Armas de Fogo a sua Iniciativa. Se ele também tiver Saque Rápido, ele pode usar Atirar Primeiro durante o saque e receber o bônus na iniciativa no primeiro turno de combate.\n\nFogo Supressivo (••): Às vezes, o objetivo de um disparo não é ferir, mas distrair o oponente. Quando usar a manobra Fogo de Cobertura (veja em Combate), seus oponentes não recebem bônus por mira contra você. E você subtrai a sua Defesa, assim como o bônus por cobertura, de ataques a distância feitos contra você. Além disso, você pode usar Fogo de Cobertura com uma arma semiautomática.\n\nAlvo secundário (•••): É quase impossível acertar um oponente sob cobertura total; mas um uma bala pode derrubar um objeto pesado, ou ainda ricochetear numa parede. Ao utilizar Alvo Secundário, seu personagem decide não acertar diretamente o seu alvo, mas sim causar dano colateral utilizando objetos próximos. Ele causa dano contundente ao invés de letal, mas ignora qualquer penalidade causada pela cobertura a rolagem. O bônus de dano da arma utilizada não se aplica nesta manobra."
   },
   "Táticas Policiais": {
     "dots": [
@@ -932,10 +932,10 @@
       3
     ],
     "first": 5664,
-    "last": 5665,
+    "last": 5674,
     "style": true,
     "choice": false,
     "mortalOnly": false,
-    "text": "Pré-requisitos: Armamento • e Briga ••."
+    "text": "Pré-requisitos: Armamento • e Briga ••.\n\nEfeito: você foi treinado em técnicas de restrição.\n\nDetenção (•): enquanto o alvo estiver agarrado ele sofre uma penalidade de -3 para qualquer manobra de corpo-a- -corpo.\n\nReter Arma (••): o alvo que tenta desarmar você deve obter uma quantidade de sucessos igual ao seu Armamento.\n\nAlgemar (•••): com um alvo imobilizado você pode algemá-lo ou amarra-lo ou algum sistema de retenção semelhante como uma ação reflexa."
   }
 }

@@ -37,7 +37,7 @@ const spells: readonly [string,number,number,string,string][] = [
   ['Manto das Sombras',2810,4,'Percepção','Na escuridão, enquanto imóvel, o invocador fica invisível à visão comum. Outros sentidos e Percepção da Aura ainda podem detectá-lo.'],
   ['Visão Verdadeira',2812,5,'Percepção','Permite ver através da névoa e da poeira e disputar Percepção + Prontidão contra Raciocínio + Furtividade para penetrar Ofuscação.'],
   ['Dom da Psiquê',2816,1,'Inteligência','Revela o estado mental atual do alvo, como frenesi, sono, torpor ou meditação.'],
-  ['Retorno da Luz',2818,2,'Inteligência','Enquanto o feitiço estiver ativo, o alvo fica protegido contra uma condição mental ou sobrenatural (como medo sobrenatural, coerção mental ou influência emocional — definição exata a critério do Narrador).'],
+  ['Retorno da Luz',2818,2,'Inteligência','Enquanto o feitiço estiver exercendo efeito, o alvo não será afetado por uma de suas perturbações.'],
   ['Confissão',2827,3,'Inteligência','Após invocar, teste Carisma + Intimidação contra a Força de Vontade do alvo para constrangê-lo a responder sinceramente.'],
   ['Proteção da Mente',2831,4,'Inteligência','Os sucessos da invocação reduzem os sucessos de tentativas externas de Dominação sobre o alvo.'],
   ['Coração do Mal',2833,5,'Inteligência','Revela quem realmente está por trás das ações de um indivíduo, incluindo Dominação, subornos e Laços de Sangue.'],
