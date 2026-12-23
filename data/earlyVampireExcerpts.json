@@ -101,8 +101,10 @@
       "lines": "8088–8091"
     },
     "Vulnerabilidade à Prata": {
-      "text": "Você sofre danos agravados com a prata, da mesma forma que os lobisomens.",
-      "lines": "8102–8103"
+      "text": "Defeito (2 pontos). Você sofre danos agravados com a prata, da mesma forma que os lobisomens.",
+      "lines": "8093 e 8102–8103",
+      "source": "Guia do Jogador para o Sabá · p. 127",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L8093"
     },
     "Vetor de Doenças": {
       "text": "Seu sangue contém doenças que aferam os mortais de quem você se alimenta. Pode ser que isso não afete todos os mortais todas as vezes, mas o faz regularmente. Por isso, você não está autorizado a participar diretamente no Vaulderie. No entanto, apesar dos outros não beberem de seu sangue, você ainda deve beber do sangue deles. Você não está autorizado a beber diretamente das fontes porque você as contaminaria, por isso você deve antes remover o sangue e derramá-lo num copo.",
@@ -241,6 +243,108 @@
     "Vicissitude": {
       "text": "Comum entre os Tzimisce, a Vicissitude transforma a forma e a composição do corpo do vampiro e dos outros. O livro deixa a cargo do Narrador os possíveis efeitos da Disciplina sobre quem a domina.\n\n• Metamorfo\n\nAltera de modo permanente a própria voz e aspectos menores do corpo, como nariz, orelhas e a pele entre os dedos. Pode melhorar a Aparência ou copiar outra pessoa dentro desses limites.\n\nSistema: Um Ponto de Sangue por parte do corpo. Inteligência + Alterações Corporais (dificuldade 7), ou dificuldade 10 para aumentar Aparência, com perda de Aparência em caso de falha crítica. Para imitar alguém, use Inteligência + Disfarce (dificuldade 10). Os sucessos determinam a fidelidade do resultado.\n\n1 sucesso. O resultado se parece com o desejado, mas tem várias falhas. O vampiro talvez consiga se passar por outra pessoa à distância e sob luz fraca.\n\n2 sucessos. O resultado está próximo do desejado, com várias pequenas falhas. A imitação ainda não convence de perto.\n\n3 sucessos. O resultado corresponde ao desejado, com pelo menos uma pequena falha que pode passar despercebida a princípio.\n\n4 sucessos. O resultado supera as expectativas do vampiro, sem falhas que ele perceba. Apenas amigos ou familiares próximos poderiam descobrir que é um sósia.\n\n5 sucessos. A cópia é perfeita. O vampiro poderá se passar pela pessoa mesmo entre familiares próximos, desde que saiba interpretá-la.\n\n•• Moldar Carne\n\nRemodela permanentemente a carne tocada, inclusive a do próprio vampiro, alterando sua forma ou textura.\n\nSistema: Destreza + Alterações Corporais, com o custo de sangue e a escala de sucessos de Metamorfo. Agarre primeiro uma vítima involuntária. Cada sucesso pode reduzir a Aparência do alvo em um ponto.\n\n••• Moldar Ossos\n\nRemodela os ossos. Normalmente acompanha Moldar Carne para acomodar a nova estrutura.\n\nSistema: Funciona como Moldar Carne, com Força + Alterações Corporais. Usado separadamente para ferir (dificuldade 7), cada sucesso causa um dado de dano e o alvo fica desfigurado.\n\n•••• Forma Horripilante\n\nEm um turno, o vampiro se torna uma criatura grotesca de mais de dois metros, com espinhos ósseos, mãos de sete dedos e pele espessa e oleosa.\n\nSistema: Gaste dois Pontos de Sangue. Força, Destreza e Vigor aumentam em três, os Atributos Sociais caem a zero e o dano em combate desarmado aumenta em um.\n\n••••• Essência Interior\n\nTransforma partes do corpo em sangue, até dez Pontos de Sangue. O sangue pode ser deixado num local, ingerido pelo vampiro ou usado para criar um Laço de Sangue. A destruição ou ingestão de todo o sangue destrói o vampiro.\n\nSistema: Cada perna e o peito rendem dois Pontos de Sangue, e cada braço, a cabeça e o abdômen rendem um. O sangue intacto pode voltar a ser a parte do corpo quando estiver em contato com o vampiro. Se destruído, a regeneração custa os Pontos de Sangue que a parte gerou.",
       "source": "The Players Guide to the Sabbat, cap. 5, pp. 112–113 (descrições e regras em PT-BR)"
+    },
+    "Adivinhação": {
+      "text": "Você pode ou não ter realmente o dom da vidência, mas consegue fazer as pessoas acreditarem que o possui. Isso pode ser útil para um plano qualquer ou para o personagem ganhar dinheiro.\n\n• Amador: Você é capaz de usar um método de adivinhação de forma adequada e tratar essa habilidade como passatempo.\n•• Experiente: Você consegue usar bem um método de adivinhação e dar a uma pessoa informações gerais que se aplicam a ela.\n••• Competente: Você conhece muito bem alguns métodos de adivinhação e pode dar a uma pessoa informações detalhadas que se aplicam a ela.\n•••• Especialista: Você é capaz de usar vários métodos muito bem e possui compreensão aguda do que as pessoas desejam ouvir.\n••••• Mestre: Você ensina aos Ciganos.\n\nPossuído por: Ciganos, psíquicos, adivinhos profissionais, adeptos da Nova Era.\nEspecialidades: Cartas de tarô, profecia, romances, ler as mãos.",
+      "lines": "6233–6256",
+      "source": "Guia do Jogador para o Sabá · p. 102",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6233"
+    },
+    "Esmola": {
+      "text": "Você é um mendigo hábil e consegue fazer com que as pessoas lhe deem dinheiro simplesmente pedindo. A arte da esmola é usada com uma mistura sutil de Manipulação, Empatia, Intimidação, Manha e Lábia. Você sabe a quem pedir, como abordá-los, o que dizer e como evitar a polícia. Esse é um Talento importante para conseguir alguns trocados rapidamente ou criar um disfarce.\n\n• Amador: Você é capaz de contar uma boa história triste.\n•• Experiente: Você consegue a simpatia da maioria das pessoas.\n••• Competente: Realmente suave. Você consegue tirar alguns trocados até dos mais durões.\n•••• Especialista: As pessoas vão querer levar você para casa, alimentá-lo e vesti-lo.\n••••• Mestre: Você consegue obter qualquer coisa que deseja (dentro de limites racionais) gratuitamente.\n\nPossuído por: Moradores das ruas, viciados, párias, mendigos profissionais.\nEspecialidades: O Curral, mauricinhos, histórias comoventes, identificar alvos.",
+      "lines": "6259–6286",
+      "source": "Guia do Jogador para o Sabá · p. 102",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6259"
+    },
+    "Luta às Cegas": {
+      "text": "Mesmo quando não é capaz de ver os inimigos, você pode usar suas perícias de Briga ou Armas Brancas com penalidade reduzida ou sem penalidade alguma. Essa perícia é útil em muitos dos jogos do Sabá e pode fazer parte das exigências de um duelo sob as regras da Monomacia, além de servir também fora de combate. Deve-se ressaltar que essa perícia não garante nenhuma capacidade de enxergar melhor no escuro: para cada nível possuído, reduza em um ponto a dificuldade de agir enquanto cego.\n\n• Amador: Você não dá topadas no escuro.\n•• Experiente: Você consegue determinar a direção de onde vem o som.\n••• Competente: Você consegue lutar e perceber onde estão seus inimigos ao mesmo tempo.\n•••• Especialista: Você quase é capaz de sentir onde estão os inimigos.\n••••• Mestre: Você possui um sentido quase místico — o Zen e a arte da consciência espacial.\n\nPossuído por: Ninjas, assassinos, artistas marciais, espeleólogos, arqueiros Zen, Lasombra.\nEspecialidades: Esquiva, socos, ambientes fechados, duelos, múltiplos inimigos.",
+      "lines": "6228–6250",
+      "source": "Guia do Jogador para o Sabá · p. 102",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6297"
+    },
+    "Alterações Corporais": {
+      "text": "Você é versado na realização de alterações corporais. Pode possuir a Disciplina Vicissitude ou simplesmente ser alguém que faz tatuagens e escarificações. De qualquer modo, está acostumado a trabalhar com a carne como um meio para sua arte.\n\n• Amador: Você é capaz de fazer piercings corporais.\n•• Experiente: Você é capaz de fazer tatuagens decentes ou mudanças no corpo de alguém, mas nada muito elaborado.\n••• Competente: Você é muito bom em seu ofício e capaz de fazer desenhos ou mudanças elaboradas.\n•••• Especialista: Você é capaz de fazer seu trabalho melhor que ninguém.\n••••• Mestre: Você é capaz de criar a Capela Sistina corporal.\n\nPossuído por: Tatuadores, Tzimisce, cirurgiões plásticos, algumas bandas de rock.\nEspecialidades: Desenhos, cores, braços.",
+      "lines": "6255–6287",
+      "source": "Guia do Jogador para o Sabá · p. 102",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6255"
+    },
+    "Engolir Fogo": {
+      "text": "Você sabe como apagar chamas com sua boca sem se queimar. Essa habilidade é muito rara, mesmo entre os Sabás, já que o fogo é uma ameaça bastante real. Sua principal utilidade é durante alguns Ignobilis Ritae. Quando o vampiro tentar engolir fogo, o dano deve ser calculado normalmente, mas para cada sucesso com essa perícia reduza o total de dano em um Nível de Vitalidade. A dificuldade é baseada no truque executado e no calor das chamas.\n\n• Amador: Você é capaz de tentar fazê-lo sem entrar em frenesi, mas ainda pode se queimar.\n•• Experiente: Você até consegue fazê-lo sem se queimar.\n••• Competente: Você consegue realizar o truque com relativa facilidade e sem se queimar.\n•••• Especialista: Você é capaz de fazer truques com o fogo e apagar chamas bem quentes.\n••••• Mestre: Você é capaz de realizar truques impressionantes, até mesmo inspirar chamas de volta.\n\nPossuído por: Artistas de circo e vampiros muito loucos.\nEspecialidades: Truques específicos (adagas flamejantes, cuspir fogo, etc.).",
+      "lines": "6288–6318",
+      "source": "Guia do Jogador para o Sabá · pp. 102–103",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6288"
+    },
+    "Caminhar sobre o Fogo": {
+      "text": "Você é capaz de entrar num estado de transe que lhe permite caminhar sobre brasas incandescentes e saltar através de fogueiras acesas. Poucos vampiros fora do Sabá possuem essa perícia, mas os Sabás a conhecem por ser usada na Dança do Fogo, um Auctoritas Ritus. Os efeitos são os mesmos de Engolir Fogo, exceto que se aplicam ao contato do calor e das chamas com a pele. Essa perícia não garante imunidade, mas ajuda a evitar queimaduras e frenesi. Não pode ser usada em uma Parada de Dados dividida: o usuário deve concentrar-se apenas em Caminhar sobre o Fogo.\n\n• Amador: Você é capaz de saltar a fogueira e provar que não é um covarde.\n•• Experiente: Você é naturalmente bom nisso ou já vem treinando há algum tempo.\n••• Competente: Você é capaz de impressionar outros Sabás de vez em quando, pois realmente não tem medo do fogo.\n•••• Especialista: Você é um acrobata das chamas e um exibido.\n••••• Mestre: Você supera todo mundo em seus saltos e realiza qualquer truque da Dança do Fogo.\n\nPossuído por: Místicos, Sabás, aldeões primitivos, artistas.\nEspecialidades: Saltos, tochas, fogueiras.",
+      "lines": "6319–6344",
+      "source": "Guia do Jogador para o Sabá · p. 103",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6319"
+    },
+    "Encantar Serpentes": {
+      "text": "Você é capaz de hipnotizar serpentes, tornando-as passivas e fáceis de manusear. As serpentes são usadas em alguns Ignobilis Ritae por certos bandos.\n\n• Amador: Você é inexperiente, mas sabe como isso é feito.\n•• Experiente: Você é capaz de influenciar a serpente, tornando-a menos agressiva.\n••• Competente: Você consegue facilmente deixar uma cobra passiva e manipulá-la (com cuidado).\n•••• Especialista: Você consegue deixar qualquer número de cobras passivas e manipulá-las.\n••••• Mestre: Você é um mestre domador de serpentes, capaz de fazê-las dançar e se moverem para onde quiser.\n\nPossuído por: Encantadores de serpentes, adestradores, sacerdotes do Sabá, tratadores de cobras, Setitas.\nEspecialidades: Cascavéis, danças.",
+      "lines": "6345–6362",
+      "source": "Guia do Jogador para o Sabá · pp. 103–104",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6345"
+    },
+    "Tortura": {
+      "text": "Você sabe como causar dor. Sua habilidade é tão precisa que se tornou uma ciência: você é capaz de interrogar prisioneiros usando a tortura e prolongando seu sofrimento, mantendo-os quase vivos — ou mortos-vivos.\n\n• Amador: Você sabe como ferir as pessoas de vários modos.\n•• Experiente: Você é bom em causar dores extremas e consegue manter alguém vivo para interrogatório.\n••• Competente: Você é como um torturador militar; causa dor que a maioria das pessoas jamais sentiu.\n•••• Especialista: Você se iguala a um torturador profissional; consegue extrair praticamente qualquer informação da vítima.\n••••• Mestre: Você é um artista e um cientista do sofrimento.\n\nPossuído por: Inquisidores militares, guardas de prisão, Toreador antitribu.\nEspecialidades: Métodos exóticos.",
+      "lines": "6370–6390",
+      "source": "Guia do Jogador para o Sabá · p. 104",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6370"
+    },
+    "Conhecimento da Mão Negra": {
+      "text": "Você possui informações sobre a Mão Negra conhecidas por pouca gente de fora da organização. Conhece sua história, suas estratégias típicas, intrigas internas e rituais, além de todos os membros da Mão Negra de sua cidade e redondezas.\n\n• Estudante: Você recebe todas as informações de segunda mão.\n•• Universitário: Você sabe o que a maioria dos membros sabe.\n••• Mestre: Você tem uma grande quantidade de informações desconhecidas por muitos membros da Mão.\n•••• Doutor: Você sabe tanto quanto os dominantes.\n••••• Catedrático: Você sabe tanto quanto os Serafins.\n\nPossuído por: Membros da Mão Negra, Assamitas antitribu, alguns Assamitas e alguns Nosferatu.\nEspecialidades: História, líderes famosos, táticas, estratégias, segredos, rituais, membros locais.",
+      "lines": "6394–6420",
+      "source": "Guia do Jogador para o Sabá · p. 104",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6394"
+    },
+    "Cultura do Sabá": {
+      "text": "Você tem informações disponíveis apenas aos membros do Sabá. Se você não é um Sabá e possui este Conhecimento, é melhor mantê-lo em segredo — se o Sabá descobrir, sua expectativa de não-vida diminuirá bastante. Você conhece a história, as lendas, os rituais, táticas, estratégias e muito mais.\n\n• Estudante: O que quase todos os Sabás sabem.\n•• Universitário: O que a maioria dos sacerdotes do Sabá sabe.\n••• Mestre: O que a maioria dos bispos do Sabá sabe.\n•••• Doutor: O que a maioria dos arcebispos do Sabá sabe.\n••••• Catedrático: O que os prisci, cardeais e o Regente sabem.\n\nPossuído por: Sabás.\nEspecialidades: História, Auctoritas Ritae, Sabás famosos, propaganda.",
+      "lines": "6395–6418",
+      "source": "Guia do Jogador para o Sabá · p. 104",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6395"
+    },
+    "Cultura da Camarilla": {
+      "text": "Você tem informações sobre a Camarilla: sabe quem são muitos dos príncipes e verdadeiros líderes, conhece detalhes sobre a Máscara, sobre a história da Camarilla, suas lendas e sua propaganda.\n\n• Estudante: O que quase todos os vampiros da Camarilla sabem.\n•• Universitário: O que a maioria dos Ventrue sabe.\n••• Mestre: O que a maioria dos Nosferatu e Tremere sabe.\n•••• Doutor: O que a maioria dos príncipes sabe.\n••••• Catedrático: O que a maioria dos Matusaléns sabe.\n\nPossuído por: Membros da Camarilla, Inquisidores do Sabá.\nEspecialidades: História, lendas, líderes famosos, príncipes, estratégias, atividades atuais, segredos, propaganda.",
+      "lines": "6423–6442",
+      "source": "Guia do Jogador para o Sabá · p. 104",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6423"
+    },
+    "Cultura do Esgoto": {
+      "text": "Você sabe muito a respeito dos esgotos em geral e quase tudo sobre o sistema de esgotos da sua cidade. Isso permite saber que túneis seguir para chegar onde deseja, onde ficam os refúgios dos Nosferatu e onde os Giovanni da cidade se reúnem. Pode ser que saiba sobre outras criaturas que vivem nos esgotos e é capaz de sobreviver com segurança lá embaixo indefinidamente, além de navegar por esgotos desconhecidos.\n\n• Estudante: Você é um verdadeiro rato de túnel.\n•• Universitário: O que um trabalhador deveria saber.\n••• Mestre: O que um Nosferatu ou um Giovanni saberia.\n•••• Doutor: O que os velhos Nosferatu saberiam.\n••••• Catedrático: O que um ancião Nosferatu deve saber.\n\nPossuído por: Nosferatu, Giovanni, alguns Malkavianos, empregados da prefeitura, monstros do esgoto, desabrigados.\nEspecialidades: Refúgios, comida, esconderijos, atalhos, favelas.",
+      "lines": "6421–6454",
+      "source": "Guia do Jogador para o Sabá · p. 105",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L6421"
+    },
+    "Identidade Alternativa": {
+      "text": "Você mantém uma identidade alternativa dentro de outra seita ou outro clã. Somente algumas pessoas sabem seu nome e identidade reais; você serve à sua seita ou clã coletando informações sobre o inimigo. Esse Antecedente é mais comum entre os Tremere da Camarilla; é virtualmente impossível um espião se infiltrar no Sabá, ficando tais casos a critério do Narrador.\n\nAlguns são apenas espiões de meio período ou agentes adormecidos; outros operam em tempo integral e podem ser obrigados a viver constantemente sua Identidade Alternativa durante a missão. Os Tremere antitribu não podem assumir este Antecedente.\n\nAs descrições abaixo se aplicam a espiões em tempo integral (espiões temporários não evoluem acima de 2 níveis sem boa interpretação):\n• Você é novo no ramo de espionagem; ainda não conquistou confiança completa e será o principal suspeito se algo sair errado.\n•• Você conquistou a confiança daqueles a quem espiona e, a seu critério, sua missão só é conhecida por seu contato, para quem passa informações e de quem recebe ordens.\n•••–••••• Seu disfarce e posição aprofundam-se na hierarquia inimiga, até gozar da confiança do príncipe e da primogênie (a critério do Narrador e com os Antecedentes apropriados).",
+      "lines": "7735–7792",
+      "source": "Guia do Jogador para o Sabá · p. 123",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L7741"
+    },
+    "Frieza": {
+      "text": "Virtude do Sabá que substitui a Consciência. Ela reflete o quanto o vampiro fechou sua mente para o aspecto humano da existência, definindo como lida com a visão e a realização de atos brutais como assassinatos e tortura, seu desejo de vingança, sua capacidade para a crueldade, natureza arbitrária e incapacidade de entender os humanos.\n\nQuanto maior a pontuação, maior a capacidade de testemunhar atrocidades e permanecer intocado. Use Frieza para frenesis induzidos por dilemas morais, como a fome e a visão de sangue.\n\n• Viciosamente cruel\n•• Inumano e sádico\n••• Psicopata\n•••• Maligno\n••••• Totalmente corrupto e vil",
+      "lines": "8199–8230 e 8294",
+      "source": "Guia do Jogador para o Sabá · pp. 129–130",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L8199"
+    },
+    "Instinto": {
+      "text": "Virtude do Sabá que substitui o Autocontrole. Em vez de praticar autodisciplina, um vampiro com Instinto está em harmonia com a Besta interior e confia nos impulsos instintivos dela. Ele age impulsivamente — o que às vezes causa problemas, mas também o tira de enrascadas mais rapidamente. Quanto maiores seus Instintos, maior sua honestidade, orgulho e liberdade de emoções.\n\nOs testes de Instinto verificam se o personagem consegue direcionar a fúria durante um frenesi para evitar comportamentos autodestrutivos. Um de seus grandes benefícios é que não é afetado pela fome. Use Instinto para frenesis induzidos por situações emocionais como fúria e vergonha.\n\n• Poucos instintos\n•• Instintos apurados\n•••–•••• Animal predador\n••••• Você é a Besta",
+      "lines": "8164–8208 e 8295",
+      "source": "Guia do Jogador para o Sabá · pp. 128–130",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L8164"
+    },
+    "Moral": {
+      "text": "Virtude do Sabá que substitui a Coragem quando se testa contra Rötschreck e determina a Força de Vontade inicial. Os vampiros do Sabá são criaturas sociais: sua coragem pessoal é grandemente influenciada pelo moral do bando todo.\n\nQuando um bando enfrenta uma situação perigosa, teste o Moral de todos os membros separadamente, começando pelo líder e descendo pelos postos (ou do Moral mais alto para o mais baixo). Para cada vampiro bem-sucedido ou malsucedido, o próximo adiciona ou subtrai um dado de seu teste, respectivamente. O bando pode aumentar temporariamente o Moral efetivo até um máximo igual ao dobro do normal (um vampiro com Moral 2 não pode rolar mais de 4 dados).\n\n• Audacioso\n•• Intrépido\n••• Inabalável\n••••–••••• Valoroso",
+      "lines": "8214–8242 e 8260",
+      "source": "Guia do Jogador para o Sabá · pp. 129–130",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L8214"
+    },
+    "Trilha da Sabedoria": {
+      "text": "A maioria dos Sabás segue as Trilhas da Sabedoria desenvolvidas pela seita através dos séculos em vez da Humanidade. Um neófito pode começar mantendo Humanidade (caso tenha sobrevivido ao Ritual de Criação com alguma intacta), mas quase todos acabam adotando uma Trilha porque a ideologia do Sabá entra em conflito com a moralidade humana.\n\nVirtudes do Sabá: em vez de Consciência, Autocontrole e Coragem, o personagem usa Frieza, Instinto e Moral. Quando entra em frenesi, rola a Virtude apropriada (Frieza para fome/sangue; Instinto para fúria/vergonha; Moral para Rötschreck) para manter algum grau de controle sobre a Besta.\n\nTorpor: os Sabás usam sua contagem na Trilha da Sabedoria para determinar quanto tempo permanecem em torpor (um valor 5 equivale a um ano, assim como Humanidade 5). Caso deseje readquirir as Virtudes humanas perdidas, é preciso descomprar as Virtudes do Sabá e comprar as humanas no lugar.",
+      "lines": "8119–8163 e 8243–8299",
+      "source": "Guia do Jogador para o Sabá · pp. 127–131",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/O%20Guia%20do%20Jogadr%20para%20o%20Sab%C3%A1%20Vampiro%20a%20M%C3%A1scara%201%20e%202%20ed%20ptbr%20ocr#L8243"
     }
   },
   "medieval": {

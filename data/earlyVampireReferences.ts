@@ -54,17 +54,17 @@ const medievalNotes: Record<string, string> = {
   'Sabedoria Popular': 'Tradições, relatos e crenças transmitidos pela população.',
 };
 function bookExcerpt(book: 'sabbat' | 'medieval', name: string) {
-  const entries: Record<string, { text: string; lines?: string; source?: string; complementarySource?: string }> = excerpts[book];
+  const entries: Record<string, { text: string; lines?: string; source?: string; sourceUrl?: string; complementarySource?: string }> = excerpts[book];
   if (!Object.hasOwn(entries, name)) return;
-  const { text, lines, source, complementarySource } = entries[name];
+  const { text, lines, source, sourceUrl, complementarySource } = entries[name];
   const title = book === 'sabbat' ? 'Guia do Jogador para o Sabá' : 'Vampiro: A Idade das Trevas';
   const attribution = [source ?? `${title} · linhas ${lines}`, complementarySource].filter(Boolean).join(' · ');
-  return { title: name, text, language: 'pt-BR' as const, source: attribution };
+  return { title: name, text, language: 'pt-BR' as const, source: attribution, ...(sourceUrl ? { sourceUrl } : {}) };
 }
 export function earlySabbatReference(name: string, sabbat: boolean) {
-  const excerpt = bookExcerpt('sabbat', name) ?? (sabbat ? sabbatElderReference(name) : undefined);
-  const clan = Object.hasOwn(earlySabbatClans, name) ? earlySabbatClans[name as keyof typeof earlySabbatClans] : undefined;
   const special = ['Frieza', 'Instinto', 'Moral', 'Trilha da Sabedoria'];
+  const excerpt = (sabbat || !special.includes(name) ? bookExcerpt('sabbat', name) : undefined) ?? (sabbat ? sabbatElderReference(name) : undefined);
+  const clan = Object.hasOwn(earlySabbatClans, name) ? earlySabbatClans[name as keyof typeof earlySabbatClans] : undefined;
   const text = clan ? clan.length ? `Disciplinas do clã: ${clan.join(', ')}.` : 'Os Panders seguem as regras de Disciplinas dos Caitiff.'
     : Object.hasOwn(earlySabbatPaths, name) ? `${sabbatNotes[name]}\n\nVirtudes: Frieza, Instinto e Moral.`
     : Object.hasOwn(sabbatNotes, name) && (sabbat || !special.includes(name) || Object.values(earlySabbatAbilities).flat().includes(name)) ? sabbatNotes[name] : undefined;
