@@ -177,6 +177,50 @@ test('Demon: The Descent possui 170 poderes completos em PT-BR com link de orige
   }
 });
 
+test('Mummy: The Curse 1e e 2e possuem Afinidades e Elocuções completas em PT-BR com link de origem', async () => {
+  const { firstMummySoulPowers, mummySoulAffinities, mummyUtterances } = await import('../data/mummyPowers');
+  const { mummyGuilds } = await import('../lib/immortalTemplates');
+  const { immortalReference } = await import('../data/immortalReferences');
+
+  for (const name of [...Object.keys(firstMummySoulPowers), 'Glória Sepultada', 'Cetro do Rei-Deus']) {
+    const ref = immortalReference('mummy1', name);
+    expect(ref, `Afinidade 1e ausente: ${name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto 1e em ${name}`).toBeGreaterThan(150);
+    expect(ref!.text, `Asterisco 1e em ${name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl 1e em ${name}`).toMatch(/Mummy%20the%20Curse%201ed.*#L\d+/);
+  }
+  for (const utt of mummyUtterances.mummy1) {
+    const ref = immortalReference('mummy1', utt.name);
+    expect(ref, `Elocução 1e ausente: ${utt.name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto elocução 1e em ${utt.name}`).toBeGreaterThan(250);
+    expect(ref!.text, `Asterisco elocução 1e em ${utt.name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl elocução 1e em ${utt.name}`).toMatch(/Mummy%20the%20Curse%201ed.*#L\d+/);
+  }
+  for (const name of Object.values(mummySoulAffinities).flat()) {
+    const ref = immortalReference('mummy2', name);
+    expect(ref, `Afinidade 2e ausente: ${name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto 2e em ${name}`).toBeGreaterThan(180);
+    expect(ref!.text, `Asterisco 2e em ${name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl 2e em ${name}`).toMatch(/Mummy%20the%20Curse%202ed.*#L\d+/);
+  }
+  for (const guild of Object.values(mummyGuilds)) {
+    for (const name of guild.affinities) {
+      const ref = immortalReference('mummy2', name);
+      expect(ref, `Afinidade de Guilda 2e ausente: ${name}`).toBeTruthy();
+      expect(ref!.text.length, `Texto curto Guilda 2e em ${name}`).toBeGreaterThan(250);
+      expect(ref!.text, `Asterisco Guilda 2e em ${name}`).not.toMatch(/\*/);
+      expect(ref!.sourceUrl, `Sem sourceUrl Guilda 2e em ${name}`).toMatch(/Mummy%20the%20Curse%202ed.*#L\d+/);
+    }
+  }
+  for (const utt of mummyUtterances.mummy2) {
+    const ref = immortalReference('mummy2', utt.name);
+    expect(ref, `Elocução 2e ausente: ${utt.name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto elocução 2e em ${utt.name}`).toBeGreaterThan(400);
+    expect(ref!.text, `Asterisco elocução 2e em ${utt.name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl elocução 2e em ${utt.name}`).toMatch(/Mummy%20the%20Curse%202ed.*#L\d+/);
+  }
+});
+
 test('todas as 11 tribos e 5 augúrios W5 possuem transcrição completa em PT-BR sem asteriscos', () => {
   for (const tribe of Object.values(Tribe)) {
     const entry = fifthEditionTribe(tribe);

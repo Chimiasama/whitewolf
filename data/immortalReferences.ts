@@ -2,9 +2,19 @@ import { firstMummyJudge } from './mummyJudges';
 import { firstMummySoulPowers, mummySoulAffinities, mummyUtterances } from './mummyPowers';
 import { demonCatalogEntry } from './demonCatalog';
 import demonPowerTextsJson from './demonPowerTexts.json' with { type: 'json' };
+import mummyPowerTextsJson from './mummyPowerTexts.json' with { type: 'json' };
 import { demonIncarnations, mummyDecree, mummyGuild, mummyGuildAffinity1, type ImmortalEdition } from '../lib/immortalTemplates';
 
 const demonPowerTexts = demonPowerTextsJson as Record<string, string>;
+const mummyPowerTexts = mummyPowerTextsJson as {
+  mummy1Soul: Record<string, string>;
+  mummy2Soul: Record<string, { text: string; line?: number }>;
+  mummy2Guild: Record<string, { guild: string; line: number; text: string }>;
+  mummy1Utterances: Record<string, string>;
+  mummy2Utterances: Record<string, string>;
+};
+const MUMMY1_DOC_URL = 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Mummy%20the%20Curse%201ed%20(Cr%C3%B4nica%20das%20Trevas)%20ingl%C3%AAs';
+const MUMMY2_DOC_URL = 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Mummy%20the%20Curse%202ed%20(Cr%C3%B4nica%20das%20Trevas)%20ingl%C3%AAs';
 
 const demonNotes: Record<string,string> = {
   'Criação de personagem': 'Priorize Atributos em 5/4/3 e Habilidades em 11/7/4. Além das três Especialidades básicas, escolha uma que possa ameaçar a Cobertura. Defina Virtude, Vício, três Aspirações, Encarnação, Agenda, Cobertura, quatro poderes e a forma demoníaca. Distribua dez pontos em Vantagens, Primum e Coberturas adicionais. A primeira Cobertura começa em 7 e o Éter inicial é igual a esse valor.',
@@ -50,6 +60,7 @@ export function immortalReference(edition: ImmortalEdition, name: string) {
     const judge = first ? firstMummyJudge(name) : undefined;
     if (judge) {
       source = `Mummy: The Curse 1ª edição · Juízes de Duat, linha ${judge.line}`;
+      sourceUrl = `${MUMMY1_DOC_URL}#L${judge.line}`;
       const decree = judge.pillar ? `Pilar definidor: ${judge.pillar}. Afinidade inicial: ${judge.affinities[0]}.`
         : name === 'Arem-Abfu' ? 'Role um dado de dez faces e divida por dois, arredondando para cima, para obter o Decreto.'
         : 'O jogador escolhe o Decreto.';
@@ -61,19 +72,42 @@ export function immortalReference(edition: ImmortalEdition, name: string) {
     }
     const utterance = mummyUtterances[first ? 'mummy1' : 'mummy2'].find(entry => entry.name === name);
     if (utterance) {
-      source = `Mummy: The Curse ${first ? '1ª' : '2ª'} edição · transcrição em docs, linha ${utterance.line}`;
-      text = 'Elocução.' + utterance.tiers.map((tier, index) =>
+      source = `Mummy: The Curse ${first ? '1ª' : '2ª'} edição · transcrição em docs, linha ${utterance.line} · consulta em PT-BR`;
+      sourceUrl = `${first ? MUMMY1_DOC_URL : MUMMY2_DOC_URL}#L${utterance.line}`;
+      const header = 'Elocução.' + utterance.tiers.map((tier, index) =>
         `\n\nGrau ${index + 1} · ${tier.pillar} ${'●'.repeat(tier.dots)}`).join('');
+      const detail = (first ? mummyPowerTexts.mummy1Utterances : mummyPowerTexts.mummy2Utterances)[utterance.name];
+      text = detail ? `${header}\n\n${detail}` : header;
     }
     if (first && Object.hasOwn(firstMummySoulPowers, name)) {
       const power = firstMummySoulPowers[name];
-      source = `Mummy: The Curse 1ª edição · Afinidades, linha ${power.line}`;
-      text = `Afinidade da Alma. Requisito para uso · ${power.pillar} ${'●'.repeat(power.minimum)}.`;
+      source = `Mummy: The Curse 1ª edição · Afinidades, linha ${power.line} · consulta em PT-BR`;
+      sourceUrl = `${MUMMY1_DOC_URL}#L${power.line}`;
+      const detail = mummyPowerTexts.mummy1Soul[name];
+      text = [`Afinidade da Alma. Requisito para uso · ${power.pillar} ${'●'.repeat(power.minimum)}.`, detail ?? ''].filter(Boolean).join('\n\n');
+    } else if (first && Object.hasOwn(mummyPowerTexts.mummy1Soul, name)) {
+      const line = name === 'Glória Sepultada' ? 7885 : name === 'Cetro do Rei-Deus' ? 8068 : undefined;
+      source = `Mummy: The Curse 1ª edição · Afinidades${line ? `, linha ${line}` : ''} · consulta em PT-BR`;
+      if (line) sourceUrl = `${MUMMY1_DOC_URL}#L${line}`;
+      text = `Afinidade da Alma comum a todos os Decretos.\n\n${mummyPowerTexts.mummy1Soul[name]}`;
     }
     if (!first) {
       const pillar = Object.entries(mummySoulAffinities).find(([, names]) => names.includes(name))?.[0];
-      if (pillar) text = pillar === 'Todos' ? 'Afinidade da Alma comum a todos os Decretos.'
-        : `Afinidade da Alma do Pilar ${pillar}. Exige pelo menos um círculo no Pilar para uso.`;
+      if (pillar) {
+        const entry = mummyPowerTexts.mummy2Soul[name];
+        const header = pillar === 'Todos' ? 'Afinidade da Alma comum a todos os Decretos.'
+          : `Afinidade da Alma do Pilar ${pillar}. Exige pelo menos um círculo no Pilar para uso.`;
+        text = [header, entry?.text ?? ''].filter(Boolean).join('\n\n');
+        if (entry?.line) {
+          source = `Mummy: The Curse 2ª edição · Afinidades da Alma, linha ${entry.line} · consulta em PT-BR`;
+          sourceUrl = `${MUMMY2_DOC_URL}#L${entry.line}`;
+        }
+      } else if (Object.hasOwn(mummyPowerTexts.mummy2Guild, name)) {
+        const guildAff = mummyPowerTexts.mummy2Guild[name];
+        source = `Mummy: The Curse 2ª edição · Afinidade de Guilda (${guildAff.guild}), linha ${guildAff.line} · consulta em PT-BR`;
+        sourceUrl = `${MUMMY2_DOC_URL}#L${guildAff.line}`;
+        text = `Afinidade de Guilda (${guildAff.guild}).\n\n${guildAff.text}`;
+      }
     }
     const decree = mummyDecree(name), guild = mummyGuild(name);
     if (decree) text = `Pilar definidor: ${decree.pillar}. Escolha entre ${decree.attributes.join(' e ')} para receber um ponto gratuito.${first ? '' : ` Afinidade gratuita: ${decree.affinity}.`}`;
