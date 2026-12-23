@@ -18,6 +18,6 @@ NPCs humanos, carniçais, espíritos e fomori usam blocos editáveis de paradas.
 Importação valida os novos campos sem apagar dados de fichas antigas.
 
 ## Limites explícitos
-Caern coletivo fora do escopo. Não automatizados: ritos de conjuração em cena, ingredientes, tempo de estudo, descontos pertencentes a outro personagem, efeitos situacionais de Loresheets, compensação dos Defeitos de Hecata, Amálgamas/condições especiais das imitações, poderes próprios de espíritos/fomori e progressão de carniçais.
+**Caern (decisão de design em 23/12/2026):** por escolha do usuário, o caern permanece **individual e livre em cada ficha**, sem vínculo entre fichas nem entre aparelhos. Cada ficha W5 registra o Valor do caern (0–5), o XP pessoal gasto pelo personagem (anotação livre, sem travar saldo) e os **11 Traços oficiais de Caern** (W5, pp. 193–195, com consulta e link direto para `docs/Werewolf5ed`). Não automatizados: ritos de conjuração em cena, ingredientes, tempo de estudo, descontos pertencentes a outro personagem, efeitos situacionais de Loresheets, compensação dos Defeitos de Hecata, Amálgamas/condições especiais das imitações, poderes próprios de espíritos/fomori e progressão de carniçais.
 Nomes novos em inglês são mantidos quando a tradução não foi conferida; traduções em português são de trabalho. Catálogo não significa automatização integral dos sistemas dos livros.
 O histórico da sessão anterior menciona 44 testes; esse número não é usado como evidência desta reconstrução. A validação desta versão será registrada separadamente no GitHub Actions.

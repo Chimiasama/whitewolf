@@ -171,7 +171,7 @@ export interface NpcTemplate {kind:'human'|'ghoul'|'spirit'|'fomor';power:number
 export interface CharacterRelation {
  id:string;name:string;kind:string;clan:string;tribe:string;faction:string;role:string;feeling:string;theirFeeling:string;notes:string;
 }
-export interface CaernRecord {name?:string;location?:string;description?:string;guardian?:string;spirits?:string;caretakers?:string;rites?:string;threats?:string;agreements?:string;notes?:string;}
+export interface CaernRecord {name?:string;location?:string;description?:string;guardian?:string;spirits?:string;caretakers?:string;rites?:string;threats?:string;agreements?:string;notes?:string;value?:number;xpSpent?:number;traits?:Record<string,number>;}
 export interface Character {
  relationships?:CharacterRelation[];
  caernRecord?:CaernRecord;

@@ -11,6 +11,7 @@ import { chosenGifts, garouRules, garouTitles, garouVitalities, renownNames, sta
 import { darkness1Label } from '../data/darkness1Labels';
 import { w5GiftReference } from '../data/w5GiftReference';
 import { w5RiteReference } from '../data/w5RiteReference';
+import { W5_CAERN_TRAIT_MAP } from '../data/w5CaernTraits';
 import { v5RitualReference } from '../data/v5RitualReference';
 import { fifthEditionBane } from '../data/fifthEditionReferences';
 import { orientAttributes, orientBackgrounds, orientBalance, orientCatalog, orientHealthTrack, orientPowers, orientRating, orientSkills, orientTitle, type OrientCharacter, type OrientGroup } from './orient';
@@ -45,7 +46,7 @@ async function font(){
  })().catch(e=>{fontPromise=undefined;throw e;});
  return fontPromise;
 }
-const labels:Record<string,string>={faction:'Seita ou facção',group:'Grupo',territory:'Território',haven:'Refúgio',caern:'Caern',patron:'Espírito patrono',publicMask:'Máscara pública',sireRelationship:'Relação com o Senhor',debts:'Dívidas e favores',resonance:'Ressonância',spiritRelations:'Relações com espíritos',personalTaboo:'Tabu pessoal',haranoTriggers:'Gatilhos de Harano',haugloskTriggers:'Gatilhos de Hauglosk',name:'Nome',kind:'Tipo',clan:'Clã',tribe:'Tribo',role:'Papel',feeling:'O que sinto',theirFeeling:'O que sente por mim',notes:'Notas',location:'Localização',description:'Descrição',guardian:'Guardião',spirits:'Espíritos',caretakers:'Responsáveis',rites:'Ritos',threats:'Ameaças',agreements:'Acordos',tone:'Tom',lines:'Linhas',veils:'Véus',tools:'Ferramentas',motivation:'Motivação',secret:'Segredo',relationship:'Vínculo',hook:'Gancho'};
+const labels:Record<string,string>={faction:'Seita ou facção',group:'Grupo',territory:'Território',haven:'Refúgio',caern:'Caern',value:'Valor do caern',xpSpent:'XP gasto neste personagem',traits:'Traços do caern',patron:'Espírito patrono',publicMask:'Máscara pública',sireRelationship:'Relação com o Senhor',debts:'Dívidas e favores',resonance:'Ressonância',spiritRelations:'Relações com espíritos',personalTaboo:'Tabu pessoal',haranoTriggers:'Gatilhos de Harano',haugloskTriggers:'Gatilhos de Hauglosk',name:'Nome',kind:'Tipo',clan:'Clã',tribe:'Tribo',role:'Papel',feeling:'O que sinto',theirFeeling:'O que sente por mim',notes:'Notas',location:'Localização',description:'Descrição',guardian:'Guardião',spirits:'Espíritos',caretakers:'Responsáveis',rites:'Ritos',threats:'Ameaças',agreements:'Acordos',tone:'Tom',lines:'Linhas',veils:'Véus',tools:'Ferramentas',motivation:'Motivação',secret:'Segredo',relationship:'Vínculo',hook:'Gancho'};
 export type PdfRatingFormat = 'dots' | 'numeric';
 type SheetRating = { label: string; value?: number; specialty?: string };
 type SheetColumn = { title?: string; rows: readonly (string | SheetRating)[] };
@@ -359,7 +360,17 @@ export async function buildCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'
  if(c.chronicle&&Object.values(c.chronicle).some(Boolean)){heading('Crônica e território');fields(c.chronicle);}
  if(c.narrative){heading('Narrativa do NPC');fields(c.narrative);}
  if(c.relationships?.length){heading('Relacionamentos');for(const relationship of c.relationships){const display={...relationship,clan:relationship.clan?clans[relationship.clan]?.name:undefined,tribe:relationship.tribe?tribes[relationship.tribe]?.name:undefined};fields(display);y+=3;}}
- if(c.caernRecord){heading('Registro do caern');fields(c.caernRecord);}
+ if(c.caernRecord){
+  heading('Registro do caern');
+  const {value,xpSpent,traits,...textFields}=c.caernRecord;
+  const traitLabels=Object.entries(traits||{}).filter(([,r])=>r>0).map(([id,r])=>{const t=W5_CAERN_TRAIT_MAP[id];return t?(t.max===1?t.name:`${t.name} ${r}`):`${id} (${r})`;});
+  fields({
+   ...textFields,
+   ...(value!==undefined&&value>0?{value:`${value}/5`}:{}),
+   ...(xpSpent!==undefined&&xpSpent>0?{xpSpent:String(xpSpent)}:{}),
+   ...(traitLabels.length?{traits:traitLabels.join(', ')}:{}),
+  });
+ }
  if(c.sessionZero&&Object.values(c.sessionZero).some(Boolean)){heading('Acordos da mesa');fields(c.sessionZero);}
  newPage();heading(wolf?'Dons, Ritos e referências':'Disciplinas, poderes e referências');
  if(wolf){for(const gift of c.gifts||[]){const detail=W5_GIFTS.find(g=>g.id===gift.id);heading(detail?.name||gift.id);const entry=w5GiftReference(gift.id,locale);if(entry){line(entry.description);for(const [label,value] of entry.fields)field(label,value);field(locale==='pt'?'Sistema':'System',entry.system);}if(detail)sources(detail.name);}}
