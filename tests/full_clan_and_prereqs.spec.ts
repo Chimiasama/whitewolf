@@ -148,4 +148,30 @@ test('Exalted 2e valida iniciações de Feitiçaria, círculos de feitiços e Ex
   expect(solarPowerIssue(c, spell2)).toBe('');
 });
 
+test('W5 Wyrmtide possui 8 Dons, 6 Talismãs e 3 Loresheets em PT-BR acessíveis na criação e na consulta', async ({ page }) => {
+  const { W5_WYRMTIDE_GIFTS, W5_WYRMTIDE_LORESHEETS, W5_WYRMTIDE_TALISMANS } = await import('../data/w5Wyrmtide');
+  expect(W5_WYRMTIDE_GIFTS).toHaveLength(8);
+  expect(W5_WYRMTIDE_TALISMANS).toHaveLength(6);
+  expect(W5_WYRMTIDE_LORESHEETS).toHaveLength(3);
+  for (const sheet of W5_WYRMTIDE_LORESHEETS) {
+    expect(sheet.levels.map(lv => lv.level)).toEqual([1, 2, 3, 4, 5]);
+  }
+  expect(JSON.stringify({ W5_WYRMTIDE_GIFTS, W5_WYRMTIDE_TALISMANS, W5_WYRMTIDE_LORESHEETS })).not.toMatch(/\*/);
 
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem', exact: true }).click();
+  await page.getByRole('button', { name: 'Lobisomem', exact: true }).click();
+  await page.getByRole('radio', { name: 'Lobisomem: O Apocalipse', exact: true }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+  await page.getByRole('button', { name: /Poderes/ }).click();
+
+  await page.getByText(/Wyrmtide — Suplemento/).click();
+  await expect(page.getByText('Rasgar a Pele (Nativo · Renome 1)')).toBeVisible();
+  await expect(page.getByText(/Martelo do Rei Brennus/)).toBeVisible();
+  await expect(page.getByText('Zelador de Banes', { exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Consultar regras' }).click();
+  await page.getByLabel('Categoria da consulta').selectOption('wyrmtide');
+  await page.getByLabel('Buscar na consulta').fill('Zhyzhak');
+  await expect(page.getByText(/Ficha de Conhecimento · Zhyzhak/)).toBeVisible();
+});

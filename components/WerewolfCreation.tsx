@@ -5,6 +5,12 @@ import { CreationTabs } from "./CreationTabs";
 import { W5GiftReference } from "./W5GiftReference";
 import { W5RiteReference } from "./W5RiteReference";
 import { CatalogPicker } from "./CatalogPicker";
+import {
+  W5_WYRMTIDE_GIFTS,
+  W5_WYRMTIDE_LORESHEETS,
+  W5_WYRMTIDE_TALISMANS,
+  wyrmtideSourceUrl,
+} from "../data/w5Wyrmtide";
 export function WerewolfCreation({
   character: c,
   onChange,
@@ -142,11 +148,84 @@ export function WerewolfCreation({
           )
         }
       </CreationTabs>
+      <details className="rounded border border-amber-900/60 bg-gray-900/50 p-3 text-sm text-gray-200">
+        <summary className="cursor-pointer font-semibold text-amber-200">
+          Wyrmtide — Suplemento (8 Dons, 6 Talismãs e 3 Fichas de Conhecimento)
+        </summary>
+        <div className="mt-3 space-y-5">
+          <p className="text-xs text-gray-400">
+            Conteúdo opcional do suplemento Wyrmtide traduzido integralmente para consulta e uso com aprovação do Narrador. Dons marcados como contaminados pela Wyrm podem atrair escrutínio da seita.
+          </p>
+          <div className="space-y-3">
+            <h4 className="font-bold text-amber-100">Dons contaminados pela Wyrm</h4>
+            {W5_WYRMTIDE_GIFTS.map((g) => (
+              <details key={g.id} className="rounded border border-gray-800 bg-gray-950/60 p-2">
+                <summary className="cursor-pointer font-medium">
+                  {g.name} ({g.owner === "native" ? "Nativo" : g.owner} · Renome {g.totalRenown})
+                </summary>
+                <div className="mt-2 space-y-1 text-xs text-gray-300">
+                  <p>{g.description}</p>
+                  <p>
+                    <strong>Renome:</strong>{" "}
+                    {g.renown === "glory" ? "Glória" : g.renown === "honor" ? "Honra" : "Sabedoria"}{" "}
+                    · <strong>Custo:</strong> {g.cost} · <strong>Ação:</strong> {g.action} ·{" "}
+                    <strong>Parada:</strong> {g.pool} · <strong>Duração:</strong> {g.duration}
+                  </p>
+                  <p><strong>Sistema:</strong> {g.system}</p>
+                  <a className="underline text-amber-300" href={wyrmtideSourceUrl(g.line)} target="_blank" rel="noreferrer">
+                    Abrir trecho do livro (Wyrmtide, p. {g.page})
+                  </a>
+                </div>
+              </details>
+            ))}
+          </div>
+          <div className="space-y-3">
+            <h4 className="font-bold text-amber-100">Talismãs</h4>
+            {W5_WYRMTIDE_TALISMANS.map((item) => (
+              <details key={item.id} className="rounded border border-gray-800 bg-gray-950/60 p-2">
+                <summary className="cursor-pointer font-medium">
+                  {item.name} ({'•'.repeat(item.dots)}{item.tainted ? " · Wyrm" : ""})
+                </summary>
+                <div className="mt-2 space-y-1 text-xs text-gray-300">
+                  <p>{item.description}</p>
+                  <p><strong>Sistema:</strong> {item.system}</p>
+                  <a className="underline text-amber-300" href={wyrmtideSourceUrl(item.line)} target="_blank" rel="noreferrer">
+                    Abrir trecho do livro (Wyrmtide, p. {item.page})
+                  </a>
+                </div>
+              </details>
+            ))}
+          </div>
+          <div className="space-y-3">
+            <h4 className="font-bold text-amber-100">Fichas de Conhecimento (Loresheets)</h4>
+            {W5_WYRMTIDE_LORESHEETS.map((sheet) => (
+              <details key={sheet.id} className="rounded border border-gray-800 bg-gray-950/60 p-2">
+                <summary className="cursor-pointer font-medium">{sheet.name}</summary>
+                <div className="mt-2 space-y-2 text-xs text-gray-300">
+                  <p>{sheet.description}</p>
+                  {sheet.adversaryNote && <p className="text-amber-200">{sheet.adversaryNote}</p>}
+                  <ul className="space-y-1">
+                    {sheet.levels.map((lv) => (
+                      <li key={lv.level}>
+                        <strong>{'•'.repeat(lv.level)} {lv.name}:</strong> {lv.description}
+                      </li>
+                    ))}
+                  </ul>
+                  <a className="underline text-amber-300" href={wyrmtideSourceUrl(sheet.line)} target="_blank" rel="noreferrer">
+                    Abrir trecho do livro (Wyrmtide, p. {sheet.page})
+                  </a>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </details>
       <details className="text-sm text-gray-400">
         <summary>Sobre este catálogo</summary>
         <p>
-          Catálogo inicial parcial de W5. Traduções de trabalho e nomes
-          originais nas referências. Confira as condições completas no livro.
+          Catálogo completo do livro básico de W5 (Dons, Ritos, Tribos e Augúrios) com referências
+          integrais em português, além do suplemento opcional Wyrmtide. Confira condições específicas
+          da crônica com o Narrador.
         </p>
       </details>
     </section>
