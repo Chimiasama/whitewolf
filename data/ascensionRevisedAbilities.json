@@ -1,0 +1,302 @@
+{
+  "Prontidão": {
+    "title": "Prontidão",
+    "text": "O nível de Prontidão do seu personagem descreve sua percepção intuitiva dos arredores. Esses personagens prestam atenção aos seus sentidos naturalmente e aprenderam a notar mudanças à sua volta e em seu ambiente. Geralmente, isso se relaciona aos aspectos físicos da área. Um personagem com nível alto em Prontidão pode perceber mais facilmente uma emboscada nas sombras, identificar o perfume de uma pessoa específica, ouvir um galho quebrar ou sentir o gosto de veneno numa bebida. Seus sentidos são tão aguçados que ele consegue perceber certas coisas instintivamente, sem precisar nem olhar para elas. Com frequência, a Característica Prontidão age em conjunto com o Atributo Percepção para gerar Paradas de Dados.\n\n• Amador: você percebe um carro se aproximando quando ele toca a buzina.\n•• Experiente: você espiona com frequência.\n••• Competente: você mantém um olho atento sobre tudo.\n•••• Especialista: você não perde quase nada.\n••••• Mestre: você sente mudanças na pressão barométrica.\n\nPossuído por: Criminosos, Guarda-costas, Jornalistas, Detetives, Caçadores.\n\nEspecializações: Armas Ocultas, Cidade, Floresta, Perseguidores, Emboscadas.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7079",
+    "language": "pt-BR"
+  },
+  "Esportes": {
+    "title": "Esportes",
+    "text": "Esse Talento descreve a habilidade atlética básica que seu personagem desenvolveu por meio de treinamento, esportes ou outras atividades físicas rigorosas. Ele difere das Características Físicas (Força, Destreza e Vigor) pois abrange o esportismo natural do seu mago, adicionando quaisquer benefícios provenientes de treinamento ou aptidão esportiva à sua potência física inata. O Talento Esportes governa a capacidade do seu personagem de saltar, escalar, arremessar, correr e executar outras proezas atléticas nas quais tenha sido treinado ou aprendido métodos específicos.\n\n• Amador: você é muito bom em assistir esportes.\n•• Experiente: você jogava basquete no colégio.\n••• Competente: você aprende novos movimentos com facilidade.\n•••• Especialista: você supera a maioria dos outros atletas.\n••••• Mestre: você ignora as leis da física.\n\nPossuído por: Atletas, Crianças, Dançarinos, Atores, Treinadores.\n\nEspecializações: Acrobacia, Dança, Flexibilidade, Força, Agilidade, Resistência, esportes específicos.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7041",
+    "language": "pt-BR"
+  },
+  "Consciência": {
+    "title": "Consciência",
+    "text": "Diferente da Prontidão, a Consciência é uma reação visceral à presença de magia. Geralmente, apenas magos (e algumas criaturas como espíritos ou fantasmas) possuem esse Talento em particular. Uma vez sintonizados ao sobrenatural, esses estudiosos do arcano têm intuições, arrepios ou lampejos súbitos de inspiração que dimensionam a sensibilidade do personagem. O personagem reconhece instintivamente quando algo não está certo na área. É claro que perceber que algo está errado não significa que o personagem saiba o que é; esse é o campo do conhecimento apropriado.\n\nUm mago pode usar a Consciência deliberadamente de modo a determinar a impressão geral sobre um objeto ou criatura. Contudo, de vez em quando o Narrador é quem faz o teste de Consciência, para determinar se o mago percebe um evento estranho ou um Efeito mágico que não seja imediatamente visível.\n\n• Amador: você recebe sensações e vibrações estranhas de certos lugares e pessoas esporadicamente.\n•• Experiente: você sente o sobrenatural à sua volta e tem a sensação de que “há algo lá fora”.\n••• Competente: você consegue sentir o fluxo e refluxo da magia nas coisas e, de vez em quando, pode identificar tipos específicos de Ressonância.\n•••• Especialista: o mundo à sua volta canta com o poder do sobrenatural e você está ligado às suas harmonias.\n••••• Mestre: desde o menor feitiço até o maior dos espíritos, você vê e sente tudo. Você pode sentir a atração da magia do outro lado da cidade ou perceber detalhes sutis num objeto encantado apenas com um toque.\n\nPossuído por: Psíquicos, Ciganos, Místicos, Hippies, Pesquisadores do Paranormal.\n\nEspecializações: Ressonâncias, Eventos Místicos.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7100",
+    "language": "pt-BR"
+  },
+  "Briga": {
+    "title": "Briga",
+    "text": "O Talento Briga representa a habilidade do seu personagem em combate corpo a corpo. Ele cobre desde arranhões, garras e mordidas até formas elaboradas de artes marciais. O combate desarmado ocorre de muitas maneiras. O personagem pode ter aprendido suas técnicas nas ruas, em brigas de bar, num ringue de boxe ou num dojo. Ele pode ter estudado e treinado duro ou simplesmente ter tido um estilo de vida que lhe forneceu experiência suficiente para cuidar de si mesmo numa briga. A Habilidade Briga pressupõe que seu personagem não está usando qualquer arma além de seu próprio corpo.\n\n• Amador: você pode acertar um soco ou enfiar o dedo no olho de alguém.\n•• Experiente: você se garante quando necessário.\n••• Competente: você luta regularmente e geralmente vence.\n•••• Especialista: você sabe se defender e neutralizar oponentes com perícia.\n••••• Mestre: você transformou a luta numa arte.\n\nPossuído por: Militares, Polícia, Irmãos de Akasha, Brutamontes, Assassinos.\n\nEspecializações: Boxe, Luta Livre, Desarme, Luta Suja, Chutes, Autodefesa, artes marciais específicas.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7136",
+    "language": "pt-BR"
+  },
+  "Esquiva": {
+    "title": "Esquiva",
+    "text": "Quando alguém está atirando, desferindo um soco ou tentando agarrar seu personagem, a Habilidade Esquiva mostra quão bem ele consegue sair do caminho. Ela representa sua capacidade em se jogar de lado, conseguir proteção ou manobrar para se afastar do perigo.\n\n• Amador: você se abaixa por reflexo, com as mãos na cabeça.\n•• Experiente: você teve algumas aulas de autodefesa.\n••• Competente: você abaixa, ginga e desvia com graciosidade.\n•••• Especialista: você raramente é atingido.\n••••• Mestre: você gira sua cabeça para evitar um tiro.\n\nPossuído por: Criminosos, Polícia, Crianças de Rua, Artistas Marciais, Boxeadores.\n\nEspecializações: Cobertura, Desviar, Agilidade de Pernas, Saltos.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7189",
+    "language": "pt-BR"
+  },
+  "Expressão": {
+    "title": "Expressão",
+    "text": "A manipulação das palavras é mais fácil para personagens que possuam altos níveis de Expressão. Este Talento abrange a capacidade de usar as palavras (verbais ou escritas) para influenciar, emocionar e demonstrar questões para uma audiência. Um personagem político pode usar esse Talento para fazer seus discursos tão inspiradores que consiga votos, enquanto um poeta pode usá-lo para escrever versos que toquem o coração e despertem emoções em seus leitores. Essa Habilidade é relacionada diretamente com os Atributos Sociais. O Talento da Expressão ajuda os personagens a motivar as pessoas, destruir o ego de alguém com críticas ferozes, encantar uma plateia ou manipular uma pessoa a fazer algo que geralmente não faria.\n\n• Amador: você consegue expressar suas ideias com clareza.\n•• Experiente: você redige bem e fala com desenvoltura.\n••• Competente: você defende bem seu ponto de vista.\n•••• Especialista: você toca as pessoas com suas palavras.\n••••• Mestre: você poderia fundar uma nova religião.\n\nPossuído por: Atores, Escritores, Poetas, Políticos, Padres, Coristas Celestiais.\n\nEspecializações: Representação, Poesia, Prosa, Improvisação, Diálogos, Inspiração, Desenvolvimento de Jogos.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7245",
+    "language": "pt-BR"
+  },
+  "Intimidação": {
+    "title": "Intimidação",
+    "text": "As pessoas têm muitos medos, logo podem ser intimidadas de muitas formas. Isso pode acontecer sutilmente, antes que seu personagem perceba o que está fazendo. Talvez unicamente a aparência ou estatura física do seu personagem o transforme numa figura intimidadora. Em certas ocasiões ele pode desejar intimidar alguém ativamente, através de ataques físicos ou verbais. O Talento da Intimidação representa a consciência de seu personagem sobre sua capacidade de oprimir outras pessoas e sua habilidade em usar esse fator em proveito próprio: para progredir, extrair informação de um alvo relutante ou impedir que as pessoas ajam contra ele.\n\n• Amador: seu latido é pior que sua mordida.\n•• Experiente: você intimida os que são menores que você.\n••• Competente: você faz as pessoas pensarem duas vezes antes de agir.\n•••• Especialista: você não tenta; as pessoas simplesmente evitam irritá-lo.\n••••• Mestre: você apavora cachorros ferozes.\n\nPossuído por: Valentões, Executivos, Oficiais Militares, Leões de Chácara, Gângsteres, Ciganos.\n\nEspecializações: Ameaças Físicas, Gritos, Blefes, Ameaças Veladas, Rudeza, Destemor.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7207",
+    "language": "pt-BR"
+  },
+  "Liderança": {
+    "title": "Liderança",
+    "text": "Alguns personagens têm um jeito especial para assumir um papel de líder diante dos demais. Eles exalam certas qualidades que fazem as pessoas seguirem suas ordens, ouvir o que falam e apoiar seus planos. O Talento da Liderança é mais relacionado ao Carisma que à Manipulação. Ele representa aquelas qualidades indefiníveis de aparência, maneiras, tom de voz e contato visual que constroem um líder. Um alto nível nesse Talento não significa que o personagem toma todas as decisões certas para seu grupo, apenas que seu povo irá segui-lo como gado para o abatedouro, somente porque parece que ele sabe o que está fazendo.\n\n• Amador: você pode ser o líder dos escoteiros.\n•• Experiente: você tinha um cargo no grêmio escolar.\n••• Competente: você exala uma aura de confiança.\n•••• Especialista: você inspira lealdade e incentivo para seus seguidores.\n••••• Mestre: você pode liderar uma nação.\n\nPossuído por: Políticos, Líderes de Gangue, Executivos de Corporação, Chefes de Capela, Policiais.\n\nEspecializações: Oratória, Perícia, Nobreza, Situações Tensas, Amizade.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7274",
+    "language": "pt-BR"
+  },
+  "Manha": {
+    "title": "Manha",
+    "text": "As ruas têm uma linguagem e ritmo próprios. Esse Talento permite ao seu personagem se adaptar às ruas, reunir informação dos rumores urbanos e tirar vantagem de outros recursos da cidade. Ele fornece ao seu mago o conhecimento e entendimento necessários para chegar ao mercado negro com sucesso, se manter a salvo e lidar com pessoas que pertencem às ruas.\n\n• Amador: não confiam totalmente em você, mas você consegue falar com as pessoas.\n•• Experiente: você é aceito e pode encontrar o que procura ocasionalmente.\n••• Competente: você sabe como ganhar respeito nas ruas.\n•••• Especialista: você se mistura às gangues e aos traficantes.\n••••• Mestre: se você não ouviu, não aconteceu.\n\nPossuído por: Sem-teto, Criminosos, Repórteres, Esquadrões Antidrogas, Médicos Sem Fronteiras, Cultistas do Êxtase.\n\nEspecializações: Boatos, Drogas, Trombadinhas, Gírias Locais, Armas.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7338",
+    "language": "pt-BR"
+  },
+  "Lábia": {
+    "title": "Lábia",
+    "text": "Esse Talento representa a capacidade do seu personagem de ocultar suas verdadeiras motivações e agir de maneira completamente diversa dos seus verdadeiros sentimentos. Geralmente, um personagem irá usar essa Característica para manipular as pessoas, esconder uma emoção que não seria bem recebida ou para se adaptar àqueles ao seu redor. A Habilidade de Lábia também permite identificar quando as pessoas estão agindo contrariamente aos seus sentimentos ou pretendem fazer alguma coisa por razões diferentes dos seus verdadeiros motivos. Os personagens que possuam altos níveis de Lábia têm tendência para segredos, jogos duplos e intriga.\n\n• Amador: você pode contar uma mentira esporádica.\n•• Experiente: você esconde bem seus verdadeiros sentimentos.\n••• Competente: você manipula as pessoas com histórias plausíveis.\n•••• Especialista: você executa atos convincentes. Não existem falhas em sua interpretação.\n••••• Mestre: você será sempre o último a levantar suspeitas.\n\nPossuído por: Políticos, Advogados, Adolescentes, Atores, Vendedores.\n\nEspecializações: Sedução, Mentiras Impecáveis, Ocultar Emoções, Política.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7309",
+    "language": "pt-BR"
+  },
+  "Ofícios": {
+    "title": "Ofícios",
+    "text": "A Perícia Ofícios inclui tudo que diz respeito ao trabalho manual, como conserto de maquinário, eletrônica, soldas, carpintaria e artes criativas. Com um número suficiente de sucessos, seu personagem pode até vir a criar uma obra de arte duradoura. Caso designe pontos em Ofícios para seu personagem, você deve escolher uma Especialização, mesmo que não receba nenhum bônus até atingir quatro níveis nessa Habilidade. Uma vez que essa Perícia é muito ampla, a Especialização o ajudará a definir exatamente o que seu personagem aprendeu.\n\n• Amador: você sabe lidar com projetos simples.\n•• Experiente: você conhece alguns truques para melhorar seu trabalho.\n••• Competente: você constrói coisas que as pessoas desejam comprar.\n•••• Especialista: você surpreende as pessoas com seu trabalho.\n••••• Mestre: sua capacidade e padrão artístico o colocam acima dos demais.\n\nPossuído por: Mecânicos, Artesãos, Artistas, Designers, Inventores, Filhos do Éter.\n\nEspecializações: Reparos Domiciliares, Cerâmica, Aquarela, Reparos em Veículos.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7378",
+    "language": "pt-BR"
+  },
+  "Condução": {
+    "title": "Condução",
+    "text": "É necessário algum conhecimento da Perícia Condução para operar um automóvel sem treinamento especial, mas ela realmente brilha em situações perigosas, terreno ruim ou trânsito realmente intenso. Quanto maior a experiência do seu personagem, mais habilidoso ele será em diferentes condições de veículos. Você deve estabelecer com seu Narrador o tipo de experiência que seu personagem possui, pois uma pessoa perita em motocicletas pode não ter a mínima noção de como se manobra uma carreta.\n\n• Amador: você sabe dirigir um carro de câmbio automático.\n•• Experiente: você consegue manobrar um veículo no trânsito.\n••• Competente: você é tão bom quanto um motorista profissional.\n•••• Especialista: você pode ser um motorista de dublê.\n••••• Mestre: você e seu Porsche compartilham uma única mente.\n\nPossuído por: Motoristas de Táxi, Caminhoneiros, Motoristas Particulares, Corredores, Motociclistas.\n\nEspecializações: Fora de Estrada, Motocicletas, Manobras Arriscadas, Despistar, Paradas Abruptas, Derrapagens.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7424",
+    "language": "pt-BR"
+  },
+  "Etiqueta": {
+    "title": "Etiqueta",
+    "text": "A Perícia Etiqueta engloba os bons modos e costumes necessários para fazer as coisas certas. Essa Habilidade ajuda um mago quando ele está tentando impressionar outras pessoas, adequar-se sem passar vergonha, ser diplomático ou negociar. Um personagem que possua altos níveis de Etiqueta compreende as nuances do comportamento apropriado tanto na sociedade mortal como na mística. Você pode escolher uma Especialização para representar a cultura com a qual está mais familiarizado.\n\n• Amador: você consegue ficar fora do caminho dos outros.\n•• Experiente: você conhece parte do linguajar e não ofende ninguém.\n••• Competente: você impressiona todo mundo com sua habilidade de se misturar.\n•••• Especialista: você é o resumo do tato social.\n••••• Mestre: você faz as pessoas se sentirem idiotas à sua sombra, mas é polido demais para que alguém se sinta mal na sua presença.\n\nPossuído por: Diplomatas, Debutantes, Líderes, Coristas Celestiais.\n\nEspecializações: Cultura Urbana, Alta Sociedade, Reuniões de Diretoria, Sociedade dos Magos.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7468",
+    "language": "pt-BR"
+  },
+  "Armas de Fogo": {
+    "title": "Armas de Fogo",
+    "text": "O Paradoxo impede os magos de usarem seus poderes para lidar com todas as situações. Às vezes, um bom e velho revólver faz o serviço com facilidade. Levando as vidas perigosas que têm, muitos magos aprenderam a se defender numa grande variedade de formas. Essa Perícia representa a familiaridade do seu personagem com várias armas de fogo, desde pistolas até metralhadoras pesadas. Entretanto, ela não abrange artilharia pesada como morteiros ou canhões de tanques de guerra. Um perito em Armas de Fogo é capaz de identificar, limpar, carregar e disparar a maioria das armas de fogo.\n\n• Amador: os disparos saem desse lado, movendo-se bem rápido.\n•• Experiente: você passou algum tempo na academia de tiro.\n••• Competente: você já usou sua arma em um ou dois tiroteios.\n•••• Especialista: o domínio das armas é mais que um passatempo; mesmo atiradores habilidosos lhe pedem conselhos. A arma é uma extensão do seu braço.\n••••• Mestre: sua arma é uma extensão do seu olho.\n\nPossuído por: Polícia, Militares, Sobreviventes, Caçadores, Membros de Gangues, Atiradores.\n\nEspecializações: Automáticas, Escopetas, Armas Pequenas.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7486",
+    "language": "pt-BR"
+  },
+  "Meditação": {
+    "title": "Meditação",
+    "text": "A concentração e a dedicação são soberanas no manuseio da magia e um pouco de serenidade não machuca ninguém. Por meio da Meditação, um personagem centraliza sua mente, pacifica seus pensamentos e se livra das preocupações mundanas por um tempo. A Meditação permite ao mago focalizar seus pensamentos e se concentrar em problemas ou tarefas difíceis. Assim, ele interioriza sua consciência para ignorar condições ruins ou ferimentos. (Veja a página 234 para alguns usos dessa Perícia.)\n\n• Amador: aqueles gurus das ruas fazem parecer fácil, não é?\n•• Experiente: a meditação ajuda de vez em quando, em momentos de tensão.\n••• Competente: uma necessidade em seu estilo de vida, a meditação mantém sua mente limpa.\n•••• Especialista: mesmo sob condições muito adversas, você consegue se concentrar.\n••••• Mestre: você é capaz de praticar arqueirismo Zen placidamente em meio a uma violenta tempestade.\n\nPossuído por: Artistas Marciais, Pacientes Psiquiátricos, Monges, Místicos.\n\nEspecializações: Gerenciamento de Estresse, Clareza, Bioalimentação, Zen.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7464",
+    "language": "pt-BR"
+  },
+  "Armas Brancas": {
+    "title": "Armas Brancas",
+    "text": "Em distâncias curtas, uma arma branca — como uma faca, bastão ou espada — pode ser tão letal quanto uma pistola. Essa Perícia descreve a capacidade do seu personagem com várias armas de lâmina e contusão. Ela abrange o uso de porretes, facas, adagas, sabres, estacas, katanas, machados, bastões, nunchaku e outras armas similares. Arremesso de armas, contudo, está sob o campo de Esportes.\n\n• Amador: você sabe o jeito certo de segurar uma faca.\n•• Experiente: você tem experiência com brigas de rua.\n••• Competente: espadas, machado, porrete, membro decepado — se serve como uma arma, você sabe usá-la.\n•••• Especialista: perfurar seus inimigos é tão fácil quanto cortar um peru de Natal.\n••••• Mestre: você gira seus punhos e cabeças rolam.\n\nPossuído por: Assassinos, Membros de Gangue, Artistas Marciais, Polícia, Duelistas, Aventureiros.\n\nEspecializações: Facas, Espadas, Armas Improvisadas, Estacas, Desarme, Machados, Arremesso.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7494",
+    "language": "pt-BR"
+  },
+  "Atuação": {
+    "title": "Atuação",
+    "text": "Sempre que seu personagem tentar interpretar algo perante uma audiência, essa Perícia determina seu sucesso. Ela abrange todas as artes performáticas como canto, dança, instrumentos musicais e atuação. Indubitavelmente ela terá uma Especialização, embora artistas verdadeiramente talentosos possam se especializar em muitas áreas. Essa Característica não representa apenas a capacidade de interpretação do personagem, mas também sua habilidade de lidar com o público. Combinando-a com o Talento Expressão, o personagem é capaz de cantar, dançar ou atuar, além de extrair fortes emoções, improvisar ou criar mensagens poderosas para seu público; aliando-a a Lábia, o personagem pode facilmente fingir determinadas emoções ou motivações — perfeito para um bom ator.\n\n• Amador: você canta e a plateia não vaia.\n•• Experiente: você se sente confortável num palco.\n••• Competente: você tem uma comitiva de fãs.\n•••• Especialista: você empolga multidões com seu talento.\n••••• Mestre: suas performances são ovacionadas de pé.\n\nPossuído por: Vocalistas, Atores, Músicos, Dançarinos, Mímicos, Coristas Celestiais, Cultistas do Êxtase.\n\nEspecializações: Dança, Canto, Rock, Atuação, Comédia, instrumentos musicais específicos.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7548",
+    "language": "pt-BR"
+  },
+  "Furtividade": {
+    "title": "Furtividade",
+    "text": "Os pontos que você designa para essa Perícia determinam quão bem seu personagem é capaz de se esgueirar e se esconder; você os utiliza quer seu personagem esteja se movendo ou não. Em muitos casos, o Narrador irá pedir que você e o oponente façam um teste resistido. O personagem com o maior número de sucessos evita ser avistado ou detecta o oponente. Contudo, para simplificar, o Narrador pode estabelecer uma dificuldade igual à Percepção do inimigo. Caso seja bem-sucedido, o personagem continua oculto. Caso falhe ou sofra uma falha crítica, é detectado. Um Narrador criativo faria os testes de Furtividade para o seu personagem, deixando você na expectativa para saber se ele continua escondido.\n\n• Amador: você pode se esconder atrás de coisas grandes.\n•• Experiente: você consegue se esgueirar como um adolescente escapando de casa.\n••• Competente: as sombras são suas aliadas.\n•••• Especialista: mesmo folhas e galhos secos não denunciam sua passagem.\n••••• Mestre: Ninjamatic 3000.\n\nPossuído por: Assassinos, Repórteres, Ladrões, Espiões, Comandos.\n\nEspecializações: Ocultar, Mover Silenciosamente, Sombras, Multidões.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7612",
+    "language": "pt-BR"
+  },
+  "Sobrevivência": {
+    "title": "Sobrevivência",
+    "text": "Toda pessoa tem um ambiente em especial com o qual se sente confortável. Por meio dessa Perícia, seu personagem aprendeu todos os truques necessários para sobreviver no ambiente escolhido. Existe perigo em toda parte e, geralmente, uma pessoa não familiarizada com o terreno não conseguirá evitar esses riscos. Seja num ambiente natural (como a selva ou o deserto) ou urbano (como cidades e esgotos), pode ser muito perigoso não saber o que fazer. Você deve escolher uma Especialização para refletir o tipo de ambiente que seu personagem conhece. Quando seu mago usar Furtividade num ambiente estranho para ele, sua Parada de Dados é limitada ao seu nível de Sobrevivência.\n\n• Amador: você sabe o suficiente para não beber água parada.\n•• Experiente: alguns acampamentos e viagens de sobrevivência fazem parte do seu histórico.\n••• Competente: você pode liderar um grupo inexperiente para seu ambiente e trazê-los de volta vivos.\n•••• Especialista: com suas habilidades, você evita facilmente mesmo os maiores desconfortos.\n••••• Mestre: você conhece seu ambiente como a palma da mão.\n\nPossuído por: Militares, Entusiastas da Natureza, Guardas Florestais, Sem-teto, Montanhistas, Nômades, Verbena.\n\nEspecializações: Urbano, Floresta, Deserto, Tropical, Selva, Montanha, Polar, Medicina, Caça, Alimentação.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7581",
+    "language": "pt-BR"
+  },
+  "Tecnologia": {
+    "title": "Tecnologia",
+    "text": "A Perícia Tecnologia abrange todos os tipos de reparos, aptidão mecânica e eletrônica e outras manutenções de equipamentos. Um personagem habilitado em Tecnologia é capaz de usar todo tipo de equipamento, além de reparar e modificar esses itens. É óbvio que diagramas e ferramentas são muito úteis nessas tarefas, mas às vezes não há escolha senão confiar na sorte. Os personagens sem essa Perícia são provavelmente capazes de operar uma torradeira ou forno de micro-ondas, mas não sabem sequer trocar o óleo de um carro.\n\n• Amador: caixas de fusíveis, torradeiras quebradas e trocas de óleo são sua especialidade.\n•• Experiente: você conhece algo de mecânica e elétrica e tem todo tipo de tralhas inúteis na sua garagem.\n••• Competente: engenharia mecânica e elétrica está no seu campo de atuação e você pode consertar muitos objetos, além de criar novos.\n•••• Especialista: você sabe programar um videocassete.\n••••• Mestre: caso funcione com base num princípio tecnológico, você é capaz de quebrar, construir, consertar ou modificar o equipamento.\n\nPossuído por: Engenheiros, Mecânicos, Técnicos, Inventores, Sabotadores, Especialistas em Segurança.\n\nEspecializações: Eletrônica, Mecânica, Máquinas, Funilaria, Reparos, Segurança, Tecnomágica.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7649",
+    "language": "pt-BR"
+  },
+  "Acadêmicos": {
+    "title": "Acadêmicos",
+    "text": "O estudo Acadêmico representa a perícia do seu personagem nas “artes e ciências liberais”. Ele abrange muitas áreas possíveis e você deve consultar seu Narrador para escolher uma Especialização. Os conhecimentos Acadêmicos incluem o estudo teórico e às vezes prático da antropologia, música, história, sociologia, psicologia, filosofia, literatura, arte e outras autodenominadas ciências “leves”. Embora você deva escolher uma Especialização, seu personagem ainda terá um conhecimento básico sobre todos os outros tópicos dessa Habilidade, simplesmente porque aprender sobre uma área geralmente leva ao estudo de trechos e detalhes de outras. Afinal, caso tenha diplomas, seu personagem deve ter prestado vestibular. Outrossim, essa Característica representa o nível geral de educação e familiaridade com o mundo acadêmico do seu mago, desde a política até questões universitárias.\n\n• Estudante: você leu todos os livros básicos sobre arte do ensino médio.\n•• Universitário: o raciocínio intelectual casual não é problema para você.\n••• Mestre: você pode publicar um artigo num jornal acadêmico.\n•••• Doutor: novas técnicas e teorias advêm de seus estudos.\n••••• Catedrático: você é reconhecido como um dos mais aplicados especialistas na sua área de estudo.\n\nPossuído por: Professores, Artistas, Músicos, Escritores, Enganadores, Críticos de Literatura.\n\nEspecializações: História, Artes, Música, Literatura, Estudos Medievais, Arquitetura.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7643",
+    "language": "pt-BR"
+  },
+  "Computador": {
+    "title": "Computador",
+    "text": "A operação e programação de computadores pertencem ao campo do Conhecimento Computador. Embora a Tecnocracia use amplamente essas máquinas, a sociedade altamente informatizada de hoje se apoia muito nelas também. Os personagens que possuam baixos níveis em Computador saberão utilizar programas simples, mas aqueles com altos níveis são capazes de programar, elaborar seus aplicativos e invadir sistemas.\n\n• Estudante: você sabe usar jogos de computador.\n•• Universitário: com alguns arquivos de ajuda, alguns manuais de referência e um pouco de tempo, você consegue instalar e utilizar a maior parte dos programas.\n••• Mestre: a programação faz parte dos seus talentos, e você pode personalizar aplicativos para seus padrões.\n•••• Doutor: você é capaz de decodificar programas, invadir e reescrever produtos alheios, estando familiarizado com as mais recentes e eficientes inovações em computadores.\n••••• Catedrático: você cria as mais recentes tecnologias computacionais.\n\nPossuído por: Piratas de Dados, Programadores, Funcionários de Escritório, Estudantes, Adeptos da Virtualidade.\n\nEspecializações: Programação, Pirataria, Decodificação, Vírus, Recuperação de Dados, Internet.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7731",
+    "language": "pt-BR"
+  },
+  "Cosmologia": {
+    "title": "Cosmologia",
+    "text": "Os magos despendem muito tempo estudando outros mundos e lidando com espíritos. O Conhecimento em Cosmologia representa esse tipo de aprendizado. É claro que os caminhos da Umbra são diversificados e estranhos e não há meio de garantir que algo funcional num determinado local ou período venha a funcionar novamente. Mesmo assim, certos referenciais e aspectos são confiáveis e alguns espíritos têm o hábito de interferir com os magos mais que outros. A partir desses parâmetros, um mago pode fazer suposições sobre os aspectos do universo e seus habitantes.\n\n• Estudante: você ouviu falar que há algo além da Terra.\n•• Universitário: você conhece o nome de alguns locais e espíritos da Umbra.\n••• Mestre: tendo visitado a Umbra, outros mundos e criaturas não lhe são estranhos.\n•••• Doutor: espíritos aparecem para conversar com você.\n••••• Catedrático: alguns espíritos lhe pedem conselhos sobre a Umbra.\n\nPossuído por: Exploradores Umbrais, Xamãs, Lobisomens, Teóricos.\n\nEspecializações: Nomes de Umbra, Película, Nodos, Espíritos, Reinos, Umbra Profunda.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7798",
+    "language": "pt-BR"
+  },
+  "Enigmas": {
+    "title": "Enigmas",
+    "text": "Os mistérios são mercadorias trocadas entre os operadores de mágicas. Alguns magos fazem estudos especiais sobre quebra-cabeças, enigmas e circunstâncias misteriosas. Quando os instintos falham e a lógica não consegue achar uma solução, um personagem com amplo conhecimento em Enigmas é capaz de perceber soluções engenhosas, significados ocultos e os motivos por trás desses truques. O Conhecimento Enigmas pode ser usado para descobrir a solução de um quebra-cabeça, a resposta para a charada de um espírito ou apenas as palavras cruzadas do jornal.\n\n• Estudante: como funcionavam aquelas pegadinhas d’O Hobbit mesmo?\n•• Universitário: as Torres de Hanói, raposas e galinhas e uma série de enigmas estão na sua cabeça.\n••• Mestre: você consegue descobrir as motivações de espíritos e malucos.\n•••• Doutor: você faz palavras cruzadas — em 10 minutos.\n••••• Catedrático: você é um enigma.\n\nPossuído por: Detetives, Analistas, Jogadores, Filósofos, Psicólogos, Doidos Varridos, Velhos Mestres Realmente Esquisitos.\n\nEspecializações: Dedução, Enigmas, Soluções Rápidas, Quebra-cabeças Históricos, Códigos e Cifras.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7756",
+    "language": "pt-BR"
+  },
+  "Investigação": {
+    "title": "Investigação",
+    "text": "Sempre que seu personagem investigar uma cena de crime, procurar por pistas ou fazer pesquisas criminais mais detalhadas, o Conhecimento Investigação é usado. Essa Característica informa mais que apenas a habilidade de perceber as coisas; seu personagem aprendeu a perceber pistas específicas que lhe fornecem indícios e aprendeu métodos para descobrir a verdade.\n\n• Estudante: você leu vários romances policiais.\n•• Universitário: policiais fracassados e detetives amadores estão na sua categoria.\n••• Mestre: trabalhos como detetive experiente estão no seu currículo.\n•••• Doutor: você pode traçar o perfil de crimes como modo de vida.\n••••• Catedrático: você rivaliza com Sherlock Holmes.\n\nPossuído por: Detetives, Policiais, Psicólogos Policiais, Agentes do FBI.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7818",
+    "language": "pt-BR"
+  },
+  "Direito": {
+    "title": "Direito",
+    "text": "Um personagem que possua altos níveis na Característica Direito conhece as leis locais ou nacionais bem o suficiente para manipulá-las a seu favor. Ele é capaz de encontrar brechas na lei, usar procedimentos legais, defender um réu ou aconselhar outras pessoas sobre os limites legais de suas ações. Além disso, esse Conhecimento pode representar a compreensão dos Protocolos e permitir que um mago utilize as leis das Tradições para seu benefício.\n\n• Estudante: você assiste aos programas de julgamentos civis da televisão.\n•• Universitário: você pode ter feito estudos profissionais da lei ou apenas leu um bocado sobre o assunto.\n••• Mestre: você pode exercer advocacia.\n•••• Doutor: a reputação de suas vitórias o precede nas cortes.\n••••• Catedrático: você consegue encontrar falhas num contrato com o Diabo.\n\nPossuído por: Advogados, Criminosos, Policiais, Legisladores, Juízes, Caçadores de Recompensa, Quaesitori.\n\nEspecializações: Direito Criminal, Direito Civil, Tradições, Procedimentos Policiais, Contratos, Corporações.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7854",
+    "language": "pt-BR"
+  },
+  "Linguística": {
+    "title": "Linguística",
+    "text": "Presume-se que todos os personagens sabem falar, escrever e ler em sua língua nativa. Quaisquer outras línguas conhecidas são representadas por esse Conhecimento. Pontos adicionais em Linguística fornecem ao personagem uma gama maior de idiomas. Você determinará, com a aprovação de seu Narrador, quais línguas seu personagem compreende. Elas podem pertencer a qualquer país, moderno ou antigo, e geralmente incluem as formas escritas. Um alto nível nessa Característica frequentemente indica um conhecimento amplo e geral da teoria linguística e seu personagem pode escolher o “estudo das línguas” no lugar de um idioma, estudando os alicerces da própria linguagem.\n\n• Estudante: um idioma adicional.\n•• Universitário: dois idiomas adicionais.\n••• Mestre: quatro idiomas adicionais.\n•••• Doutor: oito idiomas adicionais.\n••••• Catedrático: dezesseis idiomas adicionais.\n\nPossuído por: Linguistas, Diplomatas, Imigrantes, Espiões, Guias Turísticos.\n\nEspecializações: Hieróglifos, Latim, Dialetos Locais, Expressão Escrita, Gíria, Cifras, qualquer idioma moderno.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7893",
+    "language": "pt-BR"
+  },
+  "Medicina": {
+    "title": "Medicina",
+    "text": "A Característica Medicina fornece ao seu personagem uma compreensão sobre o corpo humano, seja para propósitos construtivos, restauradores ou destrutivos. Ela representa conhecimento sobre medicação, indisposições e primeiros socorros. Em níveis mais altos, permite diagnose, tratamentos de doenças, cirurgias e o uso de equipamentos médicos altamente técnicos. Um personagem com Conhecimento em Medicina não tem necessariamente formação universitária ou é licenciado, mas pode utilizar o melhor dessas técnicas enquanto evita cuidadosamente que alguém saiba! É claro que esse Conhecimento também pode estabelecer que um personagem seja um médico, enfermeiro ou cirurgião diplomado.\n\n• Estudante: você conhece primeiros socorros básicos e tratamentos básicos.\n•• Universitário: você sabe lidar com trauma e procedimentos básicos.\n••• Mestre: o exercício médico em geral está sob sua área de atuação.\n•••• Doutor: cirurgias, especialidades e grandes fortunas estão ao seu alcance.\n••••• Catedrático: o ápice dos meios médicos; suas habilidades são requisitadas através do mundo.\n\nPossuído por: Estudantes de Medicina, Salva-vidas, Enfermeiras, Médicos, Paramédicos, Eutanatos.\n\nEspecializações: Pesquisa, Pediatria, Emergências, Patologias, Venenos, Cirurgia, Farmacêutica.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7970",
+    "language": "pt-BR"
+  },
+  "Ocultismo": {
+    "title": "Ocultismo",
+    "text": "Essa Característica descreve a profundidade de conhecimento do seu personagem sobre ocultismo, incluindo misticismo, maldições, mágica, folclore, cultura Umbral e várias outras culturas relacionadas às estranhas criaturas e acontecimentos do mundo. Isso não implica obrigatoriamente que tudo esteja correto, mas concede ao seu personagem sabedoria para eliminar a insensatez. (Ainda que ele pense que o vodu não funciona, por exemplo, ele conhecerá as práticas gerais que as pessoas acham que funcionam.) Um personagem que possua altos níveis em Ocultismo também saberá bastante sobre magos e a prática da magia, embora esse conhecimento possa estar incompleto e impreciso. Porém, é melhor que nada!\n\n• Estudante: você tem alguns amigos metidos com coisas esquisitas.\n•• Universitário: a curiosidade o levou ao ocultismo, mas ele é maior do que podia imaginar.\n••• Mestre: fenômenos bizarros assombram seus sonhos e você pode interpretar o significado de quase todo tipo de símbolos e artefatos.\n•••• Doutor: você é um verdadeiro crente e é capaz de separar as tolices da verdade.\n••••• Catedrático: poucas coisas o surpreendem agora.\n\nPossuído por: Ocultistas, Pagãos, Parapsicólogos, Exorcistas, Escritores Místicos.\n\nEspecializações: Vodu, Bruxas, Fantasmas, Mitologias Mortas, Infernalismo, Nova Era, Contos de Fadas.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L7940",
+    "language": "pt-BR"
+  },
+  "Ciências": {
+    "title": "Ciências",
+    "text": "Esse Conhecimento descreve a familiaridade do seu personagem com ciências físicas, como biologia, química, física e geologia. Caso escolha uma Especialização para seu mago, ele ainda terá uma compreensão geral de todas as ciências, mas sua experiência pertencerá a um campo específico. O Narrador estabelece a dificuldade de quaisquer testes baseados em Ciências de acordo com a complexidade da tarefa. Essa Característica pode abranger uma ampla diversidade de assuntos, desde a astronomia até a física, passando pela química, biologia e além. As aplicações práticas de Ciências podem exigir o uso das Perícias Tecnologia ou Ofícios.\n\n• Estudante: você sobreviveu às aulas de ciências do segundo grau.\n•• Universitário: com uma compreensão geral da ciência, você está familiarizado com a maioria das teorias proeminentes e alguns procedimentos experimentais.\n••• Mestre: elaborar e estabelecer novos projetos e experimentos está dentro da sua capacidade.\n•••• Doutor: a descoberta é sua palavra de ordem e o progresso sua meta.\n••••• Catedrático: você poderá resolver os maiores mistérios da ciência em breve.\n\nPossuído por: Cientistas, Criadores de Drogas, Engenheiros, Técnicos, Tecnocratas, Pilotos, Filhos do Éter.\n\nEspecializações: Química, Biologia, Geologia, Engenharia Aeroviária, Astronomia, Metalurgia, Física e muitas, muitas outras.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, Habilidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8005",
+    "language": "pt-BR"
+  }
+}

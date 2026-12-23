@@ -2,7 +2,18 @@ import { ascensionTitles, classicTraditions, type MageEdition } from './ascensio
 import { secondEditionExcerpts } from './ascensionSecondExcerpts';
 import { revisedTraitReference } from './ascensionRevisedTraits';
 import revisedExcerpts from './ascensionRevisedExcerpts.json' with { type: 'json' };
+import revisedTraditions from './ascensionRevisedTraditions.json' with { type: 'json' };
+import revisedSpheres from './ascensionRevisedSpheres.json' with { type: 'json' };
+import revisedAbilities from './ascensionRevisedAbilities.json' with { type: 'json' };
 import { m20Reference } from './m20References';
+
+type ClassicReferenceEntry = { title: string; text: string; details?: string[]; language: 'pt-BR'; source: string; sourceUrl: string };
+const allRevisedExcerpts: Record<string, ClassicReferenceEntry> = {
+  ...(revisedExcerpts as Record<string, ClassicReferenceEntry>),
+  ...(revisedTraditions as Record<string, ClassicReferenceEntry>),
+  ...(revisedSpheres as Record<string, ClassicReferenceEntry>),
+  ...(revisedAbilities as Record<string, ClassicReferenceEntry>),
+};
 
 const common: Record<string, string> = {
   'Força': 'A Força mede o poder muscular do personagem para erguer objetos, empurrar, puxar e causar dano em ações físicas.',
@@ -61,8 +72,8 @@ export function ascensionReference(edition: MageEdition, name: string) {
   }
   const trait = edition === 'mage3' ? revisedTraitReference(name) : '';
   if (trait) return { title: name, text: trait, language: 'pt-BR' as const, source: `${ascensionTitles.mage3} · apêndice · referência de regra` };
-  if (edition === 'mage3' && Object.hasOwn(revisedExcerpts, name)) {
-    return revisedExcerpts[name as keyof typeof revisedExcerpts] as { title: string; text: string; details?: string[]; language: 'pt-BR'; source: string; sourceUrl: string };
+  if (edition === 'mage3' && Object.hasOwn(allRevisedExcerpts, name)) {
+    return allRevisedExcerpts[name];
   }
   const notes = edition === 'mage2' ? second : revised;
   const sphere = Object.hasOwn(classicTraditions, name) ? classicTraditions[name][0] : undefined;
