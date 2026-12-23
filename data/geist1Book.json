@@ -101,9 +101,9 @@
       "line": 9000
     },
     "Ossário · linha 9020 · Ossário da paixão •••": {
-      "text": "O devorador de pecados pode afetar qualquer parte do Ossário ou todo com uma emoção, usando as regras descritas debaixo da versão de 2 pontos, por um custo de 5 pontos de plasma.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9021
+      "text": "Ossário da Paixão •••\n\nO Devorador de Pecados pode impregnar qualquer parte do Ossário, ou toda a sua área, com uma emoção específica, usando as regras descritas na versão de 2 pontos (Ossário da Paixão ••), por um custo fixo de 5 de plasma.\n\nReferência da versão de 2 pontos (Ossário da Paixão ••): A parada de dados é Manipulação + Empatia + sucessos de ativação. Qualquer pessoa que entre na área afetada cuja Autocontrole + Psique seja inferior aos sucessos de ativação será compelida a sentir essa emoção enquanto permanecer na área. Sempre que um personagem afetado tentar agir de forma contrária à emoção incutida, sofre uma penalidade de dados na ação igual aos sucessos de ativação.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10269
     },
     "Ossário · linha 9026 · Ossário da paixão ••••": {
       "text": "O devorador de pecados ganha o poder de se alimentar de fato das emoções fortes impregnadas no local como um vampiro psíquico. Sempre que um personagem afetado por uma ressonância emocional instilada pelos atos do devorador de pecados fazer alguma coisa importante, o devorador de pecados recupera plasma e, em alguns casos, Força de vontade. não há nenhum teste associados com este pode não há nenhum teste associado com este poder. Características recuperadas em situações 1 plasma O alvo gasta um ponto de Força de vontade afetado pela emoção 1 plasma O alvo alcança um Sucesso excepcional ou um Fracasso dramático em decorrência da emoção 1 plasma O alvo se prejudica em níveis de vitalidade como resultado da forte emoção 3 plasma: O alvo ou perde Moralidade ou ganha uma degeneração como resultado da forte emoção. 1 plasma: O alvo morre de forma violenta em decorrência da forte emoção o devorador de pecado tambem recupera um porto de força de vontade.",
@@ -141,9 +141,9 @@
       "line": 9197
     },
     "Ossário · linha 9216 · Ossário da primal •••": {
-      "text": "O devorador de pecados pode mirar animais múltiplos com o poder precedendo a um custo de 1 de plasma por criatura.\n\nEle também pode mirar um animal específico e controlar este completamente.\n\nEste aspecto do poder custa 2 de plasma mas usa as mesmas regras mecânicas como no nível anterior do poder. Se o devorador gastar 3 plasma, ele pode falar até mesmo pelo animal com a sua própria voz.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9217
+      "text": "Ossário da Primal •••\n\nO Devorador de Pecados pode afetar múltiplos animais com o poder anterior (Ossário da Primal ••) ao custo de 1 de plasma por criatura. Ele também pode escolher um único animal específico e controlá-lo completamente. Esse aspecto do poder custa 2 de plasma, mas usa as mesmas regras mecânicas do poder anterior. Se o Devorador de Pecados gastar 3 de plasma, ele pode até falar através do animal com sua própria voz.\n\nReferência do poder anterior (Ossário da Primal ••): Aciona o instinto de luta ou fuga de um animal no Ossário (fugir o mais rápido possível ou atacar o primeiro humano que encontrar em fúria, à escolha do Devorador de Pecados). Não há rolagem, a menos que o animal seja mágico ou senciente, caso em que se rola Raciocínio + Empatia com Animais + sucessos de ativação, resistido pelo Autocontrole do animal. Em um Sucesso Excepcional, o animal afetado recebe +2 dados em ações sob essa compulsão (como Atletismo para fugir ou Briga para atacar).",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10410
     },
     "Ossário · linha 9228 · Ossário da primavera ••••": {
       "text": "O devorador de pecados pode agora criar respostas mais complicadas nas criaturas da floresta. Com este poder, o devorador pode se focar em um único indivíduo dentro da área do ossário e instilar dentro dele uma aura poderosa que provoca uma fúria primal dentro da maioria dos animais. o alvo que está sob este maléfico efeito causara automaticamente um radical e sanguinário frenesi em qualquer e toda criatura que encontrar dentro do ossario, e todos desde o menor e mais covarde de tais criaturas invariavelmente o atacara quando o ver. Este poder custa 3 plasma, e o jogador do devorador tem que testar (Manipulação + trato com animais + sucessos de ativação, resistido através do autocontrole + Psique). além de qualquer outros efeitos, o alvo deste poder é reduzido a um Dado de sorte em todos os testes de trato com animais enquanto estiver no ossario. Com um Sucesso excepcional, a mancha colocada no alvo é penetrante que persiste até mesmo durante um dia inteiro depois do alvo sair do ossario.",
@@ -201,14 +201,14 @@
       "line": 9474
     },
     "Membrana · linha 9562 · Membrana do ultimo suspiro••": {
-      "text": "O devorador de pecados move-se um vento frio em lugar de caminhar. Ele permanece duas polegadas sobre a superfície do chão, e pode caminhar sobre a água da mesma maneira facilmente.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9563
+      "text": "O Devorador de Pecados é carregado por um vento frio em vez de caminhar. Ele permanece flutuando cerca de duas polegadas (5 centímetros) acima da superfície do chão e consegue caminhar sobre a água com a mesma facilidade.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10641
     },
     "Membrana · linha 9569 · Membrana do ultimo suspiro•••": {
-      "text": "O devorador pode drasticamente reduzir a temperatura de seu corpo, congelando até um galão de água com um toque e negociando o e causando dano de contusão em qualquer oponente durante um agarrão em uma briga.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9570
+      "text": "O Atado pode reduzir drasticamente a temperatura do próprio corpo, congelando até um galão (cerca de 3,8 litros) de água com um toque e causando dano contundente igual ao seu nível em Membrana a qualquer oponente que ele imobilize em um agarrão.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10645
     },
     "Membrana · linha 9576 · Membrana do ultimo suspiro••••": {
       "text": "Este poder faz o devorador de pecados tão insubstancial quanto o ar. Ele pode reflexivamente gastar dois pontos de plasma para ignorar qualquer ataque completamente que aconteça depois da iniciativa dele.\n\nMembrana do ultimo suspiro\n\n••••• O devorador de pecados se funde com os ventos. Gastando dois pontos de plasma, ele desaparece e pode se re-formar em qualquer lugar dentro de uma distancia de seu nível de membrana em milhas um minuto depois. A partida e ponto de chegada devem ambos estar ao ar livre. A membrana da poeira sepulcral A membrana da poeira sepulcral transforma o corpo do O devorador de pecados em poeira e rochas em seu interior. Quando esta membrana é destrancada, ele fica imune a estar atordoado ou em golpe fatal (Mundo das trevas, pg. 166- 167). Membrana da poeira sepulcral\n\n•• Os ossos do devorador de pecados viram rocha solida. Ele recebe dano de contusão de armas de fogo em vez de letal. Membrana da poeira sepulcral\n\n••• A Manifestação transforma até mesmo a carne do devorador de pecados em poeira e pedregulho. Ele recebe níveis de vitalidade temporários iguais aos sucessos de ativação. Membrana da poeira sepulcral\n\n•••• Os ossos do devorador de pecados e unhas se tornam diamantes rígidos. Os ataques desarmados dele causam dano letal em lugar de contusão. Membrana da poeira sepulcral\n\n••••• Destrancar este poder permite ao devorador de pecados se transformar em uma estátua viva, às vezes, chamada de “o Anjo de Cemitério.” O jogador gasta dois de plasma testa vigor + Ocultismo + (sucessos de ativação). Sucesso indica que o devorador de pecados se torna uma estátua de pedra. Ela não pode se mover nesta forma, mas é surpreendentemente resistente a dano. Ele ganha um ponto de Durabilidade por sucesso, e Estrutura igual a Durabilidade + Tamanho. Ele pode permanecer nesta forma por um dia por ponto de Psique durante o qual ele cura a duas vezes a velocidade normal. Qualquer Estrutura perdida nesta forma é ignorada quando ele reverte a forma humana. Nesta forma, o devorador de pecados está efetivamente inconsciente e desavisado dos ambientes a sua volta, embora ele retenha algum senso da passagem de tempo. Em um sucesso excepcional, ele permanece atenta dos ambientes a sua volta. Membrana crematória A membrana crematória acende uma chama dentro do peito do devorador de pecados que eventualmente consome o seu corpo. Ele sempre é morno ao toque, como se ele estivesse tendo uma febre, e pode fazer o corpo dele arder com uma luminosidade de uma fogueira. Qualquer um que tentar atacar o devorador de pecados sofre os sucessos de ativação como uma penalidade para o teste de ataque.",
@@ -216,19 +216,19 @@
       "line": 9577
     },
     "Membrana · linha 9657 · Membrana crematória ••": {
-      "text": "O corpo do devorador de pecados é um crisol. Ele pode receber um ponto de dano letal para ganhe três pontos de plasma.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9658
+      "text": "O corpo do Devorador de Pecados é um crisol. Ele pode sofrer um ponto de dano letal para ganhar três pontos de plasma.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10695
     },
     "Membrana · linha 9664 · Membrana crematória •••": {
-      "text": "O personagem ganha reflexos e movimentos ageis. Ele pode espalhar os sucessos de ativação entre a Iniciativa, Velocidade, e Defesa; cada dois sucessos concedem uma +1 de bonificação.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9665
+      "text": "O personagem ganha movimentos rápidos e ágeis. Ele pode distribuir seus sucessos de ativação entre Iniciativa, Deslocamento e Defesa; cada dois sucessos concedem um bônus de +1.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10698
     },
     "Membrana · linha 9670 · Membrana crematória ••••": {
-      "text": "O corpo do devorador de pecados brilha inacreditavelmente. Qualquer um que olhar diretamente a ele estará cego por vários turnos iguais ao seus sucessos de ativação.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9671
+      "text": "O corpo do Devorador de Pecados brilha de forma incrivelmente intensa. Qualquer um que olhe diretamente para ele fica cego por um número de turnos igual aos sucessos de ativação do Devorador de Pecados.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10702
     },
     "Membrana · linha 9676 · Membrana crematória •••••": {
       "text": "O devorador pode transformar plasma em seu crisol interno. Ele pode gastar vários pontos de plasma até a ativação iguais sucessos. Cada três pontos lhe permitem distribuir 2 pontos extras entre os atributos de refinamento conforme ele manifesta a membrana crematória.\n\nA membrana lacrimosa A membrana lacrimosa infunde o corpo do devorador de pecados com água salgada, fria. Ele pode se mover pela água sem penalidades, nadando ao seu nível de deslocamento inteiro.",
@@ -236,19 +236,19 @@
       "line": 9677
     },
     "Membrana · linha 9690 · Membrana lacrimosa ••": {
-      "text": "O devorador de pecados segura os inimigos com a inevitabilidade esmagadora dos mares. Ele acrescenta os sucessos de ativação à sua Força quando agarra alguém em uma briga.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9691
+      "text": "O Devorador de Pecados agarra seus inimigos com a inevitabilidade esmagadora dos mares. Ele soma seus sucessos de ativação à sua Força quando estiver agarrando alguém.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10717
     },
     "Membrana · linha 9696 · Membrana lacrimosa •••": {
-      "text": "Este nível permite ao devorador de pecados a fluir ao redor dos ataques. Ele a aplica Defesa contra ataques de armas de fogo.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9697
+      "text": "Este nível permite que o Devorador de Pecados flua ao redor dos ataques. Ele aplica sua Defesa contra ataques com armas de fogo.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10721
     },
     "Membrana · linha 9701 · Membrana lacrimosa ••••": {
-      "text": "O personagem pode imergir em qualquer corpo de água, reaparecendo em outro lugar. Ele tem que estar sobre um corpo de água para destrancar este poder. Ao fazer isso, ele se transforma em forma líquida, funde com o corpo de água, e emerge a uma distancia de seu nível de membrana em milhas a um diferente ponto dentro de um mesmo corpo de água ao fim da cena.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9702
+      "text": "O personagem pode se fundir a qualquer corpo de água e reaparecer em outro lugar. Ele precisa estar dentro de um corpo de água para desbloquear este poder. Ao fazê-lo, transforma-se em forma líquida, funde-se com a água e emerge a até um número de milhas igual ao seu nível em Membrana de distância, em um ponto diferente do mesmo corpo de água, ao final da cena.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10724
     },
     "Membrana · linha 9712 · Membrana lacrimosa •••••": {
       "text": "O devorador de pecados pode se transformar em uma onda. Ela viaja 30 pés diretamente adiante, adicionando os sucessos de ativação em dano letal para todos dentro de 10 pés do caminho dele.\n\nMembrana industrial\n\nHabilidade: oficios A membrana industrial mergulha o devorador de pecados e seu geist em uma figuração de um fantasma da maquina.\n\nEle anda íngreme na linha que divide criatura e maquina, capaz de se unir com dispositivos artificiais, e a mais altos níveis podem implantar coisas no corpo. poderes subsidiários da membrana industrial não requerem testes , e até mesmo aqueles que se tratam freqüentemente de mais que um pedaço de tecnologia imediatamente. Os efeitos deste poder são consideravelmente surrealistas, substituindo ciência com isso que alguma coisa do mundo dos mortos “necrotecnologia.” A maioria dos poderes da membrana industrial permite o devorador de pecados a se fundir com pedaços de tecnologia. Uma vez que ele é implantada a um pedaço de tecnologia, ele a adiciona sucessos de ativação para as paradas de dados relacionados a usar a tecnologia.\n\nAo usar a membrana Industrial, ele não pode corretamente se relaciona com humanos, sofrendo um modificador de –2 para todos os testes de presença. Inicialmente, a membrana industrial permite ao devorador de pecados implantar artigos artificiais simples de até Tamanho 3 no corpo dele. Cada artigo custa um ponto de plasma para implantar. Tudo que ele funde com seu corpo não pode depender fontes de poder eletrônicas ou químicas.\n\nEle pode esconder ou revelar os objetos como uma ação reflexiva.",
@@ -256,24 +256,24 @@
       "line": 9713
     },
     "Membrana · linha 9756 · Membrana industrial ••": {
-      "text": "O devorador de pecados pode implantar qualquer coisa de Tamanho 3 ou menor, inclusive armas de fogo e ferramentas.\n\nEla pode segurar um número total de objetos no corpo dele até o seu nível de membrana, ele pode usar apenas 2 dois artigos imediatamente (estendendo cada um por um dos braços).",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9757
+      "text": "O Devorador de Pecados pode implantar qualquer objeto de Tamanho 3 ou menor, incluindo armas de fogo e ferramentas elétricas. Ele pode armazenar em seu corpo um número total de itens até o seu nível em Membrana, embora só possa usar dois itens por vez (estendendo cada um através de um de seus braços).",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10762
     },
     "Membrana · linha 9765 · Membrana industrial •••": {
-      "text": "A este nível, o devorador de pecados pode manifestar todos os objetos armazenados simultaneamente dentro dele, crescendo como braços extras (que se aparecem como construções mecânicas) se necessário.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9766
+      "text": "Neste nível, o Devorador de Pecados pode manifestar todos os objetos armazenados em seu interior simultaneamente, fazendo crescer \"braços\" extras (com aparência de construções mecânicas) conforme necessário.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10768
     },
     "Membrana · linha 9772 · Membrana industrial ••••": {
-      "text": "O personagem pode se fundir com objetos maiores, Tamanho ate 10 + psique do devorador de pecados. Ela não pode armazenar nenhum outro artigo dentro dele enquanto unido com um dispositivo grande, e custa dois pontos de plasma para se unir com isto. As mãos dele e pernas fluem na máquina enquanto ele a controla.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9773
+      "text": "O personagem pode se fundir com objetos maiores, de até Tamanho 10 + a Psique do Devorador de Pecados. Ele não pode armazenar outros itens dentro de si enquanto estiver unido a um dispositivo grande, e custa dois pontos de plasma para se conectar a ele. Suas mãos e pernas fluem para dentro da máquina enquanto ele a controla.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10772
     },
     "Membrana · linha 9782 · Membrana industrial •••••": {
-      "text": "O Devorador de Pecados pode armazenar itens dentro do seu corpo ao se fundir com máquinas maiores e revelá-los como em Membrana Industrial •••, embora cada item para o qual faça crescer um braço custe 1 ponto de Plasma.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9783
+      "text": "O Devorador de Pecados pode armazenar itens dentro do corpo mesmo enquanto está conectado a máquinas maiores e revelá-los como em Membrana Industrial •••, embora cada item para o qual ele crie um braço custe um ponto de plasma.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10778
     },
     "Membrana · linha 9786 · membrana industrial •••, entretanto cada": {
       "text": "objeto que ele revela e cultiva um braço custa um ponto de plasma.\n\nA membrana da Paixão\n\nHabilidade: Empatia A membrana da paixão convida o geist a compartilhar a mente do devorador de pecados como também o corpo dele. Este é o limiar da ligação, quando ele compartilha todos os pensamentos e noções com o geist. Ele pode não ter nenhum segredo real enquanto ela veste a membrana da paixão, mas em troca ele ganha a ajuda do geist em assuntos de corpo e mente. O devorador de pecados adiciona o seu nível de membrana em dados de bonificação dados a todos os testes de Inteligência que ele fizer enquanto manifestar a membrana da paixão (salvo o teste de ativação das manifestações)",
@@ -281,14 +281,14 @@
       "line": 9787
     },
     "Membrana · linha 9806 · Membrana da Paixão ••": {
-      "text": "O devorador de pecados pode trabalhar em conjunto com o geist para focalizar-se em um problema específico. Ele pode transformar qualquer teste de Habilidade Mental mundano em uma ação de rotina gastando um ponto de plasma.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9807
+      "text": "O Devorador de Pecados pode trabalhar em paralelo com seu geist para se concentrar em um problema específico. Ele pode transformar qualquer rolagem mundana de Habilidade Mental em uma ação mecânica (rote action) gastando um ponto de plasma.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10795
     },
     "Membrana · linha 9813 · Membrana da Paixão •••": {
-      "text": "O personagem pode entender as respostas emocionais de outros em um nível mais profundo do que antes. Ele adiciona os sucessos de ativação dele como dados de bonificação para Empatia relacionada a seres mundanos, Intimidação, Persuasão, Socialização, ou manha.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9814
+      "text": "O personagem consegue compreender as reações emocionais dos outros em um nível mais profundo do que antes. Ele adiciona seus sucessos de ativação como dados bônus em todas as rolagens mundanas de Empatia, Intimidação, Persuasão, Socialização ou Manha.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10800
     },
     "Membrana · linha 9821 · Membrana da Paixão ••••": {
       "text": "Com um toque, o personagem pode forjar um laço emocional forte com outra pessoa. Ele pode fazer outra pessoa o amar durante o tempo em que a membrana da paixão estiver ativada. Se o alvo dela tentar a evitar ativamente, ela pode precisar primeiro obter sucesso em um teste de Destreza + briga para o tocar. O jogador gasta dois pontos de plasma e testa Manipulação + Empatia + (sucessos de ativação) contra a autocontrole do alvo + Psique (resistência é reflexiva). Sucesso infunde o alvo com uma admiração opressiva para com devorador de pecados.\n\nEle não entrará uma em ação violenta contra ele enquanto ele manifestar a membrana da Paixão. Algumas pessoas (especialmente com a virtude caridade ou Justiça ou orgulho ou Ira como o Vício) irão mais adiante, lutar para não perder a causa da paixão. Quando o efeito terminar, o alvo sabe que ele foi manipulado.\n\nEle recebe um modificador de +3 no autocontrole ao negociar com o devorador de pecados até o fim do capítulo.",
@@ -306,14 +306,14 @@
       "line": 9876
     },
     "Membrana · linha 9893 · Membrana fantasma •••": {
-      "text": "O corpo do devorador de pecados se torna virtualmente espectral em sua flexibilidade. Qualquer dano de contusão que receba será dividido (arredondando para baixo).",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9894
+      "text": "O corpo do Devorador de Pecados se torna virtualmente espectral em sua maleabilidade. Qualquer dano contundente que ele sofrer é reduzido pela metade (arredondado para baixo).",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10855
     },
     "Membrana · linha 9899 · Membrana fantasma ••••": {
-      "text": "O devorador de pecados pode deformar o seu corpo de modos estranhos, estirando o tórax em uma gaiola ou fazendo crescer membros extras. Ele pode gastar um de plasma para adicionar os sucessos de ativação para qualquer teste de briga, incluindo aqueles feitos para agarrar os inimigos.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9900
+      "text": "O Devorador de Pecados pode deformar o próprio corpo de maneiras estranhas, esticando o peito para formar uma gaiola ou fazendo crescer membros extras. Ele pode gastar um ponto de plasma para somar seus sucessos de ativação a qualquer rolagem de Briga, incluindo aquelas feitas para agarrar inimigos.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10858
     },
     "Membrana · linha 9908 · Membrana fantasma •••••": {
       "text": "O devorador de pecados pode se transformar em uma forma que induz a loucura absoluta um único alvo. O jogador gasta 2 de plasma e 1 Força de vontade, e testa Manipulação + Expressão + (sucessos de ativação) contra o autocontrole + Psique (resistência é reflexiva). O Sucesso inflige ao alvo uma nova degeneração menor, ou a forma maior de uma degeneração existente. Esta degeneração dura até o fim da cena.\n\nA membrana primal\n\nHabilidade: trato com animais Destrancar a membrana primal permite ao devorador de pecado assumir os aspectos de animais para aumentar o seu corpo. Assumindo os aspectos de animais selvagens, o devorador de pecados pode acrescentar os sucessos de ativação a qualquer teste de percepção. Se encoberto, ele pode localizar os inimigos através de som ou cheiro (acrescentando os sucessos de ativação aos testes de raciocínio + autocontrole) Ele também adiciona a os sucessos de ativação para qualquer teste de Sobrevivência para seguir rastros.",
@@ -321,14 +321,14 @@
       "line": 9909
     },
     "Membrana · linha 9936 · Membrana primal ••": {
-      "text": "O devorador de pecados ganha uma consciência instintiva de animal do que fazer dentro de uma situação perigosa, ele usa o seu valor mais alto entre raciocínio ou Destreza para determinar a Defesa.\n\nEle também pode gastar um ponto de plasma para adicionar os sucessos de ativação para a Velocidade por um turno.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9937
+      "text": "O Devorador de Pecados recebe a percepção instintiva de um animal sobre o que fazer em uma situação perigosa e usa o maior valor entre Raciocínio ou Destreza para determinar sua Defesa. Ele também pode gastar um ponto de plasma para somar seus sucessos de ativação ao seu Deslocamento por um turno.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10881
     },
     "Membrana · linha 9945 · Membrana primal •••": {
-      "text": "O seu corpo assume novas características bestiais, o devorador de pecados pode distribuir os seus sucessos de ativação entre os Atributos Físicos. Estas mudanças levam a cabo todos os derivados de atributos como Iniciativa e vitalidade. Este poder custa um ponto de Força de vontade para se ativar por uma cena.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 9946
+      "text": "Com o corpo assumindo novas características bestiais, o Devorador de Pecados pode distribuir seus sucessos de ativação entre seus Atributos Físicos. Essas alterações também se aplicam a características derivadas, como Iniciativa e Vitalidade. Este poder custa um ponto de Força de Vontade para ser ativado por uma cena.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10887
     },
     "Membrana · linha 9954 · Membrana primal ••••": {
       "text": "O personagem pode transformar o seu corpo em um animal com Tamanho entre 3 e 7. Ele precisa comer alguma da carne do animal primeiro e gastar um ponto de plasma para interiorizar sua forma. Ele pode armazenar uma forma animal por ponto de Psique, mas perde depois de um mês. O jogador gasta 1 plasma (por ponto do Tamanho do animal) e 1 Força de vontade, e testa vigor + trato com animais + (sucessos de ativação) como uma ação imediata. Sucessos concedem a ele a forma do animal. Se o animal for menor, adicione a diferença de tamanho em pontos para à Destreza do devorador de pecados e subtraia da esta diferença e sua força e vigor. Se o animal for maior, acrescente a diferença em Tamanho entre força e vigor mas subtraia da Destreza. Não importa a Classifique segundo o tamanho, os Atributos Físicos do devorador de pecados não podem ser reduzidos abaixo de um ponto.\n\nEm forma de animal, tem que comunicar de forma não verbal. Onde ele pode usar Habilidades Sociais, ele a faz com uma penalidade de três dados. Ele ganha bonificações para Percepção e Defesa da Besta conforme os níveis 1 e 2, mas não pode acessar outros poderes da membrana primal sem reverter a forma humana. O devorador de pecados pode permaneça transformado até o fim da cena, mas pode reverter a forma de humana a qualquer momento. O jogador pode ativar este poder, ou o ficara, ou ficar com habilidades muito limitadas nos poderes de 1 a 3 pontos associados com a membrana primal.",
@@ -341,9 +341,9 @@
       "line": 9995
     },
     "Membrana · linha 10037 · Membrana estigmata ••": {
-      "text": "O personagem pode controlar o seu próprio fluxo de sangue. Ele tem que infundir o sangue com um ponto de plasma. ele pode focalizar o seu fluxo sanguíneo dando a ele breves sentidos, ele pode escorrer com velocidade normal do personagem. O sangue não pode escalar paredes, mas o devorador de pecados pode dar ao sangue formas específicas, permitindo manipular objetos com uma força efetiva de 1.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10038
+      "text": "O personagem pode controlar o próprio sangue derramado. Para isso, ele precisa infundir o sangue com um ponto de plasma. Enquanto estiver concentrando seus sentidos em uma poça de sangue infundido, ele pode movê-la até o seu Deslocamento por turno. O sangue não consegue escalar paredes, mas o Devorador de Pecados pode moldá-lo em formas específicas e até mesmo letras, ou manipular objetos com uma Força efetiva igual a 1.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 10951
     },
     "Membrana · linha 10049 · Membrana estigmata •••": {
       "text": "O devorador de pecados pode focalizar por um momento e ver através de sua própria poça de sangue. Derramar a quantidade de sangue necessária custa um ponto de dano de letal. Ele pode escolher ver por qualquer poça desde que seja seu próprio sangue enquanto usa a membrana esgmatica, ou seja ele através de seu sangue pode ver traves de poças de seu sangue que estejam em outros locais, mas ele só pode olhar por uma poça de sangue por vez e mudar a visão dele é uma em ação imediata. enquanto olha através de uma poça de sangue o devorador de pecados não esta atento aos próprios ambientes a sua volta e não pode aplicar o sua Defesa para qualquer ataque.",
@@ -361,24 +361,24 @@
       "line": 10092
     },
     "Membrana · linha 10124 · Membrana da quietude ••": {
-      "text": "O devorador de pecados desliza seu corpo sombrio através dos ataques. Ele pode adicionar o seu nível de membrana ao valor de Defesa dele.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10125
+      "text": "O corpo sombrio do Devorador de Pecados desliza ao redor dos ataques. Ele pode adicionar seu nível em Membrana à sua Defesa.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11007
     },
     "Membrana · linha 10129 · Membrana da quietude •••": {
-      "text": "O devorador de pecados pode andar pelas sombras. Ele tem que estar sobre um pedaço de sombra grande o bastante para se esconder, e pode se mover pra qualquer sombra dentro de 10 metros por sucesso de ativação. Ele gasta 1 plasma ao pisar na sombra, desaparecendo totalmente, e aparecendo dentro da sombra de destino no começo do próximo turno dele.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10130
+      "text": "O Devorador de Pecados pode caminhar através das sombras. Ele precisa estar em uma área de sombra grande o suficiente para ocultá-lo e pode se deslocar para qualquer outra sombra dentro de 10 jardas (cerca de 9 metros) por sucesso de ativação. Ele gasta 1 ponto de plasma para atravessar as sombras, desaparecendo por completo e reaparecendo na sombra de destino no início de seu próximo turno.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11009
     },
     "Membrana · linha 10140 · Membrana da quietude ••••": {
-      "text": "O devorador de pecados pode se tornar uma sombra viva. Ele pode gastar um ponto de plasma para se transformar em uma forma sombria, quase-sólida para o resto da cena. Como parte-sombra, ele pode atravessar frestas de janelas ou por baixo de portas, e pode fluir ou pode rastejar sobre as superfícies planas à sua velocidade máxima.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10141
+      "text": "O Devorador de Pecados pode se tornar uma sombra viva. Ele pode gastar um ponto de plasma para se transformar em uma forma sombria e quase sólida pelo restante da cena. Como parte sombra, ele pode atravessar janelas e passar por baixo de portas, além de fluir ou rastejar por superfícies planas usando todo o seu Deslocamento.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11015
     },
     "Membrana · linha 10150 · Membrana da quietude •••••": {
-      "text": "O devorador de pecados pode mudar reflexivamente entre a solidez e a sombra incorpórea com a despesa de um ponto de plasma. Enquanto incorpóreo, ele fica imune a dano físico (entretanto não os ataques de entidades em Crepúsculo). Porém, ele só pode se mover em superfícies planas, e não pode manipular objetos enquanto esta forma de sombra.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10151
+      "text": "O Devorador de Pecados pode alternar reflexivamente entre a solidez e a sombra incorpórea gastando um ponto de plasma. Enquanto estiver incorpóreo, ele se torna imune a dano físico (embora não aos ataques de entidades no Crepúsculo). Contudo, ele só consegue se mover por superfícies planas e não pode manipular objetos enquanto estiver em sua forma sombria.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11021
     },
     "Maldição": {
       "text": "A Maldição\n\nAtributo: Presença Manifestar a Maldição expoe o geist de um devorador de pecados para fora de suas correntes em uma pequena escala. ele não ataca os inimigos diretamente, ao invez deixa um pequeno toque de seu plasma.\n\nPor aquele plasma, o geist pode tocar o mundo.Ao contrário de outras manifestações, o geist só pode cutucar eventos ao redor da vítima, em vez de interagir com ela diretamente —a Maldição das Bestas pode voltar todos os animais que ele conhece contra ele, enquanto a Maldição estigmata garante que suas feridas sangrem e atraiam as atenções dos mortos inquietos.. Embora seus efeitos sejam sutiis, sem a intervenção direta de um geist, criaturas sobrenaturais que possam perceber auras ou magia ainda podem captar sinais da Maldição.\n\nO poder básico da Maldição coloca um feitiço em uma única pessoa, por uma série de pontos de psique x 10 em metros. O efeitos do hex dependem da chave usada para desbloquear a Manifestação.\n\nEmbora o alvo normalmente esteja desavisado de que esta sendo amaldiçoado ela ainda resiste à influência do geist, entretanto, com o mais baixo valor entre a sua perceverança ou auto controle.Uma maldição assola o seu alvo por um período limitado, definido pelos sucessos de ativação. O feitiço pode ter efeito imediato; alternadamente, o Devorador de pecados pode definir uma ocorrência específica como um gatilho para a maldição, como a vítima ver uma ruiva homem, ou da próxima vez que ela come carne. Anexar uma condição a uma maldição impõe um modificador de -2 no teste. Se a vítima não cumprir a condição em um dia por sucesso de ativação, a maldição se dissipa.\n\nAtivação da Maldição\n\nCusto: 1 plasma\nTeste: Presença + (Habilidade Fundamental) + nível de Maldição - menor valor entre Perseverança e Autocontrole do alvo\nAção: Instantânea\n\nResultados do teste\nFalha dramática: O feitiço se volta contra o conjurador. O Devorador de pecados sofre os efeitos de sua própria maldição pelo restante da cena.\nFalha: A tentativa de manifestar a Maldição falha.\nSucesso: O Devorador de pecados deixa um traço do plasma de seu geist na vítima. Esse traço dura um dia por sucesso, período durante o qual a maldição a afeta.",
@@ -386,14 +386,14 @@
       "line": 10162
     },
     "Maldição · linha 10297 · Maldição do ultimo suspiro ••": {
-      "text": "O devorador de pecados pode aumentar a duração do efeito psíquico para três dias por sucesso de ativação gastando um ponto extra de plasma.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10298
+      "text": "Maldição do Último Suspiro ••: O Devorador de Pecados pode aumentar a duração da melancolia psíquica para três dias por sucesso de ativação ao gastar um ponto extra de plasma.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11117
     },
     "Maldição · linha 10302 · Maldição do ultimo suspiro •••": {
-      "text": "A temperatura geral diminui e a vítima tem a impressão que esta debaixo de neve. Sempre que ele tenta usar uma Habilidade Física ao ar livre sofre uma penalidade de –2 para tentar manter o equilíbrio.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10303
+      "text": "Maldição do Último Suspiro •••: A temperatura geral cai e a vítima a percebe como abaixo de zero. Sempre que tentar usar uma Perícia Física ao ar livre, ela sofre uma penalidade de -2 enquanto tenta manter o equilíbrio.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11121
     },
     "Maldição · linha 10309 · Maldição do ultimo suspiro ••••": {
       "text": "Tremendo e incapaz para se concentrar, a vítima não pode nunca ficar quente o suficiente. Todas as suas ações sofrem um modificador de -2.\n\nMaldição do ultimo suspiro\n\n••••• A escuridão alcança o interior da alma do alvo. A vítima tem que ter sucesso em um teste de perseverança ou perde um ponto de Força de vontade ao término de cada hora. Este efeito não é negado através de abrigos. A Maldição da poeira sepulcral Uma vítima da Maldição da poeira sepulcral sente o peso do mundo abaixo de seus pés. Normalmente não é nada que um par de xícaras de café não possa resolver, mas à noite o peso esmaga o seu peito e o toma o fôlego o bastante para despertá-lo novamente. Esta maldição dura seis horas por sucesso de ativação. A vítima não pode dormir pelo da duração do feitiço (veja “Fadiga,” Mundo das trevas pág. 179, mas note que a vítima automaticamente tem sucesso em testes de vigor + perseverança). A Maldição da poeira sepulcral\n\n•• O efeito básico da Maldição da areia sepulcral se aplica a qualquer um que tentar compartilhar uma cama com a vítima do feitiço. Maldição da poeira sepulcral\n\n••• A vítima sofre até mesmo quando ele não esta dormindo. Ele fica com falta de ár mesmo sem qualquer exercício. Pela a duração da maldição, a vítima perde um ponto de Força (para um mínimo de 1). Este efeito custa um ponto adicional de plasma, e só afeta a vítima da maldição. Maldição da poeira sepulcral\n\n•••• O peso sentido pela a vítima aumenta novamente, restringindo os seus braços e limitando os seus movimentos. O devorador de pecados gasta um ponto extra de plasma, e reduz a Destreza da vítima em 1 para cada dois sucessos de ativação (para um mínimo de 1). Maldição da areia sepucral\n\n••••• Os membros da vítima sentem como eles fossem envolvidos em uma camada grossa de lama. Ele não pode sentir nada. Testes que requerem manipulação sofrem uma penalidade igual aos sucessos de ativação. Conforme a vitima vai ficando sem tato, diariamente ela perde um ponto de força de vontade devido à privação sensorial. O devorador de pecados deve gastar dois pontos extras de plasma para ativar esse efeito. A Maldição crematória Assim como o homem criou fogo para deter a escuridão, a Maldição crematória rouba este legado. a única maldição Elemental com efeitos largamente físicos, a maldição basicamente, lhe impede de fazer fogo: isqueiros reluzem mas não pegam, e esse se quebra se for usado pra atacar. Se ela tenta fazer uma chama de outra fonte, como com um pedaço de papel, a chama, ira enfraquecer e morrer diante dos seus olhos.",
@@ -401,19 +401,19 @@
       "line": 10310
     },
     "Maldição · linha 10387 · Maldição crematória ••": {
-      "text": "O efeito do bloqueio ao fogo estende a uma área de 10 metros por ponto de Psique se o devorador de pecados gastar um ponto extra de plasma quando enfeitiçar a vítima. Não apenas ninguém faz fogo dentro àquele área, como também fogos existentes apagam, especialmente perigosos em um apartamento com um fogão a gás.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10388
+      "text": "Maldição Crematória ••: O efeito de bloqueio ao fogo se estende a um raio de 10 metros (10 jardas) por ponto de Psique se o Devorador de Pecados gastar um ponto extra de plasma ao lançar a maldição na vítima. Não apenas ninguém consegue acender fogo nesse raio, como chamas já existentes se apagam — algo especialmente perigoso em um apartamento com fogão a gás.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11177
     },
     "Maldição · linha 10397 · Maldição crematória •••": {
-      "text": "Faíscas de eletricidade se recusam a incendiar uma vítima. Qualquer dispositivo que corra eletricidade, como computadores, interruptores, não funcionam.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10398
+      "text": "Maldição Crematória •••: Faíscas de eletricidade se recusam a disparar para a vítima. Qualquer dispositivo que funcione com eletricidade, de computadores a interruptores de luz, não funcionará.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11183
     },
     "Maldição · linha 10402 · Maldição crematória ••••": {
-      "text": "Este poder custa um ponto extra de plasma, mas estende os efeitos da Maldição crematória ••• fora para 10 metros por ponto de Psique. Dispositivos elétricos deixam de trabalhar simplesmente quando eles entram na área.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10403
+      "text": "Maldição Crematória ••••: Este poder custa um ponto extra de plasma, mas estende os efeitos da Maldição Crematória ••• a um raio de 10 metros (10 jardas) por ponto de Psique. Dispositivos elétricos simplesmente param de funcionar quando entram nesse alcance.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11187
     },
     "Maldição · linha 10409 · Maldição crematória •••••": {
       "text": "Até mesmo o sol vira sua face para a vítima. Ele é golpeado pela cegueira para da duração do feitiço. Qualquer teste de percepção visual automaticamente falha, e ele usa as regras de combate as cegas (Mundo das trevas, pág. 166) em combate.\n\nA Maldição Lacrimosa Feitiços da tristeza e lamentação, as magias potentes da Maldição lacrimosa é tão variado e caprichosa quanto os mares. A maldição inicial instila a vítima com um medo irracional da água durante uma hora por sucesso na ativação. Freqüentemente, ele não pode se pôr próximo o bastante para beber um único copo pela a duração da maldição. A vítima ganha a degenerAção: hidrofobia para a duração do feitiço.",
@@ -421,19 +421,19 @@
       "line": 10410
     },
     "Maldição · linha 10428 · Maldição lacrimosa ••": {
-      "text": "O Devorador de pecados pode infligir um turno de depressão poderosa em lugar de hidrofobia, como o os fracassos passados da vítima voltam a assombrar.\n\nEla perde um ponto de Força de vontade, e não pode gastar Força de vontade até o maldição acabar.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10429
+      "text": "Maldição Lacrimosa ••: O Devorador de Pecados pode infligir uma crise de depressão poderosa no lugar da hidrofobia, fazendo os fracassos passados da vítima voltarem para assombrá-la. Ela perde um ponto de Força de Vontade e não pode gastar Força de Vontade até que a maldição termine.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11207
     },
     "Maldição · linha 10436 · Maldição lacrimosa •••": {
-      "text": "Se o Devorador de pecados paga um ponto extra de plasma, a maldição dura um dia por sucesso de ativação.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10437
+      "text": "Maldição Lacrimosa •••: Se o Devorador de Pecados pagar um ponto extra de plasma, a maldição dura um dia por sucesso de ativação.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11212
     },
     "Maldição · linha 10440 · Maldição lacrimosa ••••": {
-      "text": "O geist bombardeia sua vítima com imagens de fracassos e amores perdidos de ao longo da sua vida. Isso custa ao Devorador de pecados um ponto extra de plasma, mas inflige um modificador de –2 adicional a todos os teste, e o alvo ainda fica sobre os efeitos da Maldição Lacrimosa ••.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10441
+      "text": "Maldição Lacrimosa ••••: O geist bombardeia sua vítima com imagens de fracassos e amores perdidos ao longo de toda a sua vida. Isso custa ao Devorador de Pecados um ponto extra de plasma, mas inflige uma penalidade adicional de -2 a todas as paradas de dados, somada aos efeitos da Maldição Lacrimosa ••.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11214
     },
     "Maldição · linha 10449 · Maldição lacrimosa •••••": {
       "text": "A vítima é incapaz se por de pé perante a visão da água. Durante um dia por sucesso na ativação, a vítima sofre o degeneração histeria com o gatilho em se molhar. Isso custa dois pontos de plasma. A Maldição Industrial\n\nHabilidade: Artes A Maldição Industrial faz de sua vitima um anátema para o mundo moderno.\n\nEnquanto a maldição crematória faz simplesmente artigos de fogo e eletricidade falharem, a Maldição Industrial instila dispositivos ao redor da vítima com um grau de malevolência. Computadores são infectados com vírus e spyware mesmo não estando conectados com a Internet, ferramentas deslizam fora das mãos da vítima, e os freios de carro falham no pior momento possível. O devorador de pecados que usa este feitiço têm que escolher o tipo de tecnologia que a maldição afetará, e usar o modificador apropriado listado abaixo da Chave Industrial. O feitiço não afetará facilmente qualquer tecnologia recente. assim enfeitiçar o laptop de uma vitima é mais difícil que enfeitiçar o carro dela.\n\nO efeito básico da Maldição Industrial reduz o modificador de equipamentos tecnológicos á 0. Dispositivos com um modificador negativo não é afetados. O dispositivo não deixa de funcionar, mas o personagem terá muita dificuldade pra controlar o objeto amaldiçoado.",
@@ -441,19 +441,19 @@
       "line": 10450
     },
     "Maldição · linha 10485 · Maldição industrial ••": {
-      "text": "Todo peça tecnológica que a vítima possui em volta terá sua bonificação transformada em penalidade. O dispositivo que o ajudou no passado agora o impede. objetos que já dão uma penalidade, se por serem de fabricação inferior ou instabilidade inerente, tenha suas penalidades aumentado em 2.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10486
+      "text": "Maldição Industrial ••: Cada peça de tecnologia que a vítima possui transforma seu bônus em penalidade. Quanto mais um dispositivo ajudou no passado, mais ele atrapalha agora. Itens que já impõem uma penalidade — seja por fabricação precária ou instabilidade inerente — têm sua penalidade aumentada em 2.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11243
     },
     "Maldição · linha 10494 · Maldição industrial •••": {
-      "text": "cada teste que a vítima fizer envolvendo o objeto causara um ponto de dano ao objeto por sucesso de ativação. Este dano é afetado pela Durabilidade normalmente.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10495
+      "text": "Maldição Industrial •••: Cada teste que a vítima fizer envolvendo o item causa um ponto de dano ao objeto por sucesso de ativação. Esse dano é reduzido pela Durabilidade normalmente.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11249
     },
     "Maldição · linha 10499 · Maldição industrial ••••": {
-      "text": "O dispositivo afetado se retorce nas mão da vitima, extremidades afiadas se contraem surpreendentemente. todo teste do que a vítima fizer com a peça afetada causara três dados de dano contusivo.\n\nO Devorador de pecados tem que gasta um ponto extra de plasma para ativar este efeito.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10500
+      "text": "Maldição Industrial ••••: Um dispositivo afetado se retorce nas mãos da vítima, com bordas afiadas se projetando de forma surpreendentemente profunda. Cada teste que a vítima fizer com uma peça de tecnologia afetada causa a ela três dados de dano contundente. O Devorador de Pecados deve gastar um ponto extra de plasma para ativar este efeito.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11253
     },
     "Maldição · linha 10508 · Maldição industrial •••••": {
       "text": "Acidentes acontecem. Cabos de freio quebram e armas carregadas disparam antes da vítima ter uma chance de os puxar. O devorador de pecados tem que gastar dois pontos de plasma ativar este efeito. Um artigo tecnológico com um modificador de equipamento menor ou igual aos sucessos de ativação causara (3 x seu modificador de equipamento) em dados de dano letal a vítima.\n\nA Maldição da Paixão\n\nHabilidade: Empatia Essa maldição trás o Amor e ódio ao coração de uma vítima da maldição, freqüentemente sobre pessoas nunca vista antes. O valor da Maldição da Paixão vem de sua imprevisibilidade. Até mesmo o devorador de pecados que destranca a Manifestação não sabe o que resultados o poder ira trazer, só quais emoções ele encorajará o geist dele a impregnar.\n\nA vítima desta maldição encontra a emoção seja qual for que o devorador de pecados tenha especificado, agindo como um tema periódico em sua vida pela a duração do feitiço. Ele necessariamente não sente a emoção diretamente, mas as pessoas a sua volta sim, e isso às vezes é pior, um homem amaldiçoado com a paixão ou amor poderia assistir a menina que ele é cobiçou cair nos braços de seu melhor amigo, então ele fara apenas um movimento para que o marido dela para descubra. Inicialmente, a ressonância emocional só passa para pessoas que a vítima tocar, mas níveis mais elevados podem estender a pessoa que interagir com a vítima de maneira que a maldição pode o afetar os outros em volta com um teste reflexivo de perseverança + autocontrole. Se ele não alcança mais sucessos que que o devorador de pecados em seu teste de ativação, a maldição ira afeta-lo.",
@@ -461,19 +461,19 @@
       "line": 10509
     },
     "Maldição · linha 10552 · Maldição fantasma ••": {
-      "text": "Qualquer pessoa que a vítima falar poderá sentir a emoção.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10553
+      "text": "Maldição da Paixão •• (impressa por erro como Phantasmal Curse •• no original inglês): Qualquer pessoa com quem a vítima conversar pessoalmente pode sentir o puxão da emoção.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11288
     },
     "Maldição · linha 10555 · Maldição fantasma •••": {
-      "text": "Qualquer um dentro 3 metros do vítima sente a emoção. Qualquer ação que fortifique essa emoção ganha uma bonificação igual à ativação aos sucessos de ativação. enquanto esses que vão contra a emoção escolhida sofrem uma penalidade igual aos sucessos de ativação.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10556
+      "text": "Maldição da Paixão ••• (impressa por erro como Phantasmal Curse ••• no original inglês): Qualquer pessoa a até 3 metros (10 pés) da vítima sente o puxão da emoção. Quaisquer ações que favoreçam a emoção recebem um bônus igual aos sucessos de ativação da maldição, enquanto aquelas que forem contra a emoção escolhida sofrem uma penalidade igual aos sucessos de ativação.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11290
     },
     "Maldição · linha 10563 · Maldição da paixão ••••": {
-      "text": "O devorador de pecados tem que gastar dois pontos extras de plasma para autorizar esta versão do feitiço. Sempre que a vítima entra uma em ação de algum modo relacionada à emoção (tentar seduzir um alvo amado, tentar, evitar um ataque feito sob a influência da ira), o teste recebe uma penalidade –4. Esta versão da maldição pode perdurar durante uma hora por sucesso de ativação.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10564
+      "text": "Maldição da Paixão ••••: O Devorador de Pecados deve gastar dois pontos extras de plasma para potencializar esta versão da maldição. Sempre que a vítima realizar uma ação relacionada de alguma forma à emoção (tentar seduzir um alvo amado, tentar desviar de um ataque feito sob a influência da ira), o teste recebe uma penalidade de -4. Esta versão da maldição só pode durar uma hora por sucesso de ativação.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11295
     },
     "Maldição · linha 10576 · Maldição da paixão •••••": {
       "text": "Este nível alimenta a ressonância emocional do feitiço por traz do devorador de pecados. Todas as falhas resultantes deste feitiço de quatro pontos lhe dão um ponto de plasma.\n\nA Maldição fantasma\n\nHabilidade: Persuasão A Maldição de fantasma é uma maldição de ilusão e loucura. A vítima pode ver ou pode ouvir coisas que não estão lá em baixos níveis, enquanto a níveis mais altos as ilusões podem o seguir ao redor e o conduzir a insanidade. Um devorador de pecados particularmente sórdido pode deixar alguém muito tempo sob a Maldição fantasma o bastante para que a vítima seja diagnosticada com esquizofrenia, o deixando vivo, mas muito incapaz interferir com os planos do devorador de pecados. Para uma vítima da Maldição fantasma, tem lapsos de ausência e torção. Inicialmente, ele se aparece desajeitado e atrapalhado, garrafas e jarros deslizam de suas mãos, e ele não pode escrever coerentemente enquanto estiver sobre efeito da maldição. Ele sofre uma penalidade nos testes de Destreza e percepção iguais aos sucessos de ativação. Isso é apenas o começo de seu tormento.",
@@ -486,9 +486,9 @@
       "line": 10608
     },
     "Maldição · linha 10620 · Maldição fantasma •••": {
-      "text": "Os sentidos da vítima de equilíbrio ou de distâncias se deterioram e se tornam completamente maleáveis. Todos os testes de Destreza para fazer algo mais que caminhar são lentamente reduzido em três dados para o resto da cena enquanto a maldição durar.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10621
+      "text": "Maldição Fantasma •••: O senso de equilíbrio da vítima se deteriora à medida que as distâncias se distorcem e se tornam completamente maleáveis. Todos os testes de Destreza para fazer qualquer coisa além de caminhar devagar para a frente sofrem uma redução adicional de três dados por uma cena quando a maldição faz efeito.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11334
     },
     "Maldição · linha 10628 · Maldição fantasma ••••": {
       "text": "O devorador de pecados pode mudar os fatos de como a vitima entende o mundo. Ela pode fazer uma afirmação simples por sucesso de ativAção: “O governo pode ler seus pensamentos pelos recheios em seus dentes,” ou “Satélites de governo irradiam vacas em seu cérebro todas as noites,” ou “O mundo é bidimensional” A vítima acredita nestas declarações como verdadeiras e objetivas pela a duração da maldição, entretanto ele pode gastar um ponto de Força de vontade ignorar os efeitos desta convicção por uma cena. Se a convicção implantada o põe em perigo (como acreditar que ele pode voar enquanto sobre um edifício), ele pode gastar um ponto de Força de vontade para terminar os efeitos da maldição completamente. Distorcer a realidade de uma vítima desta maneira custa dois pontos extras de plasma.",
@@ -506,9 +506,9 @@
       "line": 10678
     },
     "Maldição · linha 10689 · Maldição primal •••": {
-      "text": "Os animais da Maldição primal •• são mais diretamente hostis em natureza, e vão tentar prejudicar a vítima, entretanto não se o único modo para isso for um modo suicida.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10690
+      "text": "Maldição Primal •••: Os animais atraídos pela Maldição Primal •• são de natureza mais diretamente hostil e tentarão ferir a vítima, embora não se a única maneira de fazê-lo for suicida.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11385
     },
     "Maldição · linha 10695 · Maldição primal ••••": {
       "text": "O foco da maldição muda drasticamente.\n\nUm feitiço desta forma custa dois pontos de plasma. O devorador de pecados chama um animal fantasmagórico que ira afetar afeta a paz de espírito do alvo, um animal de estimação morto, um animal que ele matou acidentalmente ou deliberadamente, ou igual. O animal fantasma silenciosamente permanece na mente do alvo pela sua duração, impondo uma penalidade para os testes de perseverança ou autocontrole iguais aos sucessos de ativação. A sombra é um fantasma, e pode ser negociado com outros devoradores de pecados, entretanto, qualquer teste para sofrera um penalidade de –2 assim se o intercessor fizer não possuir a Chave Primal.",
@@ -526,14 +526,14 @@
       "line": 10747
     },
     "Maldição · linha 10759 · Maldição estigmata •••": {
-      "text": "o devorador de pecados pode infligir ao invés uma doença terrível. Pela a duração, a vitima recebe um ponto de dano letal por hora, e sofre uma penalidade igual aos sucessos de ativação em todos os testes Sociais devido às lesões e feridas abertas. Apesar de sua aparência, a doença causada por este feitiço não é contagiosa.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10760
+      "text": "Maldição Estigmata •••: O Devorador de Pecados pode, em vez disso, infligir uma terrível doença degenerativa. Pela duração da maldição, a vítima sofre um ponto de dano letal por hora e recebe uma penalidade igual aos sucessos de ativação em todos os testes Sociais devido às lesões e feridas abertas. Apesar da aparência, a doença causada por esta maldição não é contagiosa.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11428
     },
     "Maldição · linha 10769 · Maldição estigmata ••••": {
-      "text": "O cheiro das camadas de sangue do alvo atrai os mortos inquieto na área. A vítima se torna uma âncora para fantasmas antigos, eles não se lembram o que pretende ao ser humano. Uma aparição ou poltergeist por sucesso de ativação ganha a vítima como uma âncora para a duração do feitiço. O devorador de pecados tem que gastar um ponto extra de plasma ao lançar o feitiço para ganhar este efeito.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10770
+      "text": "Maldição Estigmata ••••: O cheiro do sangue do alvo atrai os mortos inquietos da área. A vítima se torna uma âncora para fantasmas antigos, mortos há tempo suficiente para não se lembrarem do que significa ser humano. Uma aparição ou poltergeist por sucesso de ativação adquire a vítima como âncora pela duração da maldição. O Devorador de Pecados deve gastar um ponto extra de plasma ao lançar a maldição para obter este efeito.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11434
     },
     "Maldição · linha 10781 · Maldição estigmata •••••": {
       "text": "Este feitiço de fato “sangra o alvo para fora” de sua carne, o forçando a entrar em estado de Crepúsculo pela a duração da maldição, entretanto custam ao devorador de pecados dois pontos extras de plasma. A vítima não pode se materializar até a maldição terminar.\n\nA Maldição de Quietude\n\nHabilidade: furto Um homem caminha por uma rua de cidade abarrotada. Pessoas que se encontrem por acaso com ele, mas eles nem mesmo percebem que ele esta lá.\n\nEle pede ajuda, implora alguém para lhe prestar qualquer atenção, e grita em um mundo em que é esquecido. E na escuridão, um devorador de pecados o assiste e risos. Tal é o poder da Maldição da Quietude, um poder em forma de pesadelo corta a conexão da vitima com o contato humano, inicialmente só de visão, mas depois de pensamentos completamente.\n\nQualquer que esteja sob efeito da maldição da quietude, durante o tempo em que se esta amaldiçoado acaba assistindo seu próprio funeral, mas só se as pessoas se lembrarem dele o bastante para este ser declarado morto. O poder básico da Maldição de Quietude remove a presença e publicidade da vida da vitima. Todos os testes de presença e manipulação sofrem uma penalidade igual aos sucessos de ativação, ela tem muita dificuldade para convencer as pessoas em sua opinião ou modo de pensar ou tem que fazer muito esforço pra atrair a sua atenção.\n\nAlguns devoradores de pecados usam esta Maldição em si mesmo no interesse de anonimato. Porem pra sua decepção esse tipo de poder, o corta da sua própria krewe como a conexão com seus inimigos, no entanto os mortos ainda se lembram muito bem deles.",
@@ -551,14 +551,14 @@
       "line": 10840
     },
     "Maldição · linha 10851 · Maldição da quietude ••••": {
-      "text": "O devorador de pecados que põe a maldição pode gastar dois pontos de plasma ao fixar a maldição para remover a habilidade do alvo para entender os outros. Todo mundo que ele encontrar mostrara características indefinidas, o personagem não entende o que os outros falam apenas uma coisa como sussurros incompreensíveis.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10852
+      "text": "Maldição da Quietude ••••: O Devorador de Pecados que lança a maldição pode gastar dois pontos de plasma ao estabelecê-la para remover a capacidade do alvo de compreender os outros. Todos que ele encontra têm traços indistintamente borrados e parecem falar em sussurros incompreensíveis.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11487
     },
     "Maldição · linha 10861 · Maldição da quietude •••••": {
-      "text": "O alvo está ferido com uma intensa afazia sobrenatural (um distúrbio cerebral que afeta a capacidade de comunicação, tanto verbal como escrita). Ele não pode falar de forma compreensível, e qualquer tentativa para escrever produz frases sem sentido como batidas de teclas aleatórias ou rabiscos.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 10862
+      "text": "Maldição da Quietude •••••: O alvo é acometido por uma afasia sobrenaturalmente intensa. Ele não consegue falar em frases compreensíveis, e qualquer tentativa de escrever produz emaranhados sem sentido de teclas pressionadas ou rabiscos.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11492
     },
     "Marionete": {
       "text": "A Marionete\n\nAtributo: Manipulação Talvez a manifestação mais invasi126 va e assustadora, a Marionette, como o próprio nome indica, permite o Devorador de pecados para aplicar seu plasma para obter controle de objetos, animais e até pessoas. Para aqueles dotados com a segunda visão, o devorador de pecados com sua mão, e tentáculos invisíveis de plasma alcançam o alvo de seu desejo, o subjulgando e grando obediência convincente. A Marionette não inspira lealdade nas pessoas afetadas, a vítima permanece em livre-arbítrio e, muitas vezes vocalmente em oposição, mas seu corpo foi escravizado. Algumas Marionettes potênciais podem transformar seres humanos vivos em zumbis virtuais, e Devoradores de pecados mergulhados nas tradições e religiões Vodoun muitas vezes descrevem escravos amarrados com Marionette como zumbis, a fim de tirar proveito das crenças locais sobre dessas religiões. A natureza exacta do controle depende de qual chave é usada para desbloquear a Marionette. A Chave primitiva e industrial são usadas para controlar animais e máquinas, respectivamente, mas as outras chaves podem fazer mais ... métodos abstratos de controle, como a Marionette da Paixão, que manipula as emoções de outra pessoa, ou a Marionete da quietude, que toma o controle de seu corpo. A Chave fantasmagórica destrava o poder de criar místicos fantoches sob controle do Devorador de pecados, enquanto a chave estigmata lhe permite manipular fantasmas e espíritos. Geralmente, o alvo da manifestação deve estar dentro da linha de visão do devorador de pecados.\n\nSe o Devorador de pecados tiver uma Manifestação ativa de Ossário ou Oráculo que lhe permita ver o alvo, poderá influenciá-lo mesmo fora de sua visão imediata, desde que o alvo esteja dentro do alcance da outra Manifestação. Uma vez estabelecido o controle, o Devorador de pecados geralmente consegue perceber seu serviçal e manter o controle pela duração da Manifestação.\n\nAtivação de Marionete\n\nCusto: Varia\nTeste: Manipulação + (Habilidade Fundamental) + nível de Marionete.",
@@ -581,9 +581,9 @@
       "line": 11446
     },
     "Marionete · linha 11459 · Marionete da paixão ••••": {
-      "text": "O devorador de pecados pode estender os efeitos da duração da cena habitual por durante um dia inteiro o custo de cada manipulação a 2 de plasma. Cada ponto adicional de plasma a estende a duração da emoção por um dia adicional.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 11460
+      "text": "Marionete da Paixão ••••\n\nO Devorador de Pecados pode estender os efeitos da duração habitual de uma cena para um dia inteiro aumentando o custo de cada manipulação para 2 de plasma. Cada ponto adicional de plasma estende a duração da emoção por mais um dia.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 11930
     },
     "Marionete · linha 11466 · Marionete de paixão •••••": {
       "text": "Tendo dominado os estados emocionais simples, o devorador de pecados pode agora escolher instilar dentro do alvo um estado emocional tão severo que sobe ao nível de uma degeneração.\n\nMecanicamente, o teste para infligir uma degeneração é igual ao teste para manipular emoções. Porém, em vez de infligir um estado emocional na vítima, o devorador de pecados o amaldiçoa com uma degeneração escolhida pelo jogador da lista em pg. 97 do Mundo das trevas. A degeneração é moderada a menos que o teste resulte em um êxito excepcional em qual caso é severa. Os efeitos desta degeneração duram durante um dia por plasma gasto.\n\nA Marionete fantasma\n\nHabilidade: Intimidação Em vez de exercitar controle sobre algum coisa externa ou pessoa, o devorador de pecados toma controle direto sobre o seu próprio geist. Com este poder, o devorador de pecados pode fazer o geist dele se manifestar externamente como um corpo espiritual que ele pode possuir e pode controlar. Enquanto o corpo do geist estiver manifestado, o devorador de pecados pode deixar seu corpo em um estado letárgico, e ele fica completamente e inadvertidamente desavisado do que ocorre a sua volta. O devorador de pecados tem que fazer um teste de ativação de Marionete normal, mas os tentáculos plasmáticos não se estendem para alem do corpo do devorador de pecados para o objetivo dele mas ao invés surgem na frente do devorador e o envolvem, formando um corpo de fantasma sob o seu controle.",
@@ -616,14 +616,14 @@
       "line": 11569
     },
     "Marionete · linha 11602 · Marionete Primal •": {
-      "text": "O devorador de pecados pode comandar um único animal até Tamanho 2.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 11603
+      "text": "Marionete Primal •\n\nCom Marionete Primal •, o Devorador de Pecados pode comandar um único animal de até Tamanho 2.\n\n(Custo: 1 de plasma por animal; ação instantânea. Em sucesso, o animal obedece enquanto o Devorador de Pecados mantiver concentração, podendo perceber pelos sentidos da criatura e falar através dela.)",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12030
     },
     "Marionete · linha 11605 · Marionete primal ••": {
-      "text": "O devorador de pecados pode comandar um único animal até Tamanho 5 ou dois animais de até Tamanho 2.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 11606
+      "text": "Marionete Primal ••\n\nO Devorador de Pecados pode comandar um único animal de até Tamanho 5 ou dois animais de até Tamanho 2.\n\n(Custo: 1 de plasma por animal; ação instantânea. Em sucesso, os animais obedecem enquanto o Devorador de Pecados mantiver concentração, podendo perceber por seus sentidos e falar através deles.)",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12032
     },
     "Marionete · linha 11609 · Marionete primal •••": {
       "text": "O devorador de pecados pode comandar um único animal até Tamanho 10, dois animais até Tamanho 5, ou até (sucessos de ativação) em animais de até Tamanho 2. Em adição, o personagem pode insinuar o plasma dele nas fibras de uma planta, animando e movendo a planta conforme, a sua vontade. Animar uma planta, o jogador gasta 1 de plasma por ponto de Tamanho (até um número máximo de pontos iguais a Psique do devorador de pecados) e testa manipulação + perseverança + (sucessos de ativação).\n\nContanto que o devorador de pecados mantenha a concentração, ele pode fazer a planta mover como ele desejar. Ele pode fazer seus tentáculos se moverem e atacar um alvo. Ele pode fazer uma massa de videiras avançarem para cima e estrangular um alvo. Ele pode fazer uma planta até mesmo uma planta se desvincular de seu local e se mover de acordo com a sua vontade. Se o devorador de pecados desejar que a planta ataque algum alvo, o teste de ataque, sempre será baseado em raciocínio + briga + sucessos de ativação, contra a Defesa como normal. A Manifestação dura uma cena ou até a concentração do devorador de pecados acabar. O devorador de pecados não pode entrar em nenhuma outra em ação enquanto controlar a planta.",
@@ -631,9 +631,9 @@
       "line": 11610
     },
     "Marionete · linha 11642 · Marionete primal ••••": {
-      "text": "O devorador de pecados pode comandar um único animal de qualquer tamanho ou qualquer combinação de animais a qual Tamanho total não exceda 20. O devorador de pecados não sofre nenhuma penalidade por dominar múltiplos animais. Ele pode organizar os animais sob o controle dele como peças em um tabuleiro de xadrez, criar táticas de matilha sofisticadas usando contra os seus inimigos.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 11643
+      "text": "Marionete Primal ••••\n\nO Devorador de Pecados pode comandar um único animal de qualquer tamanho ou qualquer combinação de animais cuja soma de Tamanho não exceda 20. O Devorador de Pecados não sofre penalidade por comandar múltiplos animais. Ele pode posicionar os animais sob seu controle como peças em um tabuleiro de xadrez, usando táticas de matilha sofisticadas contra seus inimigos.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12055
     },
     "Marionete · linha 11654 · Marionete primal •••••": {
       "text": "o devorador de pecados ja não precisa se contentar com animais comuns o servindo. Com este poder, o devorador de pecados pode injetar plasma no corpo de um único animal, aumentando seus poderes físicos e o transformando em um servo este o obedecerá instintivamente em todas as coisas pela a duração de seu melhoramento. O jogador investe um ou mais pontos de plasma no corpo do familiar, até um máximo igual ao vigor inalterado do animal, e testa presença + trato com animais + sucessos de ativação (- o vigor do animal). Para cada ponto de plasma gastado, o animal ganha +1 para o atributo Físico ha escolha do jogador, como também um +1 dado para todas os testes de raciocínio + autocontrole e para todos os teste de Intimidação. O devorador de pecados não precisa manter concentração para assegurar a lealdade do seu animal servo, embora ele tenha que se concentrar para emitir ordens novas que contradigam ou previamente substituam os comandos. O devorador de pe134 cados e o seu servo são unidos por uma conexão psíquica que dura até seis horas por ponto de plasma gastado no teste (isso substitui o limite normal de duração para a Marionete Primal). Porém, o efeito termina imediatamente se o animal for morto, se o devorador de pecados sofre bastante dano para receber penalidades por feridas, ou se o devorador de pecados for dormir ou ficar inconsciente. Além disso, ao controlar plantas como no nível 3 deste poder, o Tamanho da planta que pode ser afetada é igual a 5 por plasma gasto (até um máximo igual a Psique do devorador de pecados).\n\nA Marionete estigmata\n\nHabilidade: Ocultismo Pelo sacrifício de sangue, a Marionete estigmata permite a um devorador a mostrar controle sobre os fantasmas.\n\nPerturbadamente, em seus níveis mais altos, este poder permite ao devorador de pecados a compelir um fantasma que ele escravizou a possuir uma pessoa viva, a transformando em um zumbi vivo o forçando obedecer aos comandos dele. Porem a Marionete estigmata não permite ao devorador de pecados a controlar a mente do ser vivo vítima, mas o permite manipular o corpo da vitima contra sua vontade, a deixando ciente escravização porem mas incapaz lutar contra isso.",
@@ -666,9 +666,9 @@
       "line": 11803
     },
     "Marionete · linha 11834 · Marionete de estigmata •••••": {
-      "text": "Ao realizar uma posse fantasmagórica, o devorador de pecados, possibilita ao fantasma a usar qualquer uma de suas Numinas que pode razoavelmente ser empregada enquanto possui um anfitrião mortal. Adicionalmente, o tempo de aumentos da posse é uma hora por sucesso de ativação.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 11835
+      "text": "Marionete de Estigmata •••••\n\nAo possibilitar uma possessão fantasmagórica (via Marionete de Estigmata ••••), a perícia aprimorada do Devorador de Pecados permite que o fantasma use qualquer um de seus Numina que possa razoavelmente ser empregado enquanto possui um hospedeiro mortal. Além disso, a duração da possessão aumenta para uma hora por sucesso de ativação.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12188
     },
     "Oráculo": {
       "text": "O Oráculo\n\nHabilidade: Inteligência Muitas lendas falam da visão possuída pelos mortos e de seu poder de alertar os vivos de eventos futuros. Com efeito, o termo “necromancia” literalmente se refere à prática de adivinhar o futuro através da comunicação com o mortos. A Manifestação do Oraculo baseia-se nesta chthonica sabedoria, permitindo que o devorador de pecados possa acessar as percepções especiais de seu Geist. Para qualquer pessoa capaz de detectar energias plasmáticas, um Devorador de pcados que tenha desbloqueado o Oraculo é perceptível pois seus olhos, brilham com uma força espectral. A utilidade básica do Oraculo é simplesmente aumentar a Percepção do devorador de pecados. Chaves especificas alteram essa percepção de forma apropriada Ativação de oráculo\n\nCusto: 1 plasma\n\nTeste: Inteligência + (Habilidade Fundamental) + Nivel de Oráculo\n\nAção: instantanea Resultados do teste\n\nFalha dramática: A tentativa de ativação falha, e o Devorador de pecados pode não tentar usar nenhum poder relacionado a Oráculo para o resto da cena.\n\nFalha: A tentativa para destrancar o Oráculo falha.\n\nÊxito: Uma névoa pálida de vapores de plasma se manifesta ardendo nos olhos do devorador de pecados, visível só para fantasmas e outros Devoradores de pecados. Pela a duração da cena, o Devorador de pecados adiciona um número de dados de bonificação iguale aos sucessos de ativação a todos os testes de Raciocínio para observar e compreender fenômenos relevantes para a Chave usada para desbloquear o Oráculo.\n\nSucesso excepcional: Sucessos adicionais são sua própria recompensa.",
@@ -701,9 +701,9 @@
       "line": 12152
     },
     "Oráculo · linha 12223 · Oráculo da paixão ••": {
-      "text": "O devorador de pecados também ganha beneficio dos 9 em teste de Empatia e Intimidação feita durante a cena.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12224
+      "text": "Oráculo da Paixão ••\n\nO Devorador de Pecados também recebe a qualidade 9-novamente em todas as rolagens mundanas de Empatia e Intimidação feitas durante a cena.\n\n(Cumulativo com o poder básico do Oráculo da Paixão: enquanto a Manifestação estiver ativa pela duração da cena, adiciona os sucessos de ativação a qualquer rolagem mundana de Empatia ou Intimidação. Se o alvo também estiver sob um vínculo simpático pela Marionete da Paixão, apenas o maior dos dois bônus de dados se aplica.)",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12549
     },
     "Oráculo · linha 12227 · Oráculo da paixão •••": {
       "text": "O devorador de pecados pode perceber as auras de outros seres, permitindo grande perspicácia em, seus estados emocionais. O jogador gasta 1 plasma e testa raciocínio + Empatia + (sucessos de ativação) - o alto controle do alvo. Sucesso concede um entendimento sobre o estado emocional do objetivo. A natureza precisa do entendimento varia de personagem a personagem. A maioria dos devoradores de pecados parecem associar emoções com cores (como associar medo com a com a cor laranja ou raiva com um luminoso vermelho). Porém, muitos outros devoradores de pecados percebem auras por outros sensos, como “ouvindo amor” ou “cheirando desespero.” independente como estas manifestações de sensos paranormais, sucesso, neste teste permite aos devoradores de pecados imediatamente a compreender o estado emocional atual da pessoa.",
@@ -721,9 +721,9 @@
       "line": 12266
     },
     "Oráculo · linha 12296 · Oráculo fantasma ••": {
-      "text": "A perspicácia do devorador de pecados nesta área já se torna mais forte.\n\nGastando 1 de plasma, o devorador de pecados pode receber o beneficio do 9 em um único teste de Empatia para descobrir mentiras ou um único teste de manha ou persuasão para persuadir outros com suas mentiras.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12297
+      "text": "Oráculo Fantasma ••\n\nA perspicácia do Devorador de Pecados nessas áreas se torna ainda mais aguda. Gastando 1 de plasma, o Devorador de Pecados pode obter a qualidade 9-novamente em uma única rolagem de Empatia para detectar mentiras ou em uma única rolagem de Subterfúgio ou Persuasão para convencer outra pessoa de uma falsidade.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12601
     },
     "Oráculo · linha 12305 · Oráculo fantasma •••": {
       "text": "O olhar do devorador de pecados pode cortar ao coração de até mesmo através das ilusões sobrenaturais. Enquanto o oraculo fantasma estiver destrancado, o devorador de pecados pode acrescentar os sucessos de ativação a qualquer Atributo pertinente a resistir ou ver através de ilusões mágicas, inclusive efeitos que conferem qualquer forma, de invisibilidade. O devorador de pecados também pode somar os sucessos de ativação a qualquer teste para resistir a efeitos mágicos que poderia o forçar a acreditar algo que é falso. Se o efeito é um que normalmente não permite um teste resistido, permita ao devorador de pecados para testar a sua Inteligência + Investigação (sem somar sucessos de ativação) contra o teste do efeito enganoso.\n\nO efeito deste poder não se soma com outras bonificações concedidas por Manifestações.",
@@ -741,19 +741,19 @@
       "line": 12365
     },
     "Oráculo · linha 12390 · Oráculo primal ••": {
-      "text": "Os sensos animalescos dão ao devorador de pecados um senso intuitivo do humor daqueles que interagem como ele, especialmente o humor daqueles que podem ser hostis para ele. O devorador de pecados também pode adicionar o seus sucessos de ativação para testes de Empatia mundanos e para testes de Iniciativa.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12391
+      "text": "Oráculo Primal ••\n\nEsses sentidos animalescos dão ao Devorador de Pecados uma noção intuitiva do humor daqueles com quem interage, especialmente daqueles que possam ser hostis a ele. O Devorador de Pecados também pode adicionar seus sucessos de ativação a todas as rolagens mundanas de Empatia e a todas as rolagens de Iniciativa.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12663
     },
     "Oráculo · linha 12399 · Oráculo primal •••": {
-      "text": "quando a Manifestação é destrancada, o devorador de pecados ganha todos os benefícios do mérito senso Direção (veja Mundo das trevas, página 110), mas apenas ao ar livre. Este benefício não pode ser usado para ajudar o devorador de pecados navega enquanto estiver por exemplo abaixo do chão ou dentro de um edifício.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12400
+      "text": "Oráculo Primal •••\n\nEnquanto a Manifestação estiver ativa, o Devorador de Pecados recebe todos os benefícios da Vantagem Senso de Direção (veja Mundo das Trevas, página 110), mas apenas enquanto estiver ao ar livre. Esse benefício não pode ser usado para ajudar o Devorador de Pecados a se orientar no subsolo ou dentro de um edifício.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12669
     },
     "Oráculo · linha 12409 · Oráculo primal ••••": {
-      "text": "o poder básico dista Manifestação permite o aumento da acuidade sensória, os Sensos elevam a consciência do devorador de pecados para níveis verdadeiramente sobre-humanos. Ele ganha o beneficio do 9 em todos os teste baseados em raciocínio para observar os ambientes.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12410
+      "text": "Oráculo Primal ••••\n\nEnquanto o poder básico desta Manifestação permite uma acuidade sensorial ampliada, Sentidos Bestiais elevam a percepção do Devorador de Pecados a níveis verdadeiramente sobre-humanos. Ele recebe a qualidade 9-novamente em todas as rolagens baseadas em Raciocínio para observar seus arredores.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12675
     },
     "Oráculo · linha 12417 · Oráculo primal •••••": {
       "text": "quando o Oráculo Primal é destrancado, o devorador de pecados ganha a habilidade para localizar outros somente através do cheiro. Localizar é tratado como um teste estendidos de raciocínio + Sobrevivência + (sucessos de ativação), resistido pelas parada de raciocínio + furto. Cada teste representa até uma hora de perseguição.\n\nResultados do teste\n\nFalha dramática: O devorador de pecados é desviado ou segue um falso rastro, normalmente que o coloca em perigo.\n\nFalha: O devorador de pecados não obtém mais sucessos que o alvo. O devorador de pecados perde o cheiro, mas pode tentar achar novamente o rastro com um teste subseqüente, embora cada teste subseqüente sofre uma penalidade de –1 dado cumulativo.\n\nÊxito: O devorador de pecados obtém mais sucessos que o alvo. O devorador de pecados pode discernir o caminho feito por seu oponente e pode o localizar por até uma hora. O narrador determina quantos sucessos são necessários para acumular no objetivo de pegar o rastro do alvo. Como uma regra geral, o teste estendido requer 5 sucessos para cada milha de chão percorrido. Adicionalmente, uma vez que o devorador de pecados sentiu o cheiro, ele se lembrará disto automaticamente por até um dia e pode reconhecer qualquer um durante o que ele encontre através do cheiro durante tempo.\n\nÊxito Excepcional: O devorador de pecados excede a parada em sucessos por 5 ou mais. Até mesmo se o devorador de pecados fracassar em um teste subseqüente, ele não perde cheiro e não sofre nenhuma penalidade em testes localizados. Adicionalmente, o devorador de pecados pode nunca esqueça do cheiro e sempre poderá reconhecer ao senti-lo por perto.\n\nPossíveis Modificadores:\n\nO devorador de pecados tem alguma posse do alvo que leva o cheiro dele (+1 a +3). O cheiro é muito antigo (–1 por dia, para uma penalidade de máximo de –10).\n\nO inclemente tempo levou parte do cheiro (–3).\n\nO Oráculo estigmata\n\nHabilidade: Ocustismo Com esta Manifestação, o devorador de pecados ganha um especial entendimento sobre fantasmas e outros seres em Crepúsculo. O básico poder permite ao devorador de pecados para somar os sucessos de ativação a todos os testes baseados em inteligencia para observar ou entender qualquer coisa que pertença a atividade fantasmagórica na área.",
@@ -781,9 +781,9 @@
       "line": 12535
     },
     "Oráculo · linha 12579 · Oráculo da quietude ••": {
-      "text": "O devorador de pecados também ganha o beneficio do 9 em todos os tais testes.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12580
+      "text": "Oráculo da Quietude ••\n\nO Devorador de Pecados também recebe a qualidade 9-novamente em todas essas rolagens (todas as rolagens de Investigação ou Medicina feitas para examinar um cadáver ou outros restos físicos, acumulando com o bônus dos sucessos de ativação do poder básico do Oráculo da Quietude).",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12791
     },
     "Oráculo · linha 12582 · Oráculo da quietude •••": {
       "text": "Com este poder, o devorador de pecados se torna o supremo médico legista.\n\nTocando restos humanos, o devorador de pecados pode reviver os últimos minutos de vida defunto. O jogador gasta 1 de plasma testa inteligência + Medicina + (sucessos de ativação). Para cada sucesso obtido, o devorador de pecados percebe um minuto de tempo visto pelos olhos do defunto que conduzem até a morte dele. O jogador do devorador de pecados pode perguntar para o narrador se uma questão sobre o que o personagem vê por sucesso. Alternativamente, o jogador pode escolher perguntar se o defunto vai se tornar um fantasma e, nesse caso, pode fazer perguntas sobre o estado atual do fantasma..",
@@ -791,9 +791,9 @@
       "line": 12583
     },
     "Oráculo · linha 12601 · Oráculo da quietude ••••": {
-      "text": "Ao questionar a morte, o jogador pode fazer perguntas que interessam a qualquer aspecto da vida do defunto, em lugar de só perguntas pertencentes à morte dele.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12602
+      "text": "Oráculo da Quietude ••••\n\nAo questionar os mortos (com Oráculo da Quietude •••), o jogador pode fazer perguntas relacionadas a qualquer aspecto da vida do falecido, e não apenas perguntas pertinentes à sua morte.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12807
     },
     "Oráculo · linha 12607 · Oráculo de quietude •••••": {
       "text": "Com esse nível bastante macabro, o devorador de pecados pode destinar o conhecimento e habilidades do defunto para seu próprio uso. Para utilizar este poder, o devorador de pecados tem que ter acesso a uma quantidade de restos humanos pelo menos equivalente para Classificar o tamanho 1. Se o defunto possuir um ou mais Habilidades a um nível mais alto que o devorador de pecados ou possuiu um Mérito mental ou mais que ele poderia achar útil, o devorador de pecados pode temporariamente os reivindique aquilo para si. O devorador de pecados pode adquirir apenas as habilidade melhores da pessoa ou Mérito novo de cada vez, e os benefícios só duram por uma cena, durante qual tempo o devorador de pecados não pode se afastar dos restos mais do que (Psique x 10) metros, se passar disso o efeito termina..\n\nO jogador gasta pontos 2 plasma e testa inteligência + Ocultismo + (sucessos de ativação). Bem sucedido, pela a duração da cena, o devorador de pecados pode ganhar um dos benefícios seguintes:\n\n• Ele pode substituir uma Habilidade do defunto em lugar da própria.\n\n• Ele pode adquirir um Mérito Mental possuído pelo o defunto.\n\n• Ele pode adquirir qualquer Especialização do defunto.",
@@ -806,19 +806,19 @@
       "line": 12640
     },
     "Fúria · linha 12674 · Furia ••": {
-      "text": "O dano pode ser contusivo ou letal.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12675
+      "text": "O dano pode ser contusivo ou letal.\n\nRegras base da Fúria (referência):\nAtributo: Força.\nO poder básico da Fúria permite que o Devorador de Pecados ataque um alvo a um alcance de até 10 jardas por ponto de Psique. O teste de ativação da Fúria também é o teste de ataque, com cada sucesso causando um ponto de dano (contusivo no nível 1; contusivo ou letal a partir de Fúria ••). O teste de ataque subtrai a Defesa ou outra característica no lugar dela, dependendo da Chave utilizada (chamada de Defesa da Chave).\n\nAtivação da Fúria\nCusto: 1 plasma\nParada de Dados: Força + (Habilidade da Chave) + nível de Fúria – (Defesa da Chave)\nAção: Instantânea\nFalha Dramática: O plasma atormenta o corpo do Devorador de Pecados, causando um ponto de dano letal.\nFalha: A tentativa de manifestar a Fúria falha.\nSucesso: O Devorador de Pecados manifesta a Fúria, direcionando seu geist para atacar alguém. O alvo sofre um ponto de dano por sucesso.\nSucesso Excepcional: Os terríveis ferimentos infligidos por uma Fúria tão potente são sua própria recompensa.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12861
     },
     "Fúria · linha 12676 · Furia •••": {
-      "text": "O Devorador de pecados pode ignorar modificadores por cobertura incluindo estar “substancialmente escondido”",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12677
+      "text": "O Devorador de Pecados pode ignorar modificadores de ocultação até e incluindo \"substancialmente oculto\" (Mundo das Trevas, pág. 182).\n\nRegras base da Fúria (referência):\nAtributo: Força.\nO poder básico da Fúria permite atacar um alvo a até 10 jardas por ponto de Psique. O teste de ativação também é o teste de ataque, causando um ponto de dano por sucesso (contusivo ou letal a partir de Fúria ••) e subtraindo a Defesa da Chave.\n\nAtivação da Fúria\nCusto: 1 plasma\nParada de Dados: Força + (Habilidade da Chave) + nível de Fúria – (Defesa da Chave)\nAção: Instantânea\nFalha Dramática: O plasma atormenta o corpo do Devorador de Pecados, causando um ponto de dano letal.\nFalha: A tentativa de manifestar a Fúria falha.\nSucesso: O alvo sofre um ponto de dano por sucesso.\nSucesso Excepcional: Os terríveis ferimentos infligidos por uma Fúria tão potente são sua própria recompensa.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12862
     },
     "Fúria · linha 12680 · Furia ••••": {
-      "text": "O alcance estende para a linha de visão.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12681
+      "text": "O alcance se estende até a linha de visão.\n\nRegras base da Fúria (referência):\nAtributo: Força.\nNormalmente a Fúria alcança até 10 jardas por ponto de Psique; com Fúria ••••, qualquer alvo dentro da linha de visão pode ser atingido. O teste de ativação também é o teste de ataque, causando um ponto de dano por sucesso (contusivo ou letal a partir de Fúria ••) e subtraindo a Defesa da Chave.\n\nAtivação da Fúria\nCusto: 1 plasma\nParada de Dados: Força + (Habilidade da Chave) + nível de Fúria – (Defesa da Chave)\nAção: Instantânea\nFalha Dramática: O plasma atormenta o corpo do Devorador de Pecados, causando um ponto de dano letal.\nFalha: A tentativa de manifestar a Fúria falha.\nSucesso: O alvo sofre um ponto de dano por sucesso.\nSucesso Excepcional: Os terríveis ferimentos infligidos por uma Fúria tão potente são sua própria recompensa.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12865
     },
     "Fúria · linha 12682 · Furia •••••": {
       "text": "O Devorador de pecados pode infligir dano agravado às custas de um ponto de Força de vontade por ataque.\n\nAtivação da Furia\n\nCusto: 1 plasma\n\nTeste: Força + (Habilidade Fundamental) + nivel de furia -( defesa fundamental)\n\nAção: instantanea Resultados do teste\n\nFalha dramática: O plasma destroi o corpo do devorador de pecados, causando um ponto de dano letal.\n\nFalha: A tentativa para manifestar a furia falha.\n\nÊxito: O Devorador de pecados manifesta a furia, fazendo o seu geist golpear a alguém. O designado recebe um ponto de dano (contusão, letal ou agravado dependendo do nivel de furia) por sucesso.\n\nÊxito Excepcional: As feridas terríveis infligidas por tal Furia potente é a própria recompensa.\n\nA fúria Elemental\n\nHabilidade: Ocultismo defesa chave: : vigor O devorador de pecados infunde os seus ataques com o poder de um dos quatro elementos clássicos, alterando seus efeitos, como apropriado. Note que cada Chave Elemental deve ser adquirida separadamente.\n\nA fúria do ultimo suspiro Atinge suas vitimas ate os ossos, levando um frio espectral que só o alvo pode sentir. Além de dano, a fúria do ultimo suspiro inflige uma penalidade a Defesa e deslocamento igual ao nível de fúria do devorador de pecados pela a duração da cena (não cumulativo). Como a elevação do dano em letalidade, os efeitos se tornam mais pronunciados. Gelo pode se formar na pele da vítima. Uma pessoa morta pela fúria do ultimo suspiro pode ter o coração dele congelado por dentro de seu tórax, ou até mesmo deixar um cadáver congelado que se quebra e lentamente derrete.\n\nA fúria da poeira sepulcral Vítimas da fúria da poeira sepulcral sentem uma tremenda pressão os esmagando, como se ele estivesse sendo enterrado vivo. Torna-se mais difícil falar, como se a boca da pessoa fosse sufocada com poeira e areia. Além do dano, a fúria da poeira sepulcral inflige uma penalidade para Manipulação e Velocidade igual ao nível de fúria do devorador de pecados taxando pela a duração da cena (não cumulativo). Como a elevação do dano em letalidade, a presença térrea fica crescentemente física. A sujeira do sepulcro entra na circulação sangüínea, ou uma vítima poderia desenvolver contusões consistentes com os impactos de pedras lançadas. Uma pessoa morta pela fúria da poeira sepulcral poderia ter os pulmões preenchidos com barro, o corpo dele, esmigalhado por dentro, ou mesmo um monte de terra dentro dele.\n\nA fúria da crematória A Fúria crematória engrinalda suas vítimas em chamas fantasmagóricas. A mais baixos níveis, o calor é puramente psicossomático; a mais altos níveis, as chamas invisíveis criam muito reais feridas e queimaduras. O alvo fica febril, como se sofresse de insolação. Além do dano, a fúria da pira crematória inflige uma penalidade para Percepção e Defesa igual ao nível de fúria do devorador de pecados pela a duração da cena (não cumulativo). Uma pessoa normalmente morta pela fúria da crematória queima completamente ate as cinzas, cremado pelo poder do geist.\n\nA fúria lacrimosa A vítima da fúria lacrimosa tem os pulmões pesados e pequenos, como se estivesse cheios de água salgada. Além do dano, a fúria da lacrimosa inflige uma penalidade para os testes Físicos iguais ao nível de fúria do devorador de pecados para a duração da cena (não cumulativo).\n\nO nível mais alto deste poder, água fria e salgada, às vezes com sufocantes algas daninhas se funde no corpo da vítima, aguaceiros saem do nariz e boca, ou até mesmo jorram de suas glândulas lacrimais. O cadáver de uma pessoa normalmente morta pela fúria lacrimosa se parece inchado, como se tivesse ficado submerso por vários dias.\n\nA fúria industrial\n\nHabilidade: ofícios\n\nDefesa fundamental: Durabilidade A Raiva Industrial esmaga e fratura o inanimado. Este poder é usado contra objetos de material em lugar de entidades. O devorador de pecados destranca o poder e testa para atacar como habitual, mirando a Durabilidade do alvo. Penalidades de Anacrotecnologia não aplique a este uso da fúria Industrial. Gastando um ponto de plasma, o devorador de pecados pode adicionar o nível de fúria aos dados de qualquer teste de ataque feito contra um objeto, embora esta bonificação se torne sujeito a penalidades de Anacrotecnologia. (Em ordem a ganhar a bonificação inteira, por exemplo, o objeto deve ser fabricado antes de 1960.)\n\nA fúria da paixão\n\nHabilidade: Intimidação\n\nDefesa fundamental: autocontrole A fúria da Paixão busca pelas recordações da vítima, fazendo retornar momentos de fraqueza e dor para incapacitar o inimigo do devorador de pecados. Quando o devorador de pecados destranca a fúria da Paixão, ele inflige trauma mental que causa dano contusivo.",
@@ -826,9 +826,9 @@
       "line": 12683
     },
     "Fúria · linha 12816 · Fúria da paixão ••": {
-      "text": "O devorador de pecados pode intimidar os inimigos mostrando uma imagem do medo interior da vítima. A vítima recebe –2 de penalidade a qualquer teste Social feito contra o devorador de pecados pela a duração da cena.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12817
+      "text": "O Devorador de Pecados pode intimidar seus inimigos envolvendo sua imagem nos medos da vítima. A vítima recebe uma penalidade de –2 em quaisquer testes Sociais feitos contra o Devorador de Pecados pela duração da cena.\n\nContexto da Fúria da Paixão:\nHabilidade: Intimidação\nDefesa da Chave: Autocontrole\nA Fúria da Paixão vasculha as memórias da vítima, trazendo de volta momentos de fraqueza e dor para paralisar o inimigo do Devorador de Pecados. Quando o Devorador de Pecados desbloqueia a Fúria da Paixão, ela inflige trauma mental que causa dano contusivo.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 12960
     },
     "Fúria · linha 12823 · Fúria da paixão •••": {
       "text": "Estes lapços emocionais podem fazer uma vítima congelar de terror. O jogador pode gastar um ponto extra de plasma para reduzir a Defesa de vítima a 0 até a próximo turno. Fúria da paixão •••• Este ataque focaliza os pensamentos de vítima sobre a sua própria mortalidade. Para cada ponto de dano recebido, o devorador de pecados pode gastar dois pontos de plasma para escoar um ponto de Força de vontade da vítima.",
@@ -851,9 +851,9 @@
       "line": 12881
     },
     "Fúria · linha 12897 · Fúria fantasma ••••": {
-      "text": "O personagem pode criar ilusões que aterrorizam a vitima que reagem com muita dificuldade. Este poder custa um ponto adicional de plasma. Se o personagem receber qualquer dano, o alvo deve ser bem sucedido em um teste de perseverança + autocontrole para fazer qualquer coisa diferente de se movimentar em sua velocidade normal para longe do devorador de pecados pelo o resto da cena.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12898
+      "text": "O personagem pode criar ilusões tão aterrorizantes que sua vítima tem grande dificuldade para reagir. Este poder custa um ponto adicional de plasma. Se o personagem causar qualquer dano, seu alvo deve ter sucesso em um teste de Determinação + Autocontrole para fazer qualquer coisa além de se mover em seu Deslocamento diretamente para longe do Devorador de Pecados pelo restante da cena.\n\nContexto da Fúria Fantasma:\nHabilidade: Persuasão\nDefesa da Chave: Autocontrole\nO dano causado pela Fúria Fantasma básica é inteiramente ilusório (embora conte como contusivo, letal ou agravado normalmente). Se a vítima for morta diretamente por ele, morre de susto; caso contrário, sai ilesa (talvez um pouco traumatizada) ao final da cena.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13019
     },
     "Fúria · linha 12909 · Fúria fantasma •••••": {
       "text": "O corpo da vitima tem uma reação física aos terrores. O devorador de pecados adiciona a força a qualquer teste de dano feito contra a vitima da fúria fantasma.\n\nA fúria primal\n\nHabilidade: trato com animais\n\nDefesa fundamental: Defesa A fúria primal estimula os animais a atacarem aos inimigos de um devorador de pecados. Inicialmente, esses animais são extensões espectrais do geist que dissipam imediatamente depois de atacar, mas a níveis mais altos criaturas mundanas podem se unir ao ataque.",
@@ -861,9 +861,9 @@
       "line": 12910
     },
     "Fúria · linha 12924 · Fúria primal ••": {
-      "text": "O devorador de pecados pode manifestar mais de uma criatura: corvos assassinos, um matilha de cães infernais, ou um enxame de urubus. Os ataques são mais difíceis de defender. cada ponto de plasma gasto além do um necessário para ativar a fúria primal reduz a Defesa do alvo em um ponto.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12925
+      "text": "O Devorador de Pecados pode manifestar mais de uma criatura — um bando de corvos, uma matilha de cães infernais ou um bando de abutres. Assim, seus ataques são mais difíceis de defender. Cada ponto de plasma gasto além do necessário para ativar a Fúria Primal reduz a Defesa do alvo em um ponto.\n\nContexto da Fúria Primal:\nHabilidade: Empatia com Animais\nDefesa da Chave: Defesa\nOs poderes de dois, quatro e cinco pontos da Fúria Primal podem todos se aplicar ao mesmo teste de ativação. Além de exigir muito plasma, o Devorador de Pecados deve gastar um ponto de Força de Vontade para usar dois poderes subsidiários, ou dois pontos de Força de Vontade para usar todos os três.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13040
     },
     "Fúria · linha 12933 · Fúria primal •••": {
       "text": "Este nível de Manifestação impele a um enxame de insetos venenosos a rastejar para a pele do alvo, mordendo dolorosamente e picando. O jogador gasta 2 de plasma e testa vigor + trato com animais + nível de fúria - vigor do alvo. Sucesso convoca um enxame de insetos para molestar um inimigo. O enxame age ao termino do turno do devorador de pecados e tem uma parada de 4 dados de ataque para qual os quais a Defesa do alvo não se aplica. Os insetos atacam para um turno por sucesso.",
@@ -871,9 +871,9 @@
       "line": 12934
     },
     "Fúria · linha 12947 · Fúria primal ••••": {
-      "text": "O devorador de pecados pode aumentar os ataques usando animais na área próxima gastando um ponto de plasma. Em uma rua da cidade, ratos e cachorros tornam se feras pra ajudá-lo, em áreas rurais ele pode atrair pumas, lobos, ou até mesmo ursos. Precisamente quais animais estão na área fica a critério do narrador. Acrescente vários dados ao ataque igual ao Tamanho do maior animal atacante.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 12948
+      "text": "O Devorador de Pecados pode reforçar seus ataques com animais nas proximidades gastando um ponto de plasma. Em uma rua da cidade, ratos e cães selvagens vêm em seu auxílio, enquanto em áreas rurais ele pode atrair pumas, lobos ou até ursos. Exatamente quais animais estão na área local fica a critério do Narrador. Adicione ao ataque um número de dados igual ao Tamanho do maior animal atacante.\n\nContexto da Fúria Primal:\nHabilidade: Empatia com Animais\nDefesa da Chave: Defesa\nOs poderes de dois, quatro e cinco pontos da Fúria Primal podem todos se aplicar ao mesmo teste de ativação. Além de exigir muito plasma, o Devorador de Pecados deve gastar um ponto de Força de Vontade para usar dois poderes subsidiários, ou dois pontos de Força de Vontade para usar todos os três.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13057
     },
     "Fúria · linha 12959 · Fúria primal •••••": {
       "text": "O devorador de pecados pode espalhar a atenção dele em mais de um inimigo gastando um ponto de plasma por alvo extra. este poder não permite o personagem a fazer mais que um ataque; ao invés faça o teste uma vez contra a mais alta Defesa de todos os alvos, mais um por vítima extra. Se o teste tiver sucesso, divida os sucessos entre cada alvo.\n\nNenhum alvo pode Recber menos de um ponto de dano se o jogador obtiver muitos sucessos. Os níveis dois, quatro, e poderes de cinco ponto da fúria primal podem se aplique ao mesmo teste de ativação. Porem a requerer muito plasma, e o devorador deve gastar um ponto de Força de vontade para usar dois poderes juntos, ou dois pontos de Força de vontade para usar todos os três. Isto é caro, mas a combinação dos poderes é potente bastante para valer isto.\n\nA fúria estigmata\n\nHabilidade: Ocultismo\n\nDefesa fundamental: vigor A fúria estigmata convoca às energias primitivas do sangue e da morte. O dano ritualista infligido para ativar essa chave permite ao geist de um devorador de pecados a afetar fantasmas da mesma maneira que facilmente ele pode afetar os vivos (ou não vivos), ele faz o sangue infligir feridas terríveis. Esta Manifestação requer que um devorador de pecados entre mais próxima dos inimigos do que outros usos da fúria o alcance deste poder é de 2 metros por ponto de Psique.",
@@ -886,14 +886,14 @@
       "line": 12997
     },
     "Fúria · linha 13010 · Fúria estigmata •••": {
-      "text": "Em um ataque bem sucedido, o devorador de pecados pode gastar um ponto extra de plasma para forçar a vitima a expelir mais fluidos de seu corpo. Ao término do turno da vítima, ele recebe um ponto de dano contusivo até que ele receba cuidados médicos (sucesso em um teste simples de inteligência + Medicina já é o suficiente) ou ate o fim da cena.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13011
+      "text": "Em um ataque bem-sucedido, o Devorador de Pecados pode gastar um ponto extra de plasma para forçar ainda mais fluidos do corpo da vítima. Ao final do turno da vítima, ela sofre um ponto de dano contusivo até receber atendimento médico (um sucesso em um teste simples de Inteligência + Medicina é suficiente) ou até a cena terminar.\n\nContexto da Fúria Estigmata:\nHabilidade: Ocultismo\nDefesa da Chave: Vigor\nA Fúria Estigmata afeta fantasmas tão facilmente quanto criaturas vivas (ou mortas-vivas), mas exige proximidade maior: alcance base de 2 jardas por ponto de Psique (estendido para 20 jardas por ponto de Psique em Fúria Estigmata ••••).",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13100
     },
     "Fúria · linha 13020 · Fúria estigmata ••••": {
-      "text": "O alcance se estende a 20 metros por ponto de Psique.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13021
+      "text": "O alcance se estende para 20 jardas para cada ponto de Psique.\n\nContexto da Fúria Estigmata:\nHabilidade: Ocultismo\nDefesa da Chave: Vigor\nA Fúria Estigmata invoca as energias primais do sangue e da morte. O dano ritualístico infligido para ativar esta Chave permite que o geist do Devorador de Pecados afete fantasmas tão facilmente quanto criaturas vivas (ou mortas-vivas), e convoca o sangue para infligir ferimentos terríveis. Seu alcance base era de 2 jardas por ponto de Psique, passando agora para 20 jardas por ponto de Psique.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13106
     },
     "Fúria · linha 13023 · furia estigmata •••••": {
       "text": "O devorador de pecados pode forçar o sangue da vítima a sair por cada poro.\n\nIsso é ligado com fúria estigmata •••, mas custa dois pontos de Força de vontade, além disso, para o custo de dois de plasma. O dano infligido a cada turno é agravado em vez de contusivo.\n\nA fúria da Quietude\n\nHabilidade: fúria\n\nDefesa fundamental: vigor Longe da impotência, a fúria da Quietude é raiva fervente em malícia controlada, veneno colocado na comida, e um estilete no coração em lugar de um ataque frenético com uma faca de cozinha.\n\nOs ataques feitos pela fúria da Quietude são invisíveis, ataque telecineticos, como facas feitas de ectoplasma não vistas. Os ataques estão completamente silenciosos, não possuem nenhum impacto ou dano nos tecidos.",
@@ -901,24 +901,24 @@
       "line": 13024
     },
     "Fúria · linha 13045 · fúria da quietude ••": {
-      "text": "O devorador de pecados pode infligir dano que parece não deixar nenhuma marca. Se ele mata um alvo com a fúria da quietude, ele pode escolher fazer parecer que o cadáver morreu de causas naturais..",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13046
+      "text": "O Devorador de Pecados pode infligir dano que parece não deixar marcas. Se matar um alvo com a Fúria da Quietude, ele pode escolher fazer com que o cadáver pareça ter morrido de causas naturais.\n\nContexto da Fúria da Quietude:\nHabilidade: Furtividade\nDefesa da Chave: Vigor\nOs ataques feitos por meio da Fúria da Quietude são ataques telecinéticos invisíveis, como facas feitas de ectoplasma invisível. Os ataques são completamente silenciosos, sem som de impacto ou dano aos tecidos.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13123
     },
     "Fúria · linha 13054 · Fúria da quietude •••": {
-      "text": "O devorador de pecados pode ignorar alguma medida de cobertura sólida ao atacar. Ao golpear através de coberturas, o jogador trata a cobertura como tendo -1 de Durabilidade.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13055
+      "text": "O Devorador de Pecados pode ignorar parte da cobertura sólida ao atacar. Ao atingir um alvo através de cobertura, o jogador trata a cobertura como se tivesse 1 ponto a menos de Durabilidade.\n\nContexto da Fúria da Quietude:\nHabilidade: Furtividade\nDefesa da Chave: Vigor\nOs ataques feitos por meio da Fúria da Quietude são ataques telecinéticos invisíveis e completamente silenciosos, sem som de impacto ou dano aos tecidos.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13127
     },
     "Fúria · linha 13060 · Fúria da quietude ••••": {
-      "text": "O devorador de pecados pode golpear de qualquer ângulo. Ele gasta um ponto adicional de plasma no ataque, e o vigor da vítima não se subtrai como uma defesa.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13061
+      "text": "O Devorador de Pecados pode atacar de qualquer ângulo. Ele gasta um ponto adicional de plasma no ataque, e o Vigor da vítima não é subtraído como defesa.\n\nContexto da Fúria da Quietude:\nHabilidade: Furtividade\nDefesa da Chave: Vigor\nOs ataques feitos por meio da Fúria da Quietude são ataques telecinéticos invisíveis e completamente silenciosos, sem som de impacto ou dano aos tecidos.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13130
     },
     "Fúria · linha 13066 · Fúria da quietude •••••": {
-      "text": "Este poder horrível pode roubar a respiração da boca da vitima. Contusões roxas e feias surgem na garganta da vítima e ele sufoca. O jogador gasta 2 de plasma e testa força + briga + nível da fúria - Defesa do alvo. Se bem sucedido, a vítima sofre dois pontos de dano letal por turno e não pode aplicar a Defesa a quaisquer ataques. Este poder dura um turno por sucesso.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13067
+      "text": "Este poder macabro pode roubar o fôlego da boca da vítima. Hematomas roxos horríveis surgem na garganta da vítima enquanto ela tenta respirar. O jogador gasta 2 pontos de plasma e rola Força + Briga + nível de Fúria – Defesa do alvo. Se bem-sucedido, a vítima sofre dois pontos de dano letal por turno e não pode aplicar sua Defesa contra quaisquer ataques recebidos. Este poder dura um turno por sucesso.\n\nContexto da Fúria da Quietude:\nHabilidade: Furtividade\nDefesa da Chave: Vigor",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13133
     },
     "Mortalha": {
       "text": "Mortalha.\n\nAtributo: Perseverança A Mortalha geralmente é a Manifestação usada para propósitos defensivos.\n\nQuando o devorador de pecados usa a Mortalha, o vinculado permite que o plasma surja de seu geist a fluir sobre seu corpo, condensando-se em uma dura concha que protege de danos.O plasma do Geist flui para fora do corpo do devorador de pecados através de todos os poros, envolvendo seu corpo e formando uma armadura de plasma. Os resultados precisos variam de acordo com a Chave destrancada com a Manifestação. Além disso, devoradores de pecados geralmente personalizam as suas Mortalhas conforme cada um a veste. Um Devorador de pecados que favoreça a Mortalha primal será envolvido freqüentemente na silhueta de alguma grande criatura ameaçadora de musculos ondulados e pele felpuda ou cerdas, enquanto um que favoreça a Mortalha industrial poderia parecer usar armadura forjada de partes de carro rejeitadas ou metal enferrujado. Indiferentemente de sua aparecia ou efeitos, geralmente a Mortalha invisível a qualquer um exceto um Devorador de pecados ou um fantasma, ou, quem possa perceber que o caráter esta se defendendo. Outras criaturas sobrenaturais podem perceber a Mortalha com poderes apropriados, como Percepção de aura dos vampiros ou Visão de aura dos Magos.\n\nAtivação da Mortalha\n\nCusto: 1 plasma\n\nTeste: perseverança + (Habilidade Fundamental) + nivel de mortalha Mortalha\n\nAção: instantanea Resultados do teste\n\nFalha dramática: A tentativa de manifestar a Mortalha sai horrivelmente errada. O Devorador de pecados sofre um número de níveis de dano contundente igual ao seu nível de Mortalha e não poderá desbloquear a Mortalha pelo restante da cena.\nFalha: A tentativa de manifestar a Mortalha falha.\nSucesso: O Devorador de pecados manifesta sua Mortalha, que fornece um bônus de Armadura igual ao seu nível de Mortalha, além de quaisquer efeitos especiais conferidos pela Chave usada na ativação.\nSucesso excepcional: O nível de Mortalha do Devorador de pecados é considerado um ponto mais alto para fins de determinação de seu valor de Armadura.",
@@ -926,9 +926,9 @@
       "line": 13077
     },
     "Mortalha · linha 13149 · Mortalha do ultimo suspiro ••": {
-      "text": "O devorador de pecados é completamente imune a ataques baseados em gas ou sufocamento (mas não se afogamento) enquanto esta Mortalha estiver ativa.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13150
+      "text": "O Devorador de Pecados é completamente imune a ataques baseados em gás ou sufocamento (mas não a afogamento) enquanto esta Mortalha estiver ativa.\n\nContexto da Mortalha do Último Suspiro:\nAtributo: Determinação | Habilidade: Ocultismo\nAlém de fornecer Armadura igual aos sucessos de ativação, a Mortalha do Último Suspiro anula completamente qualquer dano resultante de extremos de frio e anula qualquer ataque baseado em Manifestações desbloqueadas pela Chave do Último Suspiro, a menos que o atacante tenha obtido mais sucessos de ativação com essa Chave do que o defensor obteve ao desbloquear a Mortalha.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13199
     },
     "Mortalha · linha 13154 · Mortalha do ultimo suspiro •••": {
       "text": "O devorador de pecados pode formar a Mortalha sua de ventos frios e amargos que infligem dados de dano contusivos iguais aos sucessos de ativação em qualquer um que o tocar ou quem ele tocar enquanto a Mortalha estiver ativa. Cada vez que o dano é inflingido, o devorador de pecados tem que pagar 1 ponto de plasma. Um teste de briga pode ser exigido para infligir este dano em um alvo resistindo, mas os dados de dano infligidos com este poder não pode completar um ataque de briga o devorador de pecados tem que escolher se vai golpear alvo ou o congelalo, mas ela não pode fazer ambos. Mortalha do ultimo suspiro\n\n•••• O devorador de pecados pode ignorar cmpletamente dano de eletricidade por fontes mundanas. Contra efeitos mágicos que infligem dano elétrico, o devorador de pecados adiciona o Ocultismo para o seu nivel de Armadura da Mortalha para determinar quão efetivo é o ataque.",
@@ -941,9 +941,9 @@
       "line": 13180
     },
     "Mortalha · linha 13197 · Mortalha da poeira sepucral ••": {
-      "text": "O devorador de pecados pode puxar a força da terra inflexível. Ele agora acrescenta a sua Força ao nivel de Mortalha para propósitos de determinar o seu nivel de armadura.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13198
+      "text": "O Devorador de Pecados pode extrair a força da terra inflexível. Agora ele adiciona seu Vigor ao seu nível de Mortalha para fins de determinar seu índice de Armadura.\n\nContexto da Mortalha da Poeira Sepulcral:\nAtributo: Determinação | Habilidade: Ocultismo\nAlém de fornecer Armadura igual ao nível de Mortalha, a Mortalha da Poeira Sepulcral também torna o Devorador de Pecados completamente imune a sufocamento (mas não a afogamento ou ataques de gás) e a qualquer dano infligido por ataques de agarrar.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13231
     },
     "Mortalha · linha 13203 · Mortalha da poeira sepucral •••": {
       "text": "O devorador de pecados pode fazer a sua Mortalha ficar particularmente resistente a pedra, terra e metal. Se atacado com um metal ou arma térrea, uma espada, balas, ou simplesmente uma pedra lançada, o devorador de pecados pode regredir qualquer dano na Mortalha de letal para contusão a um custo de 3 de plasma.\n\nMortalha da poeira sepucral\n\n•••• O devorador de pecados pode encanar o plasma pela sua Mortalha, fazendo a explodir em uma cascata de pó. O jogador devorador de pecados tem que testar (perseverança + autocontrole + sucessos de ativação). Qualquer um dentro de dez metros cujo vigor seja menor que os sucessos neste teste seja superado por começa tossirem e sufocar. Para o próximo turno, qualquer um dentro da área de efeito será reduzido um Dado de sorte em todos os testes e perderá a Defesa. Então, para o próximo (sucessos de ativação) turnos, qualquer personagem afetado, sofrerá uma penalidade –5 dados em todas as ações. Este efeito custa só 2 de plasma, mas termina a Manifestação imediatamente e potencialmente perigoso pois deixa o devorador de pecados vulnerável a dano. O devorador de pecados pode proteger os aliados do pó de engasgamento a um custo de 2 plasma por aliado protegido. Mortalha da´poeira sepucral\n\n••••• O devorador de pecados é tão afinado com a terra que ele pode transferir dano de qualquer fonte em Tão longo que o devorador de pecados esteja em contato com a terra ou não mais que (Psique) em metros sobre a terra, ele pode negar qualquer quantia de dano a um custo de 2 plasma por nível de vitalidade perdido. Se o ataque inflige dano agravado, o aumentos do custo vai para 4 plasma por nível de dano. A Mortalha Crematoria Uma Mortalha Crematoria ilumina a área que cerca o devorador de pecados com um fogo fantasmagórico que envolve o seu corpo. Em adição a bonificação de Armadura normal, o devorador de pecados pode ver na escuridão completa pela luz sobrenatural da Mortalha que ele gera. Claro que, desde que só devorador de pecados e fantasmas possam normalmente perceber uma Mortalha, só tais seres podem perceber a luz que a Mortalha gera. Assim, o devorador de pecados e os aliados podem se mover facilmente enquanto os inimigos permaneça na escuridão.",
@@ -951,14 +951,14 @@
       "line": 13204
     },
     "Mortalha · linha 13268 · Mortalha crematoria ••": {
-      "text": "O devorador de pecados pode ignorar totalmente os efeitos prejudiciais do fogo natural e calor. Contra fogo sobrenatural e calor, o devorador de pecados adiciona o Ocultismo para o nivel de armadura da Mortalha.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13269
+      "text": "O Devorador de Pecados pode ignorar totalmente os efeitos prejudiciais do fogo e do calor naturais. Contra fogo e calor sobrenaturais, o Devorador de Pecados adiciona seu Ocultismo ao índice de Armadura da Mortalha.\n\nContexto da Mortalha Crematória:\nAtributo: Determinação | Habilidade: Ocultismo\nAlém do bônus normal de Armadura, a Mortalha Crematória ilumina a área ao redor do Devorador de Pecados com um fogo fantasmagórico visível apenas para Devoradores de Pecados e fantasmas, permitindo que ele enxergue na escuridão completa.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13275
     },
     "Mortalha · linha 13275 · Mortalha crematoria •••": {
-      "text": "O devorador de pecados pode acender qualquer material inflamável com um toque a um custo de 1 plasma.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13276
+      "text": "O Devorador de Pecados pode incendiar qualquer material inflamável com um toque, ao custo de 1 ponto de plasma.\n\nContexto da Mortalha Crematória:\nAtributo: Determinação | Habilidade: Ocultismo\nA Mortalha Crematória envolve o corpo do Devorador de Pecados com fogo fantasmagórico, concedendo Armadura igual ao nível de Mortalha e permitindo enxergar na escuridão completa (a luz é percebida apenas por Devoradores de Pecados e fantasmas).",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13279
     },
     "Mortalha · linha 13279 · Mortalha crematoria ••••": {
       "text": "A aura do devorador de pecados agora queima os que se opoem a ela. Se o devorador de pecados tocar outra pessoa ou for tocado por outra pessoa, ele pode escolher a queimar com as chamas fantasmagóricas, infligindo vários dados de dano letais iguais aos sucessos em ativação, Cada vez que dano é infligido, o devorador de pecados tem que pagar 2 de plasma. Um teste de briga pode ser requerido em ordem a infligir este dano em um alvo resistindo, mas os dados de dano infligidos com este poder não podem completar um teste de briga o devorador de pecados tem que escolher se vai golpear seu alvo ou queimalo, mas ele não pode fazer ambos.",
@@ -981,9 +981,9 @@
       "line": 13323
     },
     "Mortalha · linha 13340 · Mortalha lácrimosa ••••": {
-      "text": "Gastando 2 de plasma, o devorador de pecados pode infligir dano de água em qualquer coisa inanimada ou dispositivo mecânico que ela tocar. O jogador do devorador de pecados tem que testar (perseverança + oficios + sucessos de ativação). Se o dispositivo for mecânico, aplique Durabilidade como normal. Se for eletrônico ou caso contrário vulnerável a água, a Durabilidade não se aplica ao ataque.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13341
+      "text": "Gastando 2 pontos de plasma, o Devorador de Pecados pode infligir dano por água a qualquer dispositivo inanimado e/ou mecânico que tocar. O jogador do Devorador de Pecados deve rolar Determinação + Ofícios + sucessos de ativação. Se o dispositivo for mecânico, aplique a Durabilidade normalmente. Se for eletrônico ou vulnerável de outra forma a danos por água, o ataque ignora a Durabilidade.\n\nContexto da Mortalha Lacrimosa:\nAtributo: Determinação | Habilidade: Ocultismo\nAlém de conceder Armadura igual ao nível de Mortalha, permite respirar debaixo d'água e adicionar os sucessos de ativação a todos os testes relacionados a nadar ou atuar submerso.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13319
     },
     "Mortalha · linha 13352 · Mortalha lácrimosa •••••": {
       "text": "Como pela versão de 3 pontos, a não ser que o devorador de pecados possa escolher pagar 3 de plasma ao invés de 1 para infligir dano contusivo automático igual aos( sucessos de ativação menos o vigor do alvo).\n\nA Mortalha Industrial\n\nHabilidade: oficios A Mortalha Industrial permite ao devorador de pecados a formar plasma em uma armadura a qual é particularmente resistente a ataques de natureza tecnológica. gastando reflexivamente 1 de plasma, o devorador de pecados pode dobrar o Armadura da Mortalha contra um único ataque do qual ele está atento que envolva um dispositivo humano ( feito pelo ser humano). Tais dispositivos podem incluir armas brancas (como uma faca ou espada), uma arma de fogo, ou qualquer outro ataque feito com um dispositivo tecnológico, se alguém tentar atropelar o personagem com um carro ou tentar bater em sua cabeça com um laptop.",
@@ -991,9 +991,9 @@
       "line": 13353
     },
     "Mortalha · linha 13377 · Mortalha industrial ••": {
-      "text": "O devorador de pecados pode abrir qualquer fechadura não mágica com a despesa de 1 de plasma. Se a fechadura for eletrônica, o jogador do devorador de pecados tem que testar Inteligência + Furto + (sucessos de ativação), aplicando as penalidade de anacrotecnologia.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13378
+      "text": "O Devorador de Pecados pode abrir qualquer fechadura não mágica gastando 1 ponto de plasma. Se a fechadura for eletrônica, o jogador do Devorador de Pecados deve rolar Inteligência + Furto + (sucessos de ativação), aplicando as penalidades de anacrotecnologia encontradas na pág. 111.\n\nContexto da Mortalha Industrial:\nAtributo: Determinação | Habilidade: Ofícios\nGastando 1 plasma reflexivamente, o Devorador de Pecados pode dobrar o índice de Armadura da Mortalha contra um único ataque conhecido que envolva um dispositivo feito pelo homem.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13342
     },
     "Mortalha · linha 13385 · Mortalha industrial •••": {
       "text": "O devorador de pecados pode fazer ele completamente invisível à maioria das formas de vigilancia eletrônica, inclusive máquinas fotográficas e dispositivos gravadores. Ele ainda pode ser descoberta se, por exemplo, o guarda de segurança observar uma mudança de objeto por si só ou uma porta que abre sem nenhuma razão a empurrar, mas o devorador de pecados ele não ira aparecer em qualquer forma de segurança eletrônica.",
@@ -1011,14 +1011,14 @@
       "line": 13414
     },
     "Mortalha · linha 13441 · Mortalha da paixão ••": {
-      "text": "O devorador de pecados pode fazer ele mais aterrorizante a outros, adicionando os sucessos de ativação como uma bonificação em dados para qualquer teste de Intimidação durante a cena.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13442
+      "text": "O Devorador de Pecados pode se tornar mais aterrorizante para os outros, adicionando os sucessos de ativação como dados de bônus em qualquer teste de Intimidação feito durante a cena.\n\nContexto da Mortalha da Paixão:\nAtributo: Determinação | Habilidade: Empatia\nAlém do bônus normal de Armadura, a Mortalha da Paixão permite adicionar o nível de Mortalha à Determinação ou ao Autocontrole para resistir a ataques mágicos que possam afetar a mente ou o estado emocional.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13383
     },
     "Mortalha · linha 13447 · Mortalha da paixão •••": {
-      "text": "O devorador de pecados pode moldar a sua aura para se ajustar ao estado emocional de qualquer um com quem ele interagir. O devorador de pecados pode gastar 1 ponto de plasma para adicionar os sucessos de ativação para a Mortalha como dados de bonificação para qualquer teste de manipulação ou presença durante a cena.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13448
+      "text": "O Devorador de Pecados pode moldar sua aura para se ajustar ao estado emocional de qualquer pessoa com quem interaja. Ele pode gastar 1 ponto de plasma para adicionar os sucessos de ativação da Mortalha como dados de bônus em qualquer teste de Presença ou Manipulação feito durante a cena.\n\nContexto da Mortalha da Paixão:\nAtributo: Determinação | Habilidade: Empatia\nAlém do bônus normal de Armadura, permite adicionar o nível de Mortalha à Determinação ou ao Autocontrole contra ataques mágicos mentais ou emocionais.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13387
     },
     "Mortalha · linha 13457 · Mortalha de paixão ••••": {
       "text": "O devorador de pecados pode atacar os inimigos com um toque psiquicamente devastador. Sempre que o devorador de pecados toca ou é tocado por outra pessoa, ele pode rolar vários dados de dano iguais (sucessos de ativação menos o autocontrole do objetivo). Se o teste obtiver tiver êxito, o alvo se torna emocionalmente fraco e perde um ponto de Força de vontade temporária por sucesso. Este ataque custa de 1 plasma. Ao contrário semelhantemente aos Poderes de mortalha, este efeito pode completar um teste de ataque. Quer dizer, o devorador de pecados pode golpear o alvo dele para inflija dano físico e também tente escoar a Força de vontade da vitima, embora o custo de plasma seja 3.",
@@ -1031,14 +1031,14 @@
       "line": 13477
     },
     "Mortalha · linha 13499 · mortalha fantasma ••": {
-      "text": "O devorador de pecados pode ocultar as suas próprias características da observação de outros. Qualquer um tentando se lembrar de qualquer coisa sobre o devorador de pecados aparentimente sofre uma penalidade de dados igual aos sucessos de ativação. Este efeito é automático a menos que o devorador de pecados escolha não ocultar as suas caracteristicas.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13500
+      "text": "O Devorador de Pecados pode ocultar suas próprias feições da observação de outras pessoas. Qualquer um que tente se lembrar de algo sobre a aparência do Devorador de Pecados sofre uma penalidade em dados igual aos sucessos de ativação. Este efeito é automático, a menos que o Devorador de Pecados escolha não ocultar suas feições.\n\nContexto da Mortalha Fantasma:\nAtributo: Determinação | Habilidade: Persuasão\nAlém dos benefícios normais de Armadura, permite adicionar a Manipulação à Defesa contra todos os ataques feitos por seres pensantes, pois a Mortalha distrai e perturba quem tenta ferir o personagem.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13424
     },
     "Mortalha · linha 13509 · Mortalha fantasma •••": {
-      "text": "O devorador de pecados pode causar fazer único alvo se esquecer tudo que uma vez aconteceu na presença do devorador de pecados. O jogador do devorador de pecados tem que testar Manipulação + Persuasão + (sucessos de ativação), resistido pela perseverança + Psique do alvo. Este poder custa 1 de plasma.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13510
+      "text": "O Devorador de Pecados pode fazer com que um único alvo esqueça tudo sobre ele assim que deixar sua presença. O jogador do Devorador de Pecados deve rolar Manipulação + Persuasão + (sucessos de ativação), resistido por Determinação + Psique do alvo. Este poder custa 1 ponto de plasma.\n\nContexto da Mortalha Fantasma:\nAtributo: Determinação | Habilidade: Persuasão\nAlém dos benefícios normais de Armadura, permite adicionar a Manipulação à Defesa contra todos os ataques feitos por seres pensantes.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13430
     },
     "Mortalha · linha 13519 · Mortalha fantasma ••••": {
       "text": "O devorador de pecados pode reformar a mortalha fantasma dele para enganar outros. Com este poder, o devorador de pecados pode escolher se embrulhar em uma ilusão que lhe permite parecer com outra pessoa. Compare os sucessos de ativação com o autocontrole de qualquer um com quem o devorador de pecados interage. Se os sucessos igualam ou excedem o autocontrole de um determinado personagem esse personagem acredita que o devorador de pecados é quem reivindica ele para ser. Os efeitos desta ilusão duram contanto que a Mortalha seja mantida. Esse poder custa 1 de plasma por pessoa ser enganada.",
@@ -1056,9 +1056,9 @@
       "line": 13575
     },
     "Mortalha · linha 13590 · Mortalha primal •••": {
-      "text": "O devorador de pecados pode reflexivamente gastar 1 de plasma para gerar garras plasmáticas ou garras que inflijam +2 dano letal. Contra fantasmas materializados, estas garras infligem dano agravado.\n\nAs garras são normalmente visível só para o devorador de pecados e fantasmas, mas os efeitos podem ser sentidos por qualquer um que o devorador de pecados ataque.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13591
+      "text": "O Devorador de Pecados pode gastar 1 ponto de plasma reflexivamente para gerar garras ou talões plásmicos que infligem +2 de dano letal. Contra fantasmas materializados, essas garras infligem dano agravado. As garras normalmente são visíveis apenas para Devoradores de Pecados e fantasmas, mas seus efeitos podem ser sentidos por qualquer pessoa que o Devorador de Pecados ataque.\n\nContexto da Mortalha Primal:\nAtributo: Determinação | Habilidade: Empatia com Animais\nEnquanto a Mortalha estiver ativa, o Devorador de Pecados pode gastar 1 plasma para adicionar seu Vigor à Armadura da Mortalha contra um único ataque de qualquer tipo.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13477
     },
     "Mortalha · linha 13601 · Mortalha primal ••••": {
       "text": "O devorador de pecados pode aumentar os seus Atributos físicos por um período estendido. Enquanto a Mortalha estiver ativa, o devorador de pecados pode gastar os sucessos de ativação em plasma, junto com 1 ponto de Força de vontade. Para cada plasma gasto, o devorador de pecados pode adicionar um ponto para a sua força, Destreza ou vigor, dividindo os pontos como desejar. Os efeitos duram pela a duração da Mortalha, e o devorador de pecados pode usar este poder uma vez por nivel de Mortalha.",
@@ -1071,14 +1071,14 @@
       "line": 13616
     },
     "Mortalha · linha 13639 · Mortalha estigmata ••": {
-      "text": "O devorador de pecados pode tocar agora fantasmas não manifestos e qualquer outro ser em Crepúsculo como se eles estivessem manifestados. Ele pode os prejudicar com um Ataque de briga bem sucedido.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13640
+      "text": "O Devorador de Pecados agora pode tocar fantasmas não manifestados e quaisquer outros seres do Crepúsculo como se estivessem manifestados. Ele pode feri-los com um ataque de Briga bem-sucedido.\n\nContexto da Mortalha Estigmata:\nAtributo: Determinação | Habilidade: Ocultismo\nEnquanto a Mortalha Estigmata estiver ativa, o Devorador de Pecados adiciona seu nível de Mortalha à sua Resistência contra todos os poderes de Númina usados contra ele por fantasmas e contra todos os efeitos de Manifestações usados contra ele por outros Devoradores de Pecados que afetem seu corpo, mente ou alma.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13507
     },
     "Mortalha · linha 13646 · Mortalha estigmata •••": {
-      "text": "Os benefícios do poder de 2 pontos agora se estendem a qualquer arma branca levada pelo devorador de pecados, lhe permitindo fazer ataques de Armamento contra seres em Crepúsculo.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13647
+      "text": "Os benefícios do poder de 2 pontos agora se estendem a quaisquer armas corpo a corpo portadas pelo Devorador de Pecados, permitindo que ele faça ataques de Armamento contra seres no Crepúsculo.\n\nContexto da Mortalha Estigmata:\nAtributo: Determinação | Habilidade: Ocultismo\nNo nível ••, o Devorador de Pecados pode tocar fantasmas não manifestados e outros seres do Crepúsculo como se estivessem manifestados, ferindo-os com Briga; com •••, armas corpo a corpo e ataques de Armamento também têm esse efeito.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13511
     },
     "Mortalha · linha 13653 · Mortalha estigmata ••••": {
       "text": "se encobrindo com uma capa de sangue , o devorador de pecados pode usar a mortalha estigmata para entrar em Crepúsculo durante um tempo limitado. O devorador de pecados pode se desmaterilazar à vontade e entra em Crepúsculo por um minuto por sucesso de ativação, embora ele possa terminar o efeito e se rematerializar à vontade. Este poder custa 3 de plasma e 1 de Força de vontade, mas o devorador de pecados pode escolher sofrer um nível de dano letal em lugar do custo de plasma da Força de vontade ou dois níveis de dano letal em lugar de ambos.",
@@ -1101,9 +1101,9 @@
       "line": 13722
     },
     "Mortalha · linha 13735 · Mortalha da quietude ••••": {
-      "text": "O devorador de pecados pode se fazer intangível o bastante para passar por uma parede ou outra barreira sólida. Fazendo isso requer uma turno insteiro de concentração e a despesa de 1 de plasma.\n\nA intangibilidade dura por uma ação completa.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 13736
+      "text": "O Devorador de Pecados pode se tornar intangível por tempo suficiente para atravessar uma parede ou outra barreira sólida. Fazer isso requer um turno completo de concentração e o gasto de 1 ponto de plasma. A intangibilidade dura por uma ação completa.\n\nContexto da Mortalha da Quietude:\nAtributo: Determinação | Habilidade: Furtividade\nAlém dos benefícios de Armadura, a Mortalha da Quietude adiciona o nível de Mortalha como dados de bônus em todos os testes relacionados a Furtividade enquanto estiver ativa.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 13569
     },
     "Mortalha · linha 13743 · Mortalha da quietude •••••": {
       "text": "O devorador de pecados pode se torne reflexivamente intangivel para se evadir de ataques físicos. Quando o devorador de pecados está sujeito a uma ataque de briga, Armas de fogo ou Armamento para qual a Defesa dele normalmente se aplicaria, ele pode gastar 3 plasma para permitir o ataque para passar pelo o seu corpo. Esta defesa só aplica a ataques com um ataque puramente físico, se o devorador de pecados for atacado com uma tocha flamejante, por exemplo, pode acalmar o fogo com a intangibilidade dele. Também, se o ataque é normalmente infligiria dano agravado, o custo de plasma aumenta para 5. Este poder é uma exceção aos limites normais em quanto plasma que um devorador de pecados pode gastar por turno. Se a psique do devorador de pecados não é alta o bastante para permitir ele a gastar 3 ou 5 plasma, ele ainda pode fazer isso quando ativar este poder, mas fazer isso custara também 1 ponto de força de vontade por ativação.",
@@ -1111,29 +1111,29 @@
       "line": 13744
     },
     "Destroçados": {
-      "text": "• Os destroçados: morte por violência - As vítimas de homicídio ou suicídio. Aqueles que receberam um grande trauma infligido por outros. Chave: Paixão e estigmata.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 2407
+      "text": "Os Destroçados: Morte por Violência\n\nEles são chamados de Os Ensanguentados e as Vítimas da Malícia. Quando a morte veio buscá-los, não foi o fim pacífico da velhice nem a agonia prolongada de uma doença. Os Destroçados terminam suas vidas em sangue e gritos, sangrando até o último suspiro em choque e terror. São as vítimas de assaltos que deram errado, de abusos que foram longe demais, de crimes de ódio, pequenas guerras, crimes passionais e da pura crueldade sanguinária de seus semelhantes. Não é de se admirar que Devoradores de Pecados Destroçados tendam a ser pessoas furiosas e amarguradas, e que os mementos ligados a este Limiar pareçam irradiar malícia e perigo.\n\nChaves Associadas: Paixão e Estigmata. Os Devoradores de Pecados Destroçados têm afinidade particular com os poderes de Paixão e Estigmata, pois tanto seu sangue quanto suas emoções estão repletos de energia de vida e morte que lhes permite afetar vivos e mortos.\n\nVanitas — Colagem de Cena de Crime (Morte por Violência): A criminalidade violenta está em alta. Uma adolescente é esfaqueada nos degraus de casa enquanto a primeira neve da estação começa a cair. Dois meninos levam uma rajada de balas através da janela da frente, tiros destinados ao pai criminoso. Alguém espanca uma idosa até a morte pela carteira. Uma esposa sufoca o marido pela infidelidade. Violência gera violência, e tudo isso deixa um registro — em especial, cada ato de violência cria uma cena de crime, e cenas de crime geram fotos. Um Devorador de Pecados cujo Limiar seja o da violência pode se esforçar para coletar fotos de cenas de crime, pregando-as todas em um quadro de cortiça mantido trancado em seu apartamento. Às vezes ele o retira, observa todas as vidas perdidas e o sangue derramado, e não consegue deixar de pensar na bala em sua espinha ou na faca que tentou abrir um segundo sorriso em sua garganta. Tais reflexões renovam seu propósito, recuperando Força de Vontade.\n\nLamento: Devoradores de Pecados com o Limiar dos Destroçados costumam reunir relatos furiosos de mortes violentas, nos quais o autor expressa sua dor e indignação.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 1663
     },
     "Silenciosos": {
-      "text": "• O Silenciosos: Morte por privação - Aqueles que morreram por falta de algo fundamental: fome, asfixia, desidratação ou mágoas. Chave: Quietude e ultimo suspiro.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 2412
+      "text": "Os Silenciosos: Morte por Privação\n\nEles são chamados de Os Famintos e as Vítimas da Negligência. Quando a morte os levou, não foi rápida nem indolor, embora talvez pudesse ser chamada de misericordiosa. Os Silenciosos terminam suas vidas em sofrimento e em uma necessidade desesperada e dolorosa. São o mineiro preso em um desmoronamento, esperando o inevitável enquanto o oxigênio se esgota. São as crianças de barriga inchada em campos de refugiados que não veem comida há meses. São a garota que, rejeitada pelo amor de sua vida, engole um frasco dos remédios da mãe e meia garrafa de vodca. Os Silenciosos fazem jus ao nome: Devoradores de Pecados com este Limiar tendem a ser sombrios e lacônicos, e os mementos que carregam a marca dos Silenciosos são facilmente ignorados, mesmo à vista de todos.\n\nChaves Associadas: Quietude e Último Suspiro. Os Silenciosos têm aptidão para os poderes da Quietude, habilidades que lhes permitem desaparecer da percepção, e do Último Suspiro, vazio e impiedoso como suas mortes.\n\nVanitas — A Mesa de Oferendas (Morte por Privação): Alguém que perece de sede e fome conhece o valor da comida e da água ao apagar e desaparecer. Assim, um Devorador de Pecados que quase morreu dessa forma pode retornar ao mundo sabendo que deve criar seu próprio altar no estilo do Dia dos Mortos. A mesa é repleta de alimentos: milho, pão seco, cabaças e outras frutas, doces duros e coloridos. Velas tremulam, cada uma decorada com o rosto de um santo, de Maria ou de Jesus. Caveiras de açúcar alinham as bordas. Bacias de água aguardam para saciar a sede dos mortos privados. Também há lembranças mais pessoais: fotos do Devorador de Pecados e de sua família, uma carta de amor de uma namorada morta, uma joia. Toda a mesa e suas oferendas são brilhantes, potentes e vibrantes: um lembrete da vida, do que se pode perder e do que se precisa para continuar vivo — comer, beber, lembrar. Sobre isso o Devorador de Pecados medita para recuperar o ânimo e a Força de Vontade.\n\nLamento: Os Silenciosos leem palavras que gotejam remorso e sentimentos de culpa pela suposta falha do autor em ajudar um ente querido em necessidade.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 1677
     },
     "Presas": {
-      "text": "• As Presas: morte pela Natureza - As vítimas pela exposição (clima) ou por animais, que foram mortos pelos selvagens.\n\nChave: Primal e poeira sepucral.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 2417
+      "text": "As Presas: Morte pela Natureza\n\nEles são chamados de Os Devorados e Afogados e as Vítimas dos Elementos. Quando a morte os chamou para casa, não foi a crueldade nem a indiferença humana que os reivindicou, mas a natureza imparcial da presa vermelha e da garra ensanguentada. São o sem-teto que morre congelado todo inverno, o marinheiro arrastado ao mar durante uma tempestade e perdido nas profundezas. São o trilheiro atacado até a morte por feras selvagens e o bêbado adormecido, fundo demais na garrafa para notar quando o cigarro cai de seus lábios e incendeia o carpete. Suas mortes abrem as Presas para uma visão mais primal e (segundo eles) mais verdadeira do mundo, onde o ser humano é a caça e a morte é o predador de topo. Mementos com este Limiar parecem primais e primitivos, intensos com morte, sexo e os mistérios das eras.\n\nChaves Associadas: Primal e Poeira Sepulcral. Algumas Presas estão sintonizadas com os poderes da Primal, aqueles que recorrem ao antigo ciclo de vida, morte e renascimento, enquanto outras são dotadas dos poderes da Poeira Sepulcral, que ecoam a força mortal da própria terra.\n\nVanitas — Taxidermia de Atropelamento (Morte pela Natureza): Às vezes, um cervo salta na frente de um carro, atinge o motorista e morre no acostamento; em ocasiões muito raras, porém, ele sobe pelo capô, atravessa o para-brisa e seu corpo pesado (um cervo-de-cauda-branca pode chegar a cerca de 135 kg) quebra o pescoço ou decapita o motorista. Neste vanitas, o motorista sobrevive (ou melhor, morre e retorna fundido a um geist como Devorador de Pecados), consegue recuperar o cervo quebrado e, com a ajuda de um amigo, faz uma taxidermia improvisada. Não é uma montagem perfeita, mas o corpo inteiro do animal — torto e quebrado — fica no centro do cômodo, parecendo doente e derrotado. O Devorador de Pecados pode meditar sobre a carcaça preservada para recuperar a Força de Vontade perdida.\n\nLamento: As Presas analisam linhas cheias de horror diante do pensamento de cair na cadeia alimentar ou de uma morte lenta à mercê dos elementos.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 1693
     },
     "Enfermos": {
-      "text": "• Os Enfermos: morte por doença - vítimas da peste, os tomado pela doença.\n\nChave: Fantasmagórica e lacrimosa.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 2421
+      "text": "Os Enfermos: Morte por Peste\n\nEles são chamados de Os Devastados e as Vítimas da Praga. Quando o toque gelado da morte os encontra, é a falha de seus próprios corpos que os condena. São a criança tomada pelo câncer, morrendo aos poucos em uma enfermaria de hospital. São o diabético que acidentalmente injeta insulina demais e o médico dos Médicos Sem Fronteiras que morre em algum lugar remoto da cólera que foi até lá curar. Os Vinculados deste Limiar já não se contentam em suportar a adversidade: eles a desafiam, colocando-se contra inimigos e investigando mistérios com a persistência de um médico dedicado. Mementos com este Limiar parecem impuros, impregnados do cheiro de feridas abertas e outras coisas repugnantes.\n\nChaves Associadas: Fantasma e Lacrimosa. Os Enfermos são abençoados com os dons Fantasmas de ilusão e alucinação e com o comando Lacrimoso sobre águas frias e sem vida.\n\nVanitas — O Armário de Germes (Morte por Doença): Uma legião antiga de enfermidades leva por caminhos diferentes ao mesmo destino: vômito de sangue, dormência e paralisia, coração falhando, pulmão colapsando, pus e tumores. Todo paciente doente tem seu sangue coletado em algum momento, além de urina e outros fluidos testados sem trégua. O Devorador de Pecados pode ter um informante dentro do hospital e, sempre que surge um caso novo e interessante, alguém desvia um pequeno frasco de sangue, urina ou secreção para ele. O Devorador de Pecados os guarda em um armário, frascos pequenos e organizados, alinhados como um porta-temperos, todos limpos e rotulados — um local para refletir sobre a fragilidade da forma humana.\n\nLamento: Os escritos coletados pelos Enfermos são frequentemente os mais coerentes, pois a doença costuma dar bastante aviso antes do ato final.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 1711
     },
     "Esquecidos": {
-      "text": "• O Esquecidos: Morte por acaso - Vítimas de acidentes arrepiantes, aqueles quem estavam simplesmente no lugar errado, na hora errada. Chave: Industrial e crematória.",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 2424
+      "text": "Os Esquecidos: Morte por Acaso\n\nEles são chamados de Os Fulminados e as Vítimas do Infortúnio. A morte não os procura; em vez disso, tropeça neles ao acaso, totalmente imprevisível em seus caprichos. São o homem atingido por um raio vindo de um céu nublado, o operário decapitado por uma máquina de fábrica mal conservada. São as chances de um em um milhão, o medicamento que reage com isto e aquilo e de repente se torna um veneno mortal, o escorregão desajeitado que vira uma queda com o pescoço torcido em um ângulo impossível. O puro capricho de seu fim dá aos Esquecidos a sensação de que a vida não passa de uma aposta e de que devem lançar os dados com a maior frequência possível. Os mementos dos Esquecidos, mesmo os mais inofensivos, dão a impressão de que a qualquer momento poderiam causar um acidente trágico e inconcebível.\n\nChaves Associadas: Industrial e Crematória. Os Esquecidos compartilham sua natureza caprichosa com os humores às vezes aleatórios da tecnologia e do fogo, o que lhes confere ligação com os poderes de Industrial e Crematória.\n\nVanitas — Jazz Morto (Morte por Acaso): O jazz tem regras, mas são as regras do caos. O ritmo pode ser arrítmico, em compasso irregular; a síncope é a medida musical da surpresa, da desordem errática organizada. Um Devorador de Pecados dos Esquecidos pode compor uma peça de jazz, pendurá-la emoldurada na parede atrás de um vidro e, às vezes, pegar seu instrumento para tocar o que vê na partitura. Mas é só um ponto de partida: ele sempre termina em um lugar diferente, a música sempre se desvia e o acaso cria um som doce.\n\nLamento: Uma descrença atordoada preenche as composições desconexas dos Esquecidos; uma coisa é rir de uma notícia de morte bizarra no jornal, mas outra completamente diferente é quando essa morte se torna pessoal.",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 1727
     },
     "Criação": {
       "text": "Modelo de devorador de pecados, Referência Rápida Esta parte resume o processo para adicionar o modelo Devorador de pecados para criação de um personagem mortal. Use-o juntamente com as regras para mortais do Livro de Regras do Mundo de Trevas.\n\nAr quetipo Selecione um arquétipo para representar o seu relacionamento com sua segunda vida.\n\nCeifeiro - Você é obrigado a escolher quem vive e quem morre.\n\nCelebrante - Tendo visto a morte, abrase a vida em sua plenitude.\n\nGuardião - Você guarda as portas entre a vida e a morte.\n\nEnlutada - Você se alimentam as paixões de vítimas ou dos mortos.\n\nColecionador de ossos - Você usa o seu poder espectral para tornar este mundo mais confortável.\n\nAdvogado - Você é obrigado a ajudar os mortos com negócios inacabados.\n\nNecromante - Você é fascinado pelo ocultismo da morte e do outro lado.\n\nPeregrino - Você busca a purificação de si e aos outros para facilitar todas as transições.\n\nLimiar\n\nEscolha qual tipo de morte quase levou você, o que influencia o seu poder.\n\nO Destroçados - morte por violência Os Silenciosos - A morte por privação As Presas - Morte por Natureza Os enfermos - Morte por Doença Esquecidos - Morte por Acaso Chaves Você começa a jogar com duas chaves.\n\nEscolha uma das opções concedidas pelo seu limiar, e a outro de sua escolha para representar o poder de sua chave da vida com o Geist.\n\nDestroçados - Estigmata ou Paixão Silenciosos - Quietude ou ultimo suspiro Presa - Primal ou poeira sepucral Enfermos - Fantasma ou lacrimosa Esquecidos - Industrial ou crematoria Manifestações Escolha três pontos de manifestações, os poderes fantasmagóricos concedida pelo Geist.\n\nVocê pode dividir entre estes pontos 1-3 Manifestações à sua escolha.\n\nO ossário oferece controle sobre um ambiente imediato, geralmente por desencadear efeitos de “assombração”.\n\nO membrana remodela o próprio corpo, geralmente em formas esotéricas e assustadoras.\n\nA maldição atinge os inimigos com maldições estranhas e doenças, ou influencia suas mentes.\n\nA Marionete controla objetos físicos, animais e até mesmo outras pessoas.\n\nA Oraculo concede Grandes Poderes sensoriais, clarividência, e até mesmo habilidades precognitivas.\n\nA Furia é a capacidade de atacar outras pessoas com poder, bruto.\n\nA mortalha governa os efeitos que alteram ou melhorar o próprio corpo, de alguma forma, na maioria das vezes de uma forma de proteção.\n\nPsique do personagem começa em 1, mas pontos vantagem podem ser gastos para aumentá-la.\n\nVantagem\n\nNovas Vantagens para Devorador de pecados incluem Cerimônias (• +), assombrações (especial) e Memento (• +). Custos por Ponto de Experiência\nAtributo: Novos pontos x 5\nHabilidade: Novos pontos x 3\nEspecialização de Habilidade: 3\nNova Chave: 10\nManifestação: Novos pontos x 6\nVantagem (Mérito): Novos pontos x 2\nPsique: Novos pontos x 8\nSinergia: Novos pontos x 3\nForça de Vontade: 8",
@@ -1166,9 +1166,9 @@
       "line": 6204
     },
     "Experiência": {
-      "text": "para aumentá-la.\n\nVantagem\n\nNovas Vantagens para Devorador de pecados incluem Cerimônias (• +), assombrações (especial) e Memento (• +). custos por Ponto de experiência Caracteristica Custo em experiencia Atributo Novo indice X5 Habilidade Novo indicice X3 especialidade 3 pontos Nova chave 10 pontos Manifestação Novo indice X6 Vantagem Indice X2 Psique Novo indice X8 Sinergia Novo indice X3",
-      "book": "Gesist os Devoradores de Pecados 1ed resumido PTBR",
-      "line": 2775
+      "text": "Custos em Pontos de Experiência\n\nCaracterística — Custo:\n- Atributo: Novos pontos x 5\n- Habilidade: Novos pontos x 3\n- Especialização de Habilidade: 3\n- Nova Chave: 10\n- Manifestação: Novos pontos x 6\n- Vantagem (Mérito): Novos pontos x 2\n- Psique: Novos pontos x 8\n- Sinergia: Novos pontos x 3\n- Força de Vontade: 8\n\nNotas de Criação (pág. 65):\n- Psique: A Psique do personagem começa em 1, mas pontos de Vantagem (Mérito) podem ser gastos para aumentá-la.\n- Vantagens: Novas Vantagens para Devoradores de Pecados incluem Cerimônias (•+), Refúgio (especial) e Memento (•+).",
+      "book": "Geist the Sin Eaters 1ed (Crônica das Trevas) inglês",
+      "line": 5461
     },
     "Cerimônias · Visão Final": {
       "text": "Há lendas que a última coisa que alguém vê diante de seus olhos quando morrem é permanentemente gravadas em suas retinas. Esta cerimônia permite que o Devorador de Pecados veja essa visão final.\n\nEstas imagens são sempre do ponto da pessoa que morreu. O limite e exatamente aquilo que a pessoa viu, nem mais nem menos. Se alguém foi baleado nas costas, todos os Devoradores de Pecados vê é o mundo que parece ser puxado repentinamente e depois o chão subindo até encontrar a pessoa como ela caiu.\n\nEsta cerimónia só fornece informação visual, o ritualista não pode ouvir tudo o que foi dito.\n\nRealizando a Cerimônia: Esta cerimônia exige que o Devorador de Pecados toque o cadáver e olhe em seus olhos mortos.\n\nO cadáver não pode estar morto a mais de três dias, mas mesmo se os olhos secaram ou forem bicados por corvos, o Devorador de Pecados ainda pode usar esta cerimônia. Mesmo assim, ele só pode revelar o que a vítima viu: uma vítima cega, ou uma que estava com os olhos vendados ou em um espaço totalmente escuro, quando ela morreu, vai mostrar o limite da visão naquele momento, mas a escuridão. Esculpir ou remover olhos do para que a Visão final não seja usada e uma técnica para um assassino Devorador de Pecados e alguns dos fantasmas mais espertos.\n\nParada de Dados: Psyche + Raciocinio\n\nAção Extendida: ( Numero alvo 3)\n\nIncrementação de Tempo: The Devorador de Pecados fazer um teste a cada turno.\n\nResultado do teste.\n\nFalha Dramática: Todos os sucessos são perdidos. . a cerimônia falha, proporcionando nenhuma informação ao Devorador. Além disso, os olhos do cadáver murchar e não pode ser usado na cerimônia novamente.\n\nFalha: Nenhum sucesso e acumulado.\n\nSucesso: O Devorador de Pecados vê tudo que o cadáver viu durante o ultimo momento de vida. O jogador pode examinar cuidadosamente esta imagem, deixá-la lenta, congelar, ou repetir a imagem como desejado. No entanto, ele deve olhar fixamente nos olhos do cadáver durante todo tempo. Além disso, o ritualista vê tudo exatamente como o cadáver viu, se o cadáver era míope e sem óculos todas as imagens serão borradas.\n\nÊxito Excepcional: O Devorador de Pecados pode ver o que o cadáver fez durante seus últimos três minutos de sua vida. O Devorador de Pecaodos pode examinar e reproduzir estas imagens.\n\nModificadores sugeridos Situação do modificador +2 O cadáver morreu menos de uma hora atrás +1 Os olhos do cadáver estavam cobertos ou fechada logo após sua morte -1 Esta cerimonia foi feita com sucesso no cadáver anteriormente -2 Os olhos do cadáver começaram a se deteriorar ou que tenham sido bicadas por pássaros ou comido por insetos.",
