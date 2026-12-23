@@ -1,0 +1,355 @@
+{
+  "Décima Quarta Geração": {
+    "title": "Décima Quarta Geração",
+    "text": "Defeito Físico (2 pontos). Você foi gerado há alguns anos por um membro da 13ª Geração. Apesar de poder ter até dez pontos de sangue em seu corpo, você só pode usar oito deles para cicatrizar ferimentos, aumentar Atributos ou ativar as Disciplinas que exigem vitae. Contudo, você ainda pode usar os dois últimos pontos de sangue para outros fins. O custo em pontos de sangue para despertar ao anoitecer, criar ou sustentar carniçais e formar laços de sangue é igual ao dos outros vampiros.\n\nVocê não é capaz de elevar nenhuma Disciplina acima do Nível Quatro.\n\nCerca de metade dos vampiros de 14ª Geração se torna Caitiff; o restante pertence ao clã de seu senhor. Ao criar um personagem de 14ª Geração, você pode decidir se o vampiro tem um clã ou é Caitiff. Se uma criança da noite de 14ª Geração for Abraçada durante uma história por um senhor de 13ª Geração, há 50 por cento de chance de tornar-se Caitiff.\n\nMuitos vampiros de 14ª Geração também possuem outros Defeitos relacionados ao seu sangue fraco, especialmente o Defeito Sangue Fraco propriamente dito. Ter este Defeito impede a compra do Antecedente Geração e não permite iniciar o jogo com Status.",
+    "details": [
+      "Tipo: Defeito Físico · 2 pontos (definidor de perfil)",
+      "Reserva de sangue: 10 pontos (8 utilizáveis em Disciplinas, cura e aumento de Atributos; 2 reservados para despertar)",
+      "Limite de Disciplina: Nível 4",
+      "Acesso exclusivo: Antecedente Visão Interior e criação de Disciplinas Pessoais",
+      "Proibido: Antecedente Geração e Status inicial"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, pp. 71 e 76",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5590",
+    "language": "pt-BR"
+  },
+  "Décima Quinta Geração": {
+    "title": "Décima Quinta Geração",
+    "text": "Defeito Físico (4 pontos). Sua vitae é tão fraca que só seis dos seus dez pontos de sangue podem ser usados na ativação de Disciplinas, na cicatrização ou no aumento de Atributos. No caso dessas funções, você é obrigado a gastar dois pontos de sangue para obter o efeito que um vampiro normal conseguiria com um. (O custo para despertar ao anoitecer continua a ser de um ponto de sangue.) E mais, você não é capaz de criar nem de sustentar carniçais, formar laços de sangue ou gerar uma criança da noite. Você pode usar os quatro pontos de sangue remanescentes para sobreviver ao dia e despertar a cada noite, e nada mais.\n\nTodos os vampiros de 15ª Geração são Caitiff, sem exceção. A Maldição de Caim se enfraqueceu tanto que, a partir dessa geração, o Sangue não é mais capaz de ratificar as afinidades especiais que definem os clãs.\n\nVocê não é capaz de elevar qualquer Disciplina acima do Nível Três. Todavia, o enfraquecimento da Maldição de Caim tem suas compensações (o que distingue este Defeito do Defeito Sangue Fraco propriamente dito). A luz do sol inflige dano letal em vez de agravado, como acontece com os outros vampiros: pode ser absorvido com Vigor sem Fortitude, causa no máximo três níveis de vitalidade por turno, e a dificuldade de Rötschreck pela luz solar é reduzida em 2 pontos (fogo continua causando dano agravado e Rötschreck normal; uma falha crítica na absorção solar faz o vampiro pegar fogo). Você consegue manter a comida e a bebida dos mortais no estômago durante cerca de uma hora; outros vampiros vomitariam imediatamente se tentassem (a menos que tivessem a Qualidade Ingerir Comida). O mais estranho de tudo é que você pode até ter um filho à maneira humana normal — um dhampir.",
+    "details": [
+      "Tipo: Defeito Físico · 4 pontos (definidor de perfil)",
+      "Clã: Sempre Caitiff",
+      "Reserva de sangue: 10 pontos (6 utilizáveis com custo dobrado; 4 reservados para despertar)",
+      "Limite de Disciplina: Nível 3",
+      "Luz solar: dano letal absorvível com Vigor (máx. 3 níveis/turno; -2 na dificuldade de Rötschreck)",
+      "Proibido: Geração, Status inicial, criar/sustentar carniçais, laços de sangue e Abraço"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 1, p. 32 e cap. 3, pp. 71 e 76",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5604",
+    "language": "pt-BR"
+  },
+  "Sangue Fraco": {
+    "title": "Sangue Fraco",
+    "text": "Defeito Físico (4 pontos). A Maldição de Caim no seu sangue é fraca. Apesar de sofrer todos os efeitos adversos do vampirismo, desde a necessidade de sangue ao dano agravado infligido pela luz do sol, você não recebe todas as compensações em termos de poderes sobrenaturais. Você é capaz de gastar pontos de sangue para cicatrizar ferimentos, aumentar Atributos ou ativar as Disciplinas que precisam deles, mas todos os custos em pontos de sangue são dobrados.\n\nAlém disso, sua vitae não consegue sustentar carniçais nem formar laços de sangue. Ao tentar gerar uma prole, você tem apenas 20 por cento de chance de sucesso. Em caso de fracasso, o Abraço deixa você às voltas com um cadáver inconveniente.\n\nPara os vampiros de 14ª Geração, este Defeito é comum, mas não obrigatório. Vampiros de 15ª Geração já possuem essa fraqueza incluída no Defeito de geração. Vampiros de gerações mais baixas podem adquirir Sangue Fraco, mas não ganham acesso ao Antecedente Visão Interior nem à capacidade de criar novas Disciplinas.",
+    "details": [
+      "Tipo: Defeito Físico · 4 pontos",
+      "Custos em sangue: dobrados para cura, Atributos e Disciplinas",
+      "Abraço: 20% de chance de sucesso; não sustenta carniçais nem laços de sangue"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 76",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5626",
+    "language": "pt-BR"
+  },
+  "Visão Interior": {
+    "title": "Visão Interior",
+    "text": "Antecedente exclusivo de vampiros de 14ª e 15ª gerações. Alguns vampiros de sangue fraco têm uma intuição excepcional a respeito das tramas e intrigas dos vampiros mais velhos. Têm estranhos palpites e sonhos proféticos, deixam escapar nomes que não deveriam conhecer e, às vezes, chegam a ter visões inquietantes da Gehenna. Outros nomes incluem Prognosticação ou sentir as vibrações; os portadores são chamados videntes (ou oráculos, délficos, sibilinos, sonhadores, médiuns ou bisbilhoteiros).\n\nA Visão Interior tem origem na experiência de quase-morte do Abraço e revela somente informações sobre tramas e conflitos promovidos por vampiros (a Jyhad e intrigas secundárias). Na maioria das vezes, as profecias são vagas, simbólicas ou metafóricas — quanto mais poderosos os vampiros envolvidos, menos direta é a visão. Se um vidente reduzir sua geração por diablerie, perde este dom.\n\nNíveis:\n• A estranha sensação ocasional\n•• Intuitivo\n••• Visionário\n•••• Sobrenatural\n••••• Ninguém mais, além de você e dos próprios Antigos, enxerga tão bem os movimentos da Jyhad.\n\nVisão Interior espontânea: ocorre a critério do Narrador, testando dados iguais ao nível de Visão Interior (dificuldade 6).\nFalha crítica: informações convincentes, mas inteiramente falsas.\nFalha: nada.\n1 sucesso: uma vaga sensação de que há ali um significado obscuro.\n2 sucessos: noção de que uma pessoa, objeto ou acontecimento é importante (um nome, rosto ou imagem simbólica, sem explicações).\n3 sucessos: pistas de tramas obscuras em símbolos e enigmas confusos; ao menos um detalhe significativo revelado com clareza.\n4 sucessos: informações significativas reveladas com clareza, mas incompletas (talvez uma cena breve sobre um Antigo ou o destino na Gehenna).\n5 sucessos: detalhes perigosos; as motivações de uma pessoa são reveladas em sua totalidade e os principais participantes de um conflito são identificados, sem explicações.\n\nVisão Interior deliberada: o jogador pode tentar provocar um pressentimento ou visão sobre uma pessoa ou situação testando Visão Interior contra dificuldade 8. Repetir o assunto em outra cena eleva a dificuldade para 9 e depois para 10 (retorna a 8 apenas no início de um novo capítulo). É possível testar assuntos genuinamente distintos na mesma história. Falhar ou obter falha crítica em dois testes de Visão Interior na mesma cena deixa o personagem exausto e incapaz de usar o poder pelo resto da história.\n\nVisão Interior grupal: um grupo de videntes pode combinar esforços sob algum ritual divinatório aceito pelo grupo (tarô, ouija, etc.). Cada participante gasta 1 ponto de Força de Vontade (sem somar sucessos automáticos) e rola Visão Interior contra dificuldade 8, agrupando sucessos e também os 1s obtidos. Se a Visão Interior grupal obtiver 6 ou mais sucessos, ocorre Choque Pós-Visionário: todos testam Força de Vontade (dificuldade igual ao número de sucessos); quem falhar entra em torpor involuntário.\n\nCombinação com Disciplinas: Sentidos Aguçados (Auspícios 1) pode disparar visões espontâneas diante de ameaças ligadas à Jyhad. Com Toque do Espírito (Auspícios 3), cada 2 sucessos (arredondando para baixo) reduzem em 1 a dificuldade de Visão Interior deliberada sobre um objeto ligado à Jyhad. Com Olhos do Caos (Demência 3), cada sucesso em um poder reduz em 1 a dificuldade do outro (dependendo de qual for usado primeiro).\n\nVisão Interior e Torpor: entrar em torpor involuntário (inclusive por Choque Pós-Visionário) pode desencadear premonições espontâneas. Se o jogador interpretar intensamente o dom, o Narrador pode premiá-lo com +1 ponto de Visão Interior (até o máximo de 5). Induzir torpor deliberadamente conta como teste deliberado.",
+    "details": [
+      "Exclusivo: 14ª e 15ª gerações (perdido em caso de diablerie)",
+      "Espontânea: Visão Interior (dif. 6)",
+      "Deliberada: Visão Interior (dif. 8 → 9 → 10; 2 falhas na cena = exaustão pela história)",
+      "Grupal: 1 Força de Vontade por vidente, dif. 8; 6+ sucessos exigem teste contra torpor"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, pp. 73–76",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5226",
+    "language": "pt-BR"
+  },
+  "Anos Devastadores": {
+    "title": "Anos Devastadores",
+    "text": "Defeito Sobrenatural (2 pontos). A Maldição de Caim não lhe concedeu a imortalidade. Você ainda envelhece, só que bem devagar: talvez um ano mortal para cada vinte anos no calendário. Em geral, você nem ninguém consegue notar, mas você acabará envelhecendo e morrendo.\n\nO processo de envelhecimento acelera às vezes. Como no caso de um carniçal, seu envelhecimento retardado pode recomeçar num segundo. Toda vez que cicatrizar ferimentos agravados, você envelhecerá um ano no decorrer de um único dia de sono. Pode até parecer pouco, mas fará muita diferença no decorrer de um século. É um grande incentivo para evitar a luz do sol, o fogo e as presas de outro vampiro.",
+    "details": [
+      "Tipo: Defeito Sobrenatural · 2 pontos",
+      "Efeito: envelhece ~1 ano a cada 20 anos e +1 ano por dano agravado curado"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 77",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5642",
+    "language": "pt-BR"
+  },
+  "Aversão ao Sangue": {
+    "title": "Aversão ao Sangue",
+    "text": "Defeito Mental (4 pontos). A própria ideia de beber sangue é repugnante e deixa você enjoado — bastante inconveniente para um vampiro. Para manter o sangue no seu sistema digestivo até absorvê-lo, você precisa passar num teste de Vigor contra dificuldade 8. Uma falha leva à repentina, humilhante e extremamente nojenta perda de todos os pontos de sangue consumidos recentemente por meio de vômito.\n\nA única maneira de evitar a náusea é alimentar-se durante o frenesi. Nesse estado terrível, quando a Besta assume completamente o controle, você consegue manter o sangue. No entanto, além do constrangimento social, o frenesi tende a ameaçar a Máscara.",
+    "details": [
+      "Tipo: Defeito Mental · 4 pontos",
+      "Teste: Vigor (dif. 8) para reter sangue ingerido fora de frenesi"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 77",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5654",
+    "language": "pt-BR"
+  },
+  "Fraqueza de Clã": {
+    "title": "Fraqueza de Clã",
+    "text": "Defeito Sobrenatural (2 pontos). Este é para os Caitiff. Mesmo que não tenha se tornado um membro integral do clã do seu senhor e não possa usufruir da redução no custo das respectivas Disciplinas, você ainda sofre da fraqueza natural do clã. E mais, alguns Caitiff simplesmente reproduzem uma fraqueza de clã espontaneamente, sem nenhuma relação com a ancestralidade.\n\nApesar de ajudar um vampiro a fingir que pertence a um determinado clã, este Defeito pode ser fatal caso o portador não saiba do que se trata ou desconheça o que outros vampiros possam pensar a respeito — por exemplo, no caso da notória fraqueza do clã Lasombra.",
+    "details": [
+      "Tipo: Defeito Sobrenatural · 2 pontos",
+      "Restrição: exclusivo de Caitiff; não concede afinidade com Disciplinas do clã"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 77",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5668",
+    "language": "pt-BR"
+  },
+  "Decrepitude": {
+    "title": "Decrepitude",
+    "text": "Defeito Sobrenatural (3 pontos). A Maldição de Caim mantém a maioria dos vampiros numa estase intemporal, reparando qualquer dano que possam sofrer. No seu caso, a Maldição nem sempre tem sucesso total ao reparar os danos. Ao se recuperar de dano agravado, o jogador precisa fazer um teste de Vigor. A dificuldade é igual a 5 mais o número atual de níveis de dano sofridos. (Por exemplo, se você tiver recebido dois níveis de vitalidade em dano agravado, a dificuldade será 7. Depois de recuperar um nível, a dificuldade cai para 6.)\n\nFalhar significa que, apesar de recuperar o nível de vitalidade, seu corpo ainda demonstra sinais do ferimento — cabelo queimado que não volta a crescer ou uma cicatriz permanente. Uma falha crítica implica na perda de 1 ponto em algum Atributo Físico ou em Aparência, à escolha do Narrador.\n\nVocê pode reparar esse dano se conhecer um cirurgião plástico habilidoso — ou um agente funerário — que saiba sobre a Máscara. A dificuldade para se recuperar dos ferimentos provocados pelo cirurgião é 6, mas outra falha crítica pode deixá-lo pior do que antes. Com a passagem das décadas e a redução dos Atributos, a deterioração se manifesta até tornar o vampiro um cadáver ambulante e trôpego. (Consulte o Defeito Físico de 5 pontos Pele Cadavérica em Vampiro: A Máscara para uma versão mais grave.)",
+    "details": [
+      "Tipo: Defeito Sobrenatural · 3 pontos",
+      "Teste: Vigor (dif. 5 + níveis atuais de dano agravado) ao curar cada nível",
+      "Falha: cicatriz/marca permanente · Falha crítica: -1 em Atributo Físico ou Aparência"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, pp. 77–78",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5679",
+    "language": "pt-BR"
+  },
+  "Sem Presas": {
+    "title": "Sem Presas",
+    "text": "Defeito Físico (2 pontos). Seu Abraço não deu certo: a Maldição de Caim fez de você um vampiro... mas não lhe deu presas! Você é obrigado a usar uma faca, uma seringa ou algum outro instrumento afiado para extrair o sangue de que precisa para sobreviver.\n\nPouquíssimos mortais acham prazeroso esse método de extração de sangue, pelo menos até você levar os lábios à ferida (daí em diante o Beijo procede como de praxe). Não possuir presas também priva você do único modo natural de provocar dano agravado.",
+    "details": [
+      "Tipo: Defeito Físico · 2 pontos",
+      "Efeito: exige ferramenta para alimentar-se e impede mordida com dano agravado"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 78",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5712",
+    "language": "pt-BR"
+  },
+  "Compulsão por Contar": {
+    "title": "Compulsão por Contar",
+    "text": "Defeito Mental Supersticioso (2 pontos). Ao ver qualquer quantidade de objetos pequenos e idênticos (como um punhado de arroz espalhado ou bolinhas de gude), você se sente compelido a apanhá-los e contá-los. Você é capaz de resistir à obsessão se tiver sucesso num teste de Força de Vontade.\n\nA dificuldade depende da quantidade de coisas a ser contada: no caso de um punhado de arroz espalhado (centenas de grãos), a dificuldade é apenas 6, mas um punhado de bolinhas de gude (mais ou menos uma dúzia) exigiria dificuldade 9.",
+    "details": [
+      "Tipo: Defeito Mental Supersticioso · 2 pontos",
+      "Teste: Força de Vontade (dif. 6 para centenas até 9 para cerca de uma dúzia)"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 78",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5734",
+    "language": "pt-BR"
+  },
+  "Aversão a Rosas Silvestres": {
+    "title": "Aversão a Rosas Silvestres",
+    "text": "Defeito Sobrenatural Supersticioso (1 ponto). Idêntico a Repulsa ao Alho, só que é uma aversão a ramos floridos de rosas silvestres. O pilriteiro, a sorveira e a celidônia também são lendários repelentes de vampiros.",
+    "details": [
+      "Tipo: Defeito Sobrenatural Supersticioso · 1 ponto",
+      "Efeito: repelido por ramos floridos de rosas silvestres (funciona como Repulsa ao Alho)"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 78",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5744",
+    "language": "pt-BR"
+  },
+  "Fetiche Alimentar": {
+    "title": "Fetiche Alimentar",
+    "text": "Defeito Mental Supersticioso (1 ponto). Você se sente compelido a morder somente uma parte específica do corpo ao se alimentar. A tentativa de morder a vítima em qualquer outro lugar obriga você a um teste de Força de Vontade (dificuldade 6). O pescoço, naturalmente, é a parte mais tradicional, mas o lendário vampiro armênio Dakhanavar mordia apenas as solas dos pés de suas vítimas.",
+    "details": [
+      "Tipo: Defeito Mental Supersticioso · 1 ponto",
+      "Teste: Força de Vontade (dif. 6) para morder outra parte do corpo"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 78",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5748",
+    "language": "pt-BR"
+  },
+  "Fetiche de Poder": {
+    "title": "Fetiche de Poder",
+    "text": "Defeito Sobrenatural Supersticioso (3 pontos). Você acredita que a maior parte de seu poder sobrenatural depende do simples fato de carregar um objeto específico (o alp, um espírito-vampiro alemão, precisava do chapéu). Sem esse objeto único, você precisa ter sucesso num teste de Força de Vontade (dificuldade 8) para ativar qualquer Disciplina.",
+    "details": [
+      "Tipo: Defeito Sobrenatural Supersticioso · 3 pontos",
+      "Teste: Força de Vontade (dif. 8) para ativar qualquer Disciplina sem o objeto"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 78",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5755",
+    "language": "pt-BR"
+  },
+  "Protegido": {
+    "title": "Protegido",
+    "text": "Defeito Social (3 pontos). Um mortal que você quer proteger depende de você de alguma maneira. Ele também precisa de muita proteção: os protegidos têm o hábito de se meterem em situações incômodas, o que força você a alterar os próprios planos e até mesmo colocar-se em perigo. No entanto, não importa quantas pessoas dependam de você, só é possível adquirir este Defeito uma vez.\n\nUm Protegido pode ser um parente, um namorado, um amigo ou simplesmente qualquer mortal com quem se tenha um vínculo forte. Os Protegidos não têm influência nem habilidades especiais que possam oferecer em troca (se tivessem, seriam Aliados ou Contatos).\n\nManter um protegido na ignorância requer muito esforço e cedo ou tarde exige explicar por que você nunca aparece durante o dia ou não sangra ao ser ferido. Contar ao Protegido o seu grande segredo é uma ameaça à Máscara.",
+    "details": [
+      "Tipo: Defeito Social · 3 pontos",
+      "Limite: pode ser adquirido apenas uma vez, independentemente de quantos dependentes existam"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 79",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5763",
+    "language": "pt-BR"
+  },
+  "Inofensivo aos Animais": {
+    "title": "Inofensivo aos Animais",
+    "text": "Qualidade Sobrenatural (1 ponto). Os animais geralmente odeiam e temem os mortos-vivos, e a maioria dos vampiros precisa da força sobrenatural do Animalismo para sobrepujar essa aversão instintiva. No seu caso, porém, os animais ainda reagem como se você fosse mortal.\n\nPossuir esta Qualidade não significa que eles simpatizam automaticamente com você, só que não antipatizam automaticamente. Os cães não rosnam nem latem quando você passa; os gatos não chiam, nem bufam, nem fogem; os periquitos não se debatem contra as grades da gaiola.\n\nO principal benefício desta Qualidade é que você pode interagir com pessoas que têm animais de estimação. A Qualidade também facilita o emprego de Animalismo: todos os testes envolvidos têm a dificuldade reduzida em 1 ponto.",
+    "details": [
+      "Tipo: Qualidade Sobrenatural · 1 ponto",
+      "Bônus: -1 na dificuldade de todos os testes de Animalismo"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 79",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5812",
+    "language": "pt-BR"
+  },
+  "Enfrentar as Chamas": {
+    "title": "Enfrentar as Chamas",
+    "text": "Qualidade Mental (3 pontos). A fraqueza da sua Besta torna você menos suscetível ao pânico irracional quando enfrenta o fogo. Você recebe dois dados adicionais nos testes de Rötschreck.",
+    "details": [
+      "Tipo: Qualidade Mental · 3 pontos",
+      "Bônus: +2 dados nos testes de Rötschreck diante do fogo"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 79",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5827",
+    "language": "pt-BR"
+  },
+  "Contato Sobrenatural": {
+    "title": "Contato Sobrenatural",
+    "text": "Qualidade Social (3 pontos). Você conhece um lobisomem, um mago, uma fada, um Kuei-jin, um mágico limitado ou algum outro ser sobrenatural. Isso não significa que vocês sejam bons companheiros, só que não adotam a política bastante comum entre as criaturas sobrenaturais de matar ao avistar.\n\nSe os jogadores quiserem uma relação mais cordial entre personagens de diferentes raças, eles mesmos precisarão desenvolvê-la ao longo do jogo. Tenha sempre em mente que, apesar dos Contatos prestarem favores, eles esperam algo em troca. E mais, seu Contato Sobrenatural provavelmente é tão marginalizado na comunidade de onde veio quanto os vampiros de sangue fraco entre os Membros.",
+    "details": [
+      "Tipo: Qualidade Social · 3 pontos",
+      "Efeito: acesso a um contato sobrenatural disposto a negociar e trocar favores"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 80",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5855",
+    "language": "pt-BR"
+  },
+  "Ingerir Comida": {
+    "title": "Ingerir Comida",
+    "text": "Qualidade Física (1 ponto). Você ainda é capaz de consumir a comida e a bebida dos mortais. Você não consegue digeri-las, mas pelo menos é capaz de segurá-las no estômago durante algumas horas antes de precisar vomitá-las. Você também ainda é capaz de apreciar os sabores. (Os vampiros de 15ª Geração ganham esta característica intrinsecamente à sua geração, tolerando comida e bebida por cerca de uma hora.)",
+    "details": ["Tipo: Qualidade Física · 1 ponto"],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 79",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5793",
+    "language": "pt-BR"
+  },
+  "Rubor de Saúde": {
+    "title": "Rubor de Saúde",
+    "text": "Qualidade Física (2 pontos). Você ainda parece vivo, com uma tez natural, respiração regular e até mesmo batimentos cardíacos.",
+    "details": ["Tipo: Qualidade Física · 2 pontos"],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 79",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5800",
+    "language": "pt-BR"
+  },
+  "Sono Leve": {
+    "title": "Sono Leve",
+    "text": "Qualidade Mental (2 pontos). Diferente de outros vampiros, você desperta com facilidade quando ocorre um tumulto nas redondezas e ignora o limite de Humanidade imposto às paradas de dados durante o dia.",
+    "details": ["Tipo: Qualidade Mental · 2 pontos"],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 79",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5803",
+    "language": "pt-BR"
+  },
+  "Temperamento Calmo": {
+    "title": "Temperamento Calmo",
+    "text": "Qualidade Mental (3 pontos). Sua Besta é mais fraca, o que lhe confere dois dados adicionais nos testes para resistir ao frenesi.",
+    "details": ["Tipo: Qualidade Mental · 3 pontos", "Bônus: +2 dados para resistir ao frenesi"],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 79",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5807",
+    "language": "pt-BR"
+  },
+  "Médium": {
+    "title": "Médium",
+    "text": "Qualidade Sobrenatural (2 pontos). Apesar de não enxergar os espíritos, você consegue detectar a presença dessas criaturas, ouvi-las e conversar com elas. Se vocês vão ou não se dar bem é um outro problema.",
+    "details": ["Tipo: Qualidade Sobrenatural · 2 pontos"],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 80",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5839",
+    "language": "pt-BR"
+  },
+  "Habilidade Oracular": {
+    "title": "Habilidade Oracular",
+    "text": "Qualidade Sobrenatural (3 pontos). Você vê e é capaz de interpretar sinais e presságios. Assim como a Visão Interior, esta Qualidade fornece pistas sobre o futuro e as atividades secretas do presente. Diferente do Antecedente, a Habilidade Oracular pode tratar de qualquer assunto, não só das ações dos vampiros.",
+    "details": ["Tipo: Qualidade Sobrenatural · 3 pontos"],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 80",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5843",
+    "language": "pt-BR"
+  },
+  "Dhampir": {
+    "title": "Dhampir — Filhos dos Mortos-Vivos",
+    "text": "Um vampiro de 15ª Geração de qualquer sexo pode ter descendentes meio-mortais, concebidos e trazidos à luz da maneira tradicional. No folclore cigano, essas crianças nascidas da união de um ser vivo e de um morto-vivo são chamadas dhampir. Todos os dhampir são jovens, pois os próprios vampiros de 15ª Geração surgiram apenas nos últimos vinte anos.\n\nCriação de personagem: Atributos 6/4/3 (+1 grátis em cada), Habilidades 11/7/4 (máx. 3), 5 pontos em Antecedentes (sem Geração, Rebanho ou outros exclusivos de vampiros), Virtudes 7 pontos (Consciência, Autocontrole e Coragem, base 1), Humanidade e Força de Vontade calculadas normalmente, 18 pontos de bônus (até 7 em Defeitos). Começa com Potência 1 e mais 1 ponto em qualquer outra Disciplina vampírica comum (máximo 1 ponto por Disciplina sem ser carniçal). Não pode criar Disciplinas Pessoais, mas pode aprender Disciplinas exclusivas se encontrar instrutor.\n\nPontos de sangue: os dhampir produzem sua própria vitae sobrenatural — 10 pontos que se regeneram à razão de 1 por dia, sem custo diário para despertar. Podem gastar todos os 10 pontos ao custo normal para cura, aumento de Atributos Físicos ou Disciplinas. Não criam carniçais, laços de sangue nem prole vampírica. Se beberem vitae vampírica verdadeira (mantendo ao menos 1 ponto), tornam-se tecnicamente carniçais e podem aprender níveis superiores de Disciplina conforme a geração do dominador.\n\nHabilidades e fraquezas: absorvem dano letal e por contusão com Vigor normal (não agravado). Cada ponto de sangue cura 1 nível de dano letal ou de contusão. Regenerar um membro decepado exige 1 ponto de Força de Vontade, teste de Vigor (dif. 8) e 1 ponto de sangue (dedo ou olho) até 3 pontos (braço ou perna); uma falha impede regenerar aquele membro para sempre. Nunca sofrem Rötschreck. Podem entrar em frenesi: teste de Autocontrole com parada limitada aos pontos de sangue atuais (5 sucessos para superar; cada sucesso retarda por 1 turno).\n\nO Carniçal Dhampir (teto de Disciplina por geração do dominador):\n13ª–11ª: máx. 1 (opcional 1)\n10ª–9ª: máx. 1 (opcional 2)\n8ª: máx. 1 (opcional 3)\n7ª: máx. 2 (opcional 3)\n6ª: máx. 3 (opcional 4)\n4ª: máx. 5 (opcional 5)\nSe deixar de ser carniçal, o dhampir perde todos os poderes acima do nível 1 e precisa reaprendê-los com XP caso volte ao vínculo.\n\nProvocações típicas de frenesi (dificuldade de Autocontrole):\nAmeaça ou provocação verbal: 3\nEmbriaguez, narcóticos ou alucinógenos: 3\nSurrado, esmurrado ou prostrado: 4\nEnte querido em perigo: 4\nHumilhação pessoal: 4\nHumilhação pública: 5\nTiro, ferimento a faca ou outro dano letal: 5\nRejeição esmagadora por parte de um ente querido: 6",
+    "details": [
+      "Orçamentos: Atributos 6/4/3 · Habilidades 11/7/4 · Antecedentes 5 · Virtudes 7 · Bônus 18",
+      "Disciplinas iniciais: Potência 1 + 1 ponto em outra Disciplina comum (teto 1 sem ser carniçal)",
+      "Vitae: 10 pontos próprios (regenera 1/dia, sem gasto para despertar)",
+      "Frenesi: -3 na dificuldade (cap. 3, p. 82); nunca sofre Rötschreck; absorve dano letal com Vigor"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, pp. 80–84 e 89–91",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L5868",
+    "language": "pt-BR"
+  },
+  "Perceber Vampiros": {
+    "title": "Perceber Vampiros",
+    "text": "Qualidade Sobrenatural exclusiva de Dhampir (2 ou 5 pontos). Um dhampir com esta Qualidade sempre reconhece um vampiro. Esta Qualidade tem dois níveis de poder.\n\nAo custo de 2 pontos, o dhampir reconhece um vampiro automaticamente apesar de maquiagem, Qualidades como Rubor de Saúde ou rituais Taumatúrgicos que permitam a um vampiro imitar um certo aspecto de vida. A Ofuscação só funciona parcialmente: o dhampir não enxerga o vampiro invisível, mas sabe que há um deles por perto. Um dhampir vê a imagem falsa criada pela Máscara das Mil Faces, mas ainda sabe que a pessoa é de fato um vampiro.\n\nAo custo de 5 pontos, o dhampir desmascara automaticamente qualquer tentativa de disfarce. Nem mesmo a mais poderosa Ofuscação de um Matusalém funciona: o vampiro continua visível para o dhampir e sua natureza não-viva é reconhecida sem sombra de dúvida.\n\nAs lendas dizem que um dhampir pode fazer com que outras pessoas enxerguem brevemente os vampiros invisíveis olhando pela manga de sua camisa ou por meio de algum outro encantamento simples. Se o Narrador permitir compartilhar esse dom, aumente o custo da Qualidade em +2 pontos de bônus.",
+    "details": [
+      "Tipo: Qualidade Sobrenatural · 2 ou 5 pontos (exclusiva de Dhampir)",
+      "Opcional: +2 pontos para compartilhar temporariamente a visão com terceiros"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 84",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L6172",
+    "language": "pt-BR"
+  },
+  "Ossos Frágeis": {
+    "title": "Ossos Frágeis",
+    "text": "Defeito Físico exclusivo de Dhampir (5 pontos). Algumas lendas dizem que os dhampir têm ossos finos e quebradiços. Por causa disso, eles não vivem muito tempo. No caso de um dhampir com este Defeito, o dano por contusão é tratado como dano letal.",
+    "details": [
+      "Tipo: Defeito Físico · 5 pontos (exclusivo de Dhampir)",
+      "Efeito: todo dano por contusão é tratado como dano letal"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 84",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L6188",
+    "language": "pt-BR"
+  },
+  "Disciplinas Pessoais": {
+    "title": "Disciplinas Pessoais (Precursores)",
+    "text": "As Últimas Gerações (14ª e 15ª gerações, Caitiff ou não) podem desenvolver espontaneamente uma Disciplina nova em poucas décadas ou anos — algo que normalmente exigiria séculos. Os dhampir não podem criar novas Disciplinas, mas podem aprender Disciplinas exclusivas se encontrarem quem os ensine. Se um vampiro de sangue fraco reduzir sua geração por diablerie, perde a capacidade de inventar novas Disciplinas (mas pode continuar evoluindo a que já inventou).\n\nComo definir a Disciplina (sistema opcional a critério do Narrador): escolha um tema coeso (ex.: emoções, sentidos, metamorfose). As Disciplinas pessoais devem ser mais fracas ou focadas em surpresa, não em poder bruto de combate, e geralmente exigem gasto de pontos de sangue (Força de Vontade apenas para poderes extremamente letais, bizarros ou garantidos). Basta definir dois ou três poderes iniciais, ordenados do mais fraco (nível 1) ao mais forte (nível 5).\n\nComo comprar: o primeiro nível pode ser adquirido com pontos de bônus (10 pontos) na criação ou com pontos de experiência em jogo. Nenhum personagem pode começar com mais de 1 círculo em uma Disciplina pessoal. Níveis seguintes seguem o custo de Disciplina de Caitiff (atual × 12) ou fora de clã (atual × 14).\n\nTabelas-padrão para equilibrar efeitos:\nDano direto: geralmente 1 nível de vitalidade por sucesso (nível 2+ pode causar agravado).\nDano indireto (duração): 1 sucesso = 1 turno; 2 = 1 hora; 3 = 1 dia; 4 = 1 mês; 5 = 1 ano ou indefinidamente.\nEfeitos que não causam dano (duração): 1 sucesso = 1 hora ou cena; 2 = 1 dia; 3 = 1 semana; 4 = 1 mês; 5 = 1 ano ou indefinidamente.\nEfeitos de área: 1 sucesso = 1 m de raio (5 m²); 2 = 2 m (10 m²); 3 = 5 m (50 m²); 4 = 10 m (250 m²); 5 = 30 m (1000 m²).\nAlvos múltiplos: 1 sucesso = 1 alvo; 2 = 2 alvos ou ¼; 3 = 6 alvos ou metade; 4 = 20 alvos ou quase todos; 5 = todos na área designada.",
+    "details": [
+      "Limite na criação: máximo 1 círculo em uma Disciplina pessoal (10 pontos de bônus)",
+      "Evolução em jogo: custo de Disciplina de Caitiff (atual × 12) ou de outro clã (atual × 14)",
+      "Outros vampiros: podem aprender em jogo com instrutor, pelo custo de Disciplina fora de clã"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 1, pp. 33–35 e cap. 3, p. 84",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L1883",
+    "language": "pt-BR"
+  },
+  "Quadro Sinótico de Sangue Fraco": {
+    "title": "Quadro Sinótico de Sangue Fraco",
+    "text": "Comparação direta entre vampiros de 14ª geração, 15ª geração e dhampir:\n\nPertencer a um clã?\n14ª: 50% de chance (metade é Caitiff). · 15ª: nunca (sempre Caitiff). · Dhampir: mortal.\n\nGerar um Membro (Abraço)?\n14ª: sim, a menos que tenha o Defeito Sangue Fraco (20% de chance). · 15ª: não. · Dhampir: não.\n\nConceber/gestar um filho mortal?\n14ª: não. · 15ª: sim, às vezes (gera um dhampir). · Dhampir: sim.\n\nCriar carniçais?\n14ª: sim (sem o Defeito Sangue Fraco). · 15ª: não. · Dhampir: não.\n\nFormar laços de sangue?\n14ª: sim, às vezes (não com o Defeito Sangue Fraco). · 15ª: não. · Dhampir: não.\n\nIngerir comida e bebida?\n14ª: não. · 15ª: sim, por cerca de 1 hora (depois precisa vomitar). · Dhampir: sim.\n\nExpor-se à luz do sol?\n14ª: não (dano agravado normal). · 15ª: sofre apenas dano letal e absorve com Vigor. · Dhampir: sim (imune).\n\nInventar Disciplinas Pessoais?\n14ª: sim. · 15ª: sim. · Dhampir: não.\n\nNível máximo das Disciplinas?\n14ª: 4. · 15ª: 3. · Dhampir: 1 (mais se tornar-se carniçal).\n\nTer o Antecedente Visão Interior?\n14ª: sim. · 15ª: sim. · Dhampir: não.",
+    "details": [
+      "14ª Geração: 6/5/3 Atributos · 12/8/5 Habilidades · 2 Disciplinas · 5 Antecedentes · 7 Virtudes · 18 Bônus",
+      "15ª Geração: 6/5/3 Atributos · 12/8/5 Habilidades · 2 Disciplinas · 5 Antecedentes · 7 Virtudes · 18 Bônus",
+      "Dhampir: 6/4/3 Atributos · 11/7/4 Habilidades · Potência 1 + 1 Disciplina · 5 Antecedentes · 7 Virtudes · 18 Bônus"
+    ],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 85",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L6274",
+    "language": "pt-BR"
+  },
+  "Autarcas": {
+    "title": "Autarcas",
+    "text": "Alguns vampiros escolhem uma existência solitária, optando por não pertencer a nenhuma seita, a nenhum clã e a nenhum círculo. Muitos vampiros das Últimas Gerações seguem esse caminho por desgosto com as intrigas da Camarilla e do Sabá, por querer evitar competição em cidades pequenas, por ignorar as seitas ou simplesmente por medo.\n\nPapéis: rejeitaram explicitamente todas as alianças políticas. Em seu território, um príncipe Caitiff autarca pode ter níveis elevados de Contatos, Aliados e Lacaios junto aos mortais. Precisa de motivações pessoais para se envolver com um círculo.\n\nFraquezas: ninguém vem ajudá-lo quando está em apuros. Não possui Status nem Prestígio do Clã e geralmente carece de alianças entre os Membros.\n\nMote: Vão se danar no sol! Eu me garanto sozinho!",
+    "details": ["Arquétipo social de Tempo do Sangue Fraco (cap. 3, pp. 84–86)"],
+    "source": "Tempo do Sangue Fraco · cap. 3, pp. 84–86",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L6247",
+    "language": "pt-BR"
+  },
+  "Cleavers": {
+    "title": "Cleavers",
+    "text": "Vampiros novos que tentam manter uma existência humana — trabalho normal, amigos e especialmente uma família mortal. Recusam-se a acreditar que são monstros e desafiam o aviso do Livro de Nod: Não Abraceis o Amor.\n\nPapéis: contrastam com as ameaças épicas da Jyhad e da Gehenna; suas vitórias e tragédias são pequenas e pessoais. Mantêm a crônica ancorada nas consequências sobre pessoas comuns.\n\nCriação sugerida: Autocontrole, Humanidade e Força de Vontade elevados, além de Lábia e Etiqueta para disfarçar comportamentos estranhos.\n\nFraquezas: a família e os mortais próximos podem ser ameaçados por outros vampiros ou mortos num frenesi. Em termos de jogo, os integrantes da família são representados pelo Defeito Protegido (3 pontos, adquirido apenas uma vez).\n\nMote: Não tô nem aí se você é o Príncipe de Gales. Deixa a minha filha em paz!",
+    "details": ["Arquétipo social de Tempo do Sangue Fraco (cap. 3, p. 86)", "Defeito associado: Protegido (3 pontos)"],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 86",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L6366",
+    "language": "pt-BR"
+  },
+  "Desgarrados": {
+    "title": "Desgarrados",
+    "text": "Vampiros que rejeitam explicitamente os vínculos de Sangue, as tradições de clã e o domínio dos anciões. Defendem que qualquer vampiro pode aprender qualquer Disciplina e consideram as fraquezas de clã neuroses impostas (com exceção da deformidade dos Nosferatu). Não são rebeldes sem causa: possuem ideologias, planos de reforma e frequentemente buscam contatos fora da sociedade dos Membros.\n\nPapéis: exploradores e diplomatas que desafiam o status quo, muitas vezes procurando alianças proibidas com magos, lobisomens, espíritos, fadas e mortais.\n\nCriação sugerida: Naturezas inquietas como Arquiteto, Ranzinza, Visionário ou Caçador de Emoções. Podem tentar aprender Disciplinas novas e bizarras.\n\nFraquezas: não impõem fraqueza mecânica particular — metem-se em encrenca sozinhos.\n\nMote: Você anda por aí de carruagem? Você escreve com pena de ganso? Então por que segue regras estabelecidas quinhentos anos atrás?",
+    "details": ["Arquétipo social de Tempo do Sangue Fraco (cap. 3, pp. 86–87)"],
+    "source": "Tempo do Sangue Fraco · cap. 3, pp. 86–87",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L6442",
+    "language": "pt-BR"
+  },
+  "Arrivistas": {
+    "title": "Arrivistas",
+    "text": "Vampiros de sangue fraco que tentam conquistar um lugar aceito na Camarilla, no Sabá ou em um clã independente, apesar do desprezo dos anciões por sua geração e linhagem. Os mais audaciosos chegam a forjar uma linhagem falsa — são chamados rastaqueras e enfrentam Caçada de Sangue se desmascarados.\n\nPapéis: intrusos olhando pela janela com o nariz colado no vidro; oferecem um ponto de vista externo ao tentar aprender costumes e obter aprovação.\n\nCriação sugerida: geralmente seguem um conceito de clã ligeiramente adulterado (sem receber afinidades nem Status).\n\nFraquezas: conservam as fraquezas intrínsecas de sua linhagem e não têm Status. Se conquistarem 1 ponto de Status, deixam de ser arrivistas e passam a ser membros comuns da seita.\n\nMote: Julgue-me por minhas ações, não pelo meu sangue.",
+    "details": ["Arquétipo social de Tempo do Sangue Fraco (cap. 3, pp. 87–88)"],
+    "source": "Tempo do Sangue Fraco · cap. 3, pp. 87–88",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L6539",
+    "language": "pt-BR"
+  },
+  "Precursores": {
+    "title": "Precursores",
+    "text": "No jargão arcaico, os vampiros que inventam uma nova Disciplina são chamados precursores (ou prometeus, entre os desgarrados). Muitos vampiros das Últimas Gerações criam poderes inspirados em livros, filmes ou nos próprios talentos naturais sem perceber que fizeram algo inédito.\n\nPapéis: tornam-se o prêmio das Jyhads locais. Anciões podem tentar recrutá-los como professores ou asseclas — ou diablerizá-los acreditando que a diablerie transfere a afinidade pela Disciplina.\n\nCriação sugerida: mais comuns entre Caitiff, mas podem surgir em qualquer clã. Construa o personagem junto com a Disciplina pessoal coerente com sua história e personalidade.\n\nFraquezas: nenhuma fraqueza intrínseca além da geração e do sangue fraco.\n\nMote: Ai, cara, desculpa! Eu não sabia que podia fazer isso!",
+    "details": ["Arquétipo social de Tempo do Sangue Fraco (cap. 3, pp. 88–89)"],
+    "source": "Tempo do Sangue Fraco · cap. 3, pp. 88–89",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L6637",
+    "language": "pt-BR"
+  },
+  "Videntes": {
+    "title": "Videntes",
+    "text": "Vampiros que possuem o Antecedente Visão Interior, servindo involuntariamente de meio condutor para um conhecimento sobrenatural sobre as atividades dos outros vampiros. Enfrentam dois desafios constantes: lidar com o significado e o peso das próprias visões e sobreviver à reação de anciões que temem ter seus segredos revelados.\n\nMuitos videntes experimentaram um Abraço retardado — um hiato prolongado entre a morte humana e o despertar como morto-vivo.\n\nPapéis: são ganchos ambulantes para novas histórias, sendo caçados, capturados, cortejados, ameaçados e manipulados por quem teme ou deseja suas profecias.\n\nCriação sugerida: Visão Interior em nível elevado; Qualidades como Médium ou Habilidade Oracular combinam bem, mas dar também uma Disciplina pessoal costuma ser exagero.\n\nFraquezas: além das fraquezas de clã ou geração, são mais propensos a Defeitos Sobrenaturais (como Amaldiçoado ou Assombrado), a critério do Narrador.\n\nMote: Por favor, senhor, eu posso ajudar! Eu... sei de umas coisas.",
+    "details": ["Arquétipo social de Tempo do Sangue Fraco (cap. 3, p. 89)", "Antecedente associado: Visão Interior"],
+    "source": "Tempo do Sangue Fraco · cap. 3, p. 89",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Tempo%20do%20Sangue%20Fraco%20Vampiro%20a%20M%C3%A1scara%203ed%20ptbr#L6723",
+    "language": "pt-BR"
+  }
+}

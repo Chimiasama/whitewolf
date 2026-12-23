@@ -93,3 +93,46 @@ test('a Disciplina pessoal usa o teto inicial e pode evoluir com XP', () => {
   restored.bonus.Disciplinas = { [personalDisciplineKey]: 2 };
   expect(creationIssueDetails(restored).some(issue => issue.message.includes('no máximo um círculo'))).toBe(true);
 });
+
+test('Tempo do Sangue Fraco expõe textos completos em PT-BR sem asteriscos e links de origem', async () => {
+  const { default: excerpts } = await import('../data/revisedThinBloodExcerpts.json', { with: { type: 'json' } });
+  const { revisedThinBloodReference, revisedThinBloodArchetypes, dhampirQualities, dhampirFlaws } = await import('../data/revisedThinBlood');
+  const keys = Object.keys(excerpts);
+  expect(keys.length).toBeGreaterThanOrEqual(33);
+  for (const key of keys) {
+    const entry = revisedThinBloodReference(key);
+    expect(entry, key).toBeDefined();
+    expect(entry!.language).toBe('pt-BR');
+    expect(entry!.text.length, key).toBeGreaterThan(80);
+    expect(entry!.text, key).not.toContain('*');
+    expect(entry!.sourceUrl).toMatch(/^https:\/\/github\.com\/Chimiasama\/whitewolf\/blob\/main\/docs\/Tempo%20do%20Sangue%20Fraco.*#L\d+$/);
+  }
+  for (const archetype of revisedThinBloodArchetypes) {
+    expect(revisedThinBloodReference(archetype)?.text.length).toBeGreaterThan(200);
+  }
+  expect(dhampirQualities).toEqual([['Perceber Vampiros', 2, 5]]);
+  expect(dhampirFlaws).toEqual([['Ossos Frágeis', 5]]);
+});
+
+test('perfil Dhampir exibe Perceber Vampiros, Ossos Frágeis e referências de Tempo do Sangue Fraco', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Criar personagem', exact: true }).click();
+  await page.getByRole('button', { name: 'Vampiro', exact: true }).click();
+  await page.getByRole('radio', { name: 'Vampiro: A Máscara 3ª edição', exact: true }).check();
+  await page.getByRole('button', { name: 'Começar criação' }).click();
+  await page.getByLabel('Perfil de criação').selectOption('dhampir');
+  await page.getByText('Referências de Tempo do Sangue Fraco').click();
+  await page.getByRole('button', { name: 'Consultar Quadro Sinótico de Sangue Fraco' }).click();
+  await expect(page.getByRole('dialog')).toContainText('14ª');
+  await expect(page.getByRole('dialog')).toContainText('Abrir trecho do livro');
+  await page.getByRole('button', { name: 'Fechar' }).click();
+  await page.getByRole('button', { name: 'Pontos de bônus', exact: true }).click();
+  await page.getByText('Qualidades e Defeitos', { exact: true }).click();
+  await page.getByRole('button', { name: 'Catálogo da 3ª edição', exact: true }).click();
+  await expect(page.getByRole('group', { name: 'Opções de Catálogo da 3ª edição' })).toContainText('Perceber Vampiros · 2/5');
+  await page.getByRole('button', { name: 'Catálogo da 3ª edição', exact: true }).click();
+  await page.getByLabel('Tipo').selectOption('flaws');
+  await page.getByRole('button', { name: 'Catálogo da 3ª edição', exact: true }).click();
+  await expect(page.getByRole('group', { name: 'Opções de Catálogo da 3ª edição' })).toContainText('Ossos Frágeis · 5');
+});

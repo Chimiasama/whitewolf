@@ -1,5 +1,5 @@
 import { camarillaCombinations } from '../data/camarillaCombinations';
-import { revisedThinBloodFlaws, revisedThinBloodQualities, revisedThinBloodReference } from '../data/revisedThinBlood';
+import { dhampirFlaws, dhampirQualities, revisedThinBloodArchetypes, revisedThinBloodFlaws, revisedThinBloodQualities, revisedThinBloodReference } from '../data/revisedThinBlood';
 import { earlySabbatClans, earlySabbatTraits } from '../data/earlySabbat';
 import { medievalArchetypes, medievalFirstRituals, medievalThaumaturgyPaths } from '../data/medievalVampire';
 import { earlySabbatReference, medievalVampireReference } from '../data/earlyVampireReferences';
@@ -214,12 +214,14 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
   const sectTraits = traitType === 'qualities' ? camarillaQualities : camarillaFlaws;
   const sabbatTraits = earlySabbatTraits[kind];
   const earlyCatalog = [...historicTraits('guide', kind).filter(([name]) => !sabbatTraits.some(([extra]) => extra === name)), ...sabbatTraits];
-  const thinTraits: readonly (readonly [string, number])[] = traitType === 'qualities' ? revisedThinBloodQualities : revisedThinBloodFlaws;
+  const thinTraits: readonly (readonly [string, ...number[]])[] = character.dhampir
+    ? [...(traitType === 'qualities' ? revisedThinBloodQualities : revisedThinBloodFlaws), ...(traitType === 'qualities' ? dhampirQualities : dhampirFlaws)]
+    : traitType === 'qualities' ? revisedThinBloodQualities : revisedThinBloodFlaws;
   const revisedTraits = [...coreTraits.filter(([name]) => !sectTraits.some(([option]) => option === name)), ...sectTraits]
     .filter(([name]) => !thinTraits.some(([option]) => option === name) &&
       !['Décima Quarta Geração', 'Décima Quinta Geração'].includes(name) &&
       !(character.thinGeneration === 15 && name === 'Sangue Fraco'));
-  const catalog = medieval ? [] : edition === 'v3' ? [...revisedTraits, ...thinTraits.filter(([name]) => name !== 'Fraqueza de Clã' || character.clan === 'Caitiff')] : secondEdition ? earlyCatalog : ghoul ? [
+  const catalog = medieval ? [] : edition === 'v3' ? [...revisedTraits, ...thinTraits.filter(([name]) => name !== 'Fraqueza de Clã' || (!character.dhampir && character.clan === 'Caitiff'))] : secondEdition ? earlyCatalog : ghoul ? [
     ...historicTraits('ghoul', kind),
     ...historicTraits('guide', kind).filter(([name]) => [
       'Selvageria', 'Natureza Dupla', 'Compulsão', 'Cabeça Quente', 'Talento Matemático', 'Memória Eidética', 'Temerário',
@@ -297,6 +299,16 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
             </select></label>}
             {character.dhampirGhoul && <label><input type="checkbox" checked={character.ghoulAlternateScale} onChange={event => update({ ghoulAlternateScale: event.target.checked })} /> Escala opcional de Disciplinas</label>}
           </div>}
+          {(thinBlood || character.dhampir) && <details className="space-y-2">
+            <summary className="cursor-pointer text-sm">Referências de Tempo do Sangue Fraco</summary>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <span>Quadro Sinótico {help('Quadro Sinótico de Sangue Fraco')}</span>
+              <span>Disciplinas Pessoais {help('Disciplinas Pessoais')}</span>
+              {thinBlood && <span>Visão Interior {help('Visão Interior')}</span>}
+              {thinBlood && <span>Sangue Fraco {help('Sangue Fraco')}</span>}
+              {revisedThinBloodArchetypes.map(name => <span key={name}>{name} {help(name)}</span>)}
+            </div>
+          </details>}
           {!character.dhampir && <ClassicChoice label={ghoul ? "Tipo de carniçal ou família" : ebony ? "Legado" : "Clã"} fieldReference={ebony ? "Legado" : undefined} value={character.clan} options={[
             { value: '', label: ebony ? 'Escolha o legado' : 'Escolha o clã' },
             ...Object.keys(clans).filter(name => character.thinGeneration !== 15 || name === 'Caitiff').map(name => ({ value: name, label: name, group: secondEdition && Object.hasOwn(earlySabbatClans, name) ? 'Guia do Sabá' : ghoul ? (['Servo', 'Independente'].includes(name) ? 'Carniçais' : 'Famílias revenantes') : edition === 'v3' && Object.hasOwn(camarillaClans, name) ? 'Guia da Camarilla' : coreClans.includes(name) ? (ebony ? 'Legados principais' : 'Clãs principais') : (ebony ? 'Opções do apêndice' : 'Linhagens e variantes') })),
@@ -462,6 +474,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         {bonusCategory === 'Disciplinas' && <p>Compras de fora do clã estão sujeitas à aprovação do Narrador.</p>}
         {thinBlood && bonusCategory === 'Disciplinas' && <details>
           <summary>Disciplina pessoal</summary>
+          <p className="text-sm">Regras e tabelas-padrão de criação {help('Disciplinas Pessoais')}</p>
           <label className="block">Nome da Disciplina pessoal<input className={field} maxLength={4000} value={character.personalDiscipline.name}
             onChange={event => update({ personalDiscipline: { ...character.personalDiscipline, name: event.target.value } })} /></label>
           <label className="block">Primeiro poder e origem da Disciplina<textarea className={field} maxLength={4000} value={character.personalDiscipline.notes}

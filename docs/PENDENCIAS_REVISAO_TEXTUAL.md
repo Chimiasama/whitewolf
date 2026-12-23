@@ -34,3 +34,4 @@ As linhas remetem às transcrições em `docs`. Por decisão editorial, o foco d
 
 
 
+| Tempo do Sangue Fraco (Vampiro: A Máscara 3ª edição) | **34** verbetes integrais (3 perfis de geração/sangue, `Visão Interior`, 10 Defeitos, 9 Qualidades, `Dhampir` + `Perceber Vampiros`/`Ossos Frágeis`, `Disciplinas Pessoais`, `Quadro Sinótico` e 6 arquétipos) | **Concluído em PT-BR sem asteriscos**: `data/revisedThinBloodExcerpts.json` + `data/revisedThinBlood.ts` (34/34 entradas completas com detalhes mecânicos e links diretos `#L...` para `docs/Tempo do Sangue Fraco Vampiro a Máscara 3ed ptbr`), `Perceber Vampiros` (2/5) e `Ossos Frágeis` (5) selecionáveis no perfil Dhampir e painel retrátil de referências em `components/V20Creation.tsx`. |
