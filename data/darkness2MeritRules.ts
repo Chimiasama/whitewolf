@@ -50,6 +50,9 @@ const all: Record<string, Requirement[]> = {
   'Mata Leão': [['Briga', 2]],
   Navalha: [['Armamento', 1], ['Briga de Rua', 2]],
   'Pele de Aço': [['Vigor', 3]],
+  Ligeiro: [['Esportes', 2]],
+  'Médium': [['Empatia', 2]],
+  'Mente de um Louco': [['Empatia', 3]],
 };
 const any: Record<string, Requirement[]> = {
   'Boa Gestão do Tempo': [['Acadêmicos', 2], ['Ciência', 2]],
@@ -58,6 +61,7 @@ const any: Record<string, Requirement[]> = {
   'Resistência Férrea': [['Vigor', 3], ['Determinação', 3]],
   'Combate Defensivo': [['Armamento', 1], ['Briga', 1]],
   'Pele de Aço': [['Artes Marciais', 2], ['Briga de Rua', 2]],
+  'Reflexos Rápidos': [['Raciocínio', 3], ['Destreza', 3]],
 };
 export function revisedMeritRequirement(name: string, rating: (trait: string) => number, choices: Record<string, string>) {
   const missing = (all[name] ?? []).filter(([trait, value]) => rating(trait) < value).map(([trait, value]) => `${trait} ${value}`);

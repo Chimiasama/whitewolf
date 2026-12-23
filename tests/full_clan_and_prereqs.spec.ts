@@ -70,6 +70,14 @@ test('Crônicas das Trevas 2e valida automaticamente pré-requisitos e exclusõe
   delete c.merits.Fama;
   c.merits.Anonimato = 1;
   expect(meritRequirement(c, 'Fama')).toBe('remover Anonimato');
+
+  expect(meritRequirement(c, 'Ligeiro')).toContain('Esportes 2');
+  expect(meritRequirement(c, 'Médium')).toContain('Empatia 2');
+  expect(meritRequirement(c, 'Mente de um Louco')).toContain('Empatia 3');
+  c.attributes.Destreza = 1;
+  expect(meritRequirement(c, 'Reflexos Rápidos')).toContain('Raciocínio 3 ou Destreza 3');
+  c.attributes.Raciocínio = 3;
+  expect(meritRequirement(c, 'Reflexos Rápidos')).toBeUndefined();
 });
 
 test('Exalted 2e possui 86 Encantos completos sem placeholders ou pré-requisitos quebrados', () => {
@@ -175,3 +183,23 @@ test('W5 Wyrmtide possui 8 Dons, 6 Talismãs e 3 Loresheets em PT-BR acessíveis
   await page.getByLabel('Buscar na consulta').fill('Zhyzhak');
   await expect(page.getByText(/Ficha de Conhecimento · Zhyzhak/)).toBeVisible();
 });
+
+test('Exalted 3e exibe Tipo, Duração e Palavras-chave em PT-BR e Exalted 2e exibe descrição dos feitiços', async () => {
+  const { exaltedReference, solarMerits } = await import('../data/exaltedReferences');
+  const e3 = newExalted('exalted3');
+  const ref3 = exaltedReference(e3, 'Método do Trabalhador Incansável');
+  expect(ref3?.text).toContain('Tipo · Permanente');
+  expect(ref3?.text).toContain('Duração · Permanente');
+  expect(ref3?.text).toContain('Palavras-chave · Nenhuma');
+  expect(ref3?.sourceUrl).toMatch(/Exalted%203ed%20ingl%C3%AAs#L\d+$/);
+
+  const e2 = newExalted('exalted2');
+  const spellRef2 = exaltedReference(e2, 'Morte das Borboletas de Obsidiana');
+  expect(spellRef2?.text).toContain('Círculo Terrestre');
+  expect(spellRef2?.text).toContain('borboletas de obsidiana');
+
+  expect(solarMerits['Reflexos Rápidos'].text).toContain('Exige Raciocínio 3');
+  expect(solarMerits['Tolerância à Dor'].text).toContain('Exige Resistência 4');
+  expect(solarMerits['Artista Marcial'].text).toContain('Exige Briga 1');
+});
+

@@ -1,0 +1,5078 @@
+{
+  "Método do Trabalhador Incansável": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19642
+  },
+  "Técnica do Artesão Eficiente": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19652
+  },
+  "Prana da Excelência Mutável": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19660
+  },
+  "Foco Celestial Supremo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19680
+  },
+  "Transferência Sublime": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 19693
+  },
+  "Sabedoria que Ecoa as Eras": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19716
+  },
+  "Emergência da Alma do Dragão": {
+    "t": "Permanente",
+    "k": "Acumulável",
+    "d": "Permanente",
+    "l": 19729
+  },
+  "Concepção da Aranha de Cobre": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19741
+  },
+  "Prática da Argila e do Sopro": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19755
+  },
+  "Labor que Reúne o Espírito": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19768
+  },
+  "Toque que Alcança o Cume": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 19780
+  },
+  "Técnica do Milagre da Morsa": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19798
+  },
+  "Meditação que Desenrola a Espiral": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19828
+  },
+  "Forja Divina Interior": {
+    "t": "Permanente",
+    "k": "Acumulável",
+    "d": "Permanente",
+    "l": 19856
+  },
+  "Exegese da Forma Destilada": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19868
+  },
+  "Elevação que Atiça o Espírito": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19887
+  },
+  "Tenacidade do Coração Solar": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19901
+  },
+  "Gênio que Forja Maravilhas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19915
+  },
+  "Prana do Magno Duplo": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19935
+  },
+  "Queda das Escamas de Latão": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19951
+  },
+  "Ressoar das Bigornas Rubras": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19963
+  },
+  "As Correntes Caem": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19975
+  },
+  "O Artesão Dispensa Ferramentas": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Uma tarefa",
+    "l": 19983
+  },
+  "Exemplo Inigualável de Ofícios": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20002
+  },
+  "Perfeição Suprema de Ofícios": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20019
+  },
+  "Mãos das Mil Forjas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20036
+  },
+  "Transcendência Divina de Ofícios": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20059
+  },
+  "Método das Palavras como Oficina": {
+    "t": "Simples",
+    "k": "Silencioso, Acumulável",
+    "d": "Instantâneo",
+    "l": 20068
+  },
+  "Agarre Estilhaçador": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Uma tarefa",
+    "l": 20103
+  },
+  "Técnica de Aumentar a Durabilidade": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20122
+  },
+  "Técnica de Reparar Fissuras": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20163
+  },
+  "O Tempo Nada Cura": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20190
+  },
+  "Suor de Diamante de Sangue": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20203
+  },
+  "Toque que Fortalece Objetos": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Uma cena",
+    "l": 20217
+  },
+  "Preparação que Resiste ao Caos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20234
+  },
+  "Método de Reparar Brechas": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma tarefa",
+    "l": 20268
+  },
+  "Projeto Além dos Limites": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20289
+  },
+  "A Arte da Permanência": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20314
+  },
+  "Realização da Forma Superna": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20336
+  },
+  "Técnica da Reforja Celestial": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20353
+  },
+  "Método da Obra Impecável": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20373
+  },
+  "Olhar que Forja o Triunfo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20386
+  },
+  "Foco da Obra-Prima Suprema": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20396
+  },
+  "Prana da Forja Luminosa": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20413
+  },
+  "Conjuração do Vazio Verdadeiro pela Experiência": {
+    "t": "Reflexivo",
+    "k": "Proeminente",
+    "d": "Instantâneo",
+    "l": 20436
+  },
+  "Foco da Imagem Intacta": {
+    "t": "Reflexivo",
+    "k": "Proeminente",
+    "d": "Instantâneo",
+    "l": 20450
+  },
+  "Primeiro Movimento do Demiurgo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20469
+  },
+  "Kata da Forja de Essência": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Um dia",
+    "l": 20483
+  },
+  "Meditação que Expande a Mente": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20498
+  },
+  "Visão que Renova a Inspiração": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20510
+  },
+  "Técnica da Inspiração Divina": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20526
+  },
+  "Vislumbre que Revela o Horizonte": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20539
+  },
+  "Compreensão Holística dos Milagres": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20554
+  },
+  "Prana que Dissipa a Wyld": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Variável",
+    "l": 23376
+  },
+  "Padrão que Repele o Caos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma hora",
+    "l": 23404
+  },
+  "Metodologia Acadêmica Harmoniosa": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 23425
+  },
+  "Graça do Primeiro Conhecimento": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 23444
+  },
+  "Prana da Mente Fluente": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23462
+  },
+  "Método de Ceder Essência": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23503
+  },
+  "Método de Fortalecer a Vontade": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23518
+  },
+  "Dádiva da Sabedoria Oculta": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Uma cena",
+    "l": 23534
+  },
+  "Método do Aprendiz Incansável": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23548
+  },
+  "Abordagem da Fonte Inesgotável": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 23567
+  },
+  "Concentração que Desperta Erudição": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23585
+  },
+  "Olhar que Revela a Verdade": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 23599
+  },
+  "Técnica de Aceitar Ferimentos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23622
+  },
+  "Técnica da Fonte de Essência": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 23633
+  },
+  "Currículo do Erudito Lendário": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 23647
+  },
+  "Mestre Instrutor Idêntico": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 23665
+  },
+  "Compreensão da Relíquia Sagrada": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23676
+  },
+  "Despertar o Adormecido": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23692
+  },
+  "Cálculos que Movem o Céu": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 23716
+  },
+  "Técnica de Impor Ferimentos": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 23731
+  },
+  "Toque que Drena Essência": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23742
+  },
+  "Método de Entrelaçar Essência": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 23759
+  },
+  "Sussurro que Drena a Força": {
+    "t": "Reflexivo",
+    "k": "Confronto, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 23773
+  },
+  "Glória Solar Imanente": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 23792
+  },
+  "Conversão da Essência Fluente": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 23801
+  },
+  "Invocação que Restaura o Poder": {
+    "t": "Simples",
+    "k": "Perigoso",
+    "d": "Instantâneo",
+    "l": 23812
+  },
+  "Fluxo Impetuoso de Essência": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 23830
+  },
+  "Golpe que Afirma a Ordem": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23842
+  },
+  "Técnica de Moldar a Wyld": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 23870
+  },
+  "Método de Formar Heróis": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24106
+  },
+  "Domínio do Caldeirão da Wyld": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24127
+  },
+  "Arma Convocada da Wyld": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24137
+  },
+  "Foco da Forja da Wyld": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24157
+  },
+  "Gesto que Cria Tomos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24166
+  },
+  "Prana da Concessão de Poder": {
+    "t": "Simples",
+    "k": "Silencioso, Acumulável",
+    "d": "Indefinido",
+    "l": 24186
+  },
+  "Profeta dos Dezessete Ciclos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24233
+  },
+  "Ilusão que Quebra a Vontade": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 24271
+  },
+  "Fogo Interior Impetuoso": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24291
+  },
+  "Selo da Sabedoria Infinita": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24312
+  },
+  "Manto Sétuplo do Sábio": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24329
+  },
+  "Poder Além da Razão": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24339
+  },
+  "Método de Erguer Mansões": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24351
+  },
+  "Sopro Demiúrgico": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24364
+  },
+  "Picanço do Rei-Deus (Ruminações da Estrela do Cão)": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24375
+  },
+  "Mente Fluente Incalculável": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24430
+  },
+  "Abordagem do Magno Imparável": {
+    "t": "Reflexivo",
+    "k": "Perigoso",
+    "d": "Instantâneo",
+    "l": 24441
+  },
+  "Sábio das Nove Glórias": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24452
+  },
+  "Técnica dos Punhos de Ferro": {
+    "t": "Reflexivo",
+    "k": "Dual",
+    "d": "Instantâneo",
+    "l": 18218
+  },
+  "Concentração de Batalha de Ferro": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 18231
+  },
+  "Golpe Feroz": {
+    "t": "Suplementar",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 18244
+  },
+  "Defesa do Vento e das Pedras": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18254
+  },
+  "Martelo do Trovão Celestial": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 18265
+  },
+  "Investida Brutal": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18340
+  },
+  "Agarre Inquebrável": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18351
+  },
+  "Atitude que Estrangula Demônios": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18364
+  },
+  "Arremesso da Onda que Rebenta": {
+    "t": "Reflexivo",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 18375
+  },
+  "Ataque da Investida Trovejante": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18396
+  },
+  "Golpe do Martelo Cadente": {
+    "t": "Suplementar",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 18425
+  },
+  "Rechaço da Fúria Temerária": {
+    "t": "Reflexivo",
+    "k": "Perigoso",
+    "d": "Instantâneo",
+    "l": 18444
+  },
+  "Contra-ataque Cruzado Solar": {
+    "t": "Reflexivo",
+    "k": "Contra-ataque, Apenas Decisivo, Perigoso",
+    "d": "Instantâneo",
+    "l": 18456
+  },
+  "Golpe que Atordoa o Boi": {
+    "t": "Simples",
+    "k": "Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 18484
+  },
+  "Sepultamento do Punho Ardente": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 18503
+  },
+  "Golpe que Dilacera a Força": {
+    "t": "Reflexivo",
+    "k": "Confronto, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 18514
+  },
+  "Ira que Repele Lâminas": {
+    "t": "Reflexivo",
+    "k": "Confronto, Uniforme",
+    "d": "Instantâneo",
+    "l": 18526
+  },
+  "Soco da Marreta": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18539
+  },
+  "Agarre que Entorta o Carvalho": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18578
+  },
+  "Prova Ardente de Autoridade": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 18590
+  },
+  "Técnica do Martelo sobre Ferro": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 18617
+  },
+  "Em Harmonia com a Violência": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 18633
+  },
+  "Técnica da Dança com a Discórdia": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18647
+  },
+  "Golpe Nocauteador": {
+    "t": "Simples",
+    "k": "Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 18660
+  },
+  "Anular o Apocalipse": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18684
+  },
+  "Punhos de Batalha de Adamante": {
+    "t": "Suplementar",
+    "k": "Dual",
+    "d": "Instantâneo",
+    "l": 18697
+  },
+  "Golpe da Fúria Interceptadora": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 18718
+  },
+  "Punho que Devora Fogo": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18733
+  },
+  "Ira que Contém o Rio": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18762
+  },
+  "Pó da Dissolução Perversa": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 18777
+  },
+  "Berço Extático": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18792
+  },
+  "Técnica das Espirais do Dragão": {
+    "t": "Reflexivo",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 18808
+  },
+  "Técnica das Dez Calamidades": {
+    "t": "Suplementar",
+    "k": "Dual",
+    "d": "Até o agarrão terminar",
+    "l": 18836
+  },
+  "Método que Endireita Titãs": {
+    "t": "Simples",
+    "k": "Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 18856
+  },
+  "Técnica da Onda de Choque": {
+    "t": "Reflexivo",
+    "k": "Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 18875
+  },
+  "O Raio Cai Duas Vezes": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18903
+  },
+  "Ofensiva da Fúria Quíntupla": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 18943
+  },
+  "Método do Tremor Secundário": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18953
+  },
+  "Conhecimento Superior da Violência": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 18967
+  },
+  "Meditação da Vitória Inevitável": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18987
+  },
+  "Ataque da Fúria Encarnada": {
+    "t": "Simples",
+    "k": "Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 19004
+  },
+  "Punhos de Batalha de Oricalco": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Uma cena",
+    "l": 19017
+  },
+  "Ira Furiosa Repetida": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19036
+  },
+  "Ataque da Fúria Desenfreada": {
+    "t": "Simples",
+    "k": "Perigoso, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 19048
+  },
+  "Meditação da Supremacia na Guerra": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19065
+  },
+  "Ataque do Clarão do Apocalipse": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 19075
+  },
+  "Golpe da Fúria Celestial": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 19093
+  },
+  "Semblante Ascendente da Batalha": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 19109
+  },
+  "Golpe Excelente": {
+    "t": "Suplementar",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 24864
+  },
+  "Golpe de Fogo e Pedras": {
+    "t": "Suplementar",
+    "k": "Dual",
+    "d": "Instantâneo",
+    "l": 24874
+  },
+  "Uma Arma, Dois Golpes": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24891
+  },
+  "Técnica da Flor de Peônia": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24903
+  },
+  "Defesa da Andorinha em Mergulho": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24916
+  },
+  "Postura do Baluarte": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Até o próximo turno",
+    "l": 24929
+  },
+  "Postura do Leão de Guerra": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 24942
+  },
+  "Técnica de Romper a Guarda": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24959
+  },
+  "Contra-ataque Solar": {
+    "t": "Reflexivo",
+    "k": "Contra-ataque, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 24972
+  },
+  "Convocar a Lâmina": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24986
+  },
+  "Invocação do Aço Leal": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 25003
+  },
+  "Corte do Sol Nascente": {
+    "t": "Reflexivo",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 25013
+  },
+  "Lâmina da Libélula Ágil": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25027
+  },
+  "Ataque do Redemoinho de Ferro": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 25037
+  },
+  "Postura do Baluarte Quíntuplo": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 25068
+  },
+  "Defesa do Guardião Celestial": {
+    "t": "Reflexivo",
+    "k": "Perigoso, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 25087
+  },
+  "Prática de Estilhaçar o Granizo": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25116
+  },
+  "Foco Calmo e Pronto": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25127
+  },
+  "Postura do Guardião Inexpugnável": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 25140
+  },
+  "Postura de Prontidão nas Oito Direções": {
+    "t": "Simples",
+    "k": "Contra-ataque, Apenas Decisivo",
+    "d": "Até o próximo turno",
+    "l": 25155
+  },
+  "Sabre Solar Glorioso": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 25187
+  },
+  "Técnica da Ave de Rapina de Ferro": {
+    "t": "Simples",
+    "k": "Silencioso, Uniforme",
+    "d": "Instantâneo",
+    "l": 25218
+  },
+  "Ataque do Vento da Tempestade de Areia": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 25233
+  },
+  "Gume da Luz Matinal": {
+    "t": "Reflexivo",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 25249
+  },
+  "Foco que Fende Inimigos": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25265
+  },
+  "Técnica do Tigre Faminto": {
+    "t": "Suplementar",
+    "k": "Dual, Perigoso",
+    "d": "Instantâneo",
+    "l": 25277
+  },
+  "Fúria Invencível da Aurora": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25294
+  },
+  "Disciplina do Golpe Perfeito": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25308
+  },
+  "Gume Reluzente da Aurora": {
+    "t": "Reflexivo",
+    "k": "Contra-ataque, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 25320
+  },
+  "Golpe Fervoroso": {
+    "t": "Reflexivo",
+    "k": "Confronto, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 25350
+  },
+  "Método de Cima e de Baixo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25363
+  },
+  "Lâmina Imortal Triunfante": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 25375
+  },
+  "Coroa de Radiância": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 25406
+  },
+  "Postura da Luz Cortante do Julgamento": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25422
+  },
+  "Raio Solar Flamejante": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 25452
+  },
+  "Clarão da Espada Celestial": {
+    "t": "Simples",
+    "k": "Apenas Decisivo, Perigoso",
+    "d": "Instantâneo",
+    "l": 25479
+  },
+  "Círculo da Ceifa Brilhante": {
+    "t": "Reflexivo",
+    "k": "Apenas Desgaste, Perigoso",
+    "d": "Instantâneo",
+    "l": 25494
+  },
+  "Proteção do Êxtase Celestial": {
+    "t": "Permanente",
+    "k": "Apenas Decisivo",
+    "d": "Permanente",
+    "l": 25509
+  },
+  "Olhar que Detecta Espíritos": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 25540
+  },
+  "Técnica de Percepção Sobrenatural": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25549
+  },
+  "Olho Aguçado para o Sobrenatural": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25565
+  },
+  "Ataque que Corta Espíritos": {
+    "t": "Suplementar",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 25578
+  },
+  "Postura que Drena Espíritos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 25591
+  },
+  "Técnica de Devorar Fantasmas": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 25604
+  },
+  "Golpe que Agarra Espectros": {
+    "t": "Reflexivo",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 25626
+  },
+  "Postura que Abate Espíritos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 25638
+  },
+  "Defesa do Véu Sobrenatural": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25648
+  },
+  "Palavra que Manifesta Espíritos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25660
+  },
+  "Compreensão de Línguas Antigas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 25673
+  },
+  "Método de Controle Superno": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25691
+  },
+  "Visão Abrangente do Feiticeiro": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25703
+  },
+  "Dilaceração Carnal do Espírito": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25727
+  },
+  "Técnica do Exorcismo Ardente": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25743
+  },
+  "Método de Beber o Sopro": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 25762
+  },
+  "Diagrama que Repele Espíritos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 25778
+  },
+  "Banimento dos Nove Espectros": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 25800
+  },
+  "Mandala que Aprisiona Espíritos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Variável",
+    "l": 25813
+  },
+  "Prana da Exegese Material": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25843
+  },
+  "Observâncias do Guardião das Trevas": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25857
+  },
+  "Olho Ardente do Libertador": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25871
+  },
+  "Método de Projeção da Alma": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25888
+  },
+  "Prana que Vincula a Wyld": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25911
+  },
+  "Mudra que Drena Espíritos": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25921
+  },
+  "Laço que Compele Demônios": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25935
+  },
+  "Bênção de Todas as Almas": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 25949
+  },
+  "Compreensão do Olho do Crepúsculo": {
+    "t": "Reflexivo",
+    "k": "Acumulável",
+    "d": "Indefinido",
+    "l": 25970
+  },
+  "Chacra Ardente do Feiticeiro": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25986
+  },
+  "Vigília da Alma Imortal": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 25999
+  },
+  "Exorcismo que Estilhaça Espíritos": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26029
+  },
+  "Óculo que Atrai Espíritos": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26051
+  },
+  "Técnica da Indução Efêmera": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 26077
+  },
+  "Feitiçaria do Círculo Terrestre": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 26114
+  },
+  "Feitiçaria do Círculo Celestial": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 26131
+  },
+  "Feitiçaria do Círculo Solar": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 26146
+  },
+  "Método do Criminoso Experiente": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 21989
+  },
+  "Presença Espúria": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 22030
+  },
+  "Método de Explorar a Incerteza": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22052
+  },
+  "Artimanha do Bandido Astuto": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22068
+  },
+  "Olho Ágil do Apostador": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22084
+  },
+  "Truque da Mão Relâmpago": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22097
+  },
+  "Técnica do Furto Impecável": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 22120
+  },
+  "Toque que Abre Fechaduras": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22147
+  },
+  "Disfarce Impecavelmente Impenetrável": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Até o Exaltado dormir",
+    "l": 22161
+  },
+  "Técnica do Capuz Fantasma": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22196
+  },
+  "Furto que Sela a Dúvida": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22212
+  },
+  "Preparo da Sombra Viva": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22226
+  },
+  "Espírito Inabalável do Trapaceiro": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22240
+  },
+  "Meditação do Plano Mestre": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 22259
+  },
+  "Palma que Devora Provas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22293
+  },
+  "Espírito do Furto à Vista de Todos": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 22343
+  },
+  "Garra Invisível da Pega": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22359
+  },
+  "Espelho Perfeito": {
+    "t": "Permanente",
+    "k": "Silencioso",
+    "d": "Permanente",
+    "l": 22373
+  },
+  "Excelência Solar que Muda o Destino": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22410
+  },
+  "Reapropriação Hábil": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22425
+  },
+  "Reviravolta da Fortuna": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22446
+  },
+  "Agarre dos Lobos de Ferro": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22464
+  },
+  "Técnica de Evitar Portas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22493
+  },
+  "Prana do Ardil Reluzente": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 22512
+  },
+  "Método do Engano Dividido": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 22523
+  },
+  "Luvas de Anima Nula": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 22538
+  },
+  "Meditação do Olho da Noite": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 22609
+  },
+  "Método da Escuridão Ininterrupta": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 22623
+  },
+  "Domínio das Boas Maneiras": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 29040
+  },
+  "Técnica de Discernir Motivações": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 29063
+  },
+  "Olho do Falcão de Mercúrio": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 29087
+  },
+  "Foco dos Olhos Sombrios": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 29106
+  },
+  "Método do Servo Humilde": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29117
+  },
+  "Sombra sobre o Dia": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 29130
+  },
+  "Passagem da Noite": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29141
+  },
+  "Olhar que Rastreia Intenções": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 29152
+  },
+  "Método do Herói Cultural": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29171
+  },
+  "Técnica do Discurso Irrepreensível": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29195
+  },
+  "Método da Proposta Indecente": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 29209
+  },
+  "Método do Avaliador Intrépido": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 29226
+  },
+  "Faca da Gala Preeminente": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 29239
+  },
+  "Método do Cortesão Perspicaz": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29252
+  },
+  "Gesto Discreto": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29280
+  },
+  "Olhar Profundo na Alma": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29296
+  },
+  "Método da Presença Facilmente Descartada": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 29306
+  },
+  "Meditação dos Pensamentos Protegidos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 29317
+  },
+  "Meditação do Eu na Penumbra": {
+    "t": "Simples",
+    "k": "Acumulável",
+    "d": "Indefinido",
+    "l": 29329
+  },
+  "Máscara do Ego Invertido": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29344
+  },
+  "Técnica do Discernimento Astuto": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29372
+  },
+  "Método da Contestação que Semeia Dúvidas": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29390
+  },
+  "Contra-argumento Eficaz": {
+    "t": "Reflexivo",
+    "k": "Contra-ataque",
+    "d": "Instantâneo",
+    "l": 29416
+  },
+  "Conselho Sábio": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29432
+  },
+  "Finta da Obsessão Infinita": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 29451
+  },
+  "Calúnias Postas de Lado": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 29477
+  },
+  "A Áspide Morde a Própria Cauda": {
+    "t": "Reflexivo",
+    "k": "Contra-ataque, Silencioso",
+    "d": "Instantâneo",
+    "l": 29497
+  },
+  "Postura do Observador da Festa": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 29521
+  },
+  "Método de Ver e Ser Visto": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29540
+  },
+  "Prana do Rosto Encantador": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29565
+  },
+  "Mestre Fornecedor Idêntico": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 29577
+  },
+  "Kata do Vazio da Alma": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29591
+  },
+  "Conhecer o Preço da Alma": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29608
+  },
+  "Compreender a Corte": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29631
+  },
+  "Maestria Social sem Amarras": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 29669
+  },
+  "Manto que Eclipsa o Coração": {
+    "t": "Permanente",
+    "k": "Silencioso",
+    "d": "Permanente",
+    "l": 29680
+  },
+  "Estranho de Cem Faces": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 29737
+  },
+  "Metodologia da Máscara Lendária": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 29786
+  },
+  "Método do Amigo de um Amigo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 29825
+  },
+  "Técnica dos Rumores Venenosos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29842
+  },
+  "Profeta Tocado pelo Equilíbrio": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 29871
+  },
+  "Defesa do Sonho Esquivo": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 29883
+  },
+  "Fechar a Cortina": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 29895
+  },
+  "Às Suas Ordens": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 29910
+  },
+  "O Outro Fortalecido pela Fuga": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29938
+  },
+  "Represália da Alma": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29956
+  },
+  "Exercício da Apresentação Magistral": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 26164
+  },
+  "Apresentação que Incendeia a Alma": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26177
+  },
+  "Meditação que Atrai a Quietude": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 26197
+  },
+  "Transe da Visão em Fuga": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 26214
+  },
+  "Penúltima Unidade da Forma": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma ação de Performance",
+    "l": 26231
+  },
+  "Poder Marcante que Sustenta a Alma": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26251
+  },
+  "Estilo da Presença Cênica Inigualável": {
+    "t": "Permanente",
+    "k": "Silencioso",
+    "d": "Permanente",
+    "l": 26269
+  },
+  "Voz da Alma": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma ação de Performance",
+    "l": 26280
+  },
+  "Apresentação Decisiva do Bis": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26294
+  },
+  "Atitude que Impõe Respeito": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Uma ação de Performance",
+    "l": 26304
+  },
+  "Apresentação que Conjura Fantasmas": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 26330
+  },
+  "Disciplina de Retecer Memórias": {
+    "t": "Simples",
+    "k": "Psique",
+    "d": "Instantâneo",
+    "l": 26349
+  },
+  "Grito que Atormenta Demônios": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26389
+  },
+  "Técnica do Orador Apaixonado": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26424
+  },
+  "Discurso que Incita à Fúria": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26433
+  },
+  "Disciplina do Contágio Dogmático": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26454
+  },
+  "Método do Zelo Contagiante": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26473
+  },
+  "Técnica da Harmonia Perfeita": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26509
+  },
+  "Música que Induz Emoções": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma canção",
+    "l": 26518
+  },
+  "Hino de Batalha dos Exaltados Solares": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma canção",
+    "l": 26541
+  },
+  "Método do Arauto das Cordas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26563
+  },
+  "Método que Compela o Coração": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 26584
+  },
+  "Cantata que Comove a Alma": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma canção",
+    "l": 26607
+  },
+  "Balada que Incentiva o Heroísmo": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma canção",
+    "l": 26626
+  },
+  "Dança do Junco Gracioso": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26648
+  },
+  "Método do Dançarino de Batalha": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26660
+  },
+  "Estilo da Expressão Brilhante": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26669
+  },
+  "Movimento Sinuoso": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 26699
+  },
+  "Dança Demoníaca que Seduz Monges": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 26712
+  },
+  "Estilo do Mestre do Teatro": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 26731
+  },
+  "Método de Projetar a Voz": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 26756
+  },
+  "Técnica da Imitação Astuta": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 26772
+  },
+  "O Mais Excelente dos Sabiás": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 26786
+  },
+  "Método da Pega Esplêndida": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26798
+  },
+  "Mil Maneiras da Cortesã": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 26811
+  },
+  "Truque do Êxtase Celestial": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 26832
+  },
+  "Argumento Persuasivo": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26850
+  },
+  "Meditação da Presença Harmoniosa": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 26862
+  },
+  "Método da Amizade Excelente": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 26878
+  },
+  "Simetria Terrível do Tigre": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 26890
+  },
+  "Técnica do Discurso Apaixonado": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26909
+  },
+  "Grito Fortalecedor": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26929
+  },
+  "Presença Radiante Majestosa": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 26949
+  },
+  "Toque que Eleva o Subordinado": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 26962
+  },
+  "Ardor Magnético Tríplice": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 26982
+  },
+  "Demiurgo Carnal Desperto": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 27002
+  },
+  "Julgamento Solar que Castiga o Inimigo": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27018
+  },
+  "Palavra Fulminante": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27037
+  },
+  "Postura que Irradia Autoridade": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 27053
+  },
+  "Aparição Aterradora da Glória": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 27067
+  },
+  "Ícone Glorioso Flamejante": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27093
+  },
+  "Olhar que Apaga a Mente": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27109
+  },
+  "Técnica da Língua Hipnótica": {
+    "t": "Simples",
+    "k": "Psique, Silencioso",
+    "d": "Indefinido",
+    "l": 27131
+  },
+  "Aquisição de Servo Devoto": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 27161
+  },
+  "Evocação que Eleva o Profeta": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27186
+  },
+  "Irradiação Infinita": {
+    "t": "Simples",
+    "k": "Acumulável",
+    "d": "Indefinido",
+    "l": 27206
+  },
+  "Estilo da Sedução de Lábios de Rosa": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27246
+  },
+  "Rei Coroado da Eternidade": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27258
+  },
+  "Prana que Concede Favores": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 27281
+  },
+  "Semblante da Vasta Ira": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 27295
+  },
+  "Imobilidade Perfeita da Sombra": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 29980
+  },
+  "Espírito da Estátua Invisível": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Indefinido",
+    "l": 29992
+  },
+  "Método da Presença Despercebida": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 30004
+  },
+  "Finta de Batalha Cegante": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 30030
+  },
+  "Atitude do Lobo à Espreita": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Indefinido",
+    "l": 30047
+  },
+  "Método da Névoa Guardiã": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 30123
+  },
+  "Estilo da Forma Borrada": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Indefinido",
+    "l": 30138
+  },
+  "Técnica da Invisibilidade Mental": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Uma cena",
+    "l": 30156
+  },
+  "Repouso do Vencedor das Sombras": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 30180
+  },
+  "Discernimento do Assassino de Olhos Reluzentes": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 30193
+  },
+  "Recuo da Serpente Oculta": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 30204
+  },
+  "Caminho da Sentinela Sombria": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 30220
+  },
+  "Cobertura de Fumaça e Sombra": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 30234
+  },
+  "Prática de Engolir o Sol": {
+    "t": "Reflexivo",
+    "k": "Silencioso, Acumulável",
+    "d": "Indefinido",
+    "l": 30257
+  },
+  "Método de Sumir do Olho da Mente": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Indefinido",
+    "l": 30279
+  },
+  "Atitude que Dissipa Som e Odor": {
+    "t": "Reflexivo",
+    "k": "Silencioso, Acumulável",
+    "d": "Uma hora",
+    "l": 30298
+  },
+  "Meditação do Silêncio dos Dez Sussurros": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 30323
+  },
+  "Meditação do Véu Mental": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 30336
+  },
+  "Técnica de Substituição pela Sombra": {
+    "t": "Reflexivo",
+    "k": "Perigoso, Silencioso",
+    "d": "Indefinido",
+    "l": 30349
+  },
+  "Técnica do Salto entre Sombras": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 30396
+  },
+  "Sepultamento das Cinco Sombras": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 30427
+  },
+  "Finta da Imagem Falsa": {
+    "t": "Reflexivo",
+    "k": "Perigoso, Silencioso",
+    "d": "Instantâneo",
+    "l": 30441
+  },
+  "Prana do Noturno Reluzente": {
+    "t": "Reflexivo",
+    "k": "Perigoso, Silencioso",
+    "d": "Indefinido",
+    "l": 30470
+  },
+  "Exercício de Encontrar Alimento": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma hora",
+    "l": 30489
+  },
+  "Espírito Mendicante que Sobrevive às Privações": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um dia",
+    "l": 30515
+  },
+  "Método de Aproximação dos Animais": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 30535
+  },
+  "Navegação por Regiões sem Trilhas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 30550
+  },
+  "Técnica do Sabueso Inabalável": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 30568
+  },
+  "Companheiro de Espírito Vinculado": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 30582
+  },
+  "Conduta do Mestre das Feras": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma semana",
+    "l": 30623
+  },
+  "Coordenação da Investida Mortal": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 30683
+  },
+  "Técnica dos Traços Bestiais": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 30696
+  },
+  "Prática de Endurecer o Couro": {
+    "t": "Permanente",
+    "k": "Acumulável",
+    "d": "Permanente",
+    "l": 30718
+  },
+  "Vida do Uro": {
+    "t": "Permanente",
+    "k": "Acumulável",
+    "d": "Permanente",
+    "l": 30729
+  },
+  "Instrução de Aperfeiçoar o Familiar": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 30743
+  },
+  "Cão de Caça aos Espíritos": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 30763
+  },
+  "Estilo do Predador de Emboscada": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 30778
+  },
+  "Prana de Resistência aos Elementos": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 30794
+  },
+  "Passagem sem Rastros": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 30810
+  },
+  "Camuflagem que Engana os Olhos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 30826
+  },
+  "Ordem de Execução dos Dentes Rubros": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 30855
+  },
+  "Espreita da Pantera Fantasma": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 30870
+  },
+  "Virtude da Fera Lendária": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 30887
+  },
+  "Presas que Dilaceram Fantasmas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 30906
+  },
+  "Estilo do Predador que Acumula Força": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 30925
+  },
+  "Vigor da Garra Carmesim": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 30937
+  },
+  "Método do Predador Mortal": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 30952
+  },
+  "Método do Mercador Frugal": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19151
+  },
+  "Técnica do Comprador Perspicaz": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19168
+  },
+  "Olhar que Avalia o Consumidor": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19189
+  },
+  "Mestre Fornecedor Onividente": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 19205
+  },
+  "Mestre Receptador Ilimitado": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19222
+  },
+  "Caminho do Oficial Hábil": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 19237
+  },
+  "Olhar que Mede": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19253
+  },
+  "Compreensão da Repartição Enigmática": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19272
+  },
+  "Acelerar as Engrenagens": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma tarefa",
+    "l": 19297
+  },
+  "Método de Retificar a Repartição": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma investigação",
+    "l": 19319
+  },
+  "Método do Discurso Iluminado": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 19340
+  },
+  "Espírito do Vendedor Irresistível": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19353
+  },
+  "Percepção do Mercado sem Governo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19367
+  },
+  "Kata de Reformar a Repartição": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19381
+  },
+  "Encanto do Oficial Indolente": {
+    "t": "Simples",
+    "k": "Acumulável",
+    "d": "Indefinido",
+    "l": 19399
+  },
+  "Técnica do Argumento Semântico": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19429
+  },
+  "Postura da Barganha Fortalecida": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19443
+  },
+  "Oferta que Captura a Alma": {
+    "t": "Simples",
+    "k": "Silencioso, Psique",
+    "d": "Instantâneo",
+    "l": 19451
+  },
+  "Teia que Captura a Desgraça": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19476
+  },
+  "Fera que Gera Presságios": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19498
+  },
+  "Técnica do Ar Fétido da Discussão": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 19515
+  },
+  "Verborreia Eclética da Lei": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19536
+  },
+  "Registro Infinitamente Eficiente": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 19548
+  },
+  "Diatribe que Impõe Tabus": {
+    "t": "Simples",
+    "k": "Acumulável",
+    "d": "Indefinido",
+    "l": 19567
+  },
+  "Ideologia que Exalta os Súditos": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 19590
+  },
+  "Ação que Confere Ordem": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma semana",
+    "l": 19617
+  },
+  "Método do Pincel Giratório": {
+    "t": "Reflexivo",
+    "k": "Silencioso, Apenas Escrito",
+    "d": "Instantâneo",
+    "l": 22636
+  },
+  "Disciplina do Pincel Impecável": {
+    "t": "Suplementar",
+    "k": "Apenas Escrito",
+    "d": "Instantâneo",
+    "l": 22692
+  },
+  "Técnica da Carta Dentro da Carta": {
+    "t": "Simples",
+    "k": "Silencioso, Apenas Escrito",
+    "d": "Instantâneo",
+    "l": 22713
+  },
+  "Método da Fala Sutil": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Uma ideia transmitida",
+    "l": 22730
+  },
+  "Caligrafia Fluente e Elegante": {
+    "t": "Suplementar",
+    "k": "Silencioso, Apenas Escrito",
+    "d": "Instantâneo",
+    "l": 22746
+  },
+  "Compreensão de Línguas Estranhas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22785
+  },
+  "Estilo da Expressão Poética": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22803
+  },
+  "Técnica de Mesclar Línguas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 22819
+  },
+  "Leitura Sagaz das Intenções": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22834
+  },
+  "Invocação do Escudo de Palavras": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22855
+  },
+  "Técnica da Voz Roubada": {
+    "t": "Simples",
+    "k": "Apenas Escrito",
+    "d": "Instantâneo",
+    "l": 22866
+  },
+  "Mover a Mão Invisível": {
+    "t": "Simples",
+    "k": "Silencioso, Apenas Escrito",
+    "d": "Instantâneo",
+    "l": 22890
+  },
+  "Missiva Carregada de Essência": {
+    "t": "Suplementar",
+    "k": "Silencioso, Psique, Apenas Escrito",
+    "d": "Instantâneo",
+    "l": 22918
+  },
+  "Caligrafia que Aprisiona a Voz": {
+    "t": "Suplementar",
+    "k": "Silencioso, Psique, Apenas Escrito",
+    "d": "Instantâneo",
+    "l": 22934
+  },
+  "Kata da Voz Única": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 22953
+  },
+  "Estilo da Imersão que Desaparece": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 22982
+  },
+  "Olho Perspicaz do Sábio": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 23001
+  },
+  "Imagem que Captura o Poder": {
+    "t": "Permanente",
+    "k": "Apenas Escrito",
+    "d": "Instantâneo",
+    "l": 23019
+  },
+  "Atemi da Pena Reluzente": {
+    "t": "Reflexivo",
+    "k": "Apenas Escrito",
+    "d": "Um minuto",
+    "l": 23035
+  },
+  "Missiva que Engole a Mente": {
+    "t": "Suplementar",
+    "k": "Psique, Apenas Escrito",
+    "d": "Indefinido",
+    "l": 23057
+  },
+  "A Taça Transborda": {
+    "t": "Simples",
+    "k": "Apenas Escrito",
+    "d": "Instantâneo",
+    "l": 23087
+  },
+  "Técnica das Palavras Distorcidas": {
+    "t": "Simples",
+    "k": "Psique",
+    "d": "Instantâneo",
+    "l": 23106
+  },
+  "Língua do Emissário Excelente": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 23153
+  },
+  "Disciplina da Recordação Perfeita": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 23184
+  },
+  "Método da Inscrição Mental": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 23269
+  },
+  "Disciplina que Atrai o Céu": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 23289
+  },
+  "Autor Celestial Perfeito": {
+    "t": "Permanente",
+    "k": "Apenas Escrito",
+    "d": "Permanente",
+    "l": 23331
+  },
+  "Método do Fascínio Inquebrável": {
+    "t": "Simples",
+    "k": "Psique",
+    "d": "Instantâneo",
+    "l": 23342
+  },
+  "Técnicas do Cavaleiro Mestre": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 27831
+  },
+  "Corcel do Relâmpago Reluzente": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma hora",
+    "l": 27874
+  },
+  "Técnica da Montaria Esquiva": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27889
+  },
+  "Infusão de Essência que Corre com o Vento": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27898
+  },
+  "Método do Espírito Único": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27925
+  },
+  "Método do Cavaleiro Experiente": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27937
+  },
+  "Técnica da Montaria Digna": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 27953
+  },
+  "Método de Preservar a Montaria": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27967
+  },
+  "Técnica dos Arreios Harmoniosos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27979
+  },
+  "Atitude do Cavaleiro Intocável": {
+    "t": "Reflexivo",
+    "k": "Perigoso",
+    "d": "Instantâneo",
+    "l": 28006
+  },
+  "Galope do Corcel Imortal": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28016
+  },
+  "Disciplina do Açoite Superno": {
+    "t": "Reflexivo",
+    "k": "Perigoso",
+    "d": "Uma cena",
+    "l": 28029
+  },
+  "Foco da Fúria Veloz": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 28044
+  },
+  "Passo do Corcel Incansável": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 28055
+  },
+  "Clarão do Projétil Flamejante": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28066
+  },
+  "Percursos Firme na Sela": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28090
+  },
+  "Salto que Rouba o Cavalo": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28108
+  },
+  "Vantagem do Cavaleiro Imortal": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28127
+  },
+  "Técnica de Curar Cavalos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28139
+  },
+  "Ataque de Reação Revigorante": {
+    "t": "Reflexivo",
+    "k": "Contra-ataque, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 28153
+  },
+  "Esquiva da Desgraça e da Tempestade": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28164
+  },
+  "Resiliência da Montaria Escolhida": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28178
+  },
+  "Corcel Fantasma": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um dia",
+    "l": 28188
+  },
+  "O Herói Parte a Cavalo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 28205
+  },
+  "Aproximação do Cavaleiro Fantasma": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28220
+  },
+  "Pulso do Corcel Feroz": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 28231
+  },
+  "Caminho do Catafracto Veterano": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28243
+  },
+  "Aproximação da Cavalaria Veloz": {
+    "t": "Simples",
+    "k": "Perigoso",
+    "d": "Uma cena",
+    "l": 28257
+  },
+  "Método dos Cavalos que Voam": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 28274
+  },
+  "Estilo do Pégaso Planador": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28286
+  },
+  "Prana da Armadura Equina em Redemoinho": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28301
+  },
+  "Prana que Aligeira a Barda": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um dia",
+    "l": 28324
+  },
+  "Corcel Solar Intocável": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 28332
+  },
+  "Revigoramento da Montaria Furiosa": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 28346
+  },
+  "Empinada dos Sete Ciclones": {
+    "t": "Reflexivo",
+    "k": "Confronto, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 28361
+  },
+  "Estilo da Simhata de Ferro": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 28375
+  },
+  "Método do Lobo do Mar": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 28387
+  },
+  "Vigor que Sobrevive ao Naufrágio": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 28410
+  },
+  "Espírito Alimentado pelas Profundezas": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 28422
+  },
+  "Técnica do Rumo Seguro": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Até o perigo passar",
+    "l": 28437
+  },
+  "Postura de Reivindicar o Navio": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28458
+  },
+  "Técnica de Afinar o Navio": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 28477
+  },
+  "Cartas de Corso de Oricalco": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 28488
+  },
+  "Vantagem do Marinheiro Imortal": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28514
+  },
+  "Assinatura do Capitão Lendário": {
+    "t": "Suplementar",
+    "k": "Piloto",
+    "d": "Instantâneo",
+    "l": 28543
+  },
+  "Técnica da Emboscada Marítima": {
+    "t": "Suplementar",
+    "k": "Piloto",
+    "d": "Instantâneo",
+    "l": 28556
+  },
+  "Fuzilaria que Varre o Convés": {
+    "t": "Suplementar",
+    "k": "Piloto",
+    "d": "Instantâneo",
+    "l": 28567
+  },
+  "Método do Quebra-Navios": {
+    "t": "Suplementar",
+    "k": "Piloto",
+    "d": "Instantâneo",
+    "l": 28586
+  },
+  "Técnica do Posicionamento Superior": {
+    "t": "Suplementar",
+    "k": "Piloto",
+    "d": "Instantâneo",
+    "l": 28602
+  },
+  "Vigor do Navio em Perigo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 28617
+  },
+  "Intuição que Antecipa o Tempo": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28635
+  },
+  "Infusão de Essência que Corta a Maré": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um dia",
+    "l": 28649
+  },
+  "Disciplina de Cavalgar as Ondas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um dia",
+    "l": 28660
+  },
+  "Técnica de Preservar o Casco": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 28677
+  },
+  "Transfusão que Amansa o Casco": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28697
+  },
+  "Meditação que Revigora o Navio": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 28709
+  },
+  "Perseverança do Viajante Indomável": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 28722
+  },
+  "Avatar Conquistador do Oceano": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 28734
+  },
+  "Técnica do Rumo que Desafia o Vento": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma hora",
+    "l": 28747
+  },
+  "Técnica de Cortar Correntes": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma hora",
+    "l": 28759
+  },
+  "Espírito do Lobo do Mar Implacável": {
+    "t": "Reflexivo",
+    "k": "Piloto",
+    "d": "Uma cena",
+    "l": 28772
+  },
+  "Ataque do Icneumon Mortal": {
+    "t": "Reflexivo",
+    "k": "Piloto",
+    "d": "Instantâneo",
+    "l": 28784
+  },
+  "Fervor de Tomar a Amurada": {
+    "t": "Suplementar",
+    "k": "Piloto",
+    "d": "Instantâneo",
+    "l": 28795
+  },
+  "Clarão da Serpente Marinha": {
+    "t": "Suplementar",
+    "k": "Piloto",
+    "d": "Instantâneo",
+    "l": 28809
+  },
+  "Presságios Trazidos pela Maré": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 28820
+  },
+  "Galé que Corta o Caos": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um dia",
+    "l": 28841
+  },
+  "Vínculo de Sangue e Sal": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 28859
+  },
+  "Espírito que Sustenta o Navio": {
+    "t": "Reflexivo",
+    "k": "Acumulável",
+    "d": "Indefinido",
+    "l": 28884
+  },
+  "Velas de Anima Ardente": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 28900
+  },
+  "Infusão de Essência que Resiste à Tempestade": {
+    "t": "Simples",
+    "k": "Piloto",
+    "d": "Uma hora",
+    "l": 28928
+  },
+  "Método do Almirante Invencível": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 28940
+  },
+  "Técnica de Treinamento do Diabo do Mar": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 28962
+  },
+  "Método do Colosso que Vira Navios": {
+    "t": "Reflexivo",
+    "k": "Piloto",
+    "d": "Instantâneo",
+    "l": 28990
+  },
+  "Renovação pela Ruína do Navio": {
+    "t": "Permanente",
+    "k": "Piloto",
+    "d": "Permanente",
+    "l": 29003
+  },
+  "Bênção das Profundezas Negras": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 29018
+  },
+  "Precisão da Ave de Rapina": {
+    "t": "Suplementar",
+    "k": "Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 31030
+  },
+  "Tempestade de Aço Descendente": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 31045
+  },
+  "Maestria do Saque Reluzente": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31062
+  },
+  "Ataque que Fere Articulações": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo, Acumulável",
+    "d": "Instantâneo",
+    "l": 31080
+  },
+  "Lâmina que Traça Ângulos": {
+    "t": "Simples",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 31094
+  },
+  "Técnica do Ataque a Distância Tripla": {
+    "t": "Suplementar",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 31113
+  },
+  "Cascata do Terror Cortante": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 31124
+  },
+  "Instinto que Desbasta o Enxame": {
+    "t": "Suplementar",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 31144
+  },
+  "Ataque da Névoa sobre a Água": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo, Silencioso",
+    "d": "Instantâneo",
+    "l": 31162
+  },
+  "Ataque que Engana o Observador": {
+    "t": "Suplementar",
+    "k": "Silencioso, Uniforme",
+    "d": "Instantâneo",
+    "l": 31200
+  },
+  "Ardil do Aço Voador": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 31217
+  },
+  "Técnica da Palma Vazia": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 31229
+  },
+  "Desvio da Arma Caída": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31240
+  },
+  "Prática de Reunir a Névoa": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 31262
+  },
+  "Chuva de Lâminas Mortais": {
+    "t": "Simples",
+    "k": "Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 31276
+  },
+  "Discrição Salvadora do Picanço": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31303
+  },
+  "Vento Carmesim de Navalhas": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Silencioso",
+    "d": "Instantâneo",
+    "l": 31316
+  },
+  "Finta da Mão Cortante": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 31333
+  },
+  "Corte do Vento Sombrio": {
+    "t": "Simples",
+    "k": "Confronto, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 31348
+  },
+  "Centelha da Estocada Sombria": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31378
+  },
+  "Ataque do Lobo Selvagem": {
+    "t": "Reflexivo",
+    "k": "Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 31394
+  },
+  "Golpe do Gelo Cadente": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 31413
+  },
+  "Chacram Solar Flamejante": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 31425
+  },
+  "Círculo Cortante de Destruição": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31450
+  },
+  "Descendente do Deus da Guerra": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31480
+  },
+  "Presença do Comandante Imortal": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31497
+  },
+  "Preparação da Liga de Ferro": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 31513
+  },
+  "Gesto que Detém a Debandada": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31541
+  },
+  "Compreensão Integral da Batalha": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31551
+  },
+  "Prana do Conhecimento Ideal da Batalha": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31563
+  },
+  "Técnica de Treinamento do Guerreiro Tigre": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 31576
+  },
+  "Magnanimidade do Ícone Irrefreável": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31613
+  },
+  "Gesto que Ergue o Reduto": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31626
+  },
+  "General do Sol Onividente": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31642
+  },
+  "Tática do Senhor da Guerra Imortal": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31655
+  },
+  "Caminho Ascendente da Batalha": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31668
+  },
+  "Marcha de Quem Retorna": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31682
+  },
+  "Supremacia do Exército Divino": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31699
+  },
+  "Meditação das Quatro Glórias": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 31719
+  },
+  "Gênio do Senhor da Guerra Transcendente": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 31729
+  },
+  "Previsão do Visionário da Batalha": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 31742
+  },
+  "Olho Infalível do Vigia": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 21638
+  },
+  "Atenção Infalível do Inquisidor": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 21660
+  },
+  "Método da Observação Astuta": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 21702
+  },
+  "Técnica da Indução Divina": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 21721
+  },
+  "Método de Discernir Evidências": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 21735
+  },
+  "Técnica do Ouvido do Juiz": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 21761
+  },
+  "Discernimento Miraculoso e Estonteante": {
+    "t": "Permanente",
+    "k": "Silencioso",
+    "d": "Permanente",
+    "l": 21777
+  },
+  "Olho Vigilante do Justiceiro": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 21786
+  },
+  "Técnica do Interrogatório Irresistível": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 21809
+  },
+  "Atitude do Inquisidor Intrépido": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Uma cena",
+    "l": 21833
+  },
+  "Prana da Restauração de Evidências": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Variável",
+    "l": 21842
+  },
+  "Dez Olhos do Magistrado": {
+    "t": "Suplementar",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 21864
+  },
+  "Epifania da Sabedoria Desconhecida": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 21896
+  },
+  "Discernimento do Toque Iluminado": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 21920
+  },
+  "Postura do Juiz-General": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 21933
+  },
+  "Disciplina da Recordação Empática": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 21945
+  },
+  "Meditação do Santuário Mental": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 21962
+  },
+  "Método de Curar Enfermidades": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24471
+  },
+  "Incitação que Expulsa a Peste": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24490
+  },
+  "Técnica de Tratar Feridas": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24511
+  },
+  "Meditação de Limpar Feridas": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24531
+  },
+  "Técnica do Diagnóstico Impecável": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24547
+  },
+  "Toque que Cura o Contágio": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24570
+  },
+  "Metodologia do Tratamento Instantâneo": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24584
+  },
+  "Golpe que Dissipa Feridas": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 24598
+  },
+  "Toque do Alívio Jubiloso": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24627
+  },
+  "Artifício da Natureza Transmitida": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 24642
+  },
+  "Admoestações de Purificação do Corpo": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24659
+  },
+  "Unção da Saúde Miraculosa": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24679
+  },
+  "Método de Essência para Moldar o Corpo": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24693
+  },
+  "Meditação de Restaurar a Integridade": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24707
+  },
+  "Meditação do Transe Curativo": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24744
+  },
+  "Prana da Troca de Vida": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 24769
+  },
+  "Anódino do Sonho Celestial": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 24780
+  },
+  "Meditação do Mestre Cirurgião": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24797
+  },
+  "Bênção da Cura Celestial": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24808
+  },
+  "Técnica das Mãos que Moldam a Vida": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24820
+  },
+  "Mãos Infalíveis do Curandeiro": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 24828
+  },
+  "Médico Solar Imaculado": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24839
+  },
+  "Cirurgião Celestial Perfeito": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 24852
+  },
+  "Junco ao Vento": {
+    "t": "Reflexivo",
+    "k": "Perigoso",
+    "d": "Instantâneo",
+    "l": 20567
+  },
+  "Redemoinho de Partículas de Poeira": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20581
+  },
+  "Método da Dançarina das Sombras": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20590
+  },
+  "Técnica do Passo Lateral Reflexo": {
+    "t": "Reflexivo",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 20605
+  },
+  "Método da Esquiva Saltitante": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20622
+  },
+  "Fuga de Mercúrio Abrasador": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20635
+  },
+  "Esquiva da Folha ao Vento": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20649
+  },
+  "Sombra sobre a Água": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20659
+  },
+  "Imagem Fugaz do Sonho": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20668
+  },
+  "Foco da Sombra Errante": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 20678
+  },
+  "Finta que Rouba a Força": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20693
+  },
+  "Esquiva das Sete Sombras": {
+    "t": "Reflexivo",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 20702
+  },
+  "Refúgio entre Batimentos": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20720
+  },
+  "Vínculo dos Quatro Arrepios": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 20731
+  },
+  "Fluir como Sangue": {
+    "t": "Reflexivo",
+    "k": "Perigoso",
+    "d": "Uma cena",
+    "l": 20745
+  },
+  "Rumor de Forma": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20762
+  },
+  "Técnica do Caminho dos Sussurros": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20777
+  },
+  "Divisão Vaporosa": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 20792
+  },
+  "Luz Solar que se Dissipa": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20807
+  },
+  "Quietude dos Mil Passos": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 20820
+  },
+  "Meditação do Salgueiro Incurvado": {
+    "t": "Permanente",
+    "k": "Acumulável",
+    "d": "Permanente",
+    "l": 20832
+  },
+  "Cem Caminhos das Sombras": {
+    "t": "Reflexivo",
+    "k": "Acumulável",
+    "d": "Uma cena",
+    "l": 20843
+  },
+  "Libertação dos Vínculos Vivos": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 20859
+  },
+  "Atitude da Sombra Desenfreada": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 20897
+  },
+  "Meditação que Dissipa o Dano": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 20907
+  },
+  "Refinamento das Sombras Fluidas": {
+    "t": "Permanente",
+    "k": "Perigoso",
+    "d": "Instantâneo",
+    "l": 20925
+  },
+  "Meditação da Dureza do Carvalho": {
+    "t": "Reflexivo",
+    "k": "Dual",
+    "d": "Um instante (tick)",
+    "l": 27318
+  },
+  "O Espírito Fortalece a Pele": {
+    "t": "Reflexivo",
+    "k": "Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 27330
+  },
+  "Concentração da Pele de Ferro": {
+    "t": "Reflexivo",
+    "k": "Dual",
+    "d": "Instantâneo ou Indefinido",
+    "l": 27350
+  },
+  "Técnica do Corpo de Boi": {
+    "t": "Permanente",
+    "k": "Acumulável",
+    "d": "Permanente",
+    "l": 27388
+  },
+  "Meditação de Cura do Corpo": {
+    "t": "Simples",
+    "k": "Silencioso",
+    "d": "Instantâneo",
+    "l": 27405
+  },
+  "Vigor do Guerreiro da Linha de Frente": {
+    "t": "Simples",
+    "k": "Perigoso",
+    "d": "Instantâneo",
+    "l": 27423
+  },
+  "Prana da Armadura em Redemoinho": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27439
+  },
+  "Revigoramento do Batedor Blindado": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 27449
+  },
+  "Meditação de Resistência a Venenos": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 27464
+  },
+  "Temperamento que Reúne Essência": {
+    "t": "Reflexivo",
+    "k": "Perigoso, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 27480
+  },
+  "Prana do Corpo de Diamante": {
+    "t": "Simples",
+    "k": "Dual",
+    "d": "Uma cena",
+    "l": 27497
+  },
+  "Corpo de Caldeirão de Ferro": {
+    "t": "Reflexivo",
+    "k": "Apenas Desgaste",
+    "d": "Um turno",
+    "l": 27524
+  },
+  "Técnica da Pele de Adamante": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 27543
+  },
+  "Resistência do Guerreiro Tigre": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 27566
+  },
+  "Gesto de Invocação da Cota": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27587
+  },
+  "Meditação de Resistência a Doenças": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um dia",
+    "l": 27599
+  },
+  "Espírito que Reforça a Vontade": {
+    "t": "Reflexivo",
+    "k": "Perigoso, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 27611
+  },
+  "Foco da Fúria de Batalha": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 27626
+  },
+  "Exercício de Fechar Feridas": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Até curar totalmente",
+    "l": 27652
+  },
+  "Maestria do Guerreiro Inquebrável": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 27667
+  },
+  "Desprezo pela Ruína": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 27685
+  },
+  "Placas Solares Gloriosas": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 27699
+  },
+  "Técnica de Imunidade a Tudo": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Um dia",
+    "l": 27748
+  },
+  "Ardor Alimentado pela Fúria": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 27769
+  },
+  "Espírito do Dançarino de Espada Sedento de Sangue": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 27780
+  },
+  "Égide do Poder Invencível": {
+    "t": "Permanente",
+    "k": "Dual, Perigoso",
+    "d": "Permanente",
+    "l": 27813
+  },
+  "Postura da Garça Graciosa": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 17139
+  },
+  "Técnica do Salto do Macaco": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17153
+  },
+  "Salto da Garça Planadora": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17168
+  },
+  "Método do Salto sobre o Adversário": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17189
+  },
+  "Velocidade do Relâmpago": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17208
+  },
+  "Disciplina da Passada Vitoriosa": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17221
+  },
+  "Exercício de Força Crescente": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 17232
+  },
+  "Meditação dos Dez Bois": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Um feito",
+    "l": 17248
+  },
+  "Prana do Ataque Trovejante": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 17267
+  },
+  "Estilo do Pé de Pena": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "Até o Exaltado parar de correr",
+    "l": 17308
+  },
+  "Estilo do Pé de Aranha": {
+    "t": "Reflexivo",
+    "k": "Silencioso",
+    "d": "(Essência +1) turns",
+    "l": 17337
+  },
+  "Método da Águia Livre": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17356
+  },
+  "Ataque do Tigre Saltitante": {
+    "t": "Suplementar",
+    "k": "Dual",
+    "d": "Instantâneo",
+    "l": 17372
+  },
+  "Método da Lebre Veloz": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma hora",
+    "l": 17396
+  },
+  "Método da Arrancada Súbita": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17420
+  },
+  "Passada de Maratona da Excelência": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17431
+  },
+  "Golpe que Devora a Armadura": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 17443
+  },
+  "Força do Trovão": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17458
+  },
+  "Técnica do Salto que Cruza Montanhas": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Até parar de saltar",
+    "l": 17467
+  },
+  "Estilo da Asa de Águia": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 17488
+  },
+  "Investida que Devasta Demônios": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17515
+  },
+  "Velocidade do Espírito do Furacão": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17525
+  },
+  "Passos de Velocidade Divina": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17535
+  },
+  "Técnica da Forma Impregnada de Poder": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17554
+  },
+  "Método da Legião de Uros": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17565
+  },
+  "Corpo Divino Forjado no Triunfo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17575
+  },
+  "Um Passo a Mais": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17585
+  },
+  "Asas da Anima em Fogueira": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17593
+  },
+  "Égide da Força Irrefreável": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17610
+  },
+  "Método do Vento Vivo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17618
+  },
+  "Força das Nove Eras": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17630
+  },
+  "Prana da Acuidade Sensorial": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 17646
+  },
+  "Método de Antecipar Surpresas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17664
+  },
+  "Técnica da Visão Aguçada": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 17691
+  },
+  "Método do Olhar Inabalável": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17720
+  },
+  "Técnica do Paladar e Olfato Aguçados": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 17751
+  },
+  "Síntese do Paladar Genial": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17799
+  },
+  "Método de Farejar o Adversário": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17816
+  },
+  "Técnica da Audição e do Tato Aguçados": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 17840
+  },
+  "Escuta Atenta": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17866
+  },
+  "Prontidão do Arauto sem Olhos": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 17876
+  },
+  "Olho Desperto": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17904
+  },
+  "Foco do Olho Interior": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17926
+  },
+  "Prana do Faro Apurado": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17945
+  },
+  "Conhecimento Além do Silêncio": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 17961
+  },
+  "Percepção do Pulso Vivo": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 17990
+  },
+  "Detecção do Dragão Desperto": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18003
+  },
+  "Disciplina da Visão Insuperável": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 18022
+  },
+  "Piscar": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 18045
+  },
+  "Disciplina do Paladar e Olfato Insuperáveis": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 18059
+  },
+  "Disciplina da Audição e do Tato Insuperáveis": {
+    "t": "Permanente",
+    "k": "Nenhuma",
+    "d": "Permanente",
+    "l": 18094
+  },
+  "Ouvido Infalível e Dedicado": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Indefinido",
+    "l": 18147
+  },
+  "Olho do Sol Inconquistado": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Um turno",
+    "l": 18171
+  },
+  "Voz do Pássaro Noturno": {
+    "t": "Permanente",
+    "k": "Maestria",
+    "d": "Permanente",
+    "l": 33596
+  },
+  "Hino Inspirador de Batalha": {
+    "t": "Suplementar",
+    "k": "Maestria",
+    "d": "Instantâneo",
+    "l": 33617
+  },
+  "Grito Aterrador de Batalha": {
+    "t": "Simples",
+    "k": "Maestria",
+    "d": "Instantâneo",
+    "l": 33634
+  },
+  "Forma do Rouxinol de Voz Prateada": {
+    "t": "Simples",
+    "k": "Forma",
+    "d": "Uma cena",
+    "l": 33672
+  },
+  "Ouvir a Canção do Coração": {
+    "t": "Reflexivo",
+    "k": "Maestria, Perigoso, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 33696
+  },
+  "Postura da Harmonia em Oposição": {
+    "t": "Reflexivo",
+    "k": "Terrestre",
+    "d": "Uma cena",
+    "l": 33714
+  },
+  "Melodia Assombrosa que Destroça o Coração": {
+    "t": "Simples",
+    "k": "Terrestre",
+    "d": "Instantâneo",
+    "l": 33745
+  },
+  "Grito Retumbante do Pássaro Cantor": {
+    "t": "Simples",
+    "k": "Terrestre",
+    "d": "Instantâneo",
+    "l": 33772
+  },
+  "Harmonia da Lâmina Cintilante": {
+    "t": "Reflexivo",
+    "k": "Dual, Maestria",
+    "d": "Instantâneo",
+    "l": 33804
+  },
+  "Ária da Vitória": {
+    "t": "Simples",
+    "k": "Perigoso, Terrestre",
+    "d": "Uma cena",
+    "l": 33829
+  },
+  "Cacofonia da Discórdia Estilhaçadora": {
+    "t": "Simples",
+    "k": "Apenas Decisivo, Maestria, Terrestre",
+    "d": "Até o próximo turno do inimigo",
+    "l": 33852
+  },
+  "Flor da Morte Inevitável": {
+    "t": "Suplementar",
+    "k": "Dual",
+    "d": "Instantâneo",
+    "l": 33907
+  },
+  "Nuvem de Demônios de Ébano": {
+    "t": "Suplementar",
+    "k": "Maestria",
+    "d": "Instantâneo",
+    "l": 33920
+  },
+  "Concentração do Beijo do Sol": {
+    "t": "Suplementar",
+    "k": "Dual, Maestria",
+    "d": "Instantâneo",
+    "l": 33942
+  },
+  "Forma do Demônio Justo": {
+    "t": "Simples",
+    "k": "Forma",
+    "d": "Uma cena",
+    "l": 33965
+  },
+  "Meditação do Ábaco Celeste": {
+    "t": "Suplementar",
+    "k": "Terrestre, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 34004
+  },
+  "Halo do Julgamento Ardente": {
+    "t": "Simples",
+    "k": "Perigoso, Terrestre",
+    "d": "Instantâneo",
+    "l": 34036
+  },
+  "A Fênix Voa em Asas Douradas": {
+    "t": "Suplementar",
+    "k": "Dual",
+    "d": "Instantâneo",
+    "l": 34065
+  },
+  "Dedo no Gatilho do Demônio Dançante": {
+    "t": "Simples",
+    "k": "Apenas Decisivo, Perigoso, Terrestre",
+    "d": "Instantâneo",
+    "l": 34081
+  },
+  "Carícia dos Mil Infernos": {
+    "t": "Suplementar",
+    "k": "Agravado, Apenas Decisivo, Terrestre",
+    "d": "Instantâneo",
+    "l": 34109
+  },
+  "Carícia da Palma Aberta": {
+    "t": "Suplementar",
+    "k": "Maestria",
+    "d": "Instantâneo",
+    "l": 34188
+  },
+  "Defesa do Lótus Rasgado": {
+    "t": "Reflexivo",
+    "k": "Contra-ataque, Maestria, Terrestre, Uniforme",
+    "d": "Instantâneo",
+    "l": 34215
+  },
+  "Flexionar a Garra de Esmeralda": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 34254
+  },
+  "Forma da Garra Negra": {
+    "t": "Simples",
+    "k": "Forma",
+    "d": "Uma cena",
+    "l": 34272
+  },
+  "Defesa do Olhar de Cerva": {
+    "t": "Reflexivo",
+    "k": "Maestria, Terrestre, Uniforme",
+    "d": "Instantâneo",
+    "l": 34297
+  },
+  "Abraço que Acalma a Tempestade": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Maestria",
+    "d": "Até ser liberado",
+    "l": 34318
+  },
+  "Reversão da Desvantagem": {
+    "t": "Reflexivo",
+    "k": "Contra-ataque, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 34340
+  },
+  "Grito que Incendeia a Indignação": {
+    "t": "Reflexivo",
+    "k": "Contra-ataque, Terrestre",
+    "d": "Instantâneo",
+    "l": 34364
+  },
+  "Garra que Arranca o Coração": {
+    "t": "Simples",
+    "k": "Agravado, Apenas Decisivo, Maestria",
+    "d": "Instantâneo",
+    "l": 34409
+  },
+  "Finta da Carpa Recatada": {
+    "t": "Reflexivo",
+    "k": "Maestria, Uniforme",
+    "d": "Instantâneo",
+    "l": 34473
+  },
+  "Repertório de Armas Elegantes": {
+    "t": "Suplementar",
+    "k": "Dual, Maestria",
+    "d": "Instantâneo",
+    "l": 34496
+  },
+  "Defesa da Filigrana Nacarada": {
+    "t": "Reflexivo",
+    "k": "Maestria",
+    "d": "Uma cena",
+    "l": 34544
+  },
+  "Forma da Cortesã da Pérola Sonhadora": {
+    "t": "Simples",
+    "k": "Forma",
+    "d": "Uma cena",
+    "l": 34566
+  },
+  "Rajada de Folhas Augustas": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 34588
+  },
+  "Livro de Cabeceira da Concubina Vingativa": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Terrestre",
+    "d": "Instantâneo",
+    "l": 34630
+  },
+  "Kata do Fascínio das Pétalas Perfumadas": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 34668
+  },
+  "Prana da Fuga das Sete Tempestades": {
+    "t": "Reflexivo",
+    "k": "Maestria",
+    "d": "Instantâneo",
+    "l": 34693
+  },
+  "Invocação das Espirais da Quimera": {
+    "t": "Permanente",
+    "k": "Maestria, Terrestre",
+    "d": "Permanente",
+    "l": 34713
+  },
+  "Saque da Presa Nua": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 34832
+  },
+  "Técnica do Ataque Triplo": {
+    "t": "Permanente",
+    "k": "Maestria, Terrestre, Apenas Desgaste",
+    "d": "Permanente",
+    "l": 34892
+  },
+  "Golpe do Demônio de Aço": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Maestria",
+    "d": "Instantâneo",
+    "l": 34911
+  },
+  "Forma do Demônio de Aço": {
+    "t": "Simples",
+    "k": "Forma",
+    "d": "Uma cena",
+    "l": 34932
+  },
+  "Segundos Entre Confrontos": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 34951
+  },
+  "Corte Sônico": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Terrestre",
+    "d": "Instantâneo",
+    "l": 34964
+  },
+  "Postura da Matança Dupla": {
+    "t": "Simples",
+    "k": "Forma, Terrestre",
+    "d": "Uma cena",
+    "l": 34985
+  },
+  "Defesa das Lâminas Gêmeas": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 35008
+  },
+  "Desabrochar do Lótus de Ferro": {
+    "t": "Reflexivo",
+    "k": "Contra-ataque, Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 35030
+  },
+  "Golpe da Mente Vazia": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 35046
+  },
+  "Frenesi das Lâminas do Dervixe": {
+    "t": "Reflexivo",
+    "k": "Maestria, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 35065
+  },
+  "Dança da Guilhotina Giratória": {
+    "t": "Simples",
+    "k": "Forma, Maestria",
+    "d": "Uma cena",
+    "l": 35084
+  },
+  "Concentração da Luz Reunida": {
+    "t": "Reflexivo",
+    "k": "Maestria, Uniforme",
+    "d": "Instantâneo",
+    "l": 32543
+  },
+  "Execução da Estrela Cadente": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo, Maestria",
+    "d": "Instantâneo",
+    "l": 32561
+  },
+  "Forma do Ponto Luminoso no Vazio": {
+    "t": "Simples",
+    "k": "Forma, Maestria, Terrestre",
+    "d": "Uma cena",
+    "l": 32576
+  },
+  "Clarão do Golpe Fatal": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo, Maestria, Terrestre",
+    "d": "Instantâneo",
+    "l": 32648
+  },
+  "Fluxo de Aço Líquido": {
+    "t": "Reflexivo",
+    "k": "Dual, Maestria, Terrestre",
+    "d": "Uma rodada",
+    "l": 32674
+  },
+  "Vento que Corta o Vazio": {
+    "t": "Simples",
+    "k": "Apenas Decisivo, Terrestre",
+    "d": "Instantâneo",
+    "l": 32703
+  },
+  "Clarão da Estrela Engolida pelo Horizonte": {
+    "t": "Reflexivo",
+    "k": "Confronto, Apenas Decisivo, Maestria, Terrestre",
+    "d": "Instantâneo",
+    "l": 32753
+  },
+  "Selo da Bainha dos Seis Demônios": {
+    "t": "Reflexivo",
+    "k": "Confronto, Apenas Decisivo, Terrestre",
+    "d": "Instantâneo",
+    "l": 32783
+  },
+  "Clarão da Nova Ofuscante": {
+    "t": "Simples",
+    "k": "Apenas Decisivo, Maestria, Terrestre",
+    "d": "Instantâneo",
+    "l": 32821
+  },
+  "Clarão da Foice Cadente": {
+    "t": "Suplementar",
+    "k": "Dual",
+    "d": "Instantâneo",
+    "l": 32884
+  },
+  "Defesa do Crescente Giratório": {
+    "t": "Reflexivo",
+    "k": "Maestria, Uniforme",
+    "d": "Instantâneo",
+    "l": 32898
+  },
+  "Forma do Ceifador Branco": {
+    "t": "Simples",
+    "k": "Forma",
+    "d": "Uma cena",
+    "l": 32912
+  },
+  "Golpe do Crescente Sangrento": {
+    "t": "Suplementar",
+    "k": "Maestria, Terrestre, Uniforme",
+    "d": "Instantâneo",
+    "l": 32944
+  },
+  "Atitude do Assassino Supremo": {
+    "t": "Suplementar",
+    "k": "Dual",
+    "d": "Instantâneo",
+    "l": 32966
+  },
+  "Inimigos como Erva": {
+    "t": "Simples",
+    "k": "Dual, Terrestre",
+    "d": "Instantâneo",
+    "l": 32989
+  },
+  "Barreira da Coroa Cintilante": {
+    "t": "Reflexivo",
+    "k": "Maestria, Uniforme",
+    "d": "Instantâneo",
+    "l": 33014
+  },
+  "Mortalha Branca Impenetrável": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 33031
+  },
+  "A Neve Segue o Inverno": {
+    "t": "Permanente",
+    "k": "Maestria",
+    "d": "Permanente",
+    "l": 33045
+  },
+  "Nada Além de Sombras": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Maestria",
+    "d": "Instantâneo",
+    "l": 33117
+  },
+  "Golpe dos Sete Pontos Fracos": {
+    "t": "Suplementar",
+    "k": "Maestria, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 33143
+  },
+  "Forma da Sombra Ébano": {
+    "t": "Simples",
+    "k": "Forma, Silencioso",
+    "d": "Uma cena",
+    "l": 33158
+  },
+  "Esquiva do Vulto Fugaz": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Maestria, Terrestre",
+    "d": "Instantâneo",
+    "l": 33184
+  },
+  "Dissolução do Corpo de Sombra": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Silencioso, Terrestre",
+    "d": "Instantâneo",
+    "l": 33202
+  },
+  "Passo entre Sombras": {
+    "t": "Suplementar",
+    "k": "Dual, Silencioso",
+    "d": "Instantâneo",
+    "l": 33226
+  },
+  "Atemi da Sombra que Corta a Garganta": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo, Terrestre",
+    "d": "Instantâneo",
+    "l": 33244
+  },
+  "Execução pelo Laço da Umbra": {
+    "t": "Simples",
+    "k": "Apenas Decisivo, Maestria",
+    "d": "Instantâneo",
+    "l": 33262
+  },
+  "Redirecionamento da Justiça Fortalecida": {
+    "t": "Suplementar",
+    "k": "Maestria, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 33309
+  },
+  "Grito Alado de Alerta": {
+    "t": "Reflexivo",
+    "k": "Maestria, Uniforme",
+    "d": "Até o próximo turno",
+    "l": 33329
+  },
+  "Forma do Grou": {
+    "t": "Simples",
+    "k": "Forma",
+    "d": "Uma cena",
+    "l": 33346
+  },
+  "Defesa das Asas Cruzadas": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Terrestre",
+    "d": "Até o próximo turno",
+    "l": 33374
+  },
+  "Desvio da Flecha pelo Bater de Asas": {
+    "t": "Reflexivo",
+    "k": "Terrestre, Uniforme",
+    "d": "Instantâneo",
+    "l": 33392
+  },
+  "Asas Abertas para o Céu": {
+    "t": "Reflexivo",
+    "k": "Dual",
+    "d": "Instantâneo",
+    "l": 33417
+  },
+  "Lição de Iluminação Humilde": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo, Maestria, Terrestre",
+    "d": "Instantâneo",
+    "l": 33448
+  },
+  "Pena do Mestre Gentil": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo, Maestria",
+    "d": "Instantâneo",
+    "l": 33476
+  },
+  "Grito Doloroso do Grou": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 33495
+  },
+  "Sabedoria do Grou Celestial": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Maestria, Terrestre",
+    "d": "Instantâneo",
+    "l": 33533
+  },
+  "Esquiva da Serpente": {
+    "t": "Reflexivo",
+    "k": "Maestria, Uniforme",
+    "d": "Instantâneo",
+    "l": 31995
+  },
+  "Técnica da Cobra Atacante": {
+    "t": "Suplementar",
+    "k": "Dual, Maestria",
+    "d": "Instantâneo",
+    "l": 32011
+  },
+  "Golpe da Presa que Perfura Armadura": {
+    "t": "Suplementar",
+    "k": "Dual, Terrestre",
+    "d": "Instantâneo",
+    "l": 32061
+  },
+  "Golpe Debilitante nos Pontos de Pressão": {
+    "t": "Simples",
+    "k": "Apenas Decisivo, Terrestre",
+    "d": "Instantâneo",
+    "l": 32076
+  },
+  "Técnica de Presas e Escamas de Essência": {
+    "t": "Permanente",
+    "k": "Maestria",
+    "d": "Permanente",
+    "l": 32124
+  },
+  "Prana da Serpente Desenrolada": {
+    "t": "Simples",
+    "k": "Terrestre, Uniforme",
+    "d": "Instantâneo",
+    "l": 32141
+  },
+  "A Serpente Ataca o Calcanhar": {
+    "t": "Reflexivo",
+    "k": "Confronto, Dual, Terrestre",
+    "d": "Instantâneo",
+    "l": 32162
+  },
+  "Esquiva das Espirais Incontáveis": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Perigoso, Terrestre",
+    "d": "Instantâneo",
+    "l": 32185
+  },
+  "Golpe do Veneno de Essência": {
+    "t": "Simples",
+    "k": "Agravado, Apenas Decisivo, Maestria",
+    "d": "Instantâneo",
+    "l": 32210
+  },
+  "Técnica do Felino Rubro Saltitante": {
+    "t": "Suplementar",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 32278
+  },
+  "Garras da Fúria Atacante": {
+    "t": "Suplementar",
+    "k": "Maestria, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 32291
+  },
+  "Forma do Tigre": {
+    "t": "Simples",
+    "k": "Forma, Terrestre",
+    "d": "Uma cena",
+    "l": 32310
+  },
+  "Pele do Tigre Celestial": {
+    "t": "Reflexivo",
+    "k": "Terrestre",
+    "d": "Uma cena",
+    "l": 32339
+  },
+  "Agarre da Garra de Ferro": {
+    "t": "Reflexivo",
+    "k": "Maestria",
+    "d": "Instantâneo",
+    "l": 32363
+  },
+  "Frenesi que Mutila a Presa": {
+    "t": "Simples",
+    "k": "Apenas Decisivo, Terrestre",
+    "d": "Instantâneo",
+    "l": 32379
+  },
+  "Bote do Tigre Furioso": {
+    "t": "Suplementar",
+    "k": "Maestria, Uniforme",
+    "d": "Instantâneo",
+    "l": 32399
+  },
+  "Mordida que Estilhaça a Espinha": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo, Terrestre",
+    "d": "Instantâneo",
+    "l": 32422
+  },
+  "Meditação do Felino à Espreita": {
+    "t": "Reflexivo",
+    "k": "Maestria",
+    "d": "Uma cena",
+    "l": 32447
+  },
+  "Salto das Sombras Protetoras": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo, Maestria, Terrestre",
+    "d": "Instantâneo",
+    "l": 32464
+  },
+  "Frenesi do Predador Enfurecido": {
+    "t": "Permanente",
+    "k": "Maestria, Terrestre",
+    "d": "Permanente",
+    "l": 32487
+  },
+  "Transe da Velocidade sem Hesitação": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 16698
+  },
+  "Ataque da Flecha Flamejante": {
+    "t": "Suplementar",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 16749
+  },
+  "Não Há Vento": {
+    "t": "Reflexivo",
+    "k": "Dual",
+    "d": "Instantâneo",
+    "l": 16767
+  },
+  "Precisão sem Distância": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 16783
+  },
+  "Técnica da Tempestade de Flechas": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 16799
+  },
+  "Saque da Vingança Reluzente": {
+    "t": "Suplementar",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 16821
+  },
+  "Resposta Veloz do Caçador": {
+    "t": "Reflexivo",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 16834
+  },
+  "Arco Dourado Imaculado": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 16847
+  },
+  "Ataque do Clarão Ofuscante": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 16868
+  },
+  "Disparo dos Sete Presságios": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 16887
+  },
+  "Disciplina do Arco Giratório": {
+    "t": "Simples",
+    "k": "Perigoso, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 16906
+  },
+  "Disparo de Arremate": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 16925
+  },
+  "Chuva da Morte Emplumada": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 16938
+  },
+  "Flecha que Busca as Sombras": {
+    "t": "Reflexivo",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 16957
+  },
+  "Interdição do Fogo Solar Abrasador": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 16970
+  },
+  "Espigão Solar": {
+    "t": "Simples",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 17020
+  },
+  "Incineração que Devora o Coração": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 17040
+  },
+  "Artifício de Poeira e Cinzas": {
+    "t": "Reflexivo",
+    "k": "Apenas Decisivo",
+    "d": "Instantâneo",
+    "l": 17063
+  },
+  "Os Céus Desabam": {
+    "t": "Reflexivo",
+    "k": "Confronto, Perigoso, Apenas Desgaste",
+    "d": "Instantâneo",
+    "l": 17074
+  },
+  "Postura da Torrente de Flechas": {
+    "t": "Simples",
+    "k": "Nenhuma",
+    "d": "Uma cena",
+    "l": 17118
+  },
+  "Prece Sussurrada do Julgamento": {
+    "t": "Suplementar",
+    "k": "Uniforme",
+    "d": "Instantâneo",
+    "l": 17128
+  },
+  "Técnica da Flecha Fantasma": {
+    "t": "Reflexivo",
+    "k": "Nenhuma",
+    "d": "Instantâneo",
+    "l": 16721
+  }
+}
