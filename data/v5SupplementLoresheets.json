@@ -973,5 +973,1821 @@
         "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
       }
     ]
+  },
+  {
+    "id": "v5-cotbg-bankers-of-dunsirn",
+    "name": "Linhagem: Banqueiros de Dunsirn",
+    "allowedClans": [
+      "hecata"
+    ],
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 219)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 18397,
+    "description": "Por volta do século XVIII, os Giovanni desejavam entrar nos mercados do Novo Mundo, mas esbarravam em uma família escocesa de banqueiros e armadores. Impressionados pela astúcia financeira — e ainda mais ao descobrir que os Dunsirn também eram canibais —, trouxeram-nos para a família. Durante séculos, os Dunsirn fizeram o dinheiro e os Giovanni o gastaram. Após a Reunião de Família, muitos Dunsirn voltaram a focar no que fazem melhor: sangrar os cofres alheios sem prestar contas aos Giovanni.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "O Dinheiro Ofusca",
+        "description": "É difícil acumular fortunas sem ser notado, mas os Dunsirn operam nas sombras há séculos. Você espalhou dinheiro da família para construir uma identidade alternativa: recebe 2 pontos gratuitos no Antecedente Máscara, devendo mantê-la ao menos uma vez por história.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "O Dinheiro Fala",
+        "description": "Basta distribuir um pouco de dinheiro para que as pessoas surjam contando segredos. Uma vez por história, você pode obter informações como se possuísse Contatos em nível igual aos seus Recursos. O efeito dura uma cena.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "O Dinheiro Aprimora",
+        "description": "Você sempre tem acesso ao melhor equipamento que o dinheiro pode comprar. Em qualquer teste no qual possa usar seu próprio equipamento, recebe 1 dado bônus.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "O Dinheiro Multiplica",
+        "description": "Você é (ou descende diretamente de) um banqueiro de investimentos legítimo. Recebe 3 pontos em Recursos (até o máximo de 5). Além disso, qualquer membro da sua coterie perde o Defeito Indigente (Destitute, p. 193) e passa a comprar pontos em Recursos por 2 XP em vez de 3.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "O Dinheiro Dita",
+        "description": "Você comanda as contas financeiras da família Dunsirn e controla o pulso econômico dos Hecata. Recebe 3 pontos gratuitos de Status nos Hecata. Uma vez por crônica, pode conceder +2 pontos de Recursos ou remover todos os Recursos de cada Hecata na crônica pela duração de uma história (se remover, adquire um Adversário pela duração da crônica).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-children-of-tenochtitlan",
+    "name": "Linhagem: Filhos de Tenochtitlán",
+    "allowedClans": [
+      "hecata"
+    ],
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 220)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 18492,
+    "description": "No início do século XVI, Giovanni espanhóis que acompanhavam Cortés encontraram em Tenochtitlán uma tradição necromântica formalizada. Mataram, escravizaram e converteram seus praticantes, chamando-os de Pisanob. Liderados por Pochtli até a Reunião de Família, quase foram dizimados pelos Arautos dos Crânios até que Pochtli ofereceu sua não-vida em troca da paz. Hoje os sobreviventes buscam um novo líder e tramam vingança.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Escondendo-se do Lobo",
+        "description": "Os Pisanob sobreviveram porque sabem desaparecer melhor que ninguém. Você recebe +1 dado em qualquer teste para se esconder, inclusive usando Disciplinas ou Cerimônias.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Instintos Fantasmagóricos",
+        "description": "Os primeiros Abraçados em Tenochtitlán eram necromantes prodigiosos e legaram truques ancestrais. Você recebe +2 dados em qualquer teste de Cerimônia de Oblívio envolvendo invocar, controlar ou destruir fantasmas.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Pensamento Antecipado",
+        "description": "Anos fugindo dos Arautos dos Crânios ensinaram você a planejar sempre um passo à frente. Uma vez por história, pode rerrolar qualquer teste de Habilidade. Em cenas contra outro Hecata, ganha uma rerrolagem gratuita de Habilidade; se o alvo for um Arauto dos Crânios, recebe também 1 sucesso automático nessa rerrolagem.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Prodígio Necromântico",
+        "description": "Seu domínio das cerimônias necromânticas é inigualável. Você recebe 2 sucessos automáticos em qualquer teste necessário para ativar uma Cerimônia necromântica de Oblívio.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Próximo na Linhagem",
+        "description": "Com o sacrifício de Pochtli, é hora de outro liderar os Pisanob. Recebe +2 pontos de Status entre os Hecata e um aliado entre os anziani que atua como Mawla de 5 pontos uma vez a cada duas histórias (pode ser comprado normalmente como Mawla para torná-lo permanente).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-descendants-of-the-baron",
+    "name": "Linhagem: Descendentes do Barão",
+    "allowedClans": [
+      "hecata"
+    ],
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 221)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 18582,
+    "description": "Os descendentes do Barão Samedi sempre cultivaram o mistério. Antes da Reunião de Família, todos exibiam semblantes putrefatos que os confundiam com Nosferatu, enquanto dominavam a necromancia e falavam do Barão ora como loa, ora como vampiro. Hoje recuperaram a aparência normal — embora a podridão espreite quando se alimentam —, mas continuam imersos em vodou e hoodoo, cientes de que tudo tem um preço.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Olho Legista",
+        "description": "Como filho do Barão, você conhece intimamente a podridão e a morte. Ao examinar cuidadosamente um cadáver mortal, descobre imediatamente a causa da morte. Se ela estiver ocultada sobrenaturalmente, ganha o direito de testar mesmo assim.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Cadáver Primoroso",
+        "description": "Você pode reassumir o aspecto cadavérico quando quiser — ou copiar o de outro morto. Uma vez por sessão, pode adotar a aparência de um cadáver que tenha tocado, incluindo odor e decomposição. Observadores notam falhas com um teste de Determinação + Percepção contra Dificuldade igual à sua Determinação.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Vazio por Dentro",
+        "description": "Cadáveres não sentem dor. Você não perde 2 dados em paradas relevantes por estar fisicamente incapacitado (Impaired), embora mantenha a penalidade para Força de Vontade esgotada.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Meu Amigo Setita",
+        "description": "Os Samedi têm forte afinidade com o Ministério, e alguns até migraram para ele. Você mantém um contato nessa facção e pode pedir um favor uma vez por história, equivalente a 3 pontos em Antecedentes apropriados (Aliados, Influência ou Recursos).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "O Chapéu de Seda",
+        "description": "Ninguém sabe ao certo quem é o Barão, mas todos sabem que você goza de seu favor e pode ser o próximo na linha de sucessão — com seus poderes e seus inimigos. Antes de assumir o cargo, conta com o equivalente a um Mawla de 5 pontos cuja ajuda chega de formas crípticas e misteriosas.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-flesh-eaters",
+    "name": "Linhagem: Devoradores de Carne",
+    "allowedClans": [
+      "hecata"
+    ],
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 222)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 18680,
+    "description": "Os Nagaraja são os mais destoantes em um clã cheio de desgarrados. Acreditam ter sido os primeiros necromantes e que uma cerimônia antiga alterou seu Sangue para que comessem carne humana em vez de apenas beber sangue. Um punhado surgiu na Reunião de Família fugindo de uma catástrofe em seu antigo lar. Mesmo não precisando mais de carne como antes, sua frieza de assassinos seriais é valiosa — e alguns nunca perderam o gosto.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Viscus",
+        "description": "Você ainda pode consumir carne em vez de beber sangue: morder um mortal e causar um ferimento Agravado funciona em todos os aspectos como se alimentar de sangue. Também pode comer cadáveres frescos, embora o sabor seja pior.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Espírito Oculto",
+        "description": "Se ainda não possui Ofuscação, recebe gratuitamente o poder Manto das Sombras (p. 261), funcionando apenas contra espíritos e fantasmas. Se já possui ou adquirir Ofuscação, todos os seus poderes de Ofuscação passam a funcionar também contra fantasmas e espíritos.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "O Assassinato Perfeito",
+        "description": "Com ao menos uma noite para planejar um assassinato intencional a sangue-frio, você recebe +1 sucesso automático em todos os testes referentes àquela cena de crime (anulado por alguém com o nível 4 desta linhagem).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Envie um Assassino",
+        "description": "Você recebe +2 dados em testes para analisar cenas de homicídio ou rastrear assassinos. Também ganha 3 pontos para distribuir entre Contatos na polícia, Contatos com investigadores da sociedade vampírica e Status.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Mordida Monstruosa",
+        "description": "Seus dentes crescem como adagas longas e curvas ao atacar ou se alimentar. Você não sofre penalidade de golpe localizado ao morder, recebe +1 sucesso automático em todos os testes de Intimidação e aumenta o dano da mordida para 3.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-harbingers-of-ashur",
+    "name": "Linhagem: Arautos de Ashur",
+    "allowedClans": [
+      "hecata"
+    ],
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 223)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 18778,
+    "description": "Detentores do rancor mais antigo da Jyhad, os Capadócios foram o Clã da Morte antes da usurpação Giovanni. Dados por extintos, retornaram usando máscaras como os Arautos dos Crânios no Sabá, em guerra constante contra os Giovanni. Após a Reunião de Família, tornaram-se uma síntese entre Capadócios e Arautos — a forma antiga morreu para adubar algo novo.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "A Máscara de Cinza",
+        "description": "Você usa uma máscara simples de madeira de freixo, focado mais no estudo da morte que em glória ou vingança. Se uma Âncora morrer após você comprar este nível, estudar o cadáver permite transferir a Convicção dela para outro mortal como se tivesse morrido em paz (+1 dado no teste de Humanidade se realmente morreu em paz). Se alguém violar o cadáver, teste frenesi de fúria (Dificuldade 3).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "A Máscara de Ouro",
+        "description": "Você veste uma máscara de ouro rosado, buscando o equilíbrio entre vivos e mortos. Você possui o equivalente a 4 pontos de Influência sempre que tentar encobrir uma morte.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "A Máscara Branca",
+        "description": "Você porta a máscara branca como osso de um Arauto respeitado, falando pelos anciões da linhagem. Recebe +3 dados em qualquer teste Social contra outro Arauto e +2 dados contra outro Hecata.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "A Máscara de Obsidiana",
+        "description": "Você é verdadeiramente meio-morto — uma aparição habitando o corpo de um vampiro. Pode aprender Cerimônias de Oblívio sem professor (e em metade do tempo se tiver um). Sofre −2 dados para resistir a efeitos que visem fantasmas, mas ganha +2 dados para resistir a efeitos que controlem seu corpo físico (como Dominação).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "A Máscara Lazarena",
+        "description": "Você conhece o verdadeiro segredo dos Arautos: sua cruzada visa aniquilar todos os que servem ao Clã da Morte. Você não recebe Máculas por qualquer ação tomada na busca de matar outro Hecata ou qualquer personagem a serviço do clã.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-la-famiglia-giovanni",
+    "name": "Linhagem: La Famiglia Giovanni",
+    "allowedClans": [
+      "hecata"
+    ],
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 224)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 18881,
+    "description": "Até recentemente, qualquer vampiro pensava na família Giovanni ao ouvir falar do Clã da Morte. Com raízes anteriores ao Império Romano, cultuaram a fama de \"Clã Demoníaco\" para impor medo e respeito. Agora, mesmo com a reestruturação causada pela Reunião de Família, os verdadeiros Giovanni recusam-se a ser deixados de lado — e matarão para permanecer no topo.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Ouvido de Primo",
+        "description": "Mesmo quando se odeiam, a família mantém um código de troca de informações. Uma vez por sessão, pode fazer uma pergunta direta a outro Giovanni e obter resposta franca (devendo responder a uma pergunta em troca). Também pode pedir um favor a membros mortais da família uma vez por história, como Aliados (3 pontos).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Glamour Desbotado",
+        "description": "O nome Giovanni ainda impõe obediência instintiva. Uma vez por sessão, você pode adicionar +1 sucesso automático a qualquer teste Social contra outro Hecata, carniçal ou criado do clã.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Troco de Bolso",
+        "description": "Como um dos filhos favorecidos, você tem acesso a uma conta bancária substancial: recebe 4 pontos gratuitos para distribuir entre Recursos e Criados. Anciões da família podem recolher esses pontos se você os contrariar.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Espectro Servo",
+        "description": "Você herdou ou capturou um espectro para servi-lo, equivalente a um Aliado de Eficácia 4 (estatísticas de espectro, p. 377). Ele odeia estar preso e quer devorar seu espírito, mas pode ser convocado uma vez por sessão e chega em até 10 horas.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Aspirante a Anziani",
+        "description": "Você navegou a política da Reunião de Família até o topo, pois sabe onde os corpos estão enterrados. Recebe 5 pontos de Status entre os Hecata e consegue uma audiência privada com o Capuchinho a cada poucas histórias.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-criminal-puttanesca",
+    "name": "Linhagem: Os Criminosos Puttanesca",
+    "allowedClans": [
+      "hecata"
+    ],
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 225)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 18978,
+    "description": "Recrutados na Sicília na década de 1660 como vigaristas de rua para fazer o trabalho sujo que os Giovanni ricos evitavam, os Puttanesca abraçaram o estereótipo mafioso. Após a Reunião de Família, todos os laços remanescentes com o crime organizado foram empurrados para eles. Agora pretendem deixar de ser capangas e virar os patrões.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Amigos nos Lugares Errados",
+        "description": "Você recebe 2 pontos para distribuir entre Aliados e Recursos, podendo realocá-los no início de cada história. Essas Vantagens ficam imediatamente sujeitas ao escrutínio policial.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Mostrar a Barriga",
+        "description": "Sobreviver às vezes significa parecer inofensivo diante de quem é mais forte. Você recebe +3 dados em testes para convencer pessoas a não feri-lo, colocá-lo em perigo ou agir contra você.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Mostrar os Punhos",
+        "description": "Contra mortais, você recebe +2 dados em testes de Intimidação e seu modificador de dano desarmado aumenta em +1.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Reunir o Esquadrão",
+        "description": "Uma vez por história, pode juntar uma gangue para uma briga — composta pelos Puttanesca locais e mortais equivalentes a Aliados (5 pontos). Você também recebe +1 sucesso automático em testes para convencer outros de que a surra é necessária.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "O Chefão (The Don)",
+        "description": "Contra todas as probabilidades, você alcançou respeito, riqueza e poder. Recebe +3 pontos em Contatos, +3 em Influência e +3 em Recursos, todos ligados a empreendimentos criminosos e exigindo cautela para não atrair o FBI como Inimigo poderoso.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-the-gorgons",
+    "name": "Linhagem: As Górgonas",
+    "allowedClans": [
+      "hecata"
+    ],
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 226)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 19075,
+    "description": "As Lâmias afirmam descender de Lilith e Caim, servindo outrora como guerreiras e protetoras dos Capadócios. Dadas por extintas em 1718, sobreviveram adotando o título de Lilins, espalhando a fé Bahari enquanto minavam os Giovanni. Após a Reunião de Família, voltam a ficar lado a lado com os antigos protegidos — sem tolerar desrespeito à sua fé ou perícia marcial.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "O Beijo da Serpente",
+        "description": "Resquícios de uma praga lendária permanecem no seu sangue. Uma vez por história, ao morder uma presa mortal, pode infectá-la com uma doença que causa 1 dano Agravado na Vitalidade por noite durante três noites. Não afeta vampiros.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Proteção",
+        "description": "Você encarna o propósito original das Lâmias. Recebe +2 dados ao usar a manobra Bloquear (Block, p. 297) para proteger outra pessoa.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Quatro Humores",
+        "description": "Uma vez por história, você pode morder um mortal e impor penalidade de −2 dados em todas as ações que não reforcem imediatamente a ressonância atual dele, até o fim da noite ou até a ressonância mudar. Se o sangue contiver Discrasia, a penalidade sobe para −3 dados.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Controlando a Besta",
+        "description": "Dor e caos educam na fé Bahari, mas excesso descontrolado atrapalha. Uma vez por sessão, você pode converter um crítico bagunçado (messy critical) em combate em um crítico comum.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Olhar da Medusa",
+        "description": "Uma vez por sessão, após vencer um teste de Intimidação ou conflito, os perdedores ficam incapazes de agir no turno de conflito seguinte. Fora de combate, ficam incapazes de se mover por uma cena [nota: trecho final da frase truncado no OCR original da p. 227; consulte o livro para a condição de escape].",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (Linhagem Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-calling-family-reunion",
+    "name": "Convocando a Reunião de Família",
+    "allowedClans": [
+      "hecata"
+    ],
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 227)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 19167,
+    "description": "A chamada \"Reunião de Família\" combinou a eliminação estratégica de anciões proeminentes, antigos inimigos enterrando machados (às vezes no crânio alheio) e a liberação de milhões de fantasmas furiosos contra necromantes. Você participou das conversas ou atos que forjaram o novo Clã da Morte.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "A Mesa das Crianças",
+        "description": "Você esteve presente no jantar onde os detalhes finais foram discutidos e conhece todas as velhas rixas. Recebe +2 dados em testes de Persuasão contra qualquer Hecata que tente ressuscitar desavenças antigas.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (somente Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Atualizando a Agenda",
+        "description": "Sua presença nas negociações iniciais garantiu novos contatos em todas as linhagens. Ao pedir informações ou pequenos favores, você conta com o equivalente a 3 pontos de Status dentro do clã Hecata.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (somente Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Escondendo os Corpos",
+        "description": "Você ajudou a limpar um assassinato crucial e um ancião Hecata lhe deve um favor. Uma vez por história pode cobrar o equivalente a um favor menor (p. 315), ou uma vez por crônica quitar a dívida por um favor maior. Exigir além disso faz do ancião um Adversário persistente.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (somente Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Negociador de Bastidores",
+        "description": "Você participou de um acordo secreto essencial à reunificação, tornando um ancião influente dos Hecata seu Mawla de 5 pontos — mas ele se tornará um Adversário poderoso caso os segredos sejam revelados.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (somente Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Assalto Espiritual",
+        "description": "Você esteve envolvido no assassinato de Augustus Giovanni e sabe que sua morte liberou o turbilhão de aparições contra o clã. Sempre que você ou alguém que o consulte usar uma Cerimônia de Oblívio para lidar com um espectro ou fantasma hostil, recebe +2 sucessos automáticos.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (somente Hecata). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-child-of-angel-michael",
+    "name": "Filho do Anjo Miguel",
+    "allowedClans": [
+      "hecata",
+      "brujah",
+      "gangrel",
+      "malkavian",
+      "toreador",
+      "tremere",
+      "ventrue",
+      "banuhaqim",
+      "theministry",
+      "lasombra",
+      "ravnos",
+      "salubri",
+      "tzimisce",
+      "caitiff",
+      "thinblood"
+    ],
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 228)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 19260,
+    "description": "O que é perfeito é belo; o que é belo é bom; o que é bom leva à utopia. Assim creem os Nefilim, um culto recente que busca recriar o Sonho de Constantinopla. Zombado por alguns como festa luxuosa de Toreador, o culto atrai quem deseja perfeição estética e espiritual — mesmo que isso exija abandonar dinheiro e poder. Indisponível para Nosferatu.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Os Grandes e os Bons",
+        "description": "Você recebe 2 pontos gratuitos para distribuir entre Contatos, Fama, Rebanho e Influência graças ao convívio com o culto, embora os seguidores que atrai beirem o fanatismo e possam ameaçar seus entes queridos.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (indisponível para Nosferatu). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Beleza Exterior",
+        "description": "Suas visitas ao templo dos Nefilim transformam sua aparência. Você recebe o Mérito Aparência (Looks) no nível 4, mesmo após a criação de personagem. Em contrapartida, seu rosto é inesquecível e exige disfarce sério para passar despercebido.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (indisponível para Nosferatu). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Prazer Hedonista",
+        "description": "Você recebe +2 dados em testes para conseguir drogas, encontros ou convites para festas. Além disso, recebe 2 pontos em Fama ou 2 pontos em Status.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (indisponível para Nosferatu). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "O Chamado de Miguel",
+        "description": "Você percebe o culto pelo que realmente é — uma farsa —, mas sabe usá-lo a seu favor. Uma vez por história, pode usar todos os Antecedentes apropriados de um membro do culto como se fossem seus.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (indisponível para Nosferatu). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Limpando as Máculas",
+        "description": "Você encontrou a verdadeira iluminação interior do culto. Uma vez por história, pode gastar 1 ponto de Força de Vontade para remover 1 Mácula de outro vampiro, desde que ambos passem pelo menos uma hora juntos em sexo, uso de drogas ou outra atividade hedonista.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (indisponível para Nosferatu). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-servitor-of-irad",
+    "name": "Servo de Irad",
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 229)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 19358,
+    "description": "Segundo o Livro de Nod, Irad o Forte foi o terceiro filho de Caim, jurado a servir os Antediluvianos em tudo. Os Servos de Irad emulam essa devoção, infiltrando-se em Camarilla, Anarquistas e outros cultos para semear discórdia e enfraquecer os anciões na esperança de serem poupados quando a Terceira Geração despertar. Sem contato real com os antigos, operam isolados e sob risco mortal caso sejam descobertos.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Escudo de Irad",
+        "description": "Você tem experiência em ocultar suas verdadeiras intenções. Recebe +1 dado em testes envolvendo mentir para outros Membros.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Espada de Irad",
+        "description": "Uma vez por história, você pode somar +3 dados a um teste essencial para os planos do seu culto.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Conhecer a Vontade dos Antigos",
+        "description": "Enquanto pertencer ao culto, você pode adotar uma Convicção adicional ligada diretamente aos objetivos da sua infiltração (sua afiliação ao culto funciona como Âncora para essa Convicção). Se infiltrar um novo grupo, pode trocá-la.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Fazer a Vontade dos Antigos",
+        "description": "Seu sangue de clã é secundário perante seu propósito maior. Enquanto for um Servo de Irad, pode ignorar a Perdição do seu clã uma vez por história.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Matar Teu Irmão",
+        "description": "Uma vez por história, ao usar uma arma ou poder que cause dano Agravado na Vitalidade de um vampiro, recebe +2 dados no ataque e não precisa testar frenesi caso o ataque envolva fogo.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cotbg-promise-of-1528",
+    "name": "A Promessa de 1528",
+    "source": "Vampire: The Masquerade — Cults of the Blood Gods (p. 230)",
+    "file": "Vampire5edCultsoftheBloddGods",
+    "line": 19448,
+    "description": "Em 1528, Augustus Giovanni e o Círculo Interno da Camarilla selaram em Veneza um acordo que garantia autonomia aos Giovanni e a posse da cidade em troca de hospedarem reuniões da seita. Após a Reunião de Família, revelou-se que o tratado expira após 500 anos — em 2028. Agora tanto a Camarilla quanto os Hecata correm para decifrar seu conteúdo real.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Estudioso Jurídico",
+        "description": "Em disputas legais com Membros da Camarilla ou Hecata, você recebe +2 dados em testes de Persuasão.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Fragmento de Informação",
+        "description": "Você viu um trecho autêntico da transcrição da Promessa. Uma vez por história, ao permitir que outro Membro consulte suas anotações para pesquisa, recebe 1 ponto temporário em Contatos, Rebanho, Influência ou Recursos até o fim da história e ganha um favor maior futuro daquele vampiro (p. 315).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Tique-Taque",
+        "description": "Você conhece (ou crê conhecer) as consequências do vencimento da Promessa. Uma vez por história, ao aconselhar sua facção local (corte da Camarilla ou família Hecata), consegue audiência garantida e +2 sucessos automáticos nos testes que usem esse conhecimento durante a reunião.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Memória Falha",
+        "description": "Você leu a Promessa uma vez, mas algo impede sua lembrança completa — exceto por lampejos oportunos. Uma vez por história, pode somar +3 dados a um teste apropriado no qual lembrar da Promessa ajude.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Signatário",
+        "description": "Você é parente direto de um dos signatários — ou é um deles. Uma vez por crônica, pode usar seu conhecimento para forçar um Príncipe da Camarilla ou anziani Hecata a alterar permanentemente uma lei ou decisão local a seu favor. Em contrapartida, você precisa definir por que jamais pode revelar os detalhes do documento.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-ltsrr-the-anubi",
+    "name": "Os Anubi",
+    "source": "Vampire: The Masquerade — Let the Streets Run Red (p. 223)",
+    "file": "Vampire5edLettheStreetsRunRed",
+    "line": 18894,
+    "description": "Liderados pelo Príncipe de Milwaukee, Mark Decker, os Anubi são a principal força de caça a Lupinos da Camarilla. Após o ataque de lobisomens a Chicago, outras cidades tentaram imitar o modelo com resultados variados — algumas coteries preferem a guerra total com prata e fogo, enquanto outras buscam tréguas diplomáticas tensas com as matilhas locais.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Fúria de Prata",
+        "description": "Sua ligação com os Anubi ou grupo semelhante dá acesso a estoques ocultos de armas de prata e armeiros. Uma vez por história, pode se equipar com uma arma branca ou munição de prata à sua escolha.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Que Olhos Grandes Você Tem",
+        "description": "Uma vez por história, recebe +2 sucessos automáticos em um teste de Investigação voltado a localizar Lupinos dentro do seu domínio.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Casa de Tijolos",
+        "description": "Você investiu pesado para fortificar seu refúgio contra retaliações lupinas. Recebe 4 pontos para distribuir entre Refúgio e/ou Criados dedicados à defesa contra lobisomens.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Na Cidade, na Mata",
+        "description": "Escolha uma doutrina: Guerra Eterna (+2 de dano em testes de Armas de Fogo e Atletismo contra Lupinos); Companheiros Improváveis (+2 dados em Persuasão com Lupinos e Aliado lobisomem de 2 pontos); ou O Jogo Mais Perigoso (uma vez por história, sacia 2 de Fome bebendo sangue de lobisomem, com os benefícios e riscos da p. 376).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Convocar a Matilha",
+        "description": "Você é membro formal dos Anubi ou equivalente. Uma vez por história, quando Lupinos estiverem envolvidos, pode convocar um Mawla temporário (3 pontos) e Aliados (Motociclistas Anubi, 4 pontos). Assuntos sem relação com Lupinos exigem trocas de favores.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-ltsrr-eletria",
+    "name": "Eletria",
+    "source": "Vampire: The Masquerade — Let the Streets Run Red (p. 224)",
+    "file": "Vampire5edLettheStreetsRunRed",
+    "line": 19000,
+    "description": "Nascida em Esparta e renascida por Helena, Eletria já foi Príncipe de Veracruz e uma das artistas mais talentosas da história antes de se ocultar em Chicago observando \"Portia\". Antes de seu recente desaparecimento, marcou profundamente amantes, amigos, súditos ou servos que ainda carregam o eco de sua presença.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Musa",
+        "description": "Eletria viu grande potencial em você e atiçou seu talento. Todos os testes de Ofícios (Pintura ou Escultura) ou Performance (Música) têm sua Dificuldade reduzida em 1.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Retrato de uma Mulher",
+        "description": "Eletria lhe confiou uma obra de arte rara criada por suas próprias mãos. Uma vez por sessão, você pode meditar sobre ela por uma hora e fazer um teste de Determinação + Ofícios (Pintura ou Escultura) ou Performance (Música) contra Dificuldade 4 antes de dormir; em sucesso, desperta com todo dano Superficial de Força de Vontade recuperado.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Isto é Esparta",
+        "description": "Você serviu sob Eletria em Veracruz contra o Sabá ou ao seu lado na Guerra de Chicago. Recebe +1 dado em testes de Investigação, Erudição e Ocultismo ligados à defesa da sua cidade contra incursões hostis de outra seita.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Beleza Atemporal",
+        "description": "Você partilhou sangue com Eletria e herdou vislumbres do passado. Uma vez por sessão, teste Raciocínio + Determinação ou Auspícios (Dificuldade definida pelo Narrador) para enxergar um alvo em qualquer ponto de sua vida ou não-vida; em sucesso, grava a imagem perfeita na mente e recebe +2 dados em Ofícios para retratá-lo.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Consumo Conspícuo",
+        "description": "Sua busca por Eletria levou até Helena, e você passou a integrar o círculo que sacia a sede dela. Recebe 5 pontos para distribuir entre Mawla, Recursos, Aliados, Rebanho e Contatos, além de acesso a Helena uma vez por história (sob compulsão de não revelar sua presença).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-ltsrr-social-media-influencer",
+    "name": "Influenciador Vampírico das Redes Sociais",
+    "source": "Vampire: The Masquerade — Let the Streets Run Red (p. 225)",
+    "file": "Vampire5edLettheStreetsRunRed",
+    "line": 19094,
+    "description": "Embora anciões proíbam redes sociais por medo da Segunda Inquisição, neófitos recentes encontram nelas informação, influência, dinheiro e alimento. Disfarçando a vida noturna atrás de perfis inofensivos — ou ousando transmitir códigos ocultos sob estética \"gótica\" —, esses vampiros correm grande risco em troca de alcance imenso.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Amigos em Todo Lugar",
+        "description": "Uma vez por capítulo, tendo tempo para consultar seus seguidores, pode recorrer à multidão online: role 2 dados em uma Habilidade que não possui ou receba +2 sucessos automáticos em uma área que já domina.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Público de Nicho",
+        "description": "Recebe 2 pontos de Influência na sua área de atuação. Uma vez por história, ao escrever um artigo ou fazer uma transmissão ao vivo, aumenta seus Recursos em +1 ponto temporariamente.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Famoso na Internet",
+        "description": "Dezenas de milhares de seguidores geram renda com anúncios e produtos: recebe +2 pontos em Recursos. Uma vez por história, pode organizar um encontro presencial e se alimentar de um fã, contando como Rebanho (1 ponto).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Colabs e Patrocínios",
+        "description": "Além de +2 pontos em Fama, você ganha Aliados (2 pontos) entre seus fãs e pode declarar um Contato de 2 pontos em uma empresa que promoveu.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Superestrela",
+        "description": "Recebe +3 pontos em Fama e +3 pontos em Recursos, mas precisa manter uma agenda intensa de gravações — e se os anciões ou a FIRSTLIGHT descobrirem sua natureza vampírica, a punição será rápida e letal.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-ltsrr-juggler",
+    "name": "Juggler",
+    "source": "Vampire: The Masquerade — Let the Streets Run Red (p. 226)",
+    "file": "Vampire5edLettheStreetsRunRed",
+    "line": 19198,
+    "description": "Espinho no flanco da Camarilla de Chicago e rival implacável de Modius, Juggler comandou os Anarquistas em Gary e acabou derrubando o antigo Príncipe pobre para assumir como Barão — antes de desaparecer um mês depois. Sua cria, Evelyn Stephens, mantém os planos e a revolução de pé em sua ausência.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Pela Causa",
+        "description": "Você recebe uma rerrolagem gratuita por sessão em testes de Briga, Armas Brancas ou Manha quando agir contra membros da Camarilla.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Armas de Fogo para Briga de Faca",
+        "description": "Uma vez por história, você acessa um esconderijo secreto de armas que Juggler manteve em Gary e pode adquirir equipamentos equivalentes a até 3 pontos de Recursos.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Agitador de Ruas",
+        "description": "Uma vez por história, pode convocar um pequeno grupo (3–5 pessoas) para causar caos em Gary ou ajudá-lo em uma briga. Funciona como Aliados temporários (2 pontos), mas composto por Membros com Disciplinas; eles não atendem mais pelo resto da história.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Coordenação é a Chave",
+        "description": "Recebe Status: Anarquistas (3 pontos) e Influência: Gary (3 pontos). Uma vez por história, pode pedir ao Narrador uma informação recente que chegou à sua rede de comunicações.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "A Ferrugem Nunca Dorme",
+        "description": "Juggler é seu Mawla de 4 pontos (em sua ausência, Evelyn Stephens cumpre o papel). Uma vez por história, pode nomear um contato útil do Movimento em outra cidade, atuando como Contato de 3 pontos até o fim da história.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-ltsrr-milwaukee-chantry",
+    "name": "Segredos Perdidos da Capela de Milwaukee",
+    "source": "Vampire: The Masquerade — Let the Streets Run Red (p. 227)",
+    "file": "Vampire5edLettheStreetsRunRed",
+    "line": 19285,
+    "description": "A Capela Tremere de Milwaukee estudava a misteriosa \"Zona Nula\" na Universidade Marquette, onde a magia deixa de funcionar. Após a partida de Carna e o desaparecimento de Victor e do Dr. Mortius, a capela ficou desprotegida — e Membros de toda parte disputam seus segredos antes do retorno dos Tremere.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Arquivos da Primigênie Carna",
+        "description": "Você tem acesso aos arquivos coletados por Carna enquanto Primigênie e recebe +1 dado em todos os testes de Política envolvendo os Membros de Milwaukee.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Imóveis Abandonados",
+        "description": "Você descobriu um antigo refúgio Tremere em Milwaukee: Refúgio (2 pontos) equipado com Biblioteca Ocultista (2 pontos, Carna) ou Arsenal Oculto (2 pontos, Victor). Agentes Tremere certamente virão investigar.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Grimório de Victor",
+        "description": "A critério do Narrador, Feiticeiros de Sangue podem aprender imediatamente um ritual de The Chicago Folios (p. 174) e ganham justificativa narrativa para aprender outros gastando XP. Não-Tremere são caçados impiedosamente apenas por possuir o tomo.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Objetos de Desejo",
+        "description": "Você mapeou os indícios sobre artefatos ocultos na Zona Nula, ganhando um Refúgio precário de 4 pontos — acompanhado de um Adversário (2 pontos) e um Inimigo (2 pontos) entre Tremere, Lupinos ou magos.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Refúgio do Dr. Mortius",
+        "description": "Você encontrou a casa \"assombrada\" do Dr. Mortius perto da Universidade Marquette: um Refúgio de 3 pontos com biblioteca ocultista caótica que concede +3 dados em todos os testes de Erudição e Ocultismo, além de segredos arcanos a critério do Narrador (como um exemplar quase completo do Livro da Guerra dos Túmulos).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-ltsrr-mark-decker",
+    "name": "Mark Decker",
+    "source": "Vampire: The Masquerade — Let the Streets Run Red (p. 228)",
+    "file": "Vampire5edLettheStreetsRunRed",
+    "line": 19390,
+    "description": "O Príncipe Gangrel de Milwaukee prefere caçar Lupinos a governar, colocando seus Anubi nos cargos principais e impondo a Máscara com rigor implacável. Cada vez mais paranoico após a saída de seu clã da Camarilla, pune infrações rapidamente — mas recompensa quem vigia a cidade com o mesmo fervor.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Nas Boas Graças",
+        "description": "Decker confia em você para patrulhar a cidade com autoridade sobre infrações menores — mas exige um Laço de Sangue de nível 1 como garantia.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Reconhecimento do Tirano",
+        "description": "Decker recompensa os lobisomens que você abateu concedendo um Rebanho (2 pontos) e um Refúgio (1 ponto).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Uma Chance",
+        "description": "Uma vez por história, se for pego em uma infração menor às leis de Decker, ele permite que você se defenda e substitui a Morte Final por sanções.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "A Confiança do Príncipe",
+        "description": "Você recebe Mark Decker como Mawla de 5 pontos uma vez por história. Também pode jantar com ele no Hyatt ou em seu camarote privado no Estádio Brewers uma vez por história para uma audiência.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Cria de Mark Decker (Somente Gangrel)",
+        "description": "Você recebeu o Abraço do próprio Decker e um cargo nos Anubi: ganha Refúgio (3 pontos), Status (2 pontos) e uma Especialização gratuita em Atletismo, Briga ou Armas Brancas. Também recebe 3 pontos em Adversários entre os inimigos de Decker.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (restrição: somente Gangrel). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-ltsrr-maxwell",
+    "name": "Maxwell",
+    "source": "Vampire: The Masquerade — Let the Streets Run Red (p. 229)",
+    "file": "Vampire5edLettheStreetsRunRed",
+    "line": 19475,
+    "description": "Ex-Príncipe Brujah de Chicago, Maxwell nunca aceitou o trono de Kevin Jackson e continua se considerando o verdadeiro governante da cidade. Reunindo apoio na Vanguarda baseada em Gary, Indiana, prepara pacientemente — e com violência calculada — o retorno para retomar Chicago.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Estrategista",
+        "description": "Recebe +2 dados em testes de Erudição, Política ou Subterfúgio relacionados a planejamento político ou manobras militares.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Companheiro de Viagem",
+        "description": "Uma vez por história, pode acionar os aliados internacionais de Maxwell para obter transporte seguro e discreto entre cidades.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Vanguarda",
+        "description": "Você integra a Vanguarda de Gary: recebe Status: Gary (3 pontos) e um Refúgio de 2 pontos com direitos de caça concedido por Eric Sharpe.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "A Arte de Desaparecer",
+        "description": "Uma vez por história, Maxwell ajuda você a criar uma Máscara de 2 pontos para agir anonimamente ou a forjar a morte de uma Máscara existente transferindo seus recursos sem deixar rastros.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "O Príncipe Passado e Futuro",
+        "description": "Recebe Recursos (5 pontos), sendo que 2 devem ser investidos nos planos de Maxwell e 3 ficam livres. Recebe também uma lista de devedores dele em Chicago, podendo cobrar um favor menor uma vez por história e um favor maior uma vez por crônica (prestando contas a Maxwell).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-ltsrr-milwaukee-null-zone",
+    "name": "A \"Zona Nula\" de Milwaukee",
+    "source": "Vampire: The Masquerade — Let the Streets Run Red (p. 230)",
+    "file": "Vampire5edLettheStreetsRunRed",
+    "line": 19571,
+    "description": "Uma zona mística morta centrada na Universidade Marquette onde a magia falha. Surgiu na batalha final entre o Lupino Usla e Chiclena, quando Usla converteu parte do próprio ser em dois talismãs poderosos enterrados sob o campus. Vampiros, lobisomens e magos disputam o segredo do local.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Lendas de Usla",
+        "description": "Recebe +1 dado em todos os testes de Investigação e Ocultismo relativos à \"Zona Nula\".",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Dentro da Zona",
+        "description": "Você consegue entrar e permanecer brevemente na Zona Nula sem ser observado. Lá dentro, Auspícios tem Dificuldade −1; Metamorfose não exige checagem de Fome, mas custa 1 Força de Vontade por cena para evitar ativações involuntárias; Feitiçaria de Sangue exige 7 sucessos e rituais falham automaticamente. Falhas causam dano Agravado igual à margem, e Falha Total cria uma marca que atrai todos os Lupinos da área.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Capela de Santa Joana d'Arc",
+        "description": "Você descobriu que a capela medieval reconstruída sobre o centro da Zona Nula guarda uma escadaria secreta atrás do altar levando a túneis escavados por um mago. A capela possui barreiras contra Lupinos e equivale a Fé Verdadeira 5 contra Membros, sendo disputada por lobisomens, magos e agentes da Sociedade de São Leopoldo.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Igreja de Ísis",
+        "description": "Você forjou uma aliança com esta sociedade ocultista do Mount Mary College. Uma vez por crônica, pode pedir sua ajuda como um grupo Aliado de 5 pontos capaz de oferecer suporte mundano e místico.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Talismãs de Usla (escolha um)",
+        "description": "Com permissão do Narrador, você sabe onde achar um dos talismãs (usável uma vez por história, atraindo perseguição constante de todos os Lupinos). Olho do Coiote: equivale a Auspícios 5 e soma +4 à Dificuldade de um teste de Feitiçaria de Sangue contra você. Garra da Águia: dobra seus Atributos físicos (até 5) uma vez por história e equivale a Metamorfose 5 enquanto carregada.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-ltsrr-modius",
+    "name": "Modius",
+    "source": "Vampire: The Masquerade — Let the Streets Run Red (p. 232)",
+    "file": "Vampire5edLettheStreetsRunRed",
+    "line": 19713,
+    "description": "Sempre ambicioso e desprezado como \"Príncipe Pobre\" de Gary, o Toreador Modius lutou durante décadas contra Lodin e Juggler para tirar a cidade da decadência e conquistar o reconhecimento de sua senhora, Annabelle, em Chicago.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Seguidores",
+        "description": "Você conhece outros Membros que acreditam na capacidade de Modius. Uma vez por capítulo, pode pedir um pequeno favor a um deles em Gary.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Aliado na Cidade dos Ventos",
+        "description": "Por ter apoiado a candidatura de Modius a Príncipe de Chicago, ele lhe presenteou com um empregado que serve como Criado de 2 pontos.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Chaves da Mansão",
+        "description": "Você recebeu chaves dos aposentos de hóspedes na mansão do governador (Refúgio 3 pontos) e acesso aos dossiês sobre Juggler. Uma vez por história, peça ao Narrador uma informação sobre movimentos Anarquistas recentes.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Desde 1913",
+        "description": "Você participou da tentativa original de tomada de práxis e recebe Status: Camarilla de Gary (4 pontos). Modius também autorizou você a caçar em qualquer lugar de Gary (embora Anarquistas dificilmente respeitem isso).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Dinastia Pobre",
+        "description": "Modius atua como seu Mawla de 5 pontos e concede Influência (2 pontos) em uma cidade à sua escolha (desde que não seja Gary nem Chicago) para que você construa seu próprio domínio.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-annabelle",
+    "name": "Annabelle",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 261)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 21769,
+    "description": "Primigênie Toreador de Chicago há quase dois séculos, Annabelle sobreviveu a quatro Príncipes, incêndios, expurgos e ataques de Lupinos sem sofrer o Chamado. Organiza festas semanais onde política e arte se misturam e mantém laços profundos na mídia mortal sob a identidade de Elaine Stanley-Greer.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Estagiário",
+        "description": "Uma vez por história, você pode pedir orientação a Annabelle sobre um assunto político; ela pode decidir ajudar, embora nem sempre fique claro se isso o beneficia ou a ela.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Glitterati",
+        "description": "Uma vez por história, você consegue entrar na lista de convidados de um evento ao qual não foi convidado simplesmente perguntando: \"Você sabe quem eu sou?\"",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Graças aos Nossos Doadores",
+        "description": "Annabelle conhece alguém em cada museu e estúdio da cidade. Uma vez por história, ela mexe os pauzinhos para conseguir uma reunião com quem está no comando; o resto é com você.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Mecenas",
+        "description": "Uma vez por história, quando você se apresenta para os associados dela ou Annabelle negocia uma obra sua, seus Recursos aumentam em +1 ponto até o fim da história.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Círculo Interno",
+        "description": "Você é indispensável para Annabelle. Uma vez por história, ela leva uma questão de sua escolha (a critério do Narrador) diretamente ao conselho da Primigênie.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-ballard-industries",
+    "name": "Indústrias Ballard",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 262)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 21849,
+    "description": "Um dos maiores conglomerados de Chicago, controlado secretamente pelo Ventrue Horatio Ballard através de descendentes e empresas de fachada. Financia boa parte da Camarilla local e oferece serviços jurídicos; em troca exige lealdade absoluta.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Bolsos Fundos",
+        "description": "Uma vez por história, após qualquer evento que reduza seus Recursos, você pode restaurá-los imediatamente ao valor original.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Onde os Influentes Vão",
+        "description": "Uma vez por história, em ambiente corporativo, invoque uma das identidades falsas de Ballard para ganhar +3 dados em um teste Social. Se invocar o nome real dele, tem sucesso automático, mas pode gerar quebra da Máscara.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Enfrentei a Lei e Venci",
+        "description": "A influência jurídica e os subornos da corporação garantem acesso constante a Influência: Polícia (3 pontos) no seu estado ou distrito natal.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Favores por Favores",
+        "description": "Ao gastar seus recursos em benefício de um NPC, você pode exigir uma dívida (+2 dados em Intimidação ou Persuasão). Pode manter tantas dívidas quanto seu Status total (válidas sobretudo em círculos Ventrue e financeiros).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "A Vista do Topo",
+        "description": "Ballard lhe confiou uma divisão de seu império. Escolha um Antecedente em nível 4 e outro em nível 3 entre Refúgio, Rebanho, Influência, Recursos ou Criados. Você também ganha um Inimigo (2 pontos, rival comercial) e outro Inimigo (1 ponto, funcionário preterido).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-blacksite-24",
+    "name": "Blacksite 24",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 263)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 21957,
+    "description": "A antiga Base Aérea Chanute, ao sul de Chicago, foi oficialmente isolada por contaminação tóxica — mas na realidade abriga uma instalação secreta da FIRSTLIGHT que detém, interroga e disseca vampiros capturados (\"corpos-em-branco\").",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Boatos",
+        "description": "Uma vez por história, peça ao Narrador um boato sobre pessoas levadas por agentes de terno em carros pretos descaracterizados — verdadeiro ou não.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Não, É Sério!",
+        "description": "Você testemunhou a operação pessoalmente. Uma vez por história, peça ao Narrador uma informação concreta sobre os fatos estranhos que presenciou.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Paranoia Profunda",
+        "description": "Você sabe da existência da FIRSTLIGHT e de sua atuação perto de Chicago. Possui Contatos (4 pontos) especializados em operações governamentais antivampiro, utilizáveis uma vez por história antes de sumirem de alcance.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "É Meu Trabalho Saber Disso",
+        "description": "Você integra o aparato de segurança do domínio e sabe que há uma base permanente próxima a Chicago. Recebe Status (2 pontos) entre Membros e Influência (2 pontos) entre mortais.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "O Que Escapou",
+        "description": "Você fugiu da contenção no Blacksite 24 (e provavelmente é caçado). Uma vez por história, peça ao Narrador um fragmento nítido de memória do cativeiro. Você ganha imunidade ao Rötschreck induzido pela FIRSTLIGHT.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-the-blue-velvet",
+    "name": "The Blue Velvet",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 265)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 22111,
+    "description": "Inaugurada em 1972 no coração do Rack de Chicago, a boate The Blue Velvet reúne mortais na pista e Membros negociando no mezanino VIP. Pertence à Malkaviana Bronwyn, que também a usa como fachada para o tráfico de sangue do Sistema Circulatório.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Desde 1972",
+        "description": "Você conhece toda a história da boate, bandas e intrigas ocorridas ali. Recebe +2 dados em qualquer teste ligado a recordar ou usar a história do Blue Velvet.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Quem É Quem",
+        "description": "Uma vez por história, pergunte ao Narrador os movimentos de um frequentador: quando esteve lá pela última vez, como agiu e com quem estava.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Show Fixo",
+        "description": "Você toca ou discoteca regularmente na casa. Uma vez por história, ao se apresentar, escolha receber Recursos (3 pontos) até o fim da história ou Rebanho (3 pontos) composto por fãs.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Clube VIP",
+        "description": "Bronwyn aprecia seu prestígio e atua como Aliado ou Mawla de 4 pontos. Você sempre tem mesa reservada e uma sala privada na área VIP para reuniões e alimentação.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Passe de Bastidores",
+        "description": "Você integra o círculo íntimo de Bronwyn e a gestão noturna da casa. Uma vez por história, pode pedir e receber ajuda dela em influência, finanças ou uso privado da boate.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-book-of-nod",
+    "name": "O Livro de Nod",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 266)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 22205,
+    "description": "Coletânea de histórias orais, fragmentos e profecias sobre Caim, os Antediluvianos e a Gehenna — dividido em Crônica de Caim, Crônica das Sombras e Crônica dos Segredos. Base teológica do Sabá e texto frequentemente proibido ou confiscado pela Camarilla.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Sinopse",
+        "description": "Uma vez por história, some +2 dados em um teste de Erudição ou Ocultismo relacionado à história antiga dos Cainitas.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Bem-versado",
+        "description": "Seu senhor ou Mawla ensinou passagens do livro. Uma vez por história, pode consultá-lo para ganhar +2 dados em um teste de Ocultismo relativo à obra.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Erudito",
+        "description": "Você conhece pelo menos uma versão completa do Livro. Uma vez por sessão, some +3 dados a um teste de Persuasão ao debater detalhes do Livro de Nod.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Colecionador",
+        "description": "Você possui fragmentos físicos ou memorizou seções. Uma vez por história, ao franquear sua coleção a outro estudioso, recebe 3 pontos temporários em Recursos (ou outro Antecedente aprovado) pelo resto da história, ou um favor futuro.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Mestre Nodista",
+        "description": "Suas teses são referência entre nodistas. Uma vez por história, pode citar um fato ou profecia do Livro para influenciar uma decisão, passando automaticamente em um teste de Persuasão (a critério do Narrador).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-capone-gang",
+    "name": "Gangue Capone",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 267)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 22303,
+    "description": "Liderada pelo Ventrue Eddie Wu e sua carniçal Lily DeAngelis a partir do antigo clube de jazz Green Mill, a Gangue Capone mantém o legado do tráfico e do crime organizado em Chicago fora dos olhos do Príncipe Jackson.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Favor por Favor",
+        "description": "Uma vez por história, conte com Contatos: Gangue Capone (1 ponto) e Aliados: Gangue Capone (1 ponto) para drogas, armas, informações ou serviços ilegais.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Em Dívida",
+        "description": "Uma vez por história, a gangue resolve um problema grande (sumir com alguém, lavar dinheiro ou limpar uma cena), mas Eddie cobrará um favor antes do fim da história.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Só Um Serviço",
+        "description": "Você auxilia a gangue em um assalto cuidadosamente planejado. Em caso de sucesso, recebe Recursos (3 pontos) como sua parte do lucro.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Um de Nós",
+        "description": "Após jurar lealdade na cerimônia de iniciação, recebe Recursos (2 pontos), Aliados: Gangue Capone (2 pontos) e +1 dado em testes de Manha ligados ao crime organizado.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Filho Pródigo",
+        "description": "Como tenente de confiança de Eddie Wu, recebe Contatos: Gangue Capone (4 pontos), Mawla: Eddie Wu (2 pontos) e Refúgio: Esconderijo da Gangue (2 pontos). Trair o grupo remove todos os benefícios e pode tornar Eddie seu Inimigo.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-the-cobweb",
+    "name": "A Teia (The Cobweb)",
+    "allowedClans": [
+      "malkavian"
+    ],
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 269)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 22438,
+    "description": "Também chamada de Rede da Loucura, a Teia é a rede psíquica à qual todos os Malkavianos estão ligados — murmurando fragmentos do passado, do presente e talvez do amanhã. Alguns acreditam que o próprio Malkav é a Rede.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Fenda na Estática",
+        "description": "Você capta trechos esporádicos de conversas na Teia — palavras soltas ou imagens suficientes para perceber um aviso ou pedido de ajuda, embora não possa responder.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (somente Malkavian). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Entre na Minha Sala",
+        "description": "Você consegue se comunicar pela Rede com outros Malkavianos próximos usando frases curtas, imagens simples e emoções intensas.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (somente Malkavian). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Através da Teia",
+        "description": "Você mantém conversas mais complexas com Malkavianos de toda a cidade. Uma vez por história, pode iniciar o Chamado enviando impressões de hora e local a todos que ouvem (sem garantia de obediência).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (somente Malkavian). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Puxar os Fios",
+        "description": "Uma vez por história, você pode usar a Teia para pegar carona nos sentidos do seu senhor ou de uma cria sua, apenas observando sem poder controlá-los.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (somente Malkavian). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "A Vontade de Malkav",
+        "description": "A entidade na Teia fala diretamente com você. Uma vez por história, peça ao Narrador um segredo sobre outro Malkaviano ou as ordens que a mente na Teia deseja que você cumpra.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (somente Malkavian). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-cultivar",
+    "name": "Cultivar",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 270)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 22520,
+    "description": "Cultivados por Nerissa Blackwater como agentes do Ancestral, os membros da Cultivar buscam arrancar pela raiz os descendentes de Caim e erigir um Novo Jardim sobre as ruínas do primeiro — unindo vampiros e mortais devotados à Mãe Sombria.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Muda Sombria",
+        "description": "Uma vez por história, você pode acionar 2 pontos em Aliados: Cultivares, representando cultistas mortais dispostos a ajudá-lo.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Estaca Fresca",
+        "description": "Após provas de mortificação da carne, você recebe uma Especialização gratuita em Ocultismo (Bahari, Lilith ou o Ancestral) e uma cicatriz ritual que garante Status: Cultivar (1 ponto).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Suprimindo a Besta",
+        "description": "Você recebe um Rebanho (3 pontos) de mortais devotos e um Refúgio (1 ponto) acessível uma vez por história. Em troca, jamais poderá voltar a se alimentar de animais.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Iniciado Recém-feito",
+        "description": "Após um mês de tormentos e visões no Lago Michigan, você recebe Status: Cultivar (3 pontos). Uma vez por história, some +2 dados a um teste de Força de Vontade evocando o jejum.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Joia no Jardim",
+        "description": "Três gotas do sangue de um Matusalém cantam em suas veias. Mantendo seu próprio Jardim e atendendo aos chamados do Ancestral ou dos Blackwater, você recebe +4 dados em todos os testes para resistir ao frenesi.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-cult-of-shalim",
+    "name": "Culto de Shalim",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 271)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 22622,
+    "description": "Sussurrado por Lasombra que retornaram da Cruzada da Gehenna, o Culto de Shalim venera o vazio absoluto: crê que toda dor nasce da existência e busca a aniquilação total da realidade para retornar ao nada infinito.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Sussurros Sombrios",
+        "description": "Uma vez por história, receba +2 dados em Sagacidade ou Investigação para pesquisar mitos do culto ou identificar se alguém é membro.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Iniciado do Culto",
+        "description": "Você conhece a saudação secreta \"Shin-Lamedh-Mem\". Ao dizê-la a outro iniciado, recebe +2 dados em qualquer teste de Persuasão para obter ajuda (usá-la diante de não-iniciados pode expô-lo).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Poder da Fé",
+        "description": "Dentro da paz de qualquer igreja ou templo, seu zelo permite ignorar os efeitos negativos de Penalidade (Impairment).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Esmagar os Sonhos da Vida",
+        "description": "Ao ter sucesso em Sagacidade contra alguém, o Narrador revela a maior ambição do alvo e você ganha uma rerrolagem gratuita por cena em Persuasão contra ele. Também pode testar Manipulação + Persuasão vs. Autocontrole + Sagacidade para causar 1 dano Agravado de Força de Vontade (Falha Total expõe seu ardil).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Shalim É",
+        "description": "Você recebe Rebanho (2 pontos), Influência (3 pontos) em uma comunidade religiosa à sua escolha e o Defeito Segredo Sombrio (1 ponto). Também passa automaticamente em testes baseados em Autocontrole para ocultar sua filiação ao culto.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-descendant-of-lodin",
+    "name": "Descendente de Lodin",
+    "allowedClans": [
+      "ventrue"
+    ],
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 272)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 22723,
+    "description": "O antigo Príncipe Ventrue Lodin eliminou rivais sistematicamente durante décadas e gerou uma ampla linhagem de tenentes em Chicago. Mesmo após sua queda, o sangue de Lodin ainda ecoa nas disputas pelo poder da cidade.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Caçula da Família",
+        "description": "Como membro mais recente da linhagem, quase todo Ventrue em Chicago quer ensiná-lo: você sempre possui Mawla (1 ponto) junto ao seu clã na cidade.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (somente Ventrue). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Cria do Meio Responsável",
+        "description": "Membros de idade e Geração semelhantes olham para você em busca de liderança: possui no mínimo Status (2 pontos) entre eles.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (somente Ventrue). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Ovelha Negra da Família",
+        "description": "Você rompeu com a linhagem de Lodin, mas conhece os podres de todos os filhos dele. Uma vez por história, o Narrador revela um segredo sobre qualquer um que você encontrar.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (somente Ventrue). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Tal Senhor, Tal Cria",
+        "description": "Você é quase impossível de matar, como seu ancestral. Recebe +2 dados em testes para evitar ferimentos físicos ou sobrenaturais fora de conflito físico direto.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (somente Ventrue). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Parente há Muito Perdido",
+        "description": "Você descende de uma cria gerada por Lodin antes de chegar a Chicago. Sua chegada agita a corte: recebe Status (4 pontos) entre os Ventrue e oficiais da corte e um assento garantido à mesa do Príncipe.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (somente Ventrue). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-descendant-of-montano",
+    "name": "Descendente de Montano",
+    "allowedClans": [
+      "lasombra"
+    ],
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 273)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 22822,
+    "description": "Quando os Lasombra se dividiram entre seitas, Montano recusou-se a abandonar a Camarilla e foi chamado de traidor por séculos. Agora que o clã negocia sua entrada na seita, sua linhagem é finalmente honrada como exemplo de lealdade.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "A Sombra de Ontem",
+        "description": "Uma vez por história, pode escrever uma carta a Montano pedindo uma informação sobre a Camarilla ou o clã Lasombra; ele responde com a verdade ou pistas.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (somente Lasombra). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Irmãos na Escuridão",
+        "description": "A honra da sua linhagem impõe respeito até entre o Sabá: seu Status: Lasombra (2 pontos) vale entre Lasombra de todas as seitas.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (somente Lasombra). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Aprendiz Abissal",
+        "description": "Uma vez por história, você pode usar um poder de Oblívio que ainda não conhece, desde que seja de nível igual ou inferior ao seu nível atual na Disciplina.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (somente Lasombra). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Boca a Boca",
+        "description": "Aliados da Camarilla não esqueceram sua lealdade. Seu Status entre não-Lasombra na Camarilla mantém o mesmo nível em qualquer cidade do seu país natal.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (somente Lasombra). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Pureza do Remorso",
+        "description": "Você lamenta seus pecados com a mesma profundidade que Montano. Sempre que rolar por Remorso, você nunca rola menos de 2 dados.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (somente Lasombra). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-fires-floods-devils-night",
+    "name": "Incêndios, Enchentes e a Noite do Diabo",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 274)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 22906,
+    "description": "Do Grande Incêndio de 1871 à Enchente de 1992, catástrofes sempre serviram de cortina de fumaça para expurgos e ocultação de refúgios sob arranha-céus e túneis. Esse conhecimento pode ser adaptado aos desastres históricos de outras cidades.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Conhecedor de Curiosidades",
+        "description": "Seu domínio sobre datas e detalhes dos desastres de Chicago concede +2 dados em testes de Erudição ou Investigação relacionados ao tema.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Ossos Antigos",
+        "description": "Você conhece as estruturas antigas soterradas pela cidade moderna. Uma vez por história, pode se esconder em um desses locais para despistar um perseguidor.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Sobrevivente da Noite do Diabo",
+        "description": "Você viveu o Grande Incêndio e a Noite do Diabo. Uma vez por história, some +3 dados a um teste Social envolvendo outro sobrevivente ou suas crias.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Herói Local",
+        "description": "Você ajudou na reconstrução ou resgate e os mortais ainda o recordam bem. Uma vez por crônica, durante uma única sessão, pode invocar Influência: Boa Vontade (5 pontos) para inclinar a opinião pública.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Mestre de Marionetes",
+        "description": "Você foi um dos principais orquestradores de um desastre. Defina junto ao Narrador seus objetivos, vítimas, rumores e ganhos políticos com a tragédia.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-firstlight",
+    "name": "FIRSTLIGHT",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 275)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 22978,
+    "description": "Operação conjunta entre agências de inteligência do mundo todo encarregada de rastrear e eliminar os \"corpos-em-branco\". Monitora palavras-chave online, câmeras de segurança e cargas nos aeroportos O'Hare e Midway, usando tecnologia moderna e investigação clássica.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Táticas de Evasão",
+        "description": "Você mantém pegada digital mínima e carrega gerador de ruído branco, bloqueador ou celular descartável. Recebe +1 dado em testes para evitar ser seguido ou grampeado (Condução, Furtividade, Manha ou Tecnologia).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Escritório Filial",
+        "description": "Por descuido deles ou contra-ataque digital seu, você sabe onde fica a base operacional mais próxima da FIRSTLIGHT.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "O Que Eles Sabem",
+        "description": "Você interceptou comunicações entre agências. Uma vez por história, peça ao Narrador uma informação que a FIRSTLIGHT possui sobre você ou um membro da sua coterie.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Nenhum Registro Encontrado",
+        "description": "Através de subornos, invasões e paranoia, você apagou seu nome dos arquivos da FIRSTLIGHT. Recebe +3 dados em testes de Ladroagem, Furtividade ou Sobrevivência ao lidar com operações da organização.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Amigo de Dentro",
+        "description": "Você possui um informante infiltrado na folha de pagamento da FIRSTLIGHT. Ele alerta se a organização vier atrás de você e, uma vez por história, comete uma sabotagem menor (sumir com provas, atrasar uma operação) sob suas ordens.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-kevin-jackson",
+    "name": "Kevin Jackson",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 276)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 23071,
+    "description": "Uma das crias mais jovens de Lodin, Kevin Jackson jogou o jogo longo até assumir o trono de Chicago após a queda do senhor. Manteve a paz com os Lupinos locais e negocia a entrada dos Lasombra na Camarilla — entrar cedo em seu círculo traz grandes oportunidades.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Sangue Novo",
+        "description": "Uma vez por história, você recebe uma Máscara de 2 pontos forjada com a influência de Jackson. Quebras da Máscara cometidas com ela rendem apenas uma bronca severa do Xerife ou desprezo das Harpias.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Recém-formado",
+        "description": "Após sair de uma das \"escolas de etiqueta\" do Príncipe, você recebe um carniçal dele equivalente a Criados (2 pontos), encarregado de instruí-lo sobre Chicago e auxiliá-lo nas tarefas da corte.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Em Ascensão",
+        "description": "Recebe acesso provisório a Influência (3 pontos) em uma área não criminosa de interesse do Príncipe. Uma vez por história, pode invocar o nome de Jackson para passar automaticamente em um teste Social com um NPC cujos interesses se alinhem aos dele.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Ajudante de Ordens",
+        "description": "Uma vez por história, pode convocar a gangue pessoal de Jackson (os Bloods) para ajudá-lo em uma cena, contando como Aliados (Bloods, 3 pontos) e Contatos (Bloods, 2 pontos).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Tenente do Príncipe",
+        "description": "Você é o braço direito de Kevin Jackson: recebe Mawla (4 pontos) e, uma vez por história, pode solicitar permissão para Abraçar um mortal à sua escolha com aprovação garantida pelo Príncipe.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-kindred-iconography",
+    "name": "Iconografia Vampírica",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 277)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 23159,
+    "description": "Das rosas nos punhos Toreador aos grafites urbanos que sinalizam domínios e refúgios seguros, os Membros transformaram seus símbolos em um idioma inteiro — invisível para mortais comuns, mas repleto de avisos para iniciados.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Iconógrafo",
+        "description": "Você reconhece símbolos de clã em roupas e adereços e conhece sua evolução histórica. Recebe +2 dados em testes relevantes de Erudição.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Escrito na Parede",
+        "description": "Recebe +3 dados em testes de Manha ao procurar informações sobre domínios e vampiros locais em grafites, panfletos ou arte urbana.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Formador de Tendência",
+        "description": "Recebe +2 dados em testes Sociais quando estiver vestido com a iconografia do seu clã ou afiliação escolhida.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Grafiteiro",
+        "description": "Seus murais viraram arte respeitada até por Toreador. Recebe +3 dados em testes de Ofícios envolvendo iconografia vampírica.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Giorgio Quem?",
+        "description": "Você veste Príncipes e Primigênies. Uma vez por história, uma roupa de sua criação concede +2 pontos de Status a um personagem pela sessão — ou sua crítica mordaz remove 1 ponto de Status de outro.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-the-labyrinth",
+    "name": "O Labirinto",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 278)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 23229,
+    "description": "Sob o Block 37 no centro de Chicago jaz uma megaestação abandonada e uma teia de túneis inacabados conhecida como O Labirinto — refúgio caótico de vampiros marginais, difícil de policiar pela Camarilla e cheio de segredos.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Acesso aos Túneis",
+        "description": "Um habitante mostrou as rotas e marcações seguras que ligam o Labirinto a diferentes pontos da cidade. Seguindo o caminho, ninguém lá dentro lhe fará mal, sendo ótimo para despistar perseguidores.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Blues do Vagão",
+        "description": "Os moradores transmitem notícias e críticas políticas por meio de canções folclóricas codificadas. Você recebe Especializações gratuitas em Performance (Canção Folclórica) e Manha (Rumores do Labirinto).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Igreja (Church)",
+        "description": "Uma vez por mês acontece nos túneis a festa clandestina Church, com música sombria e mortais alterados que servem de presa. Você conhece a localização e pode sempre levar um acompanhante.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Covil de Lydia",
+        "description": "A comunidade lhe deu acesso à oráculo Tremere cega Lydia, que lê o futuro na palma da mão em troca de sangue. Ela conta como um Mawla de 4 pontos.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Esconderijo",
+        "description": "A comunidade subterranean confia em você para abrigá-lo quando necessário, desde que não cometa crimes contra ela. Recebe Aliados: Comunidade Vampírica do Labirinto (4 pontos).",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-lupine-expert",
+    "name": "Especialista em Lupinos",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 279)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 23344,
+    "description": "Diferente da maioria dos vampiros, você encontrou lobisomens e viveu para contar a história — e sabe como usá-los ou sobreviver a eles. Quando os uivos começam além das luzes da cidade, é a você que os Membros recorrem.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Caçador",
+        "description": "Uma vez por sessão, receba +3 dados em qualquer teste Mental para rastrear ou perseguir Lupinos (mesmo disfarçados de humanos).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Estrategista",
+        "description": "Ao usar Trabalho em Equipe (Teamwork, p. 122) contra Lupinos, todo aliado pode contribuir com 1 dado para a parada, independentemente da Habilidade exigida.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Soldado",
+        "description": "Sua experiência reduz o perigo brutal da luta direta: contra você em combate físico, um Lupino transformado sofre −2 no modificador de dano de garras e dentes.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Troféu",
+        "description": "Você matou um Lupino e carrega a prova. Uma vez por história, ao exibi-lo para um lobisomem, você escolhe a reação inicial dele: fugir de você ou focar apenas em você no combate (exibições extras ficam a cargo do Narrador).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Embaixador",
+        "description": "Recebe +2 dados em testes Sociais para apaziguar ou unir vampiros e lobisomens. Uma vez por crônica, com esforço e sacrifício, pode convencer ambas as espécies de uma cidade a agirem juntas em uma tarefa sem teste.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-nathaniel-bordruff",
+    "name": "Nathaniel Bordruff",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 280)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 23437,
+    "description": "Ancião Nosferatu amargurado após perder sua tentativa de tomar Chicago, Nathaniel Bordruff odeia os demais vampiros e sonha em expor a sociedade dos Membros à Segunda Inquisição como o caçador fanático que foi em vida.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Recruta",
+        "description": "Bordruff estende sua mão como Mawla (2 pontos), mas exige que você aceite um Laço de Sangue de nível 1 com ele.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Colaborador",
+        "description": "Pequenos favores e sabotagens rendem Recursos (1 ponto) e Status (1 ponto), além de uma leve má fama pelas companhias.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Cúmplice",
+        "description": "Recebe Refúgio: Sala Segura (1 ponto) no porão de um paroquiano e Contatos: Consistório da Igreja de Cristo (2 pontos).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Conspirador",
+        "description": "Bordruff revela seu plano de destruir a sociedade vampírica por dentro e cede acesso aos seus carniçais humanos: Aliados (4 pontos) que o veem como um potencial salvador da humanidade.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Traidor",
+        "description": "Chega a escolha definitiva: trair os Membros ao lado de Bordruff ou denunciar seu benfeitor ao Príncipe para ganhar Status e potencial Mawla na corte. Escolha com sabedoria.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-the-painted-lady",
+    "name": "The Painted Lady",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 281)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 23537,
+    "description": "O salão exclusivo de tatuagem, piercing e BDSM da Nosferatu Edith Beaubien funciona apenas por convite. Seu cartão metálico tornou-se o maior símbolo de prestígio contracultural entre os Membros de Chicago.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Acompanhante",
+        "description": "Só por ter sido visto lá como convidado de alguém, você recebe +2 dados em Persuasão e Status (2 pontos) em encontros com frequentadores durante a semana seguinte à visita.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Convite Gravado",
+        "description": "Recebe Influência: Entusiastas da Painted Lady (2 pontos) e pode participar de sessões de BDSM alimentando-se de mortais dispostos a jogos de sangue.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Agendar Horário",
+        "description": "Seu cartão de membro permite ir a uma festa por semana e agendar tatuagem ou piercing. Um frequentador ou artista atua como Criado (2 pontos), e ostentar uma peça do estúdio aumenta seu Status contracultural em +1 ponto.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "VIP",
+        "description": "Você entra qualquer noite em cenas mais intensas. Recebe Rebanho: Entusiastas da Painted Lady (3 pontos) e Contatos: Comunidade BDSM (2 pontos).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Um Original de Beaubien",
+        "description": "Uma tatuagem feita à mão no estilo tebori pela própria Edith Beaubien nunca desaparece ao despertar. Recebe +2 dados em todos os testes de Manha, Status permanente (3 pontos) entre frequentadores e amantes de arte, e Status permanente (2 pontos) entre Membros de Chicago.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-revenant-ducheski",
+    "name": "Família Aparição: Ducheski",
+    "allowedClans": [
+      "tremere"
+    ],
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 282)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 23642,
+    "description": "Outrora conhecidos como Krevcheski e moldados pelos Tzimisce em carniçais hereditários (revenants), os Ducheski traíram os antigos senhores durante a guerra e juraram fidelidade secreta aos Tremere. A primeira compra de qualquer nível desta ficha concede Criado (1 ponto) representando o revenant (Mortal Fraco com Auspícios 1 e Feitiçaria de Sangue 1).",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Sangue Nutritivo",
+        "description": "Ao se alimentar do seu revenant Ducheski, ele ignora a penalidade de Potência do Sangue para saciar Fome de humanos e nunca gera risco de Laço de Sangue (embora sofra dano normalmente).",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes (somente Tremere). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Biblioteca Pessoal",
+        "description": "Escolha duas entre Erudição, Investigação ou Ocultismo. Sempre que fizer um teste com qualquer Especialização dessas Habilidades, recebe +1 dado extra.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes (somente Tremere). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Equipe de Pesquisa",
+        "description": "Você comanda 3 a 5 revenants Ducheski: recebe Criado (2 pontos). Uma vez por história, eles reduzem pela metade o tempo necessário para você aprender um novo Ritual.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes (somente Tremere). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Assistente Ritual",
+        "description": "Quando seu revenant ajuda a preparar um Ritual conhecido, a Dificuldade para ativá-lo cai em 1. Para cada dois assistentes extras além do primeiro, a parada de Ritual aumenta em +1 dado.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes (somente Tremere). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Invenção Ducheski",
+        "description": "Você possui uma obra mecânica ou tecnológica única criada por um Ducheski. Escolha uma Habilidade e defina até três componentes junto ao Narrador: a invenção atua como Especialização que concede +3 dados e pode ser reparada por qualquer Ducheski a seu serviço.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes (somente Tremere). Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-society-of-st-leopold",
+    "name": "Sociedade de São Leopoldo",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 283)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 23738,
+    "description": "Fundada no século XIII pelo frade Leopold von Murnau, a mais antiga ordem de caçadores de vampiros da Igreja Católica cresceu para milhares de membros desde 2008, atuando como especialistas e força de campo conjunta para a FIRSTLIGHT.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Postulante",
+        "description": "Você já cogitou seriamente as Ordens Sacras. Uma vez por história, peça ao Narrador uma informação conhecida sobre a Sociedade.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Noviço",
+        "description": "Você conserva vínculos com seu confessor, mentores e colegas da igreja local, equivalentes a Contatos (2 pontos).",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Irmão ou Irmã",
+        "description": "Recebe +2 dados em testes de Erudição e Ocultismo relativos à sua antiga diocese. Uma vez por história, pode achar abrigo seguro em uma propriedade da Igreja (Refúgio 1 ponto).",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Padre ou Madre",
+        "description": "Você sabe quem são e onde se reúnem os membros da Sociedade na cidade: recebe Influência (3 pontos) na diocese e um Refúgio permanente (2 pontos) em propriedade religiosa. Também recebe o Defeito Infâmia (1 ponto), pois a Sociedade maior desconfia de seu afastamento.",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Inquisidor",
+        "description": "Você é um antigo membro caído da Sociedade de São Leopoldo ou de suas divisões. Uma vez por história, peça ao Narrador uma informação verdadeira e precisa sobre as atividades atuais da Sociedade.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-talley",
+    "name": "Talley",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 285)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 23920,
+    "description": "Frio, metódico e letal como guarda-costas e assassino de aluguel, o ancião Lasombra Talley participa das negociações para admitir seu clã na Camarilla — respeitado pelos seus e temido por todos os demais.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Reconhecer os Sinais",
+        "description": "Uma vez por história, ao pedir, o Narrador avisa se uma ação está prestes a provocar grave retaliação social.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Comunicações Secretas",
+        "description": "Você conhece os subcanais usados por Talley. Uma vez por crônica, durante uma única sessão, pode acionar uma figura proeminente da Camarilla (como um Príncipe) como Mawla de 3 pontos.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Fios Emaranhados",
+        "description": "Recebe +2 dados em testes de Inteligência e Raciocínio para perceber se está sendo manipulado e +2 dados em testes Sociais se tentar manipular de volta quem tentou controlá-lo.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Assassino Treinado",
+        "description": "Uma vez por crônica, Talley atua como Mawla (4 pontos) e disponibiliza na mesma noite seu arsenal móvel (armas automáticas, explosivos, lâminas e até lança-chamas, se você pagar).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Defensor Pessoal",
+        "description": "Você já pagou o preço: Talley atua como seu guarda-costas leal durante uma sessão, sem julgar nem opinar salvo se solicitado — e jamais comentará qualquer pecado testemunhado após o fim do contrato.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
+  },
+  {
+    "id": "v5-cbn-wauneka",
+    "name": "Wauneka",
+    "source": "Vampire: The Masquerade — Chicago by Night (p. 286)",
+    "file": "Vampire5edChicagobyNight",
+    "line": 24014,
+    "description": "O Nosferatu Wauneka comanda uma vasta rede de sussurros formada pelos invisíveis da cidade — fugitivos, trabalhadores marginalizados e veteranos sem-teto que enxergam todos os crimes que a sociedade ignora.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "Encontro Reservado",
+        "description": "Uma vez por história, você se encontra com Wauneka em um local isolado e ele revela um segredo obtido por sua rede subterrânea.",
+        "system": "Custo: 1 ponto de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 2,
+        "name": "Caminhos de Espião",
+        "description": "Uma vez por história, os protegidos de Wauneka cedem acesso a passagens ocultas (paredes falsas, espelhos unidirecionais, beirais) para espionar alguém com camuflagem perfeita enquanto não fizer barulho.",
+        "system": "Custo: 2 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 3,
+        "name": "Conexões Internas",
+        "description": "Uma vez por crônica, durante uma sessão, Wauneka lhe apresenta alguém invisível dentro de uma empresa ou setor (faxineiro, gari, cozinheiro) que atua como Criado (2 pontos) — podendo permanecer como Contato (1 ponto) se você pagar XP.",
+        "system": "Custo: 3 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 4,
+        "name": "Habilidades de Espião",
+        "description": "Uma vez por história, pode obter três informações secretas usando sua perícia ou seus laços com o submundo. Recebe também Especializações gratuitas em Investigação (Espionagem) e Sagacidade (Segredos).",
+        "system": "Custo: 4 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      },
+      {
+        "level": 5,
+        "name": "Os Sussurros Mais Sombrios",
+        "description": "Wauneka e seus associados contam como Aliados (3 pontos). Além disso, uma vez por história, ele pede seu conselho sobre qual movimento fazer na política de Chicago e age segundo ele, gerando mudanças permanentes na cidade.",
+        "system": "Custo: 5 pontos de Vantagens / Antecedentes. Compra independente; não exige nem concede os outros benefícios desta ficha."
+      }
+    ]
   }
 ]

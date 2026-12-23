@@ -11,12 +11,12 @@ test('125 benefícios têm descrição revisada, custo independente e referênci
       sources: sheet.levels.map(level => getBookReferences('', `loresheet:${sheet.id}:${level.level}`)),
     }));
   });
-  const isSupp = (id: string) => /^v5-(anarch|cam|fol|fr)-/.test(id);
+  const isSupp = (id: string) => /^v5-(anarch|cam|fol|fr|cotbg|ltsrr|cbn)-/.test(id);
   const core = data.filter(row => !isSupp(row.id));
   const supplements = data.filter(row => isSupp(row.id));
   expect(core).toHaveLength(25);
-  expect(supplements).toHaveLength(24);
-  expect(new Set(data.map(row => row.id)).size).toBe(49);
+  expect(supplements).toHaveLength(68);
+  expect(new Set(data.map(row => row.id)).size).toBe(93);
   for (const sheet of core) {
     expect(sheet.levels.map(level => level.level)).toEqual([1, 2, 3, 4, 5]);
     for (const [index, level] of sheet.levels.entries()) {
