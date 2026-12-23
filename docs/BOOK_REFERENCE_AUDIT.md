@@ -4,7 +4,6 @@ Gerado por scripts/build-book-references.py. Os intervalos delimitam páginas im
 
 ## Itens sem página confirmada
 
-- talisman:heatStone — A Pedra do Calor
-- talisman:assassinCrown — A Coroa do Assassino
-- talisman:ironAxe — O Machado de Ferro
-- wolfadvantage:heritage_thickSkin — Pele Espessa: Sua Vitalidade é 4 + Vigor, em vez de 3 + Vigor.
+- wolfadvantage:heritage_thickSkin — Pele Espessa: Sua Vitalidade é 4 + Vigor, em vez de 3 + Vigor. (Regra da casa preservada.)
+
+*(Nota: `talisman:heatStone` = The Warm Stone p. 32, `talisman:assassinCrown` = The Killer’s Crown pp. 32–33 e `talisman:ironAxe` = The Iron Hatchet p. 33 foram confirmados em `Werewolf: The Apocalypse — Wyrmtide` e atualizados em `data/bookReferences.json` e `scripts/update-advantage-references.py`.)*

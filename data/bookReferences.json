@@ -10050,26 +10050,29 @@
     ],
     "talisman:heatStone": [
       {
-        "book": "Referência bibliográfica não confirmada",
-        "language": "unverified",
-        "pages": "",
-        "section": "Não foi localizada uma página para este resumo nas transcrições disponíveis."
+        "book": "Werewolf: The Apocalypse — Wyrmtide",
+        "language": "en",
+        "file": "Werewolf5edWyrmtide",
+        "pages": "32",
+        "anchor": 1713
       }
     ],
     "talisman:assassinCrown": [
       {
-        "book": "Referência bibliográfica não confirmada",
-        "language": "unverified",
-        "pages": "",
-        "section": "Não foi localizada uma página para este resumo nas transcrições disponíveis."
+        "book": "Werewolf: The Apocalypse — Wyrmtide",
+        "language": "en",
+        "file": "Werewolf5edWyrmtide",
+        "pages": "32–33",
+        "anchor": 1728
       }
     ],
     "talisman:ironAxe": [
       {
-        "book": "Referência bibliográfica não confirmada",
-        "language": "unverified",
-        "pages": "",
-        "section": "Não foi localizada uma página para este resumo nas transcrições disponíveis."
+        "book": "Werewolf: The Apocalypse — Wyrmtide",
+        "language": "en",
+        "file": "Werewolf5edWyrmtide",
+        "pages": "33",
+        "anchor": 1778
       }
     ],
     "wolfadvantage:enemy": [

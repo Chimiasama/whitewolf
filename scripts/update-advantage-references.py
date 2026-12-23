@@ -51,6 +51,10 @@ def apply_verified_references(b):
         key=('ceremony:' if item['ceremony'] else 'ritual:')+item['id'];b['entries'][key]=guide_ref(item['page']);alias(item['name'],key);alias(item['english'],key)
     for predator in json.loads((root/'data/vesperPredators.json').read_text()):
         key='predator:'+predator['id'];b['entries'][key]=[{**books['V5NewPredatorTypes'],'pages':predator['pages'],'pagination':'pdf'}];alias(predator['name'].replace('[Comunitário / opcional] ',''),key);alias(predator['englishName']+' — Vesper Burjoski',key)
+    wyrmtide=books['Werewolf5edWyrmtide']
+    b['entries']['talisman:heatStone']=[{**wyrmtide,'pages':'32','anchor':1713}]
+    b['entries']['talisman:assassinCrown']=[{**wyrmtide,'pages':'32–33','anchor':1728}]
+    b['entries']['talisman:ironAxe']=[{**wyrmtide,'pages':'33','anchor':1778}]
     return b
 if __name__=='__main__':
     path=root/'data/bookReferences.json'
