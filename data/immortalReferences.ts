@@ -1,7 +1,10 @@
 import { firstMummyJudge } from './mummyJudges';
 import { firstMummySoulPowers, mummySoulAffinities, mummyUtterances } from './mummyPowers';
 import { demonCatalogEntry } from './demonCatalog';
+import demonPowerTextsJson from './demonPowerTexts.json' with { type: 'json' };
 import { demonIncarnations, mummyDecree, mummyGuild, mummyGuildAffinity1, type ImmortalEdition } from '../lib/immortalTemplates';
+
+const demonPowerTexts = demonPowerTextsJson as Record<string, string>;
 
 const demonNotes: Record<string,string> = {
   'Criação de personagem': 'Priorize Atributos em 5/4/3 e Habilidades em 11/7/4. Além das três Especialidades básicas, escolha uma que possa ameaçar a Cobertura. Defina Virtude, Vício, três Aspirações, Encarnação, Agenda, Cobertura, quatro poderes e a forma demoníaca. Distribua dez pontos em Vantagens, Primum e Coberturas adicionais. A primeira Cobertura começa em 7 e o Éter inicial é igual a esse valor.',
@@ -29,15 +32,19 @@ const revisedJudges: Record<string, string> = {
 export function immortalReference(edition: ImmortalEdition, name: string) {
   const first = edition === 'mummy1';
   let source = edition === 'demon' ? 'Demon: The Descent · pp. 76–89 e 196' : first ? 'Mummy: The Curse 1ª edição · pp. 64–74' : 'Mummy: The Curse 2ª edição · pp. 93–102';
+  let sourceUrl: string | undefined;
   let text = '';
   if (edition === 'demon') {
     const power = demonCatalogEntry(name);
     if (power) {
-      source = `Demon: The Descent · transcrição em docs, linha ${power.line}`;
+      source = `Demon: The Descent · transcrição em docs, linha ${power.line} · consulta em PT-BR`;
+      sourceUrl = `https://github.com/Chimiasama/whitewolf/blob/main/docs/Demon%20the%20Descent%201ed%20(Cr%C3%B4nica%20das%20Trevas)%20ingl%C3%AAs#L${power.line}`;
       const prerequisites = power.prerequisites?.length ? `\n\nEmbutidos sugeridos · ${power.prerequisites.join(', ')}. Outro Embutido pode servir com aprovação do Narrador.` : '';
-      text = `Categoria · ${power.group}.${prerequisites}`;
+      const detail = demonPowerTexts[power.name];
+      text = [`Categoria · ${power.group} (${power.original}).`, detail ?? '', prerequisites.trim()].filter(Boolean).join('\n\n');
+    } else if (Object.hasOwn(demonNotes, name)) {
+      text = demonNotes[name];
     }
-    if (Object.hasOwn(demonNotes, name)) text = demonNotes[name];
     if (Object.hasOwn(demonIncarnations, name)) text = `Categoria favorecida de Embutidos: ${demonIncarnations[name]}. Registre pelo menos um Embutido dessa categoria.`;
   } else {
     const judge = first ? firstMummyJudge(name) : undefined;
@@ -84,6 +91,6 @@ export function immortalReference(edition: ImmortalEdition, name: string) {
       ? 'Receba a Afinidade de Guilda e a Afinidade da Alma do Juiz e Decreto. Escolha outra Afinidade e uma Elocução com pré-requisitos cumpridos. Se todos os Pilares tiverem pontos, escolha uma segunda Elocução.'
       : 'Receba a Afinidade do Decreto. Escolha uma da Guilda, uma da Alma associada ao Pilar definidor e outra da Alma. Escolha duas Elocuções além da Elocução inata Sonhos dos Deuses Mortos.';
   }
-  if (edition === 'demon' && ['Placas Blindadas','Asas'].includes(name)) source = 'Demon: The Descent · capítulo 3, forma demoníaca';
-  return text ? { title:name, text, source, language:'pt-BR' as const } : undefined;
+  if (edition === 'demon' && ['Placas Blindadas','Asas'].includes(name) && !sourceUrl) source = 'Demon: The Descent · capítulo 3, forma demoníaca';
+  return text ? { title:name, text, source, ...(sourceUrl ? { sourceUrl } : {}), language:'pt-BR' as const } : undefined;
 }

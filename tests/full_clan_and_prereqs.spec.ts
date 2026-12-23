@@ -138,6 +138,45 @@ test('Exalted 3e (24) e 2e (18) possuem feitiços com texto em PT-BR, zero aster
   }
 });
 
+test('Exalted 3e possui os 11 estilos de Artes Marciais completos em PT-BR com link de origem', async () => {
+  const { exaltedReference } = await import('../data/exaltedReferences');
+  const e3 = newExalted('exalted3');
+  const styles = ['Serpente', 'Tigre', 'Ponto Luminoso no Vazio', 'Ceifador Branco', 'Sombra Ébano', 'Grou', 'Rouxinol de Voz Prateada', 'Demônio Justo', 'Garra Negra', 'Cortesã da Pérola Sonhadora', 'Demônio de Aço'];
+  for (const style of styles) {
+    const ref = exaltedReference(e3, `Artes Marciais · ${style}`);
+    expect(ref, `Estilo ausente: ${style}`).toBeTruthy();
+    expect(ref!.text.length, `Descrição curta em ${style}`).toBeGreaterThan(300);
+    expect(ref!.text, `Asterisco em ${style}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl em ${style}`).toMatch(/Exalted%203ed%20ingl%C3%AAs#L\d+/);
+  }
+});
+
+test('Werewolf: The Forsaken 2e possui 138 Facetas e Ritos completos em PT-BR com link de origem', async () => {
+  const { forsakenPowers } = await import('../lib/forsaken');
+  const { forsakenReference } = await import('../data/forsakenReferences');
+  expect(forsakenPowers).toHaveLength(138);
+  for (const power of forsakenPowers) {
+    const ref = forsakenReference('forsaken2', power.name);
+    expect(ref, `Referência ausente: ${power.name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto em ${power.name}`).toBeGreaterThan(150);
+    expect(ref!.text, `Asterisco em ${power.name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl em ${power.name}`).toMatch(/Werewolf%20the%20Forsaken%202ed.*#L\d+/);
+  }
+});
+
+test('Demon: The Descent possui 170 poderes completos em PT-BR com link de origem', async () => {
+  const { demonCatalog } = await import('../data/demonCatalog');
+  const { immortalReference } = await import('../data/immortalReferences');
+  expect(demonCatalog).toHaveLength(170);
+  for (const power of demonCatalog) {
+    const ref = immortalReference('demon', power.name);
+    expect(ref, `Referência ausente: ${power.name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto em ${power.name}`).toBeGreaterThan(150);
+    expect(ref!.text, `Asterisco em ${power.name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl em ${power.name}`).toMatch(/Demon%20the%20Descent%201ed.*#L\d+/);
+  }
+});
+
 test('todas as 11 tribos e 5 augúrios W5 possuem transcrição completa em PT-BR sem asteriscos', () => {
   for (const tribe of Object.values(Tribe)) {
     const entry = fifthEditionTribe(tribe);

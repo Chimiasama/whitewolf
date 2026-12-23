@@ -1,5 +1,8 @@
 import { firstEditionGiftCatalog, firstEditionRiteCatalog } from './forsaken1Powers';
+import forsaken2PowerTextsJson from './forsaken2PowerTexts.json' with { type: 'json' };
 import { auspices, forsakenPowers, tribes } from '../lib/forsaken';
+
+const forsaken2PowerTexts = forsaken2PowerTextsJson as Record<string, string>;
 
 const first: Record<string, string> = {
   'Criação de personagem': 'Distribua Atributos (5/4/3), Habilidades (11/7/4) e três Especializações como na base mortal de 2004. Aplique o modelo Uratha e então gaste sete círculos em Vantagens.',
@@ -43,10 +46,17 @@ export function forsakenReference(edition: 'forsaken1' | 'forsaken2', name: stri
     text = tribe.renown ? `Renome primário: ${tribe.renown}. Afinidades: ${gifts.join(', ')}.` : topics.Tribo;
   }
   const power = revised ? forsakenPowers.find(power => power.name === name || power.original === name) : undefined;
-  if (power) return {
-    title: power.name, text: `${power.original} no original. ${power.renown ? `Renome associado: ${power.renown}.` : `Círculo: ${power.level}.`}`,
-    language: 'pt-BR' as const, source: `Werewolf: The Forsaken, 2ª edição · linha ${power.id}`,
-  };
+  if (power) {
+    const header = `${power.original} no original. ${power.group} · ${power.renown ? `Renome associado: ${power.renown}.` : `Círculo: ${power.level}.`}`;
+    const detail = forsaken2PowerTexts[power.id];
+    return {
+      title: power.name,
+      text: detail ? `${header}\n\n${detail}` : header,
+      language: 'pt-BR' as const,
+      source: `Werewolf: The Forsaken, 2ª edição · transcrição em docs, linha ${power.id} · consulta em PT-BR`,
+      sourceUrl: `https://github.com/Chimiasama/whitewolf/blob/main/docs/Werewolf%20the%20Forsaken%202ed%20(Cr%C3%B4nica%20das%20Trevas)%20ingl%C3%AAs#L${power.id}`,
+    };
+  }
   if (!revised && !text) {
     const gift = firstEditionGiftCatalog.find(item => item.name === name);
     const rite = firstEditionRiteCatalog[name];

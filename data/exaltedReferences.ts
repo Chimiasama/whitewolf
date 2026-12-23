@@ -127,17 +127,50 @@ const virtues = ['Empatia e disposição a perdoar.', 'Resistência emocional di
 const backgrounds = ['Amigos que prestam ajuda.', 'Dispositivo maravilhoso, geralmente da Primeira Era.', 'Posição e posto numa organização.', 'Fontes de informação em lugares úteis.', 'Mortais que veneram o personagem.', 'Companheiro animal.', 'Mortais que seguem o personagem.', 'Alcance do personagem na sociedade.', 'Local de poder e Essência.', 'Professor e conselheiro.', 'Dinheiro e bens materiais.'];
 
 const martialStyleReferences: Record<string, { line: number; text: string }> = {
-  'Serpente': { line: 31975, text: 'Enfatiza velocidade e precisão.\n\nArmas · Golpes desarmados, bastão de sete seções e espada de gancho.\n\nArmadura · Leve.' },
-  'Tigre': { line: 32254, text: 'Combina investidas, derrubadas e garras.\n\nArmas · Golpes desarmados e garras de tigre.\n\nArmadura · Leve.' },
-  'Rouxinol de Voz Prateada': { line: 33570, text: 'Usa o canto para influenciar aliados e adversários. O primeiro Encanto permite atacar com kiai.\n\nArmas · Golpes desarmados e ataques vocais habilitados pelo Encanto Voz do Pássaro Noturno.\n\nArmadura · Leve.' },
-  'Demônio Justo': { line: 33883, text: 'Estilo de armas de descarga de chamas, frequentemente associado a um código de justiça.\n\nArmas · Bastões de fogo e outras armas de descarga de chamas.\n\nArmadura · Leve ou média.' },
-  'Garra Negra': { line: 34153, text: 'Usa a aparência de vulnerabilidade para influenciar adversários e testemunhas. Todo praticante tem um Vínculo de amor com seu mestre. Consulte o Narrador para registrá-lo.\n\nArmas · Golpes desarmados.\n\nArmadura · Incompatível com armadura.' },
-  'Cortesã da Pérola Sonhadora': { line: 34446, text: 'Combina movimentos de dança, influência e ataques de surpresa.\n\nArmas · Golpes desarmados, leques de guerra e chicotes. Repertório de Armas Elegantes permite armas improvisadas.\n\nArmadura · Incompatível com armadura.' },
-  'Demônio de Aço': { line: 34813, text: 'Estilo de duas espadas. Seus Encantos usam cargas da mão secundária.\n\nArmas · Um par de espadas, uma em cada mão.\n\nArmadura · Leve ou média.' },
-  'Ponto Luminoso no Vazio': { line: 32524, text: 'Esgrima de saque rápido. Seus praticantes buscam a abertura para encerrar o duelo com um golpe preciso.\n\nArmas · Espadas de corte e seus equivalentes em artefato, como daiklaves ceifadoras.\n\nArmadura · Leve ou média.' },
-  'Ceifador Branco': { line: 32862, text: 'Usa o alcance das armas de haste para enfrentar adversários numerosos. Seus Encantos podem acumular e consumir halos de Essência.\n\nArmas · Foice, lança, bastão e ataques desarmados que imitam movimentos de armas de haste.\n\nArmadura · Qualquer tipo.' },
-  'Sombra Ébano': { line: 33088, text: 'Combina Furtividade, deslocamento entre esconderijos e ataques de surpresa.\n\nArmas · Correntes de combate, sais, garras de tigre, facas e ataques desarmados.\n\nArmadura · Incompatível com armadura.' },
-  Grou: { line: 33286, text: 'Estilo defensivo que combina esquivas, contra-ataques e tentativas de resolver o conflito pela influência social.\n\nArmas · Leques de guerra, espadas de gancho e golpes desarmados.\n\nArmadura · Incompatível com armadura.' },
+  'Serpente': {
+    line: 31975,
+    text: 'O Estilo da Serpente é veloz e ágil, movendo-se com a rapidez do bote de uma víbora para derrubar oponentes mais fortes ou melhor armados antes mesmo que tenham chance de reagir. Seus golpes priorizam precisão acima de força bruta; um mestre consegue perfurar armaduras, paralisar inimigos atingindo pontos de pressão ou até transmitir Essência venenosa pelas pontas dos dedos. Floresce em dojos do Sul e do Leste, onde discípulos imitam serpentes nativas, mas como um dos antigos estilos animais cuja linhagem remonta à Primeira Era, seus praticantes existem por toda a Criação.\n\nArmas · Ataques desarmados (geralmente estocadas de dois dedos em pontos de pressão e tendões expostos), bastão de sete seções e espada de gancho. Qualquer ataque desarmado aprimorado por um Encanto da Serpente pode sempre ser narrado para causar dano letal.\n\nArmadura · Compatível com armadura leve.',
+  },
+  'Tigre': {
+    line: 32254,
+    text: 'O Estilo do Tigre emula a força feroz e os ataques súbitos de bote dos grandes felinos predadores. O praticante encara o combate como uma dança entre predador e presa, perseguindo o oponente com velocidade incomparável e paciência implacável. Ao encurtar a distância, derruba a vítima no chão, aleija seus membros e avança para o golpe mortal. Muitos tornam-se arrogantes, impacientes ou cruéis ao confiar plenamente em sua letalidade, enquanto outros cultivam o porte paciente do predador que espreita na selva.\n\nArmas · Ataques desarmados (geralmente golpes dilacerantes de garra) e garras de tigre. Qualquer ataque desarmado aprimorado por um Encanto do Tigre pode sempre ser narrado para causar dano letal.\n\nArmadura · Compatível com armadura leve.\n\nHabilidades complementares · Esportes (para atravessar o campo de batalha e perseguir inimigos) e Furtividade (para emboscadas).',
+  },
+  'Ponto Luminoso no Vazio': {
+    line: 32524,
+    text: 'Estilo de esgrima que enfatiza velocidade ofuscante e golpes finalizadores perfeitos e mortais. O discípulo aprende a sacar a lâmina como extensão do próprio corpo, passando sem esforço do saque ao golpe ou à aparação. Contra um espadachim inferior, o duelo costuma terminar em um único corte, com a espada embainhada quase no mesmo instante. Contra um rival à altura, luta com golpes velozes e foco quase meditativo, buscando a abertura única na defesa adversária para trespassá-lo.\n\nArmas · Espadas de corte e seus equivalentes em artefato, como daiklaves ceifadoras. Não pode ser usado desarmado.\n\nArmadura · Compatível com armadura leve ou média.',
+  },
+  'Ceifador Branco': {
+    line: 32862,
+    text: 'Usa o longo alcance de uma lança ou foice para enfrentar grande número de inimigos ao mesmo tempo. Seus discípulos não apenas lutam em desvantagem esmagadora, mas prosperam cercados por todos os lados ou contendo um exército sozinhos. Embora formidável no mano a mano, brilha contra grupos de batalha, ceifando inimigos como trigo. Sua assinatura visual é o halo branco de Essência que envolve o mestre conforme abate adversários e diminui quando descarregado por Encantos poderosos.\n\nArmas · Foice, lança, bastão e ataques desarmados que emulam o amplo alcance de armas de haste. Qualquer ataque desarmado aprimorado por um Encanto do Ceifador Branco pode sempre ser narrado para causar dano letal.\n\nArmadura · Compatível com qualquer tipo de armadura.',
+  },
+  'Sombra Ébano': {
+    line: 33088,
+    text: 'Arte de lutar a partir da furtividade, desaparecendo nas sombras ou disparando atrás de cobertura antes de surgir para um golpe mortal inesperado. Em vez de manter posição, o praticante entra e sai do combate, escondendo-se quando a maré vira e atacando no momento oportuno. Muitos na Segunda Era são assassinos e criminosos, mas alguns ainda lembram suas origens justas: ensinar os malfeitores a temer as sombras e fazer justiça por suas vítimas.\n\nArmas · Correntes de combate, ataques desarmados, sais, garras de tigre e facas. Qualquer ataque desarmado aprimorado por um Encanto da Sombra Ébano pode sempre ser narrado para causar dano letal.\n\nArmadura · Incompatível com armadura.\n\nHabilidades complementares · Furtividade é essencial para o estilo.',
+  },
+  Grou: {
+    line: 33286,
+    text: 'Estilo defensivo que emula a graça do grou ao evitar golpes inimigos. O discípulo aprende não só a lutar fisicamente, mas também a ter empatia pelo oponente, dialogando ou debatendo para encerrar o conflito sem violência. Porém, quem confunde sua contenção com fraqueza rapidamente vai ao chão: o mestre do Grou libera contra-ataques devastadores, fluindo com a força do golpe adversário para revidar.\n\nArmas · Tipicamente leque de guerra e espada de gancho em par (defendendo com o leque e desarmando com a espada), além de chutes graciosos e golpes desarmados rápidos.\n\nArmadura · Incompatível com armadura.\n\nHabilidades complementares · Presença, Performance e Socialização para conduzir inimigos à resolução pacífica.',
+  },
+  'Rouxinol de Voz Prateada': {
+    line: 33570,
+    text: 'Arte esotérica focada no uso da voz tanto no canto quanto na guerra. Por meio de controle rigoroso da respiração e cânticos sustentados, seus estudantes lutam com kiais — gritos poderosos com força para matar. Também são artistas consumados que cantam no campo de batalha para erguer o moral dos aliados e quebrar o dos inimigos. O título completo homenageia o criador do estilo na Primeira Era; na maioria dos dojos atuais é chamado apenas de Estilo do Rouxinol.\n\nArmas · Golpes desarmados acompanhados por gritos poderosos e, para usuários de Essência, ataques de kiai apenas pela voz (habilitados pelo primeiro Encanto, Voz do Pássaro Noturno).\n\nArmadura · Compatível com armadura leve.\n\nHabilidades complementares · Performance é essencial para ações sociais em combate.',
+  },
+  'Demônio Justo': {
+    line: 33883,
+    text: 'Figura de fúria ardente e julgamento solene: o herói errante que protege inocentes e envia os ímpios a um inferno de chamas. Seus discípulos dominam bastões de fogo com precisão que é mais arte do que arquearia. O coração do estilo, porém, está no julgamento que precede o disparo — contra poderosos opressores, egoístas e justos corrompidos. Muitos carregam um Princípio incorporando esse código ético, embora alguns ignorem os ensinamentos morais de seus sifus.\n\nArmas · Bastões de fogo e outras armas de descarga de chamas.\n\nArmadura · Compatível com armadura leve ou média.',
+  },
+  'Garra Negra': {
+    line: 34153,
+    text: 'Uma das raras artes marciais criadas por um demônio, ensinada aos Exaltados na Primeira Era por Mara, a Amante das Sombras. Usa desorientação, percepção distorcida e amor como armas principais: o praticante abre-se às agressões inimigas para parecer um inocente golpeado por brutos cruéis, manipulando testemunhas para amar a si e desprezar o adversário. Todo estudante possui um Vínculo genuíno e inquebrável de amor pelo sifu que lhe ensinou o estilo (pode ser reduzido a Menor, mas nunca totalmente removido nem alterado por meios mundanos ou mágicos).\n\nArmas · Exclusivamente ataques desarmados (garras e chutes repentinos de avanço).\n\nArmadura · Incompatível com armadura.\n\nHabilidades complementares · Esquiva e Presença.',
+  },
+  'Cortesã da Pérola Sonhadora': {
+    line: 34446,
+    text: 'Estilo sutil — gracioso, elusivo e letal. A praticante conquista a confiança de suas vítimas enquanto atravessa seus véus de defesa. Quando o alvo está mais vulnerável — em uma alcova, em uma conversa amistosa ou em um encontro secreto na corte —, revela sua natureza assassina, lutando com a graça mortal e evasiva de um sonho.\n\nArmas · Golpes desarmados elegantes semelhantes a passos de dança, leques de guerra e chicotes. O Encanto Repertório de Armas Elegantes permite empregar inúmeras armas improvisadas.\n\nArmadura · Incompatível com armadura.\n\nHabilidades complementares · Esquiva, Performance e Presença.',
+  },
+  'Demônio de Aço': {
+    line: 34813,
+    text: 'Mestres incontestados das lâminas gêmeas, cujos movimentos têm a graça de uma dança cerimonial à distância e velocidade impossível de perto, fechando cada ângulo de defesa com mil cortes. Diz-se que concentram sua técnica de luta em uma mão e sua intenção homicida na outra.\n\nRegra especial (Carga da Mão Secundária) · Ao causar dano de definhamento, o praticante pode transferir reflexivamente até (maior entre Essência e 2) pontos de Iniciativa para sua Carga (máximo: Destreza + Essência). A Carga não pode ser reduzida por definhamento nem gasta em ataques decisivos comuns, sendo consumida por Encantos do estilo.\n\nArmas · Par de espadas (uma em cada mão). Incompatível com ataques desarmados.\n\nArmadura · Compatível com armadura leve ou média.',
+  },
 };
 
 export function exaltedReference(c: ExaltedCharacter, name: string) {
@@ -148,6 +181,7 @@ export function exaltedReference(c: ExaltedCharacter, name: string) {
   if (style) return {
     title: styleName, text: style.text,
     source: `Exalted 3ª edição · capítulo 7 · transcrição em docs, linha ${style.line} · consulta em PT-BR`,
+    sourceUrl: `https://github.com/Chimiasama/whitewolf/blob/main/docs/Exalted%203ed%20ingl%C3%AAs#L${style.line}`,
     language: 'pt-BR' as const,
   };
   if (!second && name === 'Cura Exaltada') return {
