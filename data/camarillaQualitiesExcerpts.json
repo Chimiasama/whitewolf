@@ -1,0 +1,352 @@
+{
+  "Brigão": {
+    "title": "Brigão",
+    "text": "Qualidade Física · 1 ponto\n\nSua aparência é bárbara o suficiente para inspirar medo ou pelo menos inquietação naqueles que o veem. Embora não seja necessariamente feio per se, você irradia uma espécie de ameaça silenciosa, ao ponto de fazer com que as pessoas atravessem a rua para não passar a seu lado. A dificuldade de todos os seus testes de Intimidação contra pessoas que ainda não lhe demonstraram superioridade física fica reduzida em 1.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4476",
+    "language": "pt-BR"
+  },
+  "Fisionomia Amigável": {
+    "title": "Fisionomia Amigável",
+    "text": "Qualidade Física · 1 ponto\n\nVocê tem um rosto que faz com que todos se recordem de alguém, a ponto de fazer com que estranhos estejam inclinados a favorecê-lo por causa disso. Este efeito não desaparece se você explicar o \"mal-entendido\", acarretando em -1 na dificuldade de todos os testes Sociais apropriados (por exemplo, para Sedução, não Intimidação) em que um estranho esteja envolvido. Esta Qualidade só funciona no primeiro encontro.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4482",
+    "language": "pt-BR"
+  },
+  "Frieza Lógica": {
+    "title": "Frieza Lógica",
+    "text": "Qualidade Mental · 1 ponto\n\nEmbora algumas pessoas se refiram a você como uma \"pedra de gelo\", você tem uma aptidão para separar as informações reais das pinceladas emocionais ou histéricas que as acompanham. Sendo ou não emotivo, o fato é que você consegue enxergar claramente quando as outras pessoas estão turvando os fatos com seus próprios sentimentos (a dificuldade de todos os testes de Sentir Dissimulação e similares diminui em 1).",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4515",
+    "language": "pt-BR"
+  },
+  "Conhecimento Proveitoso": {
+    "title": "Conhecimento Proveitoso",
+    "text": "Qualidade Mental · 1 ponto\n\nVocê é perito em um campo específico, o que torna sua conversação intrigante para um Membro ancião. Enquanto o seu conhecimento capturar a atenção do vampiro, ele terá um interesse disfarçado de mantê-lo por perto. Contudo, uma vez que ele o tenha sondado e obtido cada pedaço de informação que você detinha, o patrocínio pode desaparecer repentinamente.\n\nObservação: Esta Qualidade deve ser interpretada como se o personagem tivesse 1 ponto no Antecedente Mentor. Porém, ao contrário do Mentor, o Conhecimento Proveitoso não garante um relacionamento permanente.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4517",
+    "language": "pt-BR"
+  },
+  "Aptidão com Computadores": {
+    "title": "Aptidão com Computadores",
+    "text": "Qualidade Mental · 2 pontos\n\nVocê tem familiaridade e talento com computadores. Os outros Membros podem não entendê-los, mas para você, eles são intuitivos. A dificuldade de todos os testes envolvendo computadores diminui em 2.",
+    "details": [
+      "Tipo: Qualidade · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4523",
+    "language": "pt-BR"
+  },
+  "Precoce": {
+    "title": "Precoce",
+    "text": "Qualidade Mental · 3 pontos\n\nVocê aprende rápido. O tempo que você leva para aprender uma Habilidade específica (ou Habilidades, a critério do Narrador) é cortado pela metade, assim como o custo em pontos de experiência.",
+    "details": [
+      "Tipo: Qualidade · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4529",
+    "language": "pt-BR"
+  },
+  "Frequentador do Elísio": {
+    "title": "Frequentador do Elísio",
+    "text": "Qualidade Social · 1 ponto\n\nVocê passa uma quantidade de tempo anormal nos vários Elísios de sua cidade. Você é visto com tanta frequência que todos os vampiros influentes da cidade pelo menos sabem quem você é. O tempo prolongado que você passa nos Elísios também lhe dá a oportunidade de interagir com as hárpias e os demais Membros de mesma envergadura — eles saberão o seu nome quando você se aproximar.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4563",
+    "language": "pt-BR"
+  },
+  "Ex-Carniçal": {
+    "title": "Ex-Carniçal",
+    "text": "Qualidade Social · 1 ponto\n\nVocê havia sido introduzido ao Sangue muito antes de ser transformado em um vampiro. Sua longa vivência como carniçal garante maior conhecimento e familiaridade na sociedade vampírica. A dificuldade de todos os testes Sociais é reduzida em 1 na presença de outros neófitos (principalmente aqueles que não foram educados por seus senhores), assim como a dificuldade de testes relacionados a sua cultura sobre a Família.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4565",
+    "language": "pt-BR"
+  },
+  "Inofensivo": {
+    "title": "Inofensivo",
+    "text": "Qualidade Social · 1 ponto\n\nTodos na cidade o conhecem e sabem que você não representa nenhuma ameaça aos planos de ninguém. Embora tais insinuações possam parecer um insulto, esse fato também assegura sua sobrevivência. Ninguém gasta tempo se preocupando com você e essa baixa estima mantém a sua segurança. Se começar a agir de forma a demonstrar que deixou de ser inofensivo, a relação dos outros em relação a você provavelmente também mudará como resultado.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4580",
+    "language": "pt-BR"
+  },
+  "Protegido": {
+    "title": "Protegido",
+    "text": "Qualidade Social · 1 ponto\n\nSeu senhor o observou durante algum tempo antes de Abraçá-lo e falou maravilhas sobre você para todos os que conhecia. Talvez esses vampiros o vejam com bons olhos devido às recomendações de seu senhor; a dificuldade dos testes Sociais com aqueles que já ouviram coisas boas sobre você é reduzida em 1.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4582",
+    "language": "pt-BR"
+  },
+  "Reputação": {
+    "title": "Reputação",
+    "text": "Qualidade Social · 1 ponto\n\nSua fama excedeu os limites de sua seita. Todos sabem quem você é, o que fez e o que dizem que fez (o que pode não ser a mesma coisa). A publicidade pode ser boa ou má; o que importa é que todos sabem o seu nome. As pessoas de fora de seu círculo social íntimo talvez não sejam capazes de associar sua aparência a seu nome.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4584",
+    "language": "pt-BR"
+  },
+  "Veterano": {
+    "title": "Veterano",
+    "text": "Qualidade Social · 1 ponto\n\nVocê sobreviveu a pelo menos um ataque ou tentativa de recrutamento do Sabá. Sua experiência o ajuda a antecipar situações em que o Sabá pode estar à espreita. A dificuldade de todos os testes de Percepção relacionados ao Sabá é reduzida em 1. A principal vantagem dessa Qualidade é evitar que você caia em emboscadas e outros golpes preparados pelo Sabá.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4588",
+    "language": "pt-BR"
+  },
+  "Favor": {
+    "title": "Favor",
+    "text": "Qualidade Social · 1–6 pontos\n\nAlguém lhe deve um favor. Esse vampiro que está em débito com você pode ser o neófito mais insignificante da cidade ou o próprio príncipe; tudo depende do custo da Qualidade. Você só dispõe de um favor (a não ser que compre várias vezes a Qualidade) e, por isso, é importante que você o use com sabedoria. Dependendo do status e de outros fatores, o vampiro que lhe deve o favor pode muito bem ressentir-se de seu débito e até mesmo desviar-se de seu caminho para \"acertar as coisas\" mais cedo — em alguns casos chegando ao absurdo de criar situações onde ele possa salvá-lo e, assim, igualar o placar.",
+    "details": [
+      "Tipo: Qualidade · 1–6 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4601",
+    "language": "pt-BR"
+  },
+  "Valentão": {
+    "title": "Valentão",
+    "text": "Qualidade Social · 2 pontos\n\nVocê faz parte de um pelotão violento que o xerife invoca quando precisa de alguns homens fortes. Consequentemente, você participa de ações que muitos não têm conhecimento, ganha pontos de confiança com os vampiros de alto escalão e, às vezes, consegue se safar de algumas infrações da lei. Até que ponto o xerife fechará os olhos para suas transgressões depende das circunstâncias e de quanto o xerife gosta de você.",
+    "details": [
+      "Tipo: Qualidade · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4602",
+    "language": "pt-BR"
+  },
+  "Velho Companheiro": {
+    "title": "Velho Companheiro",
+    "text": "Qualidade Social · 2 pontos\n\nUm conhecido dos tempos em que ainda respirava foi Abraçado ao mesmo tempo que você. Felizmente, essa amizade resistiu à morte e à não-vida, e esse velho amigo frequentemente lhe serve como fonte de apoio e ajuda. Obviamente, ele espera o mesmo de você, o que nem sempre é conveniente, mas pelo menos vocês dois podem se apoiar em alguém que lembra das velhas noites — e dias.\n\nObservação para o Narrador: Um Velho Companheiro deve ser interpretado como um Aliado muito fiel.",
+    "details": [
+      "Tipo: Qualidade · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4612",
+    "language": "pt-BR"
+  },
+  "Peregrino": {
+    "title": "Peregrino",
+    "text": "Qualidade Social · 2 pontos\n\nAo contrário da maioria dos Membros, você gosta de viajar. Você tem um conhecimento profundo de rotas e metodologias de viagem seguras, sem falar nos vários refúgios disponíveis em diversos locais. A não ser que seu perseguidor conheça exatamente sua rota de viagem e esteja à sua procura, você poderá se deslocar de uma cidade para outra sem despertar a atenção dos Lupinos ou da polícia estadual.",
+    "details": [
+      "Tipo: Qualidade · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4627",
+    "language": "pt-BR"
+  },
+  "Informações sobre o Inimigo": {
+    "title": "Informações sobre o Inimigo",
+    "text": "Qualidade Social · 2 pontos\n\nVocê gastou parte de seu tempo se especializando sobre um dos inimigos da Camarilla. Você conhece pelo menos alguns dos costumes, estratégias, habilidades e objetivos de longo prazo do grupo e é capaz de usar sabiamente esse conhecimento. Essa Qualidade reduz em 2 a dificuldade de qualquer teste relacionado ao objeto de sua especialização. Por outro lado, ao lidar com outros inimigos, a dificuldade dos testes aumenta em 1, devido a sua concentração estar voltada para um campo em específico.",
+    "details": [
+      "Tipo: Qualidade · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4631",
+    "language": "pt-BR"
+  },
+  "Informações Alheias": {
+    "title": "Informações Alheias",
+    "text": "Qualidade Social · 2 pontos\n\nEssa Qualidade funciona exatamente como Informações sobre o Inimigo, exceto que pode ser empregada contra grupos que não são necessariamente inimigos da Camarilla.",
+    "details": [
+      "Tipo: Qualidade · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4633",
+    "language": "pt-BR"
+  },
+  "Amigo do Xerife": {
+    "title": "Amigo do Xerife",
+    "text": "Qualidade Social · 2 pontos\n\nPor algum motivo (talvez o seu sorriso encantador ou suas soberbas técnicas de humilhação), o chefe local da lei gosta de você. Ele está disposto a ignorar algumas de suas transgressões menores e informá-lo sobre algumas coisas que você não deveria saber. Às vezes ele também o avisa sobre medidas severas que estão sendo tomadas ou ocasiões em que o príncipe está generoso. Obviamente, abusar desse contato pode muito bem transformar um xerife amigável em um inimigo — e a mudança pode não ser aparente até que seja tarde demais.",
+    "details": [
+      "Tipo: Qualidade · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4637",
+    "language": "pt-BR"
+  },
+  "Domínio": {
+    "title": "Domínio",
+    "text": "Qualidade Social · 2–4 pontos\n\nO príncipe lhe concedeu o direito exclusivo sobre um pedaço de terra. O tamanho e importância desse território estão diretamente relacionados ao custo da Qualidade. Alguns quarteirões residenciais valem 2 pontos, enquanto quatro quarteirões no centro da cidade podem valer 4.\n\nEmbora os direitos sobre esse território sejam seus, há responsabilidades que vêm com ele. Se tais responsabilidades não forem cumpridas adequadamente, o príncipe pode muito bem privá-lo de seu domínio.",
+    "details": [
+      "Tipo: Qualidade · 2–4 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4641",
+    "language": "pt-BR"
+  },
+  "Identidade Alternativa": {
+    "title": "Identidade Alternativa",
+    "text": "Qualidade Social · 3 pontos\n\nAlém de sua identidade normal, você assumiu um papel alternativo que lhe permite participar de outros grupos ou seitas vampíricas. Esse \"eu\" alternativo tem uma história e antecedentes acreditáveis capazes de resistir a investigações superficiais e são normalmente aceitos pelos associados. Contudo, seu senhor, Aliados, Contatos, etc., não sabem que você mantém essa segunda identidade e tratam o \"estranho\" de acordo.",
+    "details": [
+      "Tipo: Qualidade · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4647",
+    "language": "pt-BR"
+  },
+  "Conhecedor Subterrâneo": {
+    "title": "Conhecedor Subterrâneo",
+    "text": "Qualidade Social · 3 pontos\n\nEmbora não seja um Nosferatu, você sabe como se localizar nos esgotos, túneis, dutos, linhas de metrô e outras passagens subterrâneas de sua cidade. Os Nosferatu locais (e quaisquer outras criaturas que vivem na sujeira) podem não gostar muito de você, mas não o matarão logo que o virem em seu território. A dificuldade dos testes relacionados a seu conhecimento dos esgotos diminui em 1, assim como em tudo o que se refere ao mundo subterrâneo (espreitar de um lugar para o outro através dos subterrâneos, encontrar as rotas certas em um abrigo subterrâneo e assim por diante). Um Nosferatu não pode comprar essa habilidade.",
+    "details": [
+      "Tipo: Qualidade · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4651",
+    "language": "pt-BR"
+  },
+  "Informante": {
+    "title": "Informante",
+    "text": "Qualidade Social · 3 pontos\n\nVocê tem um informante infiltrado no Sabá (ou, menos provavelmente, num dos clãs independentes ou no Estado Anarquista Independente) que lhe fornece várias informações sobre o que os seus amigos brutamontes estão aprontando. O que você faz com as informações cabe a você decidir, mas abusar dessa Qualidade é uma boa forma de fazer com que o seu informante acabe morto. Lembre-se que o outro lado também tem espiões...",
+    "details": [
+      "Tipo: Qualidade · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4657",
+    "language": "pt-BR"
+  },
+  "Estrela Ascendente": {
+    "title": "Estrela Ascendente",
+    "text": "Qualidade Social · 3 pontos\n\nVocê está com tudo na sua cidade, é uma estrela ascendente no firmamento da Camarilla. Todos querem conhecê-lo e tê-lo como amigo e até mesmo os que estão no poder querem prepará-lo para assumir posições de maior responsabilidade. A dificuldade de todos os testes Sociais com qualquer vampiro da Camarilla — qualquer um que não esteja em oposição a sua ascensão — é reduzida em 1.",
+    "details": [
+      "Tipo: Qualidade · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4661",
+    "language": "pt-BR"
+  },
+  "Posto na Camarilla": {
+    "title": "Posto na Camarilla",
+    "text": "Qualidade Social · 3–5 pontos\n\nAtualmente, você desfruta de um dos cargos oficiais da Camarilla na sua cidade. O nível de poder que detém depende do custo desta Qualidade.",
+    "details": [
+      "Tipo: Qualidade · 3–5 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4665",
+    "language": "pt-BR"
+  },
+  "Amigo de um Clã": {
+    "title": "Amigo de um Clã",
+    "text": "Qualidade Social · 4 pontos\n\nUm clã em particular (não o seu) tem um carinho especial por você. Talvez você tenha feito um favor para o clã como um todo ou simplesmente seja alguém que fala em prol dos objetivos deste. Qualquer que seja o caso, a dificuldade de todos os testes Sociais que envolvam um membro do clã em questão é reduzida em 2. Obviamente, a reação que seu relacionamento confortável com um outro clã irá causar nos líderes de seu próprio clã é um assunto completamente diferente.",
+    "details": [
+      "Tipo: Qualidade · 4 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4669",
+    "language": "pt-BR"
+  },
+  "Laços Quebrados": {
+    "title": "Laços Quebrados",
+    "text": "Qualidade Social · 4 pontos\n\nVocê costumava ter um laço de sangue, mas conseguiu, secretamente, quebrar a corrente e pode agir livremente outra vez. Seu amo não tem a menor ideia de que você não está mais ligado a ele e age como se nada tivesse acontecido. A critério do Narrador, o fato de já ter sido ligado a alguém pode deixá-lo imune a novas tentativas de enlace.",
+    "details": [
+      "Tipo: Qualidade · 4 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4673",
+    "language": "pt-BR"
+  },
+  "Amigo da Primigênie": {
+    "title": "Amigo da Primigênie",
+    "text": "Qualidade Social · 4 pontos\n\nO conselho governante da cidade dá valor a você e a suas opiniões. Muitas vezes você é consultado antes que as decisões sejam tomadas e suas recomendações têm grande peso. Sua posição pode não ser oficial, mas é importante.",
+    "details": [
+      "Tipo: Qualidade · 4 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4673",
+    "language": "pt-BR"
+  },
+  "Hárpia": {
+    "title": "Hárpia",
+    "text": "Qualidade Social · 5 pontos\n\nVocê pode ser considerado como parte do grupo de hárpias da cidade, os vampiros que tomam conta do poleiro no Elísio. Sua palavra atormenta, exalta, louva ou humilha os Membros da cidade. Sua opinião é bastante influente, o que significa que você enfrentará todo o tipo de tentações — de subornos a ameaças — para mudá-la. A dificuldade de todos os testes Sociais diminui em 1 quando você está agindo oficialmente.",
+    "details": [
+      "Tipo: Qualidade · 5 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4677",
+    "language": "pt-BR"
+  },
+  "Primógeno": {
+    "title": "Primógeno",
+    "text": "Qualidade Social · 7 pontos\n\nVocê faz parte do círculo governante de vampiros na cidade na qual reside. Sua voz é uma das poucas que o príncipe tem que ouvir e você tem grande influência dentro de seu clã. Por outro lado, sempre há outros vampiros tramando a fim de tomar o seu lugar, colocando-o em uma posição bastante precária.",
+    "details": [
+      "Tipo: Qualidade · 7 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4684",
+    "language": "pt-BR"
+  },
+  "Aura Enganosa": {
+    "title": "Aura Enganosa",
+    "text": "Qualidade Sobrenatural · 1 ponto\n\nSua aura tem um brilho e coloração fora do normal para um vampiro. Você parece ser um humano para qualquer um que esteja lendo a sua aura.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4790",
+    "language": "pt-BR"
+  },
+  "Toque de Cura": {
+    "title": "Toque de Cura",
+    "text": "Qualidade Sobrenatural · 1 ponto\n\nOs vampiros normalmente só conseguem fechar os ferimentos que causam lambendo-os. Com essa Qualidade, um simples toque alcança os mesmos resultados.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4790",
+    "language": "pt-BR"
+  },
+  "Inofensivo aos Animais": {
+    "title": "Inofensivo aos Animais",
+    "text": "Qualidade Sobrenatural · 1 ponto\n\nCom raras exceções, os animais desprezam os Membros. Alguns fogem, outros atacam, mas o fato é que nenhum deles gosta de permanecer na presença de um vampiro. Você, no entanto, não tem esse problema. Os animais podem não apreciá-lo, mas é improvável que fujam de sua presença.",
+    "details": [
+      "Tipo: Qualidade · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4790",
+    "language": "pt-BR"
+  },
+  "Diablerie Oculta": {
+    "title": "Diablerie Oculta",
+    "text": "Qualidade Sobrenatural · 3 pontos\n\nAs famosas listras negras causadas pela diablerie não aparecem na sua aura.",
+    "details": [
+      "Tipo: Qualidade · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4792",
+    "language": "pt-BR"
+  },
+  "Disciplina Adicional": {
+    "title": "Disciplina Adicional",
+    "text": "Qualidade Sobrenatural · 5 pontos\n\nVocê pode escolher mais uma Disciplina (a critério do Narrador) e tratá-la como se também fosse uma Disciplina de seu clã. Todos os custos para aprender essa Disciplina devem ser pagos como se ela fosse natural de seu clã. Um personagem não pode comprar essa Qualidade mais de uma vez.",
+    "details": [
+      "Tipo: Qualidade · 5 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Qualidades",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4794",
+    "language": "pt-BR"
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "Tique Nervoso": {
+    "title": "Tique Nervoso",
+    "text": "Defeito Físico (1 ponto)\n\nVocê executa alguma espécie de movimento repetitivo quando está tenso e que inevitavelmente denuncia sua identidade. Alguns exemplos incluem uma tosse crônica, apertar as mãos constantemente, estalar os dedos e assim por diante. Você sempre pode usar um ponto de Força de Vontade para reprimir esta mania.",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4486",
+    "language": "pt-BR"
+  },
+  "Mordida Entorpecida": {
+    "title": "Mordida Entorpecida",
+    "text": "Defeito Físico (2 pontos)\n\nPor alguma razão, suas presas nunca se desenvolveram completamente — ou nunca chegaram a manifestar-se. Ao alimentar-se, você precisa encontrar algum outro método de fazer com que o sangue escoe. Se não conseguir, você precisa obter o dobro de sucessos necessários a fim de fazer com que sua mordida penetre corretamente. Vários Caitiff e vampiros de geração alta manifestam este Defeito.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4490",
+    "language": "pt-BR"
+  },
+  "Ferimento Exposto": {
+    "title": "Ferimento Exposto",
+    "text": "Defeito Físico (2 ou 4 pontos)\n\nVocê tem um ou mais ferimentos que se recusam a cicatrizar e sangram com frequência. Este sangramento vagaroso lhe custa um ponto de sangue adicional por noite (marcado pouco antes do amanhecer), além de chamar a atenção. Se o ferimento for visível, a dificuldade de todos os seus testes Sociais aumenta em 1. Por dois pontos, o Defeito não é visível e tem os efeitos básicos mencionados acima; por quatro pontos, o sangramento é perigoso ou mutilador e inclui os efeitos do Defeito Ferimento Permanente (Vampiro, página 297).",
+    "details": [
+      "Tipo: Defeito · 2 ou 4 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4494",
+    "language": "pt-BR"
+  },
+  "Presas Permanentes": {
+    "title": "Presas Permanentes",
+    "text": "Defeito Físico (3 pontos)\n\nSuas presas não se retraem, tornando impossível que você esconda sua natureza verdadeira. Embora alguns mortais pensem que você tenha precisado cortar seus outros dentes ou que esteja usando próteses, mais cedo ou mais tarde você irá se deparar com alguém que sabe quem você realmente é. Você é uma ameaça constante à Máscara e alguns Membros podem querer assegurar-se de que você nunca cometa infrações. Além disso, sua Aparência está limitada ao nível 3.",
+    "details": [
+      "Tipo: Defeito · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4498",
+    "language": "pt-BR"
+  },
+  "Olhos Incandescentes": {
+    "title": "Olhos Incandescentes",
+    "text": "Defeito Físico (3 pontos)\n\nVocê tem os olhos brilhantes estereotipados do vampiro das lendas, o que diminui em 1 a dificuldade dos testes de Intimidação contra mortais. Contudo, as desvantagens são muitas: você é uma infração ambulante da Máscara e precisa ocultar sua condição constantemente (não, lentes de contato não servem); o brilho prejudica sua vista e aumenta em 1 a dificuldade de todos os testes baseados na visão (incluindo o uso de armas de longo alcance); o brilho que emana de suas órbitas dificulta sua ocultação (+2 na dificuldade dos testes de Furtividade) em locais escuros.",
+    "details": [
+      "Tipo: Defeito · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4511",
+    "language": "pt-BR"
+  },
+  "Impaciente": {
+    "title": "Impaciente",
+    "text": "Defeito Mental (1 ponto)\n\nVocê não tem paciência para permanecer parado e esperar. Você faz as coisas de momento e para o inferno com o resto. Toda vez que for forçado a esperar ao invés de agir, você terá que ser bem-sucedido em um teste de Autocontrole para não agir sozinho.",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4533",
+    "language": "pt-BR"
+  },
+  "Teimoso": {
+    "title": "Teimoso",
+    "text": "Defeito Mental (1 ponto)\n\nVocê não consegue entender a necessidade da Máscara e é notório por já ter expressado esta opinião. O fato de você ter adotado esta opinião o torna suspeito aos olhos dos anciões e também pode ter atraído a atenção do Sabá.",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4539",
+    "language": "pt-BR"
+  },
+  "Estereótipo": {
+    "title": "Estereótipo",
+    "text": "Defeito Mental (2 pontos)\n\nVocê absorve todas as lendas de vampiros que já leu e ouviu. Você usa uma capa, fala com sotaque e, em muitos outros aspectos, age de forma caricatural. Este comportamento é extremamente embaraçoso para os demais Membros, que provavelmente irão isolá-lo ou zombar de você (a dificuldade de todos os testes Sociais com vampiros que não compartilham de seu hábito aumenta em 2). Além disso, você se destaca para os caçadores e corre risco de violar a Máscara todas as vezes que sai às ruas.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4547",
+    "language": "pt-BR"
+  },
+  "Sede de Inocência": {
+    "title": "Sede de Inocência",
+    "text": "Defeito Mental (2 pontos)\n\nA visão da inocência — de qualquer tipo — incita em você uma enorme sede de sangue. Teste seu Autocontrole; se fracassar, o personagem entrará em frenesi e atacará o alvo de sua fome.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4551",
+    "language": "pt-BR"
+  },
+  "Vítima da Máscara": {
+    "title": "Vítima da Máscara",
+    "text": "Defeito Mental (2 pontos)\n\nA máquina de propaganda da Camarilla realizou um ótimo trabalho sobre você. Mesmo depois do Abraço, você se recusa a acreditar que é um vampiro. Você continua convencido de que existe uma explicação lógica para suas condições e passa grande parte de seu tempo procurando por ela. Além disso, você tem problemas para se alimentar e insiste em tentar comer alimentos comuns. Nenhum desses hábitos o torna uma companhia particularmente agradável para os demais Membros. Este Defeito tem que ser interpretado o tempo todo.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4553",
+    "language": "pt-BR"
+  },
+  "Culpa Destruidora": {
+    "title": "Culpa Destruidora",
+    "text": "Defeito Mental (4 pontos)\n\nVocê simplesmente não consegue aceitar o fato de que precisa beber sangue para sobreviver. Você sente uma culpa profunda toda vez que se alimenta (teste Consciência, dificuldade 7, ou entre em frenesi toda vez que se alimentar) e tenta evitar fazê-lo tanto quanto possível. Isso significa que você raramente dispõe de muito sangue em seu sistema, o que o deixa vulnerável tanto a ataques como a um frenesi causado pela fome.",
+    "details": [
+      "Tipo: Defeito · 4 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4557",
+    "language": "pt-BR"
+  },
+  "Apresentação Desastrosa": {
+    "title": "Apresentação Desastrosa",
+    "text": "Defeito Social (1 ponto)\n\nQuando o seu senhor o apresentou para o príncipe da cidade, você estragou tudo. Agora você está convencido de que Sua Majestade o odeia (não importa se ele realmente odeia ou não). Você precisa ser bem-sucedido em um teste de Força de Vontade (dificuldade 7) para conseguir permanecer na frente do príncipe ou de um de seus representantes devidamente autorizados sem sair correndo, choramingar ou, de alguma forma, fazer papel de bobo.",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4684",
+    "language": "pt-BR"
+  },
+  "Dispensável": {
+    "title": "Dispensável",
+    "text": "Defeito Social (1 ponto)\n\nAlguém no poder não quer vê-lo andando por aí. Talvez esse alguém queira o território que você possui ou esteja com ciúmes da atenção que você está recebendo de um lacaio mortal bastante influente — os detalhes são irrelevantes. O que é relevante é que essa pessoa tem o poder de colocá-lo em situações perigosas \"para o bem da Camarilla\" e não tem nenhum remorso em fazê-lo.",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4684",
+    "language": "pt-BR"
+  },
+  "Compreensão Falha": {
+    "title": "Compreensão Falha",
+    "text": "Defeito Social (1 ponto)\n\nEles lhe explicaram tudo, mas você ainda não está certo de como a Camarilla e essa Máscara funcionam. Sua compreensão falha das regras e regulamentos de sua nova existência indica que mais cedo ou mais tarde você irá cometer um erro. É só uma questão de tempo...",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4684",
+    "language": "pt-BR"
+  },
+  "Recém-Chegado": {
+    "title": "Recém-Chegado",
+    "text": "Defeito Social (1 ponto)\n\nVocê acabou de chegar na cidade em que passará a residir. O problema é que você não conhece ninguém. Facções já existentes podem tentar recrutá-lo ou eliminá-lo, enquanto as hárpias o olham da cabeça aos pés e tomam suas medidas. Enquanto isso, sua ignorância dos eventos atuais, da história e da política da cidade (sem falar no humor e na personalidade daqueles que já estão estabelecidos) pode fazer com que você cometa erros graves.",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4684",
+    "language": "pt-BR"
+  },
+  "Novato": {
+    "title": "Novato",
+    "text": "Defeito Social (1 ponto)\n\nVocê é o mais recente Abraçado da cidade e todos sabem disso. Isso automaticamente o coloca no degrau mais baixo da estrutura de poder. Os neófitos aproveitam todas as oportunidades para lhe demonstrar sua inferioridade, provando que a dinâmica do jardim de infância está viva e bem dentro da própria Camarilla. Mesmo depois que mais alguém seja levado ao mundo dos mortos-vivos, você ainda é tratado como inferior pelo resto de seus companheiros — uma situação que pode ter consequências perigosas se as balas começarem a voar. A dificuldade de todos os testes Sociais aumenta em 1 quando estiver lidando com outros neófitos.",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4686",
+    "language": "pt-BR"
+  },
+  "Alvo de Recrutamento": {
+    "title": "Alvo de Recrutamento",
+    "text": "Defeito Social (1 ponto)\n\nO Sabá o quer e está realmente determinado. Todos os esforços para recrutá-lo estão sendo feitos, queira você ou não, e os grupos de abordagem sempre chegam na pior hora possível.",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4692",
+    "language": "pt-BR"
+  },
+  "Simpatizante": {
+    "title": "Simpatizante",
+    "text": "Defeito Social (1 ponto)\n\nVocê expressou publicamente sua simpatia por algum dos objetivos do Sabá ou seus regulamentos. Sua opinião expressa sobre o assunto levantou as suspeitas da hierarquia da cidade, e você pode ser considerado suspeito (ou mesmo preso) por traição.",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4696",
+    "language": "pt-BR"
+  },
+  "Unido ao Sangue": {
+    "title": "Unido ao Sangue",
+    "text": "Defeito Social (2 pontos)\n\nVocê tem um laço de sangue com um outro vampiro. Seu amo não precisa, necessariamente, tratá-lo mal, mas o fato é que você não é dono de sua vontade. A consciência disso o corrói por dentro, mesmo enquanto você venera seu mestre vampírico.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4700",
+    "language": "pt-BR"
+  },
+  "Joguete": {
+    "title": "Joguete",
+    "text": "Defeito Social (2 pontos)\n\nNo passado, você realizou algum trabalho sujo para um vampiro que se encontra no topo da hierarquia social de sua cidade — o xerife, um primógeno ou até mesmo o príncipe. Contudo, em vez de render-lhe um favor, sua façanha fez com que você se tornasse um estorvo ou alguém que sabe demais. Por enquanto, a preocupação de seu antigo empregador é mantê-lo quieto. Mais tarde, ele pretende livrar-se de você.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4704",
+    "language": "pt-BR"
+  },
+  "Pretendente Fugaz": {
+    "title": "Pretendente Fugaz",
+    "text": "Defeito Social (2 pontos)\n\nPretendente Fugaz, o outro lado da moeda de Senhores Rivais, indica que você havia escolhido um alvo para o Abraço, mas alguém chegou nele antes. Você não consegue resistir à humilhação de ter sido enganado e sempre que encontra o vampiro que se safou, tem um ataque de fúria (dificuldade +2 para resistir ao frenesi). Esse ódio pode levá-lo a outros tipos de comportamento irracional, como Abraçar os inimigos do neófito, gerar crianças não autorizadas ou mesmo matar o seu rival.\n\nAlém disso, seu comportamento mesquinho e irracional é bastante conhecido e facilmente notado e, consequentemente, a dificuldade de todos os seus testes de Carisma aumenta em 1 até que a situação esteja resolvida.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4710",
+    "language": "pt-BR"
+  },
+  "Fracassado": {
+    "title": "Fracassado",
+    "text": "Defeito Social (2 pontos)\n\nAntigamente você desfrutava de um título na cidade, mas fracassou catastroficamente com seus deveres. Agora você é tido como incompetente, excluído dos círculos de poder e de tarefas de responsabilidade e normalmente ignorado por aqueles que estão a caminho do poder. Sua exclusão pode torná-lo um alvo para o recrutamento do Sabá (ou pelo menos é isso que corre por aí, tornando o seu nome ainda menos confiável). Além do mais, as consequências de seu erro — uma infração da Máscara, Abraço não autorizado, não captura de um criminoso — podem voltar para assombrá-lo.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4716",
+    "language": "pt-BR"
+  },
+  "Infrator da Máscara": {
+    "title": "Infrator da Máscara",
+    "text": "Defeito Social (2 pontos)\n\nEm suas primeiras noites como integrante da Família, você infringiu a Máscara acidentalmente — e foi visto ao fazê-lo. Alguém acobertou o seu erro, e agora você lhe deve um grande favor. Agora você vive com o medo de que o seu erro um dia seja revelado. Enquanto isso, seu \"salvador\" vive se aproveitando de você.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4720",
+    "language": "pt-BR"
+  },
+  "Chamas do Passado": {
+    "title": "Chamas do Passado",
+    "text": "Defeito Social (2 pontos)\n\nAlguém com quem você costumava se importar imensamente agora se encontra com o inimigo. Ele continua tentando ser compassivo \"pelos velhos tempos\" enquanto trabalha contra você. Um teste bem-sucedido de Manipulação + Expressão contra o seu antigo amigo é a única forma de agir contra ele, a não ser que a situação coloque sua vida em risco.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4724",
+    "language": "pt-BR"
+  },
+  "Senhores Rivais": {
+    "title": "Senhores Rivais",
+    "text": "Defeito Social (2 pontos)\n\nNão apenas um, mas dois vampiros queriam presenteá-lo com o Abraço. Um deles foi bem-sucedido, o outro fracassou — e não está feliz com seu fracasso. Você, seu senhor ou ambos tornaram-se alvo da ira do vampiro frustrado. Em qualquer dos casos, seu perseguidor recebe uma penalidade de +2 na dificuldade de resistir ao frenesi quando estiver na sua presença. Além disso, ele pode muito bem estar trabalhando para manchar o seu nome ou mesmo destruí-lo.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4733",
+    "language": "pt-BR"
+  },
+  "Presunçoso": {
+    "title": "Presunçoso",
+    "text": "Defeito Social (2 pontos)\n\nVocê tem orgulho de seu novo status e clã — tanto orgulho que já abriu sua boca para se gabar e acabou criando alguns inimigos. Vampiros mais sábios riem de você e relacionam sua grosseria à juventude, mas outros o consideram arrogante e insultuoso. Esses inimigos tomarão atitudes para envergonhá-lo e prejudicá-lo. Além disso, a dificuldade de todos os testes Sociais contra qualquer vampiro que você já tenha afastado com suas queixas aumenta em 2.\n\nA critério do Narrador, você também pode ter que ser bem-sucedido num teste de Força de Vontade (dificuldade 6) para ficar com a boca calada sempre que surgir uma oportunidade de se gabar sobre sua linhagem, clã ou status.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4737",
+    "language": "pt-BR"
+  },
+  "Desgraça para o Sangue": {
+    "title": "Desgraça para o Sangue",
+    "text": "Defeito Social (3 pontos)\n\nSeu senhor considera a ocasião em que o Abraçou como um terrível engano e faz questão que todos saibam disso. Você é zombado durante os Elísios, insultado por seus companheiros e literalmente desprezado por aquele que o deveria estar guiando. Qualquer pedido ou petição que faça provavelmente será ignorada pelos amigos de seu senhor e suas realizações serão, provavelmente, desprezadas.",
+    "details": [
+      "Tipo: Defeito · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4743",
+    "language": "pt-BR"
+  },
+  "Ex-Príncipe": {
+    "title": "Ex-Príncipe",
+    "text": "Defeito Social (3 pontos)\n\nAntigamente você detinha poder quase absoluto dentro da cidade, mas isso faz muito tempo. Talvez você tenha abdicado, sido destituído ou talvez sua cidade tenha sucumbido ao Sabá; isso não importa muito nas suas condições atuais. O que importa é que o atual príncipe da cidade onde você mora sabe qual era o seu antigo emprego e se preocupa com a hipótese de você querer voltar à posição anterior. As engrenagens da Camarilla na cidade em que vive estão sutilmente voltadas contra você e, se o príncipe tiver alguma boa oportunidade para acabar com você, pode ser que ele aproveite.",
+    "details": [
+      "Tipo: Defeito · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4747",
+    "language": "pt-BR"
+  },
+  "Caçado como um Cão": {
+    "title": "Caçado como um Cão",
+    "text": "Defeito Social (3 pontos)\n\nOutra seita ou grupo de vampiros — seja algum dos clãs independentes ou o Sabá como um todo — decidiu que você é um alvo a ser exterminado e o persegue implacavelmente. Pelo lado bom, os inimigos de seu inimigo podem querer ajudá-lo, funcionando potencialmente como aliados para estas situações.",
+    "details": [
+      "Tipo: Defeito · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4751",
+    "language": "pt-BR"
+  },
+  "Dedo-Duro": {
+    "title": "Dedo-Duro",
+    "text": "Defeito Social (3 pontos)\n\nVocê é conhecido como um espião, um informante plantado no bolso do xerife. Consequentemente, aqueles que temem ser denunciados por você o desprezam, alimentando-o com informações falsas quando podem e sempre tentando desacreditá-lo. Dada a oportunidade, eles certamente o prejudicarão. Seja como for, sua fama de raposa velha o precede, aumentando em 1 a dificuldade de todos os testes Sociais contra aqueles que não concordam com sua política.",
+    "details": [
+      "Tipo: Defeito · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4753",
+    "language": "pt-BR"
+  },
+  "Dormindo com o Inimigo": {
+    "title": "Dormindo com o Inimigo",
+    "text": "Defeito Social (3 pontos)\n\nVocê tem algum tipo de ligação íntima com um membro de uma seita inimiga ou clã hostil. Talvez seja um amante, uma criança, um amigo ou um contato trabalhando do outro lado da cerca, mas o fato é que, independentemente da política, você tem um relacionamento amigável (ou mais que amigável) com um suposto inimigo. Esse relacionamento íntimo é proibido e provavelmente seria visto como traição pelos seus superiores dentro da Camarilla e, se for descoberto, você certamente receberia a pena de morte.",
+    "details": [
+      "Tipo: Defeito · 3 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4759",
+    "language": "pt-BR"
+  },
+  "Inimigo de um Clã": {
+    "title": "Inimigo de um Clã",
+    "text": "Defeito Social (4 pontos)\n\nUm clã em particular quer vê-lo morto. Você conseguiu ofender o clã como um todo e, agora, todos os membros da linhagem querem ver sua cabeça em uma bandeja. Os efeitos desse Defeito podem variar desde críticas e insultos públicos até atentados reais à sua existência. Além disso, a dificuldade de todos os testes Sociais relativos aos membros do clã em questão aumenta em 2.",
+    "details": [
+      "Tipo: Defeito · 4 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4763",
+    "language": "pt-BR"
+  },
+  "Mestre Repugnante": {
+    "title": "Mestre Repugnante",
+    "text": "Defeito Social (4 pontos)\n\nJá não basta ser submetido a um laço de sangue com o seu senhor, você também é servo de um vampiro que o trata horrorosamente mal. Talvez você seja maltratado e humilhado publicamente; talvez seu mestre o force a fazer coisas terríveis para ele. Em ambos os casos, a existência sob o laço é um pesadelo interminável, com seu amo conduzindo a sinfonia da malevolência.",
+    "details": [
+      "Tipo: Defeito · 4 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4767",
+    "language": "pt-BR"
+  },
+  "Visado": {
+    "title": "Visado",
+    "text": "Defeito Social (4 pontos)\n\nVocê colocou seus dedos em pedaços de bolo demais e as pessoas estão começando a perceber. Você tem muitos inimigos, muitos lacaios e muita influência, o que significa que muitas pessoas estão interessadas em sabotar suas operações. Esses inimigos aproveitam todas as oportunidades para diminuir o seu poder e influência e, se para isso elas tiverem que mentir, roubar ou matar, que assim seja. Além disso, seus inimigos obstruem todas as suas tentativas de colocar as mãos em novas áreas de controle. Você está encaixotado e a caixa está ficando cada vez menor.",
+    "details": [
+      "Tipo: Defeito · 4 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4771",
+    "language": "pt-BR"
+  },
+  "Vítima de Caçada de Sangue": {
+    "title": "Vítima de Caçada de Sangue",
+    "text": "Defeito Social (4 ou 6 pontos)\n\nVocê se tornou o alvo de uma caçada de sangue e voltar para casa significa a morte. Por quatro pontos, esse Defeito indica que somente a sua cidade está fora dos limites. Por seis pontos, ele indica que toda a Camarilla está uivando atrás de sua vitae.",
+    "details": [
+      "Tipo: Defeito · 4 ou 6 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4775",
+    "language": "pt-BR"
+  },
+  "Alvo de Risos": {
+    "title": "Alvo de Risos",
+    "text": "Defeito Social (5 pontos)\n\nDe alguma forma, você conseguiu atrair o desprezo das hárpias locais, que fizeram de você seu alvo favorito e mais frequente. No Elísio, a dificuldade de todos os seus testes Sociais aumenta em 2, enquanto no restante da cidade, aumenta em 1. Além disso, a dificuldade de todos os testes de Intimidação ou Dominação contra alguém que já ouviu alguma piada sobre você também aumenta em 2.",
+    "details": [
+      "Tipo: Defeito · 5 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4777",
+    "language": "pt-BR"
+  },
+  "Lista Vermelha": {
+    "title": "Lista Vermelha",
+    "text": "Defeito Social (7 pontos)\n\nOs líderes da seita estão considerando o seu nome, ou já o colocaram, para a temida Lista Vermelha, o registro dos vampiros que a Camarilla mais deseja destruir. Qualquer vampiro da Camarilla, ao vê-lo, atacará imediatamente ou, mais provavelmente, tentará chamar ajuda o mais rápido possível.",
+    "details": [
+      "Tipo: Defeito · 7 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4781",
+    "language": "pt-BR"
+  },
+  "Brisa Frígida": {
+    "title": "Brisa Frígida",
+    "text": "Defeito Sobrenatural (1 ponto)\n\nUma brisa gélida o segue onde quer que vá. Embora possa ajudar em entradas dramáticas, esse efeito também traz desconforto aos mortais (a dificuldade de todos os testes Sociais apropriados aumenta em 1) e marca-o como obviamente sobrenatural. Ventos frios passando pelo escritório da diretoria ou por clubes noturnos lotados podem levantar todo tipo de perguntas.",
+    "details": [
+      "Tipo: Defeito · 1 ponto"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4796",
+    "language": "pt-BR"
+  },
+  "Marca do Amaldiçoado": {
+    "title": "Marca do Amaldiçoado",
+    "text": "Defeito Sobrenatural (2 pontos)\n\nVocê irradia um mal palpável. O clero e mortais devotos sabem, instintivamente, que há algo horrivelmente errado com você e reagem de acordo. Igrejas e outros locais de culto sagrado estão permanentemente barrados para você.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4798",
+    "language": "pt-BR"
+  },
+  "Visão Agonizante": {
+    "title": "Visão Agonizante",
+    "text": "Defeito Sobrenatural (2 pontos)\n\nTudo lhe parece deteriorado. O mundo se manifesta como um cadáver; os mortais parecem estar doentes ou esqueléticos, as construções parecem decrépitas e seus companheiros Membros assemelham-se a cadáveres ambulantes deteriorados. A dificuldade de todos os testes de Percepção aumenta em 2. Além disso, você encontra dificuldade em se relacionar com as pessoas, o que provoca um aumento de 1 na dificuldade de todos os testes Sociais.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4800",
+    "language": "pt-BR"
+  },
+  "Senhor das Moscas": {
+    "title": "Senhor das Moscas",
+    "text": "Defeito Sobrenatural (2 pontos)\n\nOs precursores da decadência zunem a seu redor onde quer que você vá. A presença constante desses insetos torna seu relacionamento com as pessoas muito difícil (aumente a dificuldade em 1 quando apropriado) e quase impossibilita suas tentativas de andar furtivamente ou esconder-se com eficiência. O zumbido das moscas inevitavelmente o denunciará — a dificuldade de todos os testes de Furtividade aumenta em 2.",
+    "details": [
+      "Tipo: Defeito · 2 pontos"
+    ],
+    "source": "Guia da Camarilla · cap. 3, Defeitos",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4812",
+    "language": "pt-BR"
+  }
+}

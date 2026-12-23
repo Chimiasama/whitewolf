@@ -1,6 +1,15 @@
 import type { ReferenceEntry } from '../components/ClassicReference';
 import { camarillaClans, camarillaFlaws, camarillaQualities } from './camarilla';
 import { v20Reference } from './v20References';
+import qualitiesExcerpts from './camarillaQualitiesExcerpts.json' with { type: 'json' };
+import flawsExcerpts from './camarillaFlawsExcerpts.json' with { type: 'json' };
+import clansDisciplinesExcerpts from './camarillaClansDisciplinesExcerpts.json' with { type: 'json' };
+
+const fullExcerpts: Record<string, ReferenceEntry> = {
+  ...(qualitiesExcerpts as Record<string, ReferenceEntry>),
+  ...(flawsExcerpts as Record<string, ReferenceEntry>),
+  ...(clansDisciplinesExcerpts as Record<string, ReferenceEntry>),
+};
 
 const excerpts: Record<string, readonly [number, string]> = {
   'Lasombra antitribu': [58, 'Criação de Personagem\n\nA antitribo Lasombra tem uma tendência a Abraçar espécimes excepcionais, considerando o raciocínio rápido e o autocontrole como elementos essenciais de um Lasombra. Tendo isso em mente, os Atributos Sociais e Mentais vêm em primeiro e segundo para a antitribo Lasombra, e os Talentos são mais importantes do que Perícias e Conhecimentos. A Geração talvez seja o Antecedente de maior importância para um Lasombra antitribu; eles podem ser velhos ou progênitos de vampiros antigos.\n\nDisciplinas\n\nDominação, Tenebrosidade e Potência.\n\nFraquezas\n\nOs membros da antitribo Lasombra não têm reflexo. Eles não aparecem em espelhos, vidraças, poças d’água ou fotografias em preto e branco. Além disso, uma vez que os Lasombra são tão ligados às sombras, eles recebem um nível adicional de dano quando expostos à luz do sol. A antitribo sofre ainda o ódio dos Lasombra do Sabá, que fazem dela seu primeiro alvo.'],
@@ -33,6 +42,7 @@ const excerpts: Record<string, readonly [number, string]> = {
 };
 
 export function camarillaReference(name: string): ReferenceEntry | undefined {
+  if (Object.hasOwn(fullExcerpts, name)) return fullExcerpts[name];
   const passage = excerpts[name.startsWith('Conhecimento do Clã · ') ? 'Conhecimento do Clã' : name];
   if (passage) return { title: name, text: passage[1], language: 'pt-BR', source: `Guia da Camarilla · p. ${passage[0]}` };
   if (['Tenebrosidade', 'Melpominee', 'Tanatose'].includes(name) || Object.hasOwn(camarillaClans, name) || [...camarillaQualities, ...camarillaFlaws].some(([trait]) => trait === name)) return v20Reference(name);
