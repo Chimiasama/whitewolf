@@ -1,5 +1,7 @@
 import awakeningSpells from './awakening2Spells.json' with { type: 'json' };
 import geist2Powers from './geist2PowerTexts.json' with { type: 'json' };
+import geist2CoreTexts from './geist2CoreReferences.json' with { type: 'json' };
+import geist2MeritsTexts from './geist2MeritsReferences.json' with { type: 'json' };
 import { geistBurdens, hasMageOrder, mageOrders, magePaths, type RevisedTemplateEdition } from '../lib/revisedTemplates';
 
 const geist2BookBase = 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Geist%20the%20Sin%20Eaters%202ed%20%28Cr%C3%B4nica%20das%20Trevas%29';
@@ -7,6 +9,8 @@ type Geist2PowerEntry = { first: number; last: number; text: string };
 const geist2Haunts: Record<string, Geist2PowerEntry> = geist2Powers.haunts;
 const geist2Keys: Record<string, Geist2PowerEntry> = geist2Powers.keys;
 const geist2Ceremonies: Record<string, Geist2PowerEntry> = geist2Powers.ceremonies;
+const geist2Core: Record<string, Geist2PowerEntry> = geist2CoreTexts;
+const geist2Merits: Record<string, Geist2PowerEntry> = geist2MeritsTexts;
 
 const mageReference: Record<string, string> = {
   'Criação de personagem': 'Crie o Conceito, Virtude, Vício e três Aspirações. Priorize Atributos, distribua 5/4/3 pontos. Priorize Habilidades, distribua 11/7/4 pontos. Escolha três Especializações de Habilidade.\n\nDepois aplique o modelo Desperto: Senda, Ordem, Nimbus, ferramenta dedicada, seis círculos de Arcanos, três Clássicos, Gnose, Obsessões e Praxes. A Ordem concede os benefícios de Status, Língua Sublime e Ocultismo. Aplique o ponto gratuito de Resistência antes de calcular as características derivadas.',
@@ -49,6 +53,8 @@ export function revisedTemplateReference(edition: RevisedTemplateEdition, name: 
   if (!mage && Object.hasOwn(geist2Haunts, name)) return geist2PowerRef(name, geist2Haunts[name]);
   if (!mage && Object.hasOwn(geist2Keys, name)) return geist2PowerRef(name, geist2Keys[name]);
   if (!mage && Object.hasOwn(geist2Ceremonies, name)) return geist2PowerRef(name, geist2Ceremonies[name]);
+  if (!mage && Object.hasOwn(geist2Core, name)) return geist2PowerRef(name, geist2Core[name]);
+  if (!mage && Object.hasOwn(geist2Merits, name)) return geist2PowerRef(name, geist2Merits[name]);
   if (!mage && Object.hasOwn(geistBurdens, name)) text = `Afinidades: ${geistBurdens[name].join(', ')}. Registre uma Aspiração específica do Fardo além das três iniciais.`;
   return text ? { title: name, text, source, language: 'pt-BR' as const } : undefined;
 }
