@@ -235,15 +235,17 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
           </optgroup>)}</select></label>}
           {charm.kind === 'Feitiço' && (() => {
             const spellCatalog = second ? solarSorcerySpells2e : solarSorcerySpells;
-            const selected2e = second ? solarSorcerySpells2e.find(item => item.name === charm.name) : undefined;
+            const selectedSpell = spellCatalog.find(item => item.name === charm.name);
+            const selectedRef = !second && selectedSpell ? exaltedReference(c, selectedSpell.name) : undefined;
             return <>
               <label>Feitiços em consulta<select className={field}
-                value={spellCatalog.some(item => item.name === charm.name) ? charm.name : ''}
+                value={selectedSpell ? charm.name : ''}
                 onChange={event => setCharm({ ...charm, name: event.target.value, skill: 'Ocultismo' })}>
                 <option value="">Informar pelo nome</option>
                 {spellCatalog.map(item => <option key={item.name} value={item.name}>{item.circle} · {item.name}</option>)}
               </select></label>
-              {selected2e && <p className="text-sm text-gray-300"><strong>Círculo {selected2e.circle} · {selected2e.cost}:</strong> {selected2e.text}</p>}
+              {second && selectedSpell && 'text' in selectedSpell && <p className="text-sm text-gray-300"><strong>Círculo {selectedSpell.circle} · {selectedSpell.cost}:</strong> {selectedSpell.text}</p>}
+              {!second && selectedSpell && selectedRef && <p className="whitespace-pre-line text-sm text-gray-300"><strong>Círculo {selectedSpell.circle} · {selectedSpell.cost}</strong>{'\n\n'}{selectedRef.text.split('\n\n').slice(1).join('\n\n')}</p>}
             </>;
           })()}
           {second && charm.kind === 'Encanto' && <details className="rounded border border-white/15 bg-black/20 p-3 text-sm">

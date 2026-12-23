@@ -113,6 +113,31 @@ test('Exalted 2e possui 232 Encantos completos em PT-BR sem placeholders, asteri
   expect(solarPowerIssue(e2, { name: 'Fluxo de Essência (Artes Marciais)', kind: 'Encanto', skill: 'Artes Marciais', bonus: false })).toContain('Artes Marciais 5');
 });
 
+test('Exalted 3e (24) e 2e (18) possuem feitiços com texto em PT-BR, zero asteriscos e link de origem', async () => {
+  const { exaltedReference } = await import('../data/exaltedReferences');
+  const { solarSorcerySpells, solarSorcerySpells2e } = await import('../data/exaltedSorcery');
+  const e3 = newExalted('exalted3');
+  const e2 = newExalted('exalted2');
+  expect(solarSorcerySpells).toHaveLength(24);
+  for (const spell of solarSorcerySpells) {
+    const ref = exaltedReference(e3, spell.name);
+    expect(ref, `Referência ausente: ${spell.name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto em ${spell.name}`).toBeGreaterThan(250);
+    expect(ref!.text, `Sem metadados em ${spell.name}`).toContain('Duração ·');
+    expect(ref!.text, `Sem palavras-chave em ${spell.name}`).toContain('Palavras-chave ·');
+    expect(ref!.text, `Asterisco em ${spell.name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl em ${spell.name}`).toMatch(/Exalted%203ed%20ingl%C3%AAs#L\d+/);
+  }
+  expect(solarSorcerySpells2e).toHaveLength(18);
+  for (const spell of solarSorcerySpells2e) {
+    const ref = exaltedReference(e2, spell.name);
+    expect(ref, `Referência 2e ausente: ${spell.name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto 2e em ${spell.name}`).toBeGreaterThan(100);
+    expect(ref!.text, `Asterisco 2e em ${spell.name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl 2e em ${spell.name}`).toMatch(/Exalted%202ed%20ingl%C3%AAs#L\d+/);
+  }
+});
+
 test('todas as 11 tribos e 5 augúrios W5 possuem transcrição completa em PT-BR sem asteriscos', () => {
   for (const tribe of Object.values(Tribe)) {
     const entry = fifthEditionTribe(tribe);

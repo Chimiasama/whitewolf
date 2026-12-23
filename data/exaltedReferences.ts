@@ -4,12 +4,14 @@ import charmMetaJson from './exalted3CharmMeta.json' with { type: 'json' };
 import charmTextsJson from './exalted3CharmTexts.json' with { type: 'json' };
 import charmMeta2Json from './exalted2CharmMeta.json' with { type: 'json' };
 import charmTexts2Json from './exalted2CharmTexts.json' with { type: 'json' };
+import spellTexts3Json from './exalted3SpellTexts.json' with { type: 'json' };
 import { exaltedBackgrounds, exaltedSkills, exaltedVirtues, isSolar2, type ExaltedCharacter } from '../lib/exalted';
 
 const charmMeta = charmMetaJson as Record<string, { t: string; k: string; d: string; l: number }>;
 const charmTexts = charmTextsJson as Record<string, string>;
 const charmMeta2 = charmMeta2Json as Record<string, { t: string; k: string; d: string; l: number }>;
 const charmTexts2 = charmTexts2Json as Record<string, string>;
+const spellTexts3 = spellTexts3Json as Record<string, { keywords: string; duration: string; sourceLine: number; text: string }>;
 
 const universalSolar2eReferences: { match: RegExp; title: string; sourceLine: number; text: string }[] = [
   {
@@ -163,17 +165,26 @@ export function exaltedReference(c: ExaltedCharacter, name: string) {
     if (spell2) return {
       title: name,
       text: [`Círculo ${spell2.circle}. Custo · ${spell2.cost}`, spell2.text].join('\n\n'),
-      source: 'Exalted 2ª edição · capítulo 5, feitiçaria · consulta em PT-BR',
+      source: `Exalted 2ª edição · capítulo 5, feitiçaria · transcrição em docs, linha ${spell2.sourceLine} · consulta em PT-BR`,
+      sourceUrl: `https://github.com/Chimiasama/whitewolf/blob/main/docs/Exalted%202ed%20ingl%C3%AAs#L${spell2.sourceLine}`,
       language: 'pt-BR' as const,
     };
   } else {
     const spell = solarSorcerySpells.find(item => item.name === name);
-    if (spell) return {
-      title: name,
-      text: `Círculo ${spell.circle}. Custo · ${spell.cost}`,
-      source: 'Exalted 3ª edição · capítulo 7, feitiçaria',
-      language: 'pt-BR' as const,
-    };
+    if (spell) {
+      const detail = spellTexts3[spell.name];
+      return {
+        title: name,
+        text: [
+          `Círculo ${spell.circle}. Custo · ${spell.cost}`,
+          detail ? `Duração · ${detail.duration} · Palavras-chave · ${detail.keywords}.` : '',
+          detail?.text ?? '',
+        ].filter(Boolean).join('\n\n'),
+        source: `Exalted 3ª edição · capítulo 7, feitiçaria${detail ? ` · transcrição em docs, linha ${detail.sourceLine}` : ''} · consulta em PT-BR`,
+        sourceUrl: detail ? `https://github.com/Chimiasama/whitewolf/blob/main/docs/Exalted%203ed%20ingl%C3%AAs#L${detail.sourceLine}` : undefined,
+        language: 'pt-BR' as const,
+      };
+    }
   }
   if (second) {
     const universal = universalSolar2eReferences.find(item => item.match.test(name));
