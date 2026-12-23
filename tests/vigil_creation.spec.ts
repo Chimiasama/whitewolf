@@ -47,6 +47,9 @@ test('Slasher abre nas Crônicas, permite papel de antagonista e aplica a transf
   await page.getByLabel('Senda', { exact: true }).selectOption('Máscara');
   await expect(page.getByText('Talento: Imparável', { exact: true })).toBeVisible();
   await expect(page.getByText('Talento: Máquina Imparável', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Consultar Talento: Máquina Imparável' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Unstoppable Killing Machine');
+  await page.keyboard.press('Escape');
   await page.getByLabel('Moralidade inicial').selectOption('0');
   await page.getByRole('button', { name: 'Revisão', exact: true }).click();
   await expect(page.getByText('Antagonista', { exact: true })).toBeVisible();
@@ -130,4 +133,20 @@ test('Vigília 2ª avança Treinamento Profissional e Dons escaláveis', () => {
   const restored = parseOtherCharacter(JSON.parse(JSON.stringify(c)));
   expect(vigilAdvancement(restored)).toMatchObject({ regular: 0, beats: 1 });
   expect(rating(restored, 'skills', 'Esportes')).toBe(2);
+});
+
+test('Slasher possui todas as 10 Sendas e 20 Talentos/Fragilidades completos sem asteriscos', async () => {
+  const { vigilReference } = await import('../data/vigilReferences');
+  const { undertakings } = await import('../lib/vigil');
+  const names = Object.keys(undertakings);
+  expect(names).toHaveLength(10);
+  const allTraits = [...new Set(names.flatMap(name => slasherTraits(name)))];
+  expect(allTraits).toHaveLength(20);
+  for (const name of [...names, ...allTraits]) {
+    const ref = vigilReference('slasher', name);
+    expect(ref, `Referência ausente: ${name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto: ${name}`).toBeGreaterThanOrEqual(120);
+    expect(ref!.text, `Asterisco cru em ${name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `sourceUrl ausente: ${name}`).toMatch(/Slasher%201ed.*#L\d+-L\d+$/);
+  }
 });

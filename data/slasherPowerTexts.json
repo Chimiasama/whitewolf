@@ -1,0 +1,156 @@
+{
+  "undertakings": {
+    "Vingador": {
+      "first": 5756,
+      "last": 5885,
+      "text": "Retalhador (Avenger). Os Vingadores são slashers movidos pelas feridas que sofreram. Em geral começam com uma ofensa muito específica a reparar — como o assassinato de um ente querido — e encontram os responsáveis para massacrá-los. Se não conseguirem seguir em frente e a ofensa tiver alterado quem são, a necessidade de vingança se generaliza e o círculo de vítimas cresce cada vez mais. Não matam necessariamente de forma indiscriminada, mas a fronteira se apaga à medida que passam a cometer homicídios por conveniência fora da “missão”.\n\nCaçadores que se tornam Vingadores são relativamente raros, mas acontecem quando concluem que os monstros só existem porque a sociedade é complacente demais, passando a caçar figuras de poder que mantêm a humanidade cega. Quase todos possuem a Vantagem Vigor de Ferro (Iron Stamina) e muitos têm círculos em Abrigo (Safehouse).\n\nInspirações: Paul Kersey (Desejo de Matar), Erica Bain (Valente), Brenda Bates (Lenda Urbana), Ben Willis (Eu Sei o que Vocês Fizeram no Verão Passado).\nAtributo característico: Força, Inteligência ou Presença.\nHabilidades da Senda: Briga, Computador, Expressão, Armas de Fogo, Investigação, Intimidação, Furtividade, Armamento."
+    },
+    "Lenda": {
+      "first": 5889,
+      "last": 6063,
+      "text": "Flagelo derivado de Vingador (Legend). Quando um Vingador é engolido pela própria história e não consegue mais fazer escolhas racionais sobre sua missão, ele se torna o pesadelo que suas vítimas imaginam. Lendas não morrem facilmente, mas também não têm controle total sobre o próprio fim: o livre-arbítrio se torna tênue dentro das regras míticas que outros atribuem aos seus crimes.\n\nConforme os relatos se espalham, a comunidade passa a atribuir regras e lógica a cada ferimento, frase ou coincidência — e o slasher ganha sentidos especiais e vulnerabilidades estranhas que o aproximam mais de um espírito do que de um mortal. Todas as Lendas possuem preceitos que regem sua escolha de vítimas, modos de invocação, formas de derrota ou proteções simbólicas.\n\nInspirações: Candyman, A Fada do Dente (No Cair da Noite), Freddy Krueger (A Hora do Pesadelo).\nAtributo característico: Força, Inteligência ou Presença.\nHabilidades da Senda: Briga, Computador, Expressão, Armas de Fogo, Investigação, Intimidação, Ocultismo, Furtividade, Armamento."
+    },
+    "Bruto": {
+      "first": 6090,
+      "last": 6229,
+      "text": "Retalhador (Brute). Todo fúria e força desenfreada, o Bruto arrebenta portas, quebra pescoços com as mãos nuas e é mortal com qualquer instrumento que apanhe. É uma máquina de matar em que quase não sobra empatia nem raciocínio — mas, diferentemente da Máscara, ainda retém traços humanos reconhecíveis, estilo pessoal, alguma astúcia tática e até vidas duplas em certos casos.\n\nRaramente falam (e quando falam são monossilábicos). Caçadores que se tornam Brutos testemunharam o poder físico bruto do sobrenatural e decidiram igualá-lo, aprendendo a ignorar dor, fadiga e sofrimento — e perdendo empatia e humanidade no processo. Vantagens comuns incluem Cura Rápida, Costas Fortes e Estilos de Luta.\n\nInspirações: John Ryder (A Morte Pede Carona, 2007), Colqhoun (Voraz), O Homem e a Mulher (As Criaturas Atrás das Paredes), Mickey e Mallory Knox (Assassinos por Natureza).\nAtributo característico: Força.\nHabilidades da Senda: Empatia com Animais, Esportes, Briga, Ofícios, Intimidação, Furtividade, Sobrevivência, Armamento."
+    },
+    "Máscara": {
+      "first": 6233,
+      "last": 6369,
+      "text": "Flagelo derivado de Bruto (Mask). Quando todos os vestígios de humanidade desaparecem e resta apenas o corpo, a lâmina e o impulso de matar, surge a Máscara. Sem compaixão, medo nem remorso, age de forma impassível — mesmo que não use máscara física, seu rosto jamais muda de expressão ao matar ou ser alvejada.\n\nQuase não possui capacidade de usar ou compreender linguagem, e há teorias (apoiadas por dados da VASCU) de que a simples presença de seres vivos lhe cause dor física constante, fazendo com que só encontre paz ao extinguir a vida ao redor. Quase todos possuem Atributos e Habilidades Físicos elevados, Mentais medianos e Sociais quase inexistentes.\n\nInspirações: Michael Myers (Halloween), Jason Voorhees (Sexta-Feira 13), Coffin Baby (Toolbox Murders, 2003).\nAtributo característico: Força.\nHabilidades da Senda: Empatia com Animais, Esportes, Briga, Ofícios, Armas de Fogo, Intimidação, Furtividade, Manha, Sobrevivência, Armamento."
+    },
+    "Sedutor": {
+      "first": 6374,
+      "last": 6568,
+      "text": "Retalhador (Charmer). O Sedutor não mata pela força nem pelo intelecto: mata pela confiança. Impecavelmente educado, bom ouvinte, eloqüente e muitas vezes com voz hipnótica, seduz suas vítimas até a intimidade (nem sempre sexual — muitos sentem repulsa pelo sexo) e então ataca de surpresa com faca, golpe ou drogas. O que mais aprecia não é necessariamente o assassinato, mas saber que a vítima confiou nele.\n\nCostuma ter histórico de abuso severo na infância, aversão patológica ao sexo ou fanatismo distorcido; caçadores que viram Sedutores costumam ter atuado como “isca” para monstros até direcionarem esse ódio aos próprios mortais. Atributos e Habilidades Sociais costumam ser primários.\n\nInspirações: Stuntman Mike (À Prova de Morte), Reverendo Powell (O Mensageiro do Diabo), Mick Taylor (Wolf Creek), Catherine Tramell (Instinto Selvagem).\nAtributo característico: Presença.\nHabilidades da Senda: Computador, Furto, Armamento, Empatia, Expressão, Persuasão, Socialização, Lábia."
+    },
+    "Psicopata": {
+      "first": 6572,
+      "last": 6715,
+      "text": "Flagelo derivado de Sedutor (Psycho). Sob o verniz polido do Sedutor esconde-se o Psicopata, em quem o ódio patológico pelo mundo virou ideologia plena — zelo religioso, pureza extrema ou cruzada contra aquilo que despreza. A máscara é muito mais fina: parece claramente instável e perigoso se observado por tempo suficiente, precisando de apenas uma breve janela para fechar distância ou convencer alguém a abrir uma porta.\n\nDiferentemente dos Sedutores, costumam ser surpreendentemente fortes, tenazes e brutais, preferindo o contato físico da violência (espancar, estrangular, esfaquear) a venenos ou drogas.\n\nInspirações: Darryl Lee Cullum (Copycat), Patrick Bateman (Psicopata Americano), Anton Chigurh (Onde os Fracos Não Têm Vez), Bo Sinclair (A Casa de Cera, 2005), May Canady (May).\nAtributo característico: Presença.\nHabilidades da Senda: Computador, Empatia, Expressão, Intimidação, Furto, Persuasão, Socialização, Furtividade, Lábia, Armamento."
+    },
+    "Incomum": {
+      "first": 6718,
+      "last": 6891,
+      "text": "Retalhador (Freak). Definido pela deformidade física (nascença, fogo, ácido, automutilação ou mácula sobrenatural), o Incomum carrega sua diferença na própria pele. Alguns se escondem por vergonha e ódio da sociedade; outros se orgulham do que são. É a Senda mais propensa a canibalismo, necrofilia e ataques atávicos (dentes, garras, armas improvisadas), e também a formar pequenos clãs ou famílias deformadas — ou servir temporariamente a seres sobrenaturais.\n\nCaçadores que se tornam Incomuns geralmente foram horrivelmente mutilados durante a Vigília e passaram a odiar quem conserva uma aparência normal. Atributos e Habilidades Físicos costumam ser primários, embora existam Incomuns extremamente inteligentes que montam armadilhas.\n\nInspirações: O Clã (Quadrilha de Sádicos, 1977), Vincent Sinclair (A Casa de Cera, 2005), Francis Dolarhyde (Dragão Vermelho), Leatherface (O Massacre da Serra Elétrica, 1974).\nAtributo característico: Força, Destreza, Inteligência ou Raciocínio.\nHabilidades da Senda: Empatia com Animais, Briga, Ofícios, Armas de Fogo, Intimidação, Furtividade, Sobrevivência, Armamento."
+    },
+    "Mutante": {
+      "first": 6895,
+      "last": 7038,
+      "text": "Flagelo derivado de Incomum (Mutant). Um atavismo reconhecível como humano apenas pelo andar e, talvez, pela fala. Quase sempre nasce com suas características grotescas — por desordem genética, endogamia, toxinas ou interferência sobrenatural direta (maldição, sangue demoníaco ou herança licantrópica). Marcado desde cedo pela rejeição ou pelo abuso, descobre que as pessoas “normais” preferem que ele não esteja por perto.\n\nSão extremamente territoriais como os Incomuns, enchendo seus lares de rotas de fuga, atalhos, armadilhas e troféus. Alguns chegam a caçar nus e são confundidos com demônios ou lobisomens.\n\nInspirações: Os Homens da Montanha (Pânico na Floresta), Os Rastejantes (Abismo do Medo), O Clã (Viagem Maldita, 2006).\nAtributo característico: Força, Destreza, Inteligência ou Raciocínio.\nHabilidades da Senda: Empatia com Animais, Briga, Ofícios, Armas de Fogo, Intimidação, Investigação, Ocultismo, Furtividade, Sobrevivência, Armamento."
+    },
+    "Gênio": {
+      "first": 7041,
+      "last": 7218,
+      "text": "Retalhador (Genius). Gênios matam com a mente. Não usam poderes psíquicos (em geral), mas pensam vários passos à frente, traçam perfis psicológicos precisos e costumam usar armadilhas para que as vítimas se matem sozinhas. Nem sempre são academicamente instruídos — alguns possuem inteligência de rua e habilidade técnica intuitiva para desmontar e armadilhar qualquer máquina.\n\nSuas ideias parecem contagiosas, atraindo aprendizes e assistentes. Caçadores que se tornam Gênios costumavam ser o estrategista da célula que se ressentiu por ser menosprezado e passou a tratar pessoas como equações. Quase todos possuem Conhecimento Enciclopédico e frequentemente Recursos.\n\nInspirações: Hannibal Lecter (O Silêncio dos Inocentes), Peter Foley (Copycat), Suzie Toller (Garotas Selvagens).\nAtributo característico: Inteligência.\nHabilidades da Senda: Acadêmicos, Ofícios, Empatia (nota do livro: embora possuam Empatia por estudo clínico do comportamento humano, qualquer rolagem de Empatia que exija conexão humana verdadeira recebe penalidade de -3), Investigação, Medicina, Ciência, Furtividade, Armamento."
+    },
+    "Maníaco": {
+      "first": 7223,
+      "last": 7422,
+      "text": "Flagelo derivado de Gênio (Maniac). A mente do Maníaco é alienígena: preditiva, operando com indução e dedução em velocidade assustadora, e contagiosa para quem tenta compreendê-la. Mais do que o Gênio, costuma agir por meio de intermediários e acólitos — muitas vezes dezenas de peões que realizam ações simples sem enxergar o plano inteiro.\n\nCarregam quase sempre uma ideologia distorcida (religiosa ou filosófica) que os mantém ativos. Têm dificuldade em compreender nuances emocionais humanas e frequentemente treinam pupilos para aliviar a solidão — relação que quase sempre acaba em traição quando o discípulo desvia da visão do mestre. Vantagens comuns incluem Conhecimento Enciclopédico, Memória Eidética, Vigor de Ferro e Retentores.\n\nInspirações: Jigsaw (Jogos Mortais), John Doe (Seven).\nAtributo característico: Inteligência.\nHabilidades da Senda: Acadêmicos, Ofícios, Empatia (nota do livro: aplica-se a mesma penalidade de -3 do Gênio em rolagens de Empatia que exijam conexão humana verdadeira), Investigação, Medicina, Ocultismo, Persuasão, Ciência, Furtividade, Armamento."
+    }
+  },
+  "traits": {
+    "Talento: Dominar o Ambiente": {
+      "first": 5828,
+      "last": 5864,
+      "text": "Working the Room (Vingador). Vingadores podem tentar eliminar vítimas uma a uma, mas cedo ou tarde enfrentam uma sala cheia. As regras normais de Defesa contra múltiplos oponentes não se aplicam a Vingadores: não importa quantas vezes seja atacado em um turno, ele aplica sua Defesa completa contra todos os ataques recebidos.\n\nEsse Talento não permite usar Defesa contra ataques que normalmente não se beneficiam dela (o Vingador continua sem Defesa contra Armas de Fogo)."
+    },
+    "Fragilidade: Nada Além da Missão": {
+      "first": 5865,
+      "last": 5884,
+      "text": "Nothing But the Mission (Vingador). Diante da escolha entre perseguir um alvo da sua missão e tomar qualquer outro curso de ação, o jogador deve rolar Determinação + Autocontrole. Com sucesso, o Vingador pode optar por deixar o alvo escapar (por enquanto). Em falha, permanece focado na missão e ignora a outra situação — mesmo que envolva uma ameaça sobrenatural evidente ou coloque em risco inocentes."
+    },
+    "Talento: Força das Histórias": {
+      "first": 6004,
+      "last": 6037,
+      "text": "Strength from the Tales (Lenda). Uma vez por cena, quando alguém cumpre um dos preceitos sobrenaturais das “regras” da Lenda, o jogador pode rolar o Atributo característico (Força, Inteligência ou Presença) + Ocultismo. Os sucessos obtidos podem ser aplicados em uma única das opções abaixo (não podem ser divididos entre opções no mesmo capítulo):\n• Recuperar pontos de Força de Vontade gastos;\n• Curar dano (1 sucesso por dano contusivo, 2 por letal, 3 por agravado);\n• Receber dados de bônus de uso único para rolagens ligadas ao objetivo da Lenda.\n\nNota do livro: defina as regras com cuidado junto ao Narrador; quanto mais regras empoderam a Lenda, mais modos ela deve ter de ficar Presa à História."
+    },
+    "Fragilidade: Preso à História": {
+      "first": 6038,
+      "last": 6062,
+      "text": "Trapped in the Story (Lenda). Toda Lenda possui uma fraqueza severa definida com o Narrador. Um ataque que explore essa fraqueza pode infligir dano agravado ou ignorar Armadura e Defesa. Um banimento, repelente ou abjuração não permite rolagem de resistência: se a Fragilidade for usada contra a personagem, o efeito ocorre sempre (ex.: não conseguir se aproximar de um carro com uma rosa na porta, ou ficar surdo pela cena e sofrer 1 agravado ao ouvir o próprio nome verdadeiro). Lendas com múltiplos gatilhos de poder costumam ter múltiplas versões dessa Fragilidade."
+    },
+    "Talento: Imparável": {
+      "first": 6206,
+      "last": 6220,
+      "text": "Unstoppable (Bruto). Ao caçar, Brutos entram em um transe em que não sentem dor, desconforto nem medo. Não sofrem penalidades de ferimento de nenhum tipo e não precisam testar para permanecer conscientes quando a barra de Vitalidade se enche de dano contusivo. Quando a barra se enche de dano letal, o jogador faz uma rolagem reflexiva de Vigor: em falha, cai inconsciente e começa a sangrar até a morte; em sucesso, permanece ativo até sofrer mais um ferimento, quando fica Incapacitado."
+    },
+    "Fragilidade: Cego pelo Sangue": {
+      "first": 6221,
+      "last": 6228,
+      "text": "Blinded by Blood (Bruto). O hiperfoco no assassinato prejudica a percepção do ambiente. Todas as rolagens de Percepção feitas para Brutos sofrem penalidade de -3. Em rolagens opostas para notar um oponente escondido, empates sempre favorecem o alvo escondido (o Bruto precisa de mais sucessos para perceber)."
+    },
+    "Talento: Máquina Imparável": {
+      "first": 6351,
+      "last": 6360,
+      "text": "Unstoppable Killing Machine (Máscara). Assim como Brutos, Máscaras não sofrem penalidades de ferimento e não testam inconsciência quando a Vitalidade se enche de dano contusivo. Além disso, não precisam dormir nem comer. Por fim, todo ataque bem-sucedido contra uma Máscara inflige apenas 1 ponto de dano, independentemente de quantos sucessos forem rolados (inclui ataques sobrenaturais). Dano incidental (queda, eletrocussão, afogamento, fogo) causa dano normal."
+    },
+    "Fragilidade: Mente de Uma Nota Só": {
+      "first": 6361,
+      "last": 6368,
+      "text": "No Mind but for Murder (Máscara). Máscaras não falam, não escrevem nem produzem linguagem significativa (apenas gestos simples como acenar com a cabeça ou agitar a faca). O jogador deve rolar Inteligência + Autocontrole para compreender qualquer linguagem falada; leitura é impossível para a Máscara."
+    },
+    "Talento: Desarmar Suspeitas": {
+      "first": 6483,
+      "last": 6546,
+      "text": "Disarming (Sedutor). Ao conhecer uma nova pessoa, o jogador rola Presença + uma Habilidade Social (Expressão, Socialização ou Persuasão), disputado por Inteligência + Lábia do ouvinte. Se o Sedutor vencer, a pessoa recusa-se a ver algo errado nele, defende-o e pode até mentir por ele: Bom Senso e Senso de Perigo não se aplicam contra o Sedutor, e todas as rolagens de Iniciativa contra ele sofrem penalidade de -5. Se alguém testemunhar o Sedutor ferindo outra pessoa (sem defesa própria justificável), o efeito se perde.\n\nApenas uma tentativa por pessoa: se o Sedutor não igualar nem superar os sucessos do alvo, ela percebe o Psicopata sob a fachada (soando alarme imediato)."
+    },
+    "Fragilidade: Verniz Fino": {
+      "first": 6547,
+      "last": 6567,
+      "text": "Thin Veneer (Sedutor). Todo Sedutor tem um gatilho definido na criação (um tema, música, toque sexual, ser chamado pelo nome em vez do título etc.). Quando esse gatilho ocorre — ou quando alguém que resistiu ao encanto o confronta abertamente — o Narrador ou jogador rola Autocontrole. Em falha, o slasher reage com explosão verbal ou física, e qualquer pessoa sob o efeito de Desarmar Suspeitas pode rolar Raciocínio + Lábia para sair do encanto (com sucesso, o Talento deixa de se aplicar)."
+    },
+    "Talento: Distração Fatal": {
+      "first": 6680,
+      "last": 6699,
+      "text": "Deadly Distraction (Psicopata). Permite baixar a guarda de alguém por tempo suficiente para incapacitá-lo ou matá-lo. Exige apenas um turno de conversa e não pode ser usado em combate nem diante de testemunhas que não sejam slashers. O jogador rola Presença + Persuasão, disputado por Raciocínio + Autocontrole da vítima. Se os sucessos do Psicopata igualarem ou superarem os da vítima, ela baixa a guarda por um momento fatal: pode entrar em um prédio, recuperar uma arma ou evidência — ou desferir um Golpe Fatal (Killing Blow, p. 168 do livro-base de Mundo das Trevas) com a arma à mão, causando dano igual à parada relevante sem precisar rolar."
+    },
+    "Fragilidade: Obsessivo": {
+      "first": 6700,
+      "last": 6714,
+      "text": "Obsessive (Psicopata). Quando o Psicopata tenta encantar uma vítima (por Distração Fatal ou ação Social comum) e falha, não consegue simplesmente deixá-la em paz: precisa quebrá-la, feri-la, assustá-la e por fim matá-la (em geral atacando impulsivamente). Se a vítima causar dano ao Psicopata, o efeito imediato cessa e ele pode fugir, mas o jogador ou Narrador deve rolar Determinação + Autocontrole todos os meses depois disso; em falha, o Psicopata deve procurar a vítima novamente."
+    },
+    "Talento: Conhecer o Terreno": {
+      "first": 6862,
+      "last": 6870,
+      "text": "Lay of the Land (Incomum). Todos os Incomuns recebem gratuitamente a Vantagem Senso de Direção (Direction Sense). Rolagens para se orientar, refazer passos, rastrear outros ou se esconder em áreas onde o Incomum tenha passado ao menos um mês recebem bônus de +3. Em Perseguições a Pé em seu próprio território, não sofre penalidade por terreno irregular ou escorregadio.\n\nTalento alternativo do livro (Repulsa / Revulsion, linhas 6807–6820): caso o conceito não seja territorial, o Narrador pode substituir este Talento por Repulsa (ou permiti-lo como Vantagem •••): todas as tentativas de agarrar ou tocar o Incomum em combate sofrem -3; uma vez agarrado, imobilizar ou outras manobras sofrem -1, e a Força do atacante conta como 1 ponto menor para escapar. Socos, chutes e ataques à distância não sofrem penalidade."
+    },
+    "Fragilidade: Deformidade": {
+      "first": 6871,
+      "last": 6890,
+      "text": "Deformity (Incomum). Aplica penalidade de -4 em todas as rolagens Sociais se os outros envolvidos puderem ver claramente o rosto (ou outra característica aberrante) do Incomum. Essa penalidade não se aplica a tentativas de Intimidação. O livro nota que uma deformidade de fala ou outro traço igualmente alienante pode substituir o estigma facial, mantendo a mesma mecânica."
+    },
+    "Talento: Armamento Natural": {
+      "first": 7010,
+      "last": 7019,
+      "text": "Natural Weaponry (Mutante). As deformidades do Mutante servem para matar (presas afiadas, garras retorcidas, chifres ósseos ou pele endurecida como couro). O jogador escolhe uma das opções abaixo:\n• Um método de ataque natural (garras, dentes, chifres etc.) que inflige dano letal (parada de ataque: Força + Briga + 2);\n• Ou 2 pontos de armadura natural (sem penalidade de Defesa)."
+    },
+    "Fragilidade: Sensibilidade": {
+      "first": 7020,
+      "last": 7037,
+      "text": "Sensitivity (Mutante). O Mutante falha automaticamente em rolagens Sociais (exceto Intimidação) contra qualquer personagem que possa ver ou já tenha visto seu rosto. Além disso, é hipersensível a um estímulo escolhido na criação (luz forte, cheiro antisséptico, certas texturas, mudanças bruscas de temperatura etc.). Quando confrontado com esse estímulo, o jogador rola Determinação + Autocontrole: em sucesso, pode agir, mas deve dedicar energia a encerrar o estímulo (sofrendo -3 em todas as ações até conseguir); em falha, deve fugir imediatamente — se não puder fugir, ataca qualquer alvo disponível (com -3) ou tenta se esconder."
+    },
+    "Talento: Leitura de Perfil": {
+      "first": 7148,
+      "last": 7209,
+      "text": "Profiling (Gênio). Mesmo em observação casual, o Gênio rola Inteligência + Empatia (pode usar em um grupo). Se o alvo tentar esconder suas motivações, pode disputar com Manipulação + Lábia. Com sucesso, o Gênio vence todos os empates em rolagens disputadas contra o(s) alvo(s) e vence sempre a Iniciativa contra ele(s).\n\nAlém disso, se puder conversar longamente, realiza uma ação estendida (uma cena por rolagem, no máximo uma rolagem por dia): Inteligência + Manipulação, penalizada pela Determinação do alvo, exigindo sucessos iguais ao maior entre Determinação + Autocontrole ou Moralidade do alvo. Ao concluir, escolhe descobrir um fato condenatório (segredo sombrio, medo/gatilho ou local importante) ou forçar o alvo a rolar para adquirir uma Perturbação."
+    },
+    "Fragilidade: Intolerância ao Caos": {
+      "first": 7210,
+      "last": 7217,
+      "text": "Intolerance for Chaos (Gênio). Se o jogador falhar em qualquer rolagem de Inteligência ou de Habilidade da Senda, o Gênio perde 2 pontos de Força de Vontade."
+    },
+    "Talento: Loucura Compulsiva": {
+      "first": 7335,
+      "last": 7406,
+      "text": "Compelling Madness (Maníaco). Após observar um personagem por cinco minutos (em conversa, trabalhando ou dirigindo), o Maníaco pode traçar seu perfil: Moralidade ou Raciocínio + Lábia da vítima (se tentar disfarçar hábitos) disputado por Inteligência + Determinação do Maníaco. Se a vítima vencer, não há efeito e tentativas futuras de perfilá-la sofrem -3. Se o Maníaco vencer, ganha a vantagem de repetir oitos (8-again) em todas as ações disputadas contra ela, pode gastar 1 Força de Vontade (vendo-a pessoalmente, por vídeo ou à distância) para remover o 10-again (e 9-again de armas como escopetas) por uma cena, e armadilhas/emboscadas preparadas contra ela impõem -3 em Percepção ou Reação a Surpresa.\n\nAlém disso, por interação prolongada (pessoal, cartas ou internet), pode alterar a Moralidade de uma vítima suscetível (Moralidade 5 ou menos, Perturbação por perda de Moralidade ou decisão do jogador): ação estendida de Determinação + Autocontrole da vítima contra Inteligência + Presença ou Manipulação do Maníaco (o que for maior). O Maníaco precisa de sucessos iguais ao dobro da Moralidade da vítima; a vítima precisa de sucessos iguais à Determinação + Autocontrole do Maníaco. Se o Maníaco vencer, um pecado de nível 4 ou 5 da vítima muda conforme a visão de mundo do Maníaco."
+    },
+    "Fragilidade: Loucura Evidente": {
+      "first": 7407,
+      "last": 7421,
+      "text": "Obvious Lunatic (Maníaco). Capazes de disfarçar por apenas alguns minutos, além disso as pessoas ao redor se sentem ameaçadas. Maníacos sofrem penalidade de -3 em todas as ações Sociais com qualquer pessoa não suscetível à sua lógica (Moralidade 5 ou menos, Perturbação por perda de Moralidade ou decisão do jogador/Narrador). A penalidade pode ser mitigada com 1 ponto de Força de Vontade, mas cedo ou tarde a loucura transparece e o ouvinte fica desconfiado e mantém distância."
+    }
+  }
+}

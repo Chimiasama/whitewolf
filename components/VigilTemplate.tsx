@@ -46,7 +46,7 @@ export function VigilTemplate({ character, update, field, label, help }: {
             {label(skill)}
           </label>)}
         </fieldset>
-        <ul>{slasherTraits(v.undertaking).map(item => <li key={item}>{item}</li>)}</ul>
+        <ul>{slasherTraits(v.undertaking).map(item => <li key={item}>{item} {help(item)}</li>)}</ul>
         {['Incomum', 'Mutante'].includes(v.undertaking) && <p>Senso de Direção • gratuito</p>}
       </>}
       <label>Moralidade inicial<select className={field} value={v.morality} onChange={event => set({ morality: Number(event.target.value) })}>
