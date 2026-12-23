@@ -5,12 +5,18 @@ import qualitiesExcerpts from './camarillaQualitiesExcerpts.json' with { type: '
 import flawsExcerpts from './camarillaFlawsExcerpts.json' with { type: 'json' };
 import clansDisciplinesExcerpts from './camarillaClansDisciplinesExcerpts.json' with { type: 'json' };
 import ritualsExcerpts from './camarillaRitualsExcerpts.json' with { type: 'json' };
+import elderDisciplines1 from './camarillaElderDisciplines1.json' with { type: 'json' };
+import elderDisciplines2 from './camarillaElderDisciplines2.json' with { type: 'json' };
+import thaumaturgyPaths from './camarillaThaumaturgyPaths.json' with { type: 'json' };
 
 const fullExcerpts: Record<string, ReferenceEntry> = {
   ...(qualitiesExcerpts as Record<string, ReferenceEntry>),
   ...(flawsExcerpts as Record<string, ReferenceEntry>),
   ...(clansDisciplinesExcerpts as Record<string, ReferenceEntry>),
   ...(ritualsExcerpts as Record<string, ReferenceEntry>),
+  ...(elderDisciplines1 as Record<string, ReferenceEntry>),
+  ...(elderDisciplines2 as Record<string, ReferenceEntry>),
+  ...(thaumaturgyPaths as Record<string, ReferenceEntry>),
 };
 
 const excerpts: Record<string, readonly [number, string]> = {

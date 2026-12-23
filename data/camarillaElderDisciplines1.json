@@ -1,0 +1,278 @@
+{
+  "Suculência Animal": {
+    "title": "Suculência Animal",
+    "text": "Animalismo · Nível 6 (••••••). A maioria dos vampiros acha que o sangue dos animais é sem graça, insípido e carente de valor nutritivo. Alguns Gangrel e Nosferatu, no entanto, refinaram sua compreensão do espírito destas \"presas menores\" ao ponto de conseguirem obter muito mais subsistência dos animais do que os demais Membros. Este poder não permite que um ancião sustente-se somente com o sangue de animais, mas que ele passe longos períodos de tempo sem ter que sugar a vitae de humanos ou outros Membros.\n\nSistema: Nenhum teste é necessário; uma vez aprendido, este poder está sempre efetivo. Suculência Animal permite que um personagem considere cada ponto de sangue de um animal, como dois pontos no seu próprio sistema. Isso não aumenta o número máximo de pontos de sangue do vampiro, apenas o valor nutricional do sangue do animal.\n\nSuculência Animal não permite que um personagem ignore completamente sua necessidade de sangue de presas \"superiores\"; na verdade, ele só faz com que a \"comida de verdade\" seja mais desejada. Cada três vezes (arredondado para cima) que um personagem se alimenta de animais, um aumento cumulativo de 1 ponto é aplicado na dificuldade dos testes de Autocontrole feitos pelo jogador quando o personagem se confronta com a possibilidade de jantar sangue humano ou vampírico.\n\nSuculência Animal não aumenta o valor de pontos de sangue das demais criaturas sobrenaturais (Gangrel, magos, pookas, criaturas metamórficas) que tenham assumido a forma animal.\n\nExemplo: Em 10 ocasiões, Malenkov, um Gangrel, alimentou-se alegremente do rebanho de cervos que comia nas pastagens ao redor do seu refúgio. Aventurando-se na cidade para participar de um Elísio, ele se defronta com um tiroteio e vê uma poça de sangue humano no chão. O teste de Autocontrole que Malenkov terá que fazer para impedi-lo de mergulhar e devorar o sangue deve ser feito com uma penalidade de +3. O jogador se sai bem e Malenkov permanece calmo o suficiente para continuar em frente; na próxima vez ele pode não ter tanta sorte.",
+    "details": [
+      "Disciplina: Animalismo",
+      "Nível: 6",
+      "Teste/Custo: Nenhum (sempre ativo)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 82–83 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4861",
+    "language": "pt-BR"
+  },
+  "Compartilhar a Alma": {
+    "title": "Compartilhar a Alma",
+    "text": "Animalismo · Nível 6 (••••••). Este poder permite que o personagem sonde a mente de qualquer animal ao seu alcance. Compartilhar a Alma pode ser bastante desconcertante para ambas as partes envolvidas, uma vez que cada participante imerge completamente nos pensamentos e emoções do outro. Com algum tempo e empenho, ambos os lados podem obter uma compreensão completa da mente do outro. Este poder é mais freqüentemente usado para extrair as memórias de um animal referentes a um evento específico, mas alguns Gangrel o usam como uma ferramenta na busca pelo esclarecimento, achando que esta comunicação com a verdadeira besta proporciona um maior entendimento da Besta que há dentro deles. Uma ligação muito íntima, no entanto, pode fazer com que, no fim do compartilhamento, as duas almas se enlacem, fazendo com que o vampiro adote maneirismos, padrões de comportamento ou até mesmo códigos morais (ou falta do mesmo) similares aos do animal.\n\nSistema: O personagem toca a criatura desejada e testa sua Percepção + Empatia com Animais (dificuldade 6). O jogador gasta um ponto de Força de Vontade para cada turno depois do primeiro. Localizar uma lembrança específica leva seis turnos, menos 1 para cada sucesso obtido. Um vínculo completo demora 10 turnos, menos 1 para cada sucesso obtido. Uma falha crítica nesta jogada pode, a critério do Narrador, colocar o vampiro em frenesi ou fornecer ao personagem uma perturbação relacionada ao padrão de comportamento do animal (covardia extrema, se o alvo foi um rato; sede de sangue, no caso de um cachorro do mato; e assim por diante).",
+    "details": [
+      "Disciplina: Animalismo",
+      "Nível: 6",
+      "Teste/Custo: Percepção + Empatia com Animais (dificuldade 6); 1 ponto de Força de Vontade por turno após o primeiro"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 82–83 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4875",
+    "language": "pt-BR"
+  },
+  "Comunicação com Espécies": {
+    "title": "Comunicação com Espécies",
+    "text": "Animalismo · Nível 6 (••••••). O poder básico Sussurros Selvagens (Animalismo 1) permite que o personagem se comunique com apenas um animal de cada vez. Com a Comunicação com Espécies, o personagem pode entrar em comunhão psíquica com todas as criaturas presentes de uma dada espécie. Este poder normalmente é usado depois de O Chamado (Animalismo 2), que atrai uma multidão de alvos apropriados.\n\nSistema: O jogador testa Manipulação + Empatia com Animais (dificuldade 7) para estabelecer contato com o grupo-alvo de animais. Uma vez estabelecido o contato, o jogador deve fazer um segundo teste para emitir os comandos. Não existe nenhum limite quanto ao número de animais que podem ser comandados por este poder, embora todos os alvos tenham que estar próximos ao vampiro. Somente uma espécie de animais pode ser controlada por vez; assim, se o personagem estiver no meio do abrigo de répteis de um zoológico, ele pode comandar todos os dragões de Komodo, todas as jibóias ou todos os membros de uma espécie qualquer de lagartos, mas não poderia, simultaneamente, emitir ordens a todos os répteis ou cobras presentes. Em todos os demais aspectos, a Comunicação com Espécies funciona exatamente como Sussurros Selvagens.\n\n(Observação: Os jogadores que ficarem muito presos às diferenças de espécie de uma cascavel do norte e a cascavel do sudeste precisam relaxar. A critério do Narrador, o uso de um ponto adicional de Força de Vontade permite que os comandos do personagem se estendam aos membros de espécies similares à originalmente escolhida.)",
+    "details": [
+      "Disciplina: Animalismo",
+      "Nível: 6",
+      "Teste/Custo: Manipulação + Empatia com Animais (dificuldade 7) para contato + segundo teste para comandos; opcionalmente +1 ponto de Força de Vontade para espécies similares"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 83–84 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4932",
+    "language": "pt-BR"
+  },
+  "Conquistar a Besta": {
+    "title": "Conquistar a Besta",
+    "text": "Animalismo · Nível 7 (•••••••). Os mestres do Animalismo têm uma compreensão muito maior tanto das bestas em geral quanto de sua Besta interior. Os vampiros que desenvolvem este poder possuem um grau de domínio sobre a Besta inatingível para a maioria dos outros Membros. Conquistar a Besta permite que o vampiro tanto controle o frenesi como o incite. Alguns anciões dizem que o desenvolvimento deste poder é um dos primeiros passos em direção à Golconda.\n\nSistema: O personagem pode incitar o frenesi à vontade. O jogador deve testar sua Força de Vontade (dificuldade 7); um sucesso coloca o personagem em um frenesi controlado. Ele pode escolher seus alvos à vontade e recebe os bônus normais para resistir à Dominação, ferimentos e o Rötschreck, como as regras normais de frenesi. Uma falha crítica coloca o vampiro em um frenesi descontrolado que não pode ser terminado com Conquistar a Besta.\n\nO jogador também pode testar sua Força de Vontade (dificuldade 9) para habilitar o personagem a controlar um frenesi involuntário. Neste caso, o personagem precisa usar um ponto de Força de Vontade para cada turno que permanecer em frenesi. O jogador também pode fazer os testes normais de Autocontrole para dar fim ao frenesi, mas se os pontos de Força de Vontade se esgotarem antes do frenesi acabar, ele entrará novamente em um frenesi descontrolado. Uma falha crítica no teste de Força de Vontade aumenta em 2 a dificuldade dos testes de Autocontrole e faz com que Conquistar a Besta não possa ser usado pelo restante da noite.",
+    "details": [
+      "Disciplina: Animalismo",
+      "Nível: 7",
+      "Teste/Custo: Força de Vontade (dificuldade 7 para incitar; dificuldade 9 e 1 ponto de Força de Vontade por turno para controlar frenesi involuntário)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 84 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L4997",
+    "language": "pt-BR"
+  },
+  "Insultar a Besta Enjaulada": {
+    "title": "Insultar a Besta Enjaulada",
+    "text": "Animalismo · Nível 8 (••••••••). Alguns Membros estão tão ligados à Besta que conseguem lançá-la sobre outras pessoas. Vampiros que desenvolvem este poder são capazes de colocar seus adversários em frenesi com um mero toque de dedo — e o momentâneo contato resultante com a Besta da vítima. Este contato físico permite que a Besta do vampiro alcance e acorde a Besta da vítima, enfurecendo-a ao ameaçar seu território espiritual.\n\nSistema: O personagem toca o alvo. O jogador precisa usar um ponto de Força de Vontade e testar sua Manipulação + Empatia (dificuldade 7). A vítima faz um teste de Autocontrole (dificuldade 5 + número de sucessos); uma falha resulta no frenesi imediato onde se aplicam as regras normais. Uma falha crítica no teste de Força de Vontade faz com que o personagem desencadeie sua própria Besta e entre, ele próprio, em frenesi. Este poder também pode ser usado em indivíduos que normalmente não são capazes de entrar em frenesi, impelindo humanos normais em iras homicidas dignas das mais sanguinárias fúrias Brujah.",
+    "details": [
+      "Disciplina: Animalismo",
+      "Nível: 8",
+      "Teste/Custo: 1 ponto de Força de Vontade; Manipulação + Empatia (dificuldade 7) vs. Autocontrole da vítima (dificuldade 5 + sucessos)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 84 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5007",
+    "language": "pt-BR"
+  },
+  "Desencadear a Besta": {
+    "title": "Desencadear a Besta",
+    "text": "Animalismo · Nível 9 (•••••••••). A natureza autodestruidora dos Cainitas pode ser voltada contra eles por um ancião que possua este poder formidável. Com apenas um olhar, o vampiro pode despertar a Besta de seus inimigos, causando danos físicos e uma agonia tormentosa conforme os violentos impulsos da própria vítima manifestam-se na forma física, rasgando-a por dentro. O alvo deste poder se transforma em um manancial de sangue enquanto lesões de garras e dentes de uma fonte invisível rasgam o seu corpo em pedaços espontaneamente.\n\nSistema: O personagem faz contato visual com sua vítima. O jogador usa três pontos de sangue e testa sua Manipulação + Intimidação (dificuldade igual ao Autocontrole da vítima +4). Cada sucesso inflige um nível de vitalidade de dano letal, que pode ser absorvido normalmente. Uma falha crítica inflige um nível de vitalidade de dano letal no personagem para cada \"1\" obtido. Este dano também pode ser absorvido normalmente.",
+    "details": [
+      "Disciplina: Animalismo",
+      "Nível: 9",
+      "Teste/Custo: 3 pontos de sangue; Manipulação + Intimidação (dificuldade igual ao Autocontrole da vítima +4)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 84 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5013",
+    "language": "pt-BR"
+  },
+  "Clarividência": {
+    "title": "Clarividência",
+    "text": "Auspícios · Nível 6 (••••••). Ao usar Clarividência, um vampiro é capaz de ver eventos distantes sem ter que usar Projeção Psíquica. Ao concentrar-se em uma pessoa, local ou objeto familiar, o personagem conseguirá ver as vizinhanças próximas ao alvo enquanto permanece ciente do que o cerca.\n\nSistema: O jogador testa Percepção + Empatia (dificuldade 6) e descreve o alvo através do qual está tentando enxergar. Se o teste for bem sucedido, o personagem poderá observar os eventos e o ambiente que cercam o alvo desejado durante um turno para cada sucesso obtido. Outros poderes de Auspícios também podem ser usados na cena que está sendo observada; estes outros poderes funcionam normalmente. A Clarividência divide a percepção do personagem entre o que ele está vendo à distância e o que está acontecendo ao seu redor e, como resultado, enquanto usar este poder, o personagem recebe uma penalidade de +3 na dificuldade de todos os testes relativos a ações que afetam seu ambiente físico.",
+    "details": [
+      "Disciplina: Auspícios",
+      "Nível: 6",
+      "Teste/Custo: Percepção + Empatia (dificuldade 6)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 84 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5027",
+    "language": "pt-BR"
+  },
+  "Previsão": {
+    "title": "Previsão",
+    "text": "Auspícios · Nível 6 (••••••). Algumas pessoas são capazes de terminar uma frase começada por um amigo. Vampiros anciões com Previsão são capazes de começá-las. A Previsão é uma constante sonda telepática de baixo nível da mente de todos que estão próximos ao personagem. Embora este poder não conceda os detalhes dos pensamentos conscientes das pessoas, ele fornece uma abundância de indícios referentes ao ânimo, opiniões sufocadas e atitudes referentes ao tópico de conversação.\n\nSistema: Sempre que o personagem estiver em uma discussão e um dos participantes da conversa fizer um teste Social, o jogador pode preceder o teste, gastando um ponto de sangue e fazendo um teste de Percepção + Empatia (dificuldade igual à Manipulação + Lábia do alvo). Cada sucesso constitui em um dado a ser somado nos testes Sociais do jogador ou subtraído da parada de dados do teste Social que está sendo feito contra ele.",
+    "details": [
+      "Disciplina: Auspícios",
+      "Nível: 6",
+      "Teste/Custo: 1 ponto de sangue; Percepção + Empatia (dificuldade igual à Manipulação + Lábia do alvo)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 84 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5031",
+    "language": "pt-BR"
+  },
+  "Comunicação Telepática": {
+    "title": "Comunicação Telepática",
+    "text": "Auspícios · Nível 6 (••••••). A Telepatia (Auspícios 4) só permite que o personagem veja os pensamentos superficiais de outra pessoa e fala com uma de cada vez. Com Comunicação Telepática, o personagem pode formar um vínculo entre sua mente e a de outros, permitindo uma comunicação de palavras, idéias e imagens sensoriais com a velocidade do pensamento. Vampiros com este nível de Auspícios podem atuar como \"operadores de mesas telefônicas\", criando uma rede telepática que permite que todos os participantes compartilhem seus pensamentos com alguns ou todos os demais membros da rede, como desejarem.\n\nSistema: O jogador testa Carisma + Empatia (dificuldade igual à Força de Vontade atual do alvo) para estabelecer contato, embora alvos dispostos a cooperar possam permitir o acesso do vampiro e, assim, eliminar a necessidade do teste. A distância máxima através da qual um alvo pode ser contatado e o número máximo de pessoas que podem ser conectados simultaneamente por este poder dependem do nível de Auspícios do vampiro que iniciou o contato.\n\nTabela — Nível de Auspícios | Número de Alvos | Alcance\nAuspícios 6 | 3 alvos | 800 km\nAuspícios 7 | Igual ao nível de Percepção | 1600 km\nAuspícios 8 | Igual a Percepção + Empatia combinadas | 800 km para cada ponto de Inteligência\nAuspícios 9 | 2 x Percepção + Empatia combinadas | 1600 km para cada ponto de Inteligência",
+    "details": [
+      "Disciplina: Auspícios",
+      "Nível: 6",
+      "Teste/Custo: Carisma + Empatia (dificuldade igual à Força de Vontade atual do alvo)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 84–85 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5035",
+    "language": "pt-BR"
+  },
+  "Visão Cármica": {
+    "title": "Visão Cármica",
+    "text": "Auspícios · Nível 7 (•••••••). O poder Percepção da Aura (Auspícios 2) permite que o vampiro vislumbre rapidamente a alma do seu alvo. A Visão Cármica é um avanço significativo da Percepção de Aura, permitindo que um vampiro que já dominou Auspícios 2 sonde o funcionamento interior da mente e alma do alvo. O conhecimento adquirido desta maneira pode ser usado de muitas formas, e um vampiro que tenha desenvolvido este poder certamente está familiarizado com todas elas.\n\nSistema: O jogador testa Percepção + Empatia (dificuldade igual ao nível permanente de Força de Vontade do alvo). O grau de sucesso determina as informações obtidas.\n\nTabela — Número de Sucessos | Efeito\nFalha Crítica | O personagem adquire uma das Perturbações ou um Defeito Psicológico/Mental/Sobrenatural do alvo a critério do Narrador, pelo período de uma noite.\n1 sucesso | Como se tivesse obtido cinco sucessos em um teste de Percepção de Aura.\n2 sucessos | A Natureza, Comportamento e Humanidade/Trilha do alvo podem ser determinados.\n3 sucessos | Qualquer influência externa na mente ou alma do alvo, como Dominação ou um pacto com o demônio, podem ser detectados.\n4 sucessos | Os níveis de Força de Vontade, Humanidade/Trilha e Virtudes do alvo podem ser determinados.\n5 sucessos | As condições do carma do personagem podem ser determinadas. Esta é uma informação bastante abstrata e deve ser preferivelmente deixada a critério do Narrador, mas de modo geral, deve revelar o equilíbrio entre as ações \"boas\" e \"ruins\" que o personagem vem realizando, tanto recentemente como durante sua existência. Se o enredo justificar, o personagem pode receber visões de um ou mais incidentes no passado do alvo que alteraram radicalmente o seu destino. Neste nível de sucesso, algumas Qualidades e Defeitos relacionados com o destino (como Destino ou Futuro Negro) também podem ser identificados.",
+    "details": [
+      "Disciplina: Auspícios",
+      "Nível: 7",
+      "Teste/Custo: Percepção + Empatia (dificuldade igual ao nível permanente de Força de Vontade do alvo)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 85 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5068",
+    "language": "pt-BR"
+  },
+  "Reflexo Espelhado": {
+    "title": "Reflexo Espelhado",
+    "text": "Auspícios · Nível 7 (•••••••). Este poder foi desenvolvido por um ancião Toreador que conquistou uma reputação espantosa através de sua perícia em esgrima, atuando como campeão contratado em dúzias de duelos Ventrue. O Reflexo Espelhado é semelhante à Previsão no sentido que, em essência, funciona como uma sonda telepática de baixo nível no oponente, contudo, esse poder intercepta os reflexos físicos (não sociais), permitindo que o personagem antecipe os movimentos de seu oponente durante um combate individual.\n\nSistema: O jogador usa um ponto de sangue e testa sua Percepção + perícia de combate que está sendo usada pelo oponente (dificuldade igual à Manipulação + perícia de combate usada pelo alvo). Cada sucesso constitui em um dado a ser somado na parada de dados durante o próximo turno de combate em ações realizadas contra o oponente analisado. O uso de Reflexo Espelhado constitui em uma ação de combate e o poder tem um alcance máximo em metros igual ao nível atual de Força de Vontade do personagem.",
+    "details": [
+      "Disciplina: Auspícios",
+      "Nível: 7",
+      "Teste/Custo: 1 ponto de sangue; Percepção + perícia de combate usada pelo oponente (dificuldade igual à Manipulação + perícia de combate do alvo)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 86 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5109",
+    "language": "pt-BR"
+  },
+  "Ataque Psíquico": {
+    "title": "Ataque Psíquico",
+    "text": "Auspícios · Nível 8 (••••••••). O Ataque Psíquico não é nada mais do que um ataque direto, mente a mente, que usa a essência da vontade do ancião para subjugar seu alvo. As vítimas do Ataque Psíquico exibem poucas evidências externas do ataque, exceto pelo nariz sangrando e a expressão de intensa agonia; todos os danos causados por esta pressão psíquica são internos. O exame médico de uma vítima fatal do Ataque Psíquico invariavelmente revela a causa da morte como sendo um ataque cardíaco ou aneurisma, enquanto que os vampiros destruídos por este poder se decompõem em pó instantaneamente, independente da idade.\n\nSistema: O personagem precisa tocar ou fazer contato visual com seu alvo. O jogador deve então usar três pontos de sangue (e um ponto de Força de Vontade se o ataque for contra um vampiro ou outro ser sobrenatural) e testar sua Manipulação + Intimidação em uma ação resistida contra o nível permanente de Força de Vontade da vítima. O efeito depende do número de sucessos \"líquidos\" que o atacante obtiver.\n\nTabela — Número de Sucessos | Efeito\nFalha Crítica | O alvo se torna imune ao Ataque Psíquico do personagem durante 1 noite para cada \"1\" obtido.\nFalha | O alvo permanece ileso e pode determinar que foi alvo de um Ataque Psíquico com um teste de Percepção + Ocultismo (dificuldade 6) bem sucedido.\n1 sucesso | O alvo é abalado mas não sofre danos. Ele perde um ponto temporário de Força de Vontade.\n2 sucessos | O alvo fica extremamente assustado. Ele perde três pontos temporários de Força de Vontade e, se for um vampiro, precisa testar sua Coragem (dificuldade igual ao nível de Auspícios do atacante) para evitar o Rötschreck.\n3 sucessos | O alvo perde seis pontos temporários de Força de Vontade e, se for um vampiro, precisa testar sua Coragem, como acima. Se este efeito fizer com que ele perca o seu último ponto temporário de Força de Vontade, ele perde também, um ponto permanente de Força de Vontade e recebe três níveis de vitalidade de dano por contusão (absorvidos normalmente).\n4 sucessos | O alvo perde todos os pontos temporários de Força de Vontade e metade dos permanentes (arredondado para baixo) e recebe três níveis de vitalidade de dano letal (absorvidos normalmente).\n5 sucessos | O alvo precisa testar sua Força de Vontade (dificuldade 7). Se bem sucedido, aplique os efeitos de quatro sucessos. Caso contrário, o Ataque Psíquico mata instantaneamente o seu alvo.\n\nQualquer resultado que faça com que a vítima perca o seu último ponto de Força de Vontade também a deixa inconsciente pelo resto da noite.",
+    "details": [
+      "Disciplina: Auspícios",
+      "Nível: 8",
+      "Teste/Custo: 3 pontos de sangue (+1 ponto de Força de Vontade contra vampiro ou outro ser sobrenatural); Manipulação + Intimidação resistido contra Força de Vontade permanente da vítima"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 86–87 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5135",
+    "language": "pt-BR"
+  },
+  "Descanso Artificial": {
+    "title": "Descanso Artificial",
+    "text": "Auspícios · Nível 9 (•••••••••). Este poder, possivelmente o motivo da convicção de muitos Malkavianos de que o senhor do clã está vivo e passa bem no plano astral, permite que o espírito de um Matusalém deixe o seu corpo enquanto estiver em torpor. Embora pareça estar dormindo, o vampiro é capaz de projetar-se espiritualmente, pensar e distinguir normalmente os acontecimentos.\n\nSistema: Nenhum teste é necessário. Este poder é considerado ativo sempre que o vampiro se encontrar em torpor e as regras para a viagem astral devem ser tratadas conforme descrito para a Projeção Psíquica (Auspícios 5). No entanto, o vampiro não é capaz de despertar quando desejar — acordar do torpor deve ser tratado normalmente, com as regras apropriadas à ação (ver página 216, Vampiro: A Máscara).\n\nUm vampiro que possua este poder e cujo cordão de prata seja cortado durante um combate astral perde todos os pontos de Força de Vontade, como apresentado nas regras de combate astral em Projeção Psíquica (Vampiro: A Máscara, página 152), mas não morre. Em vez disso, ele perde a capacidade de utilização deste poder de Auspícios e metade dos seus pontos permanentes de Força de Vontade. Tanto o Auspício de Nono Nível quanto os pontos de Força de Vontade só podem ser recuperados através de nova aquisição com pontos de experiência. A alma do vampiro retorna vagarosamente ao seu corpo após o decurso de 1 ano e 1 dia, tempo durante o qual ele não pode, de forma alguma, ser acordado de seu torpor.",
+    "details": [
+      "Disciplina: Auspícios",
+      "Nível: 9",
+      "Teste/Custo: Nenhum (ativo automaticamente em torpor)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 87 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5216",
+    "language": "pt-BR"
+  },
+  "Projétil": {
+    "title": "Projétil",
+    "text": "Rapidez · Nível 6 (••••••). A despeito do fato de que um vampiro com Rapidez se move com uma velocidade incrível, devido a alguma peculiaridade da metafísica, as balas atiradas ou facas lançadas por eles, enquanto neste estado, não se movem mais rápido do que normalmente o fariam. Por séculos, os vampiros de mentalidade científica ficaram perplexos com este fenômeno, enquanto os mais pragmáticos simplesmente encontraram uma maneira de contornar o problema. O poder Projétil habilita um vampiro a transferir sua velocidade sobrenatural a um objeto arremessado, atirado ou lançado por ele.\n\nSistema: O Projétil requer o gasto de um ponto de sangue. Além disso, o jogador precisa decidir quantos níveis de Rapidez ele está aplicando na velocidade do objeto lançado. Portanto, um personagem com Rapidez 6 — além do poder Projétil — pode decidir colocar três pontos na velocidade do objeto arremessado e usar os outros três para realizar ações adicionais, que funcionam normalmente. Cada ponto de Rapidez aplicado no objeto arremessado resulta em um sucesso automático na jogada de dano do ataque, assumindo que a faca/machadinha/lança/bala acerte o alvo.\n\nExemplo: Dominic Atter, um Toreador de sétima geração com aptidão para meter-se em problemas, conseguiu acumular pontos de experiência suficientes para aumentar sua habilidade em Rapidez para o Nível Seis e decide comprar o poder alternativo, Projétil. Depois de usar seus pontos de experiência e anotar seu novo poder, Dominic se encontra em posição (uma vez que ativar sua Rapidez) de realizar cinco ações adicionais por turno ou usar sua velocidade sobrenatural para arremessar facas, shurikens ou o que quer que tenha em mãos com uma velocidade mortal.",
+    "details": [
+      "Disciplina: Rapidez",
+      "Nível: 6",
+      "Teste/Custo: 1 ponto de sangue + pontos de Rapidez alocados (sem teste adicional)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 87 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5230",
+    "language": "pt-BR"
+  },
+  "Flor da Morte": {
+    "title": "Flor da Morte",
+    "text": "Rapidez · Nível 7 (•••••••). Em combates, assim como em todas as coisas, a velocidade é muito importante. O uso correto da Rapidez durante um combate pode transformar até mesmo o mais manso dos Cainitas em um matadouro ambulante. Sendo assim, quão mais mortal é um vampiro capaz de aplicar ao máximo sua velocidade sobrenatural em um combate! A resposta para esta pergunta é \"Muito mais\". A Flor da Morte permite que um vampiro explore o máximo de sua Rapidez em combates corpo-a-corpo ou com armas brancas.\n\nSistema: A Flor da Morte custa quatro pontos de sangue, mas seus efeitos espetaculares fazem com que estes pontos valham a pena. Uma vez que o poder é ativado, um número de dados igual ao nível normal de Rapidez do personagem é somado a todas as paradas de dados de ataque que o personagem realizar até o fim da cena. Este efeito se limita a ataques corpo-a-corpo e com armas brancas — armas de fogo, arcos e outras coisas semelhantes são excluídos — e não concede ao atacante dados adicionais nas jogadas de dano.\n\nA Flor da Morte não é cumulativa — é impossível criar \"camadas\" deste poder para obter uma parada de dados astronômica.",
+    "details": [
+      "Disciplina: Rapidez",
+      "Nível: 7",
+      "Teste/Custo: 4 pontos de sangue (dura a cena)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 87 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5236",
+    "language": "pt-BR"
+  },
+  "Zéfiro": {
+    "title": "Zéfiro",
+    "text": "Rapidez · Nível 8 (••••••••). O Zéfiro produz um efeito vagamente similar a um dos lendários estilos de super-velocidade dos heróis de histórias em quadrinhos, permitindo que o seu usuário corra rápido ao ponto de atravessar extensões de água (o vampiro se move tão rápido que não tem tempo para afundar). Usos particularmente bem sucedidos de Zéfiro permitem que o vampiro corra por sobre muros e, como em um dos casos registrados, sobre tetos, embora a última citação seja mais provavelmente uma fofoca de salão do que qualquer outra coisa.\n\nSistema: O uso do Zéfiro requer o consumo de um ponto de sangue e um de Força de Vontade. Infelizmente, o Zéfiro exige uma concentração tão grande que é impossível combiná-lo com qualquer espécie de ataque, ou na verdade, qualquer outra ação. Se enquanto estiver usando este poder o personagem sentir a necessidade de fazer qualquer outra coisa, ele primeiramente precisará ser bem sucedido em um teste de Força de Vontade (dificuldade 8). Não é preciso dizer que uma falha crítica nesta velocidade pode ter conseqüências espetaculares — em todos os maus sentidos.\n\nNa maioria das vezes, um vampiro que se move nesta velocidade é praticamente invisível, parecendo-se mais com um borrão do que qualquer outra coisa. Um observador precisa ser bem sucedido em um teste de Percepção + Prontidão (dificuldade 7) para poder dar uma olhada decente em um Membro que passa zunindo desta forma.",
+    "details": [
+      "Disciplina: Rapidez",
+      "Nível: 8",
+      "Teste/Custo: 1 ponto de sangue + 1 ponto de Força de Vontade; Força de Vontade (dificuldade 8) para tentar outra ação durante o uso"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 88 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5253",
+    "language": "pt-BR"
+  },
+  "Aprisionar a Psiquê": {
+    "title": "Aprisionar a Psiquê",
+    "text": "Dominação · Nível 6 (••••••). Descontentes com meramente comandar seus súditos, alguns anciões usam este poder para assegurar a obediência de vítimas obstinadas. Aprisionar a Psiquê é a técnica de Dominação que inflige uma dor debilitante sobre os súditos que tentam desobedecer as ordens do vampiro.\n\nSistema: O jogador deve gastar um ponto de sangue quando o personagem usa a Dominação sobre o alvo. Qualquer tentativa feita pela vítima de contrariar os comandos implantados pelo vampiro ou recuperar lembranças roubadas, resulta em uma dor intensa. Quando a tentativa for feita, o Narrador testa a Manipulação + Intimidação do personagem (dificuldade igual ao Vigor + Empatia da vítima). Cada sucesso faz com que a vítima fique um turno sem agir, na medida em que se arruína em agonia. Cada uso de Aprisionar a Psiquê reprime um número de tentativas de resistência igual ao nível de Manipulação do personagem, período após o qual os efeitos desaparecem.",
+    "details": [
+      "Disciplina: Dominação",
+      "Nível: 6",
+      "Teste/Custo: 1 ponto de sangue; Manipulação + Intimidação (dificuldade igual ao Vigor + Empatia da vítima)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 88 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5269",
+    "language": "pt-BR"
+  },
+  "Lealdade": {
+    "title": "Lealdade",
+    "text": "Dominação · Nível 6 (••••••). Quando este poder está ativado, a Dominação do ancião é tão forte que os demais vampiros não conseguem quebrá-la nem mesmo com suas próprias ordens. Apesar do nome, a Lealdade não introduz nenhum sentimento especial na vítima — as ordens do vampiro simplesmente são implantadas com muito mais profundidade do que o normal.\n\nSistema: Qualquer Membro que tente usar Dominação em uma vítima Dominada por um vampiro com Lealdade precisa gastar um ponto adicional de Força de Vontade e realizar todos os testes com um modificador de +3 nas dificuldades.",
+    "details": [
+      "Disciplina: Dominação",
+      "Nível: 6",
+      "Teste/Custo: Passivo sobre alvos Dominados (outros Membros pagam +1 Força de Vontade e sofrem +3 nas dificuldades)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 88–89 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5277",
+    "language": "pt-BR"
+  },
+  "Obediência": {
+    "title": "Obediência",
+    "text": "Dominação · Nível 6 (••••••). Embora a maioria dos Membros precise usar a Dominação através do contato visual, alguns anciões poderosos podem impôr suas ordens por meio de um simples roçar de mão.\n\nSistema: O personagem pode empregar todos os poderes de Dominação por meio do toque, em vez do contato visual (embora este continue funcionando). O contato com a pele é necessário — tocar a roupa ou algum objeto que o alvo esteja segurando não é o suficiente. O contato não tem que ser mantido durante todo o tempo necessário para emitir o comando da Dominação, apesar de novas tentativas de Dominar o mesmo alvo exijam novos contatos físicos.",
+    "details": [
+      "Disciplina: Dominação",
+      "Nível: 6",
+      "Teste/Custo: Modificador passivo (permite Dominação por toque na pele)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 89 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5288",
+    "language": "pt-BR"
+  },
+  "Manipulação das Massas": {
+    "title": "Manipulação das Massas",
+    "text": "Dominação · Nível 7 (•••••••). Um ancião realmente poderoso pode comandar multidões por meio deste poder. Ao manipular as mentes mais obstinadas de um dado grupo, todos podem ser dirigidos pela vontade do vampiro.\n\nSistema: O jogador precisa declarar que está usando este poder antes de fazer qualquer teste para o uso de um outro poder de Dominação. A dificuldade da jogada é igual à que seria usada para Dominar o membro mais resistente do grupo alvo — se ele não puder ser Dominado, ninguém nas imediações pode. Para cada sucesso além dos necessários para causar o resultado desejado no primeiro alvo, o jogador pode escolher uma vítima adicional para sofrer os mesmos efeitos em sua totalidade. O vampiro só precisa fazer contato visual com a vítima inicial.",
+    "details": [
+      "Disciplina: Dominação",
+      "Nível: 7",
+      "Teste/Custo: Teste do poder de Dominação usado (dificuldade baseada no membro mais resistente do grupo)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 89 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5292",
+    "language": "pt-BR"
+  },
+  "Silenciar o Corpo Mortal": {
+    "title": "Silenciar o Corpo Mortal",
+    "text": "Dominação · Nível 7 (•••••••). Apesar do nome, este poder pode ser usado tanto em vampiros como em mortais e já deixou inúmeras vítima contorcendo-se em agonia — ou incapazes até mesmo disso. Um vampiro que tenha desenvolvido este poder é capaz de invadir o corpo de uma vítima tão facilmente quanto sua mente, a fim de anular suas percepções ou mesmo parar seu coração. Diz-se que antigamente este poder era adquirido pelos Membros com mais facilidade, mas que a medicina moderna tornou os corpos e espíritos dos mortais mais resistentes a estas manipulações.\n\nSistema: O jogador testa sua Manipulação + Medicina (dificuldade igual à Força de Vontade do alvo + 2; se a dificuldade resultante for mais do que 10, o alvo não pode ser afetado). Os efeitos duram por um turno para cada sucesso. O jogador precisa escolher qual a função do corpo que está sendo bloqueada antes de jogar. Qualquer função involuntária do corpo pode ser afetada: a respiração, circulação, transpiração, visão e audição são todos alvos viáveis. Enquanto Silenciar o Corpo Mortal estiver fazendo efeito, o vampiro pode bloquear completamente qualquer uma destas funções ou fazer com que elas flutuem irregularmente.\n\nOs efeitos do bloqueio de qualquer uma destas funções são deixados a cargo do Narrador. A maioria dos mortais entra em pânico se perder repentinamente a visão, mas apenas a parada cardíaca matará a vítima instantaneamente. Os vampiros não são afetados pela perda do batimento cardíaco ou respiração, mas podem ser submetidos à cegueira ou surdez com tanta facilidade quanto os mortais.",
+    "details": [
+      "Disciplina: Dominação",
+      "Nível: 7",
+      "Teste/Custo: Manipulação + Medicina (dificuldade igual à Força de Vontade do alvo + 2; máximo 10)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 89 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5310",
+    "language": "pt-BR"
+  },
+  "Controle à Distância": {
+    "title": "Controle à Distância",
+    "text": "Dominação · Nível 8 (••••••••). Este poder, um refinamento da Obediência (embora o personagem não tenha que aprender Obediência para poder comprá-lo), permite o uso da Dominação sobre qualquer alvo com o qual o vampiro esteja familiarizado, a qualquer hora, através de qualquer distância. Se o ancião souber onde está o alvo, ele pode emitir ordens como se estivesse frente a frente com a suposta vítima.\n\nSistema: O jogador usa um ponto de Força de Vontade e testa sua Percepção + Empatia (dificuldade igual ao Raciocínio + Furtividade da vítima) para estabelecer contato. Se o teste for bem sucedido, a Dominação pode ser usada como se o personagem tivesse estabelecido contato visual com o alvo. É necessário mais um ponto de Força de Vontade a fim de que o vampiro use este poder em outro vampiro ou ser sobrenatural.",
+    "details": [
+      "Disciplina: Dominação",
+      "Nível: 8",
+      "Teste/Custo: 1 ponto de Força de Vontade (+1 contra vampiro ou ser sobrenatural); Percepção + Empatia (dificuldade igual ao Raciocínio + Furtividade da vítima)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 89 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5318",
+    "language": "pt-BR"
+  },
+  "Articulação do Sangue": {
+    "title": "Articulação do Sangue",
+    "text": "Dominação · Nível 9 (•••••••••). As estruturas de poder dos Matusaléns se estendem através de séculos e continentes. Este poder é uma ferramenta potente através da qual estes antigos exercem sua influência sobre os seus descendentes, mesmo os que se encontram bastante longe de sua esfera geográfica de influência. A Articulação do Sangue permite que um ancião emita ordens para todos os vampiros cuja linhagem remonte a ele — mesmo que os dois não tenham se conhecido. Desta forma, ninhadas inteiras agem com o objetivo de levar adiante os planos de seus anciões adormecidos de cuja existência eles nem ao menos têm conhecimento. Os vampiros afetados por este poder raramente buscam atingir diretamente as ordens que receberam, mas no curso de 10 ou mais anos, suas prioridades se transformam lentamente até que a realização dos comandos do Matusalém se torne um objetivo de longo prazo. Por funcionar tão lentamente, a Articulação do Sangue raramente é reconhecida como uma influência externa e suas vítimas racionalizam seu comportamento como um \"desenvolvimento e mudança\" ou alguma coisa do gênero.\n\nSistema: O jogador usa um ponto permanente de Força de Vontade e testa sua Manipulação + Liderança. A dificuldade desta jogada é igual a quatro mais o número de gerações para as quais a ordem foi enviada. A não ser que o personagem esteja ciente da localização e objetivos atuais de todos os seus descendentes — uma ocorrência muito rara — ele só pode emitir ordens gerais, tais como \"empenhem-se para o bem maior do Clã Malkaviano\" ou \"destruam todos aqueles que buscam destruir a luz do conhecimento.\" A Articulação do Sangue pode ser usada por um vampiro em torpor. As ordens enviadas por este poder duram uma década para cada sucesso obtido na jogada. Dificuldades acima de 10 requerem um sucesso adicional para cada ponto de dificuldade acima do décimo, o que torna ainda mais difícil emitir ordens de longa duração que alcancem os extremos de uma linhagem.\n\nUm vampiro que tenha alcançado a Golconda não é afetado por este poder e também não toma conhecimento do seu uso. Suas crianças, contudo, são afetadas normalmente, a não ser que elas também sejam iluminadas. Os carniçais criados pelas vítimas deste poder também são afetados, porém, não tão intensamente quanto os vampiros.\n\nExemplo: Domingo é um vampiro da Quarta Geração. Ele deseja comandar sua progênie direta e as crianças desta para proteger a cidade na qual ele logo entrará em torpor. O jogador de Domingo faz um teste para usar Articulação do Sangue contra uma dificuldade de 6 (4 + duas gerações para as quais a ordem é dada). Ele consegue, fazendo com que os membros de sua \"ninhada\" comecem a manipular a sociedade mortal para assegurar a prosperidade do novo lar de Domingo. Vários dentre eles chegam às rédeas do poder, tornando-se príncipes de cidades próximas, sendo que todos acreditam estar agindo independentemente — sua excentricidade e o destino os fizeram estabelecer-se nestes locais.\n\nMuitos séculos depois, Domingo desperta (em uma cidade muito maior). Ele logo descobre que um de seus amigos íntimos foi destruído pelos Tremere enquanto ele dormia. Dominado pela fúria, ele ordena que todos os seus descendentes, alcançando até os neófitos da 14ª Geração, passem a ter como prioridade a destruição do Clã Tremere. Esse comando se estende por 10 gerações, da quinta até a décima quarta, e portanto, a dificuldade é igual a 14 (4 + 10 gerações), ou seja, dificuldade 10 com cinco sucessos. Surpreendentemente, o jogador obtém cinco \"10\" e centenas de vampiros por todo o globo começam lentamente a sentir rancor contra os Tremere. Talvez isso explique porque ninguém gosta dos Feiticeiros...\n\nObservação: A descrição acima é um exemplo com fins puramente demonstrativos e não um incentivo para a criação de personagens da Quarta Geração.",
+    "details": [
+      "Disciplina: Dominação",
+      "Nível: 9",
+      "Teste/Custo: 1 ponto permanente de Força de Vontade; Manipulação + Liderança (dificuldade 4 + número de gerações atingidas)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 89–90 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5324",
+    "language": "pt-BR"
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "Armadura Individual": {
+    "title": "Armadura Individual",
+    "text": "Fortitude · Nível 6 (••••••). Ninguém gosta de ser atingido (com um tiro, uma faca ou o que quer que seja), nem mesmo os Cainitas. A maneira mais fácil de se assegurar que você não seja ferido novamente é retirar a arma com a qual você foi atacado das mãos do atacante e quebrá-la; e é aí que entra a Armadura Individual. Esta utilização da Fortitude, derivada de um outro poder que foi muito popular no século XII, faz com que qualquer coisa que atinja o Membro com Armadura Individual se despedace sob o impacto.\n\nSistema: Depois de usar dois pontos de sangue, a pele do vampiro irá adquirir uma dureza sobrenatural. Toda vez que um ataque é realizado contra um vampiro que esteja usando a Armadura Individual (um ataque que não seja esquivado), o jogador deve testar sua Fortitude (dificuldade 8). Se a jogada resultar em mais sucessos do que a jogada de ataque, a arma usada para realizar o atentado se despedaça contra a pele do vampiro. (Fetiches, klaives, espadas \"mágicas\" e objetos semelhantes, podem ser resistentes a este efeito, a critério do Narrador). De qualquer forma, se o ataque for bem sucedido, o vampiro sofre o dano normal, mesmo que a arma quebre durante o processo; este dano pode ser absorvido normalmente. Se a jogada de ataque falha de forma crítica, a arma se quebra automaticamente, qualquer que seja ela.\n\nSe o ataque for realizado com os punhos, causará ao atacante um dano igual ao sofrido pelo defensor. No caso de errar o alvo, o atacante sofre um nível de dano por contusão.\n\nOs efeitos deste poder têm a duração de uma cena.",
+    "details": [
+      "Disciplina: Fortitude",
+      "Nível: 6",
+      "Teste/Custo: 2 pontos de sangue; Fortitude (dificuldade 8) a cada ataque não esquivado"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 90-91 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5429",
+    "language": "pt-BR"
+  },
+  "Força Compartilhada": {
+    "title": "Força Compartilhada",
+    "text": "Fortitude · Nível 7 (•••••••). Uma coisa é zombar de balas, mas outra completamente diferente é assistir os ricochetes derrubando todos ao seu redor. Muitos Membros já desejaram, em algum momento de suas não-vidas, poder emprestar sua monstruosa vitalidade para aqueles que o cercam. Os poucos vampiros que conseguiram dominar a Força Compartilhada podem fazê-lo — mesmo que por um curto período.\n\nSistema: A Força Compartilhada transfere uma parte da Fortitude de um vampiro (um ponto para cada ponto de sangue gasto) para outros seres. A ativação do poder requer um teste de Vigor + Sobrevivência (dificuldade de 8; 9 se o alvo não for um mortal comum) e o uso de um ponto de Força de Vontade. Além disso, para que o poder funcione, o vampiro precisa marcar seus alvos, colocando uma gota de seu sangue sobre a testa de cada um deles. Esta mancha permanece visível pela duração do poder, que por sua vez é determinada pelo teste inicial.\n\nTabela — Número de Sucessos | Duração:\n1 | Um turno\n2 | Uma cena\n3 | Uma hora\n4 | Uma noite\n5 | Uma semana\n6 | Um mês\n7 | Um ano\n\nO alvo deste poder não precisa estar disposto a aceitar o benefício para recebê-lo. Membros particularmente sádicos já inventaram inúmeras maneiras de usar a \"marca do demônio\" e o vigor sobrenatural de uma vítima para colocá-la em apuros.\n\nUm vampiro não pode conceder a um alvo mais pontos de Fortitude do que possui.",
+    "details": [
+      "Disciplina: Fortitude",
+      "Nível: 7",
+      "Teste/Custo: Vigor + Sobrevivência (dificuldade 8; 9 se o alvo não for um mortal comum) + 1 ponto de Força de Vontade + 1 ponto de sangue por ponto de Fortitude transferido"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 91 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5468",
+    "language": "pt-BR"
+  },
+  "Adamantino": {
+    "title": "Adamantino",
+    "text": "Fortitude · Nível 8 (••••••••). O Adamantino funciona como uma versão mais potente da Armadura Individual.\n\nSistema: Este poder imita os efeitos da Armadura Individual, exceto que o vampiro que usar este poder não recebe nenhum dano de ataques que se despedacem em sua pele.",
+    "details": [
+      "Disciplina: Fortitude",
+      "Nível: 8",
+      "Teste/Custo: Como Armadura Individual (2 pontos de sangue; Fortitude, dificuldade 8)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 91 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5482",
+    "language": "pt-BR"
+  },
+  "Ocultamento": {
+    "title": "Ocultamento",
+    "text": "Ofuscação · Nível 6 (••••••). Com este poder, um vampiro pode ocultar objetos inanimados até o tamanho de uma casa (exceto por meio deste poder, a Ofuscação não pode ser usada para ocultar objetos inanimados). Se o objeto estiver escondido todo o seu conteúdo também estará. Enquanto o Ocultamento estiver ativo, os transeuntes caminharão ao redor do objeto como se ele fosse visível, mas se recusarão a reconhecer que estão fazendo qualquer tipo de desvio.\n\nSistema: Para ativar este poder, o personagem precisa estar dentro de um raio de 10 metros do objeto a ser ocultado, que por sua vez precisa ter algum valor pessoal para o vampiro. O poder Ocultamento funciona como a Presença Invisível (Ofuscação 2) no que se refere à detecção, duração e durabilidade do disfarce.\n\nO Ocultamento pode ser usado, por exemplo, em veículos no qual o personagem está viajando. Neste caso, o tráfego parece fluir ao redor do veículo e os acidentes acabam se tornando menos prováveis, uma vez que os demais motoristas manobram inconscientemente para longe do automóvel oculto. Um radar policial ainda irá registrar a velocidade de um carro ocultado desta maneira, mas o oficial por trás do radar dificilmente irá parar o tráfego por causa de um pontinho fantasma em sua tela.",
+    "details": [
+      "Disciplina: Ofuscação",
+      "Nível: 6",
+      "Teste/Custo: Conforme Presença Invisível (Ofuscação 2); estar dentro de 10 metros do objeto"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 91 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5488",
+    "language": "pt-BR"
+  },
+  "Mente Vazia": {
+    "title": "Mente Vazia",
+    "text": "Ofuscação · Nível 6 (••••••). Um vampiro com esse poder é capaz de evitar contatos telepáticos, resistindo facilmente a sondas mentais invasoras.\n\nSistema: Qualquer tentativa de ler ou sondar a mente do personagem requer, primeiramente, um teste bem sucedido de Percepção + Empatia (dificuldade igual ao Raciocínio + Furtividade do personagem). Mesmo que o invasor potencial seja bem sucedido, sua parada de dados será limitada ao número de sucessos obtidos no primeiro teste.",
+    "details": [
+      "Disciplina: Ofuscação",
+      "Nível: 6",
+      "Teste/Custo: Passivo; invasor testa Percepção + Empatia (dificuldade igual a Raciocínio + Furtividade do personagem)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 91 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5500",
+    "language": "pt-BR"
+  },
+  "Máscara da Alma": {
+    "title": "Máscara da Alma",
+    "text": "Ofuscação · Nível 6 (••••••). Além de ocultar sua forma, um vampiro que tenha desenvolvido a Máscara da Alma também é capaz de ocultar sua aura. O vampiro pode exibir quaisquer combinações ou tonalidades de cor que desejar, ou mesmo não exibir nenhuma aura. Este poder é particularmente útil para vampiros de baixa geração que atingiram este nível de poder por meio de diablerie.\n\nSistema: A ativação deste poder permite a projeção de apenas uma aura (ou carência da mesma) — o vampiro precisa escolher sua cor desejada de aura no momento em que desenvolve o poder. Se o personagem não tem nenhuma experiência com o uso de Percepção da Aura (Auspícios 2), ele não poderá escolher uma aura alternativa, pois não tem a menor idéia de como uma aura se parece, embora ainda possa escolher não exibir nenhuma aura. A Máscara da Alma pode ser comprada diversas vezes, com o objetivo de fornecer ao vampiro diversas auras alternativas dentre as quais escolher.\n\nA não ser que o jogador estabeleça o contrário, a Máscara da Alma sempre está ativa. Se o personagem comprou Máscara da Alma duas ou mais vezes, sua aura \"padrão\" será a primeira que ele aprendeu.\n\nExemplo: Amélia conseguiu pontos de experiência suficientes para comprar Ofuscação 6, escolhendo Máscara da Alma como seu novo poder. Uma vez que seu personagem não possui Auspícios, ela nunca viu realmente uma aura, e portanto, não pode duplicar uma. Como resultado, sua utilização da Máscara da Alma não irá revelar nenhuma aura. Depois de algum tempo, contudo, Amélia aprende Auspícios 2 com um Malkaviano aparentemente amigável e obtém mais pontos de experiência para comprar mais um poder de Ofuscação 6. Ciente da utilidade de uma aura enganadora, ela novamente escolhe Máscara da Alma, selecionando desta vez a pura aura branca de uma inocente criança mortal. Agora, Amélia tem a opção de exibir sua verdadeira aura, sua aura \"inocente\" ou nenhuma aura.",
+    "details": [
+      "Disciplina: Ofuscação",
+      "Nível: 6",
+      "Teste/Custo: Sempre ativa (salvo se o jogador estabelecer o contrário); pode ser comprada múltiplas vezes"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 91-92 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5506",
+    "language": "pt-BR"
+  },
+  "Esconderijo": {
+    "title": "Esconderijo",
+    "text": "Ofuscação · Nível 7 (•••••••). A maioria dos poderes de Ofuscação requerem que o indivíduo que os estiver usando esteja próximo ao alvo a ser ocultado. O poder Esconderijo aumenta consideravelmente esta distância, permitindo que o ancião com este poder deixe pessoas ou objetos seguramente ocultos enquanto cuida de seus negócios em outra parte.\n\nSistema: O personagem precisa estar dentro do raio de distância normal para ativar um poder de Ofuscação. Uma vez que isso seja feito, o jogador deve usar um ponto de Força de Vontade, que irá ativar Esconderijo sobre o poder de Ofuscação já existente. A ocultação permanecerá ativa enquanto o vampiro estiver dentro de um raio, em quilômetros, igual ao seu Raciocínio + Furtividade x 1,6 do objeto ou pessoa que deseja ocultar. Esta ocultação melhorada desaparece no próximo nascer do sol, ou se quebra, como sempre, se o objeto ocultado se manifestar.",
+    "details": [
+      "Disciplina: Ofuscação",
+      "Nível: 7",
+      "Teste/Custo: 1 ponto de Força de Vontade sobre um poder de Ofuscação já ativo"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 92 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5523",
+    "language": "pt-BR"
+  },
+  "Véu da Abençoada Ignorância": {
+    "title": "Véu da Abençoada Ignorância",
+    "text": "Ofuscação · Nível 7 (•••••••). A criação deste poder é atribuída aos Malkavianos, mas muitos Nosferatu também o acham bastante útil. O Véu da Abençoada Ignorância permite que um vampiro Ofusque uma vítima relutante, removendo-a da percepção de todos. Alguns Nosferatu usam este poder como uma lição de humildade para pessoas que contam com a presença e ajuda dos outros como certa, enquanto outros a utilizam para remover membros essenciais de um grupo durante crises.\n\nSistema: O personagem precisa tocar a vítima para ativar este poder. O jogador gasta um ponto de sangue e testa seu Raciocínio + Furtividade (dificuldade igual à Aparência da vítima +3). Se o teste for bem sucedido, a vítima fica sujeita aos efeitos do Desaparecimento do Olho da Mente durante um tempo determinado pelo número de sucessos obtidos pelo jogador.\n\nTabela — Número de Sucessos | Duração:\n1 sucesso | Três turnos\n2 sucessos | Um minuto (20 turnos)\n3 sucessos | 15 minutos\n4 sucessos | Uma hora\n5 sucessos | Uma noite\n\nA vítima do Véu da Abençoada Ignorância nem sempre sabe que está sob os efeitos do poder. Ela simplesmente percebe que todos ao seu redor repentinamente passam a agir como se ela não estivesse ali. A vítima não pode quebrar este efeito, nem mesmo por meio de violência; se a vítima atacar alguém, seu alvo simplesmente associará o ato à pessoa visível mais próxima. Várias brigas fatais já foram incitadas por este efeito colateral. O Véu persiste mesmo que o vampiro que tenha ativado o poder deixe a área.\n\nUma das curiosidades deste poder é que ele não pode ser usado em alguém que esteja pronto ou disposto a aceitar seus efeitos.",
+    "details": [
+      "Disciplina: Ofuscação",
+      "Nível: 7",
+      "Teste/Custo: Toque + 1 ponto de sangue; Raciocínio + Furtividade (dificuldade igual à Aparência da vítima + 3)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 92 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5529",
+    "language": "pt-BR"
+  },
+  "Velho Amigo": {
+    "title": "Velho Amigo",
+    "text": "Ofuscação · Nível 8 (••••••••). Muitos anciões Nosferatu conquistaram o título de onisciente com os segredos aprendidos por meio do uso criativo deste poder. Velho Amigo, uma variação da Máscara de Mil Faces, permite que um vampiro sonde o subconsciente do seu alvo e assuma a aparência de uma pessoa na qual ele confie acima de tudo. O vampiro que usa este poder não assume a aparência de alguém que a vítima tema ou reverencie, mas sim, alguém com quem ela se sinta confortável para contar seus segredos íntimos. Velho Amigo nem sempre faz com que seu usuário apareça como alguém que ainda esteja vivo; um amigo ou parente morto há muito tempo também constitui uma aparência provável a ser assumida e, nestes casos, o alvo se lembrará do encontro como uma espécie de sonho ou visita fantasma.\n\nSistema: O jogador testa sua Manipulação + Atuação (dificuldade igual à Percepção + Prontidão da vítima; máximo de 10). Quanto maior o número de sucessos, mais convincente será a impressão. Além disso, cada sucesso adiciona um dado ao uso do Talento Secundário: Interrogatório contra a vítima. Este poder só afeta uma vítima de cada vez; os demais observadores vêem o vampiro como ele realmente é, a não ser que, além de Velho Amigo, o personagem também esteja usando a Máscara de Mil Faces.",
+    "details": [
+      "Disciplina: Ofuscação",
+      "Nível: 8",
+      "Teste/Custo: Manipulação + Atuação (dificuldade igual a Percepção + Prontidão da vítima; máximo de 10)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 92 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5547",
+    "language": "pt-BR"
+  },
+  "Criar Nome": {
+    "title": "Criar Nome",
+    "text": "Ofuscação · Nível 9 (•••••••••). Alguns Toreador chamam este poder de \"a última palavra na criação de métodos de atuação\". Criar Nome permite que um personagem crie uma nova identidade; rosto, padrões de fala e aura, tudo construído de acordo com a identidade que o vampiro deseja. Este poder pode ser usado para personificar uma pessoa existente ou projetar com precisão a aparência de uma identidade completamente fictícia.\n\nSistema: Um vampiro empenhado em Criar Nome precisa passar três horas por noite em silêncio ininterrupto para estabelecer uma nova personalidade por meio deste poder. O jogador faz um teste prolongado de Inteligência + Atuação (dificuldade 8), uma vez por noite. A construção de uma nova identidade requer 20 sucessos, enquanto uma falha crítica remove 5 sucessos do total do vampiro. Uma vez que a identidade tenha sido criada com sucesso, contudo, o personagem pode assumi-la a qualquer momento, sem nenhum esforço. Qualquer observador sem Auspícios 9 ou outros poderes equivalentes verá a identidade artificial. O rosto, aura, Natureza, Comportamento e até mesmo os pensamentos e Qualidades e Defeitos Psicológicos do personagem parecem ser os selecionados e criados pelo vampiro.\n\nA única forma de penetrar neste disfarce, outra que não Auspícios 9, é perceber as discrepâncias entre a identidade assumida e as Habilidades que ela indubitavelmente teria que possuir. Um personagem sem nenhum ponto em Medicina, por exemplo, encontrará muita dificuldade para se passar por um neurocirurgião. O Narrador deve fazer um teste de Percepção + Prontidão (dificuldade 9) para cada personagem capaz de identificar os enganos do impostor.\n\nExemplo: Damon, um Malkaviano, decide brincar de médico e cria para si mesmo a identidade do Dr. Fein, um cardiologista notável. Ao discutir assuntos médicos com um bando de Brujah que não sabe distinguir trombose coronária de um hambúrguer, a atuação de Damon é perfeita. Contudo, quando um vivisseccionista Tremere se aproxima do doutor para bater um papo, cada tecno-baboseira que sai da boca de Damon faz com que as chances do Tremere descobrir que alguma coisa está errada aumentem. O Narrador decide testar a Percepção + Prontidão do Tremere uma vez a cada três minutos de conversação, e na terceira jogada, as suspeitas do Feiticeiro se cristalizam. A conversa repentinamente ganha um potencial para se tornar rapidamente muito feia.",
+    "details": [
+      "Disciplina: Ofuscação",
+      "Nível: 9",
+      "Teste/Custo: Teste prolongado de Inteligência + Atuação (dificuldade 8), 1x por noite (3h em silêncio); requer 20 sucessos"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 92-93 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5553",
+    "language": "pt-BR"
+  },
+  "Impressão": {
+    "title": "Impressão",
+    "text": "Potência · Nível 6 (••••••). Um vampiro com um conhecimento profundo da Potência é capaz de espremer muitíssimo forte. De fato, ele é capaz de espremer (pressionar ou empurrar) tão forte que é capaz de deixar a impressão de seus dedos ou mãos em qualquer superfície sólida, incluindo placas de aço sólidas. O uso de Impressão pode servir simplesmente como uma ameaça ou pode ser usado, por exemplo, para cavar apoios em superfícies perpendiculares a fim de escalá-las.\n\nSistema: A Impressão requer o gasto de um ponto de sangue para ser ativada. O poder permanece ativo durante uma cena. A profundidade das impressões que o vampiro cria com o poder é deixada a critério do Narrador — esta decisão deve levar em conta a quantidade de força da qual o vampiro pode dispor, a resistência do material e sua espessura. Se o objeto em questão for bastante fino, o vampiro pode ser capaz, de acordo com o Narrador, de simplesmente atravessá-lo (no caso de uma parede) ou rasgá-lo (no caso de uma haste ou tubo).",
+    "details": [
+      "Disciplina: Potência",
+      "Nível: 6",
+      "Teste/Custo: 1 ponto de sangue; duração de uma cena"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 93 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5642",
+    "language": "pt-BR"
+  },
+  "Golpe da Terra": {
+    "title": "Golpe da Terra",
+    "text": "Potência · Nível 7 (•••••••). De acordo com alguns mestres, a Potência é simplesmente a arte de golpear alguma coisa muitíssimo forte. Mas o que fazer quando seu alvo está muito longe para acertá-lo diretamente? A resposta é, caso você seja suficientemente talentoso com a Disciplina, usar Golpe da Terra. Basicamente, Golpe da Terra é a habilidade de atingir o chão em um ponto A e fazer com que a força do golpe emerja do chão em um ponto B a alguma distância.\n\nSistema: Golpe da Terra exige o gasto de dois pontos de sangue, assim como um teste normal de Destreza + Briga. O vampiro deve socar (ou bater com o pé, dependendo do estilo de cada um) o chão e, se o ataque for bem sucedido, a força do golpe irá emergir do chão com uma explosão de rochas e pedras diretamente abaixo do alvo. A dificuldade de se esquivar do ataque aumenta em dois, pois é muito mais difícil se mover para longe de um pulso subterrâneo do que abaixar-se diante de um golpe.\n\nO alcance do Golpe da Terra é de 3 metros para cada nível de Potência que o vampiro possui, embora o alvo tenha que estar visível. Uma falha na jogada de ataque significa que o golpe foi aplicado incorretamente e pode explodir em qualquer ponto dentro do raio de alcance; uma falha crítica indica que o vampiro pulverizou o chão sob ele e pode muito bem ter se enterrado em um buraco no processo.",
+    "details": [
+      "Disciplina: Potência",
+      "Nível: 7",
+      "Teste/Custo: 2 pontos de sangue; Destreza + Briga; alcance de 3 metros por nível de Potência"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 93-94 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5676",
+    "language": "pt-BR"
+  },
+  "Chicotear": {
+    "title": "Chicotear",
+    "text": "Potência · Nível 8 (••••••••). A expressão \"os poderosos sempre fazem as coisas parecer tão fáceis\" é um truísmo, que no caso de Chicotear se torna uma verdade literal. Com este poder, um mestre da Potência pode realizar gestos suaves — um aceno, estalo ou o arremesso de uma bola — e fazer com que eles desencadeiem o impacto total e devastador de um golpe mortal. O ataque pode surgir sem avisos, limitando a habilidade de esquiva ou antecipação do alvo, o que faz de Chicotear uma das mais temidas aplicações conhecidas da Potência.\n\nSistema: Chicotear exige um ponto de sangue e um teste de Destreza + Briga (dificuldade 6). Ele também exige que o vampiro faça algum tipo de gesto que oriente o golpe. Que tipo de gesto será usado é deixado a cargo do jogador — qualquer coisa desde um estalo de dedos até o sopro de um beijo.\n\nO alcance de Chicotear só é limitado pelas percepções do Membro e o golpe atinge com a mesma força que o ataque normal (incluindo todos os bônus).",
+    "details": [
+      "Disciplina: Potência",
+      "Nível: 8",
+      "Teste/Custo: 1 ponto de sangue; Destreza + Briga (dificuldade 6)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 94 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5711",
+    "language": "pt-BR"
+  },
+  "Amor": {
+    "title": "Amor",
+    "text": "Presença · Nível 6 (••••••). O laço de sangue é uma das mais fortes ferramentas do repertório de um ancião. Contudo, com o passar do tempo um número cada vez maior de crianças sabe como evitar o laço, portanto, são necessárias alternativas. O poder de Presença chamado Amor é uma destas alternativas, pois simula os efeitos do laço de sangue sem nenhum dos sujos efeitos colaterais. Embora não seja um método de controle tão confiável quanto o verdadeiro laço de sangue, nem tão duradouro, o Amor ainda é uma forma de autoridade extremamente poderosa.\n\nSistema: O jogador testa seu Carisma + Atuação (dificuldade igual à Força de Vontade do alvo). Um sucesso neste teste indica que a vítima está tão vinculada ao personagem como se houvesse um laço de sangue entre eles. Além disso, cada sucesso reduz em um dado a parada de dados da vítima em qualquer teste Social feito contra o personagem. Uma falha crítica deixa o alvo imune a todos os poderes de Presença do personagem pelo restante da noite. Este poder dura por uma cena e pode ser usado contra uma mesma vítima por vezes sucessivas em uma mesma noite.",
+    "details": [
+      "Disciplina: Presença",
+      "Nível: 6",
+      "Teste/Custo: Carisma + Atuação (dificuldade igual à Força de Vontade do alvo); duração de uma cena"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 94 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5719",
+    "language": "pt-BR"
+  },
+  "Olhar Paralisante": {
+    "title": "Olhar Paralisante",
+    "text": "Presença · Nível 6 (••••••). Alguns anciões aperfeiçoaram o seu domínio de Olhar Aterrorizante (Presença 2) a tal nível que se diz que eles são capazes de matar com apenas um olhar. O poder Olhar Paralisante não é assim tão forte, mas vale dizer que seus efeitos também não devem ser subestimados. O nome do poder é um tanto que desencaminhador, uma vez que suas vítimas não ficam paralisadas fisicamente, mas sim congeladas por um terror absoluto.\n\nSistema: Primeiramente, o personagem deve fazer contato visual com sua vítima. Depois disso, o jogador testa sua Manipulação + Intimidação (dificuldade igual à Força de Vontade do alvo). Uma jogada bem sucedida deixa a vítima tão apavorada que ela entra em um estado catatônico lastimável, incapaz de fazer qualquer coisa, exceto se colocar em posição fetal e balbuciar incoerentemente. A duração desta condição é determinada pelo número de sucessos obtidos no teste. Se a vida da vítima for diretamente ameaçada (por um ataque, nascer do sol iminente, etc.), o pobre infeliz pode tentar sair de sua paralisia com um teste de Coragem (dificuldade igual à Intimidação do personagem +3). Um sucesso dá fim à paralisia. Uma falha crítica coloca a vítima em um Rötschreck contínuo pelo restante da noite.\n\nTabela — Número de Sucessos | Duração:\n1 sucesso | Três turnos\n2 sucessos | Cinco minutos\n3 sucessos | Restante da cena\n4 sucessos | Uma hora\n5 sucessos | Restante da noite\n6+ sucessos | Uma semana (ou mais, a critério do Narrador)",
+    "details": [
+      "Disciplina: Presença",
+      "Nível: 6",
+      "Teste/Custo: Contato visual; Manipulação + Intimidação (dificuldade igual à Força de Vontade do alvo)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 95 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5738",
+    "language": "pt-BR"
+  },
+  "Centelha de Fúria": {
+    "title": "Centelha de Fúria",
+    "text": "Presença · Nível 7 (•••••••). Um vampiro com este poder é capaz de diminuir a tolerância e despertar furiosamente antigos rancores e irritações com um mínimo de empenho. Centelha de Fúria provoca discordâncias e brigas e pode até mesmo conduzir vampiros ao frenesi.\n\nSistema: O jogador testa sua Manipulação + Lábia (dificuldade 8). O número de pessoas afetadas é determinado pelo número de sucessos obtidos. Se este poder for usado sobre uma multidão, as pessoas atingidas serão as mais próximas ao personagem. Um vampiro influenciado por este poder precisa usar um ponto de Força de Vontade e testar seu Autocontrole (dificuldade igual à Manipulação + Lábia do personagem); uma falha coloca o personagem em um estado de frenesi, enquanto uma falha crítica o coloca em frenesi imediato.\n\nTabela — Número de Sucessos | Número de Alvos Atingidos:\n1 sucesso | Duas pessoas\n2 sucessos | Quatro pessoas\n3 sucessos | Oito pessoas\n4 sucessos | 20 Pessoas\n5 sucessos | Todas as pessoas próximas do personagem",
+    "details": [
+      "Disciplina: Presença",
+      "Nível: 7",
+      "Teste/Custo: Manipulação + Lábia (dificuldade 8)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 95-96 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5778",
+    "language": "pt-BR"
+  },
+  "Cooperação": {
+    "title": "Cooperação",
+    "text": "Presença · Nível 7 (•••••••). Qualquer ancião sabe que os Membros são criaturas extremamente avessas ao trabalho em equipe. Coexistência pacífica não é uma das doutrinas comuns da sociedade vampírica. Tendo isso em mente, este poder pode ser usado para despertar um frágil espírito de camaradagem entre os vampiros afetados por ele. Alguns Ventrue cínicos (ou realistas) alegam que o domínio que o clã possui sobre este poder de Presença é o único motivo pelo qual as coisas são decididas nos conclaves da Camarilla. Os Membros do clã que expressam esta opinião muito descaradamente normalmente recebem inúmeras chances de provar o nível de efetividade da Cooperação.\n\nSistema: Para invocar a Cooperação, o jogador testa o seu Carisma + Liderança (dificuldade 8). O número de indivíduos atingidos é determinado pelo número de sucessos obtidos pelo jogador. A Cooperação dura pelo restante da cena em que é invocada, embora usuários particularmente poderosos de Presença possam criar sentimentos mais duradouros de não agressão (a mais inclinados a estender votos de confiança e fazer planos de cooperação.\n\nGeralmente os jogadores simplesmente têm que representar os efeitos da Cooperação, mas também existem ramificações mais concretas do uso deste poder. As dificuldades de Autocontrole para resistir ao frenesi em resposta aos insultos realizados dentro do grupo alvo são diminuídas em 3. Os efeitos dos Defeitos de Intolerância apropriados são removidos, enquanto os Defeitos de Ódio são reduzidos a Intolerância.\n\nTabela — Número de Sucessos | Número de Alvos Atingidos:\n1 sucesso | Duas pessoas\n2 sucessos | Quatro pessoas\n3 sucessos | Oito pessoas\n4 sucessos | 20 Pessoas\n5 sucessos | Todas as pessoas próximas do personagem",
+    "details": [
+      "Disciplina: Presença",
+      "Nível: 7",
+      "Teste/Custo: Carisma + Liderança (dificuldade 8); duração do restante da cena"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 96 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5827",
+    "language": "pt-BR"
+  },
+  "Ordem Blindada": {
+    "title": "Ordem Blindada",
+    "text": "Presença · Nível 8 (••••••••). Qualquer indivíduo é capaz de resistir aos efeitos da Presença por um breve período de tempo, por meio de um esforço de vontade. Contudo, alguns anciões Ventrue e Toreador desenvolveram uma personalidade tão forte que seus poderes de Presença não podem ser repelidos, exceto por esforços verdadeiramente heróicos.\n\nSistema: Uma vez aprendido, este poder sempre estará ativado. Um mortal não pode mais usar pontos de Força de Vontade para anular a Presença do personagem (no que se refere a este poder, a definição de \"mortal\" não inclui humanos com forças sobrenaturais como carniçais, magos ou pessoas que possuem Fé Verdadeira). Seres sobrenaturais precisam testar sua Força de Vontade (dificuldade igual à Força de Vontade do personagem + 2; dificuldades acima de 10 indicam que o teste não pode nem ao menos ser realizado) antes de usarem a Força de Vontade pela primeira vez para resistir à Presença do personagem. Depois disso, pelo restante da cena, eles podem usar uma quantidade de pontos de Força de Vontade igual ao número de sucessos obtidos. Uma falha crítica dobra, pelo restante da noite, a parada de dados de Presença do personagem contra a infeliz vítima.",
+    "details": [
+      "Disciplina: Presença",
+      "Nível: 8",
+      "Teste/Custo: Passivo (sempre ativo); seres sobrenaturais testam Força de Vontade (dificuldade igual à Força de Vontade do personagem + 2)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 96 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5847",
+    "language": "pt-BR"
+  },
+  "Pulsação da Cidade": {
+    "title": "Pulsação da Cidade",
+    "text": "Presença · Nível 9 (•••••••••). Um Matusalém que tenha desenvolvido sua Presença a este nível apavorante pode controlar o clima emocional de toda uma região ao seu redor, englobando cidades inteiras. Os efeitos básicos deste poder estão sempre ativos, vinculando todos os moradores da área ao temperamento do Matusalém, mas a Pulsação da Cidade também pode ser usada para projetar emoções específicas na mente de todos os seres que se encontram na área. A Pulsação da Cidade afeta os residentes com muito mais intensidade do que os turistas e também pode ter um impacto sobre as pessoas que se encontram em outros lugares mas ainda possuem fortes vínculos com a cidade afetada.\n\nSistema: O jogador usa um ponto de Força de Vontade e testa o seu Carisma + Conhecimento de Área (dificuldade 10; o Conhecimento de Área precisa ser específico para a cidade ou região na qual o poder está sendo usado). O número de sucessos indica o tempo pelo qual os residentes mortais estarão sob os efeitos pode escolher dar fim aos efeitos propagados a qualquer momento antes do seu término.\n\nTabela — Número de Sucessos | Duração:\n1 sucesso | Um minuto\n2 sucessos | 10 minutos\n3 sucessos | Uma hora\n4 sucessos | Um dia\n5 sucessos | Uma semana\n\nA Pulsação pode ser usada por um vampiro em torpor.",
+    "details": [
+      "Disciplina: Presença",
+      "Nível: 9",
+      "Teste/Custo: 1 ponto de Força de Vontade; Carisma + Conhecimento de Área (dificuldade 10)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 96 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5859",
+    "language": "pt-BR"
+  },
+  "Controle da Terra": {
+    "title": "Controle da Terra",
+    "text": "Metamorfose · Nível 6 (••••••). Um personagem Fundido à Terra que tenha este poder não está mais confinado ao local de descanso que escolheu na noite anterior. Ele pode andar através da terra como se ela fosse água, sendo capaz de \"nadar\" livremente. Alguns anciões usam este poder como uma forma de viajar com discrição e sem obstruções, enquanto outros o usam com muita eficiência durante combates.\n\nSistema: Este poder é ativado sempre que o personagem usar Fusão com a Terra, sem testes ou gastos adicionais. Enquanto estiver na terra, o vampiro pode se movimentar com a metade da sua velocidade normal de caminhada. Ele não consegue ver, mas recebe uma consciência sobrenatural sobre suas proximidades subterrâneas até um alcance de 45 metros. Tanto a água, as pedras, as raízes de árvores e o cimento obstruem eficazmente o progresso do personagem; ele só pode se mover através da terra e substâncias de consistência similar, como areia ou pedregulhos finos. Se dois ou mais vampiros tentarem interagir no subterrâneo, apenas o contato físico será possível. Neste caso, todas as paradas de dados de dano são diminuídas pela metade e a dificuldade de esquivar e aparar é diminuída em 2. Perseguições subterrâneas são resolvidas por meio de testes prolongados e resistidos de Força + Esportes (ver página 194 de Vampiro: A Máscara).",
+    "details": [
+      "Disciplina: Metamorfose",
+      "Nível: 6",
+      "Teste/Custo: Sem testes ou gastos adicionais ao usar Fusão com a Terra"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 96-97 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5877",
+    "language": "pt-BR"
+  },
+  "Pele de Mármore": {
+    "title": "Pele de Mármore",
+    "text": "Metamorfose · Nível 6 (••••••). Há muito tempo ouve-se falar dos contos sobre a destreza de combate dos anciões Gangrel e sua elasticidade fora do comum. Pessoas mal informadas acreditam que as histórias sobre espadas se despedaçando e balas se achatando contra a pele imortal são informes exagerados sobre os efeitos da Fortitude, contudo, pessoas mais bem informadas sabem que estes contos resultam de encontros com os Gangrel que desenvolveram a Pele de Mármore. A pele de um ancião com Pele de Mármore se torna, em essência, uma espécie de pedra flexível, embora não pareça diferente da normal. De fato, a pele transformada apresenta uma consistência normal, mesmo em face ao toque.\n\nSistema: O jogador precisa gastar três pontos de sangue para ativar a Pele de Mármore, que faz efeito instantaneamente e permanece ativa até o fim da cena. Enquanto o poder está funcionando, a parada de dados de dano de todos os ataques físicos realizados contra o personagem são diminuídas pela metade (arredondado para baixo). O efeito inclui golpes feitos com o punho, garras, espadas, armas de fogo e explosivos, mas não fogo, luz do sol ou ataques mágicos (a não ser que o ataque mágico em questão seja um ataque físico direto, como uma pedra arremessada por Movimentos da Mente). Além disso, enquanto o poder estiver ativo o personagem pode tentar aparar ataques com armas brancas com suas próprias mãos, como se estivesse segurando algum tipo de arma.",
+    "details": [
+      "Disciplina: Metamorfose",
+      "Nível: 6",
+      "Teste/Custo: 3 pontos de sangue; duração de uma cena"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 97 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5890",
+    "language": "pt-BR"
+  },
+  "Restaurar a Aparência Mortal": {
+    "title": "Restaurar a Aparência Mortal",
+    "text": "Metamorfose · Nível 7 (•••••••). Os Gangrel têm duas opiniões no que diz respeito a este poder. Os Membros que atuam na política ou se associam freqüentemente com mortais o vêem como necessário e aceitável, enquanto os que abraçam seu lado mais feroz o vêem como uma provocação repugnante à natureza do vampirismo. O surgimento desta discussão se deu pelo fato de que o poder permite ao ancião que o possua restaurar temporariamente sua aparência ao que era antes do Abraço, removendo as características bestiais acumuladas através dos séculos. Até hoje, o poder Restaurar a Aparência Mortal só foi desenvolvido pelos Gangrel; vários anciões Nosferatu já tentaram desenvolver este poder e diz-se que todos eles encontraram uma Morte Final espontânea e grotesca ao tentar assumir sua forma mortal.\n\nSistema: O jogador gasta três pontos de sangue, um ponto de Força de Vontade e testa sua Força de Vontade (dificuldade 8). Um sucesso no teste restaura a aparência do personagem ao que era antes do Abraço, apagando todas as características animalescas obtidas ao entrar em frenesi. Este poder também afeta os Atributos Sociais do personagem, restaurando-os aos seus valores originais (assumindo que estes eram maiores do que os atuais). Uma falha crítica no teste de Força de Vontade confere ao personagem mais uma característica animal. Restaurar a Aparência Mortal dura pelo restante da cena em que foi ativado.",
+    "details": [
+      "Disciplina: Metamorfose",
+      "Nível: 7",
+      "Teste/Custo: 3 pontos de sangue + 1 ponto de Força de Vontade; Força de Vontade (dificuldade 8); duração do restante da cena"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 97 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5898",
+    "language": "pt-BR"
+  },
+  "Aspecto da Fúria da Besta": {
+    "title": "Aspecto da Fúria da Besta",
+    "text": "Metamorfose · Nível 7 (•••••••). Os usuários deste poder freqüentemente são confundidos com Tzimisce usando o poder de Vicissitude Forma Horripilante. Os efeitos básicos são similares, embora nenhum Gangrel com este poder aceite bem esta comparação. O vampiro que se utilizar deste poder assume um aspecto enorme e monstruoso, crescendo metade de sua altura e triplicando o peso. Sua forma flui como um amálgama profano de sua própria forma e a do animal com o qual o personagem se sente mais conectado (lobos, ratos e grandes gatos são as manifestações mais comuns, embora corvos, serpentes, morcegos e alguns animais estranhos já tenham sido relatados). A nova forma do vampiro tem uma certa semelhança com as formas de guerra das criaturas metamórficas, mas as diferenças rapidamente se tornam aparentes.\n\nSistema: O jogador precisa gastar três pontos de sangue, o necessário para provocar a mudança. A transformação do personagem demora três turnos (o jogador pode usar pontos de sangue para reduzir este tempo; um ponto de sangue para cada turno). Uma vez transformado, o personagem permanece nesta forma até o nascer do sol ou até desejar voltar voluntariamente ao normal.\n\nAs Características exatas desta forma são determinadas no momento em que o vampiro aprende o poder, assim como o animal no qual o personagem se transformará. A nova forma do vampiro adiciona um total de 7 pontos aos Atributos Físicos do personagem. Pelo menos um ponto tem que ser designado para cada um dos Atributos, o que limita o máximo a 5 pontos (portanto, o personagem pode ganhar Força +5, Destreza +1 e Vigor +1, mas não Força +2 e Destreza +5). Uma vez estipulada, a distribuição do bônus será sempre a mesma; uma nova distribuição requer que o personagem compre novamente o poder, adquirindo assim uma nova forma. Além disso, nesta forma monstruosa, o personagem passa a infligir Força +2 dados de dano agravado ao atacar tanto com as presas quanto com as garras. O personagem também ganha mais um Nível de Vitalidade Machucado e dobra sua velocidade normal de corrida. Finalmente, as percepções do personagem também ficam mais aguçadas. Assume-se que depois da transformação o vampiro adquire os poderes Sentidos Aguçados, de Auspícios, e Os Olhos da Besta, de Metamorfose, com todos os benefícios e desvantagens dos mesmos.\n\nEsta forma tem dois inconvenientes. O primeiro é a falta de capacidade de comunicação. Quando o personagem se transforma, todos os seus Atributos Sociais baixam até 1 — ou 0 no caso de algum deles já ser 1 (exceto em testes de Intimidação). O segundo problema encontrado por um personagem neste estado é o repentino crescimento do poder da Besta. Pela duração da transformação, a dificuldade de todos os testes para evitar o frenesi aumenta em 2 e o jogador não pode usar pontos de Força de Vontade nestes casos.",
+    "details": [
+      "Disciplina: Metamorfose",
+      "Nível: 7",
+      "Teste/Custo: 3 pontos de sangue (3 turnos; 1 ponto de sangue por turno para reduzir)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 98 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5919",
+    "language": "pt-BR"
+  },
+  "Corpo Espectral": {
+    "title": "Corpo Espectral",
+    "text": "Metamorfose · Nível 7 (•••••••). Esta poderosa variação de Forma de Névoa (Metamorfose 5) permite que um Gangrel assuma um aspecto com todas as vantagens do poder inferior mas nem todas as desvantagens. Um vampiro com Corpo Espectral mantém sua aparência normal mas se torna completamente insubstancial. Ele pode andar através de paredes e passar por balas com a mesma facilidade e pode atravessar o chão no qual se encontra se desejar fazê-lo. Embora seus pulmões não sejam mais sólidos, o vampiro ainda pode falar, um fato que despertou grande interesse de alguns dos anciões da linhagem das Filhas da Cacofonia.\n\nSistema: O jogador deve gastar três pontos de sangue. A transformação demora um turno para se concluir e dura pelo restante da noite a não ser que o personagem decida revertê-lo. Quando o poder faz efeito, o personagem se torna completamente insubstancial, mas permanece normalmente visível. Deste ponto em diante, ele não pode ser afetado por nenhum ataque físico e a sua parada de dados para absorver danos causados pelo fogo e pela luz do sol dobra. O vampiro pode até mesmo ignorar a gravidade, podendo se elevar e afundar através de objetos sólidos se não desejar permanecer sobre eles (embora ele não possa se mover mais rápido do que sua velocidade normal de caminhada enquanto estiver \"voando\"). Enquanto estiver nesta forma, o personagem pode usar quaisquer Disciplinas que não requeiram um contato ou corpo físico. O lado negativo é que enquanto o vampiro estiver usando Corpo Espectral ele só pode manipular fisicamente o seu ambiente por meio da utilização de Movimentos da Mente.",
+    "details": [
+      "Disciplina: Metamorfose",
+      "Nível: 7",
+      "Teste/Custo: 3 pontos de sangue (1 turno); dura até o restante da noite"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 98 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5929",
+    "language": "pt-BR"
+  },
+  "Purificar o Corpo Empalado": {
+    "title": "Purificar o Corpo Empalado",
+    "text": "Metamorfose · Nível 8 (••••••••). Os relatos da Camarilla indicam que somente um pequeno número desproporcional de anciões Gangrel foram destruídos pelos mortais e anarquistas durante a Inquisição e a Revolta Anarquista; este poder é um dos principais fatores que contribuíram para a sobrevivência destes Membros. Até recentemente, o clã praticava uma versão menos poderosa de Purificar o Corpo Empalado, uma que só permitia movimentos muito limitados. Ultimamente, contudo, o descobrimento de uma versão perdida e mais poderosa do antigo poder foi disseminada através do clã. Um ancião Gangrel com este poder pode expulsar objetos estranhos do seu corpo com uma grande força, até mesmo estacas fincadas em seu coração.\n\nSistema: O jogador gasta três pontos de sangue e testa sua Força de Vontade (dificuldade 6; 8 se o vampiro estiver imobilizado por um objeto que perfure seu coração). Apenas um sucesso é o suficiente para remover quaisquer objetos e substâncias estranhas do corpo do personagem. Impurezas, balas ou mesmo estacas fincadas no coração são removidas instantânea e violentamente. Quanto maior o objeto, mais longe ele será lançado pelo poder. Considera-se que objetos expelidos desta forma têm uma parada de dados de ataque igual a três contra qualquer espectador e uma parada de dados de dano entre 1 e 4 (dependendo do objeto).\n\nSe o personagem desejar manter algum objeto em seu corpo (como a prótese de um membro), mesmo que parcialmente (expelir uma estaca do coração mas mantê-la pendurada no externo como um estratagema), o jogador precisa gastar um ponto de Força de Vontade quando o poder for ativado.",
+    "details": [
+      "Disciplina: Metamorfose",
+      "Nível: 8",
+      "Teste/Custo: 3 pontos de sangue; Força de Vontade (dificuldade 6; 8 se empalado no coração)"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 98 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5937",
+    "language": "pt-BR"
+  },
+  "Concentração Interior": {
+    "title": "Concentração Interior",
+    "text": "Metamorfose · Nível 9 (•••••••••). Este poder não apresenta nenhum efeito externo visível. Na verdade, sua própria existência é desconhecida fora do pequeno grupo de Matusaléns Gangrel que o desenvolveram. Contudo, os efeitos internos deste afiado poder de Metamorfose são, de algumas formas, mais dramáticos do que quaisquer manifestações externas. Um vampiro com este poder eleva a eficiência do funcionamento interno de seu corpo a níveis inimagináveis por qualquer Membro inferior, tornando-se capaz de resistir a quantidades inconcebíveis de dano, mover-se com uma velocidade ofuscante e usufruir de uma força perturbadora.\n\nSistema: O jogador precisa gastar Quatro pontos de sangue para ativar este poder e dois pontos de sangue adicionais para cada turno, além do primeiro, em que a Concentração Interior for mantida. Este poder tem três efeitos. Primeiro, a cada turno, o personagem ganha um número adicional de ações igual ao seu nível inalterado (por formas alternativas ou uso de pontos de sangue) de Destreza. Segundo, o dano causado por seus ataques físicos aumenta em três dados para cada parada de dados. Finalmente, todo dano sofrido pelo personagem é reduzido pela metade — arredondado para baixo — depois que o teste de absorção for feito (portanto, um ataque que depois de absorvido inflige cinco níveis de vitalidade de dano será reduzido a dois).\n\nEste poder pode ser usado juntamente com outros poderes de Metamorfose que modificam as habilidades de combate do personagem, como Aspecto da Fúria da Besta. Ele também pode ser usado juntamente com a Rapidez, Fortitude e Potência, transformando um Gangrel que tenha realmente dominado o uso deste poder em um oponente de apavorar.",
+    "details": [
+      "Disciplina: Metamorfose",
+      "Nível: 9",
+      "Teste/Custo: 4 pontos de sangue para ativar + 2 pontos de sangue por turno adicional"
+    ],
+    "source": "Guia da Camarilla · cap. 5, p. 98-99 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L5949",
+    "language": "pt-BR"
+  }
+}
