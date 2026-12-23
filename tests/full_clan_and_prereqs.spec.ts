@@ -221,6 +221,46 @@ test('Mummy: The Curse 1e e 2e possuem Afinidades e Elocuções completas em PT-
   }
 });
 
+test('Hunter: The Vigil 1e e 2e possuem Dons e Táticas completos em PT-BR com link de origem', async () => {
+  const { vigilCatalogEndowments, vigilTactics } = await import('../data/vigilCatalog');
+  const { vigilReference } = await import('../data/vigilReferences');
+
+  const orgs2 = ['Força-Tarefa VALKYRIE', 'Malleus Maleficarum', 'A Lucifuge', 'Os Ascendentes', 'Conselho dos Ossos', 'VASCU', 'Grupo Cheiron'];
+  for (const org of orgs2) {
+    for (const name of vigilCatalogEndowments('vigil2', org)) {
+      const ref = vigilReference('vigil2', name);
+      expect(ref, `Dom 2e ausente: ${org} / ${name}`).toBeTruthy();
+      expect(ref!.text.length, `Texto curto Dom 2e em ${name}`).toBeGreaterThan(220);
+      expect(ref!.text, `Asterisco Dom 2e em ${name}`).not.toMatch(/\*/);
+      expect(ref!.sourceUrl, `Sem sourceUrl Dom 2e em ${name}`).toMatch(/Hunter%20the%20Vigil%202ed.*#L\d+/);
+    }
+  }
+  for (const name of vigilTactics.vigil2) {
+    const ref = vigilReference('vigil2', name);
+    expect(ref, `Tática 2e ausente: ${name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto Tática 2e em ${name}`).toBeGreaterThan(400);
+    expect(ref!.text, `Asterisco Tática 2e em ${name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl Tática 2e em ${name}`).toMatch(/Hunter%20the%20Vigil%202ed.*#L\d+/);
+  }
+  const orgs1 = ['Força-Tarefa VALKYRIE', 'Malleus Maleficarum', 'A Lucifuge', 'Os Ascendentes', 'Grupo Cheiron'];
+  for (const org of orgs1) {
+    for (const name of vigilCatalogEndowments('vigil1', org)) {
+      const ref = vigilReference('vigil1', name);
+      expect(ref, `Dom 1e ausente: ${org} / ${name}`).toBeTruthy();
+      expect(ref!.text.length, `Texto curto Dom 1e em ${name}`).toBeGreaterThan(250);
+      expect(ref!.text, `Asterisco Dom 1e em ${name}`).not.toMatch(/\*/);
+      expect(ref!.sourceUrl, `Sem sourceUrl Dom 1e em ${name}`).toMatch(/Hunter%20the%20Vigil%201ed.*#L\d+/);
+    }
+  }
+  for (const name of vigilTactics.vigil1) {
+    const ref = vigilReference('vigil1', name);
+    expect(ref, `Tática 1e ausente: ${name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto Tática 1e em ${name}`).toBeGreaterThan(400);
+    expect(ref!.text, `Asterisco Tática 1e em ${name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `Sem sourceUrl Tática 1e em ${name}`).toMatch(/Hunter%20the%20Vigil%201ed.*#L\d+/);
+  }
+});
+
 test('todas as 11 tribos e 5 augúrios W5 possuem transcrição completa em PT-BR sem asteriscos', () => {
   for (const tribe of Object.values(Tribe)) {
     const entry = fifthEditionTribe(tribe);

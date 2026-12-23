@@ -1,5 +1,16 @@
 import { vigilCatalogOrganization, vigilTactics } from './vigilCatalog';
+import vigilPowerTextsJson from './vigilPowerTexts.json' with { type: 'json' };
 import { professions, slasherTraits, undertakingOf, type VigilEdition } from '../lib/vigil';
+
+type VigilPowerText = { line: number; text: string };
+const vigilPowerTexts = vigilPowerTextsJson as {
+  vigil1Endowments: Record<string, VigilPowerText>;
+  vigil1Tactics: Record<string, VigilPowerText>;
+  vigil2Endowments: Record<string, VigilPowerText>;
+  vigil2Tactics: Record<string, VigilPowerText>;
+};
+const VIGIL1_DOC_URL = 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Hunter%20the%20Vigil%201ed%20(Cr%C3%B4nica%20das%20trevas)%20ingl%C3%AAs';
+const VIGIL2_DOC_URL = 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Hunter%20the%20Vigil%202ed%20(Cr%C3%B4nica%20das%20Trevas)%20ingl%C3%AAs';
 
 const slasherRules: Record<string, [string, string]> = {
   Vingador: ['Aplica a Defesa inteira a cada ataque do turno que normalmente permita Defesa.', 'Determinação + Autocontrole para se afastar temporariamente da missão diante de outro objetivo.'],
@@ -18,6 +29,7 @@ export function vigilReference(edition: VigilEdition, title: string) {
   const slasher = edition === 'slasher';
   const second = edition === 'vigil2';
   let source = slasher ? 'Slasher · capítulo 2, pp. 88–116' : second ? 'Hunter: The Vigil 2ª edição · capítulo 3' : 'Hunter: The Vigil 1ª edição · capítulo 2, pp. 54–64';
+  let sourceUrl: string | undefined;
   let text = '';
   if (title === 'Criação de personagem') text = slasher
     ? 'O suplemento usa a base humana da primeira edição. Distribua Atributos em 5/4/3 e Habilidades em 11/7/4. A Senda concede um Atributo característico inicial de 4 para Retalhador ou 5 para Flagelo. O quinto ponto do Retalhador custa dois da categoria. Escolha duas Habilidades da Senda com pelo menos dois pontos e dedique pelo menos uma das três Especialidades a uma delas. Distribua sete pontos de Vantagens. A Moralidade inicial vai de zero a quatro, sem conversão em experiência. O mesmo modelo pode representar um personagem de jogador, antagonista ou coadjuvante.'
@@ -33,20 +45,20 @@ export function vigilReference(edition: VigilEdition, title: string) {
   if (edition === 'vigil1' && Object.hasOwn(professions, title)) text = `Habilidades associadas à Profissão: ${professions[title].join(' e ')}. Escolha uma Especialidade adicional em uma delas.`;
   const organization = slasher ? undefined : vigilCatalogOrganization(edition, title);
   if (organization) {
-    source = second ? 'Hunter: The Vigil 2ª edição · Dons, pp. 102–124' : 'Hunter: The Vigil 1ª edição · Dons das conspirações';
-    text = `Dom da conspiração ${organization}.`;
-    const details: Record<string, string> = {
-      'Óculos Etéricos': 'Durante uma cena, permitem ver entidades no Crepúsculo. Não concedem a capacidade de tocá-las ou falar com elas. Concedem +3 em testes de Investigação para localizar uma Âncora.',
-      'Dádiva de Lázaro': 'Ritual prolongado, com oito sucessos e perda de um círculo permanente de Força de Vontade. Traz o recém-falecido de volta com Vitalidade plena e sem pontos de Força de Vontade.',
-      'Bênção do Pastor': 'Ritual de seis sucessos. Durante a cena, as pessoas enxergam o caçador, mas deixam de registrar sua presença. Câmeras continuam a gravá-lo normalmente.',
-      'Água de Amon': 'Elixir que torna o caçador invisível a olho nu. Custa um ponto de Força de Vontade.',
-    };
-    if (second && Object.hasOwn(details, title)) text += '\n\n' + details[title];
+    const entry = (second ? vigilPowerTexts.vigil2Endowments : vigilPowerTexts.vigil1Endowments)[title];
+    source = entry
+      ? `Hunter: The Vigil ${second ? '2ª' : '1ª'} edição · Dons, linha ${entry.line} · consulta em PT-BR`
+      : second ? 'Hunter: The Vigil 2ª edição · Dons, pp. 102–124' : 'Hunter: The Vigil 1ª edição · Dons das conspirações';
+    if (entry) sourceUrl = `${second ? VIGIL2_DOC_URL : VIGIL1_DOC_URL}#L${entry.line}`;
+    text = `Dom da conspiração ${organization}.` + (entry ? `\n\n${entry.text}` : '');
   }
   if (vigilTactics[edition].some(name => name === title)) {
-    source = second ? 'Hunter: The Vigil 2ª edição · Táticas, pp. 154–161' : 'Hunter: The Vigil 1ª edição · Táticas, pp. 211–228';
-    text = 'Tática da célula.';
-    if (second && title === 'Identificação') text += '\n\nO agente principal precisa de Ocultismo 2. Os demais caçadores seguem o alvo, coletam provas ou pesquisam. Cada teste leva uma hora.';
+    const entry = (second ? vigilPowerTexts.vigil2Tactics : vigilPowerTexts.vigil1Tactics)[title];
+    source = entry
+      ? `Hunter: The Vigil ${second ? '2ª' : '1ª'} edição · Táticas, linha ${entry.line} · consulta em PT-BR`
+      : second ? 'Hunter: The Vigil 2ª edição · Táticas, pp. 154–161' : 'Hunter: The Vigil 1ª edição · Táticas, pp. 211–228';
+    if (entry) sourceUrl = `${second ? VIGIL2_DOC_URL : VIGIL1_DOC_URL}#L${entry.line}`;
+    text = 'Tática da célula.' + (entry ? `\n\n${entry.text}` : '');
   }
-  return text ? { title, text, source, language: 'pt-BR' as const } : undefined;
+  return text ? { title, text, source, ...(sourceUrl ? { sourceUrl } : {}), language: 'pt-BR' as const } : undefined;
 }

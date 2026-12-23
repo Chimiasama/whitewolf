@@ -1,0 +1,390 @@
+{
+  "vigil2Endowments": {
+    "Óculos Etéricos": {
+      "line": 9249,
+      "text": "Arsenal Avançado (Etheric Goggles). Parecem óculos de visão noturna comuns, com um botão lateral para enxergar o Crepúsculo. Carga: 3 sessões. Ação: Instantânea. Duração: 1 cena.\nAo acionar, entidades no Crepúsculo brilham em azul fosforescente. Não permite tocar ou falar com elas, mas permite rastreá-las e concede +3 em testes de Investigação para localizar uma Âncora."
+    },
+    "Munição de Cápsula Etérica": {
+      "line": 9271,
+      "text": "Arsenal Avançado (Etheric Capsule Rounds, \"Tinta Fantasma\"). Projéteis de ponta brilhante que se expandem violentamente ao encontrar campos etéricos ou alvos físicos. Carga: 1 sessão.\nContra entidades efêmeras Manifestadas, causam dano letal em vez de contundente. Contra entidades não Manifestadas, atingem no Crepúsculo causando dano contundente. Contra objetos, mortais e monstros, causam dano contundente."
+    },
+    "Visor Huginn": {
+      "line": 9290,
+      "text": "Arsenal Avançado (Huginn Visor). Óculos escuros revestidos com película especial contra poderes mentais dependentes de visão. Carga: 1 sessão.\nSempre que um Poder Terrível ou poder sobrenatural exigir contato visual ou linha de visão até a vítima para funcionar, a criatura sofre −3 na ativação contra o caçador que usa o visor."
+    },
+    "Canhão Mjolnir": {
+      "line": 9305,
+      "text": "Arsenal Avançado (Mjolnir Cannon). Bateria pesada em mochila ligada a um lançador modificado com lentes e eletrodos. Carga: 1 sessão.\nModo baixo: arma à distância dano 1, alcance 20/40/80, pente 4, Iniciativa −1; ao causar dano, aplica a Inclinação Atordoado (esgotando o pente, precisa reciclar a bateria por 2 turnos).\nModo alto: dano 4, pente 2, Iniciativa −3; aplica a Inclinação Derrubado ao acertar e todos ao alcance de grito da arma ou do alvo sofrem Ensurdecido sem proteção auditiva."
+    },
+    "Soro Muninn": {
+      "line": 9377,
+      "text": "Arsenal Avançado (Muninn Serum). Carga: 1 seringa por sessão. Ação: Instantânea. Duração: 1 cena.\nAdministrado por via intravenosa (exige ataque se o alvo resistir). O sujeito sofre a Inclinação Drogado; o agente pode pedir que relate lembranças e, uma vez contadas, a vítima esquece que aconteceram (mesmo que minta em parte, esquece tudo ao final)."
+    },
+    "Retículo Odin": {
+      "line": 9406,
+      "text": "Arsenal Avançado (Odin Reticle). Tela LCD com câmera acoplável a outros óculos (como Óculos Etéricos ou Visor Huginn). Carga: 3 sessões. Ação: Instantânea. Duração: 1 cena.\nAo ativar, dispara um Choque de Vontades contra quem tentar se esconder usando poderes sobrenaturais mentais, rolando o maior Atributo de Resistência + Arsenal Avançado em vez de Ocultismo."
+    },
+    "Dádiva de Lázaro": {
+      "line": 9541,
+      "text": "Bênção (The Boon of Lazarus). Total de sucessos alvo: 8. Custo: 1 círculo permanente de Força de Vontade (em vez de 1 ponto temporário). Parada base: Inteligência + Ocultismo + Bênção (ação estendida, 1 hora por rolagem).\nRealizado sobre um cadáver falecido há no máximo 5 minutos: retorna à vida com Vitalidade plena e sem Força de Vontade (não restaura membros amputados). Se iniciado após 5 minutos da morte, a pessoa retorna com a Condição Sem Alma (impossível de resolver)."
+    },
+    "Proteção de Epipódio": {
+      "line": 9557,
+      "text": "Bênção (Epipodian Safeguard). Total de sucessos alvo: 7. Custo: 1 Força de Vontade. Parada base: Inteligência + Ocultismo + Bênção (ação estendida, 1 hora por rolagem). Duração: 1 dia.\nOração a Santo Epipódio para proteger a mente contra dominação por Poder Terrível, Numen ou habilidade sobrenatural. Concede bônus igual a Bênção (soma em testes contestados ou subtrai da parada atacante em resistidos)."
+    },
+    "Bênção do Pastor": {
+      "line": 9593,
+      "text": "Bênção (Shepherd's Blessing). Total de sucessos alvo: 6. Custo: 1 Força de Vontade. Parada base: Inteligência + Ocultismo + Bênção (ação estendida, 1 hora por rolagem). Duração: 1 cena.\nAs pessoas veem o caçador, mas não registram sua presença nem desconfiam (câmeras ainda o gravam). Poderes sobrenaturais que revelem ilusões ou protejam contra efeitos mentais provocam um Choque de Vontades, somando Bênção à parada do caçador."
+    },
+    "Vade Retro Satana": {
+      "line": 9607,
+      "text": "Bênção (Vade Retro Satana). Total de sucessos alvo: 7 (contestado por Poder + Resistência). Custo: 1 Força de Vontade. Parada base: Inteligência + Ocultismo + Bênção (ação estendida, 1 hora por rolagem).\nOração de exorcismo que conta como exorcismo, abjuração, proteção ou aprisionamento bem-sucedido contra entidades efêmeras e ainda inflige dano letal igual ao índice de Bênção do caçador."
+    },
+    "Espada da Ira": {
+      "line": 9618,
+      "text": "Bênção (Wrathful Sword of St. Michael the Archangel). Total de sucessos alvo: 7. Custo: 1 Força de Vontade. Parada base: Inteligência + Ocultismo + Bênção (ação estendida, 1 hora por rolagem). Duração: 1 dia.\nAbençoa uma arma corpo a corpo, que brilha com luz branca intensa. Contra monstros, a arma passa a ter modificador de dano letal igual ao índice de Bênção do caçador."
+    },
+    "Invocar o Abismo": {
+      "line": 9754,
+      "text": "Castigo (Calling Forth the Pit). Custo: 1 ponto de dano letal. Parada: Manipulação + Ocultismo − Resistência. Ação: Estendida (30 min por rolagem; 10 sucessos necessários).\nConvoca um demônio infernal ou bane um de volta ao Inferno. Um demônio convocado age por conta própria (geralmente não ataca o Lucifuge, mas não poupa aliados) salvo uso imediato de Mandato do Inferno. Sucesso excepcional: reduz sucessos exigidos em Ocultismo, reduz tempo em 10 min ou concede 8-de-novo contra o demônio. Falha: ganha Condição Assustado (Spooked) para continuar. Falha dramática: ganha Abalado e o demônio fica imune por 24 horas. (Usar Castigo gera −3 em pontos de ruptura na cena e exige Determinação + Autocontrole com −1 cumulativo/dia para evitar Vício.)"
+    },
+    "Forjado no Fogo": {
+      "line": 9796,
+      "text": "Castigo (Forged in Fire). Custo: 1 Força de Vontade. Ação: Reflexiva. Duração: 1 cena.\nTorna o Lucifuge imune a dano de fogo (roupas e armaduras ainda queimam) e aos danos de Calor Extremo ou Inferno; reduz pela metade dano e penalidades de fumaça ou inalação.\nRepercussão: Sempre que exposto ao fogo ou Calor Extremo, a pele emite um leve brilho vermelho, impondo −2 em testes Sociais com a maioria das pessoas."
+    },
+    "Olhar do Penitente": {
+      "line": 9822,
+      "text": "Castigo (Gaze of the Penitent). Custo: 1 Força de Vontade. Parada: Raciocínio + Empatia vs. Determinação. Ação: Instantânea.\nSucesso: Inflige a Condição Culpado no alvo e concede +2 em testes Sociais contra ele pelo restante da cena. Sucesso Excepcional: Inflige Destroçado em vez de Culpado. Falha: Sem efeito. Falha Dramática: O próprio Lucifuge ganha a Condição Culpado."
+    },
+    "Fogo Infernal": {
+      "line": 9848,
+      "text": "Castigo (Hellfire). Custo: 1 ponto de dano letal. Ação: Instantânea.\nInvoca chamas infernais com cheiro de enxofre. Arremessada como ataque (Atletismo), atua como modificador +2 letal (armadura protege normalmente, mas pega fogo). De outra forma, incendeia o ambiente em tamanho de sala pequena no turno seguinte (Inclinação Ambiental Inferno), sem controle e ferindo o próprio usuário salvo se tiver Forjado no Fogo."
+    },
+    "Mandato do Inferno": {
+      "line": 9876,
+      "text": "Castigo (Mandate of Hell). Pré-requisito: Invocar o Abismo. Custo: nenhum ou 1 Força de Vontade. Parada: Presença + Intimidação vs. Resistência (+2 se souber o nome do demônio). Ação: Instantânea.\nSem FV: emite uma ordem simples e direta (poucas palavras). Com 1 FV: ordem complexa de até dois passos. Sucesso Excepcional: adiciona uma ordem ou passo. Falha: o demônio ignora. Falha Dramática: realiza exatamente o oposto."
+    },
+    "Sentir Fraqueza": {
+      "line": 9911,
+      "text": "Castigo (Sense Weakness). Custo: 1 Força de Vontade. Parada: Raciocínio + Empatia vs. Astúcia (Finesse). Ação: Instantânea.\nSucesso: Descobre a maior fraqueza do alvo pelo nome ou descrição: um de seus interditos (banes), um Poder Terrível que confira fraqueza ou o nome de um demônio infernal. Sucesso Excepcional: Ganha também a Condição Informado sobre o alvo. Falha: Nada. Falha Dramática: Ganha a Condição Assustado (Spooked)."
+    },
+    "Língua de Babel": {
+      "line": 9934,
+      "text": "Castigo (Tongue of Babel). Custo: nenhum. Ação: Instantânea. Duração: 1 cena.\nPermite falar e compreender qualquer idioma humano falado na Terra (não abrange escrita nem línguas sobrenaturais). Enquanto ativo, melhora em um nível a Impressão em manobras sociais."
+    },
+    "Água de Amon": {
+      "line": 10055,
+      "text": "Elixir (Amun's Water). Custo: 1 Força de Vontade. Parada base: Vigor + Elixir. Duração: 1 cena.\nTorna o alquimista invisível a olho nu, câmeras e eletrônicos (ações hostis quebram o efeito; percepção sobrenatural provoca Choque de Vontades). Sucesso Excepcional: atacar revela o caçador apenas à vítima.\nRepercussão: Efeito alucinógeno impõe −2 em todas as ações enquanto ativo."
+    },
+    "Sopro de Ma’at": {
+      "line": 10079,
+      "text": "Elixir (Breath of Ma'at). Custo: nenhum. Parada base: Vigor + Elixir. Duração: 1 cena.\nSuspende testes de ponto de ruptura durante o efeito; ao terminar, faz um único teste independentemente de quantos atos cometeu (+2 se estiver sob Vigilante ou Impiedoso). Sucesso Excepcional: 8-de-novo nesse teste.\nRepercussão: Se violar o Código sob o efeito, ganha automaticamente a Condição Desmoralizado mesmo se passar no ponto de ruptura."
+    },
+    "Sopro do Dragão": {
+      "line": 10102,
+      "text": "Elixir (Breath of the Dragon). Custo: 1 Força de Vontade. Parada: Vigor + Medicina vs. Vigor. Ação: Contestada.\nInala o pó prateado e expele gás tóxico que inflige a Inclinação grave Doente; o próximo ataque do caçador ganha +2 contundente acumulativo. Sucesso Excepcional: inflige a Inclinação grave Envenenado em vez de Doente."
+    },
+    "Pena de Bennu": {
+      "line": 10167,
+      "text": "Elixir (Bennu Feather). Custo: 1 Força de Vontade. Parada base: Vigor + Elixir.\nPara cada sucesso obtido na rolagem, cura 2 pontos de dano contundente ou 1 ponto de dano letal (da direita para a esquerda na trilha de Vitalidade)."
+    },
+    "Olho de Rá": {
+      "line": 10182,
+      "text": "Elixir (Eye of Ra). Custo: 1 Força de Vontade. Parada base: Vigor + Elixir. Duração: 1 cena.\nEm testes para perceber algo ou investigar durante a cena, alcança sucesso excepcional com 3 sucessos em vez de 5. Sucesso Excepcional na ativação: esses testes também ganham 8-de-novo."
+    },
+    "Incenso do Outro Mundo": {
+      "line": 10197,
+      "text": "Elixir (Incense of the Next World). Custo: 2 Força de Vontade. Duração: 1 cena (após 1 hora de meditação).\nDesprende a alma do corpo (que fica em coma), permitindo andar invisível e identificar fantasmas e espíritos (sem usar outros Dons; em combate usa Força de Vontade como Corpus — se zerar, retorna inconsciente e com Alma Abalada). Sucesso Excepcional: leva Dons ativos consigo.\nRepercussão: Se estiver longe do corpo ao fim da cena, sofre −2 em todos os testes na cena seguinte."
+    },
+    "Vapores Mesméricos": {
+      "line": 10230,
+      "text": "Elixir (Mesmeric Vapors). Custo: 1 Força de Vontade. Parada: Vigor + Presença vs. Determinação. Ação: Estendida e contestada (1 min por rolagem; alvo igual ao Vigor da vítima). Duração: 1 cena.\nA vítima fica maleável e responde a perguntas; tentativas de comandá-la ou manipulá-la ganham 8-de-novo pelo restante da cena. Falha: pode continuar sofrendo a Inclinação Drogado. Falha Dramática: sofre Doente (moderado) e o alvo desperta hostil.\nRepercussão: Cada uso exige teste de Autocontrole ou o alquimista ganha a Condição Viciado no próprio elixir."
+    },
+    "Marca da Foice": {
+      "line": 10315,
+      "text": "Perispiritismo (Mark of the Scythe). Iniciação obrigatória do Conselho dos Ossos (só pode ser aplicada em hospedeiro vivo): uma tatuagem invisível em forma de crânio na sola do pé permite aprender Dons de Perispiritismo.\nGastando 1 Força de Vontade, o caçador pode escrever mensagens efêmeras em qualquer superfície com o dedo ou instrumento, legíveis apenas por outros portadores da Marca."
+    },
+    "Escudo Áurico": {
+      "line": 10367,
+      "text": "Perispiritismo (Auric Shield). Custo: 1 Força de Vontade. Ação: Instantânea. Duração: 1 cena.\nQualquer Numen de fantasma ou Poder Terrível relacionado à morte ou à alma do caçador provoca Choque de Vontades. A aura concede Armadura 2 contra ataques físicos de fantasmas Materializados.\nRepercussão: Penalidade de −2 nas ações durante a cena seguinte ao uso."
+    },
+    "Poder Emprestado": {
+      "line": 10392,
+      "text": "Perispiritismo (Borrowed Power). Custo: 2 Força de Vontade (exige fantasma próximo). Parada: Vigor + Ocultismo (fantasma relutante contesta com Astúcia/Finesse). Ação: Instantânea.\nUsa um único Numen de fantasma da lista (Temor/Awe, Rajada/Blast, Drenar/Drain, Incendiário/Firestarter, Regenerar/Regenerate ou Velocidade/Speed), pagando Força de Vontade no lugar de Essência. Sucesso Excepcional: pode usar o Numen uma segunda vez. Falha: causa 1 contundente ao fantasma. Falha Dramática: −3 até o próximo nascer do sol.\nRepercussão: Tanto o caçador quanto o fantasma sofrem 1 dano letal, e o caçador ganha a Condição Aberto em relação ao fantasma na cena."
+    },
+    "Comandar Fantasma": {
+      "line": 10437,
+      "text": "Perispiritismo (Command Ghost). Pré-requisito: Fala dos Fantasmas. Custo: 1 Força de Vontade. Parada: Presença + Intimidação vs. Resistência. Ação: Instantânea.\nSucesso: Emite uma ordem simples de um passo ao fantasma (ex.: \"leve-me até sua âncora\", \"ataque aquele alvo\", \"saia daqui\"). Sucesso Excepcional: pode dar uma segunda ordem ao concluir a primeira. Falha: ignora. Falha Dramática: faz exatamente o oposto."
+    },
+    "Reflexo Sombrio": {
+      "line": 10475,
+      "text": "Perispiritismo (Dark Reflection). Custo: 1 Força de Vontade. Ação: Instantânea. Duração: 1 cena.\nProjeta visões do além em uma superfície refletora (espelho, água parada, vidro) para que todos os presentes vejam e possam ajudar a interpretar (funciona com Clarividência, Psicometria e Fala dos Fantasmas; não permite que os outros falem com fantasmas, mas ouvem se eles falarem)."
+    },
+    "Arma Efêmera": {
+      "line": 10506,
+      "text": "Perispiritismo (Ephemeral Weapon). Custo: 1 Força de Vontade. Ação: Instantânea. Duração: 1 cena.\nMolda uma arma branca de efêmera (dano 1L; 3L contra entidades efêmeras, ferindo-as mesmo sem estarem Manifestadas se o caçador conseguir vê-las).\nRepercussão: A cada uso, deve passar em Determinação + Ocultismo ou ganha a Condição Abalado."
+    },
+    "Expulsão": {
+      "line": 10534,
+      "text": "Perispiritismo (Expulsion). Custo: 1 Força de Vontade. Parada: Presença + Ocultismo (modificada por Integridade e tamanho da área). Ação: Instantânea. Duração: 1 dia.\nSucesso: Torna uma área delimitada um interdito (bane) para todos os fantasmas; se tiver a Condição Aberto, rebaixa para Âncora; fantasmas Manifestados se descorporificam. Sucesso Excepcional: rompe imediatamente a Âncora de um fantasma na área. Falha: falha. Falha Dramática: o caçador ganha a Condição Âncora para um fantasma local (ou atrai todos os fantasmas próximos)."
+    },
+    "Fala dos Fantasmas": {
+      "line": 10573,
+      "text": "Perispiritismo (Ghost Speech). Custo: 1 Força de Vontade. Ação: Instantânea. Duração: 1 cena.\nPermite enxergar e sentir todos os fantasmas no Crepúsculo na área; concentrando-se em um, conversa normalmente com ele (se partilharem idioma) e sente se há uma Âncora próxima.\nRepercussão: Atrai a atenção dos fantasmas ao seu redor."
+    },
+    "Conhecer a Morte": {
+      "line": 10599,
+      "text": "Perispiritismo (Know Death). Custo: 1 Força de Vontade. Parada: Raciocínio + Investigação vs. Autocontrole. Ação: Contestada.\nSucesso: Provoca um Choque de Vontades contra fantasmas e monstros mortos-vivos que ocultem sua natureza (invisibilidade ou aparência humana); vencendo, rompe a máscara (sem Sentido Incomum pode não saber o tipo exato). Sucesso Excepcional: identifica detalhes da natureza do monstro. Falha Dramática: vê morte onde não existe e ganha a Condição Assustado (Spooked)."
+    },
+    "Terceiro Olho": {
+      "line": 10671,
+      "text": "Perispiritismo / Conselho dos Ossos (Third Eye; listado no catálogo de VASCU). Custo: 1 Força de Vontade. Ação: Instantânea. Duração: 1 cena.\nAbre os sentidos ao sobrenatural: durante a cena, sucessos em pesquisa ou investigação para obter Pistas concedem 1 elemento adicional de Pista; em falha, a Pista não recebe a etiqueta Incompleta.\nRepercussão: Ao fim da cena, teste Autocontrole + Ocultismo ou ganha a Condição Abalado."
+    },
+    "Processo Wintergreen": {
+      "line": 10712,
+      "text": "Teleinformática (Wintergreen Process). Tratamento químico e terapêutico obrigatório para agentes VASCU desbloquearem Dons de Teleinformática (gratuito na criação; precisa ser repetido por um dia no laboratório sempre que o agente adquire novo Dom de Teleinformática). O esforço mental sobrecarrega o corpo, podendo causar sangramentos nasais ou dores de cabeça."
+    },
+    "Códice": {
+      "line": 10744,
+      "text": "Teleinformática (Codex). Custo: 1 ponto de dano letal e 1 Força de Vontade. Ação: Instantânea.\nReduz pela metade o tempo de uma única ação de pesquisa ou investigação (cruzando dados com tudo o que já leu) e obtém sucesso excepcional com 3 sucessos em vez de 5."
+    },
+    "Salão de Espelhos": {
+      "line": 10762,
+      "text": "Teleinformática (Hall of Mirrors). Custo: 1 ponto de dano letal. Parada: Raciocínio + Ocultismo. Ação: Estendida (5 min por rolagem; 5 sucessos necessários).\nSucesso: Faz uma pergunta específica sobre o futuro provável de um alvo até 1 semana adiante e ganha a Condição Informado sobre o sujeito. Sucesso Excepcional (na rolagem): escolhe Inspirado até o fim da sessão, pergunta adicional ou −2 min por rolagem. Falha: pode continuar com a Condição Tropeçou (Stumbled). Falha Dramática: ganha Culpado."
+    },
+    "Polígrafo": {
+      "line": 10815,
+      "text": "Teleinformática (Polygraph). Custo: 1 ponto de dano letal. Ação: Instantânea. Duração: 1 cena.\nSintoniza-se às emoções do alvo interrogado: durante interações sociais com ele na cena, obtém sucesso excepcional com 3 sucessos em vez de 5."
+    },
+    "Pós-cognição": {
+      "line": 10829,
+      "text": "Teleinformática (Postcognition). Custo: 1 ponto de dano letal (+1 FV opcional). Parada: Raciocínio + Investigação − tempo (mais de 1 dia: −1; 1 semana: −3; 1 ano: −5). Precisa estar no local do crime. Ação: Instantânea.\nSucesso: Ganha 1 Pista por sucesso sobre o crime; gastando 1 FV na ativação, revive os últimos 5 minutos pelos olhos da vítima e ganha também a Condição Informado. Falha Dramática: sofre um ponto de ruptura."
+    },
+    "Velocidade do Pensamento": {
+      "line": 10869,
+      "text": "Teleinformática (Speed of Thought). Custo: 1 ponto de dano letal. Ação: Reflexiva. Duração: 1 cena.\nMove-se imediatamente para o topo da Iniciativa e usa o maior valor entre Raciocínio e Destreza para calcular a Defesa (em vez do menor)."
+    },
+    "Garra": {
+      "line": 10885,
+      "text": "Teleinformática (Talon). Custo: 1 ponto de dano contundente. Parada: Determinação + Intimidação vs. Autocontrole. Ação: Contestada.\nSucesso: Ataque mental com modificador de arma 2B que inflige a Inclinação Traumatizado. Sucesso Excepcional: inflige Insensível em vez de Traumatizado. Falha: sem efeito. Falha Dramática: o próprio agente ganha a Condição Abalado."
+    },
+    "Marcar": {
+      "line": 10906,
+      "text": "Teleinformática (Tag). Custo: 1 Força de Vontade. Ação: Instantânea. Duração: 1 cena.\nProjeta os sentidos em qualquer câmera próxima ou pequeno animal (roedores/aves pequenas), saltando de um para outro em linha de visão para espionar um alvo (via de mão única). A célula ganha +2 para rastrear ou investigar a localização do alvo durante o poder, e o agente ganha a Condição Informado ao fim da cena.\nRepercussão: Sofre −2 em outras ações e não pode reagir à surpresa."
+    },
+    "Olhos do Diabo": {
+      "line": 11024,
+      "text": "Taumatecnologia (Devil's Eyes). Custo: 1 Força de Vontade. Ação: Instantânea. Duração: 1 cena.\nEnxerto ocular que sobrepõe a visão ao Crepúsculo (vê entidades efêmeras sem interagir) e dispara Choque de Vontades para enxergar alvos invisíveis. Com a Vantagem Sentido Incomum, pode abdicar da Condição Assustado para apontar exatamente a origem da sensação.\nRepercussão: Atrai a atenção de entidades efêmeras próximas. (Implantes Cheiron têm limite de Vigor + Tamanho.)"
+    },
+    "Mão da Glória": {
+      "line": 11097,
+      "text": "Taumatecnologia (Hand of Glory). Custo: 1 Força de Vontade. Parada: Presença + Ocultismo vs. Determinação + Tolerância Sobrenatural. Ação: Contestada. Duração: 1 cena.\nOs dedos da mão enxertada acendem em chama hipnótica (apaga-se apenas com leite de vaca): quem vê a luz sofre a Inclinação Imobilizado e esquece tudo o que ocorrer enquanto estiver sob o efeito (recupera memória/movimento 1 min após parar de ver; ataque ou ameaça quebra o transe). Enquanto ativa, −2 em destreza manual. Sucesso Excepcional: vítima precisa passar em Determinação ao ser atacada para quebrar. Falha Dramática: o usuário se imobiliza.\nRepercussão: A mão age por conta própria periodicamente (−2 numa cena por dia a critério do Narrador)."
+    },
+    "Enxame de Defesa Pessoal": {
+      "line": 11151,
+      "text": "Taumatecnologia (Personal Defense Swarm). Custo: 1 Força de Vontade. Ação: Instantânea. Duração: 1 cena.\nBolsa acima do pulso libera enxame mecanizado de insetos (não pode ser direcionado; fica a até 9 m; ataca quem for agressivo com 4 dados, dano 1L, Defesa 4, 4 de dano para desativar). Precisa cortar o braço para recolher antes do fim da cena (senão cai no chão).\nRepercussão: 1 dano letal ao ativar e +1 dano letal ao recolher."
+    },
+    "Nódulo Regenerativo": {
+      "line": 11184,
+      "text": "Taumatecnologia (Regenerative Nodule). Custo: nenhum. Ação: Instantânea (ou reflexiva antes de desmaiar por dano).\nCura 1 dano agravado a cada 2 dias, 1 letal a cada 15 minutos e 1 contundente por turno; ignora penalidades de ferimento enquanto ativo.\nRepercussão: Apenas uma vez por história. Cada contundente curado conta como 1 dia sem comida; cada letal, 1 dia sem comida nem água (se não comer, −3 em todas as ações)."
+    },
+    "Atenuador de Ressonância Sonora": {
+      "line": 11219,
+      "text": "Taumatecnologia (Sonic Resonance Attenuator). Custo: 1 Força de Vontade. Parada: Raciocínio + Empatia. Ação: Instantânea. Duração: 1 cena.\nFoca em qualquer som que saiba existir a até 9 m por sucesso, silenciando todo o resto. Sucesso Excepcional: capta conversas que não sabia estarem acontecendo. Falha Dramática: 1 dano letal por feedback.\nRepercussão: −2 para reagir ao ambiente imediato e fica sempre surpreso para ataques que não possa ver."
+    },
+    "Atenuador Temporal": {
+      "line": 11261,
+      "text": "Taumatecnologia (Time Attenuator). Custo: 1 Força de Vontade. Parada: Inteligência + Medicina. Ação: Instantânea. Duração: 1 cena.\nSucesso: Desacelera o tempo no próprio corpo — sangramentos, doenças, venenos e toxinas param de piorar, e não sofre novas Inclinações ou Condições. Sucesso Excepcional: ignora também efeitos negativos de Condições Persistentes. Falha Dramática: acelera um órgão vital, sofrendo 1 dano agravado.\nRepercussão: Enquanto ativo, não cura naturalmente nem recebe cura médica ou de outros Dons."
+    }
+  },
+  "vigil2Tactics": {
+    "Identificação": {
+      "line": 13884,
+      "text": "Os caçadores precisam evitar tirar conclusões precipitadas para não matar um inocente. Os atores secundários seguem o alvo, coletam provas e pesquisam; em seguida, o ator principal junta todas as peças. Se um ator secundário sofrer falha dramática, o alvo captura ou compromete esse caçador além dos efeitos normais.\n\nRequisitos: Ator principal com Ocultismo 2.\nAção: Instantânea e contestada; cada rolagem leva uma hora (inclusive a do ator principal).\nParadas de Dados: Principal — Inteligência + Ocultismo vs. Manipulação + Lábia + Potência. Secundários — Raciocínio + Investigação (coletar provas, 1/3, ou 0/3 se alguém seguir o alvo); Raciocínio + Furtividade (seguir o alvo, 1/1, ou 0/1 se alguém coletar provas); Raciocínio + Ocultismo (pesquisa, 0/3).\n\nSucesso: Descobre-se se o alvo é humano comum, caçador ou criatura sobrenatural (e, neste caso, o tipo de criatura), além de uma informação: uma Âncora, uma Aspiração, o local do covil/casa ou a identidade de alguém importante para ele. Todos ganham a Condição Informado sobre o alvo.\nSucesso Excepcional: Como sucesso, revelando duas informações específicas.\nFalha e Falha Dramática: O alvo percebe a investigação e surpreende um grupo de atores secundários com emboscada, poder sobrenatural automaticamente bem-sucedido ou circunstância desfavorável."
+    },
+    "Conhecimento de Monstros": {
+      "line": 13921,
+      "text": "Os atores secundários cobram favores, consultam especialistas, rastreiam fontes raras e pressionam informantes do submundo sobrenatural; depois, o ator principal mergulha nos livros para achar a chave contra a ameaça.\n\nRequisitos: Atores secundários com 2+ em uma Vantagem Social relevante (como Contatos ou Status em Pacto). Precisa pesquisar um tipo específico de monstro.\nAção: Estendida (1 hora por rolagem); sucessos necessários iguais ao dobro da Potência do monstro + modificador de +0 a +5 conforme tipo e raridade.\nParadas de Dados: Principal — Inteligência + Ocultismo. Secundários — Presença ou Manipulação + Socialização (favores/especialistas, 0/3); Determinação + Erudição, Investigação ou Informática (fontes raras, 1/3); Força ou Presença + Intimidação ou Manha (interrogatório, 0/2).\n\nSucesso: A cada rolagem bem-sucedida, os caçadores aprendem uma fraqueza geral do tipo de criatura, um Poder Terrível/capacidade comum ou algo sobre sua origem (não dados de um indivíduo específico, salvo ser único). O ator principal ganha a Condição Informado sobre o tipo de monstro.\nSucesso Excepcional: Como sucesso, revelando uma informação adicional e indicando se o espécime caçado segue o padrão comum ou difere dele.\nFalha e Falha Dramática: A informação obtida não é apenas errada, mas levará a resultados catastróficos quando usada."
+    },
+    "Traçar Perfil": {
+      "line": 13964,
+      "text": "Atores secundários ouvem testemunhas, invadem bancos de dados, tiram fotos incriminadoras ou vasculham registros públicos; o ator principal cruza os dados para vincular o alvo a uma identidade humana (vida passada, identidade falsa ou servo). Pelo menos dois atores secundários devem participar, e ao menos um fora de pesquisa. Falha dramática de secundário faz o alvo capturá-lo ou comprometê-lo.\n\nRequisitos: Ator principal com Empatia 2 e Investigação 2; secundários com 2+ na Habilidade usada. Conhecimento básico prévio do alvo.\nAção: Instantânea e contestada; todos gastam uma hora reunindo ou analisando dados antes de rolar.\nParadas de Dados: Principal — Inteligência + Investigação vs. Raciocínio + (Lábia ou Investigação) + Potência. Secundários — Presença ou Manipulação + Persuasão (testemunhas, 0/2); Inteligência + Informática (invasão digital, 0/2); Raciocínio + Furtividade ou Expressão (fotos, 0/1); Inteligência + Erudição ou Ocultismo (pesquisa, 1/3).\n\nSucesso: Identificam uma identidade humana ligada ao monstro e descobrem suas Âncoras, uma Aspiração, sua Potência e o nível de uma característica Mental ou Social à escolha dos jogadores.\nSucesso Excepcional: Como sucesso, podendo ainda fazer uma pergunta de sim ou não ao Narrador sobre a próxima ação provável do alvo.\nFalha e Falha Dramática: O monstro nota a investigação, planta pistas falsas apontando para a pessoa errada e obtém informações sobre um ator secundário como se tivesse traçado seu perfil."
+    },
+    "Varredura": {
+      "line": 14037,
+      "text": "Os atores secundários garantem acesso a cada cômodo e revelam passagens ocultas ou esconderijos; o ator principal faz a varredura final para garantir que o local está limpo (ou reagir imediatamente).\n\nAção: Instantânea (ou instantânea e contestada se houver inimigos escondidos).\nParadas de Dados: Principal — Raciocínio + Autocontrole (inimigos emboscados contestam com Raciocínio + Furtividade + Potência). Secundários — Força + Atletismo ou Destreza + Furto (abrir portas, 1/5); Raciocínio + Investigação ou Sobrevivência (localizar esconderijos/armadilhas, 0/5).\n\nSucesso: Se estiver limpo, confirma ausência de emboscadas ou armadilhas na cena e concede +2 de equipamento em Investigação no local. Se houver ameaça, evita armadilhas, revela todos os escondidos e concede +2 em Iniciativa, Deslocamento e Defesa no primeiro turno do combate.\nSucesso Excepcional: Como sucesso, mas os bônus de dados sobem para +3.\nFalha e Falha Dramática: O grupo perde algo crucial — cada inimigo ganha ataque surpresa/vantagem imediata, o ator principal dispara uma armadilha presente ou ataca por engano um prisioneiro/aliado (ignorando Defesa)."
+    },
+    "Tiro Localizado": {
+      "line": 14079,
+      "text": "Atores secundários induzem o alvo a expor um ponto vital e o seguram no lugar; o ator principal desfere o golpe certeiro com arma corpo a corpo ou à distância, aplicando a penalidade padrão de alvo específico.\n\nAção: Instantânea e resistida.\nParadas de Dados: Principal — Força + Armas Brancas ou Destreza + Armas de Fogo − Defesa do alvo (e penalidade de alvo específico). Secundários — Manipulação + Persuasão ou Lábia (isca, 1/2); Força + Briga (imobilizar, 1/2).\n\nSucesso: O oponente sofre a Inclinação apropriada para o local atingido, o ataque causa dano normal com +1 no modificador de arma e o alvo sofre penalidade na Iniciativa igual ao número de participantes pelo restante da cena.\nSucesso Excepcional: Como sucesso, e o Narrador oferece rendição imediata em troca de um desfecho não letal (captura, entrega de item etc.).\nFalha e Falha Dramática: O alvo se esquiva no último instante e o ator principal realiza um ataque reflexivo contra o ator secundário mais próximo, ignorando Defesa."
+    },
+    "Capturar": {
+      "line": 14115,
+      "text": "Os atores secundários encurralam o alvo e o derrubam para que o ator principal o prenda com cordas, correntes, caixas metálicas ou o que estiver à mão.\n\nAção: Instantânea e contestada.\nParadas de Dados: Principal — Destreza + Sobrevivência ou Ofícios vs. Destreza ou Força + Atletismo, ou Briga + Potência. Secundários — Raciocínio + Atletismo (encurralar, 1/3); Força + Briga (derrubar, 1/3).\n\nSucesso: O alvo sofre a Inclinação Imobilizado e penalidade igual ao número de participantes nas tentativas de se soltar.\nSucesso Excepcional: O alvo não pode sequer tentar se soltar pelo restante da cena.\nFalha e Falha Dramática: O alvo escapa (destruindo as amarras) e desfere um ataque reflexivo contra o caçador mais próximo sem Defesa — ou finge estar preso para escapar quando quiser."
+    },
+    "Imolação Controlada": {
+      "line": 14142,
+      "text": "O ator principal ateia fogo ao monstro e mantém a chama acesa; secundários impedem a fuga e evitam que o fogo se alastre.\n\nAção: Instantânea e contestada.\nParadas de Dados: Principal — Vigor + Armas de Fogo ou Atletismo vs. Vigor + Atletismo + Potência/Nível. Secundários — Raciocínio + Armas Brancas ou Briga (conter o monstro, 1/4); Raciocínio + Sobrevivência ou Ciência (conter o incêndio, 1/5).\n\nSucesso: O alvo pega fogo em tamanho fogueira e intensidade tocha, sofrendo também a Inclinação Cego. As chamas não se espalham e o alvo não consegue apagá-las. A célula pode repetir a disputa a cada turno; ao falhar ou parar, o fogo apaga imediatamente.\nSucesso Excepcional: O monstro continua queimando mesmo depois que os caçadores encerram a Tática.\nFalha e Falha Dramática: O alvo não pega fogo e todos os objetos inflamáveis próximos entram em combustão, impondo a Inclinação Ambiental Inferno."
+    },
+    "Encurralar": {
+      "line": 14173,
+      "text": "O ator principal ameaça o monstro para fazê-lo mover-se em seu Deslocamento total numa direção específica; secundários fecham rotas e o conduzem até um beco sem saída ou armadilha.\n\nRequisitos: Deve ocorrer em tempo de ação.\nAção: Instantânea e contestada.\nParadas de Dados: Principal — Força ou Manipulação + Intimidação vs. Autocontrole + Empatia + Potência/Nível. Secundários — Raciocínio + Autocontrole (manter o alvo à vista, 1/5); Manipulação + Lábia ou Sobrevivência (conduzir, 1/3).\n\nSucesso: O alvo vai para onde os caçadores desejam (repetindo o teste por turno se levar mais de um turno). Ao chegar, os jogadores podem declarar algo razoavelmente provável (como abrir uma porta ou perder linha de visão).\nSucesso Excepcional: Os caçadores cercam o monstro na chegada e um personagem escolhido faz uma ação instantânea imediata ignorando a Iniciativa.\nFalha e Falha Dramática: O monstro percebe a armadilha e realiza uma ação imediata ignorando a Iniciativa."
+    },
+    "Colheita": {
+      "line": 14207,
+      "text": "O ator principal extrai amostras de um monstro em campo enquanto secundários o seguram e orientam o procedimento.\n\nRequisitos: Qualquer ator com Ocultismo 2 e qualquer ator com uma Especialidade ligada ao tipo do monstro em qualquer Habilidade.\nAção: Instantânea e contestada.\nParadas de Dados: Principal — Destreza + Medicina vs. Força + (Atletismo ou Briga) + Potência. Secundários — Força + Briga (imobilizar, 1/3); Inteligência + Ocultismo (conhecimento, 1/2, ou 0/2 se já pesquisaram o monstro).\n\nSucesso: Coleta uma amostra (presa, frasco de sangue, glândula de veneno etc.). Repetindo a disputa por turno, coleta outra amostra por turno adicional. O ator principal ganha a Condição Informado sobre a criatura.\nSucesso Excepcional: Coleta no primeiro turno amostras iguais ao total de participantes ou imobiliza completamente o monstro (Inclinação Imobilizado).\nFalha e Falha Dramática: O monstro ataca o ator principal, infligindo a Inclinação Atordoado e escapando automaticamente de qualquer agarrão ou amarra."
+    },
+    "Atrair": {
+      "line": 14237,
+      "text": "Um ator secundário serve de isca (ou a apresenta) enquanto outros atraem o alvo com rituais ou boatos e ocultam a armadilha; quando tudo está pronto, o ator principal fecha o cerco.\n\nRequisitos: Qualquer ator com Ocultismo 2 e conhecimento de algo que atraia o alvo (Aspiração, fraqueza ou tipo de vítima favorita).\nAção: Instantânea e contestada (principal e isca: 1 turno; demais secundários: meia hora cada).\nParadas de Dados: Principal — Raciocínio + Autocontrole vs. Raciocínio + Autocontrole + Potência. Secundários — Presença + Persuasão ou Lábia (isca, 1/1); Manipulação + Ocultismo ou Manha (atrair, 1/2); Destreza + Furto (ocultar isca, 0/2).\n\nSucesso: O alvo cai no engodo e vai ao local escolhido. Se acionar armadilha física, é capturado automaticamente; se atacar, obtém surpresa; outras ações de um turno alcançam o efeito desejado. Porém, quem serviu de isca permanece ao alcance do braço do monstro (dentro da armadilha).\nSucesso Excepcional: O caçador-isca escapa da armadilha/linha de fogo e o monstro não pode atacá-lo por um turno inteiro.\nFalha e Falha Dramática: O monstro percebe a isca e prepara uma emboscada ou armadilha reversa contra os caçadores."
+    },
+    "Dispersar": {
+      "line": 14277,
+      "text": "Quando o plano desmorona, o ator principal coordena a retirada e o ponto de encontro; a maioria dos secundários acha rotas de fuga, enquanto um fica para trás para distrair a ameaça.\n\nAção: Instantânea e contestada.\nParadas de Dados: Principal — Raciocínio + Autocontrole vs. Raciocínio + Autocontrole + Potência. Secundários — Destreza + Furtividade (fuga, 1/5); Presença + Expressão ou Intimidação (distração, 1/1).\n\nSucesso: Todos exceto a distração escapam imediatamente sem mais dano ou risco, e o ator principal ganha a Condição Informado sobre a ameaça. Quem ficou para trás precisa se virar.\nSucesso Excepcional: Como sucesso, e o caçador que ficou para trás também encontra automaticamente saída após turnos iguais ao total de participantes.\nFalha e Falha Dramática: Escolha entre falhar totalmente (todos sofrem a Inclinação Abatido e ninguém foge) ou escapar deixando a ameaça capturar/derrubar a distração com intenção não letal."
+    },
+    "Descarga de Adrenalina": {
+      "line": 14313,
+      "text": "Os caçadores executam um ritual ou motivação coletiva — cânticos, bênçãos ou tradição pré-batalha — e o ator principal conduz o clímax que empurra todos além dos limites.\n\nAção: Instantânea.\nParadas de Dados: Principal — Presença + Expressão. Secundários — Determinação + Ocultismo (rito, 1/6, ou 0/6 se alguém motivar o grupo); Determinação + Empatia (motivação, 1/6, ou 0/6 se alguém fizer o rito).\n\nSucesso: Pela próxima cena completa, os participantes não desmaiam ao encher a Vitalidade de dano contundente e ignoram penalidades de ferimento. Recebem os sucessos do ator principal como bônus em todos os atributos de Resistência para resistir (não contestar) efeitos de medo ou dúvida (máximo +5 ou número de participantes, o que for maior).\nSucesso Excepcional: O ator principal pode conceder uma Condição benéfica a todos os participantes.\nFalha e Falha Dramática: O grupo entra em frenesi imprudente e todos sofrem a Inclinação Insano pela próxima cena inteira, sem poder encerrá-la cedo."
+    },
+    "Expor": {
+      "line": 14344,
+      "text": "Atores secundários fotografam, gravam câmeras de segurança e registram provas incriminadoras; o ator principal encurrala o alvo para chantageá-lo ou expô-lo diante das pessoas certas. Falha dramática de secundário faz o alvo capturá-lo ou comprometê-lo.\n\nRequisitos: Já conhecer ou poder descobrir facilmente identidade e natureza do alvo (Condição Informado, Tática prévia, Pistas etc.).\nAção: Instantânea e contestada (1 hora por rolagem secundária; 5 minutos para o ator principal).\nParadas de Dados: Principal — Raciocínio + Presença ou Manipulação vs. Manipulação + Lábia + Potência. Secundários — Raciocínio + Investigação ou Furtividade (reunir provas, 1/4); Raciocínio + Socialização (achar testemunhas-chave, 1/3).\n\nSucesso: Inflige ao alvo a Condição Pressionado/Chantageado (Leveraged, exigindo atender a dois pedidos para resolver) ou Notoriedade (melhora em +1 as impressões em manobras sociais com outros caçadores da área pelo restante da história).\nSucesso Excepcional: Como sucesso, e cada caçador ganha 1 círculo temporário em uma Vantagem relevante (Status, Mentor, Fama etc.) pelo restante da história.\nFalha e Falha Dramática: O alvo vira o jogo e todos os participantes recebem Pressionado ou Notoriedade."
+    },
+    "Libertar a Mente": {
+      "line": 14388,
+      "text": "O ator principal antagoniza o alvo para forçar seu subconsciente a reagir contra controle mental ou possessão, enquanto os secundários invocam laços de amizade e impedem interrupções. (Diferente de exorcismo ocultista, é um método social.)\n\nRequisitos: O alvo sofre efeito Mental ou Social sobrenatural que o faz agir contra os próprios interesses ou natureza.\nAção: Estendida e contestada (5 min por rolagem para efeitos de até uma cena; 1 hora para efeitos mais longos). Requer sucessos iguais ao dobro da Potência/Nível da criatura.\nParadas de Dados: Principal — Manipulação + Intimidação ou Lábia vs. Autocontrole + Determinação + Potência. Secundários — Presença + Persuasão ou Empatia (apelar às emoções, 1/2); Raciocínio + Briga, Armas Brancas ou Intimidação (controlar o ambiente, 0/3, sem dados extras — impede interrupções ou fuga; falha dramática impõe −1 cumulativo ao retomar).\n\nSucesso: O alvo gasta 1 ponto de Força de Vontade (se não puder, a Tática falha). Efeitos simples (Inclinações, ordens isoladas) terminam imediatamente; efeitos complexos/Condições são suprimidos pela cena e ganham forma alternativa de resolução; Condições Persistentes são suprimidas pela cena e concedem bônus igual à Determinação no próximo teste para encerrá-las.\nSucesso Excepcional: O jogador do alvo (ou Narrador) pode encerrar até efeitos complexos imediatamente (sem Batidas pela Condição).\nFalha e Falha Dramática: Os caçadores pioram o quadro: o alvo ataca alguém (ignorando Defesa) ou sofre efeito colateral/agravamento e foge da cena."
+    }
+  },
+  "vigil1Endowments": {
+    "Granada Equalizadora": {
+      "line": 11598,
+      "text": "Arsenal Avançado (Equalizer Grenade, renovável). Granada de pulsos luminosos que causam microconvulsões focadas no córtex ligado à metamorfose (inofensiva a humanos e a quem não muda de forma). Arremesso: Destreza + Atletismo. \"Dano\" 4 (rola 4 dados + 4): qualquer criatura viva a até 4,5 m cujo Tamanho seja menor que o total é impedida de mudar de forma por 5 turnos e volta à forma natural (mortos-vivos somam +2 ao Tamanho). Uso único; a TFV repõe uma por história (ou emergência via Raciocínio + Política)."
+    },
+    "Gungnir Multifuncional": {
+      "line": 11658,
+      "text": "Arsenal Avançado (Gungnir Multi-Function Targeting System, 3 ou 4 círculos). Submetralhadora (3) ou fuzil de assalto (4) com mira noturna, termal e câmera Kirlian (distingue vampiros frios, lobisomens quentes e auras de bruxos/psíquicos/possuídos; +1 círculo inclui visão etérica para fantasmas e espíritos). Anula penalidades de alcance médio, reduz à metade as de longo alcance e ignora luta às cegas. O computador de tiro trava o disparo contra alvos que não constam no banco sobrenatural (dificultando atingir servos mortais ou slashers)."
+    },
+    "Munição Etérica": {
+      "line": 11322,
+      "text": "Arsenal Avançado (Etheric Rounds, 1–5 círculos, renovável). Cada círculo fornece um carregador por sessão para uma arma específica (pode ser usada por qualquer pessoa sem chip RFID). Permite causar dano normal letal de arma de fogo contra fantasmas, espíritos e entidades incorpóreas manifestadas (não conta como item abençoado). Contra alvos corpóreos, sofre penalidade de −1."
+    },
+    "Proteção Abençoada": {
+      "line": 12134,
+      "text": "Bênção (Blessed Protection of St. Agrippina). Custo: 1 Força de Vontade. Parada: Determinação + Bênção (estendida, 1 min por rolagem; apressada = 1 turno com −1). Requer sucessos iguais às jardas quadradas da área (máximo 21 jardas de lado; vinculada a um marcador físico intacto).\nForça igual a Bênção (ou Bênção +1 contra um monstro específico). Subtrai essa Força da Presença/Poder da criatura para entrar (0 = impedida) e reduz seus Atributos de Poder (Força, Inteligência, Presença) enquanto estiver lá dentro. Dura 1 dia (geral) ou 1 semana (específica)."
+    },
+    "Santificação da Virgem": {
+      "line": 12353,
+      "text": "Bênção (Sanctification of the Blessed Virgin). Custo: 1 Força de Vontade (cena) ou 1 círculo permanente de FV (permanente). Parada: Moralidade + Bênção (estendida, 1 turno por rolagem; máximo igual à Moralidade). Cada círculo de item abençoado exige 3 sucessos (sucesso excepcional eleva em +1 círculo; falha dramática destrói o objeto). Modificadores: −2 profano, −1 comum, +0 religioso, +2 relíquia de santo."
+    },
+    "Familiar Crepuscular": {
+      "line": 12769,
+      "text": "Castigo (Twilight Familiar). O Lucifuge pode manter apenas um familiar por vez (Crepuscular ou Encarnado, escolhido ao aprender o rito). O familiar usa as regras de entidade/demônio do livro-base (3 círculos em Poderes Terríveis, 1 Interdito escolhido pelo Narrador e o próprio mestre como Âncora, sem limite de distância). Modificadores de manifestação variam de +3 (local profano) a −3 (solo sagrado)."
+    },
+    "Elixir do Coração Ardente": {
+      "line": 13537,
+      "text": "Elixir (Elixir of the Fiery Heart, 2 círculos). Ação: Instantânea. Líquido amarelado defumado que endurece o espírito contra o terror. Sucesso: pela cena, subtrai Elixir de testes para induzir medo (ou soma à Resistência contra ele). Sucesso Excepcional: imunidade total ao medo mundano. Falha: como 2 doses de álcool além do Vigor. Falha Dramática: veneno contundente Toxicidade 4."
+    },
+    "Arma de Último Recurso": {
+      "line": 14747,
+      "text": "Taumatecnologia (Weapon of Last Resort, 1 ou 2 círculos). Enxerto biológico ocultável: concede ataque de garras (Briga letal) ou mordida (1L após agarrão); por 2 círculos, concede ambos. Detectar quando não está em uso exige Raciocínio + Autocontrole com −4 (−2 se o observador suspeitar de implantes)."
+    },
+    "Invocar o Abismo": {
+      "line": 12655,
+      "text": "Castigo (Calling Forth the Pit). Custo: 1 ponto de dano letal. Parada: Manipulação + Ocultismo − Resistência. Ação: Estendida (30 min por rolagem; 10 sucessos necessários).\nConvoca um demônio infernal ou bane um de volta ao Inferno. Um demônio convocado age por conta própria (geralmente não ataca o Lucifuge, mas não poupa aliados) salvo uso imediato de Mandato do Inferno. Sucesso excepcional: reduz sucessos exigidos em Ocultismo, reduz tempo em 10 min ou concede 8-de-novo contra o demônio. Falha: ganha Condição Assustado (Spooked) para continuar. Falha dramática: ganha Abalado e o demônio fica imune por 24 horas. (Usar Castigo gera −3 em pontos de ruptura na cena e exige Determinação + Autocontrole com −1 cumulativo/dia para evitar Vício.) (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Forjado no Fogo": {
+      "line": 12655,
+      "text": "Castigo (Forged in Fire). Custo: 1 Força de Vontade. Ação: Reflexiva. Duração: 1 cena.\nTorna o Lucifuge imune a dano de fogo (roupas e armaduras ainda queimam) e aos danos de Calor Extremo ou Inferno; reduz pela metade dano e penalidades de fumaça ou inalação.\nRepercussão: Sempre que exposto ao fogo ou Calor Extremo, a pele emite um leve brilho vermelho, impondo −2 em testes Sociais com a maioria das pessoas. (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Olhar do Penitente": {
+      "line": 12951,
+      "text": "Castigo (Gaze of the Penitent). Custo: 1 Força de Vontade. Parada: Raciocínio + Empatia vs. Determinação. Ação: Instantânea.\nSucesso: Inflige a Condição Culpado no alvo e concede +2 em testes Sociais contra ele pelo restante da cena. Sucesso Excepcional: Inflige Destroçado em vez de Culpado. Falha: Sem efeito. Falha Dramática: O próprio Lucifuge ganha a Condição Culpado. (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Fogo Infernal": {
+      "line": 13122,
+      "text": "Castigo (Hellfire). Custo: 1 ponto de dano letal. Ação: Instantânea.\nInvoca chamas infernais com cheiro de enxofre. Arremessada como ataque (Atletismo), atua como modificador +2 letal (armadura protege normalmente, mas pega fogo). De outra forma, incendeia o ambiente em tamanho de sala pequena no turno seguinte (Inclinação Ambiental Inferno), sem controle e ferindo o próprio usuário salvo se tiver Forjado no Fogo. (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Mandato do Inferno": {
+      "line": 13101,
+      "text": "Castigo (Mandate of Hell). Pré-requisito: Invocar o Abismo. Custo: nenhum ou 1 Força de Vontade. Parada: Presença + Intimidação vs. Resistência (+2 se souber o nome do demônio). Ação: Instantânea.\nSem FV: emite uma ordem simples e direta (poucas palavras). Com 1 FV: ordem complexa de até dois passos. Sucesso Excepcional: adiciona uma ordem ou passo. Falha: o demônio ignora. Falha Dramática: realiza exatamente o oposto. (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Sentir Fraqueza": {
+      "line": 13122,
+      "text": "Castigo (Sense Weakness). Custo: 1 Força de Vontade. Parada: Raciocínio + Empatia vs. Astúcia (Finesse). Ação: Instantânea.\nSucesso: Descobre a maior fraqueza do alvo pelo nome ou descrição: um de seus interditos (banes), um Poder Terrível que confira fraqueza ou o nome de um demônio infernal. Sucesso Excepcional: Ganha também a Condição Informado sobre o alvo. Falha: Nada. Falha Dramática: Ganha a Condição Assustado (Spooked). (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Língua de Babel": {
+      "line": 13272,
+      "text": "Castigo (Tongue of Babel). Custo: nenhum. Ação: Instantânea. Duração: 1 cena.\nPermite falar e compreender qualquer idioma humano falado na Terra (não abrange escrita nem línguas sobrenaturais). Enquanto ativo, melhora em um nível a Impressão em manobras sociais. (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Dádiva de Lázaro": {
+      "line": 12245,
+      "text": "Bênção (The Boon of Lazarus). Total de sucessos alvo: 8. Custo: 1 círculo permanente de Força de Vontade (em vez de 1 ponto temporário). Parada base: Inteligência + Ocultismo + Bênção (ação estendida, 1 hora por rolagem).\nRealizado sobre um cadáver falecido há no máximo 5 minutos: retorna à vida com Vitalidade plena e sem Força de Vontade (não restaura membros amputados). Se iniciado após 5 minutos da morte, a pessoa retorna com a Condição Sem Alma (impossível de resolver). (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Proteção de Epipódio": {
+      "line": 12114,
+      "text": "Bênção (Epipodian Safeguard). Total de sucessos alvo: 7. Custo: 1 Força de Vontade. Parada base: Inteligência + Ocultismo + Bênção (ação estendida, 1 hora por rolagem). Duração: 1 dia.\nOração a Santo Epipódio para proteger a mente contra dominação por Poder Terrível, Numen ou habilidade sobrenatural. Concede bônus igual a Bênção (soma em testes contestados ou subtrai da parada atacante em resistidos). (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Bênção do Pastor": {
+      "line": 12404,
+      "text": "Bênção (Shepherd's Blessing). Total de sucessos alvo: 6. Custo: 1 Força de Vontade. Parada base: Inteligência + Ocultismo + Bênção (ação estendida, 1 hora por rolagem). Duração: 1 cena.\nAs pessoas veem o caçador, mas não registram sua presença nem desconfiam (câmeras ainda o gravam). Poderes sobrenaturais que revelem ilusões ou protejam contra efeitos mentais provocam um Choque de Vontades, somando Bênção à parada do caçador. (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Vade Retro Satana": {
+      "line": 12534,
+      "text": "Bênção (Vade Retro Satana). Total de sucessos alvo: 7 (contestado por Poder + Resistência). Custo: 1 Força de Vontade. Parada base: Inteligência + Ocultismo + Bênção (ação estendida, 1 hora por rolagem).\nOração de exorcismo que conta como exorcismo, abjuração, proteção ou aprisionamento bem-sucedido contra entidades efêmeras e ainda inflige dano letal igual ao índice de Bênção do caçador. (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Sopro do Dragão": {
+      "line": 13714,
+      "text": "Elixir (Breath of the Dragon). Custo: 1 Força de Vontade. Parada: Vigor + Medicina vs. Vigor. Ação: Contestada.\nInala o pó prateado e expele gás tóxico que inflige a Inclinação grave Doente; o próximo ataque do caçador ganha +2 contundente acumulativo. Sucesso Excepcional: inflige a Inclinação grave Envenenado em vez de Doente. (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    },
+    "Olho de Rá": {
+      "line": 13418,
+      "text": "Elixir (Eye of Ra). Custo: 1 Força de Vontade. Parada base: Vigor + Elixir. Duração: 1 cena.\nEm testes para perceber algo ou investigar durante a cena, alcança sucesso excepcional com 3 sucessos em vez de 5. Sucesso Excepcional na ativação: esses testes também ganham 8-de-novo. (Nota: texto de referência compilado da 2ª edição; ver linha indicada na 1ª edição para variações de Moralidade/parada.)"
+    }
+  },
+  "vigil1Tactics": {
+    "Imolação Controlada": {
+      "line": 17723,
+      "text": "Pré-requisitos: Todos — Autocontrole 2, Vigor 2, Sobrevivência 1. Parcial (1) — Armas de Fogo 3 (ou 2 com Especialidade Lança-Chamas) ou Atletismo 3 (ou 2 com Especialidade Arremesso) [ator principal]. Parcial (3) — Armas Brancas 2 [secundários]. Requer 4 participantes (até 6 dão +1 aos secundários; acima de 6 impõe −3 ao principal).\nParadas: Principal — Destreza + Armas de Fogo ou Atletismo (imolação); Raciocínio + Autocontrole (controle). Secundários — Raciocínio + Armas Brancas (imolação); Raciocínio + Sobrevivência (controle). Ação: Instantânea.\n\nOs secundários cercam o monstro com hastes/lanças longas enquanto o principal incendeia o alvo; nos turnos seguintes usam as paradas de controle para impedir que apague o fogo ou o espalhe.\nSucesso: Imolação — alvo pega fogo (dano conforme tipo de fogo por turno). Controle — permanece queimando sem se espalhar. Sucesso Excepcional: Imolação — +1 de dano por turno. Controle — fogo totalmente contido sem novos testes. Falha: Imolação — erra (pode incendiar arredores). Controle — criatura apaga as chamas. Falha Dramática: Imolação — falha catastrófica (pode explodir). Controle — fogo foge de controle.\nCusto: 15 Experiência Prática (12 Long Night, 10 Os Ascendentes)."
+    },
+    "Encurralar": {
+      "line": 17796,
+      "text": "Pré-requisitos: Todos — Intimidação 2, Determinação 2. Parcial (1) — Intimidação 3 ou Armas de Fogo/Briga/Armas Brancas 3. Requer 3 participantes (4+ dão +1 ao principal; 8+ dão +2).\nParadas: Principal — Presença + Intimidação. Secundários — Força ou Presença + Intimidação. Ação: Instantânea e contestada (alvo rola Determinação + Autocontrole reflexivamente).\n\nSucesso: O monstro foge na direção desejada pelos caçadores (Deslocamento ou 2× Deslocamento imediato se ainda não moveu). Sucesso Excepcional: Foge apavorado; a cada turno testa Determinação + Autocontrole ou só pode mover ou Esquivar. Falha: Não se intimida. Falha Dramática: Percebe o ponto mais fraco da linha.\nCusto: 14 Experiência Prática (11 The Union, 9 Força-Tarefa VALKYRIE)."
+    },
+    "Inutilizar Garras": {
+      "line": 17865,
+      "text": "Pré-requisitos: Todos — Autocontrole 2, Atletismo 2, Briga 1. Parcial (1) — Vantagem Desarmar ou Armas de Fogo 3 [principal]. Requer 2 participantes (4+ impõem −2 ao principal).\nParadas: Principal — Força + Armas Brancas ou Destreza + Armas de Fogo (−4 por alvo específico). Secundários — Destreza + Atletismo (isca; falha deixa o alvo atacá-lo sem Defesa). Ação: Instantânea.\n\nSucesso: Causa 1 dano por sucesso (máximo 3) e arruína a mão/garra (−5 para atacar com ela e inútil para manipulação fina até curar). Sucesso Excepcional: Com lâmina ou alto calibre, decepa a mão (5 pontos de dano). Falha: Erra. Falha Dramática: Ataca outro caçador (ignora Defesa, aplica armadura).\nCusto: 15 Experiência Prática (12 Loyalists of Thule, 10 Aegis Kai Doru)."
+    },
+    "Desprogramação": {
+      "line": 17936,
+      "text": "Pré-requisitos: Todos — Inteligência 2, Empatia 1 (ou Especialidade Psicologia em Medicina/Erudição). Parcial (1) — Manipulação 2, Persuasão 1 [principal]. Requer 2 participantes (máximo 3 por vez; secundários podem revezar).\nParadas: Principal — Manipulação + Persuasão. Secundários — Presença + Empatia. Ação: Estendida e contestada (1 hora por rolagem). Alvo resiste com Determinação + Vigor + sucessos do poder mental.\n\nO objetivo é acumular Determinação + Autocontrole + modificador do poder em sucessos (só conta nas horas em que iguala ou supera o alvo).\nSucesso: Ao atingir o total, liberta o alvo (que rola Determinação + Autocontrole ou adquire perturbação leve). Sucesso Excepcional: Se o alvo vencer, subtrai seu Vigor dos sucessos do grupo; se o principal vencer, alvo sofre −3 no próximo teste. Falha Dramática: Alvo entra em catatonia por 10 − (Determinação + Autocontrole) horas e acorda livre com perturbação leve; se for do principal, crê ter curado sem progresso.\nCusto: 13 Experiência Prática (10 patamar 2, 8 patamar 3)."
+    },
+    "Odontologia": {
+      "line": 18025,
+      "text": "Pré-requisitos: Todos — Força 2, Armas Brancas 1, Briga 1. Parcial (1) — Armas Brancas 2 [principal]. Parcial (1) — Briga 2 ou 1 com Especialidade Agarrar [secundários]. Requer 2 participantes (até 4 dão +1 por extra aos secundários).\nParadas: Principal — Força + Armas Brancas. Secundários — Força + Briga (após o alvo já estar agarrado). Ação: Instantânea.\n\nQuebra os dentes/mandíbula de um monstro agarrado (ou mira o nariz invertendo sucesso/excepcional).\nSucesso: 1 dano por sucesso; o alvo não pode morder nem falar claramente até curar todo o dano. Sucesso Excepcional: Também fica cego ou sem olfato até curar metade do dano (arredondado para cima; permanente se não curar sobrenaturalmente). Falha: Alvo pode tentar escapar do agarrão. Falha Dramática: Atinge outro caçador (ignora Defesa) e o alvo escapa.\nCusto: 14 Experiência Prática (11 Null Mysteriis, 9 Aegis Kai Doru)."
+    },
+    "Desaparecer": {
+      "line": 18100,
+      "text": "Pré-requisitos: Todos — Furtividade 2, Autocontrole 2. Parcial (1) — Expressão 2 [secundário isca]. Requer 2+ participantes (um secundário distrai enquanto vários principais fogem).\nParadas: Principais — Destreza + Furtividade (ou Raciocínio + Furtividade no exemplo). Secundário — Presença + Expressão. Ação: Instantânea e contestada contra Raciocínio + Autocontrole do oponente.\n\nSucesso: O monstro foca na isca tempo suficiente para os principais sumirem. Sucesso Excepcional: O monstro perde também a isca (se houver vários principais, isca testa Raciocínio + Furtividade reflexivamente). Falha: Vê para onde aquele principal fugiu. Falha Dramática: Percebe todos os fugitivos.\nCusto: 14 Experiência Prática (11 Network Zero, 9 Os Ascendentes)."
+    },
+    "Exorcismo": {
+      "line": 18184,
+      "text": "Pré-requisitos: Todos — Determinação 2, Autocontrole 2, Ocultismo 2. Parcial (1) — Moralidade 7, Ocultismo 3 (ou 2 com Especialidade Possessão ou Religião) [principal]. Requer 2+ participantes (alvo precisa estar imobilizado).\nParadas: Principal — Determinação + Autocontrole. Secundários — Vigor + Expressão. Entidade rola Poder + Resistência (ou parada de possessão). Ação: Estendida e contestada.\n\nFunciona contra qualquer possessão sobrenatural (não controle mental simples). A cada rolagem, quem tiver menos sucessos perde 1 Força de Vontade até um lado chegar a 0 (secundários não perdem FV).\nSucesso: Entidade perde 1 FV; em 0, liberta o hospedeiro. Sucesso Excepcional: Perdedor perde 2 FV (se vencer o exorcismo, expulsa a entidade da área). Falha: Principal perde 1 FV (em 0, colapsa). Falha Dramática: Entidade finge fugir, mas permanece oculta na mente do alvo.\nCusto: 16 Experiência Prática (13 Long Night, 11 Malleus Maleficarum)."
+    },
+    "Cortar os Tendões": {
+      "line": 18278,
+      "text": "Pré-requisitos: Todos — Destreza 2, Atletismo 2, Briga 1. Parcial (1) — Força 3, Armas Brancas 3 [principal]. Requer 2 participantes (5+ impõem −2 ao principal).\nParadas: Principal — Força + Armas Brancas (−5 por alvo específico e espessura). Secundários — Presença + Atletismo (falha permite ao monstro atacar o secundário sem Defesa). Ação: Instantânea.\n\nSucesso: Causa 1 dano por sucesso e reduz o Deslocamento em três quartos (bípedes) ou metade (quadrúpedes) até curar todo o dano. Sucesso Excepcional: Mais dano. Falha: Erra. Falha Dramática: Atinge o caçador mais próximo (ignora Defesa, aplica armadura).\nCusto: 15 Experiência Prática (12 The Union, 10 A Lucifuge)."
+    },
+    "Colheita": {
+      "line": 18344,
+      "text": "Pré-requisitos: Todos — Inteligência 2, Autocontrole 2, Ocultismo 2. Parcial (1) — Ocultismo 4 (ou 3 com Especialidade no monstro). Parcial (1) — Medicina 2 [principal]. Requer 3 participantes (acima de 5 impõe −1 a todos).\nParadas: Principal — Autocontrole + Medicina. Secundários — Raciocínio + Ocultismo (1 conselheiro); Força + Briga (demais, agarrando). Ação: Instantânea e contestada contra Força + Briga do alvo.\n\nSucesso: Coleta uma amostra viável de um monstro vivo (repetir no turno seguinte custa 1 FV por caçador). Sucesso Excepcional: Permite repetir no próximo turno sem custo de FV ou imobiliza completamente o alvo. Falha: Amostra inutilizada (tentar novamente custa 1 FV por caçador). Falha Dramática: Monstro escapa e desfere ataque reflexivo contra o principal sem Defesa.\nCusto: 16 Experiência Prática (13 Ashwood Abbey, 11 Grupo Cheiron)."
+    },
+    "Medições": {
+      "line": 18498,
+      "text": "Pré-requisitos: Todos — Raciocínio 2, Ciência 2. Parcial (1) — Erudição 2 ou Informática 2. Parcial (1) — Ciência 3. Requer 2+ participantes.\nParadas: Principal — Inteligência + Ciência. Secundários — Raciocínio + Furtividade (falha permite teste de percepção do monstro). Ação: Estendida (1 turno por rolagem).\n\nSucesso: Após ao menos 3 horas analisando os dados coletados, os caçadores recebem uma parada bônus igual ao dobro dos sucessos para aplicar em qualquer teste no confronto contra aquela criatura. Falha: Nenhum dado útil. Falha Dramática: Dados perigosamente enganosos — o Narrador recebe 10 dados de penalidade para distribuir contra a célula no primeiro confronto.\nCusto: 14 Experiência Prática (11 Null Mysteriis, 9 Grupo Cheiron)."
+    },
+    "Apoio Moral": {
+      "line": 18585,
+      "text": "Pré-requisitos: Todos — Determinação 2, Empatia 1. Parcial (1) — Presença ou Manipulação 3, Empatia 2 [principal]. Requer 2+ participantes.\nParadas: Principal — Manipulação ou Presença + Empatia. Secundários — Raciocínio + Expressão. Ação: Instantânea.\n\nRealizada antes do confronto para blindar a célula contra manipulação mental/emocional (não remove efeitos já existentes).\nSucesso: Pela próxima cena, os sucessos do principal somam-se às características de Resistência dos caçadores contra ataques mentais e emocionais sobrenaturais. Sucesso Excepcional: Cada participante ainda recupera 1 ponto de Força de Vontade. Falha: Sem efeito. Falha Dramática: Célula desmoralizada (−1 FV por membro e −2 em todas as Táticas por 24 horas).\nCusto: 13 Experiência Prática (10 pactos patamar 2, 8 conspirações patamar 3)."
+    }
+  }
+}
