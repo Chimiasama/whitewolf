@@ -66,9 +66,37 @@ test('Geist 2 disponibiliza Fardo, Chaves e Cerimônias na mesma ficha', async (
   await page.getByRole('button', { name: 'Vantagens', exact: true }).click();
   await page.getByLabel('Fardo', { exact: true }).selectOption('Enlutado');
   await page.getByLabel('Chave inata', { exact: true }).selectOption('Vento Frio');
+  await page.getByRole('button', { name: 'Consultar Vento Frio' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Atributo de Desbloqueio: Determinação');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Consultar Ossuário' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Erguer o Ossuário');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Consultar Fazer a Passagem' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Cerimônia inata');
+  await page.keyboard.press('Escape');
   await page.getByLabel('Cerimônias do livro').selectOption('Armadilha de Fantasmas');
   await page.getByRole('button', { name: 'Adicionar do livro' }).click();
   await page.getByRole('button', { name: 'Revisão', exact: true }).click();
   await expect(page.getByText('Armadilha de Fantasmas 2', { exact: true })).toBeVisible();
   await expect(page.getByText('Vento Frio', { exact: true })).toBeVisible();
+});
+
+test('Geist 2 possui todos os 10 Assombrações, 9 Chaves e 20 Cerimônias completos sem asteriscos', async () => {
+  const { default: geist2 } = await import('../data/geist2PowerTexts.json', { with: { type: 'json' } });
+  const names = [
+    ...Object.keys(geist2.haunts),
+    ...Object.keys(geist2.keys),
+    ...Object.keys(geist2.ceremonies),
+  ];
+  expect(Object.keys(geist2.haunts)).toHaveLength(10);
+  expect(Object.keys(geist2.keys)).toHaveLength(9);
+  expect(Object.keys(geist2.ceremonies)).toHaveLength(20);
+  for (const name of names) {
+    const ref = revisedTemplateReference('geist2', name);
+    expect(ref, `Referência ausente: ${name}`).toBeTruthy();
+    expect(ref!.text.length, `Texto curto: ${name}`).toBeGreaterThanOrEqual(450);
+    expect(ref!.text, `Asterisco cru em ${name}`).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, `sourceUrl ausente: ${name}`).toMatch(/Geist%20the%20Sin%20Eaters%202ed.*#L\d+-L\d+$/);
+  }
 });

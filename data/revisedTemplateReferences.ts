@@ -1,5 +1,12 @@
 import awakeningSpells from './awakening2Spells.json' with { type: 'json' };
+import geist2Powers from './geist2PowerTexts.json' with { type: 'json' };
 import { geistBurdens, hasMageOrder, mageOrders, magePaths, type RevisedTemplateEdition } from '../lib/revisedTemplates';
+
+const geist2BookBase = 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Geist%20the%20Sin%20Eaters%202ed%20%28Cr%C3%B4nica%20das%20Trevas%29';
+type Geist2PowerEntry = { first: number; last: number; text: string };
+const geist2Haunts: Record<string, Geist2PowerEntry> = geist2Powers.haunts;
+const geist2Keys: Record<string, Geist2PowerEntry> = geist2Powers.keys;
+const geist2Ceremonies: Record<string, Geist2PowerEntry> = geist2Powers.ceremonies;
 
 const mageReference: Record<string, string> = {
   'Criação de personagem': 'Crie o Conceito, Virtude, Vício e três Aspirações. Priorize Atributos, distribua 5/4/3 pontos. Priorize Habilidades, distribua 11/7/4 pontos. Escolha três Especializações de Habilidade.\n\nDepois aplique o modelo Desperto: Senda, Ordem, Nimbus, ferramenta dedicada, seis círculos de Arcanos, três Clássicos, Gnose, Obsessões e Praxes. A Ordem concede os benefícios de Status, Língua Sublime e Ocultismo. Aplique o ponto gratuito de Resistência antes de calcular as características derivadas.',
@@ -18,22 +25,15 @@ const geistReference: Record<string, string> = {
   'Geist Temível': 'Seu Geist vinculado começa no Posto 4.',
   Experiência: 'Atributo: 4. Habilidade: 2. Especialidade: 1. Vantagem: 1. Assombração de afinidade: 3. Outra Assombração: 4. Cerimônia: 2. Sinergia: 5. Experiências de Sinergia são reservadas à Sinergia e Experiências de Krewe aos traços do grupo.',
 };
-const hauntReferences: Record<string, string> = {
-  Ossuário: 'Estende a consciência do Devorador por um lugar saturado de Plasma. No efeito básico, ele percebe a disposição do local, onde estão seus ocupantes e quais estão vivos ou mortos.',
-  Membrana: 'Une Devorador e Geist em um só corpo e uma só mente enquanto a Assombração está ativa.',
-  Maldição: 'Marca alguém com uma pequena quantidade de Plasma visível no Crepúsculo. A marca altera as circunstâncias ao redor do alvo.',
-  Lamento: 'As vozes dos mortos se unem à voz do Devorador, que ganha uma qualidade sobrenatural quando ele fala ou canta.',
-  Marionete: 'Liga o Devorador a objetos ou criaturas por fios de Plasma para movê-los. As aplicações mais avançadas ampliam o alcance desse controle.',
-  Memória: 'Dá corpo a acontecimentos passados, permitindo que o Devorador vivencie vestígios de mortes e dos eventos que levaram a elas.',
-  Oráculo: 'Usa a ligação do Devorador com os mortos para revelar vislumbres e informações ocultas.',
-  Fúria: 'O Geist envolve o corpo do Devorador, manifestando uma forma sobrenatural de ataque definida pelo jogador.',
-  Mortalha: 'Envolve o Devorador em Plasma e lhe dá uma aparência espectral. Seus níveis superiores afrouxam a ligação com o mundo material.',
-  Túmulo: 'Reconstitui coisas tocadas pela morte a partir de uma representação simbólica daquilo que foi perdido.',
-};
-const keyAttributes: Record<string, string> = {
-  Bestas: 'Raciocínio', Sangue: 'Presença', Acaso: 'Destreza', 'Vento Frio': 'Determinação',
-  'Águas Profundas': 'Manipulação', Doença: 'Vigor', 'Terra de Sepultura': 'Força', 'Chama da Pira': 'Inteligência', Quietude: 'Autocontrole',
-};
+function geist2PowerRef(name: string, entry: Geist2PowerEntry) {
+  return {
+    title: name,
+    text: entry.text,
+    source: `Geist: The Sin-Eaters 2ª edição · linhas ${entry.first}–${entry.last}`,
+    sourceUrl: `${geist2BookBase}#L${entry.first}-L${entry.last}`,
+    language: 'pt-BR' as const,
+  };
+}
 export function revisedTemplateReference(edition: RevisedTemplateEdition, name: string) {
   const mage = edition === 'awakening2';
   const source = mage ? 'Mago: O Despertar 2ª edição · pp. 85–90 e 118' : 'Geist: The Sin-Eaters 2ª edição · pp. 71–78 e 85–89';
@@ -46,13 +46,9 @@ export function revisedTemplateReference(edition: RevisedTemplateEdition, name: 
   if (mage && Object.hasOwn(mageOrders, name)) text = hasMageOrder(name)
     ? `Habilidades Clássicas: ${mageOrders[name].join(', ')}. A filiação fornece Status 1, Língua Sublime e um círculo de Ocultismo.`
     : 'Um Mago Inominável não recebe os benefícios de filiação a uma Ordem.';
-  if (!mage && Object.hasOwn(hauntReferences, name)) return {
-    title: name, text: hauntReferences[name], source: 'Geist: The Sin-Eaters 2ª edição · pp. 100–120', language: 'pt-BR' as const,
-  };
-  if (!mage && Object.hasOwn(keyAttributes, name)) return {
-    title: name, text: 'Atributo de Desbloqueio: ' + keyAttributes[name] + '. Ao desbloquear uma Assombração, some esse Atributo à parada indicada e ganhe Plasma igual ao seu nível. Cada Chave traz sua própria Ruína.',
-    source: 'Geist: The Sin-Eaters 2ª edição · pp. 121–124', language: 'pt-BR' as const,
-  };
+  if (!mage && Object.hasOwn(geist2Haunts, name)) return geist2PowerRef(name, geist2Haunts[name]);
+  if (!mage && Object.hasOwn(geist2Keys, name)) return geist2PowerRef(name, geist2Keys[name]);
+  if (!mage && Object.hasOwn(geist2Ceremonies, name)) return geist2PowerRef(name, geist2Ceremonies[name]);
   if (!mage && Object.hasOwn(geistBurdens, name)) text = `Afinidades: ${geistBurdens[name].join(', ')}. Registre uma Aspiração específica do Fardo além das três iniciais.`;
   return text ? { title: name, text, source, language: 'pt-BR' as const } : undefined;
 }

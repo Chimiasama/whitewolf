@@ -116,15 +116,16 @@ export function RevisedTemplate({ character, update, field, label, help, meritLe
       </fieldset>
       <fieldset className="classic-group space-y-2">
         <legend>Cerimônias {help('Cerimônias')}</legend>
-        <p>Inatas: Conceder Regalia, Vincular a Krewe, Porta-voz dos Mortos e Fazer a Passagem. Conserve os requisitos de cada uma.</p>
-        {t.ceremonies.map((item, index) => <div key={index} className="flex flex-wrap gap-2">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1">Inatas: {(['Conceder Regalia', 'Vincular a Krewe', 'Porta-voz dos Mortos', 'Fazer a Passagem'] as const).map(name => <span key={name} className="inline-flex items-center gap-1">{name}{help(name)}</span>)}</p>
+        {t.ceremonies.map((item, index) => <div key={index} className="flex flex-wrap items-end gap-2">
           {input(`Cerimônia ${index + 1}`, item.name, name => change({ ceremonies: t.ceremonies.map((other, at) => at === index ? { ...item, name } : other) }))}
+          {help(item.name)}
           <label>Círculo<select className={field} value={item.dots} onChange={event => change({ ceremonies: t.ceremonies.map((other, at) => at === index ? { ...item, dots: Number(event.target.value) } : other) })}>
             {[1,2,3,4,5].filter(level => level <= item.dots + meritLeft || level === item.dots).map(level => <option key={level}>{level}</option>)}
           </select></label>
           <button type="button" className={button} onClick={() => change({ ceremonies: t.ceremonies.filter((_, at) => at !== index) })}>Remover</button>
         </div>)}
-        {select('Cerimônias do livro', ceremonyChoice, availableCeremonies, setCeremonyChoice)}
+        {select('Cerimônias do livro', ceremonyChoice, availableCeremonies, setCeremonyChoice)}{ceremonyChoice && help(ceremonyChoice)}
         <button type="button" className={button} disabled={!availableCeremonies.includes(ceremonyChoice)} onClick={() => {
           change({ ceremonies: [...t.ceremonies, { name: ceremonyChoice, dots: geistCeremonies[ceremonyChoice] }] });
           setCeremonyChoice('');
