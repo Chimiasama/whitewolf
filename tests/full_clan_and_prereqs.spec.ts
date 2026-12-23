@@ -184,12 +184,15 @@ test('W5 Wyrmtide possui 8 Dons, 6 Talismãs e 3 Loresheets em PT-BR acessíveis
   await expect(page.getByText(/Ficha de Conhecimento · Zhyzhak/)).toBeVisible();
 });
 
-test('Exalted 3e possui 854/854 metadados PT-BR e 200 Encantos de Combate/Ocultismo com texto completo', async () => {
+test('Exalted 3e possui 854/854 metadados PT-BR e 100% dos Encantos com efeito completo (769 overrides)', async () => {
   const { exaltedReference, solarMerits } = await import('../data/exaltedReferences');
+  const { solarCharms } = await import('../data/exaltedCharms');
   const meta = (await import('../data/exalted3CharmMeta.json', { with: { type: 'json' } })).default;
   const texts = (await import('../data/exalted3CharmTexts.json', { with: { type: 'json' } })).default;
   expect(Object.keys(meta)).toHaveLength(854);
-  expect(Object.keys(texts)).toHaveLength(200);
+  expect(Object.keys(texts)).toHaveLength(769);
+  const shortWithoutOverride = solarCharms.exalted3.filter(c => !(c.name in texts) && c.text.trim().length < 80);
+  expect(shortWithoutOverride).toHaveLength(0);
   for (const name of Object.keys(texts)) {
     expect(texts[name as keyof typeof texts]).not.toMatch(/\*/);
   }
@@ -207,6 +210,20 @@ test('Exalted 3e possui 854/854 metadados PT-BR e 200 Encantos de Combate/Oculti
   expect(exaltedReference(e3, 'Martelo do Trovão Celestial')?.text).toContain('derruba o alvo');
   expect(exaltedReference(e3, 'Chacram Solar Flamejante')?.text).toContain('criaturas noturnas');
   expect(exaltedReference(e3, 'Previsão do Visionário da Batalha')?.text).toContain('dois estratagemas');
+  expect(exaltedReference(e3, 'Forma do Tigre')?.text).toContain('ataques de desgaste');
+  expect(exaltedReference(e3, 'Técnica da Flecha Fantasma')?.text).toContain('flechas físicas');
+  expect(exaltedReference(e3, 'Técnica de Moldar a Wyld')?.text).toContain('Wyld Profundo');
+  expect(exaltedReference(e3, 'Represália da Alma')?.text).toContain('impede a morte');
+  expect(exaltedReference(e3, 'Luvas de Anima Nula')?.text).toContain('Garra Infalível de Raiton');
+  expect(exaltedReference(e3, 'Ação que Confere Ordem')?.text).toContain('baluarte da Criação');
+  expect(exaltedReference(e3, 'Bênção das Profundezas Negras')?.text).toContain('nunca morre submerso');
+  expect(exaltedReference(e3, 'Técnicas do Cavaleiro Mestre')?.text).toContain('três técnicas equestres');
+  expect(exaltedReference(e3, 'Disciplina de Retecer Memórias')?.text).toContain('narrativa tão plausível');
+  expect(exaltedReference(e3, 'Poder Marcante que Sustenta a Alma')?.text).toContain('Força de Vontade');
+  expect(exaltedReference(e3, 'Fuzilaria que Varre o Convés')?.text).toContain('manobra de bordada');
+  expect(exaltedReference(e3, 'Método do Fascínio Inquebrável')?.text).toContain('impede os ouvintes');
+  expect(exaltedReference(e3, 'Presença Radiante Majestosa')?.text).toContain('Força de Vontade temporária');
+  expect(exaltedReference(e3, 'Técnica do Milagre da Morsa')?.text).toContain('Artefato de 2 pontos');
 
   const e2 = newExalted('exalted2');
   const spellRef2 = exaltedReference(e2, 'Morte das Borboletas de Obsidiana');
