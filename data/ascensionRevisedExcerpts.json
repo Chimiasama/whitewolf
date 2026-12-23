@@ -1,0 +1,130 @@
+{
+  "Aliados": {
+    "title": "Aliados",
+    "text": "Aliados são pessoas (ou outras criaturas) dispostas a ajudar seu personagem — amigos, patrocinadores anônimos ou alguém para quem o mago prestou um favor. Cada ponto fornece um aliado ou aumenta a utilidade de outro. Geralmente são Adormecidos; embora possam perceber que o personagem se envolve com coisas estranhas, raramente conhecem a sociedade mágica.\n\nOs aliados são mais úteis para dar uma mão, oferecer abrigo ou acesso a informações, produtos e serviços. Têm personalidades e objetivos próprios e, de vez em quando, podem pedir favores ou causar problemas.\n\n• Um aliado de poder moderado.\n•• Dois aliados ou um mais poderoso.\n••• Três aliados ou uma combinação de aliados mais poderosos.\n•••• Quatro aliados ou uma combinação de aliados mais poderosos.\n••••• Cinco aliados ou uma combinação de aliados mais poderosos.",
+    "details": ["Antecedente de Mago: A Ascensão — 3ª edição Revisada (cap. 3, p. 117)"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, p. 117",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8101",
+    "language": "pt-BR"
+  },
+  "Arcano": {
+    "title": "Arcano",
+    "text": "Por caminharem nas fronteiras da realidade, alguns magos escapam naturalmente da percepção dos Adormecidos. Arcanum não os torna invisíveis, mas menos dignos de nota: registros desaparecem, testemunhas fornecem descrições conflitantes e esquecem seu nome. Não funciona voluntariamente (mas o mago pode abafar o efeito se desejar) e não ajuda quando o personagem chama atenção diretamente ou está em combate.\n\nSome seu nível de Arcanum às Paradas de Dados de Furtividade; seus oponentes reduzem Percepção ou Investigação em dados iguais ao seu Arcanum. Traços extremamente incomuns (como cabelo roxo ou perna manca) dificultam o efeito.\n\n• Mistura-se com a multidão.\n•• Fácil de esquecer.\n••• Quase imperceptível aos estranhos.\n•••• Existem poucos registros, documentos ou fotos sobre você, e as pessoas não concordam sobre sua aparência.\n••••• Na mente das outras pessoas, você nem existe.",
+    "details": ["Bônus: +Arcano em Furtividade; -Arcano em Percepção/Investigação alheias quando discreto"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, p. 117",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8128",
+    "language": "pt-BR"
+  },
+  "Avatar": {
+    "title": "Avatar",
+    "text": "Todos os magos possuem um Avatar Desperto, por meio do qual alteram a realidade. A força do Avatar afeta diretamente o nível inicial de Quintessência e determina quanta Quintessência o mago pode absorver e canalizar em um único Efeito ou turno.\n\nSempre que a Quintessência cair abaixo do nível de Avatar, o mago pode meditar em um Nodo por pelo menos uma hora: role Percepção + Meditação (dif. 7) por hora; cada sucesso recupera 1 ponto de Quintessência, até o máximo de seu nível de Avatar por sessão. A Quintessência pessoal armazenada no Avatar não pode ser arrancada com mágica de Primórdio.\n\n• Pode recuperar/gastar 1 ponto de Quintessência.\n•• Pode recuperar/gastar 2 pontos de Quintessência.\n••• Pode recuperar/gastar 3 pontos de Quintessência.\n•••• Pode recuperar/gastar 4 pontos de Quintessência.\n••••• Pode recuperar/gastar 5 pontos de Quintessência.",
+    "details": ["Recuperação em Nodo: Percepção + Meditação (dif. 7)", "Limite por turno/sessão: igual ao nível de Avatar"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, pp. 117–118",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8152",
+    "language": "pt-BR"
+  },
+  "Biblioteca": {
+    "title": "Biblioteca",
+    "text": "Acesso a uma grande variedade de informações mundanas ou místicas — livros, pergaminhos antigos, bancos de dados ou amigos eruditos. Especialmente útil para assuntos extraterrenos, conhecimento de Esferas ou tópicos especializados.\n\nFaça um teste de Atributo Mental + Biblioteca para pesquisar um tópico arcano ou obscuro. Uma cabala pode compartilhar uma biblioteca conjunta: o nível efetivo é igual ao maior nível do grupo mais um por Biblioteca adicional (a critério do Narrador).\n\n• Alguns tratados da Nova Era.\n•• Sua biblioteca é 90% moda e 10% substância.\n••• Numerosos textos úteis.\n•••• Uma coleção invejável, tanto ocultista quanto mundana.\n••••• Capaz de acessar culturas, segredos perdidos, sabedoria comum e fatos obscuros.",
+    "details": ["Teste de pesquisa: Atributo Mental + Biblioteca"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, p. 120",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8480",
+    "language": "pt-BR"
+  },
+  "Contatos": {
+    "title": "Contatos",
+    "text": "Conhecidos casuais provenientes do modo de vida do mago que fornecem informações sobre acontecimentos, pessoas ou estranhezas na área. Não são tão confiáveis quanto Aliados, mas sabem ouvir os boatos das ruas. Contatos casuais fora de sua área exigem dificuldade maior, pagamento adiantado ou prova de intenções.\n\nAo utilizar Contatos, teste Atributo Social + Contatos (dificuldade conforme a informação desejada). Uma falha significa que o contato não sabe; falha crítica indica mentira ou traição.\n\n• Um contato.\n•• Dois contatos.\n••• Três contatos.\n•••• Quatro contatos.\n••••• Cinco contatos.",
+    "details": ["Teste: Atributo Social + Contatos"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, pp. 118–119",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8244",
+    "language": "pt-BR"
+  },
+  "Destino": {
+    "title": "Destino",
+    "text": "A sina do mago é conhecida, ainda que de modo vago, por profecia, visão ou sentimento de grandeza. Saber que deve realizar grandes feitos aumenta sua resolução: uma vez por história (não por sessão), se encarar um fim que contrarie seu destino, role Destino (dificuldade 8). Cada sucesso recupera 1 ponto de Força de Vontade gasto para evitar uma morte medíocre.\n\nO Narrador pode negar o teste se o perigo se encaixar diretamente nos critérios da Sina do personagem. Quando o destino é consumado, este Antecedente é perdido.\n\n• Um destino menor (jogue 1 dado).\n•• Um destino impressionante (jogue 2 dados).\n••• Um destino crucial (jogue 3 dados).\n•••• Um destino que mudará o mundo (jogue 4 dados).\n••••• Um destino que abalará a Terra (jogue 5 dados).",
+    "details": ["Teste: Destino (dif. 8), uma vez por história"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, pp. 119–120",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8305",
+    "language": "pt-BR"
+  },
+  "Influência": {
+    "title": "Influência",
+    "text": "Poder político, empresarial, religioso ou baseado em fama que permite ao mago orientar certas correntes da sociedade mortal, executar tarefas ou bloquear atividades alheias. Pode ser combinado com Características Sociais para favores especiais ou Mentais para coleta de informações; Carisma + Influência auxilia a conseguir novos Acólitos.\n\nDiferente de Aliados, a Influência não fornece capangas fiéis; diferente de Contatos, oferece apenas rumores locais da própria esfera de atuação.\n\n• Seus iguais o reconhecem.\n•• Muitos associados locais; sabe com quem falar.\n••• Respeitado regionalmente; as pessoas procuram seus conselhos.\n•••• Sua palavra vale ouro nacionalmente.\n••••• Vasta influência em escala global.",
+    "details": ["Antecedente de Mago: A Ascensão — 3ª edição Revisada (cap. 3, pp. 120–121)"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, pp. 120–121",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8422",
+    "language": "pt-BR"
+  },
+  "Mentor": {
+    "title": "Mentor",
+    "text": "Um mago, espírito ou outro ser Desperto que instrui, aconselha e pode emprestar objetos mágicos ou intervir em situações críticas. A relação mentor-pupilo costuma envolver favores e reciprocidade, e as ações de um se refletem na reputação do outro.\n\nMentores são peças-chave no aprendizado de novas perícias, conhecimentos e práticas mágicas.\n\n• Mentor pouco importante ou distante.\n•• Mentor útil, mas excêntrico.\n••• Mentor bom e digno de nota.\n•••• Mentor sábio e respeitado.\n••••• Mentor poderoso e influente.",
+    "details": ["Antecedente de Mago: A Ascensão — 3ª edição Revisada (cap. 3, pp. 121–122)"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, pp. 121–122",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8520",
+    "language": "pt-BR"
+  },
+  "Nodo": {
+    "title": "Nodo",
+    "text": "Um lugar de poder onde o mago pode recarregar sua Quintessência e reunir Sorvo — num porão, bosque, caverna cristalina ou igreja antiga. A forma do Sorvo reflete a natureza do local (ex.: musgo de túmulos num cemitério). Os jogadores podem somar seus níveis de Nodo para criar um único local mais poderoso.\n\nA Quintessência disponível por semana varia conforme o tom da crônica (de 1 até 10 pontos por nível). Quanto maior o nível do Nodo, mais energia ele comporta e mais enfraquecida é a Película.\n\n• Um Nodo menor, indigno de nota.\n•• Um Nodo pequeno, comporta algumas gotas úteis de energia.\n••• Um Nodo significante, capaz de energizar vários magos.\n•••• Um Nodo maior, avidamente contestado.\n••••• Um Nodo poderoso, um dos poucos locais mágicos deixados na Terra.",
+    "details": ["Produção: 1 a 10 pontos de Quintessência por semana por nível (conforme a crônica)"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, pp. 122–123",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8571",
+    "language": "pt-BR"
+  },
+  "Recursos": {
+    "title": "Recursos",
+    "text": "Representa os bens financeiros, propriedades e renda mensal com que o mago começa na criação do personagem. Embora seja possível obter dinheiro com mágica, isso tende a atrair atenção indesejada do Sindicato Tecnocrata.\n\n• Pequenas economias, apartamento minúsculo, veículo barato (liquidação US$ 1.000; renda US$ 500/mês).\n•• Apartamento ou condomínio de classe média, veículo popular (liquidação US$ 8.000; renda US$ 1.200/mês).\n••• Economias amplas, casa pequena, veículo de classe média (liquidação US$ 50.000; renda US$ 3.000/mês).\n•••• Bem estabelecido, casa ampla, veículo de luxo (liquidação US$ 500.000; renda US$ 9.000/mês).\n••••• Rico, mansão, limusine (liquidação US$ 5.000.000; renda US$ 30.000/mês).",
+    "details": ["Antecedente de Mago: A Ascensão — 3ª edição Revisada (cap. 3, p. 123)"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, p. 123",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8652",
+    "language": "pt-BR"
+  },
+  "Sonhos": {
+    "title": "Sonhos",
+    "text": "Capacidade de meditar e fundir-se ao fluxo de informação da mentalidade universal. O mago concentra-se num problema específico e realiza um teste de Percepção + Sonhos (dificuldade 6) para receber intuições não literais — um senso de direção, não respostas diretas.\n\nUma vez por dia, após meditar com sucesso, o mago pode substituir uma Habilidade pertinente ao assunto por Sonhos (mesmo que não possua a Habilidade, sem somar ambas). Ao dormir novamente, o conhecimento se dissipa.\n\n• Assimila pedaços desconexos de informação.\n•• Tem intuições úteis.\n••• Acessa conhecimentos valiosos.\n•••• Vislumbra um rio de sabedoria.\n••••• Faz grandes avanços com sua intuição.",
+    "details": ["Teste: Percepção + Sonhos (dif. 6); substitui 1 Habilidade pertinente por dia"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, p. 120",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8341",
+    "language": "pt-BR"
+  },
+  "Maravilha": {
+    "title": "Maravilha",
+    "text": "Objetos como Talismãs, Dispositivos da Tecnocracia e Fetiches que têm poderes próprios e produzem Efeitos mágicos (em geral quando usados por seres Despertos). Cada Efeito é baseado em uma Esfera limitada ao nível da Maravilha. Algumas Maravilhas (Periaptos) funcionam como baterias de Quintessência; outras possuem Arete próprio ou espíritos vinculados (fetiches).\n\nMuitos magos usam Maravilhas como focos, mas isso não torna a mágica coincidente; qualquer Paradoxo disparado afeta diretamente o objeto, podendo destruí-lo.\n\n• Um Efeito trivial ou pequena reserva de Quintessência.\n•• Um Efeito útil ou bateria razoável de Quintessência.\n••• Um Efeito notavelmente poderoso ou grande reserva de Quintessência.\n•••• Um Efeito muito útil/utilizado ou bateria generosa de Quintessência.\n••••• Um Efeito potente ou fonte lendária de energia.",
+    "details": ["Inclui Talismãs, Dispositivos, Periaptos e Fetiches"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, pp. 123–124",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8634",
+    "language": "pt-BR"
+  },
+  "Arete": {
+    "title": "Arete",
+    "text": "A consciência intuitiva do fluxo e refluxo universal — o canal da vontade pelo qual o mago compreende e dobra os Padrões da Tellurian. Apenas magos verdadeiros possuem Arete. Quase todos os testes para proezas mágicas usam Arete como Parada de Dados.\n\nRegras principais:\nNenhuma Esfera pode exceder o nível de Arete do personagem.\nO Arete não pode exceder a Força de Vontade permanente do mago.\nAo atingir Arete 6, o mago deixa de precisar de focos para uma de suas Esferas; a cada ponto adicional, descarta as exigências de foco de mais duas Esferas.\n\n• Não instruído · •• Talentoso · ••• Aprendiz · •••• Disciplinado · ••••• Imponente · •••••• Consciente · ••••••• Instruído · •••••••• Sábio · ••••••••• Iluminado · •••••••••• Transcendental.",
+    "details": ["Teto: Força de Vontade permanente", "Limita o nível máximo de qualquer Esfera"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, pp. 124–125",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8732",
+    "language": "pt-BR"
+  },
+  "Quintessência": {
+    "title": "Quintessência",
+    "text": "A energia primordial que forma os Padrões da realidade. Pode ser canalizada em magia, usada para defesa ou revertida em novos Padrões. É registrada no círculo de 20 caixas Quintessência/Paradoxo no sentido horário. Um mago começa com Quintessência igual ao seu nível de Avatar.\n\nRegras principais:\nCada ponto de Quintessência canalizado num Efeito reduz sua dificuldade em 1 ponto (máximo -3).\nUm mago nunca pode canalizar mais Quintessência num único turno do que seu nível de Avatar.\nQualquer mágica que utilize 5 ou mais pontos num turno (ou 10 no total) é automaticamente vulgar e perceptível.\nDrenar Quintessência de um Nodo exige Primórdio 1; usar um Sorvo exige Primórdio 3; extrair da reserva universal exige Primórdio 5. A Quintessência pessoal armazenada no Avatar é recuperada meditando num Nodo (Percepção + Meditação, dif. 7).",
+    "details": ["Inicial: igual ao nível de Avatar", "Modificador: -1 na dificuldade por ponto (máx. -3)"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, pp. 126–127",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L8980",
+    "language": "pt-BR"
+  },
+  "Paradoxo": {
+    "title": "Paradoxo",
+    "text": "A reação da realidade consensual quando o mago dobra os Padrões além do aceitável. Registrado no mesmo círculo de 20 caixas da Quintessência, no sentido anti-horário. Cada Efeito vulgar gera ao menos 1 ponto de Paradoxo, e falhas críticas costumam produzir distorções e acúmulo adicional.\n\nPara cada semana (sete dias) sem adquirir mais Paradoxo, 1 ponto se dissipa naturalmente — mas ao atingir 10 pontos isso deixa de funcionar e um choque de retorno severo torna-se inevitável. Aos 20 pontos, o mago pode sofrer Silêncio permanente, banimento da realidade ou explosão espetacular.\n\nO Paradoxo sempre prevalece sobre a Quintessência: ao lotar o círculo, novos pontos de Paradoxo descartam Quintessência armazenada. Acúmulos severos podem impor Defeitos permanentes de Paradoxo (físicos, mentais ou sobrenaturais).",
+    "details": ["Dissipação natural: -1 por semana sem novo Paradoxo (bloqueada a partir de 10)", "20 pontos: Silêncio permanente, banimento ou explosão"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, p. 127",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L9052",
+    "language": "pt-BR"
+  },
+  "Ressonância": {
+    "title": "Ressonância",
+    "text": "Os traços místicos e sintonias emocionais que tingem a mágica do personagem. Na criação, o mago escolhe 1 ponto inicial em uma das três categorias e um adjetivo descritivo:\nDinâmica (ex.: Enérgica, Violenta, Ardente): força criativa pura, mudança e evolução contínuas.\nEntrópica (ex.: Destrutiva, Abatida, Agitada): decadência, destruição, morte e retorno à nulidade fluida.\nEstática (ex.: Precisa, Geométrica, Limitante): padrões constantes, organização e preservação.\n\nEfeitos em jogo: pode ser rastreada com Percepção + Consciência (dificuldade 10 menos o nível). Quando o mago executa deliberadamente um Efeito alinhado à sua Ressonância (fazendo parte do efeito refletir o traço), a dificuldade cai em 1 ponto. Geralmente só muda durante uma Procura, falha crítica espetacular ou visita a um Reino do Horizonte.",
+    "details": ["Inicial: 1 ponto em Dinâmica, Entrópica ou Estática", "Bônus: -1 na dificuldade quando o Efeito reflete deliberadamente a Ressonância"],
+    "source": "Mago: A Ascensão — 3ª edição Revisada · cap. 3, pp. 127–128",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%203ed%20ptbr%20ocr#L9112",
+    "language": "pt-BR"
+  }
+}
