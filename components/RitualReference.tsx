@@ -17,9 +17,13 @@ export function RitualReference({ ritual, ceremony = false }: { ritual: Ritual; 
   const entry = v5RitualReference(ritual.id, 'pt');
   const rules = v5RitualReference(v5RitualRules(ritual.id, ceremony), 'pt');
   const prerequisite = NECROMANTIC_POWERS.find(power => power.id === ritual.prerequisite);
+  const coreOblivionLabels: Record<string, string> = {
+    shadowCast: 'Projeção Sombria',
+    touchOfOblivion: 'Toque do Olvido',
+  };
   return <div className="space-y-3">
     <p>Nível {ritual.level} · Aprendizado {ritual.level * 3} XP</p>
-    {ritual.prerequisite && <p>Poder obrigatório: {prerequisite?.name ?? ritual.prerequisite}</p>}
+    {ritual.prerequisite && <p>Poder obrigatório: {prerequisite?.name ?? coreOblivionLabels[ritual.prerequisite] ?? ritual.prerequisite}</p>}
     <ReferenceText text={entry?.text ?? ritual.description} />
     {entry && <a className="underline" href={entry.sourceUrl} target="_blank" rel="noreferrer">
       {entry.source}{entry.community && ' · Conteúdo comunitário'}

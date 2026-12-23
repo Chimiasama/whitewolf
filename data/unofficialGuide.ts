@@ -1,6 +1,6 @@
-import powerData from './unofficialGuidePowers.json';
-import predatorData from './unofficialGuidePredators.json';
-import ritualData from './unofficialGuideRituals.json';
+import powerData from './unofficialGuidePowers.json' with { type: 'json' };
+import predatorData from './unofficialGuidePredators.json' with { type: 'json' };
+import ritualData from './unofficialGuideRituals.json' with { type: 'json' };
 import {DisciplineDetail,DisciplinePower,PredatorTypeDetail,Skill} from '../types';
 export const GUIDE_BOOK="V5 Player’s Guide — Bully (conteúdo comunitário; PDF atual)";
 export const GUIDE_FILE='Vampire5edPlayersGuide02';

@@ -90,6 +90,33 @@ export const OBLIVION_CEREMONIES = [
     "prerequisite": "skuldFulfilled",
     "summary": "Devolve movimento a um corpo como receptáculo de aparição.",
     "description": "Devolve movimento a um corpo como receptáculo de aparição. Lazarene Blessing; Cults of the Blood Gods, seção Oblivion Ceremonies; docs/Vampire5edCultsoftheBloddGods:L18168."
+  },
+  {
+    "level": 2,
+    "id": "v5-ceremony-blinding-alloy-eye",
+    "name": "Cegar o Olho de Liga",
+    "english": "Blinding the Alloy Eye",
+    "prerequisite": "shadowCast",
+    "summary": "Embaralha câmeras ao redor do vampiro com uma malha de alumínio.",
+    "description": "Embaralha câmeras ao redor do vampiro com uma malha de alumínio. Blinding the Alloy Eye; Sabbat: The Black Hand, p. 52; docs/Vampire5edSabat:L2859."
+  },
+  {
+    "level": 3,
+    "id": "v5-ceremony-harrowhaunt",
+    "name": "Assombração Atroz",
+    "english": "Harrowhaunt",
+    "prerequisite": "auraOfDecay",
+    "summary": "Infesta um prédio com pavor que afugenta mortais e testa frenesi de medo.",
+    "description": "Infesta um prédio com pavor que afugenta mortais e testa frenesi de medo. Harrowhaunt; Sabbat: The Black Hand, p. 52; docs/Vampire5edSabat:L2881."
+  },
+  {
+    "level": 4,
+    "id": "v5-ceremony-befoul-vessel",
+    "name": "Profanar Receptáculo",
+    "english": "Befoul Vessel",
+    "prerequisite": "touchOfOblivion",
+    "summary": "Transforma o sangue de um mortal em veneno que aumenta a Fome de quem beber.",
+    "description": "Transforma o sangue de um mortal em veneno que aumenta a Fome de quem beber. Befoul Vessel; Sabbat: The Black Hand, p. 53; docs/Vampire5edSabat:L2914."
   }
 ];
 

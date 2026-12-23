@@ -7,10 +7,17 @@ const translations: Record<string, string> = portuguese;
 
 const titles: Record<string, string> = {
   Vapire5edenglish: 'Vampire: The Masquerade, 5th Edition',
+  Vapire5edCamarilla: 'Vampire: The Masquerade — Camarilla',
+  Vampire5edAnarch: 'Vampire: The Masquerade — Anarch',
+  Vampire5edChicagobyNight: 'Chicago by Night',
   Vampire5edCultsoftheBloddGods: 'Cults of the Blood Gods',
+  Vampire5edFallofLondom: 'Fall of London',
   Vampire5edForbiddenReligions: 'Forbidden Religions',
+  Vampire5edLettheStreetsRunRed: 'Let the Streets Run Red',
   Vampire5edPlayersGuide01: 'Vampire: The Masquerade Players Guide',
   Vampire5edPlayersGuide02: 'V5 Player’s Guide — Bully',
+  Vampire5edSabat: 'Sabbat: The Black Hand',
+  Vampire5edSecondInquisition: 'The Second Inquisition',
 };
 
 export function v5RitualReference(id: string, locale: string) {

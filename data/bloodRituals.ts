@@ -392,6 +392,105 @@ export const BLOOD_RITUALS = [...INITIAL_BLOOD_RITUALS, ...[{"level":2,"id":"v5-
     "summary": "Reveste os braços para manejar chamas; versão de Cults.",
     "reference": "docs/Vampire5edCultsoftheBloddGods:L5052",
     "description": "Reveste os braços para manejar chamas; versão de Cults. Creatio Ignis — nível 5; docs/Vampire5edCultsoftheBloddGods:L5052."
+  },
+  {
+    "id": "v5-cam-ishtars-touch",
+    "level": 2,
+    "english": "Ishtar’s Touch",
+    "name": "Toque de Ishtar",
+    "summary": "Converte vitae em narcótico de contato que reduz resistência mental.",
+    "reference": "docs/Vapire5edCamarilla:L10438",
+    "description": "Converte vitae em narcótico de contato que reduz resistência mental. Ishtar’s Touch — nível 2; Camarilla, p. 169; docs/Vapire5edCamarilla:L10438."
+  },
+  {
+    "id": "v5-fol-unseen-underground",
+    "level": 1,
+    "english": "Unseen Underground",
+    "name": "Invisível no Subterrâneo",
+    "summary": "Torna o usuário invisível e silencioso enquanto permanecer no subterrâneo.",
+    "reference": "docs/Vampire5edFallofLondom:L7737",
+    "description": "Torna o usuário invisível e silencioso enquanto permanecer no subterrâneo. Unseen Underground — nível 1; Fall of London, p. 128; docs/Vampire5edFallofLondom:L7737."
+  },
+  {
+    "id": "v5-ltsrr-letter-ward",
+    "level": 1,
+    "english": "Letter Ward",
+    "name": "Proteção de Carta",
+    "summary": "Sela uma carta com cera e sangue; queima quem a abrir indevidamente.",
+    "reference": "docs/Vampire5edLettheStreetsRunRed:L6694",
+    "description": "Sela uma carta com cera e sangue; queima quem a abrir indevidamente. Letter Ward — nível 1; Let the Streets Run Red, p. 77; docs/Vampire5edLettheStreetsRunRed:L6694."
+  },
+  {
+    "id": "v5-ltsrr-bloody-message",
+    "level": 1,
+    "english": "Bloody Message",
+    "name": "Mensagem Sangrenta",
+    "summary": "Faz uma mensagem em sangue surgir em outra superfície reflexiva distante.",
+    "reference": "docs/Vampire5edLettheStreetsRunRed:L6707",
+    "description": "Faz uma mensagem em sangue surgir em outra superfície reflexiva distante. Bloody Message — nível 1; Let the Streets Run Red, p. 77; docs/Vampire5edLettheStreetsRunRed:L6707."
+  },
+  {
+    "id": "v5-ltsrr-herd-ward",
+    "level": 1,
+    "english": "Herd Ward (Level 1)",
+    "name": "Proteção de Rebanho (Individual)",
+    "summary": "Protege um único mortal contra a alimentação de outros vampiros.",
+    "reference": "docs/Vampire5edLettheStreetsRunRed:L6726",
+    "description": "Protege um único mortal contra a alimentação de outros vampiros. Herd Ward — nível 1; Let the Streets Run Red, p. 77; docs/Vampire5edLettheStreetsRunRed:L6726."
+  },
+  {
+    "id": "v5-ltsrr-herd-ward-3",
+    "level": 3,
+    "english": "Herd Ward (Level 3)",
+    "name": "Proteção de Rebanho (Recinto)",
+    "summary": "Protege todos os mortais que permanecerem em um recinto durante a noite.",
+    "reference": "docs/Vampire5edLettheStreetsRunRed:L6726",
+    "description": "Protege todos os mortais que permanecerem em um recinto durante a noite. Herd Ward — nível 3; Let the Streets Run Red, p. 77; docs/Vampire5edLettheStreetsRunRed:L6726."
+  },
+  {
+    "id": "v5-ltsrr-sleep-of-judas",
+    "level": 3,
+    "english": "Sleep of Judas",
+    "name": "Sono de Judas",
+    "summary": "Sedativo místico que incapacita vampiros e pode matar mortais em crítico.",
+    "reference": "docs/Vampire5edLettheStreetsRunRed:L6744",
+    "description": "Sedativo místico que incapacita vampiros e pode matar mortais em crítico. Sleep of Judas — nível 3; Let the Streets Run Red, p. 77; docs/Vampire5edLettheStreetsRunRed:L6744."
+  },
+  {
+    "id": "v5-sabbat-beelzebeatit",
+    "level": 1,
+    "english": "Beelzebeatit",
+    "name": "Beelzebeatit",
+    "summary": "Afasta animais e pragas da área contra espiões e infestações.",
+    "reference": "docs/Vampire5edSabat:L2736",
+    "description": "Afasta animais e pragas da área contra espiões e infestações. Beelzebeatit — nível 1; Sabbat: The Black Hand, p. 50; docs/Vampire5edSabat:L2736."
+  },
+  {
+    "id": "v5-sabbat-communal-vigor",
+    "level": 3,
+    "english": "Communal Vigor",
+    "name": "Vigor Comunal",
+    "summary": "Eleva a Potência do Sangue da matilha ao nível do Sacerdote por uma noite.",
+    "reference": "docs/Vampire5edSabat:L2760",
+    "description": "Eleva a Potência do Sangue da matilha ao nível do Sacerdote por uma noite. Communal Vigor — nível 3; Sabbat: The Black Hand, p. 51; docs/Vampire5edSabat:L2760."
+  },
+  {
+    "id": "v5-sabbat-galvanic-ruination",
+    "level": 3,
+    "english": "Galvanic Ruination",
+    "name": "Ruína Galvânica",
+    "summary": "Queima fiação e sistemas elétricos de um prédio inteiro instantaneamente.",
+    "reference": "docs/Vampire5edSabat:L2783",
+    "description": "Queima fiação e sistemas elétricos de um prédio inteiro instantaneamente. Galvanic Ruination — nível 3; Sabbat: The Black Hand, p. 51; docs/Vampire5edSabat:L2783."
+  },
+  {
+    "id": "v5-sabbat-simulacrum-gate",
+    "level": 5,
+    "english": "Simulacrum Gate",
+    "name": "Portal Simulacro",
+    "summary": "Ergue um portal de longa distância entre uma réplica e o destino real.",
+    "reference": "docs/Vampire5edSabat:L2813",
+    "description": "Ergue um portal de longa distância entre uma réplica e o destino real. Simulacrum Gate — nível 5; Sabbat: The Black Hand, p. 52; docs/Vampire5edSabat:L2813."
   }
 ]];
 

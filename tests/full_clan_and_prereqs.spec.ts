@@ -416,16 +416,60 @@ test('Exalted 3e possui 854/854 metadados PT-BR e 100% dos Encantos com efeito c
   expect(solarMerits['Artista Marcial'].text).toContain('Exige Briga 1');
 });
 
-test('poderes expandidos V5 (18/18) e poderes de ancião do Sabá (13/13) estão completos sem stubs ou asteriscos', async () => {
-  const { NECROMANTIC_POWERS, ADDITIONAL_FORMULAE } = await import('../data/expandedPowers');
+test('poderes expandidos V5 (34/34), rituais/cerimônias de suplementos (14/14) e ancião do Sabá (13/13) estão completos sem stubs ou asteriscos', async () => {
+  const { NECROMANTIC_POWERS, ADDITIONAL_FORMULAE, SUPPLEMENT_DISCIPLINE_POWERS } = await import('../data/expandedPowers');
+  const { BLOOD_RITUALS } = await import('../data/bloodRituals');
+  const { OBLIVION_CEREMONIES } = await import('../data/oblivionCeremonies');
+  const { v5RitualReference } = await import('../data/v5RitualReference');
   const { sabbatElderPowerNames, sabbatElderReference } = await import('../data/sabbatElderPowers');
-  const v5Powers = [...NECROMANTIC_POWERS, ...ADDITIONAL_FORMULAE];
-  expect(v5Powers).toHaveLength(18);
+
+  const supplementDisc = Object.values(SUPPLEMENT_DISCIPLINE_POWERS).flat();
+  const v5Powers = [...NECROMANTIC_POWERS, ...ADDITIONAL_FORMULAE, ...supplementDisc];
+  expect(NECROMANTIC_POWERS).toHaveLength(9);
+  expect(ADDITIONAL_FORMULAE).toHaveLength(14);
+  expect(supplementDisc).toHaveLength(11);
+  expect(v5Powers).toHaveLength(34);
   for (const p of v5Powers) {
     expect(p.description.length, p.name).toBeGreaterThanOrEqual(80);
     expect(p.system.length, p.name).toBeGreaterThanOrEqual(150);
     expect(p.description + p.system, p.name).not.toMatch(/Confira custo|Consulte ingredientes|\*/i);
   }
+
+  const newRitualIds = [
+    'v5-cam-ishtars-touch',
+    'v5-fol-unseen-underground',
+    'v5-ltsrr-letter-ward',
+    'v5-ltsrr-bloody-message',
+    'v5-ltsrr-herd-ward',
+    'v5-ltsrr-herd-ward-3',
+    'v5-ltsrr-sleep-of-judas',
+    'v5-sabbat-beelzebeatit',
+    'v5-sabbat-communal-vigor',
+    'v5-sabbat-galvanic-ruination',
+    'v5-sabbat-simulacrum-gate',
+  ];
+  const newCeremonyIds = [
+    'v5-ceremony-blinding-alloy-eye',
+    'v5-ceremony-harrowhaunt',
+    'v5-ceremony-befoul-vessel',
+  ];
+  for (const id of newRitualIds) {
+    expect(BLOOD_RITUALS.some(r => r.id === id), id).toBe(true);
+    const ref = v5RitualReference(id, 'pt');
+    expect(ref, id).toBeTruthy();
+    expect(ref!.text.length, id).toBeGreaterThanOrEqual(180);
+    expect(ref!.text, id).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, id).toMatch(/docs\/.*#L\d+$/);
+  }
+  for (const id of newCeremonyIds) {
+    expect(OBLIVION_CEREMONIES.some(c => c.id === id), id).toBe(true);
+    const ref = v5RitualReference(id, 'pt');
+    expect(ref, id).toBeTruthy();
+    expect(ref!.text.length, id).toBeGreaterThanOrEqual(180);
+    expect(ref!.text, id).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, id).toMatch(/docs\/Vampire5edSabat#L\d+$/);
+  }
+
   const elderNames = [
     ...sabbatElderPowerNames('Demência', 6),
     ...sabbatElderPowerNames('Demência', 7),

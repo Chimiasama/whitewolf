@@ -127,11 +127,156 @@ export const ADDITIONAL_FORMULAE: DisciplinePower[] = [
     "name": "Amaranto Florescente",
     "description": "Flowering Amaranth. Forma de diablerie compartilhada que extrai virtude da vitae de um vampiro de sangue pleno para o alquimista e até dois assistentes sangue-fracos.",
     "system": "Ingredientes: Sangue do alquimista e dos sangue-fracos participantes (até 3 no total), suco de flores de amaranto vermelho adubadas com sangue, sanguessugas pulverizadas, sulfeto de hidrogênio e néon. Custo: Uma Checagem de Sangue por participante. Parada: Determinação + Alquimia vs. Força de Vontade + Potência do Sangue. Sistema: Atados por cordão de seda ao redor do alvo, cada assistente pode somar +1 dado gastando 2 Força de Vontade. Em vitória, os sangue-fracos ganham 1 círculo em uma Disciplina central aleatória do clã do alvo (o alquimista escolhe em vitória crítica), limitada ao 1º círculo. Não reduz Geração, mas reduz Humanidade em 1 e gera a aura de veias negras de diablerie. Fonte: Players Guide (docs/Vampire5edPlayersGuide01#L5829)."
+  },
+  {
+    "level": 1,
+    "id": "portableShade",
+    "name": "Sombra Portátil",
+    "description": "Portable Shade. Fórmula desenvolvida na Trilha do Sol que estende o tempo em que um sangue-fraco consegue suportar a luz solar enquanto mascara queimaduras imediatas.",
+    "system": "Ingredientes: Sangue do alquimista, sangue mortal sanguíneo e folhas frescas. Custo: Uma Checagem de Sangue. Parada: Vigor + Alquimia. Sistema: Ao ingerir, suporta luz solar sem dano por um número de horas igual aos sucessos obtidos. Ao pôr do sol, repita o teste com Dificuldade igual às horas passadas sob o sol: falha causa 1 dano Agravado e falha total causa 2 danos Agravados. Duração: Horas iguais ao teste ou até o próximo pôr do sol. Fonte: Sabbat: The Black Hand, p. 53 (docs/Vampire5edSabat#L2949)."
+  },
+  {
+    "level": 2,
+    "id": "mirrorOfTrust",
+    "name": "Espelho da Confiança",
+    "description": "Mirror of Trust. Ao ser ingerida pelo alquimista, torna-o envolvente e persuasivo, quebrando o autocontrole de outros vampiros e incentivando respostas francas e honestas.",
+    "system": "Ingredientes: Sangue do alquimista, sangue humano sanguíneo, soro da verdade e um crisântemo branco retirado de um túmulo. Custo: Uma Checagem de Sangue. Sistema: Concede 3 dados extras em rolagens de Persuasão ou Intimidação para fazer outra pessoa ou vampiro dizer a verdade. Duração: Uma hora. Fonte: The Second Inquisition, p. 46 (docs/Vampire5edSecondInquisition#L2783)."
+  },
+  {
+    "level": 3,
+    "id": "fangStinger",
+    "name": "Ferrão de Presas",
+    "description": "Fang-Stinger. Veneno injetável na corrente sanguínea de um mortal sem feri-lo, mas que inflige dor devastadora a qualquer vampiro que se alimentar dele.",
+    "system": "Ingredientes: Sangue do alquimista, sangue humano colérico, dedaleira, absinto e detergente ou fosgênio. Custo: Uma Checagem de Sangue. Parada: Vigor + Determinação (vítima) vs. Determinação + Alquimia (7 dados). Sistema: Se a vítima vencer, não há efeito. Para cada sucesso de vitória do alquimista, a vítima sofre 2 níveis de dano Agravado. Duração: Um dia. Fonte: The Second Inquisition, p. 47 (docs/Vampire5edSecondInquisition#L2800)."
+  },
+  {
+    "level": 3,
+    "id": "freezerFluid",
+    "name": "Fluido Congelante",
+    "description": "Freezer Fluid. Soro que enrijece os membros de um vampiro ao ser ingerido ou injetado (comum em estacas encharcadas), deixando-o desajeitado ou indefeso.",
+    "system": "Ingredientes: Sangue do alquimista, sangue humano melancólico e fleumático, equinácea, glândulas de gambá e anestésico local ou ricina. Custo: Uma Checagem de Sangue. Parada: Vigor + Determinação (vítima) vs. Determinação + Alquimia (7 dados). Sistema: Em bebida, o alvo testa Raciocínio + Prontidão (Dif. 2 sem espuma; Dif. 3 em cerveja) para evitar beber. Se o alquimista vencer a disputa, a vítima perde 2 dados de todas as paradas físicas por sucesso líquido. Duração: Uma cena. Fonte: The Second Inquisition, p. 47 (docs/Vampire5edSecondInquisition#L2818)."
+  },
+  {
+    "level": 3,
+    "id": "onDemandSunburn",
+    "name": "Queimadura Solar sob Demanda",
+    "description": "On-Demand Sunburn. Aprisiona luz solar no próprio corpo do sangue-fraco para liberá-la por contato direto, queimando a si mesmo e ao vampiro alvo.",
+    "system": "Ingredientes: Sangue do alquimista, sangue mortal colérico, lascas de ouro, mercúrio e halogênios (cloro ou bromo); deve ser exposta ao sol por várias horas antes do uso. Custo: Uma Checagem de Sangue. Parada: Nenhuma. Sistema: O alquimista guarda uma carga solar e pode liberá-la por contato pele a pele contra outro vampiro: o usuário sofre 2 níveis de dano Agravado e o alvo sofre dano Agravado igual à sua Severidade da Perdição (redutível por Fortitude etc.). Se não for liberada, ativa-se automaticamente no primeiro pôr do sol, causando 2 danos Agravados ao usuário. Duração: Até ser liberada ou até o próximo pôr do sol. Fonte: Sabbat: The Black Hand, p. 53 (docs/Vampire5edSabat#L2979)."
   }
 ];
+
+export const SUPPLEMENT_DISCIPLINE_POWERS: Record<string, DisciplinePower[]> = {
+  presence: [
+    {
+      level: 1,
+      id: 'eyesOfTheSerpent',
+      name: 'Olhos da Serpente',
+      amalgam: [{ discipline: 'protean', level: 1 }],
+      description: 'Eyes of the Serpent. Amálgama: Proteanismo 1. Os olhos do vampiro tornam-se fendas ofídicas capazes de paralisar um mortal (ou vampiro) que sustente seu olhar.',
+      system: 'Custo: Gratuito. Parada: Carisma + Presença vs. Raciocínio + Autocontrole. Sistema: Ao capturar o olhar de um mortal, imobiliza-o enquanto mantiver contato visual (um alvo por vez; termina se sofrer dano ou for arrastado; pode falar, mas não gritar). Contra outro vampiro, vença Carisma + Presença vs. Raciocínio + Autocontrole; o alvo pode escapar após o primeiro turno gastando 1 ponto de Força de Vontade. Duração: Até quebrar o contato visual ou a cena terminar. Fonte: Anarch, p. 185 (docs/Vampire5edAnarch#L11292).',
+    },
+  ],
+  auspex: [
+    {
+      level: 2,
+      id: 'unerringPursuit',
+      name: 'Perseguição Infalível',
+      amalgam: [{ discipline: 'dominate', level: 1 }],
+      description: 'Unerring Pursuit. Amálgama: Dominação 1. Cria um vínculo sobrenatural ao cruzar o olhar com o alvo, permitindo ver vislumbres do ambiente sempre que ele se olhar em superfícies reflexivas.',
+      system: 'Custo: Uma Checagem de Sangue. Parada: Determinação + Auspícios (Dif. 3 contra vampiros). Sistema: Dura uma noite mais uma noite por sucesso de margem. Concentre-se por um turno para ver a última impressão mental refletida (espelhos, vitrines, óculos escuros); Ofuscação não protege contra este poder. Reconhecer o local exige Inteligência + Manha (urbano) ou Sobrevivência (rural), Dif. 2–4. O alvo pode notar o perseguidor atrás de si com Raciocínio + Prontidão (Dif. 4). Duração: Uma noite + margem. Fonte: Sabbat: The Black Hand, p. 46 (docs/Vampire5edSabat#L2434).',
+    },
+  ],
+  animalism: [
+    {
+      level: 3,
+      id: 'scentOfPrey',
+      name: 'Faro da Presa',
+      description: 'Scent of Prey. Permite reconhecer o cheiro distintivo de pavor de mortais que acabaram de testemunhar uma violação da Máscara.',
+      system: 'Custo: Uma Checagem de Sangue. Parada: Determinação + Animalismo. Sistema: Cada sucesso permite sentir e rastrear a posição de um mortal que testemunhou o sobrenatural (começando pelo mais próximo). Não funciona em mortais já familiarizados com vampiros (carniçais, lacaios ou caçadores). Duração: Uma cena (ou uma noite em vitória crítica). Fonte: Sabbat: The Black Hand, p. 47 (docs/Vampire5edSabat#L2491).',
+    },
+  ],
+  dominate: [
+    {
+      level: 4,
+      id: 'tabulaRasa',
+      name: 'Tabula Rasa',
+      description: 'Tabula Rasa. Erradica completamente as memórias de uma vítima, mantendo suas Habilidades mas apagando identidade, história, vínculos e motivações.',
+      system: 'Custo: Duas Checagens de Sangue. Parada: Determinação + Dominação vs. Autocontrole + Determinação (disputa prolongada, meta de 10 sucessos durante uma cena). Sistema: A vítima deve estar contida ou submissa; interrupções ou vitória crítica da vítima exigem recomeçar. Apaga nome, passado, Convicções, Pilares, Ambição e acesso à maioria dos Antecedentes (Atributos, Habilidades e Disciplinas permanecem). Recuperar fragmentos diante de um trauma envolvendo antigo Pilar exige Determinação + Autocontrole (Dif. 5). Geralmente gera Máculas. Duração: Permanente. Fonte: Sabbat: The Black Hand, p. 47 (docs/Vampire5edSabat#L2517).',
+    },
+  ],
+  obfuscate: [
+    {
+      level: 3,
+      id: 'maskOfIsolation',
+      name: 'Máscara do Isolamento',
+      amalgam: [{ discipline: 'dominate', level: 1 }],
+      description: 'Mask of Isolation. Amálgama: Dominação 1 (pré-requisito: Máscara das Mil Faces). Impõe o efeito de Máscara das Mil Faces sobre uma vítima desavisada, impedindo que qualquer pessoa a reconheça.',
+      system: 'Custo: Uma Checagem de Sangue. Parada: Manipulação + Ofuscação vs. Carisma + Perspicácia. Sistema: Dura uma noite mais uma por sucesso de margem. A vítima não é reconhecida nem por familiares e amigos (tentar convencê-los exige Autocontrole + Persuasão difícil). Termina imediatamente se a vítima descobrir que o poder está ativo. Duração: Uma noite + margem. Fonte: Sabbat: The Black Hand, p. 48 (docs/Vampire5edSabat#L2570).',
+    },
+  ],
+  protean: [
+    {
+      level: 3,
+      id: 'visceralAbsorption',
+      name: 'Absorção Visceral',
+      amalgam: [{ discipline: 'bloodsorcery', level: 2 }],
+      description: 'Visceral Absorption. Amálgama: Feitiçaria de Sangue 2. Torna o corpo semipermeável para sugar sangue e vísceras inertes ao redor, saciando a Fome e apagando vestígios de cadáveres.',
+      system: 'Custo: Uma Checagem de Sangue. Parada: Força + Proteanismo. Sistema: Requer ao menos um cadáver fresco em até 5 metros. Cada sucesso absorve e erradica os restos de um corpo (1 turno por corpo), saciando 1 Fome por corpo (máximo igual ao nível de Feitiçaria de Sangue, nunca reduzindo abaixo de 1). Extremamente chamativo durante o uso; não afeta restos de vampiros. Duração: Um turno por corpo. Fonte: Sabbat: The Black Hand, p. 49 (docs/Vampire5edSabat#L2612).',
+    },
+  ],
+  oblivion: [
+    {
+      level: 3,
+      id: 'shadowPerspective',
+      name: 'Perspectiva Sombria',
+      description: 'Shadow Perspective. Projeta os sentidos do vampiro para dentro de qualquer sombra em seu campo de visão, vendo e ouvindo como se estivesse escondido nela.',
+      system: 'Custo: Uma Checagem de Sangue. Sistema: Inclui a própria sombra manipulada por Projeção Sombria. A presença na sombra é indetectável por meios mundanos (apenas recursos sobrenaturais como Sentir o Invisível). O vampiro percebe simultaneamente seus arredores físicos e a perspectiva da sombra. Duração: Até uma cena. Fonte: Chicago by Night, p. 294 (docs/Vampire5edChicagobyNight#L24534).',
+    },
+    {
+      level: 4,
+      id: 'umbrousClutch',
+      name: 'Garra Umbrosa',
+      description: 'Umbrous Clutch. Transforma a própria sombra da vítima em um portal temporário, puxando-a através do Oblívio para emergir da sombra do conjurador.',
+      system: 'Custo: Uma Checagem de Sangue e 1 Mácula. Parada: Raciocínio + Oblívio vs. Destreza + Raciocínio. Sistema: Exige visão clara da vítima e de sua sombra (e que o conjurador tenha sombra). Mortais despreparados ficam aterrorizados ou catatônicos; vampiros testam frenesi de fúria ou medo (Dif. 4). Alvos imóveis e distraídos podem ser capturados automaticamente a critério do Narrador. Duração: Instantânea. Fonte: Sabbat: The Black Hand, p. 49 (docs/Vampire5edSabat#L2648).',
+    },
+    {
+      level: 5,
+      id: 'shadowStep',
+      name: 'Passo Sombrio',
+      description: 'Shadow Step. Permite entrar em uma sombra suficientemente grande e ressurgir de outra sombra dentro do campo de visão (ou percebida por Perspectiva Sombria).',
+      system: 'Custo: Uma Checagem de Sangue. Sistema: A travessia leva um turno completo. É possível levar outra pessoa (exige agarrão bem-sucedido se não for voluntária); se o uso causar Mácula, o passageiro também sofre uma Mácula. Duração: Um turno. Fonte: Chicago by Night, p. 294 (docs/Vampire5edChicagobyNight#L24604).',
+    },
+  ],
+  bloodsorcery: [
+    {
+      level: 3,
+      id: 'transitiveBond',
+      name: 'Laço Transitivo',
+      description: 'Transitive Bond. Estende as propriedades do Laço de Sangue da vitae do usuário mesmo quando armazenada ou dentro do corpo de um carniçal.',
+      system: 'Custo: Uma Checagem de Sangue. Parada: Nenhuma. Sistema: Ativado ao extrair sangue para armazenamento ou alimentar um carniçal; cada uso energiza o equivalente a três Checagens de Sangue. Quem beber fica sujeito ao Laço normalmente (sem perceber até ver o Regente). Duração: N/A. Fonte: Sabbat: The Black Hand, p. 50 (docs/Vampire5edSabat#L2678).',
+    },
+    {
+      level: 5,
+      id: 'reclamationOfVitae',
+      name: 'Reclamação de Vitae',
+      description: 'Reclamation of Vitae. Reclama misticamente à distância o sangue cedido aos próprios carniçais, saciando a Fome ao custo de ferimentos devastadores nos servos.',
+      system: 'Custo: Uma ou mais Máculas ao reclamar (especialmente fora do Sabá). Parada: Nenhuma. Sistema: Concentre-se por um turno e escolha quais carniçais pagarão a dívida, a qualquer distância. O vampiro sacia 2 Fomes por carniçal escolhido, enquanto cada carniçal sofre 5 níveis de dano Agravado ao envelhecer abruptamente. Duração: N/A. Fonte: Sabbat: The Black Hand, p. 50 (docs/Vampire5edSabat#L2707).',
+    },
+  ],
+};
+
 /** Counterfeits are formulae, not permanent access to the source Discipline. */
 export function expandPowers(base: Record<string,DisciplineDetail>):Record<string,DisciplineDetail> {
- const result={...base,oblivion:{...base.oblivion,powers:[...base.oblivion.powers,...NECROMANTIC_POWERS]},thinbloodalchemy:{...base.thinbloodalchemy,powers:[...base.thinbloodalchemy.powers,...ADDITIONAL_FORMULAE]}};
+ const result: Record<string, DisciplineDetail> = {
+   ...base,
+   oblivion: { ...base.oblivion, powers: [...base.oblivion.powers, ...NECROMANTIC_POWERS] },
+   thinbloodalchemy: { ...base.thinbloodalchemy, powers: [...base.thinbloodalchemy.powers, ...ADDITIONAL_FORMULAE] },
+ };
+ for (const [disc, extra] of Object.entries(SUPPLEMENT_DISCIPLINE_POWERS)) {
+   if (result[disc]) {
+     result[disc] = { ...result[disc], powers: [...result[disc].powers, ...extra] };
+   }
+ }
  const counterfeits=Object.entries(result).filter(([key])=>key!=='thinbloodalchemy').flatMap(([key,d])=>d.powers.filter(p=>p.level<=4).map(p=>({
  id:'imitate-'+key+'-'+p.id,community:p.community,level:p.level+1,name:'Imitação: '+p.name,
  description:'Fórmula de Alquimia que imita '+d.name+' '+p.level+'. '+p.description,
