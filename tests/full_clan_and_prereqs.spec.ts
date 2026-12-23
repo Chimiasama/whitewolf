@@ -416,3 +416,33 @@ test('Exalted 3e possui 854/854 metadados PT-BR e 100% dos Encantos com efeito c
   expect(solarMerits['Artista Marcial'].text).toContain('Exige Briga 1');
 });
 
+test('poderes expandidos V5 (18/18) e poderes de ancião do Sabá (13/13) estão completos sem stubs ou asteriscos', async () => {
+  const { NECROMANTIC_POWERS, ADDITIONAL_FORMULAE } = await import('../data/expandedPowers');
+  const { sabbatElderPowerNames, sabbatElderReference } = await import('../data/sabbatElderPowers');
+  const v5Powers = [...NECROMANTIC_POWERS, ...ADDITIONAL_FORMULAE];
+  expect(v5Powers).toHaveLength(18);
+  for (const p of v5Powers) {
+    expect(p.description.length, p.name).toBeGreaterThanOrEqual(80);
+    expect(p.system.length, p.name).toBeGreaterThanOrEqual(150);
+    expect(p.description + p.system, p.name).not.toMatch(/Confira custo|Consulte ingredientes|\*/i);
+  }
+  const elderNames = [
+    ...sabbatElderPowerNames('Demência', 6),
+    ...sabbatElderPowerNames('Demência', 7),
+    ...sabbatElderPowerNames('Demência', 9),
+    ...sabbatElderPowerNames('Tenebrosidade', 6),
+    ...sabbatElderPowerNames('Tenebrosidade', 7),
+    ...sabbatElderPowerNames('Vicissitude', 6),
+    ...sabbatElderPowerNames('Vicissitude', 8),
+    ...sabbatElderPowerNames('Vicissitude', 10),
+  ];
+  expect(elderNames).toHaveLength(13);
+  for (const name of elderNames) {
+    const ref = sabbatElderReference(name);
+    expect(ref, name).toBeTruthy();
+    expect(ref!.text.length, name).toBeGreaterThanOrEqual(180);
+    expect(ref!.text, name).not.toMatch(/\*/);
+    expect(ref!.sourceUrl, name).toMatch(/O%20Guia%20do%20Jogadr.*#L\d+$/);
+  }
+});
+
