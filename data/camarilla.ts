@@ -22,7 +22,7 @@ type Trait = readonly [string, ...number[]];
 export const camarillaQualities: Trait[] = [
   ['Brigão', 1], ['Fisionomia Amigável', 1], ['Frieza Lógica', 1], ['Conhecimento Proveitoso', 1],
   ['Aptidão com Computadores', 2], ['Precoce', 3], ['Frequentador do Elísio', 1], ['Ex-Carniçal', 1],
-  ['Inofensivo', 1], ['Protegido', 1], ['Reputação', 1], ['Veterano', 1], ['Favor', 1, 2, 3],
+  ['Inofensivo', 1], ['Protegido', 1], ['Reputação', 1], ['Veterano', 1], ['Favor', 1, 2, 3, 4, 5, 6],
   ['Valentão', 2], ['Velho Companheiro', 2], ['Peregrino', 2], ['Informações sobre o Inimigo', 2],
   ['Informações Alheias', 2], ['Amigo do Xerife', 2], ['Domínio', 2, 4], ['Identidade Alternativa', 3],
   ['Conhecedor Subterrâneo', 3], ['Informante', 3], ['Estrela Ascendente', 3], ['Posto na Camarilla', 3, 4, 5],

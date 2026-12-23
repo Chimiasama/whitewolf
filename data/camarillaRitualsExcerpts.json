@@ -1,0 +1,154 @@
+{
+  "Amarrar a Língua Acusadora": {
+    "title": "Amarrar a Língua Acusadora",
+    "text": "Ritual Taumatúrgico de Nível Um. Impõe uma compulsão sobre o alvo que o impede de falar mal do ritualista, permitindo que o taumaturgo aja sem temer represálias verbais.\n\nSistema: exige uma foto, imagem ou efígie, uma mecha de cabelo do alvo e um cordão de seda preto. O ritualista passa o cordão ao redor do cabelo e da imagem enquanto entoa os componentes vocais. Uma vez concluído, o alvo precisa obter mais sucessos que o ritualista em um teste de Força de Vontade (dificuldade igual ao nível de Taumaturgia do ritualista + 3) para conseguir falar qualquer coisa negativa sobre o taumaturgo. Permanece ativo até que o alvo tenha sucesso no teste ou o cordão seja desamarrado, reduzindo a mecha e a imagem a cinzas.",
+    "details": ["Nível: Ritual Taumatúrgico 1", "Resistência: Força de Vontade (dif. Taumaturgia + 3)"],
+    "source": "Guia da Camarilla · cap. 5, pp. 109–110 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6536",
+    "language": "pt-BR"
+  },
+  "Acionar o Receptáculo de Transferência": {
+    "title": "Acionar o Receptáculo de Transferência",
+    "text": "Ritual Taumatúrgico de Nível Um. Encanta um recipiente (maior que uma xícara pequena e menor que um jarro de um galão) lacrado com o sangue do ritualista e marcado com um sinal Hermético. Sempre que alguém segurar o recipiente com as mãos nuas, o objeto absorve sangue dessa pessoa e repõe o volume equivalente com o sangue já existente no recipiente, causando apenas um leve calafrio.\n\nSistema: leva três horas para ser realizado (menos 15 minutos por sucesso no teste inicial) e exige um ponto de sangue (não necessariamente do ritualista). Só funciona com mãos nuas — até mesmo luvas de algodão impedem a ativação. Pessoas com Ocultismo 4+ ou Cultura Mística 3+ reconhecem o sinal Hermético com dois sucessos em Inteligência + Conhecimento apropriado (dificuldade 8).",
+    "details": ["Nível: Ritual Taumatúrgico 1", "Tempo: 3 horas (−15 min/sucesso)", "Custo: 1 ponto de sangue"],
+    "source": "Guia da Camarilla · cap. 5, p. 110 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6548",
+    "language": "pt-BR"
+  },
+  "Encantamento do Pastor": {
+    "title": "Encantamento do Pastor",
+    "text": "Ritual Taumatúrgico de Nível Um. Permite ao taumaturgo localizar misticamente todos os membros de seu rebanho, girando em um pequeno círculo com um pedaço de vidro preso a cada olho enquanto entoa os componentes vocais.\n\nSistema: revela a localização relativa (direção e distância) de todo o rebanho do personagem. Sem o Antecedente Rebanho, localiza os três mortais mais próximos de quem o vampiro tenha se alimentado ao menos três vezes. Alcance de 16 km × nível de Rebanho (ou 8 km sem o Antecedente).",
+    "details": ["Nível: Ritual Taumatúrgico 1", "Alcance: 16 km × Rebanho (ou 8 km sem Rebanho)"],
+    "source": "Guia da Camarilla · cap. 5, p. 110 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6560",
+    "language": "pt-BR"
+  },
+  "Pureza da Carne": {
+    "title": "Pureza da Carne",
+    "text": "Ritual Taumatúrgico de Nível Um. Purifica o corpo do ritualista de todas as substâncias estranhas: sujeira, álcool, drogas, veneno, balas alojadas e tinta de tatuagens são expelidos como pequenas partículas cinzas. O ritualista medita sobre terra ou pedras, cercado por um círculo de 13 pedras pontiagudas. Joias, maquiagem e roupas em uso também são dissolvidas.\n\nSistema: gaste um ponto de sangue antes de realizar o teste. Dissolve objetos físicos em contato com o personagem, mas não afeta encantamentos, poderes de controle mental nem doenças do sangue.",
+    "details": ["Nível: Ritual Taumatúrgico 1", "Custo: 1 ponto de sangue"],
+    "source": "Guia da Camarilla · cap. 5, p. 110 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6568",
+    "language": "pt-BR"
+  },
+  "Trilha de Sangue": {
+    "title": "Trilha de Sangue",
+    "text": "Ritual Taumatúrgico de Nível Dois. Usado sobre uma amostra de sangue de outro vampiro para traçar sua linhagem e seus laços de sangue.\n\nSistema: leva três horas (−15 minutos por sucesso) e consome um ponto de sangue da vítima. Cada sucesso permite vislumbrar uma geração (Nome Verdadeiro e imagem do ancestral), além de revelar a geração e o clã/linhagem do alvo. Com três sucessos, revela também a identidade de todas as pessoas com as quais o alvo possui laços de sangue, como regente ou vassalo.",
+    "details": ["Nível: Ritual Taumatúrgico 2", "Tempo: 3 horas (−15 min/sucesso)", "Custo: 1 ponto de sangue do alvo"],
+    "source": "Guia da Camarilla · cap. 5, p. 110 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6575",
+    "language": "pt-BR"
+  },
+  "Lâmina Ardente": {
+    "title": "Lâmina Ardente",
+    "text": "Ritual Taumatúrgico de Nível Dois. Encanta temporariamente uma arma branca, fazendo-a flamejar com brilho esverdeado maligno e infligir dano agravado contra criaturas sobrenaturais.\n\nSistema: o ritualista corta a palma da mão com a própria arma (ou pedra pontiaguda), sofrendo 1 nível de dano letal não absorvível (curável normalmente), e alimenta a arma com três pontos de sangue. A arma passa a causar dano agravado em seres sobrenaturais por 1 ataque bem-sucedido por sucesso obtido. Usos múltiplos não se acumulam por longos períodos e não é possível poupar golpes normais.",
+    "details": ["Nível: Ritual Taumatúrgico 2", "Custo: 3 pontos de sangue + 1 nível de dano letal não absorvível"],
+    "source": "Guia da Camarilla · cap. 5, p. 110 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6583",
+    "language": "pt-BR"
+  },
+  "Colocar a Máscara de Sombras": {
+    "title": "Colocar a Máscara de Sombras",
+    "text": "Ritual Taumatúrgico de Nível Dois. Torna o alvo translúcido, deixando sua forma escura e turva e seus passos abafados. Não é invisibilidade verdadeira, mas dificulta muito a detecção por visão e audição.\n\nSistema: pode afetar até um número de alvos igual ao nível de Ocultismo do taumaturgo (cada alvo extra soma 5 minutos à execução). Alvos só são detectados com sucesso em Percepção + Consciência (dificuldade igual ao Raciocínio + Ocultismo do ritualista) ou com poder como Auspícios capaz de penetrar Ofuscação 3. Dura 1 turno por sucesso ou até ser desfeito voluntariamente.",
+    "details": ["Nível: Ritual Taumatúrgico 2", "Alvos: até Ocultismo (+5 min por alvo adicional)", "Duração: 1 turno por sucesso"],
+    "source": "Guia da Camarilla · cap. 5, pp. 110–111 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6593",
+    "language": "pt-BR"
+  },
+  "Círculo de Proteção contra Carniçais": {
+    "title": "Círculo de Proteção contra Carniçais",
+    "text": "Ritual Taumatúrgico de Nível Dois. Cria um círculo centrado no ritualista pelo qual um carniçal não pode passar sem ser queimado.\n\nSistema: exige três pontos de sangue de um mortal. O raio padrão é de 3 metros; cada 3 metros adicionais aumenta a dificuldade em +1 até máximo 9 (depois disso, cada 3 metros extras exigem +1 sucesso). Gasta 1 ponto de sangue por 3 metros de raio ao executar o teste. Dura pelo restante da noite (ou um ano e um dia se o ritual durar toda a noite). Quem tentar entrar sente formigamento (Inteligência + Ocultismo, dif. 8, identifica o círculo) e precisa obter mais sucessos em Força de Vontade (dif. Taumaturgia + 3) que o ritualista; falha bloqueia a passagem e inflige 3 dados de dano por contusão (próxima tentativa −1 na dificuldade). Sair não é bloqueado. Variações: Lupinos (Nível 3), Membros (Nível 4) e Espíritos, Fantasmas e Demônios (Nível 5), cada uma aprendida separadamente.",
+    "details": ["Nível: Ritual Taumatúrgico 2", "Custo: 3 pts de sangue mortal + 1 pt por 3 m de raio"],
+    "source": "Guia da Camarilla · cap. 5, p. 111 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6600",
+    "language": "pt-BR"
+  },
+  "Pele do Toque Ígneo": {
+    "title": "Pele do Toque Ígneo",
+    "text": "Ritual Taumatúrgico de Nível Três. Ritual defensivo que faz a pele do alvo infligir queimaduras em qualquer um que a toque deliberadamente, além de dar à pele uma tonalidade bronzeada levemente metálica.\n\nSistema: leva duas horas (−10 minutos por sucesso) e exige engolir um pequeno pedaço em chamas de madeira ou carvão. O alvo recebe 1 nível de dano agravado (dif. 6 para absorver com Fortitude). Até o próximo pôr do sol, qualquer pessoa que tocar deliberadamente a pele do alvo recebe 1 ponto de dano agravado (dif. 6 para absorver com Fortitude). Percepção + Medicina (dif. 8) nota o aspecto artificial da pele.",
+    "details": ["Nível: Ritual Taumatúrgico 3", "Tempo: 2 horas (−10 min/sucesso)", "Duração: até o próximo pôr do sol"],
+    "source": "Guia da Camarilla · cap. 5, p. 111 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6618",
+    "language": "pt-BR"
+  },
+  "Ajudante de Sangue": {
+    "title": "Ajudante de Sangue",
+    "text": "Ritual Taumatúrgico de Nível Três. Conjura um pequeno servo humanoide temporário (cerca de 30 cm) composto por objetos sem importância do laboratório absorvidos pelo sangue derramado em uma tigela de cerâmica preparada.\n\nSistema: gasta cinco pontos de sangue e realiza o teste. Dura 1 noite por sucesso; ao final, retorna à tigela e despedaça-se (pode ser reconstruído com novo ritual, preservando memórias). Possui Força e Vigor 1, Destreza e Atributos Mentais iguais ao ritualista, Atributos Sociais começando em 0 (+1 Carisma e Manipulação por noite até igualar o ritualista), todas as Habilidades do ritualista −1, 4 níveis de vitalidade, nenhuma Disciplina, conhecimento completo da Taumaturgia do mestre e imunidade a controle mental.",
+    "details": ["Nível: Ritual Taumatúrgico 3", "Custo: 5 pontos de sangue", "Duração: 1 noite por sucesso"],
+    "source": "Guia da Camarilla · cap. 5, pp. 111–112 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6628",
+    "language": "pt-BR"
+  },
+  "Dardo da Paz Eterna": {
+    "title": "Dardo da Paz Eterna",
+    "text": "Ritual Taumatúrgico de Nível Três. Encanta uma estaca de madeira de sorva (ou lança, flecha, espada de treino ou taco de bilhar de sorva; não funciona em balas). Quando penetra um corpo, a ponta quebra-se e cava em direção ao coração, esquivando-se de cirurgias. Apenas Membros com o coração removido pelos Setitas são imunes.\n\nSistema: leva cinco horas (−30 minutos por sucesso), exigindo três pontos de sangue do ritualista e fogo de madeira de carvalho. O ataque é feito como uma estaca normal sem precisar mirar o coração (Destreza + Armas Brancas, dif. 6; dano Força + 1 letal). Se causar ao menos 1 nível de dano após absorção, inicia teste prolongado de Taumaturgia do ritualista (dif. 9) uma vez por hora, somado aos sucessos do ataque; falha crítica zera o progresso. Ao atingir 15 sucessos, paralisa Membros ou mata mortais e carniçais instantaneamente. Remoção cirúrgica exige teste prolongado de Destreza + Medicina (dif. 7) a cada meia hora, precisando igualar os sucessos da estaca (cada teste com menos de 3 sucessos causa 1 nível de dano letal não absorvível).",
+    "details": ["Nível: Ritual Taumatúrgico 3", "Tempo: 5 horas (−30 min/sucesso)", "Meta: 15 sucessos (Taumaturgia, dif. 9, 1x/hora)"],
+    "source": "Guia da Camarilla · cap. 5, p. 112 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6642",
+    "language": "pt-BR"
+  },
+  "Proteção contra Lupinos": {
+    "title": "Proteção contra Lupinos",
+    "text": "Ritual Taumatúrgico de Nível Três. Funciona de forma idêntica a Proteção contra Carniçais (Vampiro: A Máscara), mas afeta apenas lobisomens Garou (não afeta Nuwisha, Bastet ou outras raças metamórficas).\n\nSistema: exige um punhado de prata em pó em vez de um ponto de sangue.",
+    "details": ["Nível: Ritual Taumatúrgico 3", "Componente: punhado de prata em pó"],
+    "source": "Guia da Camarilla · cap. 5, p. 113 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6653",
+    "language": "pt-BR"
+  },
+  "Coração de Pedra": {
+    "title": "Coração de Pedra",
+    "text": "Ritual Taumatúrgico de Nível Quatro. Transforma o coração do ritualista em rocha sólida, deixando-o virtualmente imune a estacas, mas reduzindo drasticamente sua capacidade emocional e social.\n\nSistema: leva nove horas (−1 hora por sucesso) e só afeta o próprio ritualista, deitado nu sobre pedra com uma vela queimando sobre o peito (1 nível de dano agravado, dif. 5 para absorver com Fortitude). Benefícios: +2× Taumaturgia em dados para absorver ataques ao coração e imunidade total ao Dardo da Paz Eterna. Desvantagens: Consciência e Empatia caem para 1 (ou 0 se já eram 1), dificuldade +3 em todos os usos de Presença, todas as paradas sociais (exceto Intimidação, inclusive para Disciplinas) caem pela metade e Qualidades de interação social (Magnetismo Animal, Santidade) ficam neutralizadas. Dura por quanto tempo o ritualista desejar.",
+    "details": ["Nível: Ritual Taumatúrgico 4", "Tempo: 9 horas (−1 h/sucesso)", "Duração: permanente até ser desfeito"],
+    "source": "Guia da Camarilla · cap. 5, p. 113 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6660",
+    "language": "pt-BR"
+  },
+  "Estilhaço-Servo": {
+    "title": "Estilhaço-Servo",
+    "text": "Ritual Taumatúrgico de Nível Quatro. Mutuamente exclusivo com Dardo da Paz Eterna. Esculpe uma estaca em árvore que se alimenta dos mortos, amarrada com barbante de erva-moura embebido em cera. Quando desamarrada, anima-se em forma humanoide e ataca o coração do alvo designado (ou do portador se nenhuma ordem for dada no mesmo turno).\n\nSistema: leva 12 horas (−1 hora por sucesso). Ataca sempre o coração (dif. 9) com parada Raciocínio + Ocultismo do criador, dano igual à Taumaturgia do criador, deslocamento de 25 m/turno (não voa, mas pula igual ao movimento). Não esquiva nem divide ações. Possui 3 níveis de vitalidade e dificuldade +3 para atingi-lo. Dura 5 turnos por sucesso obtido na criação; depois desmorona. Remoção do coração exige 3 sucessos em Destreza (dif. 8).",
+    "details": ["Nível: Ritual Taumatúrgico 4", "Tempo: 12 horas (−1 h/sucesso)", "Duração: 5 turnos por sucesso"],
+    "source": "Guia da Camarilla · cap. 5, p. 113 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6672",
+    "language": "pt-BR"
+  },
+  "Proteção contra Vampiros": {
+    "title": "Proteção contra Vampiros",
+    "text": "Ritual Taumatúrgico de Nível Quatro. Funciona exatamente como Proteção contra Carniçais e Proteção contra Lupinos, mas inflige dano a vampiros Cainitas. Não afeta Kuei-jin (Cataianos).\n\nSistema: exige um ponto de sangue do próprio ritualista (que é imune ao efeito).",
+    "details": ["Nível: Ritual Taumatúrgico 4", "Componente: 1 ponto de sangue do ritualista"],
+    "source": "Guia da Camarilla · cap. 5, p. 113 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6685",
+    "language": "pt-BR"
+  },
+  "Encantar Talismã": {
+    "title": "Encantar Talismã",
+    "text": "Ritual Taumatúrgico de Nível Cinco. Encanta um objeto sólido pessoal (~80 cm, como espada, bengala, taco de bilhar ou instrumento) com runas Herméticas para amplificar os poderes do taumaturgo.\n\nSistema: consome seis horas por noite durante um ciclo lunar completo (começando e terminando na lua nova). Gasta 1 ponto de sangue por noite e testa Inteligência + Ocultismo (dif. 8) uma vez por semana. Perder uma noite ou não acumular 20 sucessos líquidos nos quatro primeiros testes destrói o talismã. Enquanto empunhado: +1 na dificuldade de mágicas/mágikas contra o dono, +2 dados em testes da linha primária, +1 dado em rituais e +1 dado de ataque (se usado como arma). Separado, localiza-se com Percepção + Ocultismo (dif. 7). Nas mãos de terceiros, concede +3 dados em mágicas contra o dono original. Cada taumaturgo só pode possuir um talismã e sua posse não pode ser transferida.",
+    "details": ["Nível: Ritual Taumatúrgico 5", "Tempo: 6 h/noite por ciclo lunar completo", "Meta: 20 sucessos líquidos"],
+    "source": "Guia da Camarilla · cap. 5, pp. 113–114 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6691",
+    "language": "pt-BR"
+  },
+  "Fuga para um Amigo Verdadeiro": {
+    "title": "Fuga para um Amigo Verdadeiro",
+    "text": "Ritual Taumatúrgico de Nível Cinco. Um dos raros rituais Tremere de transporte: cria um círculo carbonizado de 1 metro de raio no chão ou terra. Entrar no círculo e pronunciar o Nome Verdadeiro de um amigo de confiança transporta o ritualista até poucos minutos de distância dele, longe de observadores. Pode ser reutilizado indefinidamente enquanto não for arruinado.\n\nSistema: leva seis horas por noite durante seis noites (−1 noite a cada dois sucessos). Em cada noite, despeje três pontos do próprio sangue sobre o círculo. Pode levar uma pessoa ou bagagem equivalente ao próprio peso.",
+    "details": ["Nível: Ritual Taumatúrgico 5", "Tempo: 6 h/noite por 6 noites (−1 noite/2 sucessos)", "Custo: 3 pontos de sangue por noite"],
+    "source": "Guia da Camarilla · cap. 5, p. 114 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6705",
+    "language": "pt-BR"
+  },
+  "Sintonizando Proteções": {
+    "title": "Sintonizando Proteções",
+    "text": "Técnica de Ritual Taumatúrgico de Nível Cinco. Permite isentar servos ou aliados dos efeitos de qualquer ritual de Proteção contra ou Círculo de Proteção contra (Carniçais, Lupinos, Membros, Espíritos, Fantasmas e Demônios).\n\nSistema: exige a presença de cada pessoa a isentar ou um ponto de sangue dela durante a execução do ritual, aumentando a dificuldade em +1 (máx. 9). O máximo de pessoas isentas por proteção é igual ao nível de Taumaturgia. Para imunidade temporária a um círculo já criado: 5 minutos, 1 ponto de sangue do alvo e Inteligência + Ocultismo (dif. 8), concedendo 1 noite de imunidade por sucesso.",
+    "details": ["Nível: Ritual Taumatúrgico 5", "Limite: até Taumaturgia pessoas isentas por proteção"],
+    "source": "Guia da Camarilla · cap. 5, p. 114 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6716",
+    "language": "pt-BR"
+  },
+  "Proteção contra Espíritos": {
+    "title": "Proteção contra Espíritos",
+    "text": "Ritual Taumatúrgico de Nível Cinco. Funciona exatamente como Proteção contra Carniçais, Lupinos e Membros, mas afeta apenas espíritos (incluindo os invocados ou incorporados por Controle de Elementais). As versões irmãs de Nível Cinco são Proteção contra Fantasmas e Proteção contra Demônios, afetando os alvos tanto no plano físico quanto no espiritual.\n\nSistema: Proteção contra Espíritos exige um punhado de sal marinho puro; Proteção contra Fantasmas exige pó de mármore de um túmulo; Proteção contra Demônios exige um frasco de água benta.",
+    "details": ["Nível: Ritual Taumatúrgico 5", "Componentes: sal marinho puro (Espíritos) · mármore de túmulo (Fantasmas) · água benta (Demônios)"],
+    "source": "Guia da Camarilla · cap. 5, p. 114 (verificado no PDF)",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%203ed%20guia%20da%20Camarilla%20ptbr%20ocr#L6726",
+    "language": "pt-BR"
+  }
+}

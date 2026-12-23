@@ -4,11 +4,13 @@ import { v20Reference } from './v20References';
 import qualitiesExcerpts from './camarillaQualitiesExcerpts.json' with { type: 'json' };
 import flawsExcerpts from './camarillaFlawsExcerpts.json' with { type: 'json' };
 import clansDisciplinesExcerpts from './camarillaClansDisciplinesExcerpts.json' with { type: 'json' };
+import ritualsExcerpts from './camarillaRitualsExcerpts.json' with { type: 'json' };
 
 const fullExcerpts: Record<string, ReferenceEntry> = {
   ...(qualitiesExcerpts as Record<string, ReferenceEntry>),
   ...(flawsExcerpts as Record<string, ReferenceEntry>),
   ...(clansDisciplinesExcerpts as Record<string, ReferenceEntry>),
+  ...(ritualsExcerpts as Record<string, ReferenceEntry>),
 };
 
 const excerpts: Record<string, readonly [number, string]> = {
