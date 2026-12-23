@@ -1,0 +1,342 @@
+{
+  "Aliados": {
+    "title": "Aliados",
+    "text": "Em suas viagens, os magos frequentemente encontram uma grande variedade de pessoas (e outros seres) interessantes. Enquanto alguns podem ser hostis, outros podem fazer amizade ou ajudar o mago. Estes Aliados podem ser acólitos, Adormecidos influentes ou até mesmo seres mágikos.\n\nOs Aliados devem ser personagens por si só, e não buchas de canhão. Embora possam ser leais até a morte, tais amigos não jogariam suas vidas fora por nada, especialmente se o mago não fez nada para apoiar essa lealdade. A amizade é uma rua de mão dupla, e até os Aliados têm suas próprias vidas.\n\nCada ponto neste Antecedente dá ao mago um Aliado ou aumenta o poder de um que já exista; portanto, cinco pontos no Antecedente Aliados podem indicar cinco Aliados de poder mediano ou uma entidade extremamente poderosa. Praticamente qualquer pessoa (ou coisa) pode ser um Aliado de um mago, embora possamos dizer que tal Aliado será estranho de uma maneira ou outra. Alguns magos têm como Aliados até mesmo criaturas de outras dimensões, seres espirituais, vampiros ou animais.\n\n• Um Aliado de poder mediano.\n•• Dois Aliados, ou um Aliado mais forte.\n••• Três Aliados, ou menos Aliados com poder correspondentemente maior.\n•••• Quatro Aliados, ou menos Aliados com poder correspondentemente maior.\n••••• Cinco Aliados, ou menos Aliados com poder correspondentemente maior.",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10032",
+    "language": "pt-BR"
+  },
+  "Arcanum": {
+    "title": "Arcanum",
+    "text": "Os Magos são pessoas naturalmente misteriosas, e poucos mortais percebem quem eles realmente são. Como eles distorcem a realidade levemente apenas por existir, alguns místikos têm a habilidade de evitar serem detectados. Este poder se manifesta de modo diferente de mago para mago; alguns entorpecem as mentes como o Sombra, enquanto outros existem num simples estado de ocultação.\n\nUm místiko com o Arcanum alto pode simplesmente “desaparecer” da visão e da memória ou pode parecer comum demais para ser notado. Esta habilidade não é uma invisibilidade em si e não oculta um mago durante um combate. No entanto, se alguém estiver procurando o mago, descobrirá que esta é uma experiência frustrante. De algum modo, as coisas simplesmente parecem acontecer para cobrir os rastros do perseguido: câmeras defeituosas, as fontes discordam, e as pistas que o investigador sabia que estavam no arquivo deixaram de existir. Naturalmente, estes efeitos têm pouca coisa a ver com o uso consciente da mágika — eles simplesmente acontecem.\n\nSeja qual for a forma que o poder do Arcanum tome, ele subtrai seu nível de qualquer Parada de Dados de Percepção ou Investigação usadas para encontrar o mago. Ele também adiciona seu nível às tentativas de Furtividade do personagem. O Arcanum pode ser desativado conscientemente pelo mago se ele quiser que as pessoas o encontrem mais facilmente.\n\n• Fácil de ignorar.\n•• Aonde ele foi?\n••• Muito difícil de seguir.\n•••• Uma agulha num palheiro.\n••••• Qual grão de areia?",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10077",
+    "language": "pt-BR"
+  },
+  "Avatar": {
+    "title": "Avatar",
+    "text": "Enquanto o Capítulo Dois trabalha o eu místiko com detalhe, esta Característica mede o seu poder relativo. Quanto maior o nível, maior será a influência do Avatar na vida do mago. Todos os Magi Verdadeiros têm Avatares Despertos; entretanto, aqueles com níveis de Antecedente baixos têm Avatares menos potentes do que os outros.\n\nOs pontos neste Antecedente também simbolizam o recipiente de Quintessência do místiko, a quantidade de energia Primordial que ele pode acumular dentro de si. Toda vez que a contagem de Quintessência do personagem cair abaixo do seu nível neste Antecedente, ele pode reabsorver Quintessência automaticamente com uma meditação bem-sucedida (Percepção + Meditação; dificuldade 7) num Nodo por pelo menos uma hora. O número de sucessos determina quanta Quintessência ele recupera. Entretanto, o valor não pode exceder o nível do seu Avatar. Se ele tiver um Avatar de nível dois, não poderá absorver mais do que duas Quintessências de uma vez, não importa quantos sucessos consiga. Do mesmo modo, ele só pode gastar dois pontos de Quintessência por turno para diminuir a dificuldade das suas jogadas de mágika (veja “Quintessência”).\n\nA Quintessência que um mago adquire do seu Avatar não pode ser armazenada ou canalizada para outro mago. Esta energia inata só pode ser usada pelo seu “dono”. No fundo, ela faz parte do seu Padrão e, portanto, é intocável.\n\n• Pode recuperar um recipiente com uma Quintessência.\n•• Pode recuperar um recipiente com duas Quintessências.\n••• Pode recuperar um recipiente com três Quintessências.\n•••• Pode recuperar um recipiente com quatro Quintessências.\n••••• Pode recuperar um recipiente com cinco Quintessências.",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10129",
+    "language": "pt-BR"
+  },
+  "Biblioteca": {
+    "title": "Biblioteca",
+    "text": "Alguns magos têm bibliotecas com livros repletos de informações ocultas. Tais livros podem ter sido presente do mentor do mago ou ainda terem pertencido a ele antes mesmo de Despertar. Bibliotecas são úteis para pesquisas mundanas; conseguir novos Conhecimentos é fácil quando se tem muitos recursos. No entanto, sabedoria realmente oculta é ainda mais importante. Embora a Mágika Verdadeira não possa ser aprendida através de simples estudos, os princípios por trás das Esferas podem.\n\nEstes recursos nem sempre são livros. Pergaminhos, bancos de dados e até mesmo amigos que sabem muito sobre crenças populares podem ser considerados bibliotecas se o personagem pode estudar continuamente, tem acesso à informação à vontade e encontra aquilo que precisa. Obviamente, uma avó sábia não pode ensinar mágikas do Tempo a um Adepto da Virtualidade — embora suas informações possam ser úteis.\n\nComo Mentores, as Bibliotecas podem ser úteis para se gastar pontos de experiência. Jogando seu nível de Biblioteca (dificuldade 7) enquanto aprende um novo Conhecimento ou Esfera, o mago pode economizar pontos de experiência que normalmente iria gastar. Cada sucesso conta como um ponto de experiência economizado, embora pelo menos um ponto sempre tenha que ser gasto. O mago deve gastar pelo menos uma semana (frequentemente mais tempo) pesquisando, e só pode jogar uma vez quando usar a experiência.\n\nOs magos normalmente guardam seus livros na biblioteca da Capela e os compartilham livremente entre os outros na cabala. Portanto, este Antecedente, como Capela, pode ser reunido, desde que as circunstâncias permitam e os personagens se mantenham unidos.\n\n• Uma coleção de livros de esoterismo.\n•• Alguns trabalhos notáveis e muita coisa superficial.\n••• Um punhado de livros raros e antigos, e muitos recursos mundanos.\n•••• Uma coleção impressionante de informações ocultas e mortais.\n••••• Um tesouro em segredos perdidos, um mar de sabedoria comum.",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10275",
+    "language": "pt-BR"
+  },
+  "Capela": {
+    "title": "Capela",
+    "text": "Capela é o local de encontro da sua cabala; pode ser um lugar do qual você é dono ou um grupo do qual você faz parte.\n\nCapela é um nome genérico para uma moradia místika onde os magos e seus serviçais podem se encontrar ou morar, estudar, experimentar e esconder-se de seus inimigos. Este termo vem do nome Hermético para uma “convenção”, ou casa de amigos. Outros magos se referem às suas fortificações como Monastérios, Santuários, Domos da Felicidade, Choupanas, Marabus, Laboratórios, Conventos, Fortes ou abrigos com outros nomes. Uma Capela pode assumir várias formas, dependendo da sua origem e facção: uma mansão no campo, um templo incrustado num pico andino, uma cobertura num prédio ou um complexo de cavernas sob o deserto australiano.\n\nAlgumas Capelas são refúgios mundanos para magos pobres ou fracos demais para utilizarem mágikas para melhorá-los. Os mais poderosos extraem Quintessência de Nodos particulares para criar Reinos do Horizonte para onde se pode remanejar um prédio principal para se ter maior segurança. A estrutura espiritual de uma Capela normalmente tem um ou mais aspectos, reflexos físicos e locais de acesso terrenos.\n\nExistem múltiplas vantagens em se juntar a uma Capela: seus membros ganham acesso a bibliotecas, laboratórios e outros recursos arcanos, talvez até mesmo Sorvo. Em troca desses privilégios, espera-se que os membros realizem tarefas — servir de emissários a outras Capelas, prestar serviços de manutenção e proteção, tutelar aprendizes e coletar Quintessência em locais perigosos. (Nota: no livro-base de Mago: A Ascensão 2ª edição, a descrição detalhada por níveis de Capela não aparece na seção de Antecedentes do Capítulo Seis, constando apenas o resumo da tabela de criação.)",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L4282",
+    "language": "pt-BR"
+  },
+  "Destino": {
+    "title": "Destino",
+    "text": "O destino é uma coisa efêmera; cada mago tem o seu papel no destino. No entanto, esta Característica simboliza um místiko que tem — ou deveria ter — um papel muito especial em acontecimentos futuros. O Capítulo Dois discute visões e a Trilha do destino com mais detalhes. Em termos de jogo, este Antecedente concede ao mago o respeito dos seus colegas e uma Força de Vontade extra quando as coisas ficam muito ruins.\n\nUm personagem com um nível de Destino alto é um escolhido; talvez uma visão, profecia ou “sentimento de grandeza” o acompanhe. Os místikos que perceberem isto tratarão o mago com certo respeito. Entretanto, suas ações frequentemente serão vigiadas e às vezes criticadas se parecerem “indignas” daquilo que a Sorte planejou para ele. Muitos grupos até mesmo lutarão para dividir aquilo que ele tem a oferecer. A natureza exata do Destino de um mago é deixada a cabo do jogador e do Narrador. No entanto, ela deve permanecer misteriosa — um enigma, ao invés de um testamento, como “Você derrotará a Tecnocracia”.\n\nMagos com Destinos dificilmente morrem de maneiras vergonhosas. Eles podem morrer jovens, mas perecerão com estilo e importância. Esta certeza pode auxiliar o místiko a superar dificuldades na sua vida. Uma vez por história (e não por sessão de jogo), se algo ameaçá-lo com um final ruim, ele pode jogar seu Destino contra dificuldade 8. Cada sucesso que marcar permitirá que ele recupere um ponto de Força de Vontade. Ele pode usar esses pontos para evitar uma morte ordinária; o Destino recupera a sua fé interior. No entanto, lembre-se que o nível de Destino significa exatamente isso — o mago está predestinado a realizar algum grande feito, morrer gloriosamente ao encarar probabilidades terríveis ou até mesmo juntar-se às forças do mal. Um dia, o Narrador irá cobrar o Destino do mago...\n\n• Mago de mérito; jogue um dado.\n•• Mago honroso; jogue dois dados.\n••• Mago promissor; jogue três dados.\n•••• Mago respeitado; jogue quatro dados.\n••••• Mago reverenciado; jogue cinco dados.",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10161",
+    "language": "pt-BR"
+  },
+  "Familiar": {
+    "title": "Familiar",
+    "text": "Um companheiro mágiko com alguns talentos especiais.\n\nOs Familiares são seres espirituais inteligentes que habitam um corpo físico (normalmente animais, algumas vezes algo inanimado) para poderem interagir com o mundo material. Um mago precisa preparar especialmente o corpo físico — seja um gato ou um golem — para servir como receptáculo do espírito. Este ritual cria uma união entre o mago e o familiar. O laço se intensifica através de uma relação simbiótica entre os dois: o familiar se alimenta da Quintessência do mago e, em troca, lhe dá acesso a alguns conhecimentos estranhos e ajuda a protegê-lo contra o Paradoxo.\n\nComo os consortes, estes espíritos tornados físicos consideram-se iguais ao mago, se não superiores (um familiar pode se referir ao mago como sendo o seu familiar!). Caso o mago quebre essa união a qualquer hora, seu familiar certamente o abandonará. (Nota: no livro-base de Mago: A Ascensão 2ª edição, a descrição detalhada por níveis de Familiar não aparece na seção de Antecedentes do Capítulo Seis, constando apenas o resumo da tabela de criação e a seção sobre Não-Magos.)",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L4268",
+    "language": "pt-BR"
+  },
+  "Influência": {
+    "title": "Influência",
+    "text": "A Influência reflete a habilidade do mago de afetar a comunidade Adormecida através de contatos ou canais. Ele pode possuir poderes políticos, ser dono de um clube noturno, integrar uma banda de rock ou impor muito respeito entre os fiéis. De qualquer modo, as pessoas ouvem quando ele fala. Este Antecedente não reflete seu lugar entre os magos (Destino cobre isso). Esta Influência “comum” pode até mesmo depreciar o mago aos olhos dos seus companheiros.\n\nJogando esta Característica em conjunto com uma Característica Social, o místiko pode conseguir favores especiais, um fórum temporário ou apenas uma mesa boa no seu restaurante favorito. Combinada com jogadas mentais, ela pode representar uma busca local através de conexões. Influência também o ajuda a conseguir novos acólitos, jogando Carisma + Influência em determinadas ocasiões. As pessoas simplesmente vão querer seguir o mago.\n\nA Influência geralmente é efetiva apenas dentro da própria cultura do mago, a não ser que o nível seja quatro ou cinco. Neste caso, o mago terá uma reputação internacional.\n\n• Moderadamente influente; sempre perguntam o que você quer quando levanta a mão.\n•• Boas conexões; você tem coisas importantes para dizer.\n••• Posição de influência; as pessoas procuram a sua opinião.\n•••• Grande poder pessoal; alguns comentários poderiam afetar os preços das ações.\n••••• Extremamente influente; quando você fala as pessoas ouvem (e tomam nota).",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10248",
+    "language": "pt-BR"
+  },
+  "Mentor": {
+    "title": "Mentor",
+    "text": "Uma figura de grande influência na vida da maioria dos magos, um Mentor pode ser um mago mais velho, um espírito ou outro ser Desperto que cuida do personagem e faz com que esteja a par das coisas. Este Mentor pode ou não ser aquele que Despertou o místiko em primeiro lugar. Entretanto, independente de como tenha sido a relação que tiveram anteriormente, agora o Mentor instrui seu pupilo nos caminhos da mágika, do destino e dos perigos na Guerra da Ascensão. A classificação do Antecedente reflete o quão útil é o seu professor. Um mentor chato ou distante é um pouco melhor do que nenhum; quanto mais sábio, instruído ou influente é o Mentor, maior é o seu nível.\n\nMentores são importantes tanto por causa daquilo que podem ensinar quanto pela maneira com que podem interceder pelas vidas dos seus pupilos. A relação Mentor/estudante estereotipada envolve aprendizado, com um místiko mais jovem aprendendo de um mestre, que exige a execução de tarefas em troca da instrução. Esta tutela pode durar de semanas a anos e pode variar de afetiva até abusiva. Independente de como seja a relação, um mentor sempre se sente (ou é apontado como sendo) responsável pelas ações do seu estudante. Da mesma maneira, o pupilo ganha ou perde status com outros magos dependendo da reputação do seu Mentor. Ambos os parceiros podem ajudar ou prejudicar um ao outro durante o curso da crônica.\n\nComo Bibliotecas, um Mentor pode ajudar um mago a aumentar suas perícias ou Esferas. Convencendo o Mentor a ensinar-lhe aquilo que se quer aprender, o artífice da vontade joga seu nível e economiza experiência (veja “Biblioteca”). Em alguns casos, o Mentor pode ser uma necessidade para aprender a perícia — aprender os princípios dos elementos sem instrução pode levar anos ou até mesmo décadas!\n\nComo Aliados, um Mentor não deve ser uma coleção de pontos num papel. Embora ele não deva ofuscar o personagem do jogador, um Mentor deve ser por si só uma pessoa brilhante e poderosa. Veja Merlin ou Obi-Wan Kenobi como exemplos — sua influência foi mais importante que a sua presença, e cada um tinha personalidade de sobra. Este Antecedente não é uma vantagem gratuita; Mentores, principalmente os poderosos, não devem simplesmente dar algo de graça. Os Mentores têm motivações como qualquer outra pessoa, e frequentemente exigirão favores ou serviços em troca dos seus ensinamentos. Isto pode ser tão simples quanto organizar os seus livros ou tão perigoso quanto recuperar artefatos estranhos de um Reino. De um modo geral, o mago recebe mais do Mentor do que este exige do mago.\n\n• Um Mentor distante ou sem importância.\n•• Um Mentor prestativo, mas excêntrico.\n••• Um Mentor bom e notável.\n•••• Um Mentor sábio e respeitado.\n••••• Um Mentor poderoso ou influente.",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10312",
+    "language": "pt-BR"
+  },
+  "Nodo": {
+    "title": "Nodo",
+    "text": "Este Antecedente representa um local de poder ao qual o místiko (ou sua cabala) tem acesso. Através dele, o personagem pode conseguir uma certa quantidade de Quintessência, tanto para absorver (veja “Avatar”) quanto para carregar sob a forma de Sorvo. Esta é uma grande vantagem; a maioria dos Nodos mais poderosos ou óbvios já foram reivindicados. Nodos podem ser encontrados praticamente em qualquer local — no porão de igrejas, nos fundos de uma livraria ou em cemitérios.\n\nO nível do Nodo determina quanto Sorvo o local produz, além de qualquer Quintessência “gratuita” que o personagem absorva. O nível pode ser juntado se mais de um personagem tiver o Antecedente, e o Sorvo pode ser “acumulado”, apesar de perder sua potência em aproximadamente um mês se não for usado. Os “donos” do Nodo normalmente têm de refinar o Sorvo, que está sob alguma forma mundana, antes de poderem usá-lo. A forma que este Sorvo toma depende do próprio Nodo. Um bosque pode ter árvores com cascas mágikas, que podem ser preparadas e destiladas em forma de Sorvo; um laboratório pode sugar o suco de alvos vivos; e um cemitério pode deixar resíduos nos ossos, que devem ser preparados antes de serem usados.\n\nOs Nodos frequentemente são atacados por ladrões de Quintessência. O próprio personagem pode ter roubado o Nodo de algum outro grupo, que pode querê-lo de volta...\n\n• Uma Quintessência/semana.\n•• Duas Quintessências/semana.\n••• Três Quintessências/semana.\n•••• Quatro Quintessências/semana.\n••••• Cinco Quintessências/semana.",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10362",
+    "language": "pt-BR"
+  },
+  "Recursos": {
+    "title": "Recursos",
+    "text": "Seu acesso a dinheiro e propriedades.\n\nNa tabela de Antecedentes do Capítulo Seis de Mago: A Ascensão — 2ª edição, Recursos mede o acesso do personagem a dinheiro, bens e propriedades no mundo Adormecido. Como os demais Antecedentes, trata-se de algo adquirido pelo mago em vez de uma aptidão inata ou aprendida, não podendo ser elevado com pontos de experiência após a criação — apenas por meio de acontecimentos na história, a critério do Narrador.\n\nNota: no livro-base de Mago: A Ascensão 2ª edição, a descrição detalhada por níveis de Recursos não aparece na seção de Antecedentes do Capítulo Seis, constando apenas o resumo na lista de Antecedentes da criação de personagem.",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10919",
+    "language": "pt-BR"
+  },
+  "Santuário": {
+    "title": "Santuário",
+    "text": "Um espaço que você tem para si mesmo; um local de poder.\n\nUm Santuário é a realidade pessoal criada pelo mago, o lugar escolhido para refletir suas crenças e a casa e o coração da sua mágika. Nele o místiko busca respostas dos espíritos, realiza seus trabalhos arcanos ou caminha para os Outros Mundos. Por ter sido moldado à visão de mundo do próprio mago, toda mágika feita dentro de um Santuário é considerada coincidente, quase natural — praticamente tudo é possível ali dentro, motivo pelo qual cada mago protege o seu Santuário com a própria vida e o revela apenas num grande ato de confiança.\n\nNota: no livro-base de Mago: A Ascensão 2ª edição, a descrição detalhada por níveis de Santuário não aparece na seção de Antecedentes do Capítulo Seis, constando apenas o resumo da tabela de criação e a apresentação narrativa no Capítulo Um.",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L1194",
+    "language": "pt-BR"
+  },
+  "Sonho": {
+    "title": "Sonho",
+    "text": "Os místikos com esta Característica podem mexer com o inconsciente universal. Através de concentração e meditação, o mago pode aprender coisas que ele ainda não sabe e ter acesso a uma corrente genérica de informações por períodos curtos de tempo. Em termos de história, o mago pode entrar num tipo de transe; as especificidades variam, é claro — um xamã pode tocar as vibrações dos Reinos Oníricos, enquanto um mago pirata de dados pode vasculhar um banco de dados dinâmico com a esperança de aprender através das impressões subconscientes. De qualquer forma, ele volta rapidamente do seu transe com algum tipo de informação — com sorte, alguma que ele possa usar! Este conhecimento onírico é muito mais intuição do que fatos reais, mas pode ser útil de um modo geral.\n\nEm termos de jogo, o Sonho ajuda um personagem a ter acesso a uma informação que ele normalmente não teria. Ele pode entrar em algum tipo de transe (Percepção + Meditação ou Enigmas, se uma jogada for necessária) ou concentrar-se no tipo de informação que ele espera receber. Se ele já tiver a Habilidade, será mais fácil de aprender do que se ele não a tiver. Depois de um certo tempo (a critério do Narrador — quanto maior a tarefa, maior o tempo), ele volta com o conhecimento que captou. Talvez.\n\nO inconsciente universal não é uma biblioteca; às vezes, o conhecimento que um místiko procura não é o mesmo que ele consegue. De tempos em tempos, um personagem com Sonho pode manifestar uma perícia diferente daquela que ele queria encontrar. Esta Habilidade ainda deve ser útil (talvez de um modo que o mago não esteja esperando) e relacionada com aquela que o mago procurava. No entanto, o Sonho é um talento arriscado e nem sempre funciona de acordo com o plano.\n\nEnquanto o conhecimento onírico durar, o personagem pode substituir seu nível de Sonho por uma Habilidade escolhida que ele tenha ou não. Digamos que ele precisasse de Medicina para salvar um amigo, mas não tem este Conhecimento: jogaria Inteligência + Sonho quando voltasse do transe. Este Antecedente não pode ser usado para aumentar sua Parada de Dados numa Habilidade que já tenha — ou ele usa o conhecimento onírico ou o seu. Esta informação místika dura até o próximo sono do mago; quando ele acordar, terá desaparecido. Somente uma Habilidade pode ser usada por dia.\n\nSonho pode ser vantajoso para situações completamente estranhas em que nenhuma outra Habilidade seria útil, como Inteligência + Sonho (para Linguística) para entender a língua de uma criatura de outro Reino.\n\n• Pedaços nebulosos de informações podem ser colhidos.\n•• Lições consideráveis podem ser aprendidas.\n••• Erudição valiosa está disponível.\n•••• Conhecimentos excepcionais podem ser obtidos.\n••••• É possível conseguir informações espantosas.",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10199",
+    "language": "pt-BR"
+  },
+  "Talismã": {
+    "title": "Talismã",
+    "text": "Um Talismã (ou instrumento, para a Tecnocracia) é um objeto com poder, um item repleto de mágika que o usuário pode usar. Este Antecedente permite que um personagem inicial comece o jogo com a posse de um Talismã. É um Antecedente complicado, e os Narradores podem limitá-lo como acharem melhor.\n\nQualquer item pode ser um Talismã se for encantado de alguma forma; pedras, peças cibernéticas, computadores, ossos, armas e até mesmo obras de arte podem ser usadas como itens mágikos. Perceba que os magos não ignoram estas maravilhas — existe tão pouca mágika verdadeira no mundo que Talismãs são raros e protegidos.\n\nEstes objetos têm Efeitos mágikos embutidos. Na maioria dos casos, apenas uma pessoa Desperta poderá usá-los, embora possam haver exceções, se o Narrador quiser fazê-las. Alguns Talismãs têm diversos pequenos poderes, enquanto outros têm um poder muito grande. Não importa quantos poderes um item possua, ele não pode ter mais Efeitos do que o seu nível. Um Talismã de nível três, por exemplo, poderia ter no máximo três Efeitos. O Efeito também é limitado a um nível de Esfera igual aos pontos no Talismã; o mesmo Talismã não pode ter um Efeito acima de um nível três numa Esfera (veja o Capítulo Oito para os poderes das Esferas). Considera-se que Efeitos conjuntos gastem um ponto por Esfera envolvida; o item usado como exemplo poderia ter apenas um poder se este Efeito usasse três Esferas diferentes.\n\nPor causa do seu poder, Talismãs são comprados de um modo diferente dos outros Antecedentes. Cada ponto custa dois Antecedentes ao invés de um. Um Talismã de nível cinco, por exemplo, custaria 10 pontos. Nosso Talismã de nível três custaria seis pontos.\n\nCada Talismã tem o seu próprio “Arete”, permitindo que o mago jogue um dado por ponto de Arete. A maioria dos Talismãs tem um ponto de Arete (i.e., um dado) por nível. Uma regra opcional permite que o mago compre um ponto adicional de Arete por outro ponto de Antecedente. Para comprar um Arete de cinco para o Talismã do exemplo, o jogador teria que gastar oito pontos de Antecedentes ao invés de seis.\n\nCada uso do poder do Talismã gasta um ponto de Quintessência da sua reserva interna. Esta Força Primordial energiza o Efeito, e quando acaba, o item torna-se inútil. Antes que isso aconteça, o dono precisa “recarregá-lo” com um Efeito de Primórdio 3. Um feitiço parecido pode drenar o Talismã, retirando um ponto de Quintessência por sucesso obtido (dificuldade 10). Esta reserva normalmente é igual ao Arete do item × 5; então, o Talismã do exemplo teria uma Quintessência 15 para Arete 3 ou 25 para Arete 5.\n\nTalismãs espirituais, chamados de fetiches, funcionam de forma diferente em termos de jogo, mas são comprados do mesmo modo. O item contém espíritos que entraram no item, à força ou amigavelmente, para realizar um serviço. Quando o fazem, eles podem ou não causar dificuldades ao mago, dependendo de como o mago trata o espírito. Admita que o espírito vai embora quando a Quintessência tiver se esgotado. Fetiches não podem ser recarregados.\n\nTalismãs podem ser usados como focos. Eles não podem tornar suas mágikas coincidentes (elas geralmente não são), mas podem ajudar o mago a concentrar-se. Todo Paradoxo que o Efeito de um item produzir vai para o mago. O Capítulo Nove tem regras para a construção de Talismãs e fetiches. O Apêndice oferece alguns itens como exemplo.\n\n• Um item fraco (2 pontos, Arete 1, Quintessência 5).\n•• Um Talismã útil (4 pontos, Arete 2, Quintessência 10).\n••• Um item significativo (6 pontos, Arete 3, Quintessência 15).\n•••• Um Talismã potente e famoso (8 pontos, Arete 4, Quintessência 20).\n••••• Um aparelho mágiko poderoso (10 pontos, Arete 5, Quintessência 25).",
+    "details": [
+      "Categoria: Antecedente"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10391",
+    "language": "pt-BR"
+  },
+  "Arete": {
+    "title": "Arete",
+    "text": "Arete é a base do poder místiko — a vontade iluminada. Através dessa combinação de compreensão, confiança e vontade, o mago direciona seu conhecimento sobre os elementos para alterar a realidade. Esta consciência místika pode surgir paulatinamente ou pode explodir numa inundação súbita de compreensão. Não é incomum que um místiko adquira muito Arete (um a três pontos) durante seu Despertar. No entanto, progredir a partir daí é um trabalho árduo.\n\nArete não é simplesmente “iluminação”; é a compreensão misturada com a intuição e com a vontade místika pura. Não é um conceito fácil de ser entendido, muito menos quantificado, e cada mago o vê de uma maneira um pouco diferente. Os Sábios Herméticos consideram que o Arete é a medida da compreensão de alguém dos padrões e princípios cósmicos. Os Oradores dos Sonhos o veem como uma ligação entre a carne, a mente e o espírito. Os Magos de Akasha descrevem o Arete como sendo a harmonia com o Todo, enquanto os Eutanatos podem vê-lo como uma aceitação do eu transcendental. Todas estas visões, e outras, estão corretas.\n\nEm termos de jogo, o Arete de um personagem permite que ele manipule a realidade. Quanto maior o seu nível, maior será sua compreensão e poder místiko. Cada ponto de Arete que ele possui concede um dado para jogar quando realizar Efeitos mágikos. À medida em que o mago progride (veja “Desenvolvimento do Personagem”, Capítulo Nove), seu Arete aumenta e com ele, consequentemente, o seu poder.\n\nAumentar o nível de Arete exige mais do que pontos de experiência. Envolve interpretação através de Procuras e o estudo das Artes. O Capítulo Nove detalha o processo, mas por enquanto vamos admitir que o seu personagem não pode adquirir Arete apenas através de experiência.\n\nComo Mago é basicamente um jogo sobre desenvolvimento e conflito, nós recomendamos firmemente que personagens novos comecem com um Arete de três ou menos. Se o grupo quiser participar de um jogo com místikos experientes, você pode ignorar esta regra.\n\nX Adormecido\n• Não instruído\n•• Talentoso\n••• Aprendiz\n•••• Disciplinado\n••••• Imponente\n•••••• Consciente\n••••••• Instruído\n•••••••• Sábio\n••••••••• Iluminado\n•••••••••• Transcendental\n\nEfeitos de Arete no Jogo:\n\nO nível de Arete do mago indica a quantidade máxima de dados que ele pode jogar para realizar algum feito mágiko. Se você não entende direito a realidade, não poderá alterá-la muito em larga escala.\n\nQuanto mais o místiko aprende, mais ele compreende que os focos são desnecessários. Se ele aumentar seu Arete, poderá descartar tais auxílios à razão de um foco por ponto. Isto geralmente começa com a primeira Esfera que um místiko aprende. A partir daí, ele pode pôr de lado um foco por ponto adicional.\n\nUm personagem não pode ter um nível numa Esfera maior do que o seu nível de Arete, a não ser que esta tenha diminuído por causa de uma perda de Força de Vontade. Neste caso, ele ainda possui o conhecimento, mas não tem a habilidade para usá-lo.\n\nSe o nível permanente de Força de Vontade ficar abaixo do seu Arete, ele não pode usar a diferença até que sua Força de Vontade seja restaurada. Sua Parada de Dados mágika é reduzida e ele perde o acesso aos níveis mais elevados das Esferas até que ele recupere sua confiança. Por exemplo, se o nível de Força de Vontade de Kobie cair para três pontos enquanto seu Arete é quatro, ele não poderá usar seu último ponto (ou suas Esferas em nível quatro) até que eleve sua Força de Vontade de volta para quatro ou mais. A compreensão está aí, mas o místiko não está.",
+    "details": [
+      "Categoria: Característica"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10468",
+    "language": "pt-BR"
+  },
+  "Quintessência": {
+    "title": "Quintessência",
+    "text": "A Quintessência representa a Força Primordial que um mago armazena, sua afinidade com a realidade “verdadeira”, enquanto o Paradoxo representa o quanto de aberração o místiko se tornou para a realidade. Ambas as Características são medidas numa roda de 20 espaços; pontos de Quintessência são preenchidos a partir do marcador esquerdo indo no sentido horário, enquanto o Paradoxo é marcado no sentido anti-horário a partir do mesmo ponto. Se os dois se sobrepuserem, a Quintessência perde.\n\nUm mago ganha Força Primordial através do seu Antecedente Avatar ou absorvendo-a de algum Talismã, Nodo ou Sorvo através de mágikas de Primórdio. O nível do Avatar representa a quantidade máxima de Quintessência que ele pode absorver por turno através de qualquer um desses meios.\n\nQuintessência pode ser gasta para reduzir a dificuldade de uma jogada mágika (veja o Capítulo Oito). Para cada ponto gasto dessa maneira, o místiko diminui sua dificuldade em -1, até um máximo de -3.\n\nCanalizar esta energia de um Nodo requer Primórdio 1; pegá-la de Sorvo exige Primórdio 3. Um Mestre dessa força pode obter Quintessência de qualquer lugar com um Efeito vulgar de Primórdio 5. Cada sucesso equivale a um ponto de Quintessência absorvida. Embora frequentemente seja invisível, esta mágika faz com que luzes pisquem, quartos esfriem ou pessoas enfraqueçam subitamente.\n\nNa maioria das circunstâncias, a Força Primordial é invisível. Fontes intensas podem brilhar levemente quando vistas da Umbra, mas na maioria das vezes a Quintessência só pode ser vista com mágikas de Primórdio. No entanto, quando está “em movimento”, ela pode ser sentida por seres que possuam Consciência (a dificuldade para a jogada irá variar entre 6 e 10, dependendo do incidente).\n\nMágikas que manipulam grandes quantidades de Quintessência nunca são coincidentes; estas Artes distorcem a própria trama da realidade. Considere “grandes quantidades” como sendo perturbações que envolvam mais do que cinco pontos num turno. Mudanças realmente enormes, envolvendo 10 pontos ou mais, ou manipulações muito violentas, podem até mesmo ser vistas pelos olhos mortais como linhas brilhantes, inundações ou explosões. Estas manifestações sempre são vulgares (uma exceção é antimágika; veja “Permutações”, Capítulo Oito).",
+    "details": [
+      "Categoria: Característica"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10704",
+    "language": "pt-BR"
+  },
+  "Paradoxo": {
+    "title": "Paradoxo",
+    "text": "O Paradoxo representa o quanto de aberração o místiko se tornou para a realidade. Tanto o Paradoxo quanto a Quintessência são medidos numa roda de 20 espaços; pontos de Quintessência são preenchidos a partir do marcador esquerdo indo no sentido horário, enquanto o Paradoxo é marcado no sentido anti-horário. Pontos de Paradoxo (também chamados de “Parada de Paradoxo” no Capítulo Oito) sempre eliminam pontos de Quintessência se os dois se encontrarem na roda. O oposto não ocorre: se a roda estiver preenchida por Paradoxo, pontos novos de Quintessência excedentes são perdidos.\n\nOs místikos correm o risco do Paradoxo toda vez que usarem suas Artes; quanto mais intensa for a mágika, maior é o risco. As regras completas para Paradoxo e mágikas podem ser encontradas no Capítulo Oito.\n\nO nível de Paradoxo de um mago compõe a sua Parada de Paradoxo. Cada ponto na roda, combinado com qualquer ponto que ele tenha acabado de ganhar, vira um dado numa Parada de Dados de reações. Narradores podem jogar esta parada quando o mago realmente se atrapalhar.\n\nCom o tempo, os pontos de Paradoxo desaparecem à medida em que as anomalias acabam. Se o mago tem menos de 10 de Paradoxo, leva uma semana de jogo por ponto para que a energia desapareça, desde que o mago não ganhe mais Paradoxo neste ínterim. Escondendo-se, um místiko pode se manter seguro, o que explica a afinidade dos magos com lugares escondidos. Se ele tiver mais de 10 pontos armazenados, algo terá que ceder. Mais cedo ou mais tarde, alguma reação, Silêncio ou Falha pode aparecer. Caso ele chegue a acumular 20 pontos sem nenhum incidente (improvável), ele pode ficar eternamente louco ou sumir numa explosão espetacular de Paradoxo.",
+    "details": [
+      "Categoria: Característica"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10737",
+    "language": "pt-BR"
+  },
+  "Prontidão": {
+    "title": "Prontidão",
+    "text": "Seus sentidos aguçados estão em alerta. Com a Prontidão, você aprendeu a manter um olho aberto em cada direção, ouvindo e observando, à espera de coisas inesperadas movendo-se furtivamente pelos cantos. É raro alguém ou alguma coisa pegá-lo de surpresa.\n\n• Amador: Você é capaz de encontrar praticamente qualquer coisa que esteja procurando.\n•• Experiente: Você percebe tudo que acontece ao seu redor, seja isso óbvio ou sutil.\n••• Competente: Os problemas têm dificuldade para escaparem dos seus sentidos.\n•••• Especialista: Você raramente baixa a sua guarda.\n••••• Mestre: Olhos na nuca.\n\nPossuído por: Guarda-costas, Caçadores, Detetives, Militares, Repórteres, Ladrões.\n\nEspecializações Sugeridas: Paranóia, Perceber Emboscadas, Vigilância.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9220",
+    "language": "pt-BR"
+  },
+  "Intimidação": {
+    "title": "Intimidação",
+    "text": "Intimidação lhe empresta um ar de autoridade e dominação. Ela vem de diversas maneiras, desde insinuações sutis até ameaças físicas diretas. Cada método depende da circunstância, do lugar e das pessoas envolvidas. Personagens que têm este Talento sabem como conseguir aquilo que querem na hora que querem.\n\n• Amador: Você é capaz de pôr os fracotes contra a parede.\n•• Experiente: Você ganhou uma confrontação casual contra um competidor incômodo por um lugar no ônibus.\n••• Competente: As pessoas evitam olhar em seus olhos e apressam-se em fazer aquilo que você pede ou responder às suas perguntas.\n•••• Especialista: Com um sussurro suave ou até mesmo um único gesto, você convence os outros a acatarem seus termos.\n••••• Mestre: Em face da sua presença dominadora, um lobo pode considerar a possibilidade de mostrar a garganta para você.\n\nPossuído por: Executivos, Leões de Chácara, Militares, Mafiosos, Homens de Preto, Mentores.\n\nEspecializações Sugeridas: Ameaças veladas, Violência Descarada, Voz Imponente, Condescendente, Olhar de Oficial.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9445",
+    "language": "pt-BR"
+  },
+  "Manha": {
+    "title": "Manha",
+    "text": "Você é capaz de encontrar muita coisa útil nas ruas: informações, capangas, amor à venda e drogas, para começar. Por outro lado, você também pode encontrar problemas de verdade. Este Talento permite que você se misture com o cenário local a fim de descobrir boatos interessantes e lhe ensina como sobreviver nas ruas simplesmente furtando ou mendigando. Ele inclui uma queda para entender as gírias e se fazer passar por um habitante das ruas.\n\n• Amador: Você sabe onde encontrar prostitutas ou traficantes de drogas.\n•• Experiente: As pessoas das ruas locais acham que você é legal e confiam em você até certo ponto.\n••• Competente: Você sabe onde conseguir as melhores informações sobre o que está acontecendo nas ruas.\n•••• Especialista: Você faz amigos e contatos nas ruas com facilidade, e é capaz de se misturar num ambiente como se pertencesse a ele. Talvez pertença mesmo.\n••••• Mestre: Você se sente confortável nas ruas; as pessoas o aceitam como sendo um deles, e você é capaz de encontrar informações ou objetos valiosíssimos que quem é de fora jamais conseguiria.\n\nPossuído por: Membros de gangues, Bêbados, Desabrigados, Vadios, Repórteres Criminais, Detetives, Cultistas do Êxtase.\n\nEspecializações Sugeridas: Gangues, Roubos, Drogas, Casas Noturnas, Gírias da Rua.",
+    "details": [
+      "Categoria: Talento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9468",
+    "language": "pt-BR"
+  },
+  "Do": {
+    "title": "Do",
+    "text": "Dó, traduzido como “o caminho”, é a forma mais básica de arte marcial. Mas o Dó envolve muito mais do que apenas lutar. Colocando de uma forma simples, o Dó permite que o corpo de uma pessoa alcance o maior potencial possível através da concentração mental e psíquica. Os Irmãos de Akasha são os únicos professores de Dó e de todas as suas técnicas, e exigem que seus alunos demonstrem grande disciplina e dedicação. Os membros desta Tradição aprenderam que a integração total entre mente, corpo e realidade revela habilidades que de outra maneira nunca seriam desenvolvidas. Os estudantes que desejem aprender tanto a filosofia quanto os estilos de luta do Dó têm de procurar os Irmãos de Akasha para seu aprendizado. (Para as particularidades do Dó, veja o parágrafo “Combate” no Capítulo Dez.)\n\nNo momento de sua criação, os personagens podem comprar no máximo dois pontos de Dó; níveis mais altos só podem ser conseguidos através de experiência e treinamento. Enquanto progride pelos níveis do Dó, o estudante normalmente adiciona o nome do animal associado a um nível em particular ao seu próprio nome; estes nomes são mencionados apenas dentro da Irmandade de Akasha. Cada passo traz uma iluminação maior e um entendimento conceitual, até que o estudante alcance um nível de cognição no qual ele pode se considerar novamente humano, capaz de utilizar o maior potencial possível de seu corpo.\n\n• Inseto (gafanhoto, louva-a-deus, formiga): Você é um iniciante nos ensinamentos do Dó e aprendeu noções básicas sobre as técnicas corretas de respiração e como movimentar seus membros com uma certa eficiência.\n•• Réptil (lagarto, cobra, iguana): Você começou a entender seu corpo como uma unidade e a se tornar uno com esta unidade.\n••• Quatro Patas (tigre, javali, cavalo): Percebendo que há um potencial escondido dentro de cada um, você vê a corrente de energia que existe sob sua forma física e é capaz de utilizá-la.\n•••• Bípede (macaco, urso, gorila): Você pode exercer uma força física espantosa através dos movimentos mais simples.\n••••• Humanidade Verdadeira: Um Mestre Honorável ou Aquele Que é Verdadeiramente Iluminado. Sua mente está em paz; você sabe que todas as coisas têm forças e fraquezas e podem ser destruídas assim como construídas. Você não se preocupa tanto com aquilo que pode ser feito, e sim com aquilo que deve ser feito.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9518",
+    "language": "pt-BR"
+  },
+  "Armas de Fogo": {
+    "title": "Armas de Fogo",
+    "text": "Você conhece as características, modos de reparo e de uso de uma variedade de armas, desde fuzis de pequeno calibre até metralhadoras de mão. Esta Perícia não cobre artilharia pesada, mas você tem conhecimentos sobre os vários tipos de munição disponíveis para as armas de fogo.\n\n• Amador: Você teve uma ou duas lições de tiro.\n•• Experiente: Quase sempre você consegue acertar o alvo.\n••• Competente: Você é capaz de fazer algumas manobras bem impressionantes com uma arma de fogo.\n•••• Especialista: Você pode atingir praticamente qualquer alvo mesmo sob coerção.\n••••• Mestre: Você daria trabalho ao Dirty Harry.\n\nPossuído por: Membros de Gangue, Policiais, Soldados, Caçadores, Ciborgues.\n\nEspecializações Sugeridas: Fuzis, Armas portáteis, Metralhadoras, Munição Especial, Armamento Cibernético.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9602",
+    "language": "pt-BR"
+  },
+  "Liderança": {
+    "title": "Liderança",
+    "text": "As pessoas esperam que você assuma o controle em diversas situações. Com esta Perícia, você sabe como fazer com que os outros o obedeçam e como se manter calmo sob pressão. Liderança envolve o exercício de certa autoridade e ser um bom exemplo para as pessoas que estão sob seu comando. Combinada com Carisma ou Manipulação, pode lhe dar um poder significativo sobre as ações dos outros.\n\n• Amador: Você pode encabeçar um comitê com sucesso.\n•• Experiente: Você é capaz de coordenar projetos importantes ou falar com confiança nas reuniões da cidade.\n••• Competente: Você é capaz de controlar uma companhia rentável ou ser candidato ao governo local.\n•••• Especialista: Você já considerou uma candidatura para um cargo de nível nacional?\n••••• Mestre: Você é capaz de alterar o curso dos acontecimentos humanos, como Gandhi... ou Gengis Khan.\n\nPossuído por: Políticos, Empresários, Oficiais Militares, Líderes de Gangues.\n\nEspecializações Sugeridas: Assumir o controle, Mudar as opiniões, Oratória, Conquistar a confiança, Tempestade cerebral.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9619",
+    "language": "pt-BR"
+  },
+  "Sobrevivência": {
+    "title": "Sobrevivência",
+    "text": "As regiões selvagens e outros ambientes silvestres são perigosos para aqueles que não estão familiarizados com seus perigos. A Sobrevivência permite que você procure abrigo, encontre um caminho seguro ou siga uma trilha no campo. As perícias básicas de sobrevivência aplicam-se a uma variedade enorme de climas, embora os personagens não tenham necessariamente uma aptidão para todos os tipos de locais selvagens. Por exemplo, mesmo que você tenha passado algum tempo no meio das montanhas, ainda passará por dificuldades no Ártico. Além disso, se usar Furtividade no campo, sua Parada de Dados jamais poderá exceder seu nível de Sobrevivência.\n\nUma variante desta Perícia, Sobrevivência Urbana, permite que você viva nas ruas, revirando o lixo, encontrando lugares aquecidos para dormir e saiba onde se deve — e onde não se deve — procurar abrigo.\n\n• Amador: Você pode sobreviver a uma caminhada de um dia num clima temperado.\n•• Experiente: Você passa um tempo considerável no campo e não tem dificuldades.\n••• Competente: Está familiarizado com técnicas avançadas de sobrevivência, como armadilhas e coletar alimentos de regiões selvagens.\n•••• Especialista: Você pode viver como um rei no campo sem qualquer uma das comodidades modernas.\n••••• Mestre: Atravessar o Vale da Morte ou o Monte Everest a pé não é tão difícil assim!\n\nPossuído por: Culturas Tribais, Caçadores, Guardas-florestais, Peregrinos, Pessoas das Ruas.\n\nEspecializações Sugeridas: Rastros e Trilhas, Ambientes Específicos (Selva, Ártico, Deserto, Urbano, etc.), Forragear.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9734",
+    "language": "pt-BR"
+  },
+  "Tecnologia": {
+    "title": "Tecnologia",
+    "text": "Com Tecnologia, um personagem entende como os aparelhos mecânicos e eletrônicos funcionam. Esta Perícia permite que você use e conserte itens tecnológicos, como carros, aparelhos de gravação e máquinas de iluminação. Algumas variedades de tecnomágika exigem esta Perícia para funcionarem.\n\n• Amador: Tecnologia doméstica comum é familiar para você; trocar os fusíveis, consertar a torradeira e checar o nível de óleo no carro não são problemas.\n•• Experiente: Gosta de mexer nos aparelhos mecânicos ou eletrônicos; poderia montar um relógio que funcionasse ou um rádio transistorizado sem dificuldades.\n••• Competente: Você tem os conhecimentos para planejar itens tecnológicos simples que você mesmo projeta e para construí-los segundo as suas necessidades.\n•••• Especialista: Você inventa regularmente máquinas mecânicas e eletrônicas complexas que realizam tarefas e funções múltiplas.\n••••• Mestre: Você cria aparelhos tecnológicos únicos e sem iguais que fazem coisas totalmente espantosas e que ninguém consegue reproduzir.\n\nPossuído por: Técnicos, Especialistas em Segurança, Tecnomantes, Inventores.\n\nEspecializações Sugeridas: Eletrônica, Transportes, Sistemas de Segurança, Aparelhos mágikos, Invenção.",
+    "details": [
+      "Categoria: Perícia"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9766",
+    "language": "pt-BR"
+  },
+  "Computador": {
+    "title": "Computador",
+    "text": "Esta habilidade permite que você opere computadores e crie programas para os mesmos. Provavelmente você sabe uma ou mais linguagens de programação e pode até mesmo projetar os seus próprios sistemas de computadores. Este Conhecimento é necessário se você pretende se infiltrar em sistemas de computadores protegidos ou decifrar qualquer tipo de código digital.\n\n• Estudante: Você pode usar um processador de textos no mesmo nível de uma secretária experiente.\n•• Universitário: Você pode desenvolver programas simples e possui um conhecimento sobre a maioria dos sistemas operacionais e software.\n••• Mestre: Você é um programador competente; desenvolve programas extensos e complexos.\n•••• Doutor: Poderia viver de roubos on-line.\n••••• Catedrático: Provavelmente poderia desenvolver uma Inteligência Artificial ou invadir o sistema de computadores mais sofisticado do mundo.\n\nPossuído por: Programadores, Processadores de Dados, Piratas de Dados, Adeptos da Virtualidade.\n\nEspecializações Sugeridas: Pirataria, Vírus, Recuperar Dados, Surfar.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9792",
+    "language": "pt-BR"
+  },
+  "Cultura": {
+    "title": "Cultura",
+    "text": "A ideia de Cultura combina os conceitos de crenças, comportamentos, rituais, instituições, história e padrões sociais gerais de um certo grupo de pessoas. Ela engloba tanto a maneira como os membros da sociedade se comportam quanto as razões que motivam suas ações. O personagem pode utilizar seu Conhecimento Cultura para interagir com ou influenciar certas sociedades e basear-se em algumas poucas informações quando encontrar uma que seja nova, dependendo da sua experiência.\n\n• Estudante: Sabe algo mais sobre certos tabus e culturas.\n•• Universitário: Está familiarizado com a maioria das culturas que têm alguma semelhança com a sua.\n••• Mestre: Você tem conhecimento sobre os comportamentos sociológicos essenciais de diversas culturas.\n•••• Doutor: Você é um especialista no trabalho com as outras culturas; com tempo, você poderia se encaixar facilmente em qualquer sociedade.\n••••• Catedrático: Você se sente em casa desde o início com a maior parte das culturas que encontra.\n\nPossuído por: Antropólogos, Sociólogos, Políticos, Exploradores.\n\nEspecializações Sugeridas: Religião, Tabus, Política, Grupos Sociais Específicos (Garou, Membros, Fadas, Tradições, Tecnocracia, etc.).",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9838",
+    "language": "pt-BR"
+  },
+  "Investigação": {
+    "title": "Investigação",
+    "text": "Investigação permite que você use seu treinamento em criminologia básica para descobrir evidências, fazer análises de perícia técnica e perceber pequenos detalhes que outros ignoram. Ela também lhe dá o know-how de como conduzir corretamente uma investigação criminal e reconstituir a cena do crime para conseguir algumas ideias sobre o que realmente ocorreu.\n\n• Estudante: É um amador com um treinamento rudimentar.\n•• Universitário: Você teve alguma experiência em investigações, no nível de oficial de justiça.\n••• Mestre: Tem experiência e poderia montar um negócio bem-sucedido como investigador particular.\n•••• Doutor: Poderia servir como um agente de campo para o serviço secreto do governo ou para uma agência de investigações.\n••••• Catedrático: Você se encaixa bem em companhia de Sherlock Holmes, Hercule Poirot ou Lorde Darcy.\n\nPossuído por: Detetives, Repórteres, Agentes Governamentais (ou Tecnocráticos).\n\nEspecializações Sugeridas: Teses judiciais, Mentes Criminosas, Coleta de Evidências.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9885",
+    "language": "pt-BR"
+  },
+  "Direito": {
+    "title": "Direito",
+    "text": "Aqueles que conhecem a lei frequentemente a usam em vantagem própria. Esta habilidade lhe concede o conhecimento sobre o sistema legal e a jurisprudência, e como tanto manipular a lei quanto trabalhar dentro dela para conseguir aquilo que você quer.\n\n• Estudante: Seu conhecimento é prático, no nível da maioria dos policiais.\n•• Universitário: Poderia ser aprovado num exame público.\n••• Mestre: Você trabalhou com direito por alguns anos e é um dos sócios de uma empresa.\n•••• Doutor: Você já trabalhou como juiz ou advogado.\n••••• Catedrático: Você poderia ser um juiz da Suprema Corte, ou um membro do Congresso ou do Parlamento.\n\nPossuído por: Oficiais Executores das leis, Oficiais Públicos, Advogados, Criminosos, Detetives.\n\nEspecializações Sugeridas: Procedimentos Legais, Cortes, Repartições, Campo Específico da Lei (Criminal, Bens e Propriedades, Impostos, Comercial, etc.).",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9908",
+    "language": "pt-BR"
+  },
+  "Linguística": {
+    "title": "Linguística",
+    "text": "Todos falam a sua língua nativa com uma competência normal; com cada nível de Linguística, você pode falar uma língua adicional diferente da sua. Linguística também permite que você entenda a estrutura básica da língua, o que influencia diversas vezes os pensamentos e ações dentro de uma cultura específica. Proficiência com esta habilidade também permite que você identifique certos sotaques ou dialetos e adquira facilmente uma linguagem vernacular ou de gírias para uma determinada língua.\n\n• Estudante: Você sabe uma língua adicional.\n•• Universitário: Você sabe duas línguas adicionais.\n••• Mestre: Você sabe três línguas adicionais.\n•••• Doutor: Você sabe quatro línguas adicionais.\n••••• Catedrático: Você sabe cinco línguas adicionais.\n\nPossuído por: Viajantes do Mundo, Eruditos, Diplomatas, Intérpretes, Magi Herméticos.\n\nEspecializações Sugeridas: Epítetos, Línguas “Mortas”, Termos de Negócio, Termos Técnicos, Tradução Simultânea, Leitura de Textos Antigos.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9926",
+    "language": "pt-BR"
+  },
+  "Erudição": {
+    "title": "Erudição",
+    "text": "Todo grupo sobrenatural esconde seus segredos dos outros. Erudição lhe concede informações sobre uma determinada subcultura ou organização “escondida” dentro da Tellurian. No entanto, conhecimentos sobre outros grupos podem vir de segunda mão ou até mesmo ser presumidos, e sem dúvida aquele que está fornecendo as informações irá filtrá-las de acordo com suas próprias necessidades. Por exemplo, um Tecnomante descreveria a Camarilla de um modo bem diferente de como um Membro o faria. Obter Erudição pode levar a suposições imprecisas que podem atrapalhar os jogadores e criar problemas interessantes, atraindo perigos. Afinal de contas, talvez você não queira realmente saber sobre aqueles hábitos barabbi...\n\nCada tipo de Erudição deve ser comprada separadamente; conhecimentos dos Cria de Fenris não o ajudarão quando estiver envolvido com Tecnocratas. É extremamente perigoso aprender — ou conhecer — algumas dessas Erudições.\n\n• Estudante: Você possui fatos duvidosos e imprecisos.\n•• Universitário: Você tem certeza de que alguns dos seus conhecimentos são precisos; por outro lado, você já pode saber o suficiente para estar em perigo real.\n••• Mestre: Você poderia ter uma conversa séria com um membro da organização em questão.\n•••• Doutor: Você aprendeu certos fatos que eles desejariam que você não soubesse.\n••••• Catedrático: Você os conhece tão bem quanto eles conhecem a si próprios, e podem considerá-lo como sendo de responsabilidade deles.\n\nPossuído por: Sábios, Espiões, Mentores, Cabalas de Guerra.\n\nVariações (cada uma comprada separadamente): Fadas, Garou, Membros, Tecnocratas, Tradições, Nefandi, Desauridos, Wyrm, Sabá.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9945",
+    "language": "pt-BR"
+  },
+  "Medicina": {
+    "title": "Medicina",
+    "text": "Medicina é o estudo da anatomia e fisiologia e das técnicas usadas para curar os corpos dos doentes. Ela inclui um conhecimento sobre drogas e seu uso, além da diagnose e tratamento de doenças e ferimentos. Este Conhecimento é necessário para usar efetivamente a Esfera da Vida para tarefas complicadas.\n\n• Estudante: Você sabe primeiros socorros avançados, e o básico para se manter alguém vivo até que um médico profissional chegue.\n•• Universitário: Você tem um treinamento equivalente a um paramédico.\n••• Mestre: Você é um clínico licenciado e pode prescrever medicamentos para tratar de doenças e enfermidades.\n•••• Doutor: Você pode realizar uma cirurgia.\n••••• Catedrático: Você é um médico famoso, um especialista de renome no seu campo.\n\nPossuído por: Médicos, Equipes de Salvamento, Paramédicos, Progenitores, Verbena.\n\nEspecializações Sugeridas: Medicina Alternativa, Farmacêutica, Primeiros Socorros, Doenças, Campos de Especialização (Neurologia, Oncologia, Ortopedia, etc.).",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L9978",
+    "language": "pt-BR"
+  },
+  "Ciência": {
+    "title": "Ciência",
+    "text": "Este Conhecimento trabalha com as aplicações de teorias científicas e campos específicos da investigação científica. Princípios científicos podem ser usados para fazer com que a mágika seja coincidente. Isto é obrigatório para todos os Tecnomantes.\n\n• Estudante: Você sabe o básico ensinado nas aulas de ciência do colegial.\n•• Universitário: Você entende todas as teorias e aplicações científicas mais importantes.\n••• Mestre: Você mesmo já propôs algumas teorias notáveis.\n•••• Doutor: Um cientista que pode ganhar prêmios, você fez contribuições significativas para o seu campo.\n••••• Catedrático: Você é um gênio científico no mesmo nível de Einstein, Pasteur ou da Vinci.\n\nPossuído por: Engenheiros, Pesquisadores, Inventores.\n\nEspecializações Sugeridas: Teorias Científicas, Campos Específicos (Química, Física, Biologia, etc.).",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10040",
+    "language": "pt-BR"
+  },
+  "Ocultismo": {
+    "title": "Ocultismo",
+    "text": "O ocultismo engloba tanto as imagens na moda da Nova Era quanto os rumores sinistros de maldições e “magia negra”. Ele inclui conhecimentos sobre vodu, misticismo, Tarô e outras “mágikas” populares entre os Adormecidos. O ocultismo por si só é muito significativo, uma vez que muitos entre os não Despertos têm crenças fortes nos seus supostos poderes.\n\n• Estudante: Você pode manipular um tabuleiro de Ouija.\n•• Universitário: Você está familiarizado com a complexidade verdadeira do Tarô.\n••• Mestre: Você pode ser um feiticeiro vodu ou um médium profissional.\n•••• Doutor: Você é um parapsicologista respeitado.\n••••• Catedrático: Abençoado com um conhecimento do oculto, você poderia fazer companhia a Gerald Gardner e Crowley.\n\nPossuído por: Arautos da Nova Era, Videntes, Médiuns, Praticantes do Vodu.\n\nEspecializações Sugeridas: Criaturas Sobrenaturais, Previsões.",
+    "details": [
+      "Categoria: Conhecimento"
+    ],
+    "source": "Mago: A Ascensão — 2ª edição · cap. 6",
+    "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20a%20Ascen%C3%A7%C3%A3o%202ed%20ptbr%20ocr#L10096",
+    "language": "pt-BR"
+  }
+}

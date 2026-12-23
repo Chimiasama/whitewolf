@@ -5,6 +5,9 @@ import revisedExcerpts from './ascensionRevisedExcerpts.json' with { type: 'json
 import revisedTraditions from './ascensionRevisedTraditions.json' with { type: 'json' };
 import revisedSpheres from './ascensionRevisedSpheres.json' with { type: 'json' };
 import revisedAbilities from './ascensionRevisedAbilities.json' with { type: 'json' };
+import secondTraditions from './ascensionSecondTraditions.json' with { type: 'json' };
+import secondSpheres from './ascensionSecondSpheres.json' with { type: 'json' };
+import secondExtras from './ascensionSecondExtras.json' with { type: 'json' };
 import { m20Reference } from './m20References';
 
 type ClassicReferenceEntry = { title: string; text: string; details?: string[]; language: 'pt-BR'; source: string; sourceUrl: string };
@@ -13,6 +16,11 @@ const allRevisedExcerpts: Record<string, ClassicReferenceEntry> = {
   ...(revisedTraditions as Record<string, ClassicReferenceEntry>),
   ...(revisedSpheres as Record<string, ClassicReferenceEntry>),
   ...(revisedAbilities as Record<string, ClassicReferenceEntry>),
+};
+const allSecondExcerpts: Record<string, ClassicReferenceEntry> = {
+  ...(secondTraditions as Record<string, ClassicReferenceEntry>),
+  ...(secondSpheres as Record<string, ClassicReferenceEntry>),
+  ...(secondExtras as Record<string, ClassicReferenceEntry>),
 };
 
 const common: Record<string, string> = {
@@ -67,6 +75,9 @@ const revisedLevels: Record<string,string[]> = {
 };
 export function ascensionReference(edition: MageEdition, name: string) {
   if (edition === 'm20') return m20Reference(name);
+  if (edition === 'mage2' && Object.hasOwn(allSecondExcerpts, name)) {
+    return allSecondExcerpts[name];
+  }
   if (edition === 'mage2' && Object.hasOwn(secondEditionExcerpts, name)) {
     return { title: name, text: secondEditionExcerpts[name], language: 'pt-BR' as const, source: `${ascensionTitles.mage2} · capítulo de criação · trecho revisado do OCR` };
   }
