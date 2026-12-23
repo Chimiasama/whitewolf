@@ -409,8 +409,10 @@
       "lines": "8599–8614"
     },
     "Coragem": {
-      "text": "A Coragem é uma qualidade da mente que o possibilita a manter-se de queixo erguido ao enfrentar oponentes, provações ou perigos.\n\nA coragem é usada para resistir ao impulso de correr aterrorizado das coisas que um vampiro teme instintivamente, como o sol, fogo ou uma cruz empunhada por uma pessoa com poderes sagrados.",
-      "lines": "8616–8621"
+      "text": "A Coragem é universal: nenhum Caminho pode estimar a covardia. É a qualidade da mente que possibilita manter-se de queixo erguido ao enfrentar oponentes, provações ou perigos, sendo usada para resistir ao Rötschreck diante do sol, do fogo ou de uma cruz empunhada por alguém com poderes sagrados.\n\n• Audaz\n•• Intrépido\n••• Equilibrado\n•••• Notável\n••••• Valoroso",
+      "lines": "8554–8556 e 8615–8624",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Virtudes",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8615"
     },
     "Assamita": {
       "text": "Alcunha: Sarracenos.\n\nFraquezas: Todos os Assamitas devem doar 20 por cento do sangue que obtêm a seus senhores, de acordo com a lei do clã.",
@@ -509,6 +511,174 @@
     "Vicissitude": {
       "text": "A Disciplina dos Tzimisce permite esculpir carne e osso. O vampiro trabalha em contato direto com a pele, inclusive quando modifica seu próprio corpo. As regras usam Artesanato Corporal, uma especialização de Artesanato.\n\n• Rosto Maleável\n\nModifica a própria estatura, constituição, voz, rosto, cor da pele e outros aspectos cosméticos.\n\nSistema: Gaste um Ponto de Sangue por parte a modificar e teste Inteligência + Artesanato Corporal (dificuldade 6). Copiar uma pessoa ou voz usa Percepção + Artesanato Corporal (dificuldade 8), com cinco sucessos para uma cópia perfeita. Melhorar Aparência tem dificuldade 10, e uma falha crítica reduz permanentemente o Atributo em um.\n\n•• Transmudar a Argila Mortal\n\nAltera drasticamente músculos, gordura e cartilagem. O efeito é permanente em mortais. Vampiros podem gastar sangue para curar a alteração.\n\nSistema: Agarre o alvo e teste Destreza + Artesanato Corporal, com dificuldade de 5 a 9 conforme a mudança. Aumentar Aparência segue Rosto Maleável. Diminuí-la costuma ter dificuldade 5. Cada sucesso muda a Aparência em um. Para criar acolchoamento, teste Destreza + Artesanato Corporal (dificuldade 8). Cada sucesso aumenta a absorção em um dado ao custo de um ponto de Força ou de um nível de Vitalidade.\n\n••• Romper a Estrutura Óssea\n\nRemodela ossos, geralmente em conjunto com Transmudar a Argila Mortal.\n\nSistema: Força + Artesanato Corporal, nas dificuldades do poder anterior. Para ferir diretamente com ossos rompendo a pele, dificuldade 7 e um nível de dano por sucesso. Formar espigões nos nós dos dedos causa um nível de dano normal ao sujeito e dá dano normal de Força + 2. Formar espinhos defensivos causa cinco menos os sucessos em níveis de dano normal. Uma falha crítica mata o mortal ou põe o vampiro em torpor. Os espinhos ferem quem atacar desarmado com dano normal igual à Força do atacante, salvo se ele obtiver três sucessos ou mais, e acrescentam dois ao dano de agarrões e encontrões. Com cinco sucessos ou mais, pode-se perfurar o coração de um vampiro com suas costelas, fazendo-o perder metade dos Pontos de Sangue sem entrar em torpor.\n\n•••• Despertar a Forma Zulo\n\nO vampiro assume a forma de um monstro com cerca de 2,4 metros, carapaça, espinhos e garras.\n\nSistema: Gaste dois Pontos de Sangue. Todos os Atributos Físicos aumentam em três. Atributos Sociais caem a zero salvo na interação com outro zulo. Para intimidar, pode-se substituir um Atributo Social por Força. O dano de Briga aumenta em um.\n\n••••• Ascendência do Humor Sanguíneo\n\nConverte parte ou todo o corpo em vitae consciente. O sangue alimenta, cria carniçais e permite juramentos de sangue. Perder todo o sangue convertido causa a Morte Final.\n\nSistema: Cada perna e o torso rendem dois Pontos de Sangue. Cada braço, o abdômen e a cabeça rendem um. O sangue em contato com o vampiro pode reassumir sua forma, e repor sangue gasto ou destruído custa o mesmo número de pontos. Com o corpo todo convertido, estacas e ataques físicos comuns não ferem, mas fogo e sol ainda ferem. O vampiro não ataca fisicamente nem se move por conta própria. Pode usar Disciplinas mentais que dispensem voz e contato visual. Um mortal ou animal coberto por essa vitae testa Coragem (dificuldade 8) contra pânico.\n\n•••••• Predador Quiróptero\n\nAdquire o corpo e os modificadores da forma zulo, mais asas que permitem voar a cerca de 40 km/h. Pode carregar objetos em voo, mas não manipulá-los.\n\nSistema: Gaste três Pontos de Sangue. Força + Artesanato Corporal (dificuldade 6) forma garras que causam dano agravado de Força + 2. Dificuldades auditivas diminuem em dois e dificuldades visuais aumentam em um.\n\nPoder combinado: Arsenal Corporal\n\nO Cainita transforma partes do próprio corpo em armas.\n\nSistema: Exige Vicissitude 3, Metamorfose 3 e o gasto de 20 pontos de experiência. Criar uma arma de combate corpo a corpo custa dois Pontos de Sangue. Uma arma de duas mãos custa quatro. A arma causa o dano de seu tipo, convertido em agravado.",
       "source": "Vampire: The Dark Ages, cap. 5, pp. 172–174 (descrições e regras em PT-BR)"
+    },
+    "Representação": {
+      "text": "Você é um especialista em fingir emoções, crenças ou um determinado estado de espírito. Caso fosse necessário, seria capaz de interpretar o papel de alguém bem diferente de você. Muitos líderes honrados usam esta Habilidade para emprestar força e profundidade aos seus discursos. Você é capaz de fingir lágrimas, raiva, amizade e virtude.\n\n• Amador: Em noites de doença ou fraqueza, ainda consegue dissimular.\n•• Experiente: Você já participou de uma ou duas peças teatrais sobre a paixão de Cristo.\n••• Competente: Você poderia conseguir um emprego numa companhia teatral ambulante.\n•••• Especialista: Você pode representar um papel por dias a fio.\n••••• Mestre: Você pode se tornar outra pessoa sempre que estiver com vontade.\n•••••• Lenda: Eles seriam enganados mesmo que pudessem ler sua mente.\n\nPossuído por: Jogadores viajantes, cortesãos, charlatães, espiões.\nEspecializações: Fingir, inspirar, fingir emoções, religiosa, mímica, inspirar fé.",
+      "lines": "7766–7796",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Talentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7766"
+    },
+    "Prontidão": {
+      "text": "Com o passar dos anos você adquiriu experiência em perceber tudo o que acontece à sua volta, mesmo sem se concentrar ativamente. Este Talento não representa vasculhar uma área específica, mas manter-se alerta durante longos períodos de tempo.\n\n• Amador: Você tende a estar alerta a mudanças um pouco mais que a maioria das pessoas.\n•• Experiente: Você é bastante atento às coisas que o cercam.\n••• Competente: Você é muito vigilante.\n•••• Especialista: Você é um indivíduo verdadeiramente cauteloso e raramente abaixa a guarda.\n••••• Mestre: Você repara em tudo o que acontece à sua volta.\n•••••• Lenda: Você percebe quando uma mosca entra ou sai do quarto.",
+      "lines": "7797–7825",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Talentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7803"
+    },
+    "Esportes": {
+      "text": "Descreve seu estado atlético geral e perícia em jogos físicos. Determina sua habilidade para pular um buraco, nadar durante uma tempestade, pular uma cerca ou escalar uma árvore. Diz respeito às ações motoras complexas; ações simples como levantar pesos ou submetidas a outra Habilidade (como Briga) não usam Esportes.\n\n• Amador: Servo.\n•• Experiente: Escudeiro.\n••• Competente: Cavaleiro treinado.\n•••• Especialista: Malabarista ou acrobata habilidoso.\n••••• Mestre: Modelo entre os mortais.\n•••••• Lenda: Você poderia ter vencido um antigo deus do Olimpo em qualquer modalidade.\n\nPossuído por: Artistas, escudeiros, bárbaros, jovens, guerreiros de elite.\nEspecializações: Natação, malabarismo, acrobacia, dança, lançar objetos.",
+      "lines": "7757–7789",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Talentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7757"
+    },
+    "Briga": {
+      "text": "Você sabe como lutar desarmado. Inclui manobras como socar, chutar, estrangular, arremessar e morder. A Briga pode se tornar muito violenta, mas geralmente não é uma forma letal de combate.\n\n• Amador: Você sabe o que faz, mas não tem muita experiência.\n•• Experiente: Você sabe onde acertar as pessoas e fazer doer.\n••• Competente: Ninguém o incomoda mais na sua vila.\n•••• Especialista: Você pode tirar a espada de um ladrão sem dificuldades.\n••••• Mestre: Você pode lutar contra ursos até derrubá-los.\n•••••• Lenda: Você dominou as técnicas desconhecidas dos maiores lutadores da sua época.\n\nPossuído por: Soldados, capangas, bandidos, camponeses.\nEspecializações: Chaves de braço, boxe, luta livre, agarrar, jogar.",
+      "lines": "7790–7802",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Talentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7790"
+    },
+    "Esquiva": {
+      "text": "A forma mais eficiente de vencer uma luta é não ser atingido. Os níveis em Esquiva descrevem a capacidade de evitar tanto ataques de luta corporal quanto disparos de projéteis, incluindo jogar-se atrás de anteparos ou desviar-se de socos.\n\n• Amador: Você se joga ao chão se alguém grita cuidado.\n•• Experiente: Você pode sair de uma luta sem muitos arranhões.\n••• Competente: Você pode antecipar de onde virá o próximo golpe com a espada.\n•••• Especialista: É preciso ter sorte para tocar em você.\n••••• Mestre: Você é capaz de se esquivar de flechas.\n•••••• Lenda: Você passa intocado através das grandes batalhas.\n\nPossuído por: Criminosos, guias, infantaria, lutadores cautelosos, treinadores de animais.\nEspecializações: Saltar, esquivar-se, abaixar, encontrar abrigo, mergulhar.",
+      "lines": "7811–7843",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Talentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7811"
+    },
+    "Empatia": {
+      "text": "Você compreende e é capaz de sentir as emoções dos outros, discernindo os motivos por trás das ações apenas ouvindo e detectando mentiras. O lado negativo é que, aberto aos sentimentos alheios, frequentemente sente as mesmas emoções daqueles à sua volta.\n\n• Amador: Viúvas fofoqueiras acham que podem confiar em você.\n•• Experiente: De vez em quando toma para si as dores dos outros.\n••• Competente: Adquire uma noção fantástica das motivações das outras pessoas.\n•••• Especialista: Nenhuma mentira passa pelo seu escrutínio.\n••••• Mestre: Você costuma terminar as frases das outras pessoas.\n•••••• Lenda: Você capta estados emocionais complicados com um olhar rápido.\n\nPossuído por: Fofoqueiros, mercadores habilidosos, padres, pais, videntes.\nEspecializações: Emoções, verdades, problemas de família, personalidades.",
+      "lines": "7851–7870",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Talentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7851"
+    },
+    "Intimidação": {
+      "text": "A arte da intimidação ocorre de diversas formas, desde uma ameaça sutil até uma agressão física. Pessoas com níveis altos parecem irradiar uma aura de autoridade.\n\n• Amador: Vira-latas atravessam a rua para evitá-lo.\n•• Experiente: De vez em quando consegue intimidar alguém só olhando ameaçadoramente.\n••• Competente: O seu olhar é perturbador.\n•••• Especialista: Você consegue dominar estrangeiros na sua terra de origem.\n••••• Mestre: Você pode fazer animais ferozes fugirem com o rabo entre as pernas.\n•••••• Lenda: Os demônios em pessoa tremem à sua presença.\n\nPossuído por: Bandidos, caçadores de bruxas, soberanos, torturadores, cavaleiros.\nEspecializações: Olhar, insinuações sutis, ameaças, política, violência evidente.",
+      "lines": "7884–7897",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Talentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7884"
+    },
+    "Crime": {
+      "text": "Cobre uma grande variedade de atividades criminosas, tanto técnicas físicas quanto lidar com grupos criminosos dispersos da Europa medieval. Permite misturar-se ao ambiente local sem chamar atenção, fofocar, roubar, usar gírias da rua e realizar atos de destreza manual (colocar drogas em bebidas, cortar bolsas, abrir fechaduras com Destreza + Crime, dif. 8; trocar selo de cera com Inteligência + Crime, dif. 8).\n\n• Amador: Você pode passar por uma porta simples trancada.\n•• Experiente: Você pode reconhecer um batedor de carteiras descuidado.\n••• Competente: Você poderia viver de roubos.\n•••• Especialista: Você pode ser um ladrão, falsificador ou espião excelente.\n••••• Mestre: Você poderia roubar as joias da coroa de um reino.\n•••••• Lenda: Você pode pegar emprestado os dentes caninos do rei.\n\nPossuído por: Ladrões, mendigos, vagabundos, jogadores viajantes.\nEspecializações: Bater carteiras, espalhar boatos, segurança, gírias, abrir fechaduras.",
+      "lines": "7833–7883",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Talentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7833"
+    },
+    "Liderança": {
+      "text": "Você consegue fazer as pessoas seguirem seus comandos e obedecerem às suas ordens mediante exemplo e exercício de autoridade. Costuma ser usada em combinação com Carisma.\n\n• Amador: Você poderia organizar um mutirão.\n•• Experiente: A sua voz é dominante e você consegue exigir silêncio.\n••• Competente: Você pode unir seus vizinhos quando surgir a necessidade.\n•••• Especialista: Você atrai seguidores sem tentar.\n••••• Mestre: Você poderia ser o próximo Carlos Magno.\n•••••• Lenda: Eles costumam venerá-lo em vez de apenas segui-lo.\n\nPossuído por: Nobres, oficiais militares, condestáveis, eclesiásticos.\nEspecializações: Comando, oratória, inspirador, amigável, nobre.",
+      "lines": "7898–7912",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Talentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7898"
+    },
+    "Lábia": {
+      "text": "Você sabe esconder suas motivações, decifrar as motivações dos outros e usá-las contra eles. Os segredos e intrigas dos outros lhe interessam, tornando-o o melhor dos oradores ou dos espiões.\n\n• Amador: Você sabe alguma coisa de diplomacia.\n•• Experiente: Você poderia enganar o coletor de impostos.\n••• Competente: Você poderia cortejar duas mulheres ao mesmo tempo.\n•••• Especialista: Você poderia vender suor de porco como perfume.\n••••• Mestre: Você poderia, com o tempo, convencer seu arqui-inimigo a confiar em você.\n•••••• Lenda: Eles nunca saberão realmente por que o reino caiu.\n\nPossuído por: Cortesãos, charlatães, galanteadores, menestréis, jogadores viajantes, espiões.\nEspecializações: Descobrir fraquezas, seduzir, omissão seletiva, engabelar, lisonjear, mudar de assunto.",
+      "lines": "7914–7927",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Talentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7914"
+    },
+    "Empatia com Animais": {
+      "text": "Os animais não se comportam como humanos. Esta Perícia permite predizer ações dos animais, acalmá-los, enfurecê-los e treiná-los. É imprescindível para qualquer Cainita que planeje montar a cavalo, pois muitos animais ficam inquietos perto de vampiros.\n\n• Amador: Você pode conquistar o carinho de um animal domesticado.\n•• Experiente: Você pode ensinar um cachorro a vir quando chamado.\n••• Competente: Você poderia treinar um cão de caça.\n•••• Especialista: Você poderia ser o falcoeiro do rei.\n••••• Mestre: Você poderia domesticar um animal selvagem.\n•••••• Lenda: Você e as criaturas de Deus são um só.\n\nPossuído por: Donos de canis, falcoeiros, cavalariços, senhores de terras, escudeiros, eremitas.\nEspecializações: Cachorros, répteis, cavalos, ursos.",
+      "lines": "7937–7952",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Perícias",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7937"
+    },
+    "Arqueirismo": {
+      "text": "Permite utilizar arcos e bestas, colocar a corda num arco, cuidar e fazer pequenos reparos em arcos, bestas, flechas e virotes.\n\n• Amador: Seu pai lhe ensinou como fazê-lo.\n•• Experiente: Você pratica regularmente no campo da vila.\n••• Competente: Você poderia conseguir emprego como guarda florestal.\n•••• Especialista: Pode ganhar dinheiro extra em competições de arco em feiras e torneios locais.\n••••• Mestre: Robin Hood ou Guilherme Tell.\n•••••• Lenda: Você poderia atravessar o olho do seu inimigo com uma flecha numa noite de lua nova.\n\nPossuído por: Guardas florestais, ladrões, competidores, milícias, bandidos.\nEspecializações: Alvo, florestas, caçada, alvo móvel, tiro rápido.",
+      "lines": "7953–7964",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Perícias",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7953"
+    },
+    "Etiqueta": {
+      "text": "Você compreende as pequenas nuances da vida social, comportando-se de maneira discreta ou elegante tanto na corte quanto entre camponeses. Usada em dança, sedução, barganha e questões diplomáticas.\n\n• Amador: Você sabe quando calar a boca.\n•• Experiente: Você sabe como se dirigir a um lorde ou conselheiro local.\n••• Competente: Você compreende as nuances do comportamento na corte.\n•••• Especialista: Você poderia se entender com praticamente qualquer pessoa.\n••••• Mestre: Poderia colocar inimigos jurados lado a lado na mesma mesa e mantê-los contentes.\n•••••• Lenda: Poderia levar cinco mongóis a um baile espanhol sem ofender ninguém.\n\nPossuído por: Emissários, nobres, arautos, cortesãos, damas de companhia.\nEspecializações: Maneiras cortesãs, cultura de rua, camponeses, hábitos estrangeiros.",
+      "lines": "7965–7976 e 8034–8038",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Perícias",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8034"
+    },
+    "Herborismo": {
+      "text": "Importante no Mundo das Trevas Medieval, esta Perícia cobre a identificação e preparação de ervas para cozimento, cura e malefício. Você pode achar, preparar, misturar e preservar ervas para qualquer um desses propósitos.\n\n• Amador: Você viu sua mãe preparar ervas.\n•• Experiente: Você aprendeu tudo o que sua mãe sabia.\n••• Competente: Especialista da vila.\n•••• Especialista: Pessoas vêm de vilas vizinhas para comprar suas ervas e remédios.\n••••• Mestre: Você poderia ter uma vida excelente como boticário.\n•••••• Lenda: Alguns dizem que você pode ressuscitar os mortos.\n\nPossuído por: Feiticeiras de vilas, cozinheiros, curandeiros, bandidos.\nEspecializações: Culinária, ervas medicinais, ervas venenosas, narcóticos, ervas como talismãs.",
+      "lines": "7977–7988",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Perícias",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L7977"
+    },
+    "Armas Brancas": {
+      "text": "Proficiência no uso de armas de mão — desde facas, machados e espadas até estacas de madeira e lanças de 6 metros. Essencial para a sobrevivência no Mundo das Trevas Medieval.\n\n• Amador: Você já viu uma faca sendo usada.\n•• Experiente: Milícia camponesa.\n••• Competente: Cavaleiro típico.\n•••• Especialista: Qualquer arma é mortal em suas mãos.\n••••• Mestre: Lancelot.\n•••••• Lenda: Nenhum guerreiro pode resistir frente à sua lâmina implacável.\n\nPossuído por: Soldados, milícias, ladrões, lordes, bárbaros.\nEspecializações: Espadas, machados, facas, maças, desarmes.",
+      "lines": "8007–8021",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Perícias",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8007"
+    },
+    "Música": {
+      "text": "Você pode compor e tocar música; para cada nível, sabe tocar um instrumento (flauta, címbalo, harpa, alaúde, saltério). Quanto maior o nível, maior sua habilidade em tocar e compor.\n\n• Amador: Você consegue tocar uma melodia e obter um ou dois acordes.\n•• Experiente: Sua voz se destaca ao cantar hinos.\n••• Competente: Você poderia viver razoavelmente como trovador.\n•••• Especialista: Sua habilidade é surpreendente e memorável.\n••••• Mestre: Você podia compor antes dos três anos de idade.\n•••••• Lenda: Dizem que sua música faz com que as pedras vertam lágrimas.\n\nPossuído por: Menestréis, cantores, damas nobres, monges, bardos.\nEspecializações: Harpa, composição, lírica, canto, músicas.",
+      "lines": "8056–8075",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Perícias",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8056"
+    },
+    "Cavalgar": {
+      "text": "Você está apto a cavalgar confortavelmente num cavalo e, com prática, lutar montado. Também estima o valor aproximado de um cavalo, conhece seus arreios e detecta doenças ou defeitos óbvios.\n\n• Amador: Segure-se, fique quieto e não tente galopar.\n•• Experiente: Pode fazer o cavalo galopar e dar pequenos saltos.\n••• Competente: Pode cavalgar em caçadas ou batalhas, pular cercas com segurança e andar o dia todo.\n•••• Especialista: Perfeitamente à vontade na sela; cavalga por semanas sem desconforto.\n••••• Mestre: Pode ficar de pé sobre a sela, agarrar lenços no chão e realizar outros truques.\n•••••• Lenda: Conhece as capacidades do seu cavalo mais do que ele mesmo.\n\nPossuído por: Cavaleiros, escudeiros, nobres, mensageiros, caçadores, oficiais, mercadores ricos, sacerdotes.\nEspecializações: Saltos, velocidade, combate montado, truques, floresta.",
+      "lines": "8040–8055",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Perícias",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8040"
+    },
+    "Furtividade": {
+      "text": "Habilidade em esgueirar-se ou esconder-se sem ser visto ou ouvido, normalmente testada contra a Percepção do alvo. De extrema importância durante a Caçada.\n\n• Amador: Você pode se esconder no escuro.\n•• Experiente: Você pode se esconder nas sombras.\n••• Competente: Você é um excelente caçador.\n•••• Especialista: Poderia caminhar em silêncio sobre cinco centímetros de folhas secas.\n••••• Mestre: Poderia se esgueirar até uma alcateia de lobos.\n•••••• Lenda: Ancião Assamita.\n\nPossuído por: Ladrões, espiões, batedores, caçadores, vampiros.\nEspecializações: Espreitar, esconder-se, emboscar, sombras, multidões, arrastar-se.",
+      "lines": "8076–8087",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Perícias",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8076"
+    },
+    "Sobrevivência": {
+      "text": "Inclui buscar abrigo, encontrar rotas diretas, obter segurança relativa no campo e rastrear. Ao usar Furtividade no campo, o personagem não pode jogar mais dados de Furtividade do que seu nível em Sobrevivência.\n\n• Amador: Você pode sobreviver a um percurso de dez quilômetros.\n•• Experiente: Está familiarizado com o campo.\n••• Competente: Você pode se alimentar adequadamente por longos períodos.\n•••• Especialista: Você se sente à vontade no campo.\n••••• Mestre: Você poderia viver da terra por anos a fio.\n•••••• Lenda: Você não teme nem o deserto nem a tundra.\n\nPossuído por: Bárbaros, caçadores, bandidos, refugiados, eremitas.\nEspecializações: Rastrear, montanhas, plantas comestíveis, pântano, caçar.",
+      "lines": "8102–8131",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Perícias",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8102"
+    },
+    "Instrução": {
+      "text": "Você compreende o latim, pode ler e escrever e aprendeu um pouco de teologia e filosofia. É a educação medieval básica, exigindo estudo em escola, catedral ou monastério — e níveis altos indicam universidades como Paris, Salerno, Oxford ou Bolonha.\n\n• Diletante: Fala latim, lê e (de certa forma) escreve; já ouviu falar em Aristóteles.\n•• Estudante: Gramática latina excelente e base firme em matemática, filosofia e teologia.\n••• Instruído: Bem versado em teólogos eruditos e filósofos pagãos como Aristóteles.\n•••• Erudito: Qualificado para ensinar em universidade e discutir com as maiores mentes da Europa.\n••••• Sábio: Teólogo erudito capaz de ensinar uma coisa ou duas a Aristóteles.\n•••••• Visionário: O que é obscuro e esquecido repousa na ponta de sua língua.\n\nPossuído por: Sacerdotes em postos elevados, monges, professores, escribas, administradores reais.\nEspecializações: Teologia, matemática, caligrafia, metafísica, heresia, gramática.",
+      "lines": "8088–8112 e 8163–8165",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Conhecimentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8163"
+    },
+    "Investigação": {
+      "text": "Você é treinado para notar detalhes que outros ignoram, podendo agir como detetive. Também reflete a capacidade de pesquisar em bibliotecas ou através de entrevistas.\n\n• Diletante: Notaria as pegadas no chão do estábulo.\n•• Estudante: Conseguiria informações pagando algumas bebidas.\n••• Instruído: Pode diferenciar um incêndio acidental de um deliberado.\n•••• Erudito: Percebe minúcias através de uma investigação rápida do quarto.\n••••• Sábio: Irmão Cadfael.\n•••••• Visionário: Poderia ganhar a (não) vida perseguindo Assamitas e Nosferatu.\n\nPossuído por: Espiões, guardas, coletores de impostos, abades, caçadores de aluguel.\nEspecializações: Busca, espreitar, localizar informante, registros monásticos, seguir.",
+      "lines": "8197–8209",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Conhecimentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8197"
+    },
+    "Direito": {
+      "text": "Permite saber o que é ilegal nas localidades e como infrações severas são punidas, além de arbitrar disputas de propriedade — algo imprescindível numa sociedade feudal.\n\n• Diletante: Conhecimento prático; guarda da cidade.\n•• Estudante: Capitão da guarda.\n••• Instruído: Oficial da cidade.\n•••• Erudito: Juiz experiente.\n••••• Sábio: Rei Salomão.\n•••••• Visionário: Hamurabi era um aspirante comparado a você.\n\nPossuído por: Guardas, juízes, criminosos, governantes.\nEspecializações: Cortes, leis locais, punições, criminosos, leis de propriedade, direitos dos nobres.",
+      "lines": "8228–8241",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Conhecimentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8228"
+    },
+    "Linguística": {
+      "text": "Para cada nível de Linguística, o personagem fala fluentemente uma língua adicional à nativa. Também confere compreensão da estrutura da língua, permitindo identificar sotaques e entender frases de línguas relacionadas. Nota: não é preciso comprar este Conhecimento para falar latim se já possuir Instrução.\n\n• Diletante: Uma língua adicional.\n•• Estudante: Duas línguas adicionais.\n••• Instruído: Três línguas adicionais.\n•••• Erudito: Quatro línguas adicionais.\n••••• Sábio: Cinco línguas adicionais.\n•••••• Visionário: Oito línguas adicionais.\n\nPossuído por: Viajantes, eruditos, diplomatas, intérpretes.\nEspecializações: Palavrões, linguagem técnica, diplomacia ou política.",
+      "lines": "8171–8212",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Conhecimentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8171"
+    },
+    "Ocultismo": {
+      "text": "Apanhado geral de folclores locais, textos arcanos, lendas antigas e fatos ou rumores sobrenaturais: maldições, rituais, magia e misticismo. Nível 4 ou 5 indica conhecimento profundo dos vampiros e do oculto (boa parte ainda permeada por especulação).\n\n• Diletante: Você ouviu algumas lendas.\n•• Estudante: Você ouviu os delírios da feiticeira local.\n••• Instruído: Encontrou provas para sustentar algumas crenças.\n•••• Erudito: Encontrou grandes segredos escondidos entre as tolices.\n••••• Sábio: Instruído em muitos grandes mistérios; não depende do seu senhor.\n•••••• Visionário: Recita literalmente aquilo que até os magos pensavam perdido.\n\nPossuído por: Eruditos hereges, vampiros, pagãos, magos.\nEspecializações: Vampiros, bruxas, poderes místicos, cultos, sabedoria antiga, Cabala.",
+      "lines": "8246–8266",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Conhecimentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8246"
+    },
+    "Política": {
+      "text": "Proporciona familiaridade com a política atual, incluindo quem está no comando e como chegou lá — aplicável a quase qualquer organização, da Igreja às prisões locais e autoridades mortais.\n\n• Diletante: Observador casual.\n•• Estudante: Arauto local.\n••• Instruído: Herdeiro ambicioso.\n•••• Erudito: Cortesão.\n••••• Sábio: Eminência parda.\n•••••• Visionário: Você sabe quando irão surgir as rebeliões.\n\nPossuído por: Lordes, cortesãos, arautos, bobos da corte.\nEspecializações: Feudalismo, cidade, religião, heráldica, hierarquias vampíricas.",
+      "lines": "8267–8296",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Conhecimentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8285"
+    },
+    "Ciência": {
+      "text": "Compreensão básica de metalurgia, botânica, biologia, engenharia e astronomia, influenciada pelas crenças da época, mas com aprendizagem prática suficiente para ser muito requisitada.\n\n• Diletante: Aprendiz de ferreiro ou monge.\n•• Estudante: Estudou as ilustrações na biblioteca da abadia.\n••• Instruído: Conhece fortificações básicas e é autoridade local sobre animais da floresta.\n•••• Erudito: Pode projetar máquinas de guerra (e maneiras de detê-las).\n••••• Sábio: As esperanças de alquimistas por toda parte estão sobre seus ombros.\n•••••• Visionário: À frente do seu tempo; se daria bem na Renascença.\n\nPossuído por: Alquimistas, engenheiros, eremitas, arquitetos, ferreiros, sábios do Oriente.\nEspecializações: Biologia, astronomia, botânica, astrologia, metalurgia, engenharia.",
+      "lines": "8271–8284",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Conhecimentos",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8271"
+    },
+    "Consciência": {
+      "text": "Característica de autoconhecimento usada pelos Caminhos de base humana (como Humanidade, Cavaleiro e Paraíso). Os julgamentos feitos pela Consciência originam-se de suas atitudes, ideais e valores morais. Os testes determinam se você decai em seu Caminho ao cometer atos imorais segundo seus próprios padrões: um personagem com Consciência elevada sente remorsos.\n\n• Puro\n•• Moral\n••• Justo\n•••• Caridoso\n••••• Arrependido",
+      "lines": "8571–8597",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Virtudes",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8576"
+    },
+    "Convicção": {
+      "text": "Característica de autoconhecimento usada por Caminhos não humanos (Besta, Diabo, Paradoxo, Sangue e Tífon). Descreve sua habilidade em permanecer calmo face ao sofrimento ou necessidade. Diferente da Frieza do Sabá (codificada séculos depois), um Cainita com Convicção alta reconhece seu erro contra o Caminho e tenta superá-lo.\n\n• Estável\n•• Seguro\n••• Determinado\n•••• Comprometido\n••••• Dedicado",
+      "lines": "8556–8597",
+      "source": "Vampiro: A Idade das Trevas · cap. 4, Virtudes",
+      "sourceUrl": "https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampiro%20a%20M%C3%A1scara%20idade%20das%20trevas%202ed%20ptbr%20ocr#L8576"
     }
   }
 }
