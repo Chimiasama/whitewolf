@@ -1,11 +1,16 @@
 import awakeningSpells from './awakening2Spells.json' with { type: 'json' };
+import awakeningCoreTexts from './awakening2CoreReferences.json' with { type: 'json' };
+import awakeningPathsOrdersTexts from './awakening2PathsOrders.json' with { type: 'json' };
 import geist2Powers from './geist2PowerTexts.json' with { type: 'json' };
 import geist2CoreTexts from './geist2CoreReferences.json' with { type: 'json' };
 import geist2MeritsTexts from './geist2MeritsReferences.json' with { type: 'json' };
 import { geistBurdens, hasMageOrder, mageOrders, magePaths, type RevisedTemplateEdition } from '../lib/revisedTemplates';
 
+const awakening2BookBase = 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20o%20Despertar%202%20ed%20%28Cr%C3%B4nica%20das%20Trevas%29';
 const geist2BookBase = 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Geist%20the%20Sin%20Eaters%202ed%20%28Cr%C3%B4nica%20das%20Trevas%29';
 type Geist2PowerEntry = { first: number; last: number; text: string };
+const awakening2Core: Record<string, Geist2PowerEntry> = awakeningCoreTexts;
+const awakening2PathsOrders: Record<string, Geist2PowerEntry> = awakeningPathsOrdersTexts;
 const geist2Haunts: Record<string, Geist2PowerEntry> = geist2Powers.haunts;
 const geist2Keys: Record<string, Geist2PowerEntry> = geist2Powers.keys;
 const geist2Ceremonies: Record<string, Geist2PowerEntry> = geist2Powers.ceremonies;
@@ -38,12 +43,23 @@ function geist2PowerRef(name: string, entry: Geist2PowerEntry) {
     language: 'pt-BR' as const,
   };
 }
+function awakening2PowerRef(name: string, entry: Geist2PowerEntry) {
+  return {
+    title: name,
+    text: entry.text,
+    source: `Mago: O Despertar 2ª edição · linhas ${entry.first}–${entry.last}`,
+    sourceUrl: `${awakening2BookBase}#L${entry.first}-L${entry.last}`,
+    language: 'pt-BR' as const,
+  };
+}
 export function revisedTemplateReference(edition: RevisedTemplateEdition, name: string) {
   const mage = edition === 'awakening2';
   const source = mage ? 'Mago: O Despertar 2ª edição · pp. 85–90 e 118' : 'Geist: The Sin-Eaters 2ª edição · pp. 71–78 e 85–89';
   const spell = mage ? awakeningSpells.find(item => item.name === name) : undefined;
   if (spell) return { title: name, text: spell.text, source: `Mago: O Despertar 2ª edição · linhas ${spell.first}–${spell.last}`, language: 'pt-BR' as const,
     sourceUrl: `https://github.com/Chimiasama/whitewolf/blob/main/docs/Mago%20o%20Despertar%202%20ed%20%28Cr%C3%B4nica%20das%20Trevas%29#L${spell.first}-L${spell.last}` };
+  if (mage && Object.hasOwn(awakening2PathsOrders, name)) return awakening2PowerRef(name, awakening2PathsOrders[name]);
+  if (mage && Object.hasOwn(awakening2Core, name)) return awakening2PowerRef(name, awakening2Core[name]);
   const book = mage ? mageReference : geistReference;
   let text = Object.hasOwn(book, name) ? book[name] : '';
   if (mage && Object.hasOwn(magePaths, name)) text = `Arcanos Regentes: ${magePaths[name].ruling.join(' e ')}. Arcano Inferior: ${magePaths[name].inferior}.`;
