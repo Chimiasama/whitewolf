@@ -2,7 +2,7 @@ import awakeningSpells from '../data/awakening2Spells.json' with { type: 'json' 
 import React from 'react';
 import { ClassicRating, classicButton as button } from './ClassicSheetUI';
 import type { OtherCharacter } from '../lib/otherClassic';
-import { geistAttributes, geistBurdens, geistCeremonies, geistHaunts, geistKeys2, hasMageOrder, mageArcana, vices, virtues, mageOrders, magePaths, mageResistance, type RevisedTraits } from '../lib/revisedTemplates';
+import { geistAttributes, geistBurdens, geistCeremonies, geistHaunts, geistKeys2, hasMageOrder, mageArcana, mageOrders, magePaths, mageResistance, type RevisedTraits } from '../lib/revisedTemplates';
 
 export function RevisedTemplate({ character, update, field, label, help, meritLeft }: {
   character: OtherCharacter; update: (patch: Partial<OtherCharacter>) => void; field: string;
@@ -107,8 +107,8 @@ export function RevisedTemplate({ character, update, field, label, help, meritLe
             add={dots < 8 && Object.values(t.geistStats).reduce((sum, value) => sum + value, 0) < 12 ? () => set(dots + 1) : undefined}
             remove={dots > 0 ? () => set(dots - 1) : undefined} />;
         })}
-        {select('Virtude do Geist', t.geistVirtue, virtues, value => change({ geistVirtue: value }))}
-        {select('Vício do Geist', t.geistVice, vices, value => change({ geistVice: value }))}
+        {text('Virtude do Geist', 'geistVirtue')}
+        {text('Vício do Geist', 'geistVice')}
         {text('Gatilho de Crise', 'geistTrigger')}
         {text('Proibição', 'geistBan')}
         {text('Perdição', 'geistBane')}

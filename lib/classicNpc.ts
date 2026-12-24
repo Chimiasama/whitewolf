@@ -406,8 +406,8 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
   const base = buildTraits(ctx,other.attributeGroups(c),other.skillGroups(c),{attributes:other.attributeBudget(c),skills:other.skillBudget(c)});
   Object.assign(c,base,{name:ctx.name,concept:ctx.concept,notes:ctx.notes,step:other.isMortal(c) ? 4 : 5});
   if (isImmortalTemplate(edition)) {
-    c.nature = edition === 'mummy1' || edition === 'demon' ? 'Justiça' : 'Protetor';
-    c.demeanor = edition === 'mummy1' || edition === 'demon' ? 'Orgulho' : 'Obstinado';
+    c.nature = edition === 'mummy1' ? 'Justiça' : 'Protetor';
+    c.demeanor = edition === 'mummy1' ? 'Orgulho' : 'Obstinado';
     c.aspirations = [ctx.goal, ctx.idea('aspiration'), 'Firmar um compromisso com um aliado.'];
     c.specialties = specialties(ctx, c.skills);
     if (edition === 'demon') {
@@ -452,8 +452,8 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
     return other.parseOtherCharacter(c);
   }
   if (edition === 'awakening2' || edition === 'geist2') {
-    c.nature = edition === 'awakening2' ? 'Esperança' : 'Guardião';
-    c.demeanor = edition === 'awakening2' ? 'Orgulho' : 'Protetor';
+    c.nature = edition === 'awakening2' ? 'Curioso' : 'Guardião';
+    c.demeanor = edition === 'awakening2' ? 'Obstinado' : 'Protetor';
     c.aspirations = [ctx.goal, ctx.idea('aspiration'), 'Conquistar a confiança de um aliado.'];
     c.specialties = specialties(ctx, c.skills);
     c.merits = { Aliados: 4, Recursos: 3, Contatos: 3 };
@@ -486,8 +486,8 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
       c.revised.remembrance = 'O eco de um sino quando chega o primeiro trem da manhã.';
       c.revised.remembranceTrait = 'Prontidão';
       c.revised.geistStats = { Poder: 4, Refinamento: 4, Resistência: 4 };
-      c.revised.geistVirtue = 'Fé';
-      c.revised.geistVice = 'Ira';
+      c.revised.geistVirtue = 'Leal';
+      c.revised.geistVice = 'Rancoroso';
       c.revised.geistTrigger = 'Testemunhar o abandono de um aliado.';
       c.revised.geistBan = 'Sinos de bronze';
       c.revised.geistBane = 'Vidraria de estação';
@@ -496,8 +496,8 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
     return other.parseOtherCharacter(c);
   }
   if (isVigil(edition)) {
-    c.nature = edition === 'vigil2' ? 'Fortaleza' : 'Justiça';
-    c.demeanor = 'Orgulho';
+    c.nature = edition === 'vigil2' ? 'Protetor' : 'Justiça';
+    c.demeanor = edition === 'vigil2' ? 'Teimoso' : 'Orgulho';
     c.specialties = specialties(ctx, c.skills);
     c.merits = { Aliados: 3, Recursos: 2, Contatos: 2, ...(edition === 'vigil2' ? { 'Treinamento Profissional': 1 } : {}) };
     if (edition === 'slasher') {
