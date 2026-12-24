@@ -1,3 +1,5 @@
+export const virtues = ['Caridade', 'Fé', 'Fortaleza', 'Esperança', 'Justiça', 'Prudência', 'Temperança'];
+export const vices = ['Avareza', 'Gula', 'Inveja', 'Ira', 'Luxúria', 'Orgulho', 'Preguiça'];
 import { newKrewe } from './geistKrewe';
 export type RevisedTemplateEdition = 'awakening2' | 'geist2';
 export const isRevisedTemplate = (edition: string): edition is RevisedTemplateEdition => edition === 'awakening2' || edition === 'geist2';
@@ -74,7 +76,7 @@ export function geistIssues(t: RevisedTraits, touchstone: string) {
   if (Object.values(t.dots).reduce((sum, value) => sum + value, 0) !== 3 ||
       affinity.reduce((sum, name) => sum + (t.dots[name] ?? 0), 0) < 2) errors.push('Distribua três círculos de Assombrações, com pelo menos dois em afinidades do Fardo.');
   if (!geistKeys2.includes(t.key) || !geistKeys2.includes(t.geistKey)) errors.push('Escolha a Chave inata do Devorador e a do Geist.');
-  if ([t.companion, t.remembrance, t.remembranceTrait, t.geistVirtue, t.geistVice, t.geistTrigger, t.geistBan, t.geistBane].some(value => !value.trim()) ||
+  if ([t.companion, t.remembrance, t.remembranceTrait, t.geistTrigger, t.geistBan, t.geistBane].some(value => !value.trim()) || !virtues.includes(t.geistVirtue) || !vices.includes(t.geistVice) ||
       geistAttributes.reduce((sum, name) => sum + (t.geistStats[name] ?? 0), 0) !== 12) errors.push('Complete os traços do Geist vinculado e distribua 12 pontos entre seus Atributos.');
   if (t.ceremonies.some(item => !item.name.trim() || (Object.hasOwn(geistCeremonies, item.name) && geistCeremonies[item.name] !== item.dots)) ||
       new Set(t.ceremonies.map(item => item.name.trim().toLowerCase())).size !== t.ceremonies.length) errors.push('Registre Cerimônias distintas no círculo indicado pelo livro.');

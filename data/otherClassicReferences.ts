@@ -64,7 +64,12 @@ function darkness2TraitReference(name: string): ReferenceEntry | undefined {
     source: `Crônicas das Trevas, 2ª edição · linhas ${entry.lines}` };
 }
 
+const chroniclesVirtuesVices = ['Caridade', 'Fé', 'Fortaleza', 'Esperança', 'Justiça', 'Prudência', 'Temperança', 'Avareza', 'Gula', 'Inveja', 'Ira', 'Luxúria', 'Orgulho', 'Preguiça'];
 export function otherReference(edition: OtherEdition, name: string, locale: 'pt' | 'en' = 'pt'): ReferenceEntry | undefined {
+  if (locale === 'pt' && chroniclesVirtuesVices.includes(name) && Object.hasOwn(baseExcerpts, name)) {
+    const excerpt = baseExcerpts[name];
+    return { title: excerpt.title, text: excerpt.text, language: 'pt-BR', source: `O Mundo das Trevas · p. ${excerpt.pages}` };
+  }
   if (isImmortalTemplate(edition)) return immortalReference(edition, name) ?? otherReference(edition === 'mummy1' ? 'darkness1' : 'darkness2', name, locale);
   if (isRevisedTemplate(edition)) return revisedTemplateReference(edition, name) ?? otherReference('darkness2', name, locale);
   if (isVigil(edition)) return vigilReference(edition, name) ?? otherReference(edition === 'vigil2' ? 'darkness2' : 'darkness1', name, locale);

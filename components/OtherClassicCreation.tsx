@@ -211,12 +211,11 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
             {choice('Legado Seelie', character.nature, seelie, nature => update({ nature }))}
             {choice('Legado Unseelie', character.demeanor, unseelie, demeanor => update({ demeanor }))}
           </> : <>
-            {edition === 'awakening2' ? <>
-              {choice('Virtude', character.nature, virtues, nature => update({ nature }), true)}
-              {choice('Vício', character.demeanor, vices, demeanor => update({ demeanor }), true)}
-            </> : revisedMortal || forsaken2 ? <>{([
+            {revisedMortal || forsaken2 ? <>{([
               ['nature', edition === 'mummy2' && !character.immortal.secondaryProfile ? 'Equilíbrio' : edition === 'geist2' ? 'Raiz' : forsaken2 ? 'Sangue' : 'Virtude'], ['demeanor', edition === 'mummy2' && !character.immortal.secondaryProfile ? 'Fardo' : edition === 'geist2' ? 'Florescimento' : forsaken2 ? 'Osso' : 'Vício'],
-            ] as const).map(([key, name]) => <label key={key}>{name} {help(name)}
+            ] as const).map(([key, name]) => name === 'Virtude' || name === 'Vício'
+              ? <React.Fragment key={key}>{choice(name, character[key], name === 'Virtude' ? virtues : vices, value => update({ [key]: value }))}</React.Fragment>
+              : <label key={key}>{name} {help(name)}
               <input aria-label={name} className={field} maxLength={4000} value={character[key]} onChange={event => update({[key]: event.target.value})} />
             </label>)}</> : <>
               {choice(firstRequiem ? 'Virtude' : 'Máscara', character.nature, firstRequiem ? virtues : requiemArchetypes, nature => update({ nature }), !firstRequiem)}

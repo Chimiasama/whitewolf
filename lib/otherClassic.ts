@@ -6,7 +6,7 @@ import { firstEditionGiftCatalog, firstEditionGifts, firstEditionRiteCatalog } f
 import { ephemeralAttributes, kreweArchetypes, kreweAttributeCaps, kreweMeritCaps, parseKrewe } from './geistKrewe';
 import awakeningSpells from '../data/awakening2SpellIndex.json' with { type: 'json' };
 import { firstMummyJudgeGrant, demonIssues, immortalMeritCost, mummySecondaryProfiles, isImmortalTemplate, isMummy, mummyDecree, mummyExperienceBudget, mummyExperienceGroups, mummyExperiencePrice, mummyIssues, type MummyExperienceGroup, newImmortalTraits, pillars, type ImmortalEdition } from './immortalTemplates';
-import { geistAttributes, geistBurdens, geistCeremonies, geistHaunts, magePaths, geistIssues, hasMageOrder, isRevisedTemplate, mageArcana, mageIssues, mageResistance, newRevisedTraits, revisedMeritCost, type RevisedTemplateEdition } from './revisedTemplates';
+import { geistAttributes, geistBurdens, geistCeremonies, geistHaunts, magePaths, geistIssues, hasMageOrder, isRevisedTemplate, mageArcana, mageIssues, mageResistance, newRevisedTraits, revisedMeritCost, vices, virtues, type RevisedTemplateEdition } from './revisedTemplates';
 import { hasRevisedExperience, usesExperienceLedger, isVigil, scalableVigilEndowments, newVigilTraits, professions, undertakingOf, vigilExperienceProfiles, vigilExperienceStart, vigilPurchaseGroups, vigilPurchasePrice, type VigilExperienceEntry, type VigilPurchaseGroup, type VigilEdition } from './vigil';
 import { auspiceOf, classicGiftLimit, firstGiftGroups, forsakenPowers, forsakenRenown, isForsakenEdition, newForsakenTraits, renownNames, riteCost, secondGiftOptions, skillDot, tribeOf } from './forsaken';
 import { revisedMeritCatalog, revisedMeritRequirement } from '../data/darkness2MeritRules';
@@ -49,8 +49,7 @@ export const covenantArts: Record<string, string[]> = {
 };
 export const requiem2Coils = ['Espiral do Ascendente', 'Espiral da Serpe', 'Espiral do Voivoda'];
 export const requiemDisciplines = [...new Set(Object.values(requiemClans).flatMap(clan => clan.disciplines))].sort();
-export const virtues = ['Caridade', 'Fé', 'Fortaleza', 'Esperança', 'Justiça', 'Prudência', 'Temperança'];
-export const vices = ['Avareza', 'Gula', 'Inveja', 'Ira', 'Luxúria', 'Orgulho', 'Preguiça'];
+export { virtues, vices };
 export const requiemArchetypes = ['Autoritário', 'Criança', 'Competidor', 'Conformista', 'Conspirador', 'Cortesão', 'Líder de culto', 'Excêntrico', 'Seguidor', 'Guru', 'Idealista', 'Bufão', 'Viciado', 'Mártir', 'Masoquista', 'Monstro', 'Nômade', 'Samaritano', 'Perfeccionista', 'Penitente', 'Questionador', 'Rebelde', 'Estudioso', 'Camaleão social', 'Espião', 'Sobrevivente', 'Visionário'];
 
 const requiemAttributes = {
@@ -943,12 +942,13 @@ export function creationIssues(c: OtherCharacter) {
       if (c.aspirations.some(value => !value.trim())) errors.push('Registre as três Aspirações.');
     } else if (c.edition === 'mummy2' || c.edition === 'demon') {
       if (!c.nature.trim() || !c.demeanor.trim()) errors.push(c.edition === 'mummy2' ? 'Defina Equilíbrio e Fardo.' : 'Defina Virtude e Vício.');
+      if ((c.edition === 'demon' || (c.edition === 'mummy2' && c.immortal.secondaryProfile)) && (!virtues.includes(c.nature) || !vices.includes(c.demeanor))) errors.push('Escolha Virtude e Vício.');
       if (c.aspirations.some(value => !value.trim())) errors.push('Registre as três Aspirações.');
     } else if (c.edition === 'geist2') {
       if (!c.nature.trim() || !c.demeanor.trim()) errors.push('Defina Raiz e Florescimento.');
       if (c.aspirations.some(value => !value.trim())) errors.push('Registre as três Aspirações.');
     } else if (c.edition === 'darkness2' || c.edition === 'vigil2' || c.edition === 'awakening2') {
-      if (!c.nature.trim() || !c.demeanor.trim()) errors.push('Defina a Virtude e o Vício.');
+      if (!virtues.includes(c.nature) || !vices.includes(c.demeanor)) errors.push('Escolha a Virtude e o Vício.');
       if (c.aspirations.some(value => !value.trim())) errors.push('Registre as três Aspirações.');
     } else if (usesDarkness1(c) ? !virtues.includes(c.nature) || !vices.includes(c.demeanor) : !c.nature.trim() || !c.demeanor.trim()) errors.push(usesDarkness1(c) ? 'Escolha Virtude e Vício.' : 'Escolha Máscara e Réquiem.');
     if (c.edition === 'requiem2' && (!c.touchstone.trim() || c.aspirations.some(value => !value.trim()))) errors.push('Registre a Pedra de Toque e as três Aspirações.');

@@ -1,3 +1,4 @@
+import { vices, virtues } from '../lib/revisedTemplates';
 import { ephemeralAttributes, ghostValues, kreweArchetypes, kreweIssues, newGhostCelebrant, newLivingCelebrant, type Krewe } from '../lib/geistKrewe';
 import { classicButton as button, classicField as field } from './ClassicSheetUI';
 
@@ -43,9 +44,13 @@ export function GeistKrewe({ krewe, update }: { krewe: Krewe; update: (value: Kr
       return <fieldset className="classic-group space-y-2" key={index}>
         <legend>{ghost.name || 'Celebrante fantasma'}</legend>
         <div className="grid gap-2 sm:grid-cols-2">{([
-          ['name', 'Nome do fantasma'], ['concept', 'Conceito'], ['virtue', 'Virtude'], ['vice', 'Vício'], ['remains', 'Restos mortais'],
+          ['name', 'Nome do fantasma'], ['concept', 'Conceito'], ['remains', 'Restos mortais'],
           ['anchor', 'Segunda Âncora'], ['manifestation', 'Manifestação adicional'], ['ban', 'Interdição'], ['bane', 'Perdição'],
         ] as const).map(([key, label]) => <div key={key}>{text(label, ghost[key], value => set({ [key]: value }))}</div>)}
+          {([['virtue', 'Virtude', virtues], ['vice', 'Vício', vices]] as const).map(([key, label, names]) => <label key={key}>{label}
+            <select aria-label={label} className={field} value={ghost[key]} onChange={event => set({ [key]: event.target.value })}>
+              <option value="">Escolha</option>{names.map(name => <option key={name}>{name}</option>)}
+            </select></label>)}
           {points('Tamanho', ghost.size, 1, 10, size => set({ size }))}
           {ghost.influence.map((value, at) => <div key={at}>{points(`Influência da Âncora ${at + 1}`, value, 0, 2,
             dots => set({ influence: replace(ghost.influence, at, dots) }))}</div>)}

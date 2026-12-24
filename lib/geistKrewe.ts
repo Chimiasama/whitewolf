@@ -1,3 +1,4 @@
+import { vices, virtues } from './revisedTemplates';
 export const ephemeralAttributes = ['Poder', 'Refinamento', 'Resistência'] as const;
 export const kreweArchetypes: Record<string, string[]> = {
   Fúrias: ['Perfume de Ishtar', 'Chave Mestra', 'Travessia do Gato Preto'],
@@ -30,7 +31,7 @@ export function kreweIssues(krewe: Krewe) {
     issues.push('Distribua sete círculos em Vantagens da Krewe.');
   }
   krewe.ghosts.forEach((ghost, index) => {
-    if (![ghost.name, ghost.virtue, ghost.vice, ghost.remains, ghost.anchor, ghost.manifestation, ...ghost.aspirations, ...ghost.numina].every(value => value.trim()) ||
+    if (!virtues.includes(ghost.virtue) || !vices.includes(ghost.vice) || ![ghost.name, ghost.remains, ghost.anchor, ghost.manifestation, ...ghost.aspirations, ...ghost.numina].every(value => value.trim()) ||
       ghost.attributes.reduce((sum, value) => sum + value, 0) !== 9 || ghost.influence.reduce((sum, value) => sum + value, 0) !== 2) {
       issues.push(`Complete Âncoras, Manifestações, Influências, Aspirações, atributos e Numina do fantasma ${index + 1}.`);
     }
