@@ -731,19 +731,19 @@
       "line": 610
     },
     "Dorso Largo": {
-      "text": "Changelings que é afinado a animais que são renomados por sua resistência ou teimosia, como camelos, elefantes, cavalos, mulas, cabras e outros parecidos. A bênção deles é Paciência Estóica: o jogador do changeling pode gastar um ponto de glamour para somar dois pontos a todos os testes que envolvem vigor, para o resto da cena.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 188
+      "text": "Changelings sintonizados com animais conhecidos pela resistência ou teimosia, como camelos, elefantes, cavalos, mulas, cabras e semelhantes. Sua bênção é Tolerância Estoica: o jogador pode gastar 1 ponto de Glamour para somar +2 em todas as paradas de dados que envolvam Vigor pelo restante da cena.",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 7951
     },
     "Coração de Caçador": {
-      "text": "Freqüentemente, mas não sempre, esses changelings que têm algo dos predadores sobre eles: lobos, ursos, gatos, crocodilos, cobras e aves de rápida, mas também esses que encarnam o caçador em um senso mais conceitual. A benção do Hunterheart são os Dentes e Garras: o changeling pode dano infligir letal em vez de dano contusivo ao lutar desarmado.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 189
+      "text": "Muitas vezes, mas nem sempre, changelings que carregam algo do predador: lobos, ursos, felinos, crocodilos, serpentes e aves de rapina, além daqueles que encarnam o caçador em um sentido mais conceitual. Sua bênção é Dente e Garra: o changeling pode causar dano letal em vez de contundente ao lutar desarmado.",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 7954
     },
     "Corredor Veloz": {
-      "text": "Changelings que são velozes como o vento, refletindo em suas naturezas lebres, coelhos, antílopes e outros iguais. A bênção dos Runnerswift é Correr Como o Vento: o changeling adiciona dois pontos para o deslocamento (cumulativos com a vantagem Pés rápidos, se o changeling a possui).",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 190
+      "text": "Changelings que se movem como o vento, refletindo lebres, coelhos, antílopes e semelhantes. Sua bênção é Corre Como o Vento: o changeling soma +2 ao Deslocamento (cumulativo com a Vantagem Pés Ligeiros, se possuir).",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 7960
     },
     "Escalador Inquieto": {
       "text": "Changelings que tem uma afinidade com moscas, aranhas, besouros, centopéias e outro insetos arrepiantes. O Skitterskulk tem a bênção do Contrapeso Impossível: da mesma maneira que um inseto, o senso dele de cronometrar e reagir em menos de um segundo. Ao Esquivar, o personagem triplica o seu nível de Defesa dele em lugar de dobrar apenas. Steepscrambler — Changelings que fazem seus lares em lugares altos, e são ligados a animais como macacos, guaxinins, esquilos, alguns insetos e alguns lagartos. A benção do Steepscrambler é o Escalador Talentoso: ele acha escalar mais fácil, não importa, como difícil seja a superfície. O personagem ganha +3 dados de bonificação ao tentar escalar qualquer superfície, e pode tentar escalar até mesmo superfícies tão lisas quanto vidro molhado desde que posam apoiar o seu peso nela.",
@@ -766,9 +766,9 @@
       "line": 195
     },
     "Guardião dos Túmulos": {
-      "text": "Darklings de peles frias que herdaram o habito de se consorciar com os mortos, ambos inquietos e em repouso. O Gravewight possui a Visão de Charnel: o changeling pode ver os mortos inquietos. Por um ponto de glamour, o changeling pode ver fantasmas para o resto da cena. O poder não se estende a qualquer outros seres invisíveis que podem ou não podem estar presentes, e não permite o changeling tocar o fantasma ou compelir este a responde a menos que o fantasma escolha permitir isso.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 203
+      "text": "Noturnos de pele fria que encontram conforto em conviver com os mortos, tanto inquietos quanto em repouso. Possui a Visão do Ossário: gastando 1 ponto de Glamour, o changeling pode enxergar fantasmas pelo restante da cena. O poder não se estende a outros seres invisíveis nem permite tocar o fantasma ou forçá-lo a responder, a menos que o próprio fantasma permita.",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 8227
     },
     "Dedo de Sanguessuga": {
       "text": "As faeries que roubam vida de humanos, de grão em grão, de gota em gota, com um só toque. Todo Leechfinger sabe roubar a centelha Vital: com um toque, ele pode roubar a vitalidade de outro para curar os próprios ferimentos dele. O personagem precisa tocar o alvo (veja o Mundo das trevas, pág. 157), e o jogador gasta um ponto de glamour. A vítima recebe um ponto de dano letal, e o changeling cura um ponto de dano letal ou contusão, ou regride um ponto de dano agravado para letal. Esta bênção pode ser usada uma vez por cena por ponto de Wyrd do Darkling. Mirrorskin—Darklings de que escondem do plano de visão da humanidade. Os ossos deles são maleáveis, as suas faces são como mercúrio corrente. O Mirrorskin tem a benção do Semblante Mercurial: ele pode mudar a composição de suas características para se assemelhar a (se não completamente) qualquer um ele encontrou. O jogador pode fazer isto à vontade, enquanto recebe +3 de bonificação para testes de raciocínio + lábia para se disfarçar (veja o Mundo das trevas, pág. 87). Esta bonificação aplica ao mien e Máscara.",
@@ -801,14 +801,14 @@
       "line": 217
     },
     "Manequim": {
-      "text": "Changelings que sua forma humanóide feita de objetos, como bonecos, manequins e outros, estranhas coisas, como seres encantados abençoados com poder do mecanismo de um relógio ou vapor, ou corpos vivos feitos de mercúrio ou vidro. O Manikins possuem o talento do Artífice: o Manikin pode aprender Contratos de Artífice ( x5) em lugar do custo habitual. O Manikin também pode fazer testes de Artes mesmo sendo inepto com uma penalidade de –1 ao invés de –3 dados como de costume.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 218
+      "text": "Changelings com natureza de objetos criados por humanos, como cariátides, manequins e seres mais estranhos movidos a corda ou vapor, ou com corpos vivos de mercúrio ou vidro. Seu talento é Encantamento do Artífice: o Manequim aprende Contratos de Artífice por (novos pontos × 5 pontos de experiência) em vez do custo normal, e pode fazer testes sem treinamento de Ofícios com penalidade de −1 dado em vez de −3.",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 8486
     },
     "Pele de Neve": {
-      "text": "As crianças do frio que pode ser poderosos como o gelo do Ártico ou tão delicados quanto um floco de neve. A sua benção é A Voz de Gelo: o changeling pode imbuir a voz dele com terrível frio, inspirando terror naqueles que ouvem. Ele também é um mestre em esconder as próprias emoções dele e metas sob sua face fria. Estes Elementais ganha o benefício do 9 (re-rolagem) em testes de Intimidação e lábia, e podem gastar um ponto de glamour para re-testar um teste de Intimidação falhado.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 219
+      "text": "Os filhos do frio, que podem ser tão poderosos quanto o gelo ártico ou tão delicados quanto um floco de neve. Sua bênção é Voz de Gelo: o changeling impregna a voz com um frio terrível, inspirando pavor em quem ouve, e também é mestre em esconder emoções sob uma máscara fria. Recebe a regra de 9 novamente em testes de Intimidação e Dissimulação, e pode gastar 1 ponto de Glamour para rolar novamente um teste falho de Intimidação.",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 8496
     },
     "Nascido da Água": {
       "text": "Changelings que são imbuídos com a natureza das águas, macia e brutal, suave e poderosa: Ondinas e ninfas, homens-demônio dos rios, bebês de água, as damas do o lago. A sua bênção é O Presente da Água: o jogador pode gastar um ponto de glamour para permitir o changeling a tomar fôlego subaquático e nadar a uma velocidade maravilhosa (igual a duas vezes a Velocidade do personagem) para o resto da cena. A captura é que o changeling não pode deixar a água ou respirar ar até o poder acabar ou até que ele gaste outro Ponto de glamour para cancelar a bênção. O changeling tem que prender o fôlego dele se ele aderir o seu habitat fora da água (veja o Mundo das trevas, pág., 49). Se o changeling deixar a água completamente antes a cena terminar, ele começa a se afogar, enquanto recebe automaticamente um ponto de dano letal a cada turno até que ele retorne para a água ou ele morra.",
@@ -836,9 +836,9 @@
       "line": 229
     },
     "Dançarino": {
-      "text": "Esses entre os fairest mais abençoados em particular por sua agilidade e graciosidade, por seus movimentos de tamanha beleza e arte. São animadores, cortesã, artista ou assassinos, o dançarino fica mais contente ao mover com o som de seu ritmo interno. A bênção dos Dançarinos é a Graça das fadas: ele recebe o beneficio do 9 (re-rolagem) em qualquer teste de Expressão ou Socialização que envolvem agilidade (como prestidigitar ou dançar em uma performance ou reunião social), e sempre acrescenta 1 ao total de defesa dele ao esquivar de ataques.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 231
+      "text": "Entre os Belíssimos, aqueles abençoados com agilidade e graça especiais, para quem o movimento é em si beleza e arte. Artista, cortesã, dançarino ou assassino, é mais feliz ao se mover no compasso do próprio ritmo interior. Sua bênção é Graça Feérica: recebe a regra de 9 novamente em qualquer teste de Expressão ou Socialização que envolva agilidade (como malabarismo ou dança em uma apresentação ou evento social) e soma sempre +1 ao total de Esquiva.",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 8753
     },
     "Dracônico": {
       "text": "Changelings que carregam dentro deles o sangue de dragões ou outras Grandes Bestas das Faerie, incluindo, os burocratas celestiais e outros semelhantes. Arrogantes e possuidores de um físico robusto, o fairest Draconico têm o segredo da Garra do Dragão: um changeling Draconico ganha um dado extra em testes de briga, golpeando com o poder de uma garra de quimera ou a picada de uma manticora. O jogador dele também pode gastar um ponto de glamour para re-testar um teste falhado de briga, uma vez, por cena. Flowering—Flores florescem em terra nua onde estes changelings estão (embora eles levem meses para se aparecer no mundo humano em lugar de segundos). A sua pele é macia como a pétala de uma rosa ou um crisântemo e luminosa com uma flor saudável. Os flowering possuem a Fragrância Sedutora: a pele deles, cabelo e respiração espalha o aroma das flores desconhecidas de lugares não vistos, as promessas de prazeres desconhecidos. O buquê deles seduz e acalma todos dentro do possível. Ele ganha o benefício 9 em testes que envolvem Persuasão, Socialização e lábia.",
@@ -861,9 +861,9 @@
       "line": 240
     },
     "Caminhante Distante": {
-      "text": "Changelings que se assemelham ao abomináveis homens do mistério, as criaturas cabeludas possivelmente selvagens, cuja existência permanece divida entre folclore e cryptozoologia: o Sasquatch, o yeti, o Alma da Rússia, o yowie australiano e dúzias de outros homens selvagens. Farwalkers têm a benção da Evasividade: o personagem ganha o benefício do 9 em testes de furtividade e e sobrevivência. Também, o jogador pode gastar um ponto de glamour para re-testar qualquer teste de furtividade falhado ou de Sobrevivência.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 242
+      "text": "Changelings que lembram os homens misteriosos das lendas selvagens, entre o folclore e a criptozoologia: Sasquatch, yeti, Alma russo, yowie australiano e dezenas de outros. Possui O Dom Esquivo: recebe a regra de 9 novamente em paradas de Furtividade e Sobrevivência, e o jogador pode gastar 1 ponto de Glamour para repetir um teste falho de Furtividade ou Sobrevivência.",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 9012
     },
     "Gigantesco": {
       "text": "Capturados por gigantes, estes changelings, tiveram que crescer em maior estatura, sendo talvez esticados em maquinas ou forçados a beber poções nocivas. Como humanos, eles se aparecem menos esquisitos, como se tive-se a vantagem Gigante. A sua bênção é a Estatura Espúria: uma vez por dia, o changeling pode crescer a um tamanho colossal. O jogador gasta um ponto de glamour, e o changeling adiciona o nível de Wyrd ao tamanho dele para o resto da cena. Isto provê níveis de vitalidade temporários (veja o mundo das trevas, pág. 175). Voltar ao tamanho normal é doloroso, como se a pele do changeling não pode-se conter a estatura, e quando ele recupera a altura normal dele, o personagem recebe um ponto de dano letal.",
@@ -871,9 +871,9 @@
       "line": 243
     },
     "Devorador": {
-      "text": "Homem-comedores e comilões, levando a lenda sugestão do black annis inglês e red caps escoceses ou os rakshas da Índia, mas às vezes se assemelham também aos mais modernos Ogros, como os lunático mascarados dos filmes de horror. Todo Gristlegrinder tem Dentes Terríveis nas mandíbulas dele: a mordida do personagem causa mais dois letal no ataque, embora isso exija que ele agarre o oponente primeiro.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 244
+      "text": "Devoradores e glutões, inspirados na Black Annis inglesa, nos Red Caps escoceses ou nos rakshas da Índia — ou em lunáticos mascarados e imparáveis de filmes de terror. Todo Devorador possui Dentes Terríveis em suas mandíbulas: sua mordida é um ataque de 2 dados de dano letal, exigindo primeiro agarrar o oponente.",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 9033
     },
     "Ossos de Pedra": {
       "text": "Changelings que se assemelham a gigantes rochosos do folclore, trolls nórdicos, espíritos nativos das montanhas americanas, e outros iguais. O Stonebones é abençoado com a pele resistente: uma vez por dia como uma ação imediata, o jogador pode gastar um ponto de glamour para endurecer a pele do personagem, tornando a como pedra. O personagem usa a Wyrd dele como um valor para aumentar a armadura dele para o resto da cena. A carapaça rochosa do personagem porém, não é tão leve. o changeling sofre uma penalidade de –1 dado para todos os testes baseados em Destreza enquanto este poder estiver ativo. Além disso, a Defesa dele sera reduzida em de um para cada dois pontos de Wyrd além do primeiro; wyrd 3 = –1 defesa, Wyrd 5 = –2 Defesa e assim por diante. Esta bênção não acumula com formas mundanas de armadura. Moradores das águas—Changelings que se assemelham aos legendários demônios das águas das muitas culturas, formas de vidas existentes nos rios, trolls que vivem em cavernas litorais e debaixo de pontes sombrias. Os moradores das águas podem Mentir Debaixo das Ondas: o personagem pode prender o fôlego dele durante 30 minutos, como se ele tivesse vigor 7 (veja o Mundo das trevas, pág. 49). Ele também é acostumado a escuridão, e não sofre nenhuma penalidade para testes de Percepção baseados em visão quando estão subaquáticos.",
@@ -891,9 +891,9 @@
       "line": 252
     },
     "Mordomo": {
-      "text": "Prematuramente qualificados, organizadores, e gerentes de tavernas. O talento do Chatelaine é o Perfeito Protocolo: o changeling ganha o benefício do 9 em todos os testes Sociais que dependem de modos, etiqueta ou própria prática social (como em uma roda formal, uma reunião empresarial ou um Tribunal dos changeling), até mesmo ao usar Presença. Mais adiante, o jogador pode gastar um ponto de glamour para ganhar uma bonificação de +2 dados para Manipulação e testes Presença para o resto da cena.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 253
+      "text": "Criados, organizadores e administradores de mansões de habilidade sobrenatural. Seu talento é Protocolo Perfeito: recebe a regra de 9 novamente em todos os testes de Habilidades Sociais que dependam de etiqueta, boas maneiras ou prática social formal (como em um baile, reunião de negócios ou Corte changeling), mesmo ao usar Presença. Além disso, pode gastar 1 ponto de Glamour para ganhar +2 dados em paradas de Manipulação e Presença pelo restante da cena.",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 9283
     },
     "Cirurgião": {
       "text": "Changelings que dominam cirurgia e farmacologia, às vezes por altruísmo, e às vezes simplesmente porque eles podem, podendo variar estranhamente de cirurgiões que se escondem na parte de traz das ruas ate cirurgiões estrangeiros que fazem experiências alienígenas. A bênção do Chirurgeon é O feitiço Analeptico : capaz executar milagres médicos, o changeling, ganha o benefício do 9 em testes relacionados a Medicina. O Chirurgeon também pode usar bem as ferramentas mais humildes, e nunca sofrer de penalidades por equipamento ruim contanto que pelo menos algo possa ser equipado como uma ferramenta médica. Finalmente, qualquer um a quem o changeling esta cuidando por longo período recebe o benefício das habilidades do Chirurgeon como se eles estivesse em um hospital na zona de tratamento intensivo (veja o Mundo das trevas, pág. 61).",
@@ -901,9 +901,9 @@
       "line": 254
     },
     "Oráculo": {
-      "text": "Changelings que, como muitos imps e duendes, podem, de um modo limitado, ver o futuro. A bênção do Oráculo é Panomancia: o changeling pode, uma vez por capítulo, ler a sorte usando qualquer método que ele quer: folhas, cartões, ossos, uma bola de cristal ou qualquer outra coisa. O efeito funciona igual na Terra como a vantagem sensitivo (embora o personagem possa comprar a vantagem como quiser, se o jogador desejar).",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 256
+      "text": "Changelings que, como muitos duendes e goblins, conseguem vislumbrar o futuro de forma limitada. Sua bênção é Panomancia: uma vez por capítulo, o changeling pode ler a sorte usando qualquer método — folhas de chá, cartas, ossos, bola de cristal ou outro. O efeito funciona como a Vantagem Bom Senso (embora o personagem também possa comprá-la separadamente).",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 9303
     },
     "Ferreiro": {
       "text": "Changelings que foram forçados a trabalhar sob o olho atento da maioria dos impecáveis ferreiros de Faerie, funileiros, e armeiros. A bênção deles é Domínio do Aço: o changeling pode usar a sua habilidade sobrenatural com metalurgia para alterar objetos de metal, e melhorá-los, até mesmo se estes fossem impossíveis de serem melhorados. O jogador gasta um ponto de glamour e faz um teste estendido de Destreza + ofícios, com cada teste representando meio hora de conserto, trabalha e martela. Se o changeling juntar quatro sucessos, ele pode alterar uma ferramenta de forma que isto dá uma bonificação de +1 ao equipamento. O objeto tem que ser feito principalmente de metal. A magia acaba depois de um dia. Nenhum objeto pode ser melhorado deste modo mais que três vezes. Se o changeling tentar alterar uma quarta vez um objeto, ele destrói a ferramenta, e esta nunca pode ser usada novamente.",
@@ -911,19 +911,19 @@
       "line": 256
     },
     "Soldado": {
-      "text": "membros das vastas hostes de duendes dos Fae, os soldados lutaram batalhas estranhas, inconclusivas e agora acham que lutar tornou se mais fácil a eles. Os Soldados possuem o talento conhecimento da Lâmina: vivendo e respirando o conhecimento da lâmina, o Soldados das hostes dos duendes acham fácil de dominar qualquer arma que tenha uma lamina. É considerado que o soldado tenha especialização de Armamento com qualquer arma que tenha uma lamina, não importa o que seja. Isto não pode somar-se com outras especializações que o changeling possa aprender.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 256
+      "text": "Membros das vastas hostes goblins das Fadas, que lutaram batalhas estranhas e inconclusivas e hoje acham o combate mais fácil. Seu talento é Conhecimento da Lâmina: o Soldado é considerado detentor de uma Especialização em Armas Brancas para qualquer arma que possua fio cortante (não acumulável com outras Especializações).",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 9323
     },
     "Andarilho da Mata": {
-      "text": "O wizened que, como o seu capturador, vive e protege a selva, às vezes pacificamente, às vezes violentamente. O seu talento é o talento selvagem: o changeling adquire o benefício do 8 em testes de Sobrevivência. Também, o Woodwalker pode sobreviver comendo qualquer planta, não importa como venenoso.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 256
+      "text": "Os Sábios que, como seus captores, vivem nas áreas selvagens e as protegem, às vezes com ciúme ou violência. Seu talento é Arte Selvagem: recebe a regra de 8 novamente em testes de Sobrevivência. Além disso, pode sobreviver comendo qualquer planta, por mais venenosa que seja (venenos isolados e destilados de plantas continuam perigosos, pois deixam de ser matéria vegetal pura).",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 9337
     },
     "Autor": {
-      "text": "Em Faerie, estes changelings compuseram palavras de todos os tipos para os mestres deles, de poesias para musicas ate a não-ficção. Autores vêem coisas em termos de palavras ideais como se os substantivos e advérbios nadassem pelas suas mentes deles. Os Autores dominam o Enigma do Poliglota: eles ganham beneficio do 8 para todos os testes de Expressão e procedimento como escrever ou empenhos prolixos. Com uma teste de raciocínio + Acadêmicos, ele também pode deduzir o significado de textos escritos em qualquer idioma mortal.",
-      "book": "Changeling os Perdidos 1ed resumido ptbr",
-      "line": 256
+      "text": "Os Sábios que criam obras surpreendentes de arte e ofício: costureiros, escultores, pintores e construtores. Sua bênção é Artesanato Impecável: recebe a regra de 8 novamente em qualquer parada usando Ofícios e pode gastar 1 ponto de Glamour para rolar novamente quaisquer dados falhos em um teste de Ofícios (uma vez por rolagem).",
+      "book": "Changeling: The Lost (1ª ed., PDF em inglês)",
+      "line": 9258
     },
     "Serviçal": {
       "text": "Os mais baixos e mais servil dos wizened, drudge são encarregados das tarefas mais desagradáveis. Eles sofreram todas as privações e modificações pelos seus companheiros wizeneds, e nem mesmo aprenderam a como obter lucro no comercio de faerie. Os drudge são os herdeiros do longo sofrimento dos duendes escravos e outros tais em faeries. Porém, nem todos tiveram os seus espíritos despedaçados em Arcádia, e alguns conseguiram escapulir pelos Espinhos antes dos seus negligentes Guardiães notarem a sua ausência. Os drudge foram projetados para prover Trabalho invisivel: por um ponto de glamour, o personagem pode completar qualquer tarefa simples em uma fração do tempo, contanto que nenhum mortal os assista a executá-la. A tarefa não pode requerer mais que cinco sucessos em um teste estendido; o drudge pode fixar algo simples depressa mas não consertar um carro estragado. O tempo requerido para a tarefa é igual para ao tempo original requerido dividido pela Wyrd +1 do personagem; até mesmo o drudge mais fraco pode cortar um capinar ou pode limpar uma casa pela metade do tempo que iria normalmente levar. Além disso, os drudge recebem o benefício dos 9 para testes de Cautela; ela é negligenciado facilmente.",
