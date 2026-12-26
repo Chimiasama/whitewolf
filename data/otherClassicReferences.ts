@@ -2,6 +2,7 @@ import { isImmortalTemplate, type ImmortalEdition } from '../lib/immortalTemplat
 import { immortalReference } from './immortalReferences';
 import { isRevisedTemplate, type RevisedTemplateEdition } from '../lib/revisedTemplates';
 import { revisedTemplateReference } from './revisedTemplateReferences';
+import { lost2Reference } from './lost2References';
 import { isVigil, type VigilEdition } from '../lib/vigil';
 import { vigilReference } from './vigilReferences';
 import { forsakenReference } from './forsakenReferences';
@@ -19,7 +20,7 @@ import requiem2Devotions from './requiem2Devotions.json' with { type: 'json' };
 import { otherTitles, type OtherEdition } from '../lib/otherClassic';
 import type { ReferenceEntry } from '../components/ClassicReference';
 
-const files: Record<Exclude<OtherEdition, 'darkness1' | 'darkness2' | 'forsaken1' | 'forsaken2' | VigilEdition | RevisedTemplateEdition | ImmortalEdition>, string> = {
+const files: Record<Exclude<OtherEdition, 'darkness1' | 'darkness2' | 'forsaken1' | 'forsaken2' | 'lost2' | VigilEdition | RevisedTemplateEdition | ImmortalEdition>, string> = {
   requiem1: 'Vampire the Requem 1ed', requiem2: 'Vampire the Requiem 2ed', changeling2: 'Changeling2edPTBR',
 };
 const translations = { requiem1: requiem1Pt, requiem2: requiem2Pt };
@@ -67,6 +68,7 @@ function darkness2TraitReference(name: string): ReferenceEntry | undefined {
 
 export function otherReference(edition: OtherEdition, name: string, locale: 'pt' | 'en' = 'pt'): ReferenceEntry | undefined {
   if (isImmortalTemplate(edition)) return immortalReference(edition, name) ?? otherReference(edition === 'mummy1' ? 'darkness1' : 'darkness2', name, locale);
+  if (edition === 'lost2') return lost2Reference(name) ?? otherReference('darkness2', name, locale);
   if (isRevisedTemplate(edition)) return revisedTemplateReference(edition, name) ?? otherReference('darkness2', name, locale);
   if (isVigil(edition)) return vigilReference(edition, name) ?? otherReference(edition === 'vigil2' ? 'darkness2' : 'darkness1', name, locale);
   if (edition === 'forsaken1' || edition === 'forsaken2') {

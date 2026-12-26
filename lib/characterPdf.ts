@@ -5,6 +5,7 @@ import { ascensionTitles } from '../data/ascensionClassic';
 import { effectiveMerits } from './otherClassic';
 import { immortalSummary, isImmortalTemplate } from './immortalTemplates';
 import { isRevisedTemplate, revisedSummary } from './revisedTemplates';
+import { lost2Summary } from './lost2';
 import { isVigil, slasherTraits } from './vigil';
 import { forsakenPowerNames, isForsakenEdition } from './forsaken';
 import { chosenGifts, garouRules, garouTitles, garouVitalities, renownNames, stats as w2Stats, vitalities, w2Rating, w2Renown, type W2Character } from './w2';
@@ -711,6 +712,10 @@ export async function exportOtherClassicPdf(character: OtherCharacter, format: P
   y = pdfIdentity(doc, y, immortalSummary(character.edition, character.immortal));
   if (character.edition === 'demon') y = pdfIdentity(doc, y, character.immortal.covers.filter(Boolean)
     .map(name => [name, vigilPurchasedRating(character, 'cover', name, 7)]));
+ }
+ if (character.edition === 'lost2') {
+  print('Modelo dos Perdidos', 13);
+  for (const [k, v] of lost2Summary(character.lost2)) print(`${k}: ${v}`, 10);
  }
  if (isRevisedTemplate(character.edition)) {
   print(character.edition === 'awakening2' ? 'Modelo Desperto' : 'Modelo Devorador de Pecados', 13);

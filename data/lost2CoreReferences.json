@@ -1,0 +1,167 @@
+{
+  "Criação de personagem": {
+    "first": 7447,
+    "last": 7754,
+    "text": "Passo 1 — Conceito: escolha um conceito e três Aspirações.\nPasso 2 — Atributos: priorize as três categorias (5/4/3 círculos).\nPasso 3 — Habilidades: priorize as três categorias (11/7/4 círculos).\nPasso 4 — Especializações: escolha três Especializações de Habilidade.\nPasso 5 — Modelo dos Perdidos: escolha Aparência (Seeming), Kith (opcional), Corte (opcional), Agulha (Needle), Linha (Thread), Pedra de Toque (Touchstone), Wyrd, Fraquezas (se houver), uma segunda Regalia favorecida e Contratos. Descreva o Aspecto (Mien) feérico.\n  • Aparência: concede +1 círculo em um Atributo da categoria indicada, uma Bênção, uma Maldição e sua Regalia favorecida.\n  • Corte: se começar como cortesão, recebe 1 círculo gratuito na Vantagem Manto (Mantle) da sua Corte.\n  • Contratos iniciais: 4 Contratos entre Regalias Comuns, Contratos Comuns de Corte e Contratos Goblin (ao menos 2 devem ser das Regalias favorecidas), além de 2 Contratos Reais da sua Corte ou Regalias favorecidas.\n  • Wyrd: todos começam com Wyrd 1. Pode comprar +1 ou +2 círculos gastando 5 ou 10 dos seus 10 círculos iniciais de Vantagens.\nPasso 6 — Vantagens: escolha 10 círculos de Vantagens (menos o gasto em Wyrd). Perdidos podem usar Vantagens mortais de Crônicas das Trevas (exceto Sobrenaturais, Vice-Ridden e Virtuous) e as Vantagens exclusivas de Changeling: The Lost 2e.\nPasso 7 — Vantagens Derivadas:\n  • Tamanho: 5\n  • Vitalidade: Tamanho + Vigor\n  • Deslocamento: 5 + Força + Destreza\n  • Força de Vontade: Perseverança + Autocontrole\n  • Clareza Máxima: Raciocínio + Autocontrole\n  • Iniciativa: Destreza + Autocontrole\n  • Defesa: (menor entre Raciocínio e Destreza) + Esportes"
+  },
+  "Wyrd": {
+    "first": 7632,
+    "last": 7650,
+    "text": "Wyrd mede a conexão do changeling com o mundo estranho e fantástico das Fadas. Quanto maior o Wyrd, mais feérico e bizarro ele se torna; quanto menor, mais ancorado permanece à sua vida humana. Determina quanto Glamour o changeling pode armazenar e quão rápido pode gastá-lo, influencia certos Contratos e define sua capacidade de disputar poderes sobrenaturais (Choque de Vontades). Todos os Perdidos começam com Wyrd 1 gratuito; na criação, podem comprar +1 círculo por 5 círculos de Vantagens ou +2 por 10 círculos."
+  },
+  "Clareza": {
+    "first": 7660,
+    "last": 7668,
+    "text": "A Clareza máxima é igual a Raciocínio + Autocontrole. Ela representa a lucidez e o senso de realidade do changeling frente à estranheza da Arcádia, às lembranças do cativeiro e às distorções feéricas. Marque sua Pedra de Toque inicial contando caixas de Clareza da esquerda para a direita em número igual a Autocontrole + 1."
+  },
+  "Glamour": {
+    "first": 7632,
+    "last": 7645,
+    "text": "Glamour é a energia mágica e emocional que alimenta Contratos, Bênçãos de Aparência e dons de Kith. O máximo armazenável e o gasto por turno dependem do Wyrd. Changelings colhem Glamour de emoções fortes ligadas à sua Corte, de Sonhos ou por meio de Colheita (Reaping)."
+  },
+  "Agulha": {
+    "first": 7520,
+    "last": 7575,
+    "text": "Agulha (Needle) substitui a Virtude mortal. É o eu verdadeiro do changeling, o traço que ele usa como escudo contra se tornar alguém que não é. Define como aborda problemas, desafios e pessoas. Exemplos do livro: Bon Vivant, Mestre de Xadrez, Comandante, Compositor, Conselheiro, Ousado, Dínamo, Protetor, Provedor, Erudito, Contador de Histórias, Professor, Tradicionalista, Visionário."
+  },
+  "Linha": {
+    "first": 7520,
+    "last": 7590,
+    "text": "Linha (Thread) substitui o Vício mortal. É a motivação que mantém o changeling forte e preso à realidade — seus medos, desejos e necessidades mais profundos que o fazem seguir em frente quando tudo desmorona. Exemplos do livro: Aceitação, Raiva, Família, Amizade, Ódio, Honra, Alegria, Amor, Memória, Vingança."
+  },
+  "Pedra de Toque": {
+    "first": 7592,
+    "last": 7616,
+    "text": "A Pedra de Toque (Touchstone) é uma pessoa, lugar ou objeto que lembra o changeling de como confiar e o ajuda a se readaptar à vida após o cativeiro. Conte caixas de Clareza da esquerda para a direita igual a Autocontrole + 1 e registre sua Pedra de Toque ao lado dessa caixa. A Vantagem Pedra de Toque permite começar com Pedras adicionais."
+  },
+  "Contratos": {
+    "first": 7617,
+    "last": 7631,
+    "text": "Contratos representam acordos antigos feitos entre os Verdadeiros Fadas e o mundo natural, agrupados em Regalias (Coroa, Joias, Espelho, Escudo, Corcel e Espada), Cortes (Primavera, Verão, Outono e Inverno) e Contratos Goblin. Na criação, o changeling começa com 4 Contratos entre Regalias Comuns, Corte Comum e Goblin (ao menos 2 das suas Regalias favorecidas), além de 2 Contratos Reais da sua Corte ou Regalias favorecidas. Cada Aparência tem 1 Regalia favorecida automática e o jogador escolhe uma segunda Regalia favorecida."
+  },
+  "Aspecto": {
+    "first": 7495,
+    "last": 7510,
+    "text": "O Aspecto (Mien) é a forma feérica verdadeira do changeling, moldada pelo tempo passado na Arcádia. Não existem dois Perdidos exatamente iguais. Descreva como seu personagem parece inumano por trás da Máscara mortal."
+  },
+  "Experiência": {
+    "first": 7710,
+    "last": 7750,
+    "text": "Perdidos experientes sugeridos pelo livro (Experiências bônus): Estabelecido na Propriedade Livre (5), Estrela em Ascensão (10), Escudeiro (15), Cavaleiro (25), Rainha da Corte (35), Lenda Feérica (50), Fada Atemporal (100)."
+  },
+  "Bestiais": {
+    "first": 2404,
+    "last": 2425,
+    "text": "Aparência (Beast). Regalia favorecida: Corcel (Steed). Atributo bônus na criação: +1 em um Atributo de Resistência.\n\nBênção: ganha +3 em testes de Iniciativa e no Deslocamento, e pode optar por causar dano letal com ataques desarmados. Custa 1 ponto de Glamour a cada três turnos consecutivos para aproveitar esse benefício se estiver com a Condição Abalado (Shaken), Assustado (Spooked) ou outra Condição que imponha medo.\n\nMaldição: além dos outros pontos de ruptura, arrisca dano de Clareza com parada igual à metade do Wyrd (arredondada para cima) sempre que agir sem pensar causar dano ou complicações significativas a outra pessoa."
+  },
+  "Noturnos": {
+    "first": 2585,
+    "last": 2606,
+    "text": "Aparência (Darkling). Regalia favorecida: Espelho (Mirror). Atributo bônus na criação: +1 em um Atributo de Refinamento.\n\nBênção: gastando 1 ponto de Força de Vontade, pode tocar algo insubstancial e tornar-se parte disso por três turnos consecutivos, transubstanciando-se em fumaça, sombra, raio de sol ou similar. Custa 1 ponto de Glamour se alguém estiver olhando diretamente para ela no momento.\n\nMaldição: além dos outros pontos de ruptura, arrisca dano de Clareza com parada igual à metade do Wyrd (arredondada para cima) sempre que um segredo ou informação importante que ela acredita conhecer se revelar falso."
+  },
+  "Elementais": {
+    "first": 2769,
+    "last": 2790,
+    "text": "Aparência (Elemental). Regalia favorecida: Espada (Sword). Atributo bônus na criação: +1 em um Atributo de Resistência.\n\nBênção: enquanto tocar ou estiver cercado por seu elemento, pode usá-lo para realizar ações mundanas a até 3 jardas/metros de distância usando suas características normais (inclui ataques desarmados, mas não com armas). Custa 1 ponto de Glamour por ação se tiver menos da metade da Força de Vontade máxima restante.\n\nMaldição: além dos outros pontos de ruptura, arrisca dano de Clareza com parada igual à metade do Wyrd (arredondada para cima) sempre que alguém o intimidar, coagir ou forçar a agir contra sua vontade."
+  },
+  "Belíssimos": {
+    "first": 2948,
+    "last": 2970,
+    "text": "Aparência (Fairest). Regalia favorecida: Coroa (Crown). Atributo bônus na criação: +1 em um Atributo de Poder.\n\nBênção: pode gastar pontos de Força de Vontade em benefício de outro personagem para conceder o bônus normal de +3 dados ou +2 em característica de Resistência (ainda limitado a 1 ponto por ação). Custa 1 ponto de Glamour se houver qualquer Condição em jogo que gere discórdia ou desconfiança entre os personagens (como Chantageado/Leveraged ou Notoriedade).\n\nMaldição: além dos outros pontos de ruptura, arrisca dano de Clareza com parada igual à metade do Wyrd (arredondada para cima) sempre que sua ação — ou inação — levar diretamente a um infortúnio para seus aliados."
+  },
+  "Ogros": {
+    "first": 3124,
+    "last": 3145,
+    "text": "Aparência (Ogre). Regalia favorecida: Escudo (Shield). Atributo bônus na criação: +1 em um Atributo de Poder.\n\nBênção: sempre que causar qualquer dano a outro personagem, pode impor a Inclinação Abatido (Beaten Down) por três turnos. Custa 1 ponto de Glamour se fizer o ataque em causa própria e não em defesa de outra pessoa.\n\nMaldição: além dos outros pontos de ruptura, arrisca dano de Clareza com parada igual à metade do Wyrd (arredondada para cima) sempre que alguém que ele não considere inimigo fugir ou se encolher de medo diante dele."
+  },
+  "Sábios": {
+    "first": 3294,
+    "last": 3322,
+    "text": "Aparência (Wizened). Regalia favorecida: Joias (Jewels). Atributo bônus na criação: +1 em um Atributo de Refinamento.\n\nBênção: pode realizar uma ação de Construir Equipamento (p. 196) para transformar um tipo de material em outro, desde que possua as ferramentas adequadas (ex.: fiar palha em ouro com uma roca, ou forjar aço em diamante com bigorna e martelo). Isso conta como bônus de +5 dados para determinar os sucessos necessários. Custa 1 ponto de Glamour por ação se improvisar ferramentas.\n\nMaldição: além dos outros pontos de ruptura, arrisca dano de Clareza com parada igual à metade do Wyrd (arredondada para cima) sempre que uma surpresa desagradável a pegar desprevenida."
+  },
+  "Primavera": {
+    "first": 3365,
+    "last": 3690,
+    "text": "Corte da Primavera (Spring Court — Emoção: Desejo). Exulta a vida e canaliza o desejo para tornar a existência digna de ser vivida. Como cortesão, começa com 1 círculo gratuito na Vantagem Manto (Primavera) e acesso aos Contratos da Primavera."
+  },
+  "Verão": {
+    "first": 3691,
+    "last": 4015,
+    "text": "Corte do Verão (Summer Court — Emoção: Ira). Reúne força e poder para voltar sua fúria contra os inimigos da Propriedade Livre. Como cortesão, começa com 1 círculo gratuito na Vantagem Manto (Verão) e acesso aos Contratos do Verão."
+  },
+  "Outono": {
+    "first": 4016,
+    "last": 4360,
+    "text": "Corte do Outono (Autumn Court — Emoção: Medo). Especializa-se no estudo do medo, do oculto e dos pactos feéricos. Seus cortesãos são conselheiros, estudiosos, carcereiros e executores pragmáticos. Começa com 1 círculo gratuito na Vantagem Manto (Outono) e acesso aos Contratos do Outono."
+  },
+  "Inverno": {
+    "first": 4361,
+    "last": 4565,
+    "text": "Corte do Inverno (Winter Court — Emoção: Tristeza). Valoriza a discrição, o sigilo, a vigilância e a sobrevivência silenciosa. A Flecha Silenciosa apoia a Propriedade Livre com redes de informação e rotas de fuga. Começa com 1 círculo gratuito na Vantagem Manto (Inverno) e acesso aos Contratos do Inverno."
+  },
+  "Sem Corte": {
+    "first": 7510,
+    "last": 7519,
+    "text": "Um changeling pode começar o jogo sem se filiar a nenhuma Corte. Ele não recebe o círculo gratuito em Manto nem acesso inicial aos Contratos Reais de Corte, mas pode escolher seus Contratos Reais iniciais entre suas duas Regalias favorecidas e entrar em uma Corte durante o jogo."
+  },
+  "Artista": {
+    "first": 4719,
+    "last": 4730,
+    "text": "Kith (Artist).\n\nBênção de Kith: escolha Ofícios ou Expressão. Quando usar uma Especialização de arte nessa Habilidade, 3 sucessos contam como sucesso excepcional.\n\nFerramentas do Ofício: pode gastar 1 ponto de Glamour para receber bônus de dados igual ao Wyrd (máx. +5) em um teste de Ofícios ou Expressão com uma Especialização voltada à criação artística; os implementos necessários surgem ao seu redor pela cena."
+  },
+  "Brilhante": {
+    "first": 4786,
+    "last": 4800,
+    "text": "Kith (Bright One).\n\nBênção de Kith: ao usar Socialização para ser o centro das atenções, 3 sucessos contam como sucesso excepcional.\n\nClarão: sempre emite um brilho visível mesmo no escuro (oculto pela Máscara aos mortais). Pode gastar 1 ponto de Glamour para transformá-lo em um brilho ofuscante que cega seus inimigos por 1 turno."
+  },
+  "Mordomo": {
+    "first": 4844,
+    "last": 4850,
+    "text": "Kith (Chatelaine).\n\nBênção de Kith: ao usar Empatia para determinar os desejos imediatos de um alvo, 3 sucessos contam como sucesso excepcional.\n\nMais Alguma Coisa?: gaste 1 ponto de Glamour pela cena. Com sucesso em Manipulação + Socialização, pode usar as Vantagens Sociais de outro personagem presente como se fossem suas; ao terminar, todos agem como se o alvo as tivesse usado."
+  },
+  "Devorador": {
+    "first": 4880,
+    "last": 4896,
+    "text": "Kith (Gristlegrinder).\n\nBênção de Kith: ao usar Briga para agarrar alguém com intenção de devorá-lo, 3 sucessos contam como sucesso excepcional.\n\nServir o Homem: pode morder causando dano letal sem precisar agarrar antes. Se segurar ou agarrar algo/alguém de Tamanho menor, gaste 1 de Glamour para expandir a mandíbula e engolir inteiro com sucesso em Vigor + Sobrevivência. O sistema digestivo causa 2 pontos de dano letal por turno."
+  },
+  "Mergulhador do Inferno": {
+    "first": 4941,
+    "last": 4956,
+    "text": "Kith (Helldiver).\n\nBênção de Kith: ao usar Ladroagem no Sebe (Hedge), na Arcádia ou em outro reino sobrenatural, 3 sucessos contam como sucesso excepcional.\n\nMergulho: gaste 1 de Glamour e role Destreza + Ocultismo. Em sucesso, começa a desvanecer para uma forma incorpórea e invisível, levando (10 − Clareza atual) turnos (mín. 1). Enquanto desvanece, ataques não mágicos passam através dela sem causar dano."
+  },
+  "Coração de Caçador": {
+    "first": 5024,
+    "last": 5034,
+    "text": "Kith (Hunterheart).\n\nBênção de Kith: escolha Investigação ou Sobrevivência. Ao usar a Habilidade escolhida para rastrear criaturas das Fadas, 3 sucessos contam como sucesso excepcional.\n\nBote: se o alvo vir os olhos do changeling, gaste 1 de Glamour e role Presença + Wyrd vs. Autocontrole + Tolerância Sobrenatural. Em sucesso, o alvo recebe a Inclinação Insensato (Insensate) ou a Condição Aterrorizado (Frightened); ataques desarmados do changeling contra o alvo congelado ou em fuga causam dano letal."
+  },
+  "Dedo de Sanguessuga": {
+    "first": 5069,
+    "last": 5081,
+    "text": "Kith (Leechfinger).\n\nBênção de Kith: ao usar Medicina para determinar a saúde de um alvo, 3 sucessos contam como sucesso excepcional.\n\nDrenar a Centelha Vital: mantendo contato físico por um turno inteiro, gaste 1 de Glamour para causar 1 ponto de dano contundente e curar/rebaixar 1 nível de dano em si (agravado → letal → contundente → curado). Pode repetir a cada turno mantendo contato. Contra outro changeling, causa e cura 2 pontos por Glamour."
+  },
+  "Pele de Espelho": {
+    "first": 5152,
+    "last": 5167,
+    "text": "Kith (Mirrorskin).\n\nBênção de Kith: ao usar Furtividade disfarçado, 3 sucessos contam como sucesso excepcional.\n\nVisagem Mercurial: pode moldar a própria aparência como massa, criando uma Máscara totalmente nova com traços de pessoas vistas pessoalmente ou em fotos. Gaste 1 de Glamour e role Raciocínio + Dissimulação + Wyrd (reflexivo, sem penalidade por falta de equipamento). Por +1 de Glamour, cria também um novo Aspecto composto. Poderes sobrenaturais que tentem perfurar o disfarce provocam Choque de Vontades."
+  },
+  "Cantor Noturno": {
+    "first": 5212,
+    "last": 5225,
+    "text": "Kith (Nightsinger).\n\nBênção de Kith: ao usar Expressão para cantar ou compor música, 3 sucessos contam como sucesso excepcional.\n\nCanto da Sereia: gaste 1 de Glamour e role Presença + Expressão + Wyrd (instantânea) vs. Autocontrole + Tolerância Sobrenatural de todos que ouvirem. Quem falhar recebe a Condição Apaixonado (Swooned) e fica enraizado no lugar enquanto o canto continuar (pode ser conduzido pela mão e ainda usa Defesa). Quebrar o efeito exige poder oposto (Choque de Vontades) ou causar dano igual ao Vigor."
+  },
+  "Tabelião": {
+    "first": 5256,
+    "last": 5262,
+    "text": "Kith (Notary).\n\nBênção de Kith: ao usar Política para negociar, ler ou interpretar um juramento feérico, 3 sucessos contam como sucesso excepcional.\n\nAbatimento: uma vez por capítulo, sem jogada, pode anular totalmente a necessidade de Glamour em um juramento desde que participe de sua criação. Depois disso, recita o juramento perfeitamente enquanto ele durar."
+  },
+  "Companheiro": {
+    "first": 5318,
+    "last": 5335,
+    "text": "Kith (Playmate).\n\nBênção de Kith: ao usar Persuasão para fazer alguém gostar de si ou de seus amigos, 3 sucessos contam como sucesso excepcional.\n\nCoeur Loyal: pode tocar um personagem ferido e gastar 1 de Glamour para curar qualquer número de pontos de dano contundente ou letal como ação instantânea. Em troca, sofre igual quantidade de dano leve de Clareza (para contundente) e severo (para letal), aplicando o leve primeiro."
+  },
+  "Pele de Neve": {
+    "first": 5397,
+    "last": 5412,
+    "text": "Kith (Snowskin).\n\nBênção de Kith: ao tentar usar Dissimulação para esconder seus sentimentos, 3 sucessos contam como sucesso excepcional.\n\nCoração de Gelo: ao tentar rebaixar alguém diante de uma plateia, gaste 1 de Glamour e role Presença + Intimidação + Wyrd vs. Autocontrole + Tolerância Sobrenatural. Em sucesso, o alvo recebe a Condição Abalado (Shaken) e sofre −2 em todos os testes Sociais envolvendo outros changelings até resolver a Condição."
+  }
+}

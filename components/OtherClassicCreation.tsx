@@ -6,6 +6,8 @@ import { VigilAdvancement } from './VigilAdvancement';
 import { ImmortalTemplate } from './ImmortalTemplate';
 import { immortalSummary, isImmortalTemplate, isMummy } from '../lib/immortalTemplates';
 import { RevisedTemplate } from './RevisedTemplate';
+import { Lost2Template } from './Lost2Template';
+import { lost2Summary } from '../lib/lost2';
 import { isRevisedTemplate, revisedSummary } from '../lib/revisedTemplates';
 import { VigilTemplate } from './VigilTemplate';
 import { usesExperienceLedger, isVigil, slasherTraits } from '../lib/vigil';
@@ -59,8 +61,9 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
   const requiem = isRequiem(character);
   const firstRequiem = usesDarkness1(character);
   const revisedModel = isRevisedTemplate(edition);
+  const lost2Model = edition === 'lost2';
   const immortalModel = isImmortalTemplate(edition);
-  const revisedMortal = edition === 'darkness2' || edition === 'vigil2' || revisedModel || (immortalModel && edition !== 'mummy1');
+  const revisedMortal = edition === 'darkness2' || edition === 'vigil2' || revisedModel || lost2Model || (immortalModel && edition !== 'mummy1');
   const forsaken = isForsakenEdition(edition);
   const forsaken2 = edition === 'forsaken2';
   const identitySetting = edition === 'awakening2' ? 'awakening' : edition === 'geist2' ? 'geist' : forsaken ? 'forsaken' : changeling ? 'changeling' : mortal ? 'mortal' : 'requiem';
@@ -296,6 +299,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
       {!complete && step === (mortal ? 3 : 4) && <>
         {immortalModel && <ImmortalTemplate character={character} update={update} field={field} label={label} help={help} meritLeft={meritLeft} />}
         {revisedModel && <RevisedTemplate character={character} update={update} field={field} label={label} help={help} meritLeft={meritLeft} />}
+        {lost2Model && <Lost2Template character={character} update={update} field={field} help={help} meritLeft={meritLeft} />}
         {isVigil(edition) && <VigilTemplate character={character} update={update} field={field} label={label} help={help} />}
         {changeling ? <>
           <h3>Antecedentes</h3>{allocation('backgrounds', changelingBackgrounds, 5)}
@@ -451,6 +455,10 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         {isImmortalTemplate(edition) && <section className="classic-summary-card">
           <h3>{edition === 'demon' ? 'Modelo Demônio' : 'Modelo Ressurgido'}</h3>
           <SheetIdentity fields={immortalSummary(edition, character.immortal).map(([name, value]) => [name, value, help(value)])} />
+        </section>}
+        {lost2Model && <section className="classic-summary-card">
+          <h3>Modelo dos Perdidos</h3>
+          {lost2Summary(character.lost2).map(([key, value]) => <p key={key}><strong>{key}:</strong> {value}</p>)}
         </section>}
         {isRevisedTemplate(edition) && <section className="classic-summary-card">
           <h3>{edition === 'awakening2' ? 'Modelo Desperto' : 'Modelo Devorador de Pecados'}</h3>

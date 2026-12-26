@@ -22,7 +22,7 @@ type GameChoice = { name: string; subtitle?: string } & ({ game: GameType } | { 
 
 const savedEditionTitles: Record<OtherEdition | ExpansionEdition | WraithEdition, string> = {
   mummy1: 'Múmia 1ed', mummy2: 'Múmia 2ed', demon: 'Demônio: A Descida',
-  awakening2: 'Despertar 2ed', geist2: 'Geist 2ed',
+  awakening2: 'Despertar 2ed', geist2: 'Geist 2ed', lost2: 'Perdidos 2ed',
   vigil1: 'Vigília 1ed', vigil2: 'Vigília 2ed', slasher: 'Slasher 1ed',
   forsaken1: 'Destituídos 1ed', forsaken2: 'Destituídos 2ed',
   darkness2: 'Crônicas das Trevas 2ed',
@@ -57,6 +57,7 @@ const gameGroups: { title: string; art: string; choices: GameChoice[] }[] = [
     { classic: 'demon', name: otherTitles.demon },
     { classic: 'awakening2', name: otherTitles.awakening2 },
     { classic: 'geist2', name: otherTitles.geist2 },
+    { classic: 'lost2', name: otherTitles.lost2 },
     { classic: 'vigil2', name: otherTitles.vigil2 },
     { classic: 'vigil1', name: otherTitles.vigil1 },
     { classic: 'slasher', name: otherTitles.slasher },

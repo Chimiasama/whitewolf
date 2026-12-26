@@ -7,6 +7,8 @@ import { ephemeralAttributes, kreweArchetypes, kreweAttributeCaps, kreweMeritCap
 import awakeningSpells from '../data/awakening2SpellIndex.json' with { type: 'json' };
 import { firstMummyJudgeGrant, demonIssues, immortalMeritCost, mummySecondaryProfiles, isImmortalTemplate, isMummy, mummyDecree, mummyExperienceBudget, mummyExperienceGroups, mummyExperiencePrice, mummyIssues, type MummyExperienceGroup, newImmortalTraits, pillars, type ImmortalEdition } from './immortalTemplates';
 import { geistAttributes, geistBurdens, geistCeremonies, geistHaunts, magePaths, geistIssues, hasMageOrder, isRevisedTemplate, mageArcana, mageIssues, mageResistance, newRevisedTraits, revisedMeritCost, type RevisedTemplateEdition } from './revisedTemplates';
+import lost2ContractsJson from '../data/lost2Contracts.json' with { type: 'json' };
+import { lost2Issues, lost2MeritCost, newLost2Traits, type Lost2ContractEntry } from './lost2';
 import { hasRevisedExperience, usesExperienceLedger, isVigil, scalableVigilEndowments, newVigilTraits, professions, undertakingOf, vigilExperienceProfiles, vigilExperienceStart, vigilPurchaseGroups, vigilPurchasePrice, type VigilExperienceEntry, type VigilPurchaseGroup, type VigilEdition } from './vigil';
 import { auspiceOf, classicGiftLimit, firstGiftGroups, forsakenPowers, forsakenRenown, isForsakenEdition, newForsakenTraits, renownNames, riteCost, secondGiftOptions, skillDot, tribeOf } from './forsaken';
 import { revisedMeritCatalog, revisedMeritRequirement } from '../data/darkness2MeritRules';
@@ -15,13 +17,14 @@ import { darkness1Merits } from '../data/darkness1Merits';
 import { changeling2Traits } from '../data/changeling2Traits';
 import { attributes as storytellerAttributes } from './v20';
 
-export type OtherEdition = ImmortalEdition | RevisedTemplateEdition | VigilEdition | 'darkness1' | 'darkness2' | 'forsaken1' | 'forsaken2' | 'requiem1' | 'requiem2' | 'changeling2';
+export type OtherEdition = ImmortalEdition | RevisedTemplateEdition | VigilEdition | 'darkness1' | 'darkness2' | 'forsaken1' | 'forsaken2' | 'requiem1' | 'requiem2' | 'changeling2' | 'lost2';
 export const otherTitles: Record<OtherEdition, string> = {
   mummy1: 'Múmia: A Maldição — 1ª edição',
   mummy2: 'Múmia: A Maldição — 2ª edição',
   demon: 'Demônio: A Descida',
   awakening2: 'Mago: O Despertar — 2ª edição',
   geist2: 'Geist: Os Devoradores de Pecados — 2ª edição',
+  lost2: 'Changeling: Os Perdidos — 2ª edição',
   vigil1: 'Caçador: A Vigília — 1ª edição',
   vigil2: 'Caçador: A Vigília — 2ª edição',
   slasher: 'Slasher — suplemento da 1ª edição',
@@ -135,7 +138,7 @@ export function newOtherCharacter(edition: OtherEdition) {
     nature: '', demeanor: '', seeming: '', house: '', touchstone: '', extraTouchstones: [] as string[], notes: '', changelingSpecialties: {} as Record<string, string>, aspirations: ['', '', ''],
     attributes: {} as Ratings, skills: {} as Ratings, powers: {} as Ratings, realms: {} as Ratings, backgrounds: {} as Ratings,
     attributeOrder: [] as string[], skillOrder: [] as string[],
-    breakingPoints: [] as string[], immortal: newImmortalTraits(), revised: newRevisedTraits(), forsaken: newForsakenTraits(), vigil: { ...newVigilTraits(), morality: edition === 'vigil1' ? 7 : 4 },
+    breakingPoints: [] as string[], immortal: newImmortalTraits(), revised: newRevisedTraits(), lost2: newLost2Traits(), forsaken: newForsakenTraits(), vigil: { ...newVigilTraits(), morality: edition === 'vigil1' ? 7 : 4 },
     specialties: ['', '', ''].map(() => ({ skill: '', name: '' })),
     meritDetails: {} as Record<string, string>, meritLanguages: [] as string[], merits: (edition === 'vigil2' ? { 'Treinamento Profissional': 1 } : edition === 'mummy2' ? { Culto: 1, Tumba: 1 } : {}) as Ratings, customMerits: [] as { name: string; dots: number }[],
     traits: [] as { kind: 'quality' | 'flaw'; name: string; dots: number }[],
@@ -144,7 +147,8 @@ export function newOtherCharacter(edition: OtherEdition) {
   };
 }
 export type OtherCharacter = ReturnType<typeof newOtherCharacter>;
-export const isMortal = (c: OtherCharacter) => c.edition === 'darkness1' || c.edition === 'darkness2' || isVigil(c.edition) || isRevisedTemplate(c.edition) || isImmortalTemplate(c.edition);
+export const isLost2 = (c: OtherCharacter) => c.edition === 'lost2';
+export const isMortal = (c: OtherCharacter) => c.edition === 'darkness1' || c.edition === 'darkness2' || isVigil(c.edition) || isRevisedTemplate(c.edition) || isImmortalTemplate(c.edition) || isLost2(c);
 export const usesDarkness1 = (c: OtherCharacter) => c.edition === 'darkness1' || c.edition === 'requiem1' || c.edition === 'forsaken1' || c.edition === 'vigil1' || c.edition === 'slasher' || c.edition === 'mummy1';
 export const isChangeling = (c: OtherCharacter) => c.edition === 'changeling2';
 export const dotSum = (values: Ratings) => Object.values(values).reduce((total, value) => total + value, 0);
@@ -218,11 +222,12 @@ export function spentMerits(c: OtherCharacter) {
     - (c.edition === 'mummy2' && !c.immortal.secondaryProfile ? Number(!!c.merits.Culto) + Number(!!c.merits.Tumba) : 0)
     + vigilStatusCost(c)
     + (isRevisedTemplate(c.edition) ? revisedMeritCost(c.revised) : 0)
+    + (isLost2(c) ? lost2MeritCost(c.lost2) : 0)
     - (c.edition === 'slasher' && ['Incomum', 'Mutante'].includes(c.vigil.undertaking) ? (c.merits['Senso de Direção'] ?? 0) : 0)
     - (c.edition === 'vigil2' && c.merits['Treinamento Profissional'] ? 1 : 0)
     + (isForsakenEdition(c.edition) ? c.forsaken.ritePoints : 0);
 }
-export const meritBudget = (c: OtherCharacter) => usesDarkness1(c) || (isMortal(c) && !isRevisedTemplate(c.edition) && !isImmortalTemplate(c.edition)) ? 7 : c.edition === 'mummy2' && c.immortal.secondaryProfile && !mummySecondaryProfiles[c.immortal.secondaryProfile]?.favored ? 7 : 10;
+export const meritBudget = (c: OtherCharacter) => usesDarkness1(c) || (isMortal(c) && !isRevisedTemplate(c.edition) && !isImmortalTemplate(c.edition) && !isLost2(c)) ? 7 : c.edition === 'mummy2' && c.immortal.secondaryProfile && !mummySecondaryProfiles[c.immortal.secondaryProfile]?.favored ? 7 : 10;
 export function spentBonus(c: OtherCharacter) {
   return (Object.keys(changelingCosts) as Bonus[]).reduce((sum, key) => sum + dotSum(c.bonus[key] ?? {}) * changelingCosts[key], 0)
     + c.traits.filter(t => t.kind === 'quality').reduce((sum, t) => sum + t.dots, 0)
@@ -985,6 +990,7 @@ export function creationIssues(c: OtherCharacter) {
   }
   if (c.edition === 'awakening2') errors.push(...mageIssues(c.revised, { resistance: 1 + (c.attributes[c.revised.resistance] ?? 0), occult: c.skills.Ocultismo ?? 0 }));
   if (c.edition === 'geist2') errors.push(...geistIssues(c.revised, c.touchstone));
+  if (c.edition === 'lost2') errors.push(...lost2Issues(c.lost2, c.touchstone, lost2ContractsJson as Record<string, Lost2ContractEntry>));
   if (isVigil(c.edition)) {
     const v = c.vigil;
     if (c.edition === 'slasher') {
