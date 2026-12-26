@@ -1,9 +1,9 @@
 {
   "refs": {
     "Alquimicus": {
-      "text": "O estudo desta classe de Transmutação investiga a natureza das substâncias materiais. Os passos adquiridos aqui são todos potencialmente pertinentes à última meta de trazer verdadeira vida para carne uma vez-morta. Outros Prometheans podem adquirir estas Transmutações, mas as mudanças forjadas por Alquímicos vem mais facilmente ao Ophidians, devido a sua afinidade para o refinamento de Mercúrio.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 2287
+      "text": "O estudo desta classe de Transmutação investiga a natureza das substâncias materiais. Os passos adquiridos aqui são todos potencialmente relevantes para o objetivo supremo de trazer vida verdadeira à carne outrora morta. O caminho dos Ofídios em particular concentra-se nas manipulações alquímicas permitidas por Alquimicus. Outros Prometheans podem estudar estas Transmutações, mas as mudanças produzidas por Alquimicus vêm com mais facilidade aos Ofídios, devido à afinidade com o Refinamento do Mercúrio.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 8997
     },
     "Alquimicus · Forjando as Ferramentas do Mestre": {
       "text": "O Promethean descobre um processo pelo qual ele pode aperfeiçoar a forma física de objetos mundanos injetando neles a essência do Pyros.\n\nCusto: 1 Pyros\n\nTeste: Nenhum\n\nAção: Instantânea O Promethean tem que tocar um objeto que possa ser usado como uma ferramenta que concede uma gratificação a uma ação. Pela a duração da cena, a ferramenta concede um ponto ou seja +1 dado de bônus em qualquer teste que envolva o objeto em questão.",
@@ -56,9 +56,9 @@
       "line": 2494
     },
     "Corporeum": {
-      "text": "Enquanto quase todos os poderes de Promethean envolvem controle ou transformação das formas dos Criados, Corporeum é a arte de mudar as funções físicas. Aquele que controla o corpo comanda a alma, ou assim diz teoria. O caminho dos Titãs é do guerreiro, e muitas das mudanças forjadas por esta Transmutação ajudam em combate. Outros Prometheans podem ter o estudo destas Transmutações, mas as formas de Corporeum vêm facilmente aos Titãs, devido a sua afinidade para o refinamento do Ferro. Outra característica distintiva destas Transmutações é a sua natureza quase sem erros. O controle que o Promethean mantém em cima dos seus efeitos está próximo da perfeição. Esta segurança é compensada em parte pelo fato que quase todos estes poderes requerem apenas o gasto de Pyros.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 2535
+      "text": "Embora quase todos os poderes dos Prometheans envolvam controle ou transformação da forma Criada, Corporeum trata de alterar funções físicas. Quem controla o corpo comanda a alma, diz a teoria. O caminho dos Titãs é o do guerreiro, e muitas das mudanças de Corporeum auxiliam no combate corpo a corpo. Outros Prometheans podem estudá-las, mas estas formas vêm com mais facilidade aos Titãs, devido à afinidade com o Refinamento do Ferro.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 9272
     },
     "Corporeum · Controle autonomico": {
       "text": "Prometheans podem suportar notavelmente as dificuldades ambientes severos, e esta Transmutação aumenta sua resistência. O Promethean ganha controle consciente sobre seu sistema nervoso e outras funções automáticas do corpo dele. Com estes ajustes de sistema ele, pode ignorar fadiga, dor e fome.\n\nCusto: Nenhum\n\nTeste: Nenhum\n\nAção: reflexiva Os efeitos desta Transmutação estão automaticamente disponíveis para o Promethean quando ele necessita. Com um teste de vigor + manha, o Promethean pode controlar a sua respiração (lhe permitindo fazer-se de morto). A Transmutação não lhe impede de levar dano devido a sufocamento entretanto acrescenta-se a Perseverança dele ao teste de vigor no intuito de prender o fôlego por mais tempo.\n\nOs Criados podem ignorar dor, além do normal, e tem habilidade para ignorar penalidades por ferimentos. Isto lhe permite somar seu vigor duas vezes em testes para resistir a dor.\n\nO Promethean também é imune aos efeitos de temperaturas extremas como clima do ártico ou calor do deserto. Ele não sofre ulceração ou queimaduras de sol. Ele começa a combater a fadiga só depois de 72 horas (três dias inteiros) acordado. Ele pode ficar vários dias iguais à Perseverança + duas vezes seu vigor sem comer antes de sofrer privação devido a fome.",
@@ -116,9 +116,9 @@
       "line": 2757
     },
     "Engano": {
-      "text": "Transmutações de decepção são mudanças físicas e sobrenaturais que confundem ou evadem os oponentes - eles não são truques da mente. Buscam imitar e entender a condição humana, Para ajudar que nada no esforço a se passar como humanos vivendo entre humanos. Qualquer Promethean pode ter estudo destas Transmutações, mas os truques de Decepção vêm facilmente para os imitadores, devido a sua afinidade para o refinamento do Ouro.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 2773
+      "text": "As Transmutações de Engano são mudanças físicas e sobrenaturais que confundem ou despistam oponentes — não são truques mentais. Os Mímicos buscam compreender a condição humana e pregam que nada ajuda mais nisso do que passar por humanos e viver entre eles. Qualquer Promethean pode estudar Engano, mas esses artifícios vêm com mais facilidade aos Mímicos, devido à afinidade com o Refinamento do Ouro.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 9510
     },
     "Engano · Pele de camaleão": {
       "text": "Como seu nome, esta Transmutação permite ao Criado camuflar a idade de sua forma. As mudanças de pele do Promethean. Cor, textura e padrão para se misturar nos ambientes dele, fazendo assim mais difícil discernir-lo em superfícies. Movimentos menores têm efeitos como a taxa de dificuldade mudada à devido a ocultação do criado sobre a superfície. Adicionalmente, este poder é não é tão efetivo a menos que o Promethean esteja com a pele nua, exposta, porque não se pode alterar as roupas dele.\n\nCusto: Nenhum\n\nTeste: Autocontrole + furtividade\n\nAção: instantânea Resultados de teste\n\nFalha critica: O Promethean assume alguma tonalidade luminosa, cor. Ele sofre -2 dados penalidade para qualquer teste de furtividade onde ser descoberto visualmente é um objetivo. Esta penalidade dura para o resto da cena.\n\nFracasso: A pele do Promethean permanece inalterada.\n\nSucesso: A pele do Promethean muda para duplicar os padrões da superfície para o resto da cena. Se o Promethean esta nu, ou quase assim, então ela ganha três dados de bonificação para teste de furtividade que envolvem esconder-se da visão alheia. Movendo-se com Velocidade naquele turno reduz esta bonificação em um dado, se se movimenta com maior Velocidade ainda resulta em uma perda dois dados de bonificação. Usar roupa parda reduz a bonificação em um dado, roupa normal reduz a bonificação em de dois dados, e roupas vívidas eliminam a bonificação completamente. Movendo-se -1 a -2 Vestido -1 a -3 Ambientes familiares +1 Ambientes completamente naturais +1",
@@ -216,9 +216,9 @@
       "line": 3411
     },
     "Eletrificação": {
-      "text": "Durante muito tempo Raio foi visto por muitas culturas como um símbolo físico do poder dos deuses. Para os Criados, aquele poder pode levar a forma de furiosos ataques elétricos ou ser usado para revigorar a carne ferida de Promethean. O caminho das Fúrias em particular Foca-se no poder desta Transmutação. Outros Prometheans podem obter esta transmutação, mas as forças de eletrificação são obtidas mais facilmente para as Fúrias devido à sua pratica do refinamento do latão. Ao contrário algumas de Transmutações, estes poderes têm em grande participação na idade moderna. Transmutação eletrificação geralmente ignora armadura quando exige que o Promethean que toque um oponente. Só uma forma de armadura que é especialmente resistente a condutividade elétrica é que pode conceder tal defesa. Proteções isolantes mundanas como borracha ou plástico pode apresentar uma barreira, e alguns proteções sobrenaturais poderiam ser aplicadas.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 3442
+      "text": "O relâmpago há muito é visto por diversas culturas como símbolo físico do poder dos deuses. Para os Criados, essa força pode assumir a forma de ataques elétricos furiosos ou ser usada para revigorar carne prometheana ferida. O caminho das Fúrias em particular concentra-se nesse poder. Outros Prometheans podem estudá-la, mas Eletrificação vem com mais facilidade às Fúrias, devido à prática do Refinamento do Estanho.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 10221
     },
     "Eletrificação · Sentir a Faísca": {
       "text": "A eletricidade e de grande utilidade para os Criados, praticantes do refinamento do latão que descobriram um método de sentir sua presença. O Promethean a afina o próprio fluido vital para localizar fontes de energias ao redor.\n\nCusto: Nenhum\n\nTeste: raciocínio + Ciência\n\nAção: instantânea Resultados do teste\n\nFalha critica: O Promethean pensa que descobre eletricidade onde não há nenhuma.\n\nFracasso: O Promethean falha em sua procura.\n\nSucesso: O Promethean descobre a fonte mais íntima de eletricidade forte bastante para causar eletrocussão, contanto que esteja dentro de uma área de 100 metros. Os Criados podem sentir o local de uma tomada de parede escondida atrás de um sofá ou uma caixa de circuito no canto de um deposito. Alternativamente, o Promethean pode examinar um objeto especifico para ver se contem eletricidade. Neste caso, até mesmo o local de fontes fracas como baterias pequenas pode ser descoberto. Prometheans que praticam a Eletrificação não são descorbetos por este poder a menos que eles sejam atualmente usando um poder que cria uma fonte contínua de eletricidade.",
@@ -271,9 +271,9 @@
       "line": 3714
     },
     "Mesmerizar": {
-      "text": "Mais sutil que inquietação, Mesmerizar também confia a habilidade ao Criado para manipular a própria aura de sua inquietação afetar as mentes de outros. Realmente, algumas das Transmutações associadas com Mesmerizar têm efeitos semelhantes aos usados em inquietação. Porém, Mesmerizar se focaliza mais em moldar as mentes de outros de modo bastante discretos diferente de aterrorizar o alvo o colocando abertamente em submissão.\n\nO caminho dos Imitadores se emprega às alterações desta Transmutação. Outros Prometheans podem aprender estas Transmutações, mas as mudanças forjadas através de Mesmerizar vêm mais facilmente para os Imitadores, devido a sua afinidade para o refinamento do Ouro.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 3730
+      "text": "Mais sutil que Inquietação, Mesmerizar também depende da capacidade do Criado de manipular sua aura inquietante para afetar mentes alheias. Embora algumas Transmutações de Mesmerizar tenham efeitos semelhantes aos de Inquietação, o foco aqui é moldar mentes de forma discreta, em vez de aterrorizar abertamente os alvos. O caminho dos Mímicos favorece essas alterações devido à afinidade com o Refinamento do Ouro.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 10537
     },
     "Mesmerizar · Olhar fixante": {
       "text": "O Promethean deve primeiro estabelecer contato com os olhos da vitima planejada então ele pode paralisar o alvo, ele esta impedido de se mexer e agir durante o tempo em que o criado se mantém olhando para os olhos do alvo. A Transmutação pode ser mantida indefinidamente, mas o Criado tem que continuar a fixar os seus olhos no do alvo, e ele tem que ficar imóvel igualmente. O efeito termina imediatamente se a vítima é atacada ou é prejudicada de qualquer forma. Caso contrário, ela não terá nenhuma memória do que aconteceu enquanto ela foi paralisada mentalmente.\n\nCusto: Nenhum\n\nTeste: Presença + Perseverança + Intimidação VS. Perseverança + Azoth\n\nAção: Competida Resultados do teste\n\nFalha critica: A tentativa para paralisar o alvo falha, e o alvo é imune a qualquer tentativa adicional por parte do Promethean durante o resto do dia.\n\nFracasso: A tentativa para paralisar falha, mas o Criado pode tentar novamente.\n\nSucesso: O alvo permanece imóvel e totalmente desligado dos ambientes a sua volta durante o contato com o Promethean ele permanece imóvel enquanto mantém o contato visual de olho a olho. Embora o Promethean não possa se mover, ele ainda pode falar, assim esta Transmutação é usada freqüentemente para incapacitar alvos antes de usar formas mais invasivas de efeitos mentais posteriores. Uma vez que o efeito termina por qualquer razão, o alvo se dá conta do Promethean, se ela já não fez isso. Ela não terá nenhuma lembrança do tempo que passou. Se o objetivo é atacado de qualquer forma, ou até mesmo ameaçado com o que parece ser um ataque iminente, este poder termina imediatamente.",
@@ -326,9 +326,9 @@
       "line": 4127
     },
     "Metamorfose": {
-      "text": "Essas Transmutações listadas abaixo do título de Metamorfose tendem estar em suas aplicações de amedrontar e ter efeitos de perturbação no Criado que os domine. (Mesmos os que se assemelham a um efeito de Pandora.) é difícil, afinal de contas, manter o zelo da pessoa para adquirir Mortalidade humana quando a pessoa reivindica a habilidade para cultivar um terceiro olho. O caminho dos Párias permite melhor as transformações estranhas destas Transmutações. Outros Promethean podem aprender estas Transmutações, mas as mudanças forjadas através de Metamorfose vêm mais facilmente aos Párias, devido à suas afinidades para o Refinamento do Cobre.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 4188
+      "text": "As Transmutações reunidas sob Metamorfose tendem a ser assustadoras em sua aplicação e têm efeitos perturbadores nos Criados que as dominam (embora menos severos que os efeitos pandoranos semelhantes). É difícil manter o zelo pela mortalidade humana quando se é capaz de fazer brotar um terceiro olho. O caminho dos Párias é o que melhor se adapta às estranhas transformações de Metamorfose, devido à afinidade com o Refinamento do Cobre.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 11078
     },
     "Metamorfose · Máscara de Medusa": {
       "text": "Esta Transmutação deforma as características do Prometeus em um horrível aspecto\n\nCusto: Nenhum\n\nTeste: vigor + Intimidação\n\nAção: instantânea Resultados de teste\n\nFalha crítica: os criados falham em sincronizar corretamente seu corpo com seu Azoth, causando-lhe muita dor pelo corpo e fazendo Tormento surgir.\n\nFalha: Os Criados não alteram a aparência.\n\nSucesso: Cada sucesso concede para o Prometeus um dado de bônus em Intimidação para qualquer teste Social relacionado a assustar. Qualquer outro teste social, porém, sofre uma penalidade correspondente aos sucessos. O efeito dura uma cena a menos que o Prometeus escolha terminar isto com uma ação imediata.",
@@ -381,9 +381,9 @@
       "line": 4672
     },
     "Sensorium": {
-      "text": "Estas Transmutações indiscutivelmente úteis dão para o personagem poderes de percepção além das capacidades humanas. Entender melhor o mundo ao seu redor, um Prometeus que segue o Refinamento de Cobre busca melhorar sua habilidade para percebê-lo. Considerando que Metamorfose focaliza em mudar a si mesmo interiormente, estas Transmutações refletem a evolução mística do Prometeus para observação externa. Alguns médicos acham isto irônico que eles têm que alcançar perspicácia desumana antes que eles pudessem descobrir como se tornar humano. Outros Prometeus podem aprender estas Transmutações, mas as mudanças forjadas por Sensorium vêm mais facilmente aos Párias, devido suas afinidades para o Refinamento de Cobre.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 4696
+      "text": "Estas Transmutações eminentemente úteis concedem poderes sensoriais sobre-humanos. Para compreender melhor o mundo ao redor, o Promethean que segue o Refinamento do Cobre procura aprimorar sua percepção. Enquanto Metamorfose foca na mudança interna, Sensorium reflete a evolução mística por meio da observação externa — ainda que muitos achem irônico precisar de percepções inumanas para descobrir como se tornar humanos.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 11630
     },
     "Sensorium · O Nariz de sabujo": {
       "text": "Esta Transmutação dá ao Prometeus as habilidades olfativas superiores as de um canino quando ele deseja. Os Criados que vivem nas áreas urbanas poderiam não desfrutar o lado ruim pungente a tal senso de um bom olfato, mas os Párias buscam este poder geralmente. Na selva, a habilidade para caçar facilmente a presa é excedida só pelo potencial para descobrir aqueles que poderiam desejar fazer um mal; mesmo quando eles ainda estão contra o vento.\n\nCusto: Nenhum\n\nTeste: Inteligência + Sobrevivência\n\nAção: instantânea O Criado é capaz de feitos além das possibilidades humanas. Como um cachorro, ele pode localizar só pelo cheiro. Fazendo assim, testa-se raciocínio + Sobrevivência e uma ação estendida, onde cada teste representa aproximadamente 10 minutos de procura. Para determinar reação à surpresa, o personagem Criado ganha dois dados de gratificação em testes a menos que o narrador julgue que aquele cheiro não pôde ser captado por alguma razão (por exemplo, o Promethean enfrentando adversários inodoros ou foi dosado recentemente com spray de pimenta). Esta Transmutação também ajuda um personagem que luta as cegas através de cheiro.\n\nUma vez ativado, requerendo um teste de Inteligências + Sobrevivência, este poder permanece em efeito durante 24 horas a menos que o Prometeus deseje cancelar o efeito (que requer uma ação imediata). Qualquer um que usa ataques como gás lacrimogêneo ou spray de pimenta contra um Prometeus que usa esta Transmutação ganha um bônus de dois dados. Falha critica em testes de rastrear o cheiro podem resultar no Prometeus seguindo um falso rastro ou vomitando alternativamente. Porque são conectados assim de perto gosto e o cheiro, um Promethean que possui a Transmutação de Língua Distintiva ganha um dado de bônus ao usar deste poder.",
@@ -531,9 +531,9 @@
       "line": 5519
     },
     "Vulcanus": {
-      "text": "O estudo desta Transmutação envolve a procura para entender o Fogo Interior que queima dentro de todo Promethean. Como tal, as mudanças forjadas pelos avanços do criado alcançam de a capacidade manipular o fogo natural e transformá-lo em puro Pyros. O caminho do Ophidians requer a extração dos limites o corpo da pessoa em capacidades suas alquímicas, a experimentação com o fogo divino é incluída implicitamente. Outros Prometheans podem aprender estas Transmutações, mas as mudanças forjadas por Vulcanus vem mais facilmente ao Ophidians, devido, a sua afinidade para o refinamento de Mercúrio.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 5563
+      "text": "O estudo de Vulcanus envolve a busca por compreender o Fogo Interior que arde dentro de cada Promethean. As mudanças alcançadas vão desde moldar fogo natural até manipular Pyros puro. O caminho dos Ofídios exige levar as capacidades alquímicas do corpo ao limite, e a experimentação com o Fogo Divino faz parte disso. Outros Prometheans podem estudá-la, mas Vulcanus vem com mais facilidade aos Ofídios, devido à afinidade com o Refinamento do Mercúrio.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 12612
     },
     "Vulcanus · Marca de fogo": {
       "text": "Com esta Transmutação, Promethean pode marcar um sujeito, fisicamente símbolos ardentes ou desenhos místicos enegrecidos ou símbolos que se tornam carbonizados com o seu toque, os Criados podem colocar símbolos de advertência para aqueles seguem o marcado. Alternativamente, ele pode cauterizar um sinal ardente que é invisível a esses que não podem ver auras ou Pyros. Em qualquer caso, o Promethean deve poder tocar aquele que ele planeja marcar.\n\nCusto: 1 Pyros\n\nTeste: Nenhum, entretanto os Criados devem ser bem sucedidos em tocar o seu alvo dentro do turno de ativação.\n\nAção: instantânea O Promethean pode marcar um objeto ou criatura por ativação desta Transmutação e o toque deve ter uma duração longa o bastante para que um rápido símbolo possa ser desenhado nele. Se ele escolhe criar um sinal físico, aquele sinal é chamuscado sobre a superfície como se fosse marcado por um ferro incandescente. O símbolo tem que ser algo que ele possa escrever em um único turno. Se a superfície não é inflamável, então ela fica manchada com fuligem enegrecida ao invés de flamejante. A marca não queima para causar profundamente para causar dano, entretanto é dolorosa e vai alarmar criaturas que têm medo de ser queimada. Um marca física diminui a uma velocidade normal, por de hora em hora ou por interferência humana. Alternativamente, a marca flamejante pode ser usada para marcar o alvo com uma marca mística que tem efeitos especiais. A marca somente pode ser percebida pelo Promethean que se a inscreveu, por alguém usando o Senso Pyros ou pela transmutação Visão da Aura ou por seres semelhantes com sensos sobrenaturais semelhantes. Até que a marca seja removida (por aquele que o marcou originalmente ou outro Promethean que use este poder ou por meios sobrenaturais semelhantes), o Promethean pode facilmente encontrar a criatura marcada ou afetalo com certos poderes. Se ele for um objeto ele pode usar animado pelo toque flamejante para animá-lo ou localizá-lo com a transmutação de Sensorium senso de Clarividência Sensos (a marca substitui a necessidade de uma ligação física para o para o uso de Transmutações posteriores). Os Criados sempre podem reconhecer as suas próprias marcas, mas outro Promethean requer um teste de raciocínio + Azoth para determinar uma marca específica ou alguma outra marca que ele tenha observado anterior mente.\n\nSe o criador da marca deseja chamar a atenção de outros ele pode infundir a marca com um brilho escuro, tal que qualquer Promethean que a vir dentro de 10 metros de distancia poderia sentir sua presença com um teste de raciocínio + Perseverança. Muitos Ophidians fazem assim alertar outros Prometheans peregrinos deixando para trás marcas as marcas de aviso em suas viagens.",
@@ -641,34 +641,34 @@
       "line": 2137
     },
     "Aurum": {
-      "text": "• Aurum: O refinamento de Ouro (Mortalidade) - Prometheans que praticam este refinamento buscam passar como humanos e entender a condição humana, e assim a alma. Alguns fazem assim para se tornar como o demiurgo de sua Linhagem, outros tentam transcender o lamentável destino de um criador.\n\nTransmutações: Deception e Mesmerizar",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 1558
+      "text": "Refinamento do Ouro (Mortalidade). Seus praticantes são chamados de Mímicos ou Adamistas.\n\nBuscar o Refinamento do Ouro é tentar compreender a humanidade. Os Aurum estudam a condição humana para decifrar o que é a alma — e muitos acreditam que o melhor modo de fazer isso é passar por humano e viver entre os mortais. Embora alguns os acusem de apenas imitar pessoas, os Mímicos sustentam que a convivência autêntica ensina o que nenhum isolamento consegue revelar. Alguns o seguem para se tornarem semelhantes ao criador demiurgo de sua Linhagem; outros, para transcender a condição lamentável desse criador.\n\nPor causa da Inquietação, quase todo Mímico acaba enfrentando violência e desconfiança mesmo tentando se integrar. Ainda assim, o Refinamento oferece lições valiosas sobre compaixão, pertencimento e a fronteira entre parecer humano e tornar-se humano. Galateias e os Despedaçados costumam se adaptar com mais facilidade ao Ouro.\n\nTransmutações de afinidade: Engano e Mesmerizar.\nHabilidades típicas: Erudição, Persuasão, Manha e noções de Briga, Armas de Fogo ou Armas Brancas (além de Computador e Política).\n\nTroca de Refinamento: com um mentor do novo Refinamento leva uma semana; sem mentor, um mês (para sair de Stannum, o dobro do tempo).",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 2858
     },
     "Cuprum": {
-      "text": "• Cuprum: O refinamento do Cobre (Ego) - A prática do misticismo como uns meios de domesticar Tormento e ganhar consolo (em lugar de inimizade) com Natureza. Prometheans que seguem esta prática tendem a serem o mais confortáveis com (e capazes de) sobreviver em locais selvagens.\n\nTransmutações: Metamorfose e Sensorium",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 1565
+      "text": "Refinamento do Cobre (Eu / Si Mesmo). Seus praticantes são chamados de Párias ou Eremitas.\n\nO Refinamento do Cobre é a prática do misticismo e da introspecção como meio de domar o Tormento e encontrar paz — em vez de inimizade — com a natureza. Párias vivem à margem da sociedade humana, muitas vezes em eremitério ou em constante peregrinação por terras ermas, buscando compreender a si mesmos sem depender da aprovação mortal.\n\nOs seguidores do Cobre treinam o controle do próprio corpo (respiração, batimentos cardíacos) como primeiro passo do autoconhecimento e costumam evitar aplicar suas Transmutações em benefício alheio, priorizando a observação e o equilíbrio interior. Alguns Prometheans começam a Peregrinação aqui antes de tentar novamente o convívio humano.\n\nTransmutações de afinidade: Metamorfose e Sensorium.\nHabilidades típicas: Esportes (Controle Corporal), Sobrevivência e perícias voltadas à percepção e meditação.\n\nTroca de Refinamento: com um mentor leva uma semana; sem mentor, um mês (para sair de Stannum, o dobro do tempo).",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 3224
     },
     "Ferrum": {
-      "text": "• Ferrum: O refinamento do Ferro (Corpo) - A alma cresce fora do corpo; ele que controla o corpo e seus processos orgânicos comanda a alma. Prometheans praticam para este regime são os guerreiros e atletas.\n\nTransmutações: Corporeum e Vitalidade",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 1572
+      "text": "Refinamento do Ferro (Corpus / Corpo). Seus praticantes são chamados de Titãs ou Mártires.\n\nO Refinamento do Ferro parte do princípio de que a alma nasce e se fortalece a partir do corpo: quem domina o próprio corpo e seus processos orgânicos comanda a própria alma. Os aprendizes desse regime são guerreiros, atletas e ascetas disciplinados que enxergam a dor, o esforço físico e o combate como provações da Grande Obra.\n\nEmbora muitas lendas do Ferro envolvam batalhas, o foco central é o autodomínio e a reparação — saber que aquilo que se quebra pode ser forjado novamente. Como os Párias, os Titãs treinam o controle corporal, mas geralmente direcionam essa disciplina para artes marciais e combate, além de estudar Medicina, Erudição ou Ciência para compreender o corpo humano.\n\nTransmutações de afinidade: Corporeum e Vitalidade.\nHabilidades típicas: Briga, Armas Brancas, Esportes (Controle Corporal), Medicina, Erudição ou Ciência.\n\nTroca de Refinamento: com um mentor leva uma semana; sem mentor, um mês (para sair de Stannum, o dobro do tempo).",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 3586
     },
     "Mercurius": {
-      "text": "• Mercurius: O refinamento de Mercúrio (Pyros) Prometheans que trabalham com o Mercúrio exigem de seus corpos até os limites das capacidades alquímicas, buscando entender o Fogo que Queima dentro deles.\n\nTransmutações: Alquimicus e Vulcanus.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 1577
+      "text": "Refinamento do Mercúrio (Pyros / Fogo Divino). Seus praticantes são chamados de Ofídios ou Serpentes.\n\nTalvez o mais misterioso dos cinco Refinamentos principais, Mercúrio leva o Promethean a testar os limites alquímicos do próprio corpo para compreender o Fogo Divino (Pyros) que arde dentro dele. A premissa central é que o Pyros é a própria alma em estado bruto ou a chave indispensável para despertá-la.\n\nRaramente é o primeiro ou o último Refinamento de uma Peregrinação: costuma servir de ponte para Criados que já experimentaram outro caminho, questionaram seus limites e buscam entender o que realmente os anima. Os Ofídios frequentemente investigam fenômenos pandoranos, alquimia material e os segredos de Azoth.\n\nTransmutações de afinidade: Alquimicus e Vulcanus.\nHabilidades típicas: Ciência, Ocultismo, Ofícios e Erudição voltadas à alquimia e ao Pyros.\n\nTroca de Refinamento: com um mentor leva uma semana; sem mentor, um mês (para sair de Stannum, o dobro do tempo).",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 3952
     },
     "Stannum": {
-      "text": "• Stannum: O refinamento de Latão (Tormento) - este curso de estudo provê uma saída para aqueles que há pouco buscam vingança para as injustiças feitas a eles pelos seus criadores e pelo universo. Eles favorecem aos seus instintos Promethean, ainda que os neguem.\n\nTransmutações: Inquietação e Eletrificação.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 1582
+      "text": "Refinamento do Estanho (Tormento). Seus praticantes são chamados de Fúrias.\n\nEnquanto os outros Refinamentos tentam evitar a Inquietação e conter o Tormento, o Estanho ensina que fugir do Tormento é negar a própria natureza. As Fúrias canalizam a ira, a vingança e o ressentimento contra o mundo — e sobretudo contra os criadores e injustiças que sofreram — como uma válvula de escape necessária dentro da Grande Obra.\n\nQuase todo Promethean acaba caminhando pelo Estanho em algum ponto de sua Peregrinação. A violência faz parte desse estudo, seja por confronto direto ou sabotagem de máquinas e armadilhas, e muitas Fúrias sentem afinidade por ferros-velhos, laboratórios abandonados e eletrônicos — máquinas não fogem dos Criados como os seres vivos fazem.\n\nTransmutações de afinidade: Inquietação e Eletrificação.\nRegra especial de troca: qualquer Promethean pode reverter para Stannum imediatamente apenas declarando-o; seu Azoth assume o caminho da Fúria na hora. Em contrapartida, leva o dobro do tempo para sair de Stannum e assumir outro Refinamento (duas semanas com mentor, ou dois meses sem mentor).",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 4312
     },
     "Centimani": {
-      "text": "• Centimani: O refinamento do Fluxo - Prometheans que elejem em seus estudos este refinamento buscam comandar Fluxo, na esperança controlar os Pandoras.",
-      "book": "Prometean os Criados 1ed resumido ptbr",
-      "line": 1590
+      "text": "Refinamento do Fluxo (\"Os Cem Mãos\"). Seus praticantes são chamados de Centimani (singular: Centimanus) ou Aberrações.\n\nConsiderado corrompido e degradado pela maioria dos Prometheans, o Refinamento de Centimani abandona a busca tradicional pela mortalidade para mergulhar no próprio Fluxo — a força caótica que dá origem e poder aos Pandoranos. Em vez de resistir à deformidade e à abjeção, os Centimani estudam como emular, dobrar e comandar hordas pandoranas.\n\nMuitos mantêm covis especializados moldados como extensões de seus próprios corpos mutáveis. Diferente dos cinco Refinamentos principais, é um caminho perigoso e proibido na maior parte das comunidades de Criados.\n\nTransmutações de afinidade: Transmutações Pandoranas (Centimani podem aprendê-las sem os efeitos colaterais negativos habituais).",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 18197
     },
     "Criação": {
       "text": "1 .................................... O\n\nAtributos 5/4/3 • Habilidades 11/7/4 (+3 Especialidades) • Linhagem (anotar Bestowment da Linhagem) • Refinamento • Azoth 1 (pode ser aumentado com pontos de Vantagem) • Transmutações 3 (1 círculo deve ser afinidade do Refinamento) • Vantaens 7 • (Comprar o quinto círculo em Atributos, Habilidades ou Vantagens custa dois pontos) • Vitalidade = Vigor + Tamanho • Força de Vontade = Perseverança + Autocontrole • Tamanho = 5 para Prometheans de tamanho adulto • Defesa = o mais baixo entre Destreza e Raciocínio • Mod. Iniciativa = Destreza + Autocontrole • Deslocamento = Força + Destreza + 5 • Humanidade inicial = 7 • Pyros = Humanidade",
@@ -749,6 +749,26 @@
       "text": "Peregrino (•••••)\n\nCondições prévias: Elpis ••, Humanidade 6,\n\nEfeito: O personagem tem um tipo de destino. Ele pode sentir isso em seu Azoth, de modo que mexe com os humores dele dentro do crisol de seu corpo morto. O fogo divino interior parece o conduzir mais fortemente do que faz a outros. Este sentimento pode existir desde o momento em que ele é criado, ou pode nascer lentamente com o passar do tempo como uma chama lentamente remexida. O resultado é que, sempre que o personagem completa um marco miliário, ele ganha um mais Vitriol pelo o ato que normal.\n\nDesvantagem: O personagem tem que manter a Humanidade de 6 ou maior para manter este Mérito. Se a Humanidade dele cair abaixo disso, o mérito estará perdido e só pode ser recuperado quando a Humanidade do personagem se tornar 6 novamente. Um personagem não pode possuir os méritos Peregrino e Pastor ao mesmo tempo.",
       "book": "Prometean os Criados 1ed resumido ptbr",
       "line": 1872
+    },
+    "Inquietação · Alambique": {
+      "text": "Alambique (• a •••••)\n\nAlambique representa, na verdade, cinco Transmutações separadas, cada uma devendo ser comprada em ordem sequencial. Não há teste nem custo de Pyros associado a Alambique, pois cada nível é uma alteração permanente no próprio Azoth do Promethean.\n\nEm vez disso, estas Transmutações concedem resistência aprimorada contra tentativas de manipular seu Azoth ou afetá-lo com quaisquer outras Transmutações de Inquietação ou Mesmerizar. Com a versão de um círculo, qualquer pessoa que tente usar um poder de Inquietação contra o Promethean sofre uma penalidade de −1 dado nos testes aplicáveis. Cada círculo adicional de Alambique aumenta a penalidade em um dado, de modo que no nível cinco qualquer tentativa de manipular o Promethean com Inquietação ou Mesmerizar sofre penalidade de −5 dados.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 9829
+    },
+    "Inquietação · Acalmar a Inquietação": {
+      "text": "Acalmar a Inquietação (• ou ••• ou •••••)\n\nAcalmar a Inquietação representa três Transmutações separadas, que devem ser adquiridas em ordem sequencial. Não exige jogada de dados. Estas Transmutações permitem ao Promethean atenuar temporariamente os efeitos de sua Inquietação sobre os outros.\n\nCusto: 1 Pyros\nParada de dados: Nenhuma\nAção: Reflexiva\n\nCom a versão de 1 círculo, pelo resto da cena qualquer pessoa que enfrente a Inquietação recebe +1 dado em seu teste de Perseverança + Autocontrole (disputado normalmente contra o Azoth do Promethean). As versões de 3 e 5 círculos concedem cada uma +1 dado adicional, chegando a +3 no nível 5.\n\nEnquanto ativo, o poder também impede o avanço da Inquietação em mortais já afetados: o nível 1 impede a passagem do estágio 1 (sonho) para o 2 (fantasia); o nível 3 impede do 2 para o 3 (impulso); e o nível 5 impede do 3 para o 4 (conduzido). Não se aplica ao efeito Terra Devastada (pp. 174–179), apenas aos mortais.\n\nApenas 1 Pyros precisa ser gasto, independentemente de quantos níveis o Promethean domine, e o efeito dura uma cena. Os mesmos mortais não podem ser afetados por mais de 24 horas seguidas; após esse período, durante a semana seguinte sofrem Inquietação automaticamente (sem jogada) ao encontrar o Promethean — ou avançam um estágio se já estiverem afetados, sem que esta Transmutação possa acalmá-los.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 9893
+    },
+    "Vitalidade · Vigor": {
+      "text": "Vigor (• a •••••)\n\nExistem cinco Transmutações de Vigor, de um a cinco círculos, e cada uma deve ser aprendida em ordem sequencial começando pelo nível 1. Com a versão de um círculo, o Promethean precisa gastar apenas 1 Pyros para ganhar +1 de bônus em Força pela duração da cena. Cada nível adicional acrescenta mais +1, até um bônus máximo de +5 no nível 5.\n\nIndependentemente de quantos níveis possua, o Promethean gasta apenas 1 Pyros para ativar todas as suas Transmutações de Vigor pela cena inteira. Uma vez ativos, os círculos extras de Força contam como Força normal para Transmutações que multiplicam o Atributo, como Ombros de Atlas ou Vigor Titânico.\n\nNota: um Promethean que adquira um baço extra com a Transmutação Pandorana Cem Mãos (pp. 244–245) não pode acumular o +1 de Força desse poder com os bônus de Vigor — recebe apenas um dos dois.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 12161
+    },
+    "Vitalidade · Voo de Hiperião": {
+      "text": "Voo de Hiperião (•••)\n\nOnde Abóbada amplia o Deslocamento e os saltos em corrida do Promethean, Voo de Hiperião eleva seus saltos parados a níveis igualmente prodigiosos. O Promethean canaliza seus humores pelas pernas; a carne se tensiona em nós duros como ferro enquanto ele se agacha e salta alto no ar.\n\nPré-requisito: Abóbada (••)\nCusto: 1 Pyros\nParada de dados: Nenhuma\nAção: Reflexiva\n\nQuando ativada, o Promethean triplica seu alcance em saltos verticais ou horizontais parados. Normalmente, ele salta 1 pé (~30 cm) verticalmente ou 2 pés (~60 cm) horizontalmente por sucesso em Força + Esportes. Com Voo de Hiperião, converte-se pés em jardas: 1 jarda (~90 cm) vertical ou 2 jardas (~1,8 m) horizontal por sucesso. Só funciona em saltos parados; para saltos em corrida é preciso usar Abóbada.",
+      "book": "Promethean: The Created (1ª ed., PDF em inglês)",
+      "line": 12340
     }
   },
   "powers": [
@@ -1399,6 +1419,30 @@
       "group": "Vulcanus",
       "level": 5,
       "name": "Holocausto purificador (sublimate phlogiton)"
+    },
+    {
+      "id": "Inquietação · Alambique",
+      "group": "Inquietação",
+      "level": 1,
+      "name": "Alambique"
+    },
+    {
+      "id": "Inquietação · Acalmar a Inquietação",
+      "group": "Inquietação",
+      "level": 1,
+      "name": "Acalmar a Inquietação"
+    },
+    {
+      "id": "Vitalidade · Vigor",
+      "group": "Vitalidade",
+      "level": 1,
+      "name": "Vigor"
+    },
+    {
+      "id": "Vitalidade · Voo de Hiperião",
+      "group": "Vitalidade",
+      "level": 3,
+      "name": "Voo de Hiperião"
     }
   ]
 }
