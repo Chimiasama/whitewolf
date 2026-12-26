@@ -108,4 +108,10 @@ export const geistCeremonies: Record<string, number> = {
   'Beijo da Menina Corvo': 2, 'Presentes de Perséfone': 2, 'Armadilha de Fantasmas': 2, 'Chave Mestra': 2,
   'Travessia do Gato Preto': 3, 'Códice Sangrento': 3, 'Ceia Silenciosa': 3,
   'Forjar Âncora': 4, 'Homúnculo de Larvas': 4, 'Vincular Fantasma': 5, 'Retorno de Perséfone': 5,
+  // Memento Mori (Geist 2e supplement)
+  'Maria Sangrenta Me Fez Mal': 1, 'Empréstimo Estendido': 1, 'Perdendo a Religião': 1, 'Para os Que Ficaram': 1,
+  'O Amor do Vazio': 2, 'O Que É Velho É Novo': 2,
+  'Avenida dos Invernos Perdidos': 3, 'O Fluxo Insano do DJ Amadeus': 3, 'Meu Querubim de Vinte Dólares': 3, 'A Jornada de Tripitaka': 3,
+  'Venha Como Você É': 4, 'Trilhando o Caminho do Destruidor': 4,
+  'Lei Escrita em Sangue': 5, 'Passe Adiante': 5, 'Correndo com as Tesouras de Átropos': 5,
 };
