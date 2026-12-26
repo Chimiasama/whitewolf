@@ -451,6 +451,32 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
     c.complete = !other.creationIssues(c).length;
     return other.parseOtherCharacter(c);
   }
+  if (edition === 'lost2') {
+    const seemings = ['Bestiais', 'Noturnos', 'Elementais'] as const;
+    const bonusAttrs = ['Perseverança', 'Destreza', 'Autocontrole'] as const;
+    const courts = ['Primavera', 'Verão', 'Inverno'] as const;
+    const regalias = ['Coroa', 'Corcel', 'Espelho'] as const;
+    c.nature = 'Protetor';
+    c.demeanor = 'Esperança';
+    c.aspirations = [ctx.goal, ctx.idea('aspiration'), 'Manter um aliado seguro das Fadas.'];
+    c.specialties = specialties(ctx, c.skills);
+    c.merits = { Aliados: 4, Recursos: 3, Contatos: 3 };
+    c.touchstone = 'O velho amigo que ainda se lembra de seu nome verdadeiro.';
+    c.lost2.seeming = seemings[ctx.focus];
+    c.lost2.bonusAttribute = bonusAttrs[ctx.focus];
+    c.lost2.court = courts[ctx.focus];
+    c.lost2.secondRegalia = regalias[ctx.focus];
+    c.lost2.needle = 'Protetor';
+    c.lost2.thread = 'Memória';
+    c.lost2.mien = 'Olhos brilhantes e feições tocadas pelo Sebe.';
+    c.lost2.wyrd = 1;
+    c.lost2.contracts = [
+      ['Passos de Sonho', 'Passo Sem Rastro', 'Dádiva da Aranha Esgueirante', 'Olho de Goblin', 'Caminhada dos Espelhos', 'Bênção da Primavera'],
+      ['Vislumbre de um Espelho Distante', 'Conhecer a Concorrência', 'Ler a Lucidez', 'Olho de Goblin', 'Desfazer a Tapeçaria', 'Chamas do Verão'],
+      ['Arma Elemental', 'Força do Bruto Terrível', 'Pavor Avassalador', 'Olho de Goblin', 'Ladrão da Razão', 'Manto de Geada'],
+    ][ctx.focus];
+    return finalized(c, other.creationIssues(c), other.parseOtherCharacter);
+  }
   if (edition === 'awakening2' || edition === 'geist2') {
     c.nature = edition === 'awakening2' ? 'Curioso' : 'Guardião';
     c.demeanor = edition === 'awakening2' ? 'Obstinado' : 'Protetor';

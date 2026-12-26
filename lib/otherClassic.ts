@@ -1187,6 +1187,15 @@ export function parseOtherCharacter(input: unknown): OtherCharacter {
       return slots.map((_, index) => values[index] ?? '');
     });
   }
+  if (c.edition === 'lost2' && raw.lost2 && typeof raw.lost2 === 'object') {
+    const t = raw.lost2 as Record<string, unknown>;
+    for (const key of ['seeming','kith','court','bonusAttribute','secondRegalia','needle','thread','mien','frailties'] as const) {
+      c.lost2[key] = text(t[key] ?? '');
+    }
+    c.lost2.wyrd = integer(t.wyrd, 1, 3);
+    const catalog = lost2ContractsJson as Record<string, Lost2ContractEntry>;
+    c.lost2.contracts = list(t.contracts ?? [], 12).map(text).filter(name => Object.hasOwn(catalog, name));
+  }
   if (isRevisedTemplate(c.edition) && raw.revised && typeof raw.revised === 'object') {
     const t = raw.revised as Record<string, unknown>;
     for (const key of ['path','order','resistance','nimbus','tool','burden','burdenAspiration','key','secondTouchstone','companion','remembrance',
