@@ -15,6 +15,7 @@ import { requiem1ReferenceNote } from './requiem1ReferenceNotes';
 import excerpts from './otherClassicBookExcerpts';
 import requiem1Pt from '../docs/traducoes/requiem-1.json' with { type: 'json' };
 import requiem2Pt from '../docs/traducoes/requiem-2.json' with { type: 'json' };
+import requiem2Devotions from './requiem2Devotions.json' with { type: 'json' };
 import { otherTitles, type OtherEdition } from '../lib/otherClassic';
 import type { ReferenceEntry } from '../components/ClassicReference';
 
@@ -109,6 +110,16 @@ export function otherReference(edition: OtherEdition, name: string, locale: 'pt'
         : 'Prerequisite: Athletics ••.\n\nEffect: Your character is remarkably quick and runs far faster than her frame suggests. She gains +1 Speed per dot; anyone pursuing her suffers a –1 die penalty per dot to any foot chase rolls.',
       language: locale === 'pt' ? 'pt-BR' : 'en',
       source: otherTitles.requiem2 + ' · p. 121',
+    };
+  }
+  if (edition === 'requiem2' && Object.hasOwn(requiem2Devotions, name)) {
+    const devotion = requiem2Devotions[name as keyof typeof requiem2Devotions];
+    return {
+      title: name,
+      text: devotion.text,
+      language: 'pt-BR',
+      source: `${otherTitles.requiem2} · linhas ${devotion.first}–${devotion.last}`,
+      sourceUrl: `https://github.com/Chimiasama/whitewolf/blob/main/docs/Vampire%20the%20Requiem%202ed%20%28Cr%C3%B4nica%20das%20Trevas%29%20ingl%C3%AAs#L${devotion.first}-L${devotion.last}`,
     };
   }
   const baseMerit = (edition === 'darkness1' || edition === 'requiem1') && Object.hasOwn(darkness1Merits, name) && darkness1Merits[name];

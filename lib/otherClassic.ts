@@ -288,6 +288,7 @@ const requiemDevotions: Record<string, { cost: number; prerequisites: Ratings }>
   'Sepultura Profana': { cost: 1, prerequisites: { Metamorfose: 1, Pesadelo: 1 } },
   'Força da Natureza': { cost: 5, prerequisites: { Metamorfose: 4, Resiliência: 4, Ímpeto: 2 } },
   'Vigilância da Gárgula': { cost: 1, prerequisites: { Auspícios: 1, Resiliência: 2 } },
+  'Vigilância da Gárgula (Estátua)': { cost: 4, prerequisites: { Auspícios: 1, Resiliência: 2, Metamorfose: 5 } },
   'Resquício de Medo': { cost: 2, prerequisites: { Celeridade: 2, Pesadelo: 2 } },
   'Marcha Irrefreável': { cost: 4, prerequisites: { Resiliência: 5, Ímpeto: 3 } },
   'Visão Acelerada': { cost: 1, prerequisites: { Auspícios: 1, Celeridade: 1 } },
@@ -297,10 +298,15 @@ const requiemDevotions: Record<string, { cost: number; prerequisites: Ratings }>
   'Romper o Véu': { cost: 2, prerequisites: { Auspícios: 2, Ímpeto: 1 } },
   'Servo Resistente': { cost: 2, prerequisites: { Dominação: 3, Resiliência: 1 } },
   'Subjugar a Besta Menor': { cost: 3, prerequisites: { Animalismo: 4, Dominação: 2 } },
+  'Convocação (Dominação)': { cost: 2, prerequisites: { Dominação: 4 } },
+  'Convocação (Majestade)': { cost: 2, prerequisites: { Majestade: 4 } },
+  'Pesadelo Brutal do Sol': { cost: 4, prerequisites: { Pesadelo: 5, Resiliência: 2 } },
   'Toque da Privação': { cost: 3, prerequisites: { Ofuscação: 4, Dominação: 2 } },
   'Familiar Imortal': { cost: 1, prerequisites: { Animalismo: 2, Resiliência: 2 } },
   'Sonho Erótico': { cost: 2, prerequisites: { Majestade: 2, Pesadelo: 2 } },
+  'O Desejo': { cost: 2, prerequisites: { Celeridade: 2, Majestade: 4, Ímpeto: 2 } },
   'Enxurrada de Vermes': { cost: 4, prerequisites: { Animalismo: 3, Celeridade: 2, Ímpeto: 2 } },
+  'Presença Espectral': { cost: 2, prerequisites: { Ofuscação: 3, Pesadelo: 1 } },
 };
 
 const requiemRituals = {
