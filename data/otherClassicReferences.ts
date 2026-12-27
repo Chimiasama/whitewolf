@@ -13,8 +13,11 @@ import darkness2Traits from './darkness2Traits.json' with { type: 'json' };
 import { revisedMeritCatalog as darkness2Merits } from './darkness2MeritRules';
 import darkness1Excerpts from './darkness1BookExcerpts.json' with { type: 'json' };
 import darkness1ScannedExcerpts from './darkness1ScannedExcerpts.json' with { type: 'json' };
+import darkness1SecondSightJson from './darkness1SecondSight.json' with { type: 'json' };
 import { darkness1Label } from './darkness1Labels';
 import { darkness1Merits } from './darkness1Merits';
+
+const darkness1SecondSight = darkness1SecondSightJson as Record<string, { first: number; last: number; group: string; text: string }>;
 import { requiem1ReferenceNote } from './requiem1ReferenceNotes';
 import excerpts from './otherClassicBookExcerpts';
 import requiem1Pt from '../docs/traducoes/requiem-1.json' with { type: 'json' };
@@ -151,6 +154,15 @@ export function otherReference(edition: OtherEdition, name: string, locale: 'pt'
     };
     if (name === 'Moralidade') return { title: name, text: locale === 'pt' ? 'Humanos começam com Moralidade 7.' : 'Mortals begin with Morality 7.', source: 'World of Darkness Rulebook (2004) · p. 34' };
     if (name === 'Experiência') return { title: name, text: locale === 'pt' ? 'Atributo: nova graduação × 5. Habilidade: nova graduação × 3. Especialidade: 3. Mérito: nova graduação × 2. Moralidade: nova graduação × 3.' : 'Attribute: new rating × 5. Skill: new rating × 3. Specialty: 3. Merit: new rating × 2. Morality: new rating × 3.', source: 'World of Darkness Rulebook (2004) · criação de personagem' };
+    if (Object.hasOwn(darkness1SecondSight, name)) {
+      const entry = darkness1SecondSight[name];
+      return {
+        title: name,
+        text: entry.text,
+        language: 'pt-BR',
+        source: `World of Darkness — Second Sight · ${entry.group} · linhas ${entry.first}–${entry.last}`,
+      };
+    }
   }
   if (edition === 'darkness1' || (baseMerit && !baseMerit.mortal && !Object.hasOwn(requiem1Pt, name) && !requiem1ReferenceNote(name, locale))) {
     if (!baseMerit) return;
