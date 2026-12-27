@@ -1,5 +1,5 @@
-export const beastFamilies = ['Anakim', 'Eshmaki', 'Makara', 'Namtaru', 'Ugallu'] as const;
-export const beastHungers = ['Tiranos', 'Coletores', 'Predadores', 'Nêmesis', 'Devastadores'] as const;
+export const beastFamilies = ['Anakim', 'Eshmaki', 'Makara', 'Namtaru', 'Ugallu', 'Inguma', 'Talassii'] as const;
+export const beastHungers = ['Tiranos', 'Coletores', 'Predadores', 'Nêmesis', 'Devastadores', 'Segredos', 'Transgressão'] as const;
 export const beastLegends = ['Implacável', 'Sedutor', 'Inesperado', 'Cruel', 'Vigilante'] as const;
 export const beastLives = ['Cauteloso', 'Honesto', 'Leal', 'Paternal', 'Tímido'] as const;
 
