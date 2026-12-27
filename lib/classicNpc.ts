@@ -451,6 +451,30 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
     c.complete = !other.creationIssues(c).length;
     return other.parseOtherCharacter(c);
   }
+  if (edition === 'beast') {
+    const families = ['Anakim', 'Eshmaki', 'Makara'] as const;
+    const hungers = ['Tiranos', 'Predadores', 'Coletores'] as const;
+    const atavisms = [
+      ['Força Ciclópica', 'Presença Imponente'],
+      ['Fogo de Dragão', 'Das Sombras'],
+      ['Sedução Alienígena', 'Coração do Oceano'],
+    ] as const;
+    c.nature = 'Protetor';
+    c.demeanor = 'Esperança';
+    c.aspirations = [ctx.goal, ctx.idea('aspiration'), 'Proteger o Covil e seus parentes.'];
+    c.specialties = specialties(ctx, c.skills);
+    c.merits = { Aliados: 4, Recursos: 3, Contatos: 3 };
+    c.beast.family = families[ctx.focus];
+    c.beast.hunger = hungers[ctx.focus];
+    c.beast.legend = 'Implacável';
+    c.beast.life = 'Leal';
+    c.beast.horror = 'Uma sombra ancestral com olhos incandescentes.';
+    c.beast.lair = 1;
+    c.beast.satiety = 4;
+    c.beast.atavisms = [...atavisms[ctx.focus]];
+    c.beast.nightmares = ['Fuja', 'Você Não Está Sozinho'];
+    return finalized(c, other.creationIssues(c), other.parseOtherCharacter);
+  }
   if (edition === 'promethean2') {
     const lineages = ['Frankenstein', 'Galateia', 'Osíris'] as const;
     const bestowments = ['Força do Titã', 'Aspecto Sobrenatural', 'Revivificação'] as const;

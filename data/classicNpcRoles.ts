@@ -156,6 +156,6 @@ export const classicNpcFamilies: Record<ClassicNpcEdition, Family> = {
   v1:vampire, v2:vampire, v3:vampire, v20:vampire, medieval:{setting:'darkMage',roles:[['Guardião do feudo','Jurou proteger uma ponte em disputa.'],['Emissário da corte','Precisa negociar passagem antes do amanhecer.'],['Erudito itinerante','Procura um manuscrito desaparecido de uma abadia.']]}, victorian:sides.victorian, ghoul:sides.ghoul,
   ebony:sides.ebony, orient:sides.orient, w2:garou, w3:garou, wr1:wraith, wr2:wraith, wr20:wraith,
   hunted1:sides.hunted, hunter1:sides.hunter, awakening1:sides.awakening, m20:sides.m20, mage2:sides.m20, mage3:sides.m20, darkMage:sides.darkMage,
-  sf20:sides.sf20, mummy1:mummy, mummy2:mummy, demon, awakening2:sides.awakening, geist2:sides.geist, lost2:sides.lost, promethean2:sides.promethean, vigil1:vigil, vigil2:vigil, slasher, darkness1:sides.mortal, darkness2:sides.mortal, forsaken1:uratha, forsaken2:uratha, requiem1:sides.requiem, requiem2:sides.requiem,
+  sf20:sides.sf20, mummy1:mummy, mummy2:mummy, demon, awakening2:sides.awakening, geist2:sides.geist, lost2:sides.lost, promethean2:sides.promethean, beast:sides.mortal, vigil1:vigil, vigil2:vigil, slasher, darkness1:sides.mortal, darkness2:sides.mortal, forsaken1:uratha, forsaken2:uratha, requiem1:sides.requiem, requiem2:sides.requiem,
   changeling2:sides.changeling, daFae:sides.daFae, lost1:sides.lost, promethean1:sides.promethean, geist1:sides.geist,
 };

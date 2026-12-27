@@ -1,0 +1,92 @@
+{
+  "Criação de personagem": {
+    "first": 7548,
+    "last": 7820,
+    "text": "Passo 1 — Conceito: escolha um conceito e três Aspirações.\nPasso 2 — Atributos: priorize as três categorias (5/4/3 círculos; cada Atributo começa em 1).\nPasso 3 — Habilidades: priorize as três categorias (11/7/4 círculos). Feras começam com 1 círculo gratuito em Ocultismo.\nPasso 4 — Especializações: escolha três Especializações de Habilidade.\nPasso 5 — Modelo da Fera (Begotten):\n  • Família (linhagem imutável da Mãe Sombria): Anakim, Eshmaki, Makara, Namtaru ou Ugallu.\n  • Fome: Tiranos (Poder), Coletores (Tesouro), Predadores (Caça), Nêmesis (Punição) ou Devastadores (Ruína).\n  • Lenda e Vida: substituem Virtude e Vício (adjetivos que recuperam Força de Vontade).\n  • Horror: descreva como seu Horror se manifesta dentro do Covil.\n  • Atavismos iniciais: escolha 2 Atavismos (ao menos 1 alinhado à sua Família).\n  • Pesadelos iniciais: escolha 2 Pesadelos (Comuns ou de Parentesco, se tiver Parentesco estabelecido).\n  • Covil (Lair): começa em 1 gratuitamente (pode subir até 3 gastando 5 círculos de Vantagens por nível). Inclui o Coração, 1 Câmara extra (ou troque por +2 Experiências), 1 Toca e 2 Traços de Covil (ao menos 1 menor).\n  • Saciedade inicial: começa em 2 e soma +1 para cada pergunta respondida afirmativamente (máximo 7).\nPasso 6 — Vantagens: escolha 10 círculos de Vantagens (menos o gasto em Covil).\nPasso 7 — Vantagens Derivadas:\n  • Tamanho: 5\n  • Vitalidade: Tamanho + Vigor\n  • Deslocamento: Força + Destreza + 5\n  • Força de Vontade: Perseverança + Autocontrole\n  • Iniciativa: Destreza + Autocontrole\n  • Defesa: (menor entre Raciocínio e Destreza) + Esportes"
+  },
+  "Anakim": {
+    "first": 2766,
+    "last": 2790,
+    "text": "Família Anakim (Os Gigantes). Criaturas de domínio brutal, imposição física e tirania ancestral. Atavismos de afinidade: Força Ciclópica, Presença Avassaladora, Sabedoria de Mimir e Golpe Titânico."
+  },
+  "Eshmaki": {
+    "first": 2975,
+    "last": 3000,
+    "text": "Família Eshmaki (Os Sombrios / Espreitadores). Caçadores silenciosos, assombros noturnos e predadores da escuridão. Atavismos de afinidade: Fogo de Dragão, Das Sombras, Membro por Membro e Caçador Implacável."
+  },
+  "Makara": {
+    "first": 3188,
+    "last": 3212,
+    "text": "Família Makara (Os Leviatãs). Monstros das profundezas, dos abismos oceânicos e do fascínio estranho. Atavismos de afinidade: Fascínio Alienígena, Coração do Oceano, Monstro das Profundezas e Canto Traiçoeiro da Sereia."
+  },
+  "Namtaru": {
+    "first": 3390,
+    "last": 3420,
+    "text": "Família Namtaru (Os Horrores / Arautos da Praga). Criaturas de podridão, inquietação e resistência implacável. Atavismos de afinidade: Toque do Basilisco, Infestação, Alma Sombreada e Inquebrável."
+  },
+  "Ugallu": {
+    "first": 3598,
+    "last": 3628,
+    "text": "Família Ugallu (Os Alados / Aves de Tempestade). Predadores dos céus, guardiões atentos e arautos das tormentas. Atavismos de afinidade: Olho do Céu, Necessidade Imperiosa, Açoitado pela Tempestade e Asas do Predador."
+  },
+  "Tiranos": {
+    "first": 3657,
+    "last": 3815,
+    "text": "Fome por Poder (Hunger for Power). Alimenta-se de domínio, submissão, obediência e da sensação de controlar os outros."
+  },
+  "Coletores": {
+    "first": 3892,
+    "last": 4005,
+    "text": "Fome pelo Tesouro (Hunger for the Hoard). Alimenta-se de posse, acúmulo, segredos, artefatos e de reivindicar aquilo que outros cobiçam."
+  },
+  "Predadores": {
+    "first": 4025,
+    "last": 4195,
+    "text": "Fome pela Caça (Hunger for Prey). Alimenta-se da perseguição, da tensão da emboscada e do instinto bruto de caçar e abater presas."
+  },
+  "Nêmesis": {
+    "first": 4246,
+    "last": 4395,
+    "text": "Fome por Punição (Hunger for Punishment). Alimenta-se de justiça implacável, retribuição, expiação e de punir os que merecem castigo."
+  },
+  "Devastadores": {
+    "first": 4421,
+    "last": 4585,
+    "text": "Fome por Ruína (Hunger for Ruin). Alimenta-se de destruição, decadência, colapso de estruturas e de transformar ordem em destroços."
+  },
+  "Lenda": {
+    "first": 7580,
+    "last": 7615,
+    "text": "A Lenda (Legend) descreve o comportamento que o Horror incita a Fera a perseguir — seus métodos ao saciar a Fome e o que a tornará temida. Substitui a Virtude mortal na recuperação de Força de Vontade. Exemplos: Implacável, Sedutor, Inesperado, Cruel, Vigilante."
+  },
+  "Vida": {
+    "first": 7580,
+    "last": 7615,
+    "text": "A Vida (Life) é quem a Fera é a portas fechadas, o lado humano que a conecta aos mortais e que o Horror pode apagar quando a Fome aperta. Substitui o Vício mortal na recuperação de Força de Vontade. Exemplos: Cauteloso, Honesto, Leal, Protetor/Paternal, Tímido."
+  },
+  "Covil": {
+    "first": 7660,
+    "last": 7685,
+    "text": "O Covil (Lair) é o lar da Fera no Sonho Primordial, de onde extrai seu poder. Toda Fera começa com Covil 1 gratuito e pode comprar +1 ou +2 círculos por 5 círculos de Vantagens cada. Começa com o Coração, 1 Câmara extra (ou +2 Experiências), 1 Toca e 2 Traços de Covil (ao menos 1 menor)."
+  },
+  "Saciedade": {
+    "first": 7699,
+    "last": 7785,
+    "text": "Saciedade (Satiety) mede quão saciado o Horror está e varia de 0 a 10. Na criação, começa em 2 e soma +1 por cada uma das cinco perguntas respondidas afirmativamente (máximo 7): (1) considera outro ser sobrenatural (não Fera) parente; (2) sacia a Fome com pequenas mordidas frequentes; (3) caça em companhia de outras Feras; (4) guarda Atavismos/Pesadelos caros para ocasiões raras; (5) começa com Covil 1."
+  },
+  "Atavismos": {
+    "first": 7653,
+    "last": 7660,
+    "text": "Atavismos são extensões físicas do Horror manifestadas no mundo material. Na criação, escolha 2 Atavismos (ao menos 1 alinhado à sua Família)."
+  },
+  "Pesadelos": {
+    "first": 7641,
+    "last": 7652,
+    "text": "Pesadelos são extensões do Horror que aterrorizam os mortais. Na criação, escolha 2 Pesadelos (Comuns ou de Parentesco, se já tiver Parentesco estabelecido)."
+  },
+  "Parentesco": {
+    "first": 7616,
+    "last": 7630,
+    "text": "Parentesco (Kinship) permite às Feras percorrer os Caminhos Primordiais, reconhecer outros seres sobrenaturais como parentes distantes, compartilhar poder e até obter sustento das caçadas deles."
+  }
+}

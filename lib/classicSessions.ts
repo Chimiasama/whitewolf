@@ -109,7 +109,7 @@ export function loadClassicLibraries() {
     wr1: [], wr2: [], wr20: [],
   };
   const otherCharacters: Record<OtherEdition, ClassicCharacterEntry[]> = {
-    mummy1: [], mummy2: [], demon: [], awakening2: [], geist2: [], lost2: [], promethean2: [], vigil1: [], vigil2: [], slasher: [],
+    mummy1: [], mummy2: [], demon: [], awakening2: [], geist2: [], lost2: [], promethean2: [], beast: [], vigil1: [], vigil2: [], slasher: [],
     darkness1: [], darkness2: [], forsaken1: [], forsaken2: [], requiem1: [], requiem2: [], changeling2: [],
   };
   let exaltedCharacters: Record<ExaltedEdition, ClassicCharacterEntry[]> = { exalted2: [], exalted3: [] };

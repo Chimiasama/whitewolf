@@ -10,6 +10,8 @@ import { Lost2Template } from './Lost2Template';
 import { lost2Summary } from '../lib/lost2';
 import { Promethean2Template } from './Promethean2Template';
 import { promethean2Summary } from '../lib/promethean2';
+import { BeastTemplate } from './BeastTemplate';
+import { beastSummary } from '../lib/beast';
 import { isRevisedTemplate, revisedSummary } from '../lib/revisedTemplates';
 import { VigilTemplate } from './VigilTemplate';
 import { usesExperienceLedger, isVigil, slasherTraits } from '../lib/vigil';
@@ -65,8 +67,9 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
   const revisedModel = isRevisedTemplate(edition);
   const lost2Model = edition === 'lost2';
   const promethean2Model = edition === 'promethean2';
+  const beastModel = edition === 'beast';
   const immortalModel = isImmortalTemplate(edition);
-  const revisedMortal = edition === 'darkness2' || edition === 'vigil2' || revisedModel || lost2Model || promethean2Model || (immortalModel && edition !== 'mummy1');
+  const revisedMortal = edition === 'darkness2' || edition === 'vigil2' || revisedModel || lost2Model || promethean2Model || beastModel || (immortalModel && edition !== 'mummy1');
   const forsaken = isForsakenEdition(edition);
   const forsaken2 = edition === 'forsaken2';
   const identitySetting = edition === 'awakening2' ? 'awakening' : edition === 'geist2' ? 'geist' : forsaken ? 'forsaken' : changeling ? 'changeling' : mortal ? 'mortal' : 'requiem';
@@ -304,6 +307,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         {revisedModel && <RevisedTemplate character={character} update={update} field={field} label={label} help={help} meritLeft={meritLeft} />}
         {lost2Model && <Lost2Template character={character} update={update} field={field} help={help} meritLeft={meritLeft} />}
         {promethean2Model && <Promethean2Template character={character} update={update} field={field} help={help} />}
+        {beastModel && <BeastTemplate character={character} update={update} field={field} help={help} meritLeft={meritLeft} />}
         {isVigil(edition) && <VigilTemplate character={character} update={update} field={field} label={label} help={help} />}
         {changeling ? <>
           <h3>Antecedentes</h3>{allocation('backgrounds', changelingBackgrounds, 5)}
@@ -459,6 +463,10 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         {isImmortalTemplate(edition) && <section className="classic-summary-card">
           <h3>{edition === 'demon' ? 'Modelo Demônio' : 'Modelo Ressurgido'}</h3>
           <SheetIdentity fields={immortalSummary(edition, character.immortal).map(([name, value]) => [name, value, help(value)])} />
+        </section>}
+        {beastModel && <section className="classic-summary-card">
+          <h3>Modelo da Fera</h3>
+          {beastSummary(character.beast).map(([key, value]) => <p key={key}><strong>{key}:</strong> {value}</p>)}
         </section>}
         {promethean2Model && <section className="classic-summary-card">
           <h3>Modelo dos Criados</h3>

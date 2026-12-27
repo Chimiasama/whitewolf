@@ -7,6 +7,7 @@ import { immortalSummary, isImmortalTemplate } from './immortalTemplates';
 import { isRevisedTemplate, revisedSummary } from './revisedTemplates';
 import { lost2Summary } from './lost2';
 import { promethean2Summary } from './promethean2';
+import { beastSummary } from './beast';
 import { isVigil, slasherTraits } from './vigil';
 import { forsakenPowerNames, isForsakenEdition } from './forsaken';
 import { chosenGifts, garouRules, garouTitles, garouVitalities, renownNames, stats as w2Stats, vitalities, w2Rating, w2Renown, type W2Character } from './w2';
@@ -713,6 +714,10 @@ export async function exportOtherClassicPdf(character: OtherCharacter, format: P
   y = pdfIdentity(doc, y, immortalSummary(character.edition, character.immortal));
   if (character.edition === 'demon') y = pdfIdentity(doc, y, character.immortal.covers.filter(Boolean)
     .map(name => [name, vigilPurchasedRating(character, 'cover', name, 7)]));
+ }
+ if (character.edition === 'beast') {
+  print('Modelo da Fera', 13);
+  for (const [k, v] of beastSummary(character.beast)) print(`${k}: ${v}`, 10);
  }
  if (character.edition === 'promethean2') {
   print('Modelo dos Criados', 13);
