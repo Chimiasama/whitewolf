@@ -1,0 +1,42 @@
+{
+  "Periferia Aguçada": {
+    "first": 2341,
+    "last": 2346,
+    "text": "Vantagem (••, Signs of Sorcery, p. 26). Nome original: Keen Periphery.\n\nPré-requisitos: Raciocínio 3.\nEfeito: sua Visão de Mago Periférica é incomumente perceptiva. Sempre que sentir um efeito por meio dela, também identifica o Arcano sob cujo domínio o efeito se enquadra."
+  },
+  "Olhar Perfurante": {
+    "first": 2347,
+    "last": 2354,
+    "text": "Vantagem (•• ou ••••, Signs of Sorcery, p. 26). Nome original: Piercing Glance.\n\nPré-requisitos: Gnose 2.\nEfeito: permite iniciar um Choque de Vontades para sentir um efeito oculto com Visão de Mago Periférica. Com 2 círculos, sofre penalidade de −2 na rolagem; com 4 círculos, não há penalidade."
+  },
+  "Língua Sublime em Segunda Pessoa": {
+    "first": 2390,
+    "last": 2405,
+    "text": "Vantagem (•••, Signs of Sorcery, p. 26). Nome original: Second-Person High Speech.\n\nPré-requisitos: Desperto, Presença 3, Expressão 3, Língua Sublime.\nEfeito: o personagem domina tanto a Língua Sublime que pode fornecê-la como Yantra para os feitiços de outros magos, cantando durante os turnos de conjuração deles."
+  },
+  "Língua Sublime Fluente": {
+    "first": 2355,
+    "last": 2372,
+    "text": "Vantagem (•••, Signs of Sorcery, p. 26). Nome original: Fluent High Speech.\n\nPré-requisitos: Desperto, Presença 4, Expressão 3.\nEfeito: permite conversar longamente em Língua Sublime (sabendo que apenas Despertos compreendem). Em ações Sociais contra magos e entidades Supernais usando Língua Sublime, recebe +2 dados em Persuasão e Intimidação e não reduz Expressão a um dado de chance. Reduz em 2 os sucessos necessários para invocar uma entidade Supernal se participar da invocação."
+  },
+  "Língua Sublime Oculta": {
+    "first": 2406,
+    "last": 2418,
+    "text": "Vantagem (•, Signs of Sorcery, p. 26). Nome original: Hidden High Speech.\n\nPré-requisitos: Desperto, Manipulação 3, Expressão 3.\nEfeito: permite usar linguagem mundana para ocultar uma mensagem em Língua Sublime, evitando que Adormecidos e Sonâmbulos ouçam glossolalia ou leiam rabiscos. Sem custo para escrita; na forma falada exige gastar 1 ponto de Força de Vontade."
+  },
+  "Percepção da Língua Sublime": {
+    "first": 2419,
+    "last": 2425,
+    "text": "Vantagem (••, Signs of Sorcery, p. 26). Nome original: High Speech Perception.\n\nPré-requisitos: não Desperto.\nEfeito: mesmo sem Despertar, o personagem consegue perceber e ler Língua Sublime como se fosse um mago, além de escrever ou falar mensagens curtas e diretas nela."
+  },
+  "Taxonomia Supernal": {
+    "first": 2437,
+    "last": 2452,
+    "text": "Vantagem (••, Signs of Sorcery, p. 27). Nome original: Supernal Taxonomy.\n\nPré-requisitos: Inteligência 2, Ocultismo 3.\nEfeito: ao observar um fenômeno semelhante em efeito ou origem a um que já tenha Escrutinado, reconhece a semelhança (ex.: identificar Dominação vampírica como controle mental após escrutinar feitiço equivalente). Se já escrutinou o Nimbus Assinatura de outro mago, passa a vê-lo com Visão de Mago Ativa sem precisar escrutinar novamente."
+  },
+  "Vigia Supernal": {
+    "first": 4095,
+    "last": 4118,
+    "text": "Vantagem (•• ou ••••, Signs of Sorcery, p. 43). Nome original: Supernal Watcher.\n\nEfeito: o personagem atraiu a atenção de uma entidade Supernal do reino de sua Senda (Posto 1 com 2 círculos; Posto 2 com 4 círculos). Ao invocá-la, exige apenas 5 sucessos base em vez de 10. Ao ativar Visão de Mago Ativa, pode gastar 1 Mana para fazê-la aparecer e tratá-la como Yantra de Ferramenta da Senda para feitiços de seu Arcano principal."
+  }
+}

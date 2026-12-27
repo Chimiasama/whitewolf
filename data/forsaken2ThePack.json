@@ -1,0 +1,37 @@
+{
+  "Vantagens Gerais da Alcateia": {
+    "first": 2925,
+    "last": 2960,
+    "text": "Vantagem de Alcateia (variável, The Pack, p. 29). Nome original: General Merits (Pack).\n\nVantagens humanas ou sobrenaturais (Aliados, Contatos, Fama, Recursos, Status etc.) podem ser adquiridas pela alcateia.\nDesvantagem: pertencem à alcateia inteira. Sempre que um membro tentar usar uma delas, role os círculos da Vantagem como parada:\n• Falha dramática: outro membro causou problemas; indisponível pelo resto da História.\n• Falha: recém-usada por outro membro; indisponível pelo resto da Cena (pode converter em falha dramática para gerar 1 Ato da alcateia).\n• Sucesso: disponível normalmente.\n• Sucesso excepcional: não precisa testar na próxima vez."
+  },
+  "Toca (Alcateia)": {
+    "first": 2961,
+    "last": 3000,
+    "text": "Vantagem de Alcateia (• a •••••, The Pack, pp. 29–30). Nome original: Den.\n\nO coração fechado do território (apartamento, galpão, caverna). Soma os círculos de Toca à Defesa de todos os membros da alcateia ali dentro (exceto contra traidores ou inimigos liderados por eles). Membros capazes de Atravessar tratam a Película como força 2; forasteiros tratam como força 5. Pode também abrigar Lugar Seguro e Locus Dedicado.\nDesvantagem: fácil de localizar; tentativas de descobrir a localização da Toca somam seus círculos à parada."
+  },
+  "Fúria Direcionada": {
+    "first": 3001,
+    "last": 3035,
+    "text": "Vantagem de Alcateia (•••, •••• ou •••••, The Pack, p. 30). Nome original: Directed Rage.\n\n• 3 círculos: membros em Wasu-Im agem como um passo mais próximos de Harmonia 5 para manter o controle (gastar Força de Vontade estende, mas cada ponto extra afasta um passo de Harmonia 5).\n• 4 círculos: em Basu-Im, podem rolar Perseverança + Autocontrole para priorizar não membros antes de aliados da alcateia.\n• 5 círculos: não atacam nem perseguem aliados que não os ameacem, e podem rolar Perseverança + Autocontrole por turno para ignorar inocentes."
+  },
+  "Totem Magnânimo": {
+    "first": 3036,
+    "last": 3070,
+    "text": "Vantagem de Alcateia (Sangue-de-Lobo ••, Humanos ••• ou ••••, The Pack, pp. 30–31). Nome original: Magnanimous Totem.\n\n• 2 círculos: membros Sangue-de-Lobo podem comprar quantos círculos de Totem quiserem (normalmente limitados a 1).\n• 3 círculos: membros humanos podem comprar 1 círculo de Totem.\n• 4 círculos: membros humanos podem comprar quantos círculos quiserem.\nDesvantagem: exige horas semanais de chiminage iguais aos círculos em Totem (outros membros podem cobrir a falta por no máximo uma semana)."
+  },
+  "Graça da Lua": {
+    "first": 3071,
+    "last": 3108,
+    "text": "Vantagem de Alcateia (•••, •••• ou •••••, apenas alcateias de Sangue-de-Lobo e humanos, The Pack, p. 31). Nome original: Moon's Grace.\n\n• 3 círculos: aprendem e usam Táticas de Alcateia como Uratha.\n• 4 círculos: podem aprender e liderar Ritos de Lobo.\n• 5 círculos: podem ganhar Renome e receber Dons da Sombra e do Lobo (gastando Força de Vontade no lugar de Essência quando aplicável).\nDesvantagem: sob a lua cheia, entram em uma forma modificada de Wasu-Im (exige Perseverança + Autocontrole para qualquer ação que não seja atacar)."
+  },
+  "Vantagem Territorial": {
+    "first": 3109,
+    "last": 3130,
+    "text": "Vantagem de Alcateia (• a •••••, The Pack, p. 31). Nome original: Territorial Advantage.\n\nPermite usar o conhecimento íntimo do território para infligir Condições em intrusos (ou Inclinações em combate): role Atributo + Habilidade relevantes + círculos da Vantagem vs. Atributo de Resistência + mesma Habilidade (sucesso excepcional inflige uma Condição adicional). Utilizável uma vez por círculo por Capítulo pela alcateia inteira."
+  },
+  "Táticas de Alcateia": {
+    "first": 5770,
+    "last": 5880,
+    "text": "Regra de Alcateia (The Pack, p. 58). Nome original: Pack Tactics.\n\nManobras coordenadas de caça e combate exclusivas de alcateias unidas, permitindo que Uratha (e alcateias com Graça da Lua •••) combinem ações e gerem bônus táticos coletivos contra uma presa."
+  }
+}

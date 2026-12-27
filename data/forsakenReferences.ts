@@ -1,10 +1,12 @@
 import { firstEditionGiftCatalog, firstEditionRiteCatalog } from './forsaken1Powers';
 import forsaken1PowerTextsJson from './forsaken1PowerTexts.json' with { type: 'json' };
 import forsaken2PowerTextsJson from './forsaken2PowerTexts.json' with { type: 'json' };
+import forsaken2ThePackJson from './forsaken2ThePack.json' with { type: 'json' };
 import { auspices, forsakenPowers, tribes } from '../lib/forsaken';
 
 const forsaken1PowerTexts = forsaken1PowerTextsJson as Record<string, { line: number; text: string }>;
 const forsaken2PowerTexts = forsaken2PowerTextsJson as Record<string, string>;
+const forsaken2ThePack = forsaken2ThePackJson as Record<string, { first: number; last: number; text: string }>;
 const FORSAKEN1_DOC_URL = 'https://github.com/Chimiasama/whitewolf/blob/main/docs/Lobisomem%20os%20Destitu%C3%ADdos%201ed%20ptbr%20ocr%20(Cr%C3%B4nica%20das%20Trevas)';
 
 const first: Record<string, string> = {
@@ -55,6 +57,15 @@ export function forsakenReference(edition: 'forsaken1' | 'forsaken2', name: stri
       language: 'pt-BR' as const,
       source: `Werewolf: The Forsaken, 2ª edição · transcrição em docs, linha ${power.id} · consulta em PT-BR`,
       sourceUrl: `https://github.com/Chimiasama/whitewolf/blob/main/docs/Werewolf%20the%20Forsaken%202ed%20(Cr%C3%B4nica%20das%20Trevas)%20ingl%C3%AAs#L${power.id}`,
+    };
+  }
+  if (revised && Object.hasOwn(forsaken2ThePack, name)) {
+    const entry = forsaken2ThePack[name];
+    return {
+      title: name,
+      text: entry.text,
+      language: 'pt-BR' as const,
+      source: `Werewolf: The Forsaken, 2ª edição — The Pack · linhas ${entry.first}–${entry.last}`,
     };
   }
   if (!revised && !text) {

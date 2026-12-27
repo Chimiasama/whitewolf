@@ -2366,5 +2366,45 @@
     "first": 5770,
     "last": 5776,
     "text": "Prática: Desfazer\n\nFator Primário: Duração\n\nHabilidades Clássicas Sugeridas: Medicina, Ciência, Sobrevivência.\n\nEste feitiço destrutivo arranca a própria força vital de uma área ou indivíduo, tornando-o incapaz de sustentar a vida. Plantas, animais e até fungos morrem na área. O uso deste feitiço ainda interrompe temporariamente a decomposição em uma área com base na degradação microbiana de células mortas, uma vez que mata todos os organismos microscópicos também. Finalmente, o feitiço impede que qualquer coisa afetada seja fertilizada, embora as gravidez existentes permaneçam se o organismo sobreviver. O feitiço cria um efeito de Ambiente Extremo igual à Potência.\n\n+1 Elevação: os seres vivos individuais que sobreviverem ao ataque à sua vitalidade ficarão impossibilitados de crescer ou se curar naturalmente e sofrerão um adicional de -1 de quaisquer penalidades de ferimento que sofram no momento."
+  },
+  {
+    "name": "Câmera Escura",
+    "arcana": "Primórdio",
+    "dots": 3,
+    "first": 2539,
+    "last": 2566,
+    "text": "Feitiço (Primórdio •••, Signs of Sorcery, p. 28). Nome original: Camera Obscura.\n\nPrática: Tecelagem · Fator Primário: Duração · Custo: 1 Mana · Habilidades Clássicas sugeridas: Ofícios, Expressão, Ciência.\n\nEncanta uma câmera ou gravador para registrar energias Supernais, permitindo estudá-las depois com Visão de Mago Ativa ou Focada como se estivesse no local. Só uma gravação por Potência (e apenas o original) retém a informação Supernal. A Potência limita a parada base de Revelação/Escrutínio, e rolagens além de Gnose + Arcano reduzem a Potência da gravação em metade da Gnose (se chegar a 0, a gravação fica inútil).\n+2 Alcance: por 1 Mana, a magia torna-se Duradoura nas gravações produzidas pelo objeto."
+  },
+  {
+    "name": "Luz Sob o Alqueire",
+    "arcana": "Primórdio",
+    "dots": 2,
+    "first": 2567,
+    "last": 2579,
+    "text": "Feitiço (Primórdio ••, Signs of Sorcery, p. 28). Nome original: Light Under a Bushel.\n\nPrática: Proteção · Fator Primário: Potência · Habilidades Clássicas sugeridas: Empatia, Investigação, Dissimulação.\n\nAtenua o Nimbus do alvo durante o Escrutínio de um Mistério. Soma a Potência do feitiço ao número de rolagens permitidas antes que o Nimbus vaze para o Mistério. Se a Duração expirar durante o Escrutínio, aplique imediatamente todas as penalidades acumuladas."
+  },
+  {
+    "name": "Caminho para Jerusalém",
+    "arcana": "Primórdio",
+    "dots": 2,
+    "first": 2580,
+    "last": 2597,
+    "text": "Feitiço (Primórdio ••, Signs of Sorcery, p. 28). Nome original: Path to Jerusalem.\n\nPrática: Velamento · Fator Primário: Potência · Resistência: Opacidade · Habilidades Clássicas sugeridas: Expressão, Ladroagem, Dissimulação.\n\nSoma a Potência do feitiço à Opacidade do Mistério alvo.\n+1 Alcance: cada Alcance permite plantar uma informação falsa Superficial ou Profunda no Mistério (ocultando a verdade ou inserindo uma mentira, inclusive o Nimbus Assinatura de outro mago já estudado). Reconhecer a falsidade exige Choque de Vontades com Visão de Mago Focada."
+  },
+  {
+    "name": "Visão Compartilhada (Primórdio)",
+    "arcana": "Primórdio",
+    "dots": 1,
+    "first": 2598,
+    "last": 2617,
+    "text": "Feitiço (Primórdio •, Signs of Sorcery, p. 28). Nome original: Shared Sight.\n\nPrática: Desvelamento · Fator Primário: Duração · Custo: 1+ Mana · Resistência: Perseverança · Habilidades Clássicas sugeridas: Expressão, Investigação, Ocultismo.\n\nConcede Visão de Mago de Primórdio ao alvo (um mago ou sob efeito de Apocalipse). Custa 1 Mana por Arcano por alvo (exceto Arcanos Regentes do conjurador). Adicionando qualquer outro Arcano •, concede Visão de Mago daquele Arcano (até Potência Arcanos distintos)."
+  },
+  {
+    "name": "Tradução Supernal",
+    "arcana": "Mente",
+    "dots": 3,
+    "first": 2618,
+    "last": 2635,
+    "text": "Feitiço (Mente •••, Primórdio •••, Signs of Sorcery, p. 28). Nome original: Supernal Translation.\n\nPrática: Tecelagem · Fator Primário: Duração · Habilidades Clássicas sugeridas: Empatia, Expressão, Ocultismo.\n\nPermite ao alvo compreender Língua Sublime ouvida ou lida como se possuísse Visão de Mago Periférica. Não permite falar/escrever de volta nem protege contra Quietude ou Dissonância quando a Língua Sublime for usada como Yantra, falada por entidade Supernal ou como Mistério espontâneo."
   }
 ]
