@@ -2,10 +2,12 @@ import { firstMummyJudge } from './mummyJudges';
 import { firstMummySoulPowers, mummySoulAffinities, mummyUtterances } from './mummyPowers';
 import { demonCatalogEntry } from './demonCatalog';
 import demonPowerTextsJson from './demonPowerTexts.json' with { type: 'json' };
+import demonHeirsToHellJson from './demonHeirsToHell.json' with { type: 'json' };
 import mummyPowerTextsJson from './mummyPowerTexts.json' with { type: 'json' };
 import { demonIncarnations, mummyDecree, mummyGuild, mummyGuildAffinity1, type ImmortalEdition } from '../lib/immortalTemplates';
 
 const demonPowerTexts = demonPowerTextsJson as Record<string, string>;
+const demonHeirsToHell = demonHeirsToHellJson as Record<string, { first: number; last: number; text: string }>;
 const mummyPowerTexts = mummyPowerTextsJson as {
   mummy1Soul: Record<string, string>;
   mummy2Soul: Record<string, { text: string; line?: number }>;
@@ -52,6 +54,9 @@ export function immortalReference(edition: ImmortalEdition, name: string) {
       const prerequisites = power.prerequisites?.length ? `\n\nEmbutidos sugeridos · ${power.prerequisites.join(', ')}. Outro Embutido pode servir com aprovação do Narrador.` : '';
       const detail = demonPowerTexts[power.name];
       text = [`Categoria · ${power.group} (${power.original}).`, detail ?? '', prerequisites.trim()].filter(Boolean).join('\n\n');
+    } else if (Object.hasOwn(demonHeirsToHell, name)) {
+      const entry = demonHeirsToHell[name];
+      return { title: name, text: entry.text, source: `Demon: The Descent — Heirs to Hell · linhas ${entry.first}–${entry.last}`, language: 'pt-BR' as const };
     } else if (Object.hasOwn(demonNotes, name)) {
       text = demonNotes[name];
     }

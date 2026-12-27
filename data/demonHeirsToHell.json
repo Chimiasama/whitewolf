@@ -1,0 +1,52 @@
+{
+  "Éter Ambiente": {
+    "first": 2292,
+    "last": 2297,
+    "text": "Vantagem de Sangue-Demoníaco (• ou ••, Heirs to Hell, p. 37). Nome original: Ambient Aether.\n\nPré-requisitos: Prole (Offspring) ou Fractal.\nCusto: 1 círculo para Fractais; 2 círculos para Prole.\n\nEfeito: permite usar o sistema de Éter Ambiente (p. 28), drenando pequenas quantidades de Éter da atmosfera para sobrecarregar Embutidos e gerar efeitos únicos, explosivos e perigosos."
+  },
+  "Reserva de Éter": {
+    "first": 2298,
+    "last": 2303,
+    "text": "Vantagem de Sangue-Demoníaco (••, Heirs to Hell, p. 37). Nome original: Aether Pool.\n\nPré-requisitos: Fractal, Éter Ambiente.\n\nEfeito: o personagem possui uma reserva de Éter com capacidade máxima de 5 pontos e pode gastar 1 ponto por turno. Recarrega drenando Éter Ambiente (1 ponto por sucesso; tentar mais de uma vez por dia arrisca atrair a atenção da Máquina-Deus). Também permite sentir ressonância etérica como um demônio."
+  },
+  "Proficiência em Infraestrutura": {
+    "first": 2304,
+    "last": 2310,
+    "text": "Vantagem de Sangue-Demoníaco (•• ou •••, Heirs to Hell, p. 37). Nome original: Infrastructure Proficiency.\n\nPré-requisitos: Sangue-Demoníaco.\nCusto: 2 círculos para Fractais; 3 círculos para Prole e Latentes.\n\nEfeito: compreensão instintiva de Infraestrutura (p. 30). Nunca se perde em Infraestrutura (sempre encontra a saída) e não pode ser surpreendido por anjos ou guardiões dela (outros intrusos ainda podem surpreendê-lo)."
+  },
+  "Deflexão Instintiva": {
+    "first": 2311,
+    "last": 2319,
+    "text": "Vantagem de Sangue-Demoníaco (••, Heirs to Hell, p. 37). Nome original: Instinctive Deflection.\n\nPré-requisitos: Sangue-Demoníaco.\n\nEfeito: mesmo sem treinamento ocultista formal, sabe evitar o olhar asséptico da Máquina-Deus. Quando rolar para evitar ser notado pela Máquina-Deus (p. 30), a parada passa a ser Raciocínio + Perseverança."
+  },
+  "Idioma (Sangue-Demoníaco)": {
+    "first": 2320,
+    "last": 2333,
+    "text": "Vantagem de Sangue-Demoníaco (•, Heirs to Hell, p. 37). Nome original: Language.\n\nPré-requisitos: Sangue-Demoníaco.\n\nEfeito: o personagem fala um idioma fluentemente e outro em nível de conversação (pode precisar rolar Raciocínio + Erudição para fala ou Inteligência + Erudição para escrita com expressões, gírias ou dialetos). Pode ser comprada múltiplas vezes."
+  },
+  "Poliglota": {
+    "first": 2334,
+    "last": 2340,
+    "text": "Vantagem de Sangue-Demoníaco (• a •••••, Heirs to Hell, p. 37). Nome original: Multi-Lingual.\n\nPré-requisitos: Sangue-Demoníaco.\n\nEfeito: cada círculo concede conversação em três idiomas adicionais (com as mesmas limitações de Idioma para gírias, humor, dialetos e fala rápida)."
+  },
+  "Compreensão Quântica": {
+    "first": 2341,
+    "last": 2345,
+    "text": "Vantagem de Sangue-Demoníaco (•••, Heirs to Hell, p. 37). Nome original: Quantum Understanding.\n\nPré-requisitos: Fractal.\n\nEfeito: permite usar Compreensão Quântica (p. 33) para discernir se um demônio está mentindo — uma habilidade que quase nenhum outro ser no Mundo das Trevas possui."
+  },
+  "Desconhecido": {
+    "first": 2346,
+    "last": 2352,
+    "text": "Vantagem de Sangue-Demoníaco (•, Heirs to Hell, p. 37). Nome original: Unknown.\n\nPré-requisitos: Prole ou Fractal.\n\nEfeito: a Máquina-Deus não tem conhecimento do seu nascimento ou filiação; começa o jogo sem Condições de Cifra (Cipher Conditions).\n\nDesvantagem: começa com apenas 1 Embutido e sem Interlocks."
+  },
+  "Sentido Oculto: Máquina-Deus": {
+    "first": 1958,
+    "last": 1979,
+    "text": "Traço gratuito de Sangue-Demoníaco (Heirs to Hell, pp. 33–34). Nome original: Unseen Sense: God-Machine.\n\nTodos os Sangue-Demoníaco recebem esta Vantagem sem custo. Não detecta demônios, mas permite sentir e enxergar Infraestrutura, reconhecer Eixos (Linchpins) e sentir Numina angélicos (Raciocínio + Autocontrole − Posto do anjo num raio de ~800 m)."
+  },
+  "Sangue-Demoníaco": {
+    "first": 1980,
+    "last": 2015,
+    "text": "Modelo opcional de Heirs to Hell (pp. 28–37) para descendentes de demônios (Latentes, Prole e Fractais). Todos recebem Sentido Oculto: Máquina-Deus gratuitamente e têm acesso às Vantagens exclusivas de Heirs to Hell (Éter Ambiente, Reserva de Éter, Proficiência em Infraestrutura, Deflexão Instintiva, Idioma, Poliglota, Compreensão Quântica e Desconhecido) e ao sistema de Cifra (Cipher Conditions, Keys e Interlocks)."
+  }
+}
