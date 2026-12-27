@@ -451,6 +451,26 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
     c.complete = !other.creationIssues(c).length;
     return other.parseOtherCharacter(c);
   }
+  if (edition === 'deviant') {
+    const origins = ['Autúrgico', 'Exomorfo', 'Patológico'] as const;
+    const clades = ['Cefalista', 'Quimérico', 'Invasivo'] as const;
+    const forms = ['Amálgama', 'Feito por Si', 'Simbionte'] as const;
+    const vars = [['Telepatia'], ['Transformação Animal'], ['Conjunto de Sensores']] as const;
+    c.nature = 'Protetor';
+    c.demeanor = 'Esperança';
+    c.aspirations = [ctx.goal, ctx.idea('aspiration'), 'Escapar da Conspiração.'];
+    c.specialties = specialties(ctx, c.skills);
+    c.merits = { Aliados: 4, Recursos: 3, Contatos: 3 };
+    c.touchstone = 'O antigo companheiro que ainda guarda sua identidade.';
+    c.deviant.origin = origins[ctx.focus];
+    c.deviant.clade = clades[ctx.focus];
+    c.deviant.form = forms[ctx.focus];
+    c.deviant.conviction = 2;
+    c.deviant.loyalty = 1;
+    c.deviant.variations = [...vars[ctx.focus]];
+    c.deviant.scars = ['Recarga'];
+    return finalized(c, other.creationIssues(c), other.parseOtherCharacter);
+  }
   if (edition === 'beast') {
     const families = ['Anakim', 'Eshmaki', 'Makara'] as const;
     const hungers = ['Tiranos', 'Predadores', 'Coletores'] as const;

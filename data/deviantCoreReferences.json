@@ -1,0 +1,107 @@
+{
+  "Criação de personagem": {
+    "first": 5896,
+    "last": 6040,
+    "text": "Passo 1 — Nível de Ameaça da Crônica (define os Pontos de Variação / Cicatrizes iniciais).\nPasso 2 — Conceito: defina um conceito, três Aspirações e se o personagem é Renegado ou Devotado.\nPasso 3 — Atributos: priorize as três categorias (5/4/3 círculos; cada Atributo começa em 1).\nPasso 4 — Habilidades: priorize as três categorias (11/7/4 círculos).\nPasso 5 — Especializações: escolha três Especializações de Habilidade.\nPasso 6 — Divergência:\n  • Origem: Autúrgico, Epimorfo, Exomorfo, Genotipal ou Patológico (concede 1 Magnitude livre de Cicatriz + 1 ponto de Lealdade ou Convicção).\n  • Clado: Cefalista, Quimérico, Coativo, Invasivo ou Mutante (define as 2 Adaptações de Clado, além de Determinação Teimosa).\n  • Forma: Amálgama, Feito por Si, Simbionte ou Transmissível.\n  • Variações e Cicatrizes: entrelace Variações às Cicatrizes equivalentes.\n  • Lealdade e Convicção + Pedras de Toque (Touchstones).\nPasso 7 — Vantagens: escolha 10 círculos de Vantagens.\nPasso 8 — Vantagens Derivadas:\n  • Tamanho: 5\n  • Vitalidade: Tamanho + Vigor\n  • Deslocamento: Força + Destreza + 5\n  • Força de Vontade: Perseverança + Autocontrole\n  • Iniciativa: Destreza + Autocontrole\n  • Defesa: (menor entre Raciocínio e Destreza) + Esportes"
+  },
+  "Autúrgico": {
+    "first": 5908,
+    "last": 5915,
+    "text": "Origem (Autourgics — Os Eleitos). Desejaram ser Refeitos e buscaram a transformação como um fim em si mesmo. Benefício: +1 Magnitude livre de Cicatriz em uma Variação Ostensiva (Overt) e +1 ponto de Lealdade."
+  },
+  "Epimorfo": {
+    "first": 5916,
+    "last": 5922,
+    "text": "Origem (Epimorphs — Os Voluntários). Concordaram em ser Refeitos por ameaças ou promessas do Progenitor, como meio para um fim secundário. Benefício: +1 Magnitude livre de Cicatriz em uma Variação Sutil (Subtle) e +1 ponto de Lealdade."
+  },
+  "Exomorfo": {
+    "first": 5923,
+    "last": 5929,
+    "text": "Origem (Exomorphs — Os Involuntários). Nunca quiseram ser Refeitos; alguém forçou a Divergência sobre eles. Benefício: +1 Magnitude livre de Cicatriz em uma Variação Ostensiva (Overt) e +1 ponto de Convicção."
+  },
+  "Genotipal": {
+    "first": 5930,
+    "last": 5936,
+    "text": "Origem (Genotypals — Os Nascidos). A Divergência já estava tecida em sua ancestralidade ou linhagem. Benefício: +1 Magnitude livre de Cicatriz em uma Variação Sutil (Subtle) e +1 ponto de Convicção."
+  },
+  "Patológico": {
+    "first": 5937,
+    "last": 5944,
+    "text": "Origem (Pathologicals — Os Acidentes). Vítimas do acaso ou de acidentes bizarros sem um Progenitor claro. Benefício: +1 Magnitude livre de Cicatriz em qualquer Variação e +1 ponto de Lealdade ou Convicção; começa a crônica com uma Instabilidade média."
+  },
+  "Cefalista": {
+    "first": 5955,
+    "last": 5962,
+    "text": "Clado (Cephalists — Os Psíquicos). Empregam poderes psíquicos desencadeados pelo trauma da Divergência. Adaptações de Clado: Foco (Focus — +1 Magnitude uma vez por capítulo, reforçável gastando 1 Força de Vontade por nível extra) e Vontade de Ferro (Iron Will — gaste 1 Força de Vontade para reusar uma Variação/Adaptação de cena ou capítulo)."
+  },
+  "Quimérico": {
+    "first": 5963,
+    "last": 5970,
+    "text": "Clado (Chimerics — Os Híbridos). Mistura de humano com animais ou outros organismos vivos. Focados em sobrevivência, suas Adaptações permitem suprimir temporariamente uma Cicatriz."
+  },
+  "Coativo": {
+    "first": 5971,
+    "last": 5978,
+    "text": "Clado (Coactives — Os Infundidos). Canalizam energias naturais ou arcanas. Adaptações de Clado: Consumir (Consume — +1 Magnitude uma vez por capítulo; +2 contundente, +3 letal, +4 agravado) e Condutor Vivo (Living Conduit — gaste 1 Força de Vontade para reusar uma Variação/Adaptação)."
+  },
+  "Invasivo": {
+    "first": 9808,
+    "last": 9837,
+    "text": "Clado (Invasives — Os Ciborgues). Carregam implantes e equipamentos internos. Adaptações de Clado: Redundância (Redundancy — uma vez por capítulo cura todo o dano e Inclinações físicas da cena) e Sobrecarga (Overclock — sofre 1 contundente para reusar poder de cena, ou 1 letal para reusar poder de capítulo)."
+  },
+  "Mutante": {
+    "first": 9838,
+    "last": 9855,
+    "text": "Clado (Mutants — Os Grotescos). Terrivelmente adaptáveis e em constante mutação. Adaptações de Clado: Imprevisível (Unpredictable — uma vez por capítulo troca uma Variação por uma Universal de até metade da Magnitude até o fim da cena) e Crescimento Forçado (Forced Growth — sofre uma Instabilidade menor para reusar uma Variação/Adaptação)."
+  },
+  "Amálgama": {
+    "first": 6000,
+    "last": 6010,
+    "text": "Forma (Amalgam). As Variações e Cicatrizes são permanentes e fundidas diretamente ao corpo ou mente do Desviante."
+  },
+  "Feito por Si": {
+    "first": 6010,
+    "last": 6020,
+    "text": "Forma (Self-Made). O Desviante pode ativar/manifestar e manter partes de sua Divergência por vontade ou equipamento próprio."
+  },
+  "Simbionte": {
+    "first": 6020,
+    "last": 6030,
+    "text": "Forma (Symbiote). A Divergência habita ou depende de um organismo/entidade simbiótica ligada ao Desviante."
+  },
+  "Transmissível": {
+    "first": 6030,
+    "last": 6040,
+    "text": "Forma (Transmissible). A Divergência comporta-se como infecção ou contágio capaz de se propagar ou ser passado adiante."
+  },
+  "Convicção": {
+    "first": 6050,
+    "last": 6080,
+    "text": "Convicção (Conviction) mede a determinação e a fúria do Desviante contra a Conspiração e aquilo que o feriu. Substitui parte das Âncoras tradicionais e fortalece a Adaptação Determinação Teimosa."
+  },
+  "Lealdade": {
+    "first": 6050,
+    "last": 6080,
+    "text": "Lealdade (Loyalty) mede os laços do Desviante com pessoas queridas, aliados e sua própria humanidade. Substitui parte das Âncoras tradicionais e fortalece a Adaptação Determinação Teimosa."
+  },
+  "Instabilidade": {
+    "first": 6120,
+    "last": 6200,
+    "text": "Instabilidade (Instability) mede o desgaste físico, mental e existencial causado por usar Variações ou ceder à Divergência. Acumula-se em graus menor, médio e grave, podendo disparar Catarse."
+  },
+  "Adaptações": {
+    "first": 9741,
+    "last": 9860,
+    "text": "Todo Desviante possui 3 Adaptações: Determinação Teimosa (Universal — uma vez por capítulo, ao agir por uma Pedra de Toque, soma Lealdade ou Convicção a qualquer Atributo de Resistência contra persuasão ou controle mental pela cena) mais 2 do seu Clado."
+  },
+  "Variações": {
+    "first": 9861,
+    "last": 9867,
+    "text": "Variações são os poderes sobrenaturais dos Desviantes (Universais ou comuns a um Clado). Embora o Clado influencie a manifestação, qualquer Desviante pode adquirir qualquer Variação."
+  },
+  "Cicatrizes": {
+    "first": 14147,
+    "last": 14155,
+    "text": "Cicatrizes são as falhas, restrições e custos que se entrelaçam às Variações do Desviante. Dividem-se em Controladas, Involuntárias e Persistentes."
+  }
+}

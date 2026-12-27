@@ -5,6 +5,7 @@ import { revisedTemplateReference } from './revisedTemplateReferences';
 import { lost2Reference } from './lost2References';
 import { promethean2Reference } from './promethean2References';
 import { beastReference } from './beastReferences';
+import { deviantReference } from './deviantReferences';
 import { isVigil, type VigilEdition } from '../lib/vigil';
 import { vigilReference } from './vigilReferences';
 import { forsakenReference } from './forsakenReferences';
@@ -22,7 +23,7 @@ import requiem2Devotions from './requiem2Devotions.json' with { type: 'json' };
 import { otherTitles, type OtherEdition } from '../lib/otherClassic';
 import type { ReferenceEntry } from '../components/ClassicReference';
 
-const files: Record<Exclude<OtherEdition, 'darkness1' | 'darkness2' | 'forsaken1' | 'forsaken2' | 'lost2' | 'promethean2' | 'beast' | VigilEdition | RevisedTemplateEdition | ImmortalEdition>, string> = {
+const files: Record<Exclude<OtherEdition, 'darkness1' | 'darkness2' | 'forsaken1' | 'forsaken2' | 'lost2' | 'promethean2' | 'beast' | 'deviant' | VigilEdition | RevisedTemplateEdition | ImmortalEdition>, string> = {
   requiem1: 'Vampire the Requem 1ed', requiem2: 'Vampire the Requiem 2ed', changeling2: 'Changeling2edPTBR',
 };
 const translations = { requiem1: requiem1Pt, requiem2: requiem2Pt };
@@ -73,6 +74,7 @@ export function otherReference(edition: OtherEdition, name: string, locale: 'pt'
   if (edition === 'lost2') return lost2Reference(name) ?? otherReference('darkness2', name, locale);
   if (edition === 'promethean2') return promethean2Reference(name) ?? otherReference('darkness2', name, locale);
   if (edition === 'beast') return beastReference(name) ?? otherReference('darkness2', name, locale);
+  if (edition === 'deviant') return deviantReference(name) ?? otherReference('darkness2', name, locale);
   if (isRevisedTemplate(edition)) return revisedTemplateReference(edition, name) ?? otherReference('darkness2', name, locale);
   if (isVigil(edition)) return vigilReference(edition, name) ?? otherReference(edition === 'vigil2' ? 'darkness2' : 'darkness1', name, locale);
   if (edition === 'forsaken1' || edition === 'forsaken2') {

@@ -13,6 +13,8 @@ import promethean2TransJson from '../data/promethean2Transmutations.json' with {
 import { newPromethean2Traits, promethean2Issues, type Promethean2TransmutationEntry } from './promethean2';
 import beastPowersJson from '../data/beastPowers.json' with { type: 'json' };
 import { beastIssues, beastMeritCost, newBeastTraits, type BeastPowerEntry } from './beast';
+import deviantPowersJson from '../data/deviantPowers.json' with { type: 'json' };
+import { deviantIssues, newDeviantTraits, type DeviantPowerEntry } from './deviant';
 import { hasRevisedExperience, usesExperienceLedger, isVigil, scalableVigilEndowments, newVigilTraits, professions, undertakingOf, vigilExperienceProfiles, vigilExperienceStart, vigilPurchaseGroups, vigilPurchasePrice, type VigilExperienceEntry, type VigilPurchaseGroup, type VigilEdition } from './vigil';
 import { auspiceOf, classicGiftLimit, firstGiftGroups, forsakenPowers, forsakenRenown, isForsakenEdition, newForsakenTraits, renownNames, riteCost, secondGiftOptions, skillDot, tribeOf } from './forsaken';
 import { revisedMeritCatalog, revisedMeritRequirement } from '../data/darkness2MeritRules';
@@ -21,7 +23,7 @@ import { darkness1Merits } from '../data/darkness1Merits';
 import { changeling2Traits } from '../data/changeling2Traits';
 import { attributes as storytellerAttributes } from './v20';
 
-export type OtherEdition = ImmortalEdition | RevisedTemplateEdition | VigilEdition | 'darkness1' | 'darkness2' | 'forsaken1' | 'forsaken2' | 'requiem1' | 'requiem2' | 'changeling2' | 'lost2' | 'promethean2' | 'beast';
+export type OtherEdition = ImmortalEdition | RevisedTemplateEdition | VigilEdition | 'darkness1' | 'darkness2' | 'forsaken1' | 'forsaken2' | 'requiem1' | 'requiem2' | 'changeling2' | 'lost2' | 'promethean2' | 'beast' | 'deviant';
 export const otherTitles: Record<OtherEdition, string> = {
   mummy1: 'Múmia: A Maldição — 1ª edição',
   mummy2: 'Múmia: A Maldição — 2ª edição',
@@ -31,6 +33,7 @@ export const otherTitles: Record<OtherEdition, string> = {
   lost2: 'Changeling: Os Perdidos — 2ª edição',
   promethean2: 'Promethean: Os Criados — 2ª edição',
   beast: 'Beast: The Primordial',
+  deviant: 'Deviant: The Renegades',
   vigil1: 'Caçador: A Vigília — 1ª edição',
   vigil2: 'Caçador: A Vigília — 2ª edição',
   slasher: 'Slasher — suplemento da 1ª edição',
@@ -144,7 +147,7 @@ export function newOtherCharacter(edition: OtherEdition) {
     nature: '', demeanor: '', seeming: '', house: '', touchstone: '', extraTouchstones: [] as string[], notes: '', changelingSpecialties: {} as Record<string, string>, aspirations: ['', '', ''],
     attributes: {} as Ratings, skills: {} as Ratings, powers: {} as Ratings, realms: {} as Ratings, backgrounds: {} as Ratings,
     attributeOrder: [] as string[], skillOrder: [] as string[],
-    breakingPoints: [] as string[], immortal: newImmortalTraits(), revised: newRevisedTraits(), lost2: newLost2Traits(), promethean2: newPromethean2Traits(), beast: newBeastTraits(), forsaken: newForsakenTraits(), vigil: { ...newVigilTraits(), morality: edition === 'vigil1' ? 7 : 4 },
+    breakingPoints: [] as string[], immortal: newImmortalTraits(), revised: newRevisedTraits(), lost2: newLost2Traits(), promethean2: newPromethean2Traits(), beast: newBeastTraits(), deviant: newDeviantTraits(), forsaken: newForsakenTraits(), vigil: { ...newVigilTraits(), morality: edition === 'vigil1' ? 7 : 4 },
     specialties: ['', '', ''].map(() => ({ skill: '', name: '' })),
     meritDetails: {} as Record<string, string>, meritLanguages: [] as string[], merits: (edition === 'vigil2' ? { 'Treinamento Profissional': 1 } : edition === 'mummy2' ? { Culto: 1, Tumba: 1 } : {}) as Ratings, customMerits: [] as { name: string; dots: number }[],
     traits: [] as { kind: 'quality' | 'flaw'; name: string; dots: number }[],
@@ -156,7 +159,8 @@ export type OtherCharacter = ReturnType<typeof newOtherCharacter>;
 export const isLost2 = (c: OtherCharacter) => c.edition === 'lost2';
 export const isPromethean2 = (c: OtherCharacter) => c.edition === 'promethean2';
 export const isBeast = (c: OtherCharacter) => c.edition === 'beast';
-export const isMortal = (c: OtherCharacter) => c.edition === 'darkness1' || c.edition === 'darkness2' || isVigil(c.edition) || isRevisedTemplate(c.edition) || isImmortalTemplate(c.edition) || isLost2(c) || isPromethean2(c) || isBeast(c);
+export const isDeviant = (c: OtherCharacter) => c.edition === 'deviant';
+export const isMortal = (c: OtherCharacter) => c.edition === 'darkness1' || c.edition === 'darkness2' || isVigil(c.edition) || isRevisedTemplate(c.edition) || isImmortalTemplate(c.edition) || isLost2(c) || isPromethean2(c) || isBeast(c) || isDeviant(c);
 export const usesDarkness1 = (c: OtherCharacter) => c.edition === 'darkness1' || c.edition === 'requiem1' || c.edition === 'forsaken1' || c.edition === 'vigil1' || c.edition === 'slasher' || c.edition === 'mummy1';
 export const isChangeling = (c: OtherCharacter) => c.edition === 'changeling2';
 export const dotSum = (values: Ratings) => Object.values(values).reduce((total, value) => total + value, 0);
@@ -236,7 +240,7 @@ export function spentMerits(c: OtherCharacter) {
     - (c.edition === 'vigil2' && c.merits['Treinamento Profissional'] ? 1 : 0)
     + (isForsakenEdition(c.edition) ? c.forsaken.ritePoints : 0);
 }
-export const meritBudget = (c: OtherCharacter) => usesDarkness1(c) || (isMortal(c) && !isRevisedTemplate(c.edition) && !isImmortalTemplate(c.edition) && !isLost2(c) && !isPromethean2(c) && !isBeast(c)) ? 7 : c.edition === 'mummy2' && c.immortal.secondaryProfile && !mummySecondaryProfiles[c.immortal.secondaryProfile]?.favored ? 7 : 10;
+export const meritBudget = (c: OtherCharacter) => usesDarkness1(c) || (isMortal(c) && !isRevisedTemplate(c.edition) && !isImmortalTemplate(c.edition) && !isLost2(c) && !isPromethean2(c) && !isBeast(c) && !isDeviant(c)) ? 7 : c.edition === 'mummy2' && c.immortal.secondaryProfile && !mummySecondaryProfiles[c.immortal.secondaryProfile]?.favored ? 7 : 10;
 export function spentBonus(c: OtherCharacter) {
   return (Object.keys(changelingCosts) as Bonus[]).reduce((sum, key) => sum + dotSum(c.bonus[key] ?? {}) * changelingCosts[key], 0)
     + c.traits.filter(t => t.kind === 'quality').reduce((sum, t) => sum + t.dots, 0)
@@ -1002,6 +1006,7 @@ export function creationIssues(c: OtherCharacter) {
   if (c.edition === 'lost2') errors.push(...lost2Issues(c.lost2, c.touchstone, lost2ContractsJson as Record<string, Lost2ContractEntry>));
   if (c.edition === 'promethean2') errors.push(...promethean2Issues(c.promethean2, promethean2TransJson as Record<string, Promethean2TransmutationEntry>));
   if (c.edition === 'beast') errors.push(...beastIssues(c.beast, beastPowersJson as Record<string, BeastPowerEntry>));
+  if (c.edition === 'deviant') errors.push(...deviantIssues(c.deviant, c.touchstone, deviantPowersJson as Record<string, DeviantPowerEntry>));
   if (isVigil(c.edition)) {
     const v = c.vigil;
     if (c.edition === 'slasher') {
@@ -1224,6 +1229,16 @@ export function parseOtherCharacter(input: unknown): OtherCharacter {
     const catalog = beastPowersJson as Record<string, BeastPowerEntry>;
     c.beast.atavisms = list(t.atavisms ?? [], 6).map(text).filter(name => Object.hasOwn(catalog, name));
     c.beast.nightmares = list(t.nightmares ?? [], 6).map(text).filter(name => Object.hasOwn(catalog, name));
+  }
+  if (c.edition === 'deviant' && raw.deviant && typeof raw.deviant === 'object') {
+    const t = raw.deviant as Record<string, unknown>;
+    for (const key of ['origin','clade','form'] as const) c.deviant[key] = text(t[key] ?? '');
+    c.deviant.conviction = integer(t.conviction, 0, 5);
+    c.deviant.loyalty = integer(t.loyalty, 0, 5);
+    c.deviant.acclimation = integer(t.acclimation, 0, 5);
+    const catalog = deviantPowersJson as Record<string, DeviantPowerEntry>;
+    c.deviant.variations = list(t.variations ?? [], 20).map(text).filter(name => Object.hasOwn(catalog, name));
+    c.deviant.scars = list(t.scars ?? [], 20).map(text).filter(name => Object.hasOwn(catalog, name));
   }
   if (isRevisedTemplate(c.edition) && raw.revised && typeof raw.revised === 'object') {
     const t = raw.revised as Record<string, unknown>;
