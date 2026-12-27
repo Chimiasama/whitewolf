@@ -1,0 +1,32 @@
+{
+  "Barão dos Menores": {
+    "first": 2712,
+    "last": 2765,
+    "text": "Título de Nobreza / Vantagem (••••, Oak, Ash and Thorn, p. 39). Nome original: Baron's Bond (Baron of the Lesser Ones).\n\nPré-requisitos adicionais: Empatia 2, Intimidação ou Persuasão 2 e uma das Vantagens: Porte Aristocrático (Gentrified Bearing), Parentesco Hob (Hob Kin) ou Especialização Interdisciplinar (Goblins).\n\nBênçãos:\n• Ganho de Glamour, nova Especialização aprimorada e Linha adicional do Título.\n• Ganha Aliados (Wyrd/2, arredondado para cima) junto a um grupo específico de hobgoblins (ex.: mercadores de um Mercado Goblin ou lobos-de-sarça).\n• Ganha um juramento hostil ligado ao título."
+  },
+  "Delfinas das Crianças Extraviadas": {
+    "first": 2994,
+    "last": 3045,
+    "text": "Título de Nobreza / Vantagem (••••, Oak, Ash and Thorn, p. 43). Nome original: Dauphine's Gift (Dauphines of Wayward Children).\n\nPré-requisitos adicionais: 2 círculos em Presença (Segundanista), Manipulação (Acompanhante) ou Autocontrole (Viúva); 2 círculos em Persuasão (Segundanista), Empatia (Acompanhante) ou Intimidação (Viúva); Wyrd 3.\n\nBênçãos:\n• Ganho de Glamour, nova Especialização aprimorada e Linha adicional do Título.\n• Herda um Token de graduação igual a (Wyrd/2, arredondado para cima), presente de um protegido anterior."
+  },
+  "Mestre das Chaves": {
+    "first": 3230,
+    "last": 3285,
+    "text": "Título de Nobreza / Vantagem (••••, Oak, Ash and Thorn, p. 46). Nome original: Key Mastery (Master of Keys).\n\nPré-requisitos adicionais: Investigação 2, Empatia 2 e qualquer Vantagem ligada a descobrir segredos (ex.: Adivinho, Sentido do Sebe, Observador Treinado).\n\nBênçãos:\n• Ganho de Glamour, nova Especialização aprimorada e Linha adicional do Título.\n• Ganha 1 círculo em Lugar Seguro contendo uma Biblioteca de 2 círculos (para uma Habilidade Mental à escolha). Pode usar a Última Chave para fazer qualquer porta do mundo mundano conduzir até lá (portaling)."
+  },
+  "Mantos Não Tradicionais": {
+    "first": 1600,
+    "last": 1950,
+    "text": "Regra opcional (Oak, Ash and Thorn, pp. 21–30). Permite criar Mantos além das quatro Cortes sazonais tradicionais, definidos por pactos alternativos, ideais comunitários ou emoções distintas da Propriedade Livre."
+  },
+  "Bugigangas": {
+    "first": 3474,
+    "last": 3660,
+    "text": "Tokens menores / Bugigangas (Trifles, Oak, Ash and Thorn, pp. 49–51). Objetos mágicos feéricos de uso cotidiano ou pontual (como a Moeda do Escambista e infusões de Glamour do Sebe), normalmente de efeito leve e preço acessível nos Mercados Goblin."
+  },
+  "Quinquilharias": {
+    "first": 3662,
+    "last": 3850,
+    "text": "Tokens / Quinquilharias (Baubles, Oak, Ash and Thorn, pp. 51–58). Artefatos menores como a Máscara Sem Nome (•), forjada de sobras de eidolon e usada por servos para se ocultar da atenção dos Verdadeiros Fadas."
+  }
+}
