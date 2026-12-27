@@ -1,6 +1,7 @@
 import { vigilCatalogOrganization, vigilTactics } from './vigilCatalog';
 import vigilPowerTextsJson from './vigilPowerTexts.json' with { type: 'json' };
 import vigil1CCJson from './vigil1CompactsConspiracies.json' with { type: 'json' };
+import vigil1WFJson from './vigil1WitchFinders.json' with { type: 'json' };
 import slasherPowerTextsJson from './slasherPowerTexts.json' with { type: 'json' };
 import { professions, slasherTraits, undertakingOf, type VigilEdition } from '../lib/vigil';
 
@@ -14,6 +15,7 @@ const vigilPowerTexts = vigilPowerTextsJson as {
   vigil2Tactics: Record<string, VigilPowerText>;
 };
 const vigil1CC = vigil1CCJson as Record<string, VigilSupplementText>;
+const vigil1WF = vigil1WFJson as Record<string, VigilSupplementText>;
 const slasherPowerTexts = slasherPowerTextsJson as {
   undertakings: Record<string, SlasherText>;
   traits: Record<string, SlasherText>;
@@ -72,6 +74,15 @@ export function vigilReference(edition: VigilEdition, title: string) {
       title,
       text: entry.text,
       source: `Hunter: The Vigil 1ª edição — Compacts and Conspiracies · ${entry.group} · linhas ${entry.first}–${entry.last}`,
+      language: 'pt-BR' as const,
+    };
+  }
+  if (edition === 'vigil1' && !text && Object.hasOwn(vigil1WF, title)) {
+    const entry = vigil1WF[title];
+    return {
+      title,
+      text: entry.text,
+      source: `Hunter: The Vigil 1ª edição — Witch Finders · ${entry.group} · linhas ${entry.first}–${entry.last}`,
       language: 'pt-BR' as const,
     };
   }
