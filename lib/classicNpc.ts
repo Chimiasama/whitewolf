@@ -451,6 +451,30 @@ function otherNpc(edition: other.OtherEdition, ctx: Context) {
     c.complete = !other.creationIssues(c).length;
     return other.parseOtherCharacter(c);
   }
+  if (edition === 'promethean2') {
+    const lineages = ['Frankenstein', 'Galateia', 'Osíris'] as const;
+    const bestowments = ['Força do Titã', 'Aspecto Sobrenatural', 'Revivificação'] as const;
+    const refinements = ['Aurum', 'Cuprum', 'Ferrum'] as const;
+    const trans = [
+      ['Anonimato', 'Phobos'],
+      ['Aptare', 'Humor Vítreo'],
+      ['Cárites', 'Indomável'],
+    ] as const;
+    c.nature = 'Protetor';
+    c.demeanor = 'Esperança';
+    c.aspirations = [ctx.goal, ctx.idea('aspiration'), 'Compreender melhor os humanos.'];
+    c.specialties = specialties(ctx, c.skills);
+    c.merits = { Aliados: 4, Recursos: 3, Contatos: 3 };
+    c.promethean2.lineage = lineages[ctx.focus];
+    c.promethean2.bestowment = bestowments[ctx.focus];
+    c.promethean2.refinement = refinements[ctx.focus];
+    c.promethean2.role = 'Guardião';
+    c.promethean2.elpis = 'Empatia';
+    c.promethean2.torment = 'Alienado';
+    c.promethean2.azoth = 1;
+    c.promethean2.transmutations = [...trans[ctx.focus]];
+    return finalized(c, other.creationIssues(c), other.parseOtherCharacter);
+  }
   if (edition === 'lost2') {
     const seemings = ['Bestiais', 'Noturnos', 'Elementais'] as const;
     const bonusAttrs = ['Perseverança', 'Destreza', 'Autocontrole'] as const;

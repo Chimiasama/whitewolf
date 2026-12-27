@@ -1,0 +1,177 @@
+{
+  "Criação de personagem": {
+    "first": 9540,
+    "last": 9890,
+    "text": "Passo 1 — Conceito: escolha um conceito, Papel inicial e três Aspirações.\nPasso 2 — Atributos: priorize as três categorias (5/4/3 círculos).\nPasso 3 — Habilidades: priorize as três categorias (11/7/4 círculos).\nPasso 4 — Especializações: escolha três Especializações de Habilidade.\nPasso 5 — Modelo dos Criados:\n  • Linhagem: Frankenstein, Galateia, Osíris, Tammuz, Ulgan, Sem Carne (Unfleshed) ou Extempore.\n  • Refinamento (inicial, escolha 1 dos 5 Básicos): Aurum, Cuprum, Ferrum, Plumbum ou Stannum.\n  • Dádiva (Bestowment): escolha 1 das 2 Dádivas associadas à sua Linhagem.\n  • Transmutações iniciais: escolha 1 Alambique (Alembic) de cada uma das 2 Transmutações concedidas pelo seu Refinamento.\n  • Elpis e Tormento: substituem Virtude e Vício como Âncoras.\n  • Azoth inicial: 1 (Pyros máximo = 10; começa com metade = 5).\nPasso 6 — Vantagens: escolha 10 círculos de Vantagens.\nPasso 7 — Vantagens Derivadas:\n  • Tamanho: 5\n  • Vitalidade: Tamanho + Vigor\n  • Deslocamento: 5 + Força + Destreza\n  • Força de Vontade: Perseverança + Autocontrole\n  • Iniciativa: Destreza + Autocontrole\n  • Defesa: (menor entre Raciocínio e Destreza) + Esportes"
+  },
+  "Azoth": {
+    "first": 16850,
+    "last": 16900,
+    "text": "Azoth é o traço de poder sobrenatural do Promethean (começa em 1 na criação). Determina o Pyros máximo, o gasto de Pyros por turno, os limites de características e o poder em Choques de Vontades. Também amplia o alcance e intensidade da Inquietação."
+  },
+  "Pyros": {
+    "first": 9820,
+    "last": 9830,
+    "text": "Pyros é o Fogo Divino que anima os Criados e alimenta Dádivas e Transmutações. Em Azoth 1, o máximo é 10; o personagem começa com metade do máximo (5)."
+  },
+  "Elpis": {
+    "first": 10310,
+    "last": 10415,
+    "text": "Elpis substitui a Virtude mortal como Âncora. Representa a faceta da humanidade que o Promethean espera compreender e internalizar (por meio de Testemunhar e Agir). Exemplos: Determinação, Empatia, Medo, Fúria, Inspiração, Alegria, Amor, Tristeza, Dor, Gratidão."
+  },
+  "Tormento": {
+    "first": 10416,
+    "last": 10505,
+    "text": "Tormento substitui o Vício mortal como Âncora. Representa o lado alienígena, doloroso ou obsessivo que o Promethean luta para superar. Exemplos: Alienado, Desajeitado, Desânimo, Lógico, Impiedoso, Metódico, Obsessão, Paranoia, Paixão, Ingênuo."
+  },
+  "Transmutações": {
+    "first": 11474,
+    "last": 11636,
+    "text": "Na 2ª edição, cada Transmutação reúne 4 Alambiques (Alembics). Na criação, o personagem escolhe 1 Alambique de cada uma das 2 Transmutações concedidas pelo seu Refinamento inicial. Transmutações fora do Refinamento são aprendidas depois com Vitríolo/Experiência."
+  },
+  "Frankenstein": {
+    "first": 9550,
+    "last": 9560,
+    "text": "Linhagem dos Desgraçados (The Wretched). Criados por meio de carne costurada e relâmpagos, de humor colérico. Dádivas: Força do Titã (Titan's Strength) ou Peças de Reposição (Spare Parts)."
+  },
+  "Galateia": {
+    "first": 9560,
+    "last": 9570,
+    "text": "Linhagem das Musas (The Muses). Esculpidos para serem belos e inspiradores, de humor sanguíneo. Dádivas: Aspecto Sobrenatural (Unearthly Mein) ou Musa Simbiótica (Symbiotic Muse)."
+  },
+  "Osíris": {
+    "first": 9570,
+    "last": 9580,
+    "text": "Linhagem dos Renascidos (Osirans). Trazidos de volta da morte por rituais e preservação, ligados à linha entre vida e morte. Dádivas: Revivificação (Revivification) ou Língua de Cadáver (Corpse Tongue)."
+  },
+  "Tammuz": {
+    "first": 9580,
+    "last": 9590,
+    "text": "Linhagem dos Golens. Moldados em barro, pedra ou terra e animados pela força da palavra. Dádivas: Coração de Barro (Heart of Clay) ou Inscrição (Inscription)."
+  },
+  "Ulgan": {
+    "first": 9590,
+    "last": 9600,
+    "text": "Linhagem dos Riven/Xamânicos. Destroçados e religados ao mundo espiritual e ao Crepúsculo. Dádivas: Fluidez do Crepúsculo (Twilight Fluidity) ou Carne Efêmera (Ephemeral Flesh)."
+  },
+  "Sem Carne": {
+    "first": 9543,
+    "last": 9555,
+    "text": "Linhagem Unfleshed (máquinas, autômatos, bonecos e imitações artificiais da vida despertadas pelo Fogo Divino). Dádivas: Coração de Aço (Heart of Steel) ou A Alma Está no Software (The Soul is in the Software)."
+  },
+  "Extempore": {
+    "first": 9595,
+    "last": 9605,
+    "text": "Não é uma Linhagem formal, mas um termo para Criados acidentais e únicos, com conexão instável ao Fogo Divino. Podem criar uma Dádiva própria com o Narrador ou adaptar uma das Dádivas das outras Linhagens."
+  },
+  "Aurum": {
+    "first": 4567,
+    "last": 4570,
+    "text": "Refinamento do Ouro — os Mímicos (Básico). Esperam o dia em que o rosto no espelho seja o mesmo rosto na multidão. Transmutações: Engano e Mesmerizar."
+  },
+  "Cuprum": {
+    "first": 4797,
+    "last": 4800,
+    "text": "Refinamento do Cobre — os Párias (Básico). Buscam autoconhecimento e domínio interior na solidão. Transmutações: Metamorfose e Sensorium."
+  },
+  "Ferrum": {
+    "first": 5040,
+    "last": 5045,
+    "text": "Refinamento do Ferro — os Titãs (Básico). Purificação acima de tudo; fazem da própria vida um cadinho e das fraquezas escória. Transmutações: Corporeum e Vitalidade."
+  },
+  "Plumbum": {
+    "first": 5259,
+    "last": 5265,
+    "text": "Refinamento do Chumbo — os Originistas (Básico). Fazem engenharia reversa de si mesmos para descobrir a própria inumanidade e o que descartar. Transmutações: Inquietação e Saturninus."
+  },
+  "Stannum": {
+    "first": 5589,
+    "last": 5595,
+    "text": "Refinamento do Estanho — as Fúrias (Básico). No centro da loucura encontram clareza; soltam a tempestade para achar seu olho. Transmutações: Eletrificação e Inquietação."
+  },
+  "Aes": {
+    "first": 5763,
+    "last": 5770,
+    "text": "Refinamento do Bronze (Complexo). Focado em altruísmo, irmandade e apoio mútuo dentro do Bando. Transmutações: Benefício e Corporeum."
+  },
+  "Argentum": {
+    "first": 6077,
+    "last": 6085,
+    "text": "Refinamento da Prata (Complexo). Volta-se à percepção sutil e ao mundo dos espíritos e fantasmas. Transmutações: Sensorium e Spiritus."
+  },
+  "Cobalus": {
+    "first": 6315,
+    "last": 6322,
+    "text": "Refinamento do Cobalto (Complexo). Estuda a corrupção, os vícios e o lado sombrio do convívio humano. Transmutações: Contaminação e Mesmerizar."
+  },
+  "Mercurius": {
+    "first": 6532,
+    "last": 6540,
+    "text": "Refinamento do Mercúrio — os Ofídios (Complexo). Explora o próprio Pyros e os fundamentos alquímicos da matéria. Transmutações: Alquimicus e Vulcanus."
+  },
+  "Phosphorum": {
+    "first": 6739,
+    "last": 6747,
+    "text": "Refinamento do Fósforo (Complexo). Abraça o papel de portador de luz e inspiração intensa entre os mortais. Transmutações: Luciferus e Vulcanus."
+  },
+  "Força do Titã": {
+    "first": 10545,
+    "last": 10555,
+    "text": "Dádiva Frankenstein (Titan's Strength). Contrai os músculos além do normal para eficiência máxima. Em qualquer ação usando o Atributo Força, 3 sucessos contam como sucesso excepcional em vez de 5."
+  },
+  "Peças de Reposição": {
+    "first": 10556,
+    "last": 10595,
+    "text": "Dádiva Frankenstein (Spare Parts). Permite enxertar tecido recente (morto/separado há até 6h por círculo de Azoth) com ação estendida de Inteligência + Medicina (30 min por rolagem; −2 com ferramentas improvisadas) para curar dano (1 sucesso por qualquer contundente, 1 a cada 2 letais, 2 por agravado) ou realocar pontos entre Atributos Físicos (2 × nível desejado; cosméticos = 5 sucessos). Termina gastando 1 Pyros."
+  },
+  "Aspecto Sobrenatural": {
+    "first": 10600,
+    "last": 10615,
+    "text": "Dádiva Galateia (Unearthly Mein). Escolha Presença ou Manipulação na criação. Em qualquer ação com o Atributo escolhido, 3 sucessos contam como sucesso excepcional em vez de 5."
+  },
+  "Musa Simbiótica": {
+    "first": 10616,
+    "last": 10640,
+    "text": "Dádiva Galateia (Symbiotic Muse). Escolha um método íntimo de inspiração (beijo, dança, poema, luta etc.). Com uma ação instantânea conectando-se a um humano, ele recebe +3 no teste ao agir conforme a inspiração, e o Promethean recupera 1 Força de Vontade ou Pyros (à escolha), independentemente do sucesso do mortal."
+  },
+  "Revivificação": {
+    "first": 10641,
+    "last": 10665,
+    "text": "Dádiva Osíris (Revivification). Quando morre, pode ativar para retornar à vida recuperando Vitalidade igual ao seu Azoth. Recebe uma Condição Persistente ligada à forma como morreu (ex.: membro mumificado)."
+  },
+  "Língua de Cadáver": {
+    "first": 10666,
+    "last": 10685,
+    "text": "Dádiva Osíris (Corpse Tongue). Falando com um cadáver, gaste 1 Pyros e role Manipulação + Ocultismo. Para cada sucesso, pode fazer uma pergunta de sim ou não ao cadáver. Funciona apenas uma vez por cadáver."
+  },
+  "Coração de Barro": {
+    "first": 10686,
+    "last": 10700,
+    "text": "Dádiva Tammuz (Heart of Clay). Em qualquer teste com Autocontrole, Perseverança ou Vigor, 3 sucessos contam como sucesso excepcional em vez de 5. Não se aplica a testes de Surpresa, mas vale para Percepção."
+  },
+  "Inscrição": {
+    "first": 10701,
+    "last": 10725,
+    "text": "Dádiva Tammuz (Inscription). Defina o significado da marca e escolha 3 Habilidades ressonantes. Uma vez por capítulo por Habilidade, pode gastar 1 Pyros para adicionar +3 dados à parada."
+  },
+  "Fluidez do Crepúsculo": {
+    "first": 10726,
+    "last": 10742,
+    "text": "Dádiva Ulgan (Twilight Fluidity). Escolha um Atributo de Refinamento (Destreza, Manipulação ou Raciocínio). Em qualquer ação com esse Atributo, 3 sucessos contam como sucesso excepcional em vez de 5."
+  },
+  "Carne Efêmera": {
+    "first": 10743,
+    "last": 10762,
+    "text": "Dádiva Ulgan (Ephemeral Flesh). Gaste 1 Pyros para perceber e interagir com fantasmas e espíritos no Crepúsculo como se fossem materiais (apenas com o corpo nu; objetos carregados/vestidos não afetam o Crepúsculo)."
+  },
+  "Coração de Aço": {
+    "first": 10763,
+    "last": 10778,
+    "text": "Dádiva Sem Carne (Heart of Steel). Sempre que receber uma Condição proveniente de uma ação Social (falha dramática, sucesso excepcional ou ação estendida), o jogador pode escolher qual Condição recebe."
+  },
+  "A Alma Está no Software": {
+    "first": 10779,
+    "last": 10815,
+    "text": "Dádiva Sem Carne (The Soul is in the Software). Gaste 1 Pyros e marque pontos de Vitalidade como dano agravado para destacar uma parte menor do corpo (Tamanho = Vitalidade gasta). A parte destacada age com a mente do Promethean (Atributos −1, mantendo Transmutações e Pyros), enquanto o corpo principal age apenas por instinto (Inteligência 0, demais Atributos −1, sem Transmutações ou Pyros)."
+  }
+}
