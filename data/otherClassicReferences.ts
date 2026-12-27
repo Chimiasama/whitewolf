@@ -14,10 +14,12 @@ import { revisedMeritCatalog as darkness2Merits } from './darkness2MeritRules';
 import darkness1Excerpts from './darkness1BookExcerpts.json' with { type: 'json' };
 import darkness1ScannedExcerpts from './darkness1ScannedExcerpts.json' with { type: 'json' };
 import darkness1SecondSightJson from './darkness1SecondSight.json' with { type: 'json' };
+import darkness1ReliquaryJson from './darkness1Reliquary.json' with { type: 'json' };
 import { darkness1Label } from './darkness1Labels';
 import { darkness1Merits } from './darkness1Merits';
 
 const darkness1SecondSight = darkness1SecondSightJson as Record<string, { first: number; last: number; group: string; text: string }>;
+const darkness1Reliquary = darkness1ReliquaryJson as Record<string, { first: number; last: number; group: string; text: string }>;
 import { requiem1ReferenceNote } from './requiem1ReferenceNotes';
 import excerpts from './otherClassicBookExcerpts';
 import requiem1Pt from '../docs/traducoes/requiem-1.json' with { type: 'json' };
@@ -161,6 +163,15 @@ export function otherReference(edition: OtherEdition, name: string, locale: 'pt'
         text: entry.text,
         language: 'pt-BR',
         source: `World of Darkness — Second Sight · ${entry.group} · linhas ${entry.first}–${entry.last}`,
+      };
+    }
+    if (Object.hasOwn(darkness1Reliquary, name)) {
+      const entry = darkness1Reliquary[name];
+      return {
+        title: name,
+        text: entry.text,
+        language: 'pt-BR',
+        source: `World of Darkness — Reliquary · ${entry.group} · linhas ${entry.first}–${entry.last}`,
       };
     }
   }
