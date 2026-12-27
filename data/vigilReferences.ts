@@ -1,9 +1,11 @@
 import { vigilCatalogOrganization, vigilTactics } from './vigilCatalog';
 import vigilPowerTextsJson from './vigilPowerTexts.json' with { type: 'json' };
+import vigil1CCJson from './vigil1CompactsConspiracies.json' with { type: 'json' };
 import slasherPowerTextsJson from './slasherPowerTexts.json' with { type: 'json' };
 import { professions, slasherTraits, undertakingOf, type VigilEdition } from '../lib/vigil';
 
 type VigilPowerText = { line: number; text: string };
+type VigilSupplementText = { first: number; last: number; group: string; text: string };
 type SlasherText = { first: number; last: number; text: string };
 const vigilPowerTexts = vigilPowerTextsJson as {
   vigil1Endowments: Record<string, VigilPowerText>;
@@ -11,6 +13,7 @@ const vigilPowerTexts = vigilPowerTextsJson as {
   vigil2Endowments: Record<string, VigilPowerText>;
   vigil2Tactics: Record<string, VigilPowerText>;
 };
+const vigil1CC = vigil1CCJson as Record<string, VigilSupplementText>;
 const slasherPowerTexts = slasherPowerTextsJson as {
   undertakings: Record<string, SlasherText>;
   traits: Record<string, SlasherText>;
@@ -62,6 +65,15 @@ export function vigilReference(edition: VigilEdition, title: string) {
       : second ? 'Hunter: The Vigil 2ª edição · Táticas, pp. 154–161' : 'Hunter: The Vigil 1ª edição · Táticas, pp. 211–228';
     if (entry) sourceUrl = `${second ? VIGIL2_DOC_URL : VIGIL1_DOC_URL}#L${entry.line}`;
     text = 'Tática da célula.' + (entry ? `\n\n${entry.text}` : '');
+  }
+  if (edition === 'vigil1' && !text && Object.hasOwn(vigil1CC, title)) {
+    const entry = vigil1CC[title];
+    return {
+      title,
+      text: entry.text,
+      source: `Hunter: The Vigil 1ª edição — Compacts and Conspiracies · ${entry.group} · linhas ${entry.first}–${entry.last}`,
+      language: 'pt-BR' as const,
+    };
   }
   return text ? { title, text, source, ...(sourceUrl ? { sourceUrl } : {}), language: 'pt-BR' as const } : undefined;
 }
