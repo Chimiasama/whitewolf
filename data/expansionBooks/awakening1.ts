@@ -1,9 +1,10 @@
 import { awakeningOrders, awakeningPaths, awakeningXp } from '../awakening1';
 import bookData from './awakening1Catalog.json' with { type: 'json' };
+import legaciesData from './awakening1Legacies.json' with { type: 'json' };
 
 const book = 'Mago: O Despertar · 1ª edição';
 const reference = (line: number, text: string) => ({ line, text, book });
-const refs: Record<string, { line:number; text:string; book:string }> = { ...bookData.refs };
+const refs: Record<string, { line:number; text:string; book:string }> = { ...bookData.refs, ...legaciesData };
 Object.assign(refs, {
   Arcanos: reference(2803, 'O personagem recebe dois círculos num Arcano, dois círculos num segundo Arcano e um círculo num terceiro Arcano. Dois desses Arcanos precisam ser os Arcanos Regentes de sua Senda. Por último, o personagem recebe mais um círculo que ele poderá colocar onde quiser.'),
   Clássicos: reference(2825, 'Invista seis círculos em Clássicos. O índice de um Clássico é igual ao índice mais alto do Arcano necessário para lançá-lo. Nenhum dos Arcanos exigidos pelo Clássico pode ultrapassar o índice do personagem.'),
