@@ -13,7 +13,7 @@ async function resources(page) {
     .getByRole("button", { name: "Vínculos e recursos", exact: false })
     .click();
 }
-test("sistema de temas em 2 eixos (claro/escuro + 6 temas), persistência e mobile sem overflow", async ({
+test("sistema de temas em 2 eixos (claro/escuro + 11 temas), persistência e mobile sem overflow", async ({
   page,
 }, info) => {
   await page.goto("/");
@@ -23,10 +23,22 @@ test("sistema de temas em 2 eixos (claro/escuro + 6 temas), persistência e mobi
   await expect(page.locator(".theme-sticker")).toHaveCount(0);
 
   const select = page.getByLabel("Tema visual");
-  expect(await select.locator("option").count()).toBe(6);
+  expect(await select.locator("option").count()).toBe(11);
 
   // Switch between themes and color modes independently
-  for (const theme of ["vampire", "werewolf", "mage", "changeling", "wraith", "limpo"] as const) {
+  for (const theme of [
+    "vampire",
+    "werewolf",
+    "mage",
+    "changeling",
+    "wraith",
+    "geist",
+    "demon",
+    "promethean",
+    "mummy",
+    "hunter",
+    "limpo",
+  ] as const) {
     await select.selectOption(theme);
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     if (theme === "limpo") {
@@ -43,10 +55,10 @@ test("sistema de temas em 2 eixos (claro/escuro + 6 temas), persistência e mobi
   await expect(page.locator("html")).toHaveAttribute("data-theme", "vampire");
   await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
 
-  // Theme explorer modal shows all 6 themes with Claro/Escuro previews
+  // Theme explorer modal shows all 11 themes with Claro/Escuro previews
   await page.getByRole("button", { name: "Explorar temas ilustrados" }).click();
   const modal = page.getByRole("dialog");
-  await expect(modal.getByRole("radio")).toHaveCount(6);
+  await expect(modal.getByRole("radio")).toHaveCount(11);
   await modal.getByRole("radio", { name: "Lobisomem", exact: false }).check();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "werewolf");
   await page.keyboard.press("Escape");

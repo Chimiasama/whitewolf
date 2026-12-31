@@ -71,7 +71,7 @@ export function pdfThemeColors(themeId: ThemeId): {
   ink: [number, number, number];
   muted: [number, number, number];
   line: [number, number, number];
-  ornament: 'none' | 'gothic' | 'woodland' | 'arcane' | 'fae' | 'stygian';
+  ornament: 'none' | 'gothic' | 'woodland' | 'arcane' | 'fae' | 'stygian' | 'sepulchral' | 'infernal' | 'alchemical' | 'solar' | 'vigil';
 } {
   const { pdf } = getThemePalette(themeId);
   const tuple = (c: RgbColor): [number, number, number] => [c[0], c[1], c[2]];
@@ -168,6 +168,71 @@ export function drawThemedHeadingRule(
     // Hollow chain-link rings flanking the heading rule
     doc.ellipse(xLeft + 2, y + 2, 1.5, 0.9, 'S');
     doc.ellipse(xRight - 2, y + 2, 1.5, 0.9, 'S');
+    return;
+  }
+  if (c.ornament === 'sepulchral') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.32);
+    doc.line(xLeft + 4, y + 2, xRight - 4, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.22);
+    doc.circle(xLeft + 1.6, y + 2, 1.0, 'S');
+    doc.circle(xRight - 1.6, y + 2, 1.0, 'S');
+    doc.setFillColor(...c.secondary);
+    doc.circle(xLeft + 1.6, y + 2, 0.35, 'F');
+    doc.circle(xRight - 1.6, y + 2, 0.35, 'F');
+    return;
+  }
+  if (c.ornament === 'infernal') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.34);
+    doc.line(xLeft + 3, y + 2, xRight - 3, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.22);
+    doc.line(xLeft + 6, y + 3.1, xRight - 6, y + 3.1);
+    doc.rect(xLeft, y + 1.1, 1.8, 1.8, 'S');
+    doc.rect(xRight - 1.8, y + 1.1, 1.8, 1.8, 'S');
+    return;
+  }
+  if (c.ornament === 'alchemical') {
+    const mid = (xLeft + xRight) / 2;
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.32);
+    doc.line(xLeft + 2, y + 2, mid - 2.6, y + 2);
+    doc.line(mid + 2.6, y + 2, xRight - 2, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.24);
+    doc.circle(mid, y + 2, 1.3, 'S');
+    doc.line(xLeft + 0.6, y + 0.8, xLeft + 0.6, y + 3.2);
+    doc.line(xRight - 0.6, y + 0.8, xRight - 0.6, y + 3.2);
+    return;
+  }
+  if (c.ornament === 'solar') {
+    const mid = (xLeft + xRight) / 2;
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.32);
+    doc.line(xLeft + 2, y + 2, mid - 3.2, y + 2);
+    doc.line(mid + 3.2, y + 2, xRight - 2, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.22);
+    doc.line(xLeft + 5, y + 3, xRight - 5, y + 3);
+    doc.setFillColor(...c.secondary);
+    doc.circle(mid, y + 2, 1.0, 'F');
+    doc.line(mid - 2.6, y + 2, mid - 1.4, y + 1.1);
+    doc.line(mid + 2.6, y + 2, mid + 1.4, y + 1.1);
+    return;
+  }
+  if (c.ornament === 'vigil') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.34);
+    doc.line(xLeft + 3, y + 2, xRight - 3, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.28);
+    // Minimal iron crosshair ticks at edges
+    for (const dx of [xLeft + 1.2, xRight - 1.2]) {
+      doc.line(dx - 1, y + 2, dx + 1, y + 2);
+      doc.line(dx, y + 0.9, dx, y + 3.1);
+    }
     return;
   }
   doc.setDrawColor(...c.line);

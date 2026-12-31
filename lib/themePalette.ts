@@ -1,5 +1,16 @@
 export type ColorMode = 'light' | 'dark';
-export type ThemeId = 'limpo' | 'vampire' | 'werewolf' | 'mage' | 'changeling' | 'wraith';
+export type ThemeId =
+  | 'limpo'
+  | 'vampire'
+  | 'werewolf'
+  | 'mage'
+  | 'changeling'
+  | 'wraith'
+  | 'geist'
+  | 'demon'
+  | 'promethean'
+  | 'mummy'
+  | 'hunter';
 export type SheetThemeOverride = 'app' | ThemeId;
 
 export type RgbColor = readonly [number, number, number];
@@ -38,7 +49,18 @@ export interface ThemePdfConfig {
   muted: RgbColor;
   line: RgbColor;
   panelFill: RgbColor;
-  ornament: 'none' | 'gothic' | 'woodland' | 'arcane' | 'fae' | 'stygian';
+  ornament:
+    | 'none'
+    | 'gothic'
+    | 'woodland'
+    | 'arcane'
+    | 'fae'
+    | 'stygian'
+    | 'sepulchral'
+    | 'infernal'
+    | 'alchemical'
+    | 'solar'
+    | 'vigil';
 }
 
 export interface ThemePalette {
@@ -490,6 +512,371 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
       ornament: 'stygian',
     },
   },
+
+  geist: {
+    id: 'geist',
+    name: 'Geist',
+    subtitle: 'Crepúsculo Funerário',
+    description: 'Marfim-sálvia com verde-jade e latão no claro; obsidiana-petróleo com jade luminoso e lanternas no escuro.',
+    illustrated: true,
+    titleFont: 'Cinzel, serif',
+    light: {
+      bg: '#eef4f0',
+      panel: 'rgba(249, 253, 250, 0.94)',
+      panelDeep: 'rgba(226, 236, 230, 0.92)',
+      panelRaised: 'rgba(236, 244, 239, 0.96)',
+      ink: '#182b26',
+      muted: '#48635c',
+      line: '#8cad9f',
+      lineStrong: '#24755d',
+      accent: '#1d6b54',
+      accentFill: '#1e6953',
+      accentInk: '#f4fffb',
+      focus: '#9c782a',
+      shadow: '0 8px 26px rgba(24, 68, 56, 0.11)',
+      glow: 'inset 0 1px 0 rgba(255, 255, 255, 0.78)',
+      statBg: 'rgba(241, 248, 244, 0.94)',
+      statBorder: '#6fa08e',
+      badgeBg: 'rgba(30, 105, 83, 0.10)',
+      badgeBorder: '#9c782a',
+      bgImage: asset('themes/geist/bg-light.webp'),
+      bgOverlay: 'linear-gradient(180deg, rgba(242, 246, 243, 0.18), rgba(238, 244, 240, 0.30))',
+      stickerOpacity: 0.92,
+    },
+    dark: {
+      bg: '#081211',
+      panel: 'rgba(14, 31, 28, 0.90)',
+      panelDeep: 'rgba(8, 18, 17, 0.92)',
+      panelRaised: 'rgba(23, 49, 44, 0.92)',
+      ink: '#eaf6f1',
+      muted: '#a4c7bc',
+      line: '#356b5d',
+      lineStrong: '#c9a65a',
+      accent: '#7ee6c4',
+      accentFill: '#1d6854',
+      accentInk: '#f2fff9',
+      focus: '#e5c67a',
+      shadow: '0 12px 32px rgba(1, 8, 7, 0.64)',
+      glow: '0 0 24px rgba(42, 168, 132, 0.16), inset 0 1px 0 rgba(229, 198, 122, 0.16)',
+      statBg: 'rgba(16, 36, 33, 0.92)',
+      statBorder: '#468a77',
+      badgeBg: 'rgba(29, 104, 84, 0.28)',
+      badgeBorder: '#d8b468',
+      bgImage: asset('themes/geist/bg-dark.webp'),
+      bgOverlay: 'linear-gradient(180deg, rgba(8, 17, 16, 0.35), rgba(8, 17, 16, 0.47))',
+      stickerOpacity: 0.74,
+    },
+    stickers: {
+      tl: asset('themes/geist/sticker-tl.webp'),
+      br: asset('themes/geist/sticker-br.webp'),
+      altTl: 'Chave funerária de jade e latão',
+      altBr: 'Lanterna espectral verde-jade',
+    },
+    pdf: {
+      page1Bg: asset('themes/geist/pdf-p1.jpg'),
+      extraBg: asset('themes/geist/pdf-extra.jpg'),
+      fallbackBg: [245, 249, 246],
+      primary: [34, 104, 84],
+      secondary: [168, 134, 68],
+      ink: [24, 42, 38],
+      muted: [72, 98, 90],
+      line: [152, 180, 170],
+      panelFill: [250, 253, 251],
+      ornament: 'sepulchral',
+    },
+  },
+
+  demon: {
+    id: 'demon',
+    name: 'Demônio',
+    subtitle: 'Código Infernal',
+    description: 'Pergaminho âmbar com cobre queimado no claro; grafite-obsidiana com brasa dourada e engrenagens no escuro.',
+    illustrated: true,
+    titleFont: 'Cinzel, serif',
+    light: {
+      bg: '#f5eee6',
+      panel: 'rgba(253, 249, 244, 0.94)',
+      panelDeep: 'rgba(235, 224, 212, 0.92)',
+      panelRaised: 'rgba(244, 235, 225, 0.96)',
+      ink: '#2a1c16',
+      muted: '#6b4e40',
+      line: '#bfa18c',
+      lineStrong: '#9a4c22',
+      accent: '#9a451c',
+      accentFill: '#94431d',
+      accentInk: '#fff7f0',
+      focus: '#a87424',
+      shadow: '0 8px 26px rgba(82, 40, 18, 0.12)',
+      glow: 'inset 0 1px 0 rgba(255, 246, 234, 0.78)',
+      statBg: 'rgba(248, 241, 233, 0.94)',
+      statBorder: '#b0866a',
+      badgeBg: 'rgba(148, 67, 29, 0.10)',
+      badgeBorder: '#9a4c22',
+      bgImage: asset('themes/demon/bg-light.webp'),
+      bgOverlay: 'linear-gradient(180deg, rgba(247, 241, 234, 0.18), rgba(243, 235, 226, 0.30))',
+      stickerOpacity: 0.92,
+    },
+    dark: {
+      bg: '#100c0a',
+      panel: 'rgba(26, 20, 17, 0.90)',
+      panelDeep: 'rgba(15, 11, 10, 0.92)',
+      panelRaised: 'rgba(42, 31, 25, 0.92)',
+      ink: '#f6ede4',
+      muted: '#cbb29f',
+      line: '#6b4936',
+      lineStrong: '#d4964c',
+      accent: '#f5a962',
+      accentFill: '#96461f',
+      accentInk: '#fff7f0',
+      focus: '#f2ca78',
+      shadow: '0 12px 32px rgba(4, 2, 1, 0.66)',
+      glow: '0 0 24px rgba(196, 102, 42, 0.17), inset 0 1px 0 rgba(242, 202, 120, 0.16)',
+      statBg: 'rgba(30, 22, 19, 0.92)',
+      statBorder: '#8c5d3e',
+      badgeBg: 'rgba(150, 70, 31, 0.28)',
+      badgeBorder: '#e2a85c',
+      bgImage: asset('themes/demon/bg-dark.webp'),
+      bgOverlay: 'linear-gradient(180deg, rgba(15, 12, 11, 0.36), rgba(15, 12, 11, 0.48))',
+      stickerOpacity: 0.74,
+    },
+    stickers: {
+      tl: asset('themes/demon/sticker-tl.webp'),
+      br: asset('themes/demon/sticker-br.webp'),
+      altTl: 'Selo mecânico quebrado de cobre',
+      altBr: 'Engrenagens de latão e brasas',
+    },
+    pdf: {
+      page1Bg: asset('themes/demon/pdf-p1.jpg'),
+      extraBg: asset('themes/demon/pdf-extra.jpg'),
+      fallbackBg: [249, 245, 238],
+      primary: [142, 72, 34],
+      secondary: [182, 128, 56],
+      ink: [40, 26, 20],
+      muted: [104, 76, 62],
+      line: [192, 164, 142],
+      panelFill: [253, 249, 244],
+      ornament: 'infernal',
+    },
+  },
+
+  promethean: {
+    id: 'promethean',
+    name: 'Promethean',
+    subtitle: 'Forja Alquímica',
+    description: 'Pergaminho-areia com bronze e carvão no claro; ferro forjado escuro com cobre incandescente e prata no escuro.',
+    illustrated: true,
+    titleFont: 'Cinzel, serif',
+    light: {
+      bg: '#f2eee9',
+      panel: 'rgba(252, 250, 247, 0.94)',
+      panelDeep: 'rgba(232, 226, 219, 0.92)',
+      panelRaised: 'rgba(241, 236, 230, 0.96)',
+      ink: '#242220',
+      muted: '#5e5852',
+      line: '#b4a89a',
+      lineStrong: '#7e5832',
+      accent: '#7a522c',
+      accentFill: '#7a522c',
+      accentInk: '#fffaf4',
+      focus: '#4f6478',
+      shadow: '0 8px 26px rgba(56, 46, 38, 0.11)',
+      glow: 'inset 0 1px 0 rgba(255, 255, 255, 0.78)',
+      statBg: 'rgba(245, 241, 236, 0.94)',
+      statBorder: '#9b8b7a',
+      badgeBg: 'rgba(122, 82, 44, 0.10)',
+      badgeBorder: '#7e5832',
+      bgImage: asset('themes/promethean/bg-light.webp'),
+      bgOverlay: 'linear-gradient(180deg, rgba(244, 241, 236, 0.18), rgba(240, 236, 230, 0.30))',
+      stickerOpacity: 0.92,
+    },
+    dark: {
+      bg: '#0f1012',
+      panel: 'rgba(24, 25, 29, 0.90)',
+      panelDeep: 'rgba(14, 15, 18, 0.92)',
+      panelRaised: 'rgba(36, 38, 44, 0.92)',
+      ink: '#f1ede8',
+      muted: '#b5ada4',
+      line: '#5c5854',
+      lineStrong: '#c99358',
+      accent: '#e8b67c',
+      accentFill: '#7c522c',
+      accentInk: '#fffaf4',
+      focus: '#b8ccde',
+      shadow: '0 12px 32px rgba(2, 2, 4, 0.66)',
+      glow: '0 0 24px rgba(176, 118, 62, 0.15), inset 0 1px 0 rgba(196, 208, 218, 0.14)',
+      statBg: 'rgba(27, 28, 33, 0.92)',
+      statBorder: '#746c64',
+      badgeBg: 'rgba(124, 82, 44, 0.26)',
+      badgeBorder: '#cf9e64',
+      bgImage: asset('themes/promethean/bg-dark.webp'),
+      bgOverlay: 'linear-gradient(180deg, rgba(15, 15, 17, 0.36), rgba(15, 15, 17, 0.48))',
+      stickerOpacity: 0.72,
+    },
+    stickers: {
+      tl: asset('themes/promethean/sticker-tl.webp'),
+      br: asset('themes/promethean/sticker-br.webp'),
+      altTl: 'Losango alquímico de bronze e prata',
+      altBr: 'Medalhão de cadinho forjado',
+    },
+    pdf: {
+      page1Bg: asset('themes/promethean/pdf-p1.jpg'),
+      extraBg: asset('themes/promethean/pdf-extra.jpg'),
+      fallbackBg: [247, 244, 239],
+      primary: [118, 82, 48],
+      secondary: [110, 122, 134],
+      ink: [36, 32, 28],
+      muted: [92, 86, 80],
+      line: [176, 166, 156],
+      panelFill: [252, 250, 247],
+      ornament: 'alchemical',
+    },
+  },
+
+  mummy: {
+    id: 'mummy',
+    name: 'Múmia',
+    subtitle: 'Areias Eternas',
+    description: 'Arenito marfim com dourado e lápis-lazúli no claro; noite-lápis profunda com ouro solar e turquesa no escuro.',
+    illustrated: true,
+    titleFont: 'Cinzel, serif',
+    light: {
+      bg: '#f7f1e1',
+      panel: 'rgba(253, 250, 242, 0.94)',
+      panelDeep: 'rgba(237, 227, 204, 0.92)',
+      panelRaised: 'rgba(246, 238, 219, 0.96)',
+      ink: '#24201a',
+      muted: '#665b48',
+      line: '#c4b184',
+      lineStrong: '#2c5698',
+      accent: '#285296',
+      accentFill: '#285296',
+      accentInk: '#fcfaf2',
+      focus: '#a87c1e',
+      shadow: '0 8px 26px rgba(62, 48, 20, 0.12)',
+      glow: 'inset 0 1px 0 rgba(255, 250, 232, 0.78)',
+      statBg: 'rgba(249, 243, 228, 0.94)',
+      statBorder: '#b49c64',
+      badgeBg: 'rgba(40, 82, 150, 0.10)',
+      badgeBorder: '#a87c1e',
+      bgImage: asset('themes/mummy/bg-light.webp'),
+      bgOverlay: 'linear-gradient(180deg, rgba(249, 243, 229, 0.18), rgba(245, 238, 220, 0.30))',
+      stickerOpacity: 0.92,
+    },
+    dark: {
+      bg: '#090e1a',
+      panel: 'rgba(16, 23, 44, 0.90)',
+      panelDeep: 'rgba(10, 14, 28, 0.92)',
+      panelRaised: 'rgba(26, 37, 68, 0.92)',
+      ink: '#f6f0e1',
+      muted: '#b9b8ce',
+      line: '#3d5688',
+      lineStrong: '#d9aa42',
+      accent: '#f2ca68',
+      accentFill: '#264d8e',
+      accentInk: '#fffbf0',
+      focus: '#7fd6e0',
+      shadow: '0 12px 32px rgba(2, 4, 12, 0.66)',
+      glow: '0 0 24px rgba(48, 96, 186, 0.18), inset 0 1px 0 rgba(242, 202, 104, 0.18)',
+      statBg: 'rgba(18, 27, 50, 0.92)',
+      statBorder: '#526fa4',
+      badgeBg: 'rgba(38, 77, 142, 0.28)',
+      badgeBorder: '#e2b64e',
+      bgImage: asset('themes/mummy/bg-dark.webp'),
+      bgOverlay: 'linear-gradient(180deg, rgba(10, 14, 26, 0.36), rgba(10, 14, 26, 0.48))',
+      stickerOpacity: 0.74,
+    },
+    stickers: {
+      tl: asset('themes/mummy/sticker-tl.webp'),
+      br: asset('themes/mummy/sticker-br.webp'),
+      altTl: 'Disco solar alado em ouro e lápis-lazúli',
+      altBr: 'Medalhão solar egípcio',
+    },
+    pdf: {
+      page1Bg: asset('themes/mummy/pdf-p1.jpg'),
+      extraBg: asset('themes/mummy/pdf-extra.jpg'),
+      fallbackBg: [250, 245, 232],
+      primary: [40, 78, 146],
+      secondary: [192, 148, 52],
+      ink: [36, 32, 24],
+      muted: [98, 86, 68],
+      line: [190, 174, 136],
+      panelFill: [253, 250, 242],
+      ornament: 'solar',
+    },
+  },
+
+  hunter: {
+    id: 'hunter',
+    name: 'Caçador',
+    subtitle: 'Vigília Noturna',
+    description: 'Papel-crônica quente com grafite e âmbar no claro; aço-noite com âmbar de lamparina e brasa discreta no escuro.',
+    illustrated: true,
+    titleFont: 'Cinzel, serif',
+    light: {
+      bg: '#f2efe9',
+      panel: 'rgba(252, 250, 247, 0.94)',
+      panelDeep: 'rgba(232, 228, 221, 0.92)',
+      panelRaised: 'rgba(241, 237, 231, 0.96)',
+      ink: '#1f242b',
+      muted: '#555d68',
+      line: '#aeb3ba',
+      lineStrong: '#485260',
+      accent: '#9c5a18',
+      accentFill: '#3b4654',
+      accentInk: '#f8fafc',
+      focus: '#b56c1c',
+      shadow: '0 8px 26px rgba(32, 38, 48, 0.11)',
+      glow: 'inset 0 1px 0 rgba(255, 255, 255, 0.78)',
+      statBg: 'rgba(245, 242, 238, 0.94)',
+      statBorder: '#8d949e',
+      badgeBg: 'rgba(156, 90, 24, 0.10)',
+      badgeBorder: '#9c5a18',
+      bgImage: asset('themes/hunter/bg-light.webp'),
+      bgOverlay: 'linear-gradient(180deg, rgba(244, 241, 236, 0.18), rgba(240, 236, 230, 0.30))',
+      stickerOpacity: 0.92,
+    },
+    dark: {
+      bg: '#0c0f13',
+      panel: 'rgba(21, 25, 31, 0.90)',
+      panelDeep: 'rgba(12, 15, 19, 0.92)',
+      panelRaised: 'rgba(32, 38, 47, 0.92)',
+      ink: '#edf1f6',
+      muted: '#a9b2be',
+      line: '#485363',
+      lineStrong: '#d4943e',
+      accent: '#f0b65e',
+      accentFill: '#455162',
+      accentInk: '#f8fafc',
+      focus: '#f2be6b',
+      shadow: '0 12px 32px rgba(2, 4, 7, 0.66)',
+      glow: '0 0 24px rgba(196, 128, 42, 0.14), inset 0 1px 0 rgba(240, 182, 94, 0.14)',
+      statBg: 'rgba(24, 28, 35, 0.92)',
+      statBorder: '#5d6878',
+      badgeBg: 'rgba(176, 114, 38, 0.22)',
+      badgeBorder: '#e2a24c',
+      bgImage: asset('themes/hunter/bg-dark.webp'),
+      bgOverlay: 'linear-gradient(180deg, rgba(13, 15, 18, 0.36), rgba(13, 15, 18, 0.48))',
+      stickerOpacity: 0.72,
+    },
+    stickers: {
+      tl: asset('themes/hunter/sticker-tl.webp'),
+      br: asset('themes/hunter/sticker-br.webp'),
+      altTl: 'Mira e chama âmbar da vigília',
+      altBr: 'Brasão de ferro e farol âmbar',
+    },
+    pdf: {
+      page1Bg: asset('themes/hunter/pdf-p1.jpg'),
+      extraBg: asset('themes/hunter/pdf-extra.jpg'),
+      fallbackBg: [247, 244, 239],
+      primary: [68, 76, 86],
+      secondary: [188, 124, 42],
+      ink: [30, 34, 40],
+      muted: [86, 92, 100],
+      line: [174, 178, 184],
+      panelFill: [252, 250, 247],
+      ornament: 'vigil',
+    },
+  },
 };
 
 export const THEME_LIST: ThemePalette[] = [
@@ -499,6 +886,11 @@ export const THEME_LIST: ThemePalette[] = [
   THEME_REGISTRY.mage,
   THEME_REGISTRY.changeling,
   THEME_REGISTRY.wraith,
+  THEME_REGISTRY.geist,
+  THEME_REGISTRY.demon,
+  THEME_REGISTRY.promethean,
+  THEME_REGISTRY.mummy,
+  THEME_REGISTRY.hunter,
 ];
 
 export function isThemeId(value: string | null | undefined): value is ThemeId {
@@ -508,7 +900,12 @@ export function isThemeId(value: string | null | undefined): value is ThemeId {
     value === 'werewolf' ||
     value === 'mage' ||
     value === 'changeling' ||
-    value === 'wraith'
+    value === 'wraith' ||
+    value === 'geist' ||
+    value === 'demon' ||
+    value === 'promethean' ||
+    value === 'mummy' ||
+    value === 'hunter'
   );
 }
 

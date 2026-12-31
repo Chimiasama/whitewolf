@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate painterly UI backgrounds, transparent corner stickers, and A4 PDF
 backgrounds (zero text) for the illustrated themes (vampire, werewolf, mage,
-changeling, wraith).
+changeling, wraith, geist, demon, promethean, mummy, hunter).
 
 Uses Pillow + deterministic noise/watercolor washes + crisp layered botanical
 and gothic vector-style geometry rendered at 2x supersampling for clean edges.
@@ -427,6 +427,121 @@ def draw_lantern(
     )
 
 
+def draw_key(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    s: float,
+    color: tuple[int, int, int, int],
+    highlight: tuple[int, int, int, int],
+) -> None:
+    """Draw a stylized antique bone/jade cemetery key (Geist)."""
+    # Ornate bow (top ring)
+    draw.ellipse((cx - 24 * s, cy - 66 * s, cx + 24 * s, cy - 18 * s), outline=color, width=max(2, int(7 * s)))
+    draw.ellipse((cx - 12 * s, cy - 54 * s, cx + 12 * s, cy - 30 * s), outline=highlight, width=max(1, int(3 * s)))
+    # Shaft
+    draw.line([(cx, cy - 18 * s), (cx, cy + 56 * s)], fill=color, width=max(2, int(7 * s)))
+    # Collar
+    draw.line([(cx - 14 * s, cy - 8 * s), (cx + 14 * s, cy - 8 * s)], fill=highlight, width=max(2, int(4 * s)))
+    # Teeth
+    draw.rectangle((cx, cy + 32 * s, cx + 22 * s, cy + 40 * s), fill=color)
+    draw.rectangle((cx, cy + 46 * s, cx + 16 * s, cy + 54 * s), fill=color)
+
+
+def draw_gear_seal(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    r: float,
+    copper: tuple[int, int, int, int],
+    dark: tuple[int, int, int, int],
+    teeth: int = 8,
+) -> None:
+    """Draw a mechanical/cryptic broken gear seal (Demon)."""
+    for i in range(teeth):
+        a = i * (2 * math.pi / teeth)
+        x0, y0 = cx + math.cos(a) * r * 0.72, cy + math.sin(a) * r * 0.72
+        x1, y1 = cx + math.cos(a) * r * 1.06, cy + math.sin(a) * r * 1.06
+        draw.line([(x0, y0), (x1, y1)], fill=copper, width=max(3, int(r * 0.20)))
+    draw.ellipse((cx - r * 0.84, cy - r * 0.84, cx + r * 0.84, cy + r * 0.84), fill=dark, outline=copper, width=max(2, int(r * 0.11)))
+    draw.ellipse((cx - r * 0.44, cy - r * 0.44, cx + r * 0.44, cy + r * 0.44), outline=copper, width=max(2, int(r * 0.06)))
+    draw_star(draw, cx, cy, r * 0.34, r * 0.12, copper, points=4, angle_offset=math.pi / 4)
+
+
+def draw_alchemical_diamond(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    r: float,
+    bronze: tuple[int, int, int, int],
+    silver: tuple[int, int, int, int],
+) -> None:
+    """Draw an alchemical crucible diamond + circle emblem (Promethean)."""
+    pts = [(cx, cy - r), (cx + r * 0.78, cy), (cx, cy + r), (cx - r * 0.78, cy)]
+    draw.polygon(pts, outline=bronze, width=max(2, int(r * 0.08)))
+    draw.ellipse((cx - r * 0.48, cy - r * 0.48, cx + r * 0.48, cy + r * 0.48), outline=silver, width=max(2, int(r * 0.06)))
+    # Horizontal alchemy line & stitch ticks
+    draw.line([(cx - r * 0.96, cy), (cx + r * 0.96, cy)], fill=bronze, width=max(2, int(r * 0.05)))
+    draw.line([(cx, cy - r * 0.46), (cx, cy + r * 0.46)], fill=silver, width=max(2, int(r * 0.05)))
+    draw.ellipse((cx - r * 0.12, cy - r * 0.12, cx + r * 0.12, cy + r * 0.12), fill=bronze)
+
+
+def draw_sun_disc(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    r: float,
+    gold: tuple[int, int, int, int],
+    lapis: tuple[int, int, int, int],
+) -> None:
+    """Draw a geometric solar disc with stylized wing chevrons (Mummy)."""
+    # Stylized wings left & right
+    for side in (-1, 1):
+        wing_outer = [
+            (cx + side * r * 0.72, cy - r * 0.22),
+            (cx + side * r * 1.95, cy - r * 0.34),
+            (cx + side * r * 1.65, cy + r * 0.08),
+            (cx + side * r * 1.32, cy + r * 0.24),
+            (cx + side * r * 0.72, cy + r * 0.26),
+        ]
+        draw.polygon(wing_outer, fill=lapis, outline=gold)
+        draw.line(
+            [(cx + side * r * 0.85, cy - r * 0.02), (cx + side * r * 1.62, cy - r * 0.10)],
+            fill=gold,
+            width=max(2, int(r * 0.08)),
+        )
+    # Solar disc
+    draw.ellipse((cx - r * 0.72, cy - r * 0.72, cx + r * 0.72, cy + r * 0.72), fill=gold, outline=lapis, width=max(2, int(r * 0.09)))
+    draw.ellipse((cx - r * 0.36, cy - r * 0.36, cx + r * 0.36, cy + r * 0.36), fill=lapis)
+    draw_star(draw, cx, cy, r * 0.24, r * 0.09, gold, points=8)
+
+
+def draw_vigil_crosshair(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    r: float,
+    iron: tuple[int, int, int, int],
+    amber: tuple[int, int, int, int],
+) -> None:
+    """Draw a hunter compass/vigil crosshair with central candle flame (Hunter)."""
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=iron, width=max(2, int(r * 0.09)))
+    draw.ellipse((cx - r * 0.72, cy - r * 0.72, cx + r * 0.72, cy + r * 0.72), outline=amber, width=max(2, int(r * 0.05)))
+    # Cardinal crosshair ticks
+    for ang in (0, math.pi / 2, math.pi, 3 * math.pi / 2):
+        x0, y0 = cx + math.cos(ang) * r * 0.36, cy + math.sin(ang) * r * 0.36
+        x1, y1 = cx + math.cos(ang) * r * 1.18, cy + math.sin(ang) * r * 1.18
+        draw.line([(x0, y0), (x1, y1)], fill=iron, width=max(2, int(r * 0.08)))
+    # Amber flame/spark at center
+    flame = [
+        (cx, cy - r * 0.38),
+        (cx + r * 0.18, cy - r * 0.04),
+        (cx, cy + r * 0.24),
+        (cx - r * 0.18, cy - r * 0.04),
+    ]
+    draw.polygon(flame, fill=amber)
+
+
 def generate_ui_backgrounds() -> None:
     w, h = 1600, 900
 
@@ -529,6 +644,106 @@ def generate_ui_backgrounds() -> None:
     img.alpha_composite(make_vignette(w, h, (3, 5, 8), 118))
     out = add_paper_grain(img, 4, 110)
     out.save(OUT / "wraith" / "bg-dark.webp", "WEBP", quality=86)
+
+    # --- GEIST LIGHT ---
+    img = Image.new("RGBA", (w, h), (242, 246, 243, 255))
+    watercolor_blob(img, 140, 120, 450, 310, (42, 132, 108), 46, 111, 86)
+    watercolor_blob(img, 1470, 130, 400, 280, (176, 142, 74), 38, 112, 86)
+    watercolor_blob(img, 170, 800, 440, 290, (54, 108, 96), 44, 113, 86)
+    watercolor_blob(img, 1450, 800, 430, 290, (36, 120, 98), 42, 114, 86)
+    img.alpha_composite(make_vignette(w, h, (42, 78, 68), 30))
+    out = add_paper_grain(img, 5, 115)
+    out.save(OUT / "geist" / "bg-light.webp", "WEBP", quality=86)
+
+    # --- GEIST DARK ---
+    img = Image.new("RGBA", (w, h), (8, 17, 16, 255))
+    watercolor_blob(img, 140, 120, 470, 320, (24, 114, 92), 88, 121, 90)
+    watercolor_blob(img, 1460, 140, 400, 290, (162, 124, 58), 52, 122, 92)
+    watercolor_blob(img, 170, 800, 450, 300, (18, 86, 74), 84, 123, 90)
+    watercolor_blob(img, 1440, 790, 450, 300, (32, 104, 86), 80, 124, 90)
+    img.alpha_composite(make_vignette(w, h, (2, 7, 7), 116))
+    out = add_paper_grain(img, 4, 116)
+    out.save(OUT / "geist" / "bg-dark.webp", "WEBP", quality=86)
+
+    # --- DEMON LIGHT ---
+    img = Image.new("RGBA", (w, h), (247, 241, 234, 255))
+    watercolor_blob(img, 140, 120, 450, 310, (176, 92, 42), 48, 131, 86)
+    watercolor_blob(img, 1470, 130, 400, 280, (112, 88, 72), 40, 132, 86)
+    watercolor_blob(img, 170, 800, 440, 290, (152, 74, 34), 44, 133, 86)
+    watercolor_blob(img, 1450, 800, 440, 290, (186, 128, 56), 40, 134, 86)
+    img.alpha_composite(make_vignette(w, h, (92, 56, 36), 32))
+    out = add_paper_grain(img, 5, 117)
+    out.save(OUT / "demon" / "bg-light.webp", "WEBP", quality=86)
+
+    # --- DEMON DARK ---
+    img = Image.new("RGBA", (w, h), (15, 12, 11, 255))
+    watercolor_blob(img, 140, 120, 470, 320, (156, 72, 30), 86, 141, 90)
+    watercolor_blob(img, 1460, 140, 400, 290, (176, 122, 48), 58, 142, 92)
+    watercolor_blob(img, 170, 800, 450, 300, (112, 48, 22), 84, 143, 90)
+    watercolor_blob(img, 1440, 790, 450, 300, (78, 62, 54), 76, 144, 90)
+    img.alpha_composite(make_vignette(w, h, (5, 4, 3), 118))
+    out = add_paper_grain(img, 4, 118)
+    out.save(OUT / "demon" / "bg-dark.webp", "WEBP", quality=86)
+
+    # --- PROMETHEAN LIGHT ---
+    img = Image.new("RGBA", (w, h), (244, 241, 236, 255))
+    watercolor_blob(img, 140, 120, 450, 310, (142, 98, 56), 46, 151, 86)
+    watercolor_blob(img, 1470, 130, 400, 280, (98, 108, 118), 42, 152, 86)
+    watercolor_blob(img, 170, 800, 440, 290, (124, 86, 48), 44, 153, 86)
+    watercolor_blob(img, 1450, 800, 440, 290, (88, 98, 108), 40, 154, 86)
+    img.alpha_composite(make_vignette(w, h, (72, 64, 56), 32))
+    out = add_paper_grain(img, 5, 119)
+    out.save(OUT / "promethean" / "bg-light.webp", "WEBP", quality=86)
+
+    # --- PROMETHEAN DARK ---
+    img = Image.new("RGBA", (w, h), (15, 15, 17, 255))
+    watercolor_blob(img, 140, 120, 470, 320, (132, 82, 42), 82, 161, 90)
+    watercolor_blob(img, 1460, 140, 400, 290, (86, 102, 118), 64, 162, 92)
+    watercolor_blob(img, 170, 800, 450, 300, (98, 62, 34), 80, 163, 90)
+    watercolor_blob(img, 1440, 790, 450, 300, (66, 78, 92), 74, 164, 90)
+    img.alpha_composite(make_vignette(w, h, (5, 5, 6), 118))
+    out = add_paper_grain(img, 4, 120)
+    out.save(OUT / "promethean" / "bg-dark.webp", "WEBP", quality=86)
+
+    # --- MUMMY LIGHT ---
+    img = Image.new("RGBA", (w, h), (249, 243, 229, 255))
+    watercolor_blob(img, 140, 120, 450, 310, (192, 146, 54), 48, 171, 86)
+    watercolor_blob(img, 1470, 130, 400, 280, (42, 82, 148), 44, 172, 86)
+    watercolor_blob(img, 170, 800, 440, 290, (38, 92, 142), 42, 173, 86)
+    watercolor_blob(img, 1450, 800, 440, 290, (186, 138, 52), 46, 174, 86)
+    img.alpha_composite(make_vignette(w, h, (112, 88, 46), 30))
+    out = add_paper_grain(img, 5, 121)
+    out.save(OUT / "mummy" / "bg-light.webp", "WEBP", quality=86)
+
+    # --- MUMMY DARK ---
+    img = Image.new("RGBA", (w, h), (10, 14, 26, 255))
+    watercolor_blob(img, 140, 120, 470, 320, (32, 68, 142), 92, 181, 90)
+    watercolor_blob(img, 1460, 140, 400, 290, (188, 142, 52), 58, 182, 92)
+    watercolor_blob(img, 170, 800, 450, 300, (24, 96, 118), 78, 183, 90)
+    watercolor_blob(img, 1440, 790, 450, 300, (156, 114, 42), 56, 184, 90)
+    img.alpha_composite(make_vignette(w, h, (3, 5, 11), 118))
+    out = add_paper_grain(img, 4, 122)
+    out.save(OUT / "mummy" / "bg-dark.webp", "WEBP", quality=86)
+
+    # --- HUNTER LIGHT ---
+    img = Image.new("RGBA", (w, h), (244, 241, 236, 255))
+    watercolor_blob(img, 140, 120, 450, 310, (82, 88, 96), 44, 191, 86)
+    watercolor_blob(img, 1470, 130, 400, 280, (184, 122, 42), 44, 192, 86)
+    watercolor_blob(img, 170, 800, 440, 290, (156, 86, 44), 38, 193, 86)
+    watercolor_blob(img, 1450, 800, 440, 290, (74, 82, 92), 42, 194, 86)
+    img.alpha_composite(make_vignette(w, h, (68, 64, 58), 32))
+    out = add_paper_grain(img, 5, 123)
+    out.save(OUT / "hunter" / "bg-light.webp", "WEBP", quality=86)
+
+    # --- HUNTER DARK ---
+    img = Image.new("RGBA", (w, h), (13, 15, 18, 255))
+    watercolor_blob(img, 140, 120, 470, 320, (54, 62, 74), 84, 201, 90)
+    watercolor_blob(img, 1460, 140, 400, 290, (176, 114, 38), 64, 202, 92)
+    watercolor_blob(img, 170, 800, 450, 300, (124, 56, 36), 66, 203, 90)
+    watercolor_blob(img, 1440, 790, 450, 300, (44, 52, 64), 80, 204, 90)
+    img.alpha_composite(make_vignette(w, h, (4, 5, 6), 118))
+    out = add_paper_grain(img, 4, 124)
+    out.save(OUT / "hunter" / "bg-dark.webp", "WEBP", quality=86)
 
 
 def generate_stickers() -> None:
@@ -695,6 +910,119 @@ def generate_stickers() -> None:
     for cx, cy, r in [(166, 562, 9), (558, 166, 9)]:
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(198, 226, 240, 235))
     im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "wraith" / "sticker-br.webp", "WEBP", quality=92)
+
+    # --- GEIST TOP-LEFT: Jade key + glowing spirit wisps + antique brass arc ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(72, 472), (62, 224), (192, 86), (474, 72)], (44, 128, 104, 230), 9)
+    draw_bezier_vine(d, [(118, 360), (168, 250), (268, 178)], (206, 168, 86, 220), 6)
+    draw_key(d, 168, 176, 1.45, (198, 162, 82, 240), (112, 214, 184, 235))
+    for cx, cy, r, col in [
+        (286, 148, 10, (124, 232, 198, 225)),
+        (366, 118, 8, (226, 192, 114, 220)),
+        (134, 322, 9, (124, 232, 198, 215)),
+        (476, 72, 9, (206, 168, 86, 235)),
+        (72, 476, 9, (44, 148, 118, 235)),
+    ]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col)
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "geist" / "sticker-tl.webp", "WEBP", quality=92)
+
+    # --- GEIST BOTTOM-RIGHT: Jade spirit lantern + brass rim ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(172, 562), (434, 562), (558, 434), (558, 172)], (206, 168, 86, 230), 9)
+    draw_chain_arc(d, 318, 318, 226, -24, 108, 10, (56, 152, 124, 225), (154, 234, 206, 235), link_r=15)
+    d.ellipse((310, 294, 490, 474), fill=(52, 186, 148, 52))
+    draw_lantern(d, 400, 392, 1.95, (192, 156, 78, 240), (96, 218, 182, 215), (226, 255, 244, 250))
+    for cx, cy, r in [(166, 562, 9), (558, 166, 9)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(206, 168, 86, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "geist" / "sticker-br.webp", "WEBP", quality=92)
+
+    # --- DEMON TOP-LEFT: Broken copper gear seal + circuit sparks ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(72, 472), (62, 224), (192, 86), (474, 72)], (188, 104, 46, 230), 9)
+    draw_bezier_vine(d, [(124, 344), (186, 260), (266, 210)], (226, 168, 72, 215), 5)
+    draw_gear_seal(d, 168, 168, 88, (218, 126, 56, 245), (38, 28, 24, 230), teeth=10)
+    for sx, sy, sr in [(332, 124, 15), (124, 336, 14), (272, 236, 11)]:
+        draw_star(d, sx, sy, sr, sr * 0.34, (242, 188, 86, 235), points=4)
+    for cx, cy, r in [(476, 72, 9), (72, 476, 9)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(218, 126, 56, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "demon" / "sticker-tl.webp", "WEBP", quality=92)
+
+    # --- DEMON BOTTOM-RIGHT: Interlocking brass seals + ember nodes ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(172, 562), (434, 562), (558, 434), (558, 172)], (218, 134, 58, 230), 9)
+    draw_gear_seal(d, 408, 396, 86, (226, 168, 72, 240), (34, 26, 24, 230), teeth=8)
+    draw_gear_seal(d, 318, 488, 48, (186, 94, 42, 235), (42, 28, 22, 225), teeth=6)
+    for cx, cy, r in [(166, 562, 9), (558, 166, 9), (492, 276, 8)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(238, 182, 82, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "demon" / "sticker-br.webp", "WEBP", quality=92)
+
+    # --- PROMETHEAN TOP-LEFT: Alchemical bronze diamond + silver stitches ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(72, 472), (62, 224), (192, 86), (474, 72)], (146, 104, 62, 230), 9)
+    draw_bezier_vine(d, [(118, 344), (192, 248), (272, 184)], (176, 188, 198, 215), 5)
+    draw_alchemical_diamond(d, 172, 172, 92, (206, 146, 78, 240), (196, 208, 218, 235))
+    for cx, cy, r in [(476, 72, 9), (72, 476, 9), (328, 118, 7), (122, 326, 7)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(206, 152, 84, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "promethean" / "sticker-tl.webp", "WEBP", quality=92)
+
+    # --- PROMETHEAN BOTTOM-RIGHT: Forged crucible emblem + sparks ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(172, 562), (434, 562), (558, 434), (558, 172)], (166, 178, 188, 225), 8)
+    d.ellipse((288, 280, 512, 504), fill=(36, 36, 40, 220), outline=(206, 146, 78, 235), width=6)
+    draw_alchemical_diamond(d, 400, 392, 82, (224, 162, 86, 245), (206, 218, 228, 235))
+    for sx, sy, sr in [(284, 474, 13), (484, 256, 14)]:
+        draw_star(d, sx, sy, sr, sr * 0.34, (242, 186, 96, 235), points=4)
+    for cx, cy, r in [(166, 562, 9), (558, 166, 9)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(206, 152, 84, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "promethean" / "sticker-br.webp", "WEBP", quality=92)
+
+    # --- MUMMY TOP-LEFT: Winged solar disc + lapis lazuli arc ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(72, 472), (62, 224), (192, 86), (474, 72)], (48, 88, 158, 230), 9)
+    draw_bezier_vine(d, [(118, 360), (176, 254), (274, 178)], (226, 178, 68, 225), 6)
+    draw_sun_disc(d, 194, 174, 58, (232, 184, 72, 245), (42, 78, 146, 235))
+    for sx, sy, sr in [(378, 118, 14), (118, 342, 14)]:
+        draw_star(d, sx, sy, sr, sr * 0.36, (238, 194, 82, 235), points=8)
+    for cx, cy, r in [(476, 72, 9), (72, 476, 9)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(232, 184, 72, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "mummy" / "sticker-tl.webp", "WEBP", quality=92)
+
+    # --- MUMMY BOTTOM-RIGHT: Lapis solar medallion + golden border ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(172, 562), (434, 562), (558, 434), (558, 172)], (226, 178, 68, 230), 9)
+    d.ellipse((288, 280, 512, 504), fill=(24, 48, 98, 225), outline=(232, 184, 72, 240), width=6)
+    draw_sun_disc(d, 400, 392, 52, (236, 192, 78, 245), (44, 96, 152, 235))
+    for cx, cy, r in [(166, 562, 9), (558, 166, 9)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(232, 184, 72, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "mummy" / "sticker-br.webp", "WEBP", quality=92)
+
+    # --- HUNTER TOP-LEFT: Vigil crosshair + amber candle spark ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(72, 472), (62, 224), (192, 86), (474, 72)], (92, 102, 114, 230), 9)
+    draw_bezier_vine(d, [(118, 352), (178, 250), (268, 184)], (218, 146, 54, 220), 5)
+    draw_vigil_crosshair(d, 172, 172, 86, (164, 174, 186, 240), (238, 166, 56, 245))
+    for cx, cy, r in [(476, 72, 9), (72, 476, 9), (332, 122, 6), (124, 336, 6)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(228, 158, 56, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "hunter" / "sticker-tl.webp", "WEBP", quality=92)
+
+    # --- HUNTER BOTTOM-RIGHT: Iron shield crest & amber beacon ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(172, 562), (434, 562), (558, 434), (558, 172)], (218, 146, 54, 225), 8)
+    d.ellipse((292, 284, 508, 500), fill=(32, 36, 44, 225), outline=(168, 178, 190, 235), width=6)
+    draw_vigil_crosshair(d, 400, 392, 76, (186, 196, 208, 240), (242, 172, 62, 245))
+    for cx, cy, r in [(166, 562, 9), (558, 166, 9)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(228, 158, 56, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "hunter" / "sticker-br.webp", "WEBP", quality=92)
 
 
 def generate_pdf_pages() -> None:
@@ -864,9 +1192,151 @@ def generate_pdf_pages() -> None:
     out = add_paper_grain(img, 3, 612)
     out.save(OUT / "wraith" / "pdf-extra.jpg", "JPEG", quality=84, optimize=True)
 
+    # === GEIST PDF PAGE 1 ===
+    img = Image.new("RGBA", (w, h), (245, 249, 246, 255))
+    watercolor_blob(img, 45, 45, 215, 215, (42, 132, 108), 50, 701, 56)
+    watercolor_blob(img, w - 45, 45, 210, 210, (176, 142, 74), 44, 702, 56)
+    watercolor_blob(img, 45, h - 45, 220, 220, (54, 108, 96), 48, 703, 56)
+    watercolor_blob(img, w - 45, h - 45, 220, 220, (36, 120, 98), 48, 704, 56)
+    d = ImageDraw.Draw(img)
+    d.rectangle((30, 30, w - 30, h - 30), outline=(38, 108, 88, 200), width=4)
+    d.rectangle((46, 46, w - 46, h - 46), outline=(176, 142, 74, 185), width=2)
+    for cx, cy, sx, sy in [(82, 82, 1, 1), (w - 82, 82, -1, 1), (82, h - 82, 1, -1), (w - 82, h - 82, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 40 * sx, cy + 160 * sy), (cx - 40 * sx, cy + 18 * sy), (cx + 150 * sx, cy - 40 * sy)], (44, 118, 96, 195), 3)
+        draw_key(d, cx - 8 * sx, cy - 6 * sy, 0.42, (168, 134, 68, 215), (48, 138, 112, 205))
+    draw_lantern(d, 174, 48, 0.36, (168, 134, 68, 195), (96, 198, 168, 175), (232, 255, 246, 220))
+    draw_lantern(d, w - 174, 48, 0.36, (168, 134, 68, 195), (96, 198, 168, 175), (232, 255, 246, 220))
+    out = add_paper_grain(img, 4, 711)
+    out.save(OUT / "geist" / "pdf-p1.jpg", "JPEG", quality=86, optimize=True)
+
+    # === GEIST PDF EXTRA ===
+    img = Image.new("RGBA", (w, h), (249, 251, 249, 255))
+    watercolor_blob(img, 30, 30, 140, 140, (42, 132, 108), 30, 705, 52)
+    watercolor_blob(img, w - 30, h - 30, 150, 150, (176, 142, 74), 28, 706, 54)
+    d = ImageDraw.Draw(img)
+    d.rectangle((32, 32, w - 32, h - 32), outline=(64, 128, 108, 140), width=2)
+    for cx, cy, sx, sy in [(56, 56, 1, 1), (w - 56, 56, -1, 1), (56, h - 56, 1, -1), (w - 56, h - 56, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 22 * sx, cy + 72 * sy), (cx - 20 * sx, cy - 16 * sy), (cx + 72 * sx, cy - 22 * sy)], (176, 142, 74, 175), 2)
+        d.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), fill=(48, 138, 112, 170))
+    out = add_paper_grain(img, 3, 712)
+    out.save(OUT / "geist" / "pdf-extra.jpg", "JPEG", quality=84, optimize=True)
+
+    # === DEMON PDF PAGE 1 ===
+    img = Image.new("RGBA", (w, h), (249, 245, 238, 255))
+    watercolor_blob(img, 45, 45, 215, 215, (172, 92, 42), 52, 801, 56)
+    watercolor_blob(img, w - 45, 45, 210, 210, (112, 88, 72), 44, 802, 56)
+    watercolor_blob(img, 45, h - 45, 220, 220, (148, 74, 34), 48, 803, 56)
+    watercolor_blob(img, w - 45, h - 45, 220, 220, (186, 128, 56), 46, 804, 56)
+    d = ImageDraw.Draw(img)
+    d.rectangle((30, 30, w - 30, h - 30), outline=(146, 76, 36, 205), width=4)
+    d.rectangle((46, 46, w - 46, h - 46), outline=(186, 132, 62, 185), width=2)
+    for cx, cy, sx, sy in [(82, 82, 1, 1), (w - 82, 82, -1, 1), (82, h - 82, 1, -1), (w - 82, h - 82, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 40 * sx, cy + 160 * sy), (cx - 40 * sx, cy + 18 * sy), (cx + 150 * sx, cy - 40 * sy)], (146, 78, 38, 195), 3)
+        draw_gear_seal(d, cx - 8 * sx, cy - 8 * sy, 26, (178, 102, 44, 215), (242, 232, 218, 200), teeth=8)
+    for dx in (176, w - 176):
+        draw_star(d, dx, 46, 10, 3.5, (186, 132, 62, 195), points=4)
+    out = add_paper_grain(img, 4, 811)
+    out.save(OUT / "demon" / "pdf-p1.jpg", "JPEG", quality=86, optimize=True)
+
+    # === DEMON PDF EXTRA ===
+    img = Image.new("RGBA", (w, h), (252, 249, 244, 255))
+    watercolor_blob(img, 30, 30, 140, 140, (172, 92, 42), 30, 805, 52)
+    watercolor_blob(img, w - 30, h - 30, 150, 150, (186, 128, 56), 28, 806, 54)
+    d = ImageDraw.Draw(img)
+    d.rectangle((32, 32, w - 32, h - 32), outline=(156, 98, 58, 140), width=2)
+    for cx, cy, sx, sy in [(56, 56, 1, 1), (w - 56, 56, -1, 1), (56, h - 56, 1, -1), (w - 56, h - 56, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 22 * sx, cy + 72 * sy), (cx - 20 * sx, cy - 16 * sy), (cx + 72 * sx, cy - 22 * sy)], (182, 118, 54, 175), 2)
+        d.ellipse((cx - 7, cy - 7, cx + 7, cy + 7), outline=(152, 82, 42, 175), width=2)
+    out = add_paper_grain(img, 3, 812)
+    out.save(OUT / "demon" / "pdf-extra.jpg", "JPEG", quality=84, optimize=True)
+
+    # === PROMETHEAN PDF PAGE 1 ===
+    img = Image.new("RGBA", (w, h), (247, 244, 239, 255))
+    watercolor_blob(img, 45, 45, 215, 215, (142, 98, 56), 48, 901, 56)
+    watercolor_blob(img, w - 45, 45, 210, 210, (98, 108, 118), 44, 902, 56)
+    watercolor_blob(img, 45, h - 45, 220, 220, (124, 86, 48), 46, 903, 56)
+    watercolor_blob(img, w - 45, h - 45, 220, 220, (88, 98, 108), 44, 904, 56)
+    d = ImageDraw.Draw(img)
+    d.rectangle((30, 30, w - 30, h - 30), outline=(118, 86, 52, 200), width=4)
+    d.rectangle((46, 46, w - 46, h - 46), outline=(124, 134, 144, 185), width=2)
+    for cx, cy, sx, sy in [(82, 82, 1, 1), (w - 82, 82, -1, 1), (82, h - 82, 1, -1), (w - 82, h - 82, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 40 * sx, cy + 160 * sy), (cx - 40 * sx, cy + 18 * sy), (cx + 150 * sx, cy - 40 * sy)], (118, 92, 62, 195), 3)
+        draw_alchemical_diamond(d, cx - 8 * sx, cy - 8 * sy, 28, (166, 114, 58, 215), (108, 122, 136, 205))
+    draw_alchemical_diamond(d, w // 2, 42, 14, (166, 114, 58, 195), (108, 122, 136, 185))
+    out = add_paper_grain(img, 4, 911)
+    out.save(OUT / "promethean" / "pdf-p1.jpg", "JPEG", quality=86, optimize=True)
+
+    # === PROMETHEAN PDF EXTRA ===
+    img = Image.new("RGBA", (w, h), (251, 249, 246, 255))
+    watercolor_blob(img, 30, 30, 140, 140, (142, 98, 56), 28, 905, 52)
+    watercolor_blob(img, w - 30, h - 30, 150, 150, (98, 108, 118), 28, 906, 54)
+    d = ImageDraw.Draw(img)
+    d.rectangle((32, 32, w - 32, h - 32), outline=(126, 112, 96, 140), width=2)
+    for cx, cy, sx, sy in [(56, 56, 1, 1), (w - 56, 56, -1, 1), (56, h - 56, 1, -1), (w - 56, h - 56, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 22 * sx, cy + 72 * sy), (cx - 20 * sx, cy - 16 * sy), (cx + 72 * sx, cy - 22 * sy)], (134, 104, 72, 175), 2)
+        d.ellipse((cx - 7, cy - 7, cx + 7, cy + 7), fill=(118, 128, 138, 165))
+    out = add_paper_grain(img, 3, 912)
+    out.save(OUT / "promethean" / "pdf-extra.jpg", "JPEG", quality=84, optimize=True)
+
+    # === MUMMY PDF PAGE 1 ===
+    img = Image.new("RGBA", (w, h), (250, 245, 232, 255))
+    watercolor_blob(img, 45, 45, 215, 215, (192, 146, 54), 52, 1001, 56)
+    watercolor_blob(img, w - 45, 45, 210, 210, (42, 82, 148), 46, 1002, 56)
+    watercolor_blob(img, 45, h - 45, 220, 220, (38, 92, 142), 46, 1003, 56)
+    watercolor_blob(img, w - 45, h - 45, 220, 220, (186, 138, 52), 50, 1004, 56)
+    d = ImageDraw.Draw(img)
+    d.rectangle((30, 30, w - 30, h - 30), outline=(42, 82, 148, 205), width=4)
+    d.rectangle((46, 46, w - 46, h - 46), outline=(196, 152, 58, 190), width=2)
+    for cx, cy, sx, sy in [(82, 82, 1, 1), (w - 82, 82, -1, 1), (82, h - 82, 1, -1), (w - 82, h - 82, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 40 * sx, cy + 160 * sy), (cx - 40 * sx, cy + 18 * sy), (cx + 150 * sx, cy - 40 * sy)], (44, 86, 152, 195), 3)
+        draw_star(d, cx - 8 * sx, cy - 8 * sy, 22, 8, (196, 152, 56, 220), points=8)
+    draw_sun_disc(d, w // 2, 42, 18, (206, 158, 56, 225), (42, 82, 148, 215))
+    out = add_paper_grain(img, 4, 1011)
+    out.save(OUT / "mummy" / "pdf-p1.jpg", "JPEG", quality=86, optimize=True)
+
+    # === MUMMY PDF EXTRA ===
+    img = Image.new("RGBA", (w, h), (252, 249, 241, 255))
+    watercolor_blob(img, 30, 30, 140, 140, (192, 146, 54), 30, 1005, 52)
+    watercolor_blob(img, w - 30, h - 30, 150, 150, (42, 82, 148), 28, 1006, 54)
+    d = ImageDraw.Draw(img)
+    d.rectangle((32, 32, w - 32, h - 32), outline=(142, 128, 86, 145), width=2)
+    for cx, cy, sx, sy in [(56, 56, 1, 1), (w - 56, 56, -1, 1), (56, h - 56, 1, -1), (w - 56, h - 56, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 22 * sx, cy + 72 * sy), (cx - 20 * sx, cy - 16 * sy), (cx + 72 * sx, cy - 22 * sy)], (192, 148, 56, 175), 2)
+        draw_star(d, cx, cy, 10, 4, (42, 82, 148, 175), points=8)
+    out = add_paper_grain(img, 3, 1012)
+    out.save(OUT / "mummy" / "pdf-extra.jpg", "JPEG", quality=84, optimize=True)
+
+    # === HUNTER PDF PAGE 1 ===
+    img = Image.new("RGBA", (w, h), (247, 244, 239, 255))
+    watercolor_blob(img, 45, 45, 215, 215, (82, 88, 96), 46, 1101, 56)
+    watercolor_blob(img, w - 45, 45, 210, 210, (184, 122, 42), 44, 1102, 56)
+    watercolor_blob(img, 45, h - 45, 220, 220, (156, 86, 44), 42, 1103, 56)
+    watercolor_blob(img, w - 45, h - 45, 220, 220, (74, 82, 92), 46, 1104, 56)
+    d = ImageDraw.Draw(img)
+    d.rectangle((30, 30, w - 30, h - 30), outline=(72, 78, 88, 205), width=4)
+    d.rectangle((46, 46, w - 46, h - 46), outline=(188, 128, 46, 185), width=2)
+    for cx, cy, sx, sy in [(82, 82, 1, 1), (w - 82, 82, -1, 1), (82, h - 82, 1, -1), (w - 82, h - 82, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 40 * sx, cy + 160 * sy), (cx - 40 * sx, cy + 18 * sy), (cx + 150 * sx, cy - 40 * sy)], (82, 88, 98, 195), 3)
+        draw_vigil_crosshair(d, cx - 8 * sx, cy - 8 * sy, 26, (78, 86, 98, 210), (196, 128, 42, 220))
+    draw_vigil_crosshair(d, w // 2, 42, 16, (78, 86, 98, 195), (196, 128, 42, 215))
+    out = add_paper_grain(img, 4, 1111)
+    out.save(OUT / "hunter" / "pdf-p1.jpg", "JPEG", quality=86, optimize=True)
+
+    # === HUNTER PDF EXTRA ===
+    img = Image.new("RGBA", (w, h), (251, 249, 246, 255))
+    watercolor_blob(img, 30, 30, 140, 140, (82, 88, 96), 28, 1105, 52)
+    watercolor_blob(img, w - 30, h - 30, 150, 150, (184, 122, 42), 28, 1106, 54)
+    d = ImageDraw.Draw(img)
+    d.rectangle((32, 32, w - 32, h - 32), outline=(108, 112, 118, 140), width=2)
+    for cx, cy, sx, sy in [(56, 56, 1, 1), (w - 56, 56, -1, 1), (56, h - 56, 1, -1), (w - 56, h - 56, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 22 * sx, cy + 72 * sy), (cx - 20 * sx, cy - 16 * sy), (cx + 72 * sx, cy - 22 * sy)], (168, 116, 48, 175), 2)
+        d.ellipse((cx - 7, cy - 7, cx + 7, cy + 7), fill=(88, 96, 108, 170))
+    out = add_paper_grain(img, 3, 1112)
+    out.save(OUT / "hunter" / "pdf-extra.jpg", "JPEG", quality=84, optimize=True)
+
 
 def main() -> None:
-    for theme in ("vampire", "werewolf", "mage", "changeling", "wraith"):
+    for theme in ("vampire", "werewolf", "mage", "changeling", "wraith", "geist", "demon", "promethean", "mummy", "hunter"):
         (OUT / theme).mkdir(parents=True, exist_ok=True)
     generate_ui_backgrounds()
     generate_stickers()
