@@ -13,54 +13,74 @@ async function resources(page) {
     .getByRole("button", { name: "Vínculos e recursos", exact: false })
     .click();
 }
-test("nove temas com prévia, persistência e escolha independente do jogo", async ({
+test("sistema de temas em 2 eixos (claro/escuro + limpo/vampiro/lobisomem), persistência e mobile sem overflow", async ({
   page,
 }, info) => {
   await page.goto("/");
+  // Default initial theme must be limpo
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "limpo");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+  await expect(page.locator(".theme-sticker")).toHaveCount(0);
+
   const select = page.getByLabel("Tema visual");
-  expect(await select.locator("option").count()).toBe(9);
-  for (const theme of [
-    "minimal",
-    "neon",
-    "horror",
-    "medieval",
-    "vampire",
-    "werewolf",
-    "paper",
-    "contrast",
-  ]) {
+  expect(await select.locator("option").count()).toBe(3);
+
+  // Switch between themes and color modes independently
+  for (const theme of ["vampire", "werewolf", "limpo"] as const) {
     await select.selectOption(theme);
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    if (theme === "limpo") {
+      await expect(page.locator(".theme-sticker")).toHaveCount(0);
+    } else {
+      await expect(page.locator(".theme-sticker").first()).toHaveCSS("pointer-events", "none");
+    }
   }
-  await select.selectOption("neon");
+
+  await page.getByRole("button", { name: "Claro", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
+  await select.selectOption("vampire");
   await page.reload();
-  await expect(select).toHaveValue("neon");
-  await page.getByRole("button", { name: "Explorar estilos visuais" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "vampire");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
+
+  // Theme explorer modal shows all 3 themes with Claro/Escuro previews
+  await page.getByRole("button", { name: "Explorar temas ilustrados" }).click();
   const modal = page.getByRole("dialog");
-  await expect(modal.getByRole("radio")).toHaveCount(9);
-  await modal
-    .getByRole("radio", {
-      name: "Medieval · pergaminho e brasões",
-      exact: false,
-    })
-    .check();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "medieval");
-  await page.keyboard.press("Escape");
-  await start(page, "Lobisomem: O Apocalipse");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "medieval");
-  await page.getByText("Mais ações", { exact: true }).click();
-  await page.getByLabel("Tema visual").selectOption("auto");
+  await expect(modal.getByRole("radio")).toHaveCount(3);
+  await modal.getByRole("radio", { name: "Lobisomem", exact: false }).check();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "werewolf");
-  await page.getByLabel("Tema visual").selectOption("minimal");
-  await page.getByText("Mais ações", { exact: true }).click();
+  await page.keyboard.press("Escape");
+
+  // Switch to dark mode and enter creator
+  await page.getByRole("button", { name: "Escuro", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+  await start(page, "Lobisomem: O Apocalipse");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "werewolf");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+
+  // Mobile overflow check across illustrated theme
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.locator("body").evaluate((el) => el.scrollWidth <= innerWidth),
   ).toBe(true);
   await page.screenshot({
-    path: info.outputPath("minimal-mobile.png"),
+    path: info.outputPath("werewolf-dark-mobile.png"),
     fullPage: true,
   });
+
+  // Switch back to limpo + light mode on mobile and verify no overflow
+  await page.getByText("Mais ações", { exact: true }).click();
+  await page.getByRole("button", { name: "Claro", exact: true }).click();
+  await page.getByLabel("Tema visual").selectOption("limpo");
+  await page.getByText("Mais ações", { exact: true }).click();
+  expect(
+    await page.locator("body").evaluate((el) => el.scrollWidth <= innerWidth),
+  ).toBe(true);
+  await page.screenshot({
+    path: info.outputPath("limpo-light-mobile.png"),
+    fullPage: true,
+  });
+
   const c = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("whitewolf_draft_v2")!),
   );

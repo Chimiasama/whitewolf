@@ -10,6 +10,7 @@ import { garouTitles, type GarouEdition } from '../lib/garouEditions';
 import { orientTitle } from '../lib/orient';
 import { isOtherEdition, otherTitles, type OtherEdition } from '../lib/otherClassic';
 import {ThemeControl} from '../lib/theme';
+import {ThemeCornerStickers} from './ui/ThemeDecorations';
 import React, { useState } from "react";
 import {NPC_ROLE_PROFILES} from '../data/npcRoles';
 import {RandomCharacterOptions} from '../lib/randomizer';
@@ -359,7 +360,8 @@ export function StartScreen({
         <span className="ww-home-brand">Whitewolf</span>
         <div className="max-w-xs"><ThemeControl/></div>
       </div>
-      <section className="ww-home-hero" aria-labelledby="home-title">
+      <section className="ww-home-hero theme-frame-host theme-card" aria-labelledby="home-title">
+        <ThemeCornerStickers />
         <div className="ww-hero-copy">
           <h1 id="home-title"><span>Personagens do</span> <span>Mundo das Trevas</span></h1>
           <p>Crie e exporte sua ficha.</p>

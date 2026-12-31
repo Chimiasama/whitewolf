@@ -1,0 +1,132 @@
+import type { jsPDF } from 'jspdf';
+import { getThemePalette, type RgbColor, type ThemeId } from './themePalette';
+
+export interface PdfThemeImages {
+  page1?: string;
+  extra?: string;
+}
+
+const imageCache = new Map<string, Promise<string | undefined>>();
+
+async function fetchAsDataUrl(url: string): Promise<string | undefined> {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return undefined;
+    const blob = await response.blob();
+    return await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+  } catch {
+    return undefined;
+  }
+}
+
+export async function loadPdfThemeImages(themeId: ThemeId): Promise<PdfThemeImages> {
+  const { pdf } = getThemePalette(themeId);
+  const load = (url?: string) => {
+    if (!url) return Promise.resolve(undefined);
+    const cached = imageCache.get(url);
+    if (cached) return cached;
+    const promise = fetchAsDataUrl(url);
+    imageCache.set(url, promise);
+    return promise;
+  };
+  const [page1, extra] = await Promise.all([load(pdf.page1Bg), load(pdf.extraBg)]);
+  return { page1, extra };
+}
+
+/**
+ * Paint an A4 page background strictly behind dynamic vector content.
+ * Uses jsPDF image alias caching so each background is embedded only ONCE per PDF.
+ * Falls back safely to a solid theme fill if the image cannot be loaded.
+ */
+export function paintPdfPage(
+  doc: jsPDF,
+  themeId: ThemeId,
+  images: PdfThemeImages,
+  isFirstPage: boolean,
+): void {
+  const { pdf } = getThemePalette(themeId);
+  const dataUrl = isFirstPage ? images.page1 : (images.extra ?? images.page1);
+  if (dataUrl) {
+    try {
+      const alias = `ww_theme_${themeId}_${isFirstPage ? 'p1' : 'extra'}`;
+      const fmt = dataUrl.startsWith('data:image/png') ? 'PNG' : 'JPEG';
+      doc.addImage(dataUrl, fmt, 0, 0, 210, 297, alias, 'FAST');
+      return;
+    } catch {
+      // Fall through to solid background fallback.
+    }
+  }
+  doc.setFillColor(...(pdf.fallbackBg as [number, number, number]));
+  doc.rect(0, 0, 210, 297, 'F');
+}
+
+export function pdfThemeColors(themeId: ThemeId): {
+  primary: [number, number, number];
+  secondary: [number, number, number];
+  ink: [number, number, number];
+  muted: [number, number, number];
+  line: [number, number, number];
+  ornament: 'none' | 'gothic' | 'woodland';
+} {
+  const { pdf } = getThemePalette(themeId);
+  const tuple = (c: RgbColor): [number, number, number] => [c[0], c[1], c[2]];
+  return {
+    primary: tuple(pdf.primary),
+    secondary: tuple(pdf.secondary),
+    ink: tuple(pdf.ink),
+    muted: tuple(pdf.muted),
+    line: tuple(pdf.line),
+    ornament: pdf.ornament,
+  };
+}
+
+/**
+ * Draw crisp vector heading rule + lightweight theme ornament (never blurred at any DPI).
+ */
+export function drawThemedHeadingRule(
+  doc: jsPDF,
+  y: number,
+  themeId: ThemeId,
+  xLeft = 18,
+  xRight = 192,
+): void {
+  const c = pdfThemeColors(themeId);
+  if (c.ornament === 'gothic') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.35);
+    doc.line(xLeft + 3, y + 2, xRight - 3, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.2);
+    doc.line(xLeft + 6, y + 3, xRight - 6, y + 3);
+    // Tiny diamond finials at both ends
+    doc.setFillColor(...c.secondary);
+    for (const dx of [xLeft + 1.2, xRight - 1.2]) {
+      doc.line(dx, y + 0.8, dx + 1.2, y + 2);
+      doc.line(dx + 1.2, y + 2, dx, y + 3.2);
+      doc.line(dx, y + 3.2, dx - 1.2, y + 2);
+      doc.line(dx - 1.2, y + 2, dx, y + 0.8);
+    }
+    return;
+  }
+  if (c.ornament === 'woodland') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.35);
+    doc.line(xLeft + 2, y + 2, xRight - 2, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.25);
+    // Minimal leaf-tick flourishes at left & right edges
+    doc.line(xLeft, y + 2, xLeft + 2.4, y + 0.7);
+    doc.line(xLeft, y + 2, xLeft + 2.4, y + 3.3);
+    doc.line(xRight, y + 2, xRight - 2.4, y + 0.7);
+    doc.line(xRight, y + 2, xRight - 2.4, y + 3.3);
+    return;
+  }
+  doc.setDrawColor(...c.line);
+  doc.setLineWidth(0.25);
+  doc.line(xLeft, y + 2, xRight, y + 2);
+}

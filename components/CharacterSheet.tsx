@@ -6,6 +6,8 @@ import {ThinBloodReference} from "./ThinBloodReference";
 import {BookSources} from "../lib/bookReferences";
 import {AdvantageReference} from './AdvantageReference';
 import {PdfButton} from './PdfButton';
+import {SheetThemeControl} from '../lib/theme';
+import {ThemeCornerStickers} from './ui/ThemeDecorations';
 import {useQuickRoll} from '../lib/rollContext';
 import {lunaFormHealth, trackCapacity, trackRemaining} from '../lib/damage';
 import {HelpLabel} from './HelpLabel';
@@ -373,7 +375,10 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
        {oCharacter.narrative && <dl>{Object.entries(oCharacter.narrative).map(([key,value])=><div key={key}><dt className="font-bold text-amber-200">{{role:'Papel',motivation:'Motivação',secret:'Segredo',relationship:'Vínculo',hook:'Gancho'}[key]}</dt><dd>{value}</dd></div>)}</dl>}
        {bIsWerewolf && <section className="mt-3"><h3>Dons de W5</h3><ul>{(oCharacter.gifts||[]).map(g=>{const d=W5_GIFTS.find(x=>x.id===g.id);return <li key={g.id}><HelpLabel title={d?.name ?? g.id} content={<W5GiftReference id={g.id} />}>{d?.name ?? g.id}</HelpLabel></li>})}</ul><h3>Ritos</h3><ul>{oCharacter.rituals.map(r=><li key={r.id}><HelpLabel title={r.name} content={<W5RiteReference id={r.id}/>}>{r.name}</HelpLabel></li>)}</ul></section>}
        {!bIsWerewolf&&oCharacter.rituals.length>0&&<section className="mt-3"><h3>Rituais e Cerimônias</h3><ul>{oCharacter.rituals.map(r=><li key={r.id}><RitualHelp ritual={r} /></li>)}</ul></section>}
-       <PdfButton character={oCharacter} label="Imprimir / salvar PDF"/>
+       <div className="mt-3 flex flex-wrap items-end gap-4">
+         <PdfButton character={oCharacter} label="Imprimir / salvar PDF"/>
+         <div className="min-w-[12rem]"><SheetThemeControl /></div>
+       </div>
       </aside>
       <div className="flex justify-between items-center bg-black/40 p-4 rounded-xl border border-gray-800 shadow-lg backdrop-blur-sm">
           <Button onClick={onBack} variant="secondary" className="flex items-center gap-2">
@@ -389,7 +394,9 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
           </div>
       </div>
 
-      <Card variant={bIsWerewolf ? 'werewolf' : 'vampire'}>
+      <div className="theme-frame-host">
+        <ThemeCornerStickers />
+        <Card variant={bIsWerewolf ? 'werewolf' : 'vampire'} className="theme-frame-padded">
         <div className="flex flex-col md:flex-row gap-6">
             {oCharacter.portraitUrl && (
                  <div className="flex-shrink-0 mx-auto md:mx-0 w-48 h-48 md:w-56 md:h-56">
@@ -452,6 +459,7 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
             </div>
         </div>
       </Card>
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <Card className="text-left" variant={bIsWerewolf ? 'werewolf' : 'vampire'}><AttributeGroup title={fnT('characterSheet.attributes.physical')} attributes={aPhysicalAttrs} values={oCharacter.attributes} colorClass={sThemeBgClass} isWerewolf={bIsWerewolf} /></Card>
           <Card className="text-left" variant={bIsWerewolf ? 'werewolf' : 'vampire'}><AttributeGroup title={fnT('characterSheet.attributes.social')} attributes={aSocialAttrs} values={oCharacter.attributes} colorClass={sThemeBgClass} isWerewolf={bIsWerewolf} /></Card>

@@ -65,7 +65,7 @@ import { fnProcessImage } from './lib/imageUtils';
 
 // --- STATIC CONSTANTS --- //
 const ATTRIBUTE_POOL_DISTR = [4, 3, 3, 3, 2, 2, 2, 2];
-const gothicBackgroundStyle = { background: 'var(--app-bg)' };
+const gothicBackgroundStyle = { background: 'transparent' };
 
 
 // --- APP COMPONENT --- //
@@ -117,6 +117,12 @@ const App: React.FC = () => {
     }, [nStep, view]);
     const [oCharacter, fnSetCharacter] = useState<Character>(oInitialCharacter);
     const [activeSaveName, setActiveSaveName] = useState<string | null>(null);
+    useEffect(() => {
+        const scope = view === 'sheet'
+            ? `fifth:${activeSaveName || oCharacter.name || 'draft'}`
+            : null;
+        theme.setSheetThemeScope(scope);
+    }, [view, activeSaveName, oCharacter.name, theme.setSheetThemeScope]);
     const [classicSession, setClassicSession] = useState<ClassicSession | null>(null);
     useEffect(() => theme.setGame(classicSession?.kind === 'v20' ? GameType.Vampire : oCharacter.gameType), [classicSession, oCharacter.gameType]);
     const characterRef = useRef(oCharacter);

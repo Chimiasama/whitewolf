@@ -37,6 +37,8 @@ import {aAttributeList,aSkillList,fnGetClanDetails,fnGetTribeDetails,fnGetAuspic
 import {W5_GIFTS} from '../data/w5';
 import {getBookReferences} from './bookReferences';
 import {characterDamage,lunaFormHealth,trackCapacity,trackRemaining} from './damage';
+import {drawThemedHeadingRule,loadPdfThemeImages,paintPdfPage,pdfThemeColors} from './pdfTheme';
+import type {ThemeId} from './themePalette';
 
 type Translate=(key:string)=>string;
 let fontPromise:Promise<string>|undefined;
@@ -76,15 +78,14 @@ function sheetFooter(doc: jsPDF, name: string, color: SheetColor) {
  return pages;
 }
 
-function sheetHeading(doc: jsPDF, title: string, y: number, color: SheetColor) {
+function sheetHeading(doc: jsPDF, title: string, y: number, color: SheetColor, themeId: ThemeId = 'limpo') {
  doc.setFontSize(10.5);
  const lines = doc.splitTextToSize(title, 174) as string[];
  if (y + lines.length * 6 + 9 > 276) { doc.addPage(); y = 20; }
  doc.setTextColor(...color);
  lines.forEach((line, index) => doc.text(line, 18, y + index * 6));
  y += (lines.length - 1) * 6;
- doc.setDrawColor(215, 205, 207);
- doc.line(18, y + 2, 192, y + 2);
+ drawThemedHeadingRule(doc, y, themeId, 18, 192);
  doc.setTextColor(25, 25, 25);
  return y + 7;
 }
@@ -282,17 +283,19 @@ function pdfTraits(doc: jsPDF, y: number, format: PdfRatingFormat, groups: Recor
  })), format);
 }
 
-export async function buildCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt', format: PdfRatingFormat = 'dots'){
+export async function buildCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt', format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo'){
  const doc=new jsPDF({unit:'mm',format:'a4',compress:true});
+ const pdfImages = themeId === 'limpo' ? {} : await loadPdfThemeImages(themeId);
+ if (themeId !== 'limpo') paintPdfPage(doc, themeId, pdfImages, true);
  doc.addFileToVFS('DejaVuSans.ttf',await font());doc.addFont('DejaVuSans.ttf','Reference','normal');doc.setFont('Reference');
  doc.setProperties({title:`Ficha - ${c.name||'Personagem'}`,subject:'Ficha de personagem e referências',creator:'Whitewolf'});
  const wolf=c.gameType===GameType.Werewolf,clans=fnGetClanDetails(t),tribes=fnGetTribeDetails(t),auspices=fnGetAuspiceDetails(t),disciplines=fnGetDisciplineDetails(t);
  const warnings:string[]=[];let y=20;
- const color = wolf ? sheetColors.werewolf : sheetColors.vampire;
- const newPage=()=>{doc.addPage();y=20;};
+ const color: SheetColor = themeId === 'limpo' ? (wolf ? sheetColors.werewolf : sheetColors.vampire) : pdfThemeColors(themeId).primary;
+ const newPage=()=>{doc.addPage();if(themeId!=='limpo')paintPdfPage(doc,themeId,pdfImages,false);y=20;};
  const room=(height:number)=>{if(y+height>276)newPage();};
  const line=(text:string,size=10)=>{doc.setFontSize(size);doc.setTextColor(25,25,25);const rows=doc.splitTextToSize(String(text).replace(/\t/g,'  '),174) as string[];for(const row of rows){room(size*.45+1);doc.text(row,18,y);y+=size*.45+1;}y+=1;};
- const heading=(text:string)=>{y=sheetHeading(doc,text,y+3,color);};
+ const heading=(text:string)=>{y=sheetHeading(doc,text,y+3,color,themeId);};
  const field=(name:string,value:unknown)=>{if(value!==undefined&&value!==null&&String(value).trim())line(`${name}: ${value}`);};
  const fields=(values:object|undefined)=>{for(const [key,value] of Object.entries(values||{}))if(key!=='id')field(labels[key]||key,value);};
  const sources=(title:string,sourceKey?:string)=>{for(const ref of getBookReferences(title,sourceKey,c.gameType||GameType.Vampire))if(ref.pages)line(`${ref.book} - p. ${ref.pages}${ref.pagination==='pdf'?' do PDF':''}${ref.language==='pt-BR'?' (pt-BR)':' (inglês)'}`,8);};
@@ -410,8 +413,8 @@ async function deliverPdf(blob: Blob, name: string, suffix: string) {
  return fileName;
 }
 
-export async function exportCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt', format: PdfRatingFormat = 'dots'){
- const pdf=await buildCharacterPdf(c,t,locale,format);
+export async function exportCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt', format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo'){
+ const pdf=await buildCharacterPdf(c,t,locale,format,themeId);
  const fileName=await deliverPdf(pdf.blob,c.name,'ficha');
  return {...pdf,fileName};
 }
