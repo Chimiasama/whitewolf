@@ -326,9 +326,9 @@ Theme: Dark Ages Illuminated Vellum — pale aged cream vellum, deep vermilion c
 - [x] Remover os 4 `.webp` de sticker Pillow órfãos em `public/themes/{vampire,werewolf}/` (96 arquivos restantes em `public/themes/`). A arte finalizada órfã `src/assets/images/gothic_background_1782838973165.jpg` (não entra em `dist/` nem no APK por não ser importada) foi **preservada** como candidata para otimização WebP na Onda 2.
 
 ### Onda 1 — Tipografia Offline & Contadores Temáticos
-- [ ] Instalar `@fontsource` OFL selecionadas (começando pelas essenciais dos flagships: `cormorant-garamond`, `playfair-display`, `crimson-pro`, `lora`, `special-elite`, `ibm-plex-sans`, `ibm-plex-mono`, `im-fell-english-sc`), importando apenas pesos necessários (`latin`, e `latin-ext` se necessário).
-- [ ] Rodar validação visual PT-BR (`ÁÉÍÓÚ ÂÊÔ ÃÕ Ç áéíóú âêô ãõ ç — · • 0123456789`) em todas as fontes.
-- [ ] Conectar o formato de contador/bolinha por tema (`--marker-shape`: `dot`, `blood`, `claw`, `diamond`, `hex`, `box`, `seal`) na ficha principal V5/W5 (`CharacterSheet.tsx`) e manter `ClassicSheetUI.tsx` alinhado.
+- [x] Instalar `@fontsource` OFL selecionadas (`cormorant-garamond`, `playfair-display`, `crimson-pro`, `lora`, `special-elite`, `ibm-plex-sans`, `ibm-plex-mono`, `im-fell-english-sc`), importando apenas os pesos `latin` necessários em `index.tsx`.
+- [x] Validar cobertura Latin-1 / PT-BR (`unicode-range` de `U+A0–FF`, travessão, bullets e dígitos) nas 8 novas fontes e configurar a tríade `titleFont`/`bodyFont`/`numFont` nos 16 temas em `lib/themePalette.ts`.
+- [x] Conectar o formato de contador/bolinha por tema (`data-marker`: `dot`, `blood`, `claw`, `diamond`, `hex`, `box`, `seal`) via `.theme-dot` na ficha principal V5/W5 (`CharacterSheet.tsx`) e alinhar `.classic-markers` (`index.css`).
 - [ ] Avaliar suporte a fonte de título opcional no PDF (mantendo `DejaVuSans.ttf` como padrão seguro).
 
 ### Onda 2 — 5 Temas Flagships (Artes Pintadas Reais)

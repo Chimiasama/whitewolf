@@ -501,7 +501,43 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 .theme-crest-value {
   color: #fff6f2;
   font-family: var(--num-font, var(--title-font));
+  font-variant-numeric: tabular-nums;
 }
+
+/* Thematic stat/skill counter dots driven by html[data-marker] */
+.theme-dot {
+  transition: transform 0.15s ease, border-radius 0.15s ease;
+}
+[data-marker="blood"] .theme-dot {
+  border-radius: 0 65% 65% !important;
+  transform: rotate(45deg) scale(0.92);
+}
+[data-marker="claw"] .theme-dot {
+  border-radius: 0.12rem 0.5rem 0.12rem 0.5rem !important;
+  transform: rotate(-18deg) scale(0.96);
+}
+[data-marker="diamond"] .theme-dot {
+  border-radius: 0.08rem !important;
+  transform: rotate(45deg) scale(0.84);
+}
+[data-marker="hex"] .theme-dot {
+  border-radius: 0 !important;
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  transform: scale(1.04);
+}
+[data-marker="box"] .theme-dot {
+  border-radius: 0.15rem !important;
+}
+[data-marker="seal"] .theme-dot {
+  border-radius: 30% !important;
+  transform: rotate(15deg) scale(0.94);
+}
+
+/* Align ClassicSheetUI markers with Onda 1 shapes when illustrated theme is active */
+[data-marker="claw"] .classic-markers > span { border-radius: 0.12rem 0.5rem 0.12rem 0.5rem; transform: rotate(-18deg) scale(0.94); }
+[data-marker="hex"] .classic-markers > span { border-radius: 0; clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); }
+[data-marker="seal"] .classic-markers > span { border-radius: 30%; transform: rotate(15deg) scale(0.92); }
+[data-marker="diamond"] .classic-markers > span { border-radius: 0.08rem; transform: rotate(45deg) scale(0.84); }
 
 /* Thematic list bullet marker (uses bullet.svg when defined) */
 [data-theme="vampire"] .theme-bullet-item,

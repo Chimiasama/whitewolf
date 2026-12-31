@@ -113,7 +113,7 @@ const AttributeGroup: React.FC<{title: string, attributes: Attribute[], values: 
                                 isWerewolf ? (
                                     <ClawIcon key={nI} className={`w-3 h-3 ml-1 ${oValues[sAttr] > nI ? 'text-green-500' : 'text-gray-800'}`} filled={oValues[sAttr] > nI} />
                                 ) : (
-                                    <div key={nI} className={`w-3 h-3 rounded-full border border-gray-500 ml-1 ${oValues[sAttr] > nI ? colorClass : 'bg-gray-700'}`}></div>
+                                    <div key={nI} className={`theme-dot w-3 h-3 rounded-full border border-gray-500 ml-1 ${oValues[sAttr] > nI ? colorClass : 'bg-gray-700'}`}></div>
                                 )
                             ))}
                         </div>
@@ -189,7 +189,7 @@ const SkillGroup: React.FC<{title: string, skills: Skill[], values: Record<Skill
                                         isWerewolf ? (
                                             <ClawIcon key={nI} className={`w-3 h-3 ml-1 ${oValues[sSkill] > nI ? 'text-green-500' : 'text-gray-800'}`} filled={oValues[sSkill] > nI} />
                                         ) : (
-                                            <div key={nI} className={`w-3 h-3 rounded-full border border-gray-500 ml-1 ${oValues[sSkill] > nI ? colorClass : 'bg-gray-700'}`}></div>
+                                            <div key={nI} className={`theme-dot w-3 h-3 rounded-full border border-gray-500 ml-1 ${oValues[sSkill] > nI ? colorClass : 'bg-gray-700'}`}></div>
                                         )
                                     ))}
                                 </div>
@@ -228,7 +228,7 @@ const AdvantageFlawList: React.FC<{ title: string, items: AdvantageFlaw[], color
                                             ) : (
                                                 <div
                                                     key={nI}
-                                                    className={`w-2 h-2 rounded-full border border-gray-600 ml-1 ${oItem.cost > nI ? colorClass.replace('text-', 'bg-') : 'bg-transparent opacity-20'}`}
+                                                    className={`theme-dot w-2 h-2 rounded-full border border-gray-600 ml-1 ${oItem.cost > nI ? colorClass.replace('text-', 'bg-') : 'bg-transparent opacity-20'}`}
                                                 ></div>
                                             )
                                          ))}
@@ -490,7 +490,7 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
                                         bIsWerewolf ? (
                                             <ClawIcon key={nI} className={`w-3.5 h-3.5 ml-1 ${(value as number) > nI ? 'text-green-500' : 'text-gray-800'}`} filled={(value as number) > nI} />
                                         ) : (
-                                            <div key={nI} className={`w-3 h-3 rounded-full border border-gray-500 ml-1 ${(value as number) > nI ? sThemeBgClass : 'bg-gray-700'}`}></div>
+                                            <div key={nI} className={`theme-dot w-3 h-3 rounded-full border border-gray-500 ml-1 ${(value as number) > nI ? sThemeBgClass : 'bg-gray-700'}`}></div>
                                         )
                                     ))}
                                 </div>

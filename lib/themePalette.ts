@@ -73,6 +73,8 @@ export interface ThemePdfConfig {
     | 'arena';
 }
 
+export type MarkerShape = 'dot' | 'blood' | 'claw' | 'diamond' | 'hex' | 'box' | 'seal';
+
 export interface ThemePalette {
   id: ThemeId;
   name: string;
@@ -82,6 +84,7 @@ export interface ThemePalette {
   titleFont: string;
   bodyFont?: string;
   numFont?: string;
+  markerShape?: MarkerShape;
   light: ThemeModePalette;
   dark: ThemeModePalette;
   stickers?: {
@@ -112,6 +115,9 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     description: 'Superfícies neutras, bordas simples e zero ornamentos pesados. Ideal para leitura rápida em qualquer tela.',
     illustrated: false,
     titleFont: 'Inter, sans-serif',
+    bodyFont: 'Inter, sans-serif',
+    numFont: 'Inter, sans-serif',
+    markerShape: 'dot',
     light: {
       bg: '#f4f2ee',
       panel: '#ffffff',
@@ -175,6 +181,9 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     description: 'Pergaminho e vinho no claro; obsidiana ametista com carmesim e latão envelhecido no escuro.',
     illustrated: true,
     titleFont: 'Cinzel, serif',
+    bodyFont: '"Crimson Pro", serif',
+    numFont: 'Cinzel, serif',
+    markerShape: 'blood',
     light: {
       bg: '#f7efe8',
       panel: 'rgba(255, 250, 245, 0.94)',
@@ -251,6 +260,9 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     description: 'Sálvia clara e musgo natural no claro; floresta noturna matizada com prata lunar no escuro.',
     illustrated: true,
     titleFont: 'Cinzel, serif',
+    bodyFont: 'Lora, serif',
+    numFont: 'Cinzel, serif',
+    markerShape: 'claw',
     light: {
       bg: '#eff4ec',
       panel: 'rgba(249, 252, 247, 0.94)',
@@ -327,6 +339,9 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     description: 'Lavanda e pergaminho astral no claro; safira cósmica com ouro envelhecido e anéis rúnicos no escuro.',
     illustrated: true,
     titleFont: 'Cinzel, serif',
+    bodyFont: '"Crimson Pro", serif',
+    numFont: '"IBM Plex Mono", monospace',
+    markerShape: 'hex',
     light: {
       bg: '#f2eef9',
       panel: 'rgba(252, 250, 255, 0.94)',
@@ -399,7 +414,10 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     subtitle: 'Bosque Feérico',
     description: 'Opala quente com turquesa e outono no claro; crepúsculo petróleo com cobre e esporos luminosos no escuro.',
     illustrated: true,
-    titleFont: 'Cinzel, serif',
+    titleFont: '"Cormorant Garamond", serif',
+    bodyFont: 'Lora, serif',
+    numFont: '"Cormorant Garamond", serif',
+    markerShape: 'seal',
     light: {
       bg: '#f5f1e9',
       panel: 'rgba(253, 251, 247, 0.94)',
@@ -472,7 +490,10 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     subtitle: 'Névoa Estígia',
     description: 'Prata enevoada e azul-ardósia no claro; abismo estígio com correntes de prata e lanterna espectral no escuro.',
     illustrated: true,
-    titleFont: 'Cinzel, serif',
+    titleFont: '"Cormorant Garamond", serif',
+    bodyFont: 'Inter, sans-serif',
+    numFont: '"IBM Plex Mono", monospace',
+    markerShape: 'diamond',
     light: {
       bg: '#edf1f6',
       panel: 'rgba(249, 251, 254, 0.94)',
@@ -545,7 +566,10 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     subtitle: 'Crepúsculo Funerário',
     description: 'Marfim-sálvia com verde-jade e latão no claro; obsidiana-petróleo com jade luminoso e lanternas no escuro.',
     illustrated: true,
-    titleFont: 'Cinzel, serif',
+    titleFont: '"Cormorant Garamond", serif',
+    bodyFont: 'Inter, sans-serif',
+    numFont: '"IBM Plex Mono", monospace',
+    markerShape: 'diamond',
     light: {
       bg: '#eef4f0',
       panel: 'rgba(249, 253, 250, 0.94)',
@@ -619,6 +643,9 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     description: 'Pergaminho âmbar com cobre queimado no claro; grafite-obsidiana com brasa dourada e engrenagens no escuro.',
     illustrated: true,
     titleFont: 'Cinzel, serif',
+    bodyFont: '"Crimson Pro", serif',
+    numFont: '"IBM Plex Mono", monospace',
+    markerShape: 'hex',
     light: {
       bg: '#f5eee6',
       panel: 'rgba(253, 249, 244, 0.94)',
@@ -691,7 +718,10 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     subtitle: 'Forja Alquímica',
     description: 'Pergaminho-areia com bronze e carvão no claro; ferro forjado escuro com cobre incandescente e prata no escuro.',
     illustrated: true,
-    titleFont: 'Cinzel, serif',
+    titleFont: '"IM Fell English SC", serif',
+    bodyFont: '"IBM Plex Sans", sans-serif',
+    numFont: '"IBM Plex Mono", monospace',
+    markerShape: 'hex',
     light: {
       bg: '#f2eee9',
       panel: 'rgba(252, 250, 247, 0.94)',
@@ -765,6 +795,9 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     description: 'Arenito marfim com dourado e lápis-lazúli no claro; noite-lápis profunda com ouro solar e turquesa no escuro.',
     illustrated: true,
     titleFont: 'Cinzel, serif',
+    bodyFont: 'Lora, serif',
+    numFont: 'Cinzel, serif',
+    markerShape: 'seal',
     light: {
       bg: '#f7f1e1',
       panel: 'rgba(253, 250, 242, 0.94)',
@@ -837,7 +870,10 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     subtitle: 'Vigília Noturna',
     description: 'Papel-crônica quente com grafite e âmbar no claro; aço-noite com âmbar de lamparina e brasa discreta no escuro.',
     illustrated: true,
-    titleFont: 'Cinzel, serif',
+    titleFont: '"Special Elite", monospace',
+    bodyFont: '"IBM Plex Sans", sans-serif',
+    numFont: '"IBM Plex Mono", monospace',
+    markerShape: 'box',
     light: {
       bg: '#f2efe9',
       panel: 'rgba(252, 250, 247, 0.94)',
@@ -910,7 +946,10 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     subtitle: 'Fome Primordial',
     description: 'Terracota e pergaminho ocre no claro; covil sombrio com âmbar incandescente e olhos primordiais no escuro.',
     illustrated: true,
-    titleFont: 'Cinzel, serif',
+    titleFont: '"IM Fell English SC", serif',
+    bodyFont: '"Crimson Pro", serif',
+    numFont: '"IBM Plex Mono", monospace',
+    markerShape: 'claw',
     light: {
       bg: '#f5ede2',
       panel: 'rgba(253, 249, 243, 0.94)',
@@ -983,7 +1022,10 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     subtitle: 'Fratura Urbana',
     description: 'Ciano glacial e papel técnico no claro; contenção escura com prisma elétrico e fratura ácida no escuro.',
     illustrated: true,
-    titleFont: 'Cinzel, serif',
+    titleFont: '"IBM Plex Mono", monospace',
+    bodyFont: '"IBM Plex Sans", sans-serif',
+    numFont: '"IBM Plex Mono", monospace',
+    markerShape: 'hex',
     light: {
       bg: '#ecf4f5',
       panel: 'rgba(248, 253, 254, 0.94)',
@@ -1056,7 +1098,10 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     subtitle: 'Alvorada Dourada',
     description: 'Marfim solar com ouro orichalcum e jade no claro; ébano-dourado luminoso com lótus solar no escuro.',
     illustrated: true,
-    titleFont: 'Cinzel, serif',
+    titleFont: '"Playfair Display", serif',
+    bodyFont: 'Lora, serif',
+    numFont: 'Cinzel, serif',
+    markerShape: 'seal',
     light: {
       bg: '#f8f2e2',
       panel: 'rgba(254, 251, 243, 0.94)',
@@ -1129,7 +1174,10 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     subtitle: 'Lótus Carmesim',
     description: 'Papel de arroz com laca vermelha e ouro no claro; tinta sumi com carmesim imperial e filetes dourados no escuro.',
     illustrated: true,
-    titleFont: 'Cinzel, serif',
+    titleFont: '"Cormorant Garamond", serif',
+    bodyFont: 'Lora, serif',
+    numFont: '"Cormorant Garamond", serif',
+    markerShape: 'blood',
     light: {
       bg: '#f7efe8',
       panel: 'rgba(254, 250, 246, 0.94)',
@@ -1202,7 +1250,10 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
     subtitle: 'Arena Urbana',
     description: 'Branco-aço com carmesim e azul-torneio no claro; noite urbana com energia vermelha, azul-aço e ouro no escuro.',
     illustrated: true,
-    titleFont: 'Cinzel, serif',
+    titleFont: '"IBM Plex Sans", sans-serif',
+    bodyFont: '"IBM Plex Sans", sans-serif',
+    numFont: '"IBM Plex Mono", monospace',
+    markerShape: 'box',
     light: {
       bg: '#eef1f6',
       panel: 'rgba(250, 252, 255, 0.94)',
@@ -1331,6 +1382,7 @@ export function applyThemeToDocument(themeId: ThemeId, colorMode: ColorMode): vo
   const root = document.documentElement;
   root.dataset.theme = themeId;
   root.dataset.mode = colorMode;
+  root.dataset.marker = palette.markerShape ?? 'dot';
   root.style.colorScheme = colorMode;
 
   const vars: Record<string, string> = {
