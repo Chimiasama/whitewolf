@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate painterly UI backgrounds, transparent corner stickers, and A4 PDF
-backgrounds (zero text) for the pilot illustrated themes (vampire, werewolf).
+backgrounds (zero text) for the illustrated themes (vampire, werewolf, mage,
+changeling, wraith).
 
 Uses Pillow + deterministic noise/watercolor washes + crisp layered botanical
 and gothic vector-style geometry rendered at 2x supersampling for clean edges.
@@ -280,6 +281,152 @@ def draw_pine_sprig(
             )
 
 
+def draw_star(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    r_outer: float,
+    r_inner: float,
+    fill: tuple[int, int, int, int],
+    points: int = 4,
+    angle_offset: float = -math.pi / 2,
+) -> None:
+    """Draw a crisp multi-point star or sparkle."""
+    pts: list[tuple[float, float]] = []
+    for i in range(points * 2):
+        r = r_outer if i % 2 == 0 else r_inner
+        a = angle_offset + i * math.pi / points
+        pts.append((cx + math.cos(a) * r, cy + math.sin(a) * r))
+    draw.polygon(pts, fill=fill)
+
+
+def draw_astrolabe(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    r: float,
+    gold: tuple[int, int, int, int],
+    indigo: tuple[int, int, int, int],
+    width: int = 4,
+) -> None:
+    """Draw concentric celestial astrolabe rings with tilted meridian arcs."""
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=gold, width=width)
+    r2 = r * 0.80
+    draw.ellipse((cx - r2, cy - r2, cx + r2, cy + r2), outline=indigo, width=max(2, width - 1))
+    r3 = r * 0.56
+    draw.ellipse((cx - r3, cy - r3, cx + r3, cy + r3), outline=gold, width=max(2, width - 2))
+    # Tilted orbital ellipses
+    draw.arc((cx - r * 0.96, cy - r * 0.42, cx + r * 0.96, cy + r * 0.42), 0, 360, fill=gold, width=max(2, width - 2))
+    draw.arc((cx - r * 0.42, cy - r * 0.96, cx + r * 0.42, cy + r * 0.96), 0, 360, fill=indigo, width=max(2, width - 2))
+    # Degree ticks around outer ring
+    for i in range(12):
+        a = i * math.pi / 6
+        x0, y0 = cx + math.cos(a) * (r * 0.86), cy + math.sin(a) * (r * 0.86)
+        x1, y1 = cx + math.cos(a) * (r * 1.00), cy + math.sin(a) * (r * 1.00)
+        draw.line([(x0, y0), (x1, y1)], fill=gold, width=max(2, width - 2))
+    # Central 8-point compass star
+    draw_star(draw, cx, cy, r * 0.34, r * 0.11, gold, points=8)
+    draw.ellipse((cx - r * 0.08, cy - r * 0.08, cx + r * 0.08, cy + r * 0.08), fill=indigo)
+
+
+def draw_fae_mask(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    s: float,
+    fill: tuple[int, int, int, int],
+    rim: tuple[int, int, int, int],
+    accent: tuple[int, int, int, int],
+) -> None:
+    """Draw a stylized masquerade/autumn fae mask silhouette."""
+    pts = [
+        (-74, -22), (-52, -46), (-24, -36), (0, -20),
+        (24, -36), (52, -46), (74, -22),
+        (66, 12), (46, 30), (18, 22), (0, 36),
+        (-18, 22), (-46, 30), (-66, 12),
+    ]
+    draw.polygon([(cx + x * s, cy + y * s) for x, y in pts], fill=fill, outline=rim)
+    # Winged eye cutouts
+    for side in (-1, 1):
+        eye = [
+            (cx + side * 14 * s, cy - 2 * s),
+            (cx + side * 32 * s, cy - 14 * s),
+            (cx + side * 52 * s, cy - 4 * s),
+            (cx + side * 32 * s, cy + 8 * s),
+        ]
+        draw.polygon(eye, fill=accent)
+    # Small diamond brow gem
+    draw_star(draw, cx, cy - 20 * s, 9 * s, 4 * s, rim, points=4)
+
+
+def draw_chain_arc(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    radius: float,
+    start_deg: float,
+    end_deg: float,
+    count: int,
+    link_color: tuple[int, int, int, int],
+    highlight: tuple[int, int, int, int],
+    link_r: float = 13.0,
+) -> None:
+    """Draw a curved silver chain of alternating hollow links."""
+    for i in range(count):
+        t = i / max(1, count - 1)
+        deg = start_deg + (end_deg - start_deg) * t
+        ang = math.radians(deg)
+        lx = cx + math.cos(ang) * radius
+        ly = cy + math.sin(ang) * radius
+        if i % 2 == 0:
+            draw.ellipse(
+                (lx - link_r, ly - link_r * 0.62, lx + link_r, ly + link_r * 0.62),
+                outline=link_color,
+                width=4,
+            )
+        else:
+            draw.ellipse(
+                (lx - link_r * 0.55, ly - link_r * 0.95, lx + link_r * 0.55, ly + link_r * 0.95),
+                outline=highlight,
+                width=3,
+            )
+
+
+def draw_lantern(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    s: float,
+    frame_col: tuple[int, int, int, int],
+    glow_col: tuple[int, int, int, int],
+    core_col: tuple[int, int, int, int],
+) -> None:
+    """Draw a pale Stygian spirit lantern with soft inner flame."""
+    # Hanging ring
+    draw.ellipse((cx - 10 * s, cy - 72 * s, cx + 10 * s, cy - 52 * s), outline=frame_col, width=max(2, int(4 * s)))
+    # Top cap
+    draw.polygon(
+        [(cx, cy - 56 * s), (cx - 28 * s, cy - 34 * s), (cx + 28 * s, cy - 34 * s)],
+        fill=frame_col,
+    )
+    # Soft glowing glass body
+    draw.polygon(
+        [(cx - 24 * s, cy - 32 * s), (cx + 24 * s, cy - 32 * s), (cx + 18 * s, cy + 28 * s), (cx - 18 * s, cy + 28 * s)],
+        fill=glow_col,
+        outline=frame_col,
+    )
+    # Inner bars
+    draw.line([(cx - 8 * s, cy - 32 * s), (cx - 6 * s, cy + 28 * s)], fill=frame_col, width=max(1, int(3 * s)))
+    draw.line([(cx + 8 * s, cy - 32 * s), (cx + 6 * s, cy + 28 * s)], fill=frame_col, width=max(1, int(3 * s)))
+    # Flame core
+    draw.ellipse((cx - 8 * s, cy - 10 * s, cx + 8 * s, cy + 12 * s), fill=core_col)
+    # Base
+    draw.polygon(
+        [(cx - 22 * s, cy + 28 * s), (cx + 22 * s, cy + 28 * s), (cx + 14 * s, cy + 40 * s), (cx - 14 * s, cy + 40 * s)],
+        fill=frame_col,
+    )
+
+
 def generate_ui_backgrounds() -> None:
     w, h = 1600, 900
 
@@ -322,6 +469,66 @@ def generate_ui_backgrounds() -> None:
     img.alpha_composite(make_vignette(w, h, (2, 7, 5), 115))
     out = add_paper_grain(img, 4, 104)
     out.save(OUT / "werewolf" / "bg-dark.webp", "WEBP", quality=86)
+
+    # --- MAGE LIGHT ---
+    img = Image.new("RGBA", (w, h), (244, 241, 250, 255))
+    watercolor_blob(img, 140, 110, 440, 310, (78, 66, 152), 48, 51, 84)
+    watercolor_blob(img, 1470, 130, 390, 270, (198, 158, 72), 38, 52, 86)
+    watercolor_blob(img, 170, 800, 430, 280, (98, 74, 168), 44, 53, 86)
+    watercolor_blob(img, 1450, 790, 440, 300, (66, 78, 148), 46, 54, 84)
+    img.alpha_composite(make_vignette(w, h, (62, 54, 118), 30))
+    out = add_paper_grain(img, 5, 105)
+    out.save(OUT / "mage" / "bg-light.webp", "WEBP", quality=86)
+
+    # --- MAGE DARK ---
+    img = Image.new("RGBA", (w, h), (10, 11, 24, 255))
+    watercolor_blob(img, 140, 120, 470, 330, (62, 48, 142), 92, 61, 88)
+    watercolor_blob(img, 1460, 140, 400, 290, (176, 134, 58), 48, 62, 92)
+    watercolor_blob(img, 170, 800, 450, 300, (44, 56, 128), 86, 63, 88)
+    watercolor_blob(img, 1440, 790, 460, 310, (82, 54, 148), 84, 64, 88)
+    img.alpha_composite(make_vignette(w, h, (3, 3, 12), 118))
+    out = add_paper_grain(img, 4, 106)
+    out.save(OUT / "mage" / "bg-dark.webp", "WEBP", quality=86)
+
+    # --- CHANGELING LIGHT ---
+    img = Image.new("RGBA", (w, h), (247, 243, 236, 255))
+    watercolor_blob(img, 130, 120, 440, 310, (42, 126, 122), 48, 71, 84)
+    watercolor_blob(img, 1480, 140, 410, 280, (192, 108, 56), 44, 72, 84)
+    watercolor_blob(img, 170, 800, 430, 280, (172, 96, 52), 42, 73, 86)
+    watercolor_blob(img, 1450, 800, 440, 290, (38, 118, 112), 46, 74, 84)
+    img.alpha_composite(make_vignette(w, h, (82, 96, 86), 30))
+    out = add_paper_grain(img, 5, 107)
+    out.save(OUT / "changeling" / "bg-light.webp", "WEBP", quality=86)
+
+    # --- CHANGELING DARK ---
+    img = Image.new("RGBA", (w, h), (9, 20, 22, 255))
+    watercolor_blob(img, 140, 120, 460, 320, (22, 108, 106), 88, 81, 88)
+    watercolor_blob(img, 1460, 130, 410, 290, (168, 86, 44), 68, 82, 90)
+    watercolor_blob(img, 170, 810, 440, 300, (132, 68, 38), 64, 83, 88)
+    watercolor_blob(img, 1440, 790, 460, 300, (20, 96, 98), 84, 84, 88)
+    img.alpha_composite(make_vignette(w, h, (3, 9, 10), 115))
+    out = add_paper_grain(img, 4, 108)
+    out.save(OUT / "changeling" / "bg-dark.webp", "WEBP", quality=86)
+
+    # --- WRAITH LIGHT ---
+    img = Image.new("RGBA", (w, h), (239, 243, 247, 255))
+    watercolor_blob(img, 130, 120, 460, 320, (78, 98, 124), 44, 91, 86)
+    watercolor_blob(img, 1470, 130, 400, 290, (112, 132, 152), 38, 92, 88)
+    watercolor_blob(img, 160, 810, 450, 290, (68, 92, 118), 42, 93, 88)
+    watercolor_blob(img, 1450, 790, 440, 300, (96, 122, 138), 40, 94, 86)
+    img.alpha_composite(make_vignette(w, h, (56, 72, 92), 32))
+    out = add_paper_grain(img, 5, 109)
+    out.save(OUT / "wraith" / "bg-light.webp", "WEBP", quality=86)
+
+    # --- WRAITH DARK ---
+    img = Image.new("RGBA", (w, h), (10, 14, 20, 255))
+    watercolor_blob(img, 130, 120, 480, 330, (44, 68, 96), 88, 101, 90)
+    watercolor_blob(img, 1470, 140, 410, 300, (76, 108, 126), 58, 102, 92)
+    watercolor_blob(img, 170, 800, 460, 310, (36, 56, 82), 84, 103, 90)
+    watercolor_blob(img, 1440, 790, 450, 300, (54, 84, 108), 80, 104, 90)
+    img.alpha_composite(make_vignette(w, h, (3, 5, 8), 118))
+    out = add_paper_grain(img, 4, 110)
+    out.save(OUT / "wraith" / "bg-dark.webp", "WEBP", quality=86)
 
 
 def generate_stickers() -> None:
@@ -403,6 +610,92 @@ def generate_stickers() -> None:
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(198, 224, 214, 235))
     im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "werewolf" / "sticker-br.webp", "WEBP", quality=92)
 
+    # --- MAGE TOP-LEFT: Celestial astrolabe + starlight sparkles + indigo/gold arc ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(72, 468), (64, 210), (190, 88), (470, 74)], (74, 62, 148, 225), 9)
+    draw_bezier_vine(d, [(112, 370), (146, 220), (260, 142)], (218, 178, 92, 220), 5)
+    draw_astrolabe(d, 172, 172, 98, (226, 186, 98, 245), (96, 86, 198, 235), width=6)
+    for sx, sy, sr in [(336, 118, 18), (118, 336, 16), (402, 152, 12), (244, 250, 14), (298, 178, 9)]:
+        draw_star(d, sx, sy, sr, sr * 0.34, (238, 204, 122, 240), points=4)
+    for cx, cy, r in [(476, 74, 9), (72, 474, 9)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(224, 184, 96, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "mage" / "sticker-tl.webp", "WEBP", quality=92)
+
+    # --- MAGE BOTTOM-RIGHT: Golden runic compass medallion + crescent + stars ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(172, 562), (432, 562), (558, 434), (558, 172)], (214, 174, 88, 230), 8)
+    draw_bezier_vine(d, [(254, 518), (420, 492), (508, 320)], (82, 70, 162, 210), 6)
+    d.ellipse((286, 276, 512, 502), fill=(24, 24, 56, 225), outline=(224, 184, 96, 240), width=6)
+    draw_astrolabe(d, 399, 389, 92, (234, 196, 108, 245), (124, 114, 224, 225), width=5)
+    for sx, sy, sr in [(268, 478, 15), (490, 242, 16), (328, 246, 10)]:
+        draw_star(d, sx, sy, sr, sr * 0.32, (238, 206, 128, 235), points=4)
+    for cx, cy, r in [(166, 562, 9), (558, 166, 9)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(224, 184, 96, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "mage" / "sticker-br.webp", "WEBP", quality=92)
+
+    # --- CHANGELING TOP-LEFT: Autumn/teal ivy vine + glowing fae spores + crescent ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(72, 472), (56, 228), (192, 82), (474, 72)], (46, 124, 118, 235), 11)
+    draw_bezier_vine(d, [(126, 360), (200, 250), (288, 198)], (188, 102, 52, 220), 7)
+    draw_leaf(d, 140, 290, 118, 46, -0.52, (42, 134, 126, 230), (198, 236, 224, 180))
+    draw_leaf(d, 252, 136, 114, 44, 0.24, (194, 106, 52, 230), (248, 210, 154, 180))
+    draw_leaf(d, 110, 350, 96, 38, 1.05, (168, 86, 44, 225), (244, 204, 146, 175))
+    draw_leaf(d, 196, 108, 92, 36, 0.72, (36, 112, 108, 225), (188, 230, 218, 170))
+    draw_crescent_moon(d, 162, 162, 74, (238, 188, 122, 240))
+    # Glowing fae spores
+    for cx, cy, r, col in [
+        (292, 196, 12, (248, 214, 132, 230)),
+        (366, 136, 9, (152, 236, 224, 230)),
+        (178, 364, 10, (248, 202, 124, 220)),
+        (476, 72, 10, (198, 118, 62, 235)),
+        (72, 476, 10, (52, 146, 136, 235)),
+    ]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col)
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "changeling" / "sticker-tl.webp", "WEBP", quality=92)
+
+    # --- CHANGELING BOTTOM-RIGHT: Stylized fae mask + copper/teal vines & spores ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(172, 562), (434, 562), (558, 434), (558, 172)], (184, 102, 54, 230), 10)
+    draw_bezier_vine(d, [(248, 514), (414, 488), (506, 326)], (44, 128, 120, 220), 7)
+    draw_leaf(d, 492, 482, 104, 40, -2.35, (42, 132, 124, 225), (192, 236, 224, 175))
+    draw_leaf(d, 316, 514, 92, 34, -0.35, (186, 102, 52, 225), (248, 212, 152, 175))
+    draw_fae_mask(d, 396, 384, 1.9, (22, 68, 72, 235), (232, 172, 104, 240), (154, 236, 222, 235))
+    for cx, cy, r, col in [
+        (308, 290, 9, (248, 214, 132, 230)),
+        (492, 274, 11, (152, 236, 224, 230)),
+        (166, 562, 10, (198, 118, 62, 235)),
+        (558, 166, 10, (52, 146, 136, 235)),
+    ]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col)
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "changeling" / "sticker-br.webp", "WEBP", quality=92)
+
+    # --- WRAITH TOP-LEFT: Silver chain arc + misty slate filigree + spirit star ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(72, 472), (66, 224), (194, 86), (474, 72)], (96, 122, 148, 225), 8)
+    draw_chain_arc(d, 310, 310, 222, 158, 292, 11, (164, 192, 214, 235), (218, 236, 248, 240), link_r=18)
+    d.ellipse((116, 116, 216, 216), fill=(32, 48, 66, 220), outline=(194, 218, 234, 235), width=5)
+    draw_star(d, 166, 166, 36, 12, (206, 236, 246, 240), points=6)
+    for cx, cy, r in [(476, 72, 9), (72, 476, 9), (262, 128, 6), (126, 266, 6)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(198, 226, 240, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "wraith" / "sticker-tl.webp", "WEBP", quality=92)
+
+    # --- WRAITH BOTTOM-RIGHT: Pale Stygian spirit lantern + silver chain arc ---
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    draw_bezier_vine(d, [(172, 562), (434, 562), (558, 434), (558, 172)], (102, 128, 154, 225), 8)
+    draw_chain_arc(d, 318, 318, 226, -24, 108, 10, (164, 192, 214, 230), (218, 236, 248, 235), link_r=16)
+    # Soft lantern aura
+    d.ellipse((308, 294, 492, 478), fill=(122, 186, 204, 52))
+    draw_lantern(d, 400, 392, 1.95, (152, 178, 200, 240), (168, 226, 236, 210), (236, 250, 255, 250))
+    for cx, cy, r in [(166, 562, 9), (558, 166, 9)]:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(198, 226, 240, 235))
+    im.resize((320, 320), Image.Resampling.LANCZOS).save(OUT / "wraith" / "sticker-br.webp", "WEBP", quality=92)
+
 
 def generate_pdf_pages() -> None:
     """Generate painted A4 backgrounds (1240x1754, ZERO text) with all major
@@ -477,9 +770,103 @@ def generate_pdf_pages() -> None:
     out = add_paper_grain(img, 3, 312)
     out.save(OUT / "werewolf" / "pdf-extra.jpg", "JPEG", quality=84, optimize=True)
 
+    # === MAGE PDF PAGE 1 ===
+    img = Image.new("RGBA", (w, h), (247, 244, 252, 255))
+    watercolor_blob(img, 45, 45, 215, 215, (74, 62, 152), 54, 401, 56)
+    watercolor_blob(img, w - 45, 45, 210, 210, (192, 152, 68), 46, 402, 56)
+    watercolor_blob(img, 45, h - 45, 220, 220, (82, 64, 158), 50, 403, 56)
+    watercolor_blob(img, w - 45, h - 45, 220, 220, (62, 74, 146), 52, 404, 56)
+    d = ImageDraw.Draw(img)
+    d.rectangle((30, 30, w - 30, h - 30), outline=(66, 56, 134, 205), width=4)
+    d.rectangle((46, 46, w - 46, h - 46), outline=(196, 158, 76, 190), width=2)
+    for cx, cy, sx, sy in [(82, 82, 1, 1), (w - 82, 82, -1, 1), (82, h - 82, 1, -1), (w - 82, h - 82, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 40 * sx, cy + 160 * sy), (cx - 40 * sx, cy + 16 * sy), (cx + 150 * sx, cy - 40 * sy)], (78, 66, 152, 195), 3)
+        draw_astrolabe(d, cx - 6 * sx, cy - 6 * sy, 34, (196, 156, 68, 225), (78, 68, 158, 210), width=2)
+    # Tiny celestial stars strictly along top margin band
+    draw_star(d, w // 2, 38, 13, 4.5, (186, 148, 64, 205), points=8)
+    for dx in (168, w - 168):
+        draw_star(d, dx, 46, 10, 3.5, (78, 68, 158, 190), points=4)
+    out = add_paper_grain(img, 4, 411)
+    out.save(OUT / "mage" / "pdf-p1.jpg", "JPEG", quality=86, optimize=True)
+
+    # === MAGE PDF EXTRA (lighter continuation) ===
+    img = Image.new("RGBA", (w, h), (250, 248, 253, 255))
+    watercolor_blob(img, 30, 30, 140, 140, (78, 66, 152), 30, 405, 52)
+    watercolor_blob(img, w - 30, h - 30, 150, 150, (192, 152, 68), 28, 406, 54)
+    d = ImageDraw.Draw(img)
+    d.rectangle((32, 32, w - 32, h - 32), outline=(98, 86, 162, 140), width=2)
+    for cx, cy, sx, sy in [(56, 56, 1, 1), (w - 56, 56, -1, 1), (56, h - 56, 1, -1), (w - 56, h - 56, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 22 * sx, cy + 72 * sy), (cx - 20 * sx, cy - 16 * sy), (cx + 72 * sx, cy - 22 * sy)], (196, 158, 76, 175), 2)
+        draw_star(d, cx, cy, 10, 3.5, (86, 74, 162, 180), points=4)
+    out = add_paper_grain(img, 3, 412)
+    out.save(OUT / "mage" / "pdf-extra.jpg", "JPEG", quality=84, optimize=True)
+
+    # === CHANGELING PDF PAGE 1 ===
+    img = Image.new("RGBA", (w, h), (249, 246, 239, 255))
+    watercolor_blob(img, 45, 45, 215, 215, (38, 122, 118), 52, 501, 56)
+    watercolor_blob(img, w - 45, 45, 210, 210, (186, 104, 52), 48, 502, 56)
+    watercolor_blob(img, 45, h - 45, 220, 220, (172, 94, 48), 48, 503, 56)
+    watercolor_blob(img, w - 45, h - 45, 220, 220, (42, 122, 114), 52, 504, 56)
+    d = ImageDraw.Draw(img)
+    d.rectangle((30, 30, w - 30, h - 30), outline=(42, 114, 108, 200), width=4)
+    d.rectangle((46, 46, w - 46, h - 46), outline=(188, 112, 62, 185), width=2)
+    for cx, cy, sx, sy in [(82, 82, 1, 1), (w - 82, 82, -1, 1), (82, h - 82, 1, -1), (w - 82, h - 82, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 40 * sx, cy + 162 * sy), (cx - 42 * sx, cy + 18 * sy), (cx + 154 * sx, cy - 42 * sy)], (44, 118, 112, 195), 4)
+        draw_leaf(d, cx + 6 * sx, cy + 52 * sy, 50, 18, math.atan2(0.8 * sy, 0.4 * sx), (186, 104, 52, 205))
+        draw_leaf(d, cx + 52 * sx, cy + 6 * sy, 50, 18, math.atan2(0.4 * sy, 0.8 * sx), (42, 124, 116, 205))
+        draw_crescent_moon(d, cx - 10 * sx, cy - 10 * sy, 20, (194, 124, 62, 200))
+    # Subtle fae mask motifs strictly in top margin band
+    draw_fae_mask(d, 178, 52, 0.36, (36, 104, 100, 185), (194, 128, 68, 190), (242, 224, 184, 210))
+    draw_fae_mask(d, w - 178, 52, 0.36, (36, 104, 100, 185), (194, 128, 68, 190), (242, 224, 184, 210))
+    out = add_paper_grain(img, 4, 511)
+    out.save(OUT / "changeling" / "pdf-p1.jpg", "JPEG", quality=86, optimize=True)
+
+    # === CHANGELING PDF EXTRA (lighter continuation) ===
+    img = Image.new("RGBA", (w, h), (252, 250, 246, 255))
+    watercolor_blob(img, 30, 30, 140, 140, (42, 124, 118), 30, 505, 52)
+    watercolor_blob(img, w - 30, h - 30, 150, 150, (188, 108, 56), 28, 506, 54)
+    d = ImageDraw.Draw(img)
+    d.rectangle((32, 32, w - 32, h - 32), outline=(66, 128, 122, 140), width=2)
+    for cx, cy, sx, sy in [(56, 56, 1, 1), (w - 56, 56, -1, 1), (56, h - 56, 1, -1), (w - 56, h - 56, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 22 * sx, cy + 72 * sy), (cx - 20 * sx, cy - 16 * sy), (cx + 72 * sx, cy - 22 * sy)], (184, 108, 56, 175), 3)
+        draw_leaf(d, cx - 6 * sx, cy + 6 * sy, 28, 11, math.atan2(0.7 * sy, 0.7 * sx), (44, 124, 116, 165))
+    out = add_paper_grain(img, 3, 512)
+    out.save(OUT / "changeling" / "pdf-extra.jpg", "JPEG", quality=84, optimize=True)
+
+    # === WRAITH PDF PAGE 1 ===
+    img = Image.new("RGBA", (w, h), (242, 246, 250, 255))
+    watercolor_blob(img, 45, 45, 220, 220, (72, 94, 122), 50, 601, 56)
+    watercolor_blob(img, w - 45, 45, 210, 210, (98, 120, 142), 44, 602, 56)
+    watercolor_blob(img, 45, h - 45, 225, 225, (64, 86, 112), 48, 603, 56)
+    watercolor_blob(img, w - 45, h - 45, 220, 220, (88, 112, 134), 46, 604, 56)
+    d = ImageDraw.Draw(img)
+    d.rectangle((30, 30, w - 30, h - 30), outline=(66, 86, 112, 200), width=4)
+    d.rectangle((46, 46, w - 46, h - 46), outline=(142, 162, 182, 185), width=2)
+    for cx, cy, sx, sy in [(82, 82, 1, 1), (w - 82, 82, -1, 1), (82, h - 82, 1, -1), (w - 82, h - 82, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 40 * sx, cy + 160 * sy), (cx - 40 * sx, cy + 18 * sy), (cx + 150 * sx, cy - 40 * sy)], (82, 104, 128, 195), 3)
+        draw_chain_arc(d, cx + 18 * sx, cy + 18 * sy, 52, 180 if sx > 0 else 0, 270 if sx > 0 else 90, 5, (116, 138, 162, 185), (156, 178, 198, 190), link_r=8)
+        draw_star(d, cx - 10 * sx, cy - 10 * sy, 16, 5.5, (92, 118, 144, 210), points=6)
+    # Small spirit lantern tucked in top margin corners
+    draw_lantern(d, 174, 48, 0.36, (82, 102, 126, 195), (154, 196, 214, 175), (236, 248, 255, 220))
+    draw_lantern(d, w - 174, 48, 0.36, (82, 102, 126, 195), (154, 196, 214, 175), (236, 248, 255, 220))
+    out = add_paper_grain(img, 4, 611)
+    out.save(OUT / "wraith" / "pdf-p1.jpg", "JPEG", quality=86, optimize=True)
+
+    # === WRAITH PDF EXTRA (lighter continuation) ===
+    img = Image.new("RGBA", (w, h), (247, 249, 252, 255))
+    watercolor_blob(img, 30, 30, 145, 145, (76, 98, 124), 30, 605, 52)
+    watercolor_blob(img, w - 30, h - 30, 150, 150, (98, 120, 142), 28, 606, 54)
+    d = ImageDraw.Draw(img)
+    d.rectangle((32, 32, w - 32, h - 32), outline=(108, 128, 148, 140), width=2)
+    for cx, cy, sx, sy in [(56, 56, 1, 1), (w - 56, 56, -1, 1), (56, h - 56, 1, -1), (w - 56, h - 56, -1, -1)]:
+        draw_bezier_vine(d, [(cx - 22 * sx, cy + 72 * sy), (cx - 20 * sx, cy - 16 * sy), (cx + 72 * sx, cy - 22 * sy)], (124, 144, 166, 170), 2)
+        d.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), outline=(88, 110, 134, 175), width=2)
+    out = add_paper_grain(img, 3, 612)
+    out.save(OUT / "wraith" / "pdf-extra.jpg", "JPEG", quality=84, optimize=True)
+
 
 def main() -> None:
-    for theme in ("vampire", "werewolf"):
+    for theme in ("vampire", "werewolf", "mage", "changeling", "wraith"):
         (OUT / theme).mkdir(parents=True, exist_ok=True)
     generate_ui_backgrounds()
     generate_stickers()

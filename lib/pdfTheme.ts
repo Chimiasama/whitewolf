@@ -71,7 +71,7 @@ export function pdfThemeColors(themeId: ThemeId): {
   ink: [number, number, number];
   muted: [number, number, number];
   line: [number, number, number];
-  ornament: 'none' | 'gothic' | 'woodland';
+  ornament: 'none' | 'gothic' | 'woodland' | 'arcane' | 'fae' | 'stygian';
 } {
   const { pdf } = getThemePalette(themeId);
   const tuple = (c: RgbColor): [number, number, number] => [c[0], c[1], c[2]];
@@ -124,6 +124,50 @@ export function drawThemedHeadingRule(
     doc.line(xLeft, y + 2, xLeft + 2.4, y + 3.3);
     doc.line(xRight, y + 2, xRight - 2.4, y + 0.7);
     doc.line(xRight, y + 2, xRight - 2.4, y + 3.3);
+    return;
+  }
+  if (c.ornament === 'arcane') {
+    const mid = (xLeft + xRight) / 2;
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.3);
+    doc.line(xLeft + 2, y + 2, mid - 3, y + 2);
+    doc.line(mid + 3, y + 2, xRight - 2, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.2);
+    doc.line(xLeft + 6, y + 3, xRight - 6, y + 3);
+    // Central tiny star/diamond node + end dots
+    doc.setFillColor(...c.secondary);
+    doc.circle(xLeft + 1, y + 2, 0.7, 'F');
+    doc.circle(xRight - 1, y + 2, 0.7, 'F');
+    doc.line(mid, y + 0.5, mid + 1.5, y + 2);
+    doc.line(mid + 1.5, y + 2, mid, y + 3.5);
+    doc.line(mid, y + 3.5, mid - 1.5, y + 2);
+    doc.line(mid - 1.5, y + 2, mid, y + 0.5);
+    return;
+  }
+  if (c.ornament === 'fae') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.32);
+    doc.line(xLeft + 3, y + 2, xRight - 3, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.22);
+    // Delicate twin leaf/thorn curls and glowing spore dots at both ends
+    doc.setFillColor(...c.secondary);
+    doc.circle(xLeft + 1.1, y + 2, 0.8, 'F');
+    doc.circle(xRight - 1.1, y + 2, 0.8, 'F');
+    doc.line(xLeft + 2.2, y + 2, xLeft + 4.4, y + 0.7);
+    doc.line(xRight - 2.2, y + 2, xRight - 4.4, y + 3.3);
+    return;
+  }
+  if (c.ornament === 'stygian') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.3);
+    doc.line(xLeft + 5, y + 2, xRight - 5, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.22);
+    // Hollow chain-link rings flanking the heading rule
+    doc.ellipse(xLeft + 2, y + 2, 1.5, 0.9, 'S');
+    doc.ellipse(xRight - 2, y + 2, 1.5, 0.9, 'S');
     return;
   }
   doc.setDrawColor(...c.line);
