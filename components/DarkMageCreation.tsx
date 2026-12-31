@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useState } from 'react';
 import { historicalReference } from '../data/historicalReferences';
@@ -20,6 +21,7 @@ const labels: Record<DarkMageCategory, string> = {
 };
 
 export function DarkMageCreation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
+  const { resolved: themeId } = useTheme();
   const [c, setCharacter] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -185,7 +187,7 @@ export function DarkMageCreation({ storageKey, onBack }: { storageKey: string; o
       {c.complete && <><PdfFormatSelect value={format} onChange={setFormat} disabled={pdfBusy} />
         <button type="button" className={button} disabled={pdfBusy} onClick={async () => {
           setPdfBusy(true);
-          try { const { exportDarkMagePdf } = await import('../lib/characterPdf'); await exportDarkMagePdf(c, format); }
+          try { const { exportDarkMagePdf } = await import('../lib/characterPdf'); await exportDarkMagePdf(c, format, themeId); }
           catch { setStatus('Não foi possível exportar o PDF.'); }
           finally { setPdfBusy(false); }
         }}>{pdfBusy ? 'Gerando PDF…' : 'Salvar PDF'}</button></>}

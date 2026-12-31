@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import { chosenCoil, evolvedKrewe, requiem2Coils } from '../lib/otherClassic';
 import { revisedMeritCatalog } from '../data/darkness2MeritRules';
 import { kreweRows } from '../lib/geistKrewe';
@@ -43,6 +44,7 @@ const supernaturalSteps = ['Conceito', 'Atributos', 'Habilidades', 'Poderes', 'V
 const unselected = { value: '', label: 'Nenhuma' };
 
 export function OtherClassicCreation({ edition, storageKey, onBack }: { edition: OtherEdition; storageKey: string; onBack: () => void }) {
+  const { resolved: themeId } = useTheme();
   const { locale } = useI18n();
   const [character, setCharacter] = useState<OtherCharacter>(() => {
     try {
@@ -556,7 +558,7 @@ export function OtherClassicCreation({ edition, storageKey, onBack }: { edition:
         setPdfBusy(true);
         try {
           const { exportOtherClassicPdf } = await import('../lib/characterPdf');
-          await exportOtherClassicPdf(character, pdfFormat);
+          await exportOtherClassicPdf(character, pdfFormat, themeId);
           setStatus('');
         } catch (error) {
           setStatus(error instanceof Error ? error.message : 'Não foi possível preparar o PDF.');

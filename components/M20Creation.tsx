@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import { ascensionTitles, mageResonanceTypes, revisedMageArchetypes, secondMageArchetypes } from '../data/ascensionClassic';
 import { revisedTraitCatalog } from '../data/ascensionRevisedTraits';
 import { ascensionReference } from '../data/ascensionClassicReferences';
@@ -25,6 +26,7 @@ const display = (mage: Mage, category: Category, name: string) => category === '
   category === 'backgrounds' ? backgroundLabel(mage, name) : category === 'quintessence' ? 'Quintessência' : category === name ? labels[category] : category === 'skills' ? mageSkillLabel(mage, name) : name;
 
 export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
+  const { resolved: themeId } = useTheme();
   const [mage, setMage] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -423,7 +425,7 @@ export function M20Creation({ storageKey, onBack }: { storageKey: string; onBack
         setPdfBusy(true);
         try {
           const { exportM20Pdf } = await import('../lib/characterPdf');
-          await exportM20Pdf(mage, pdfFormat);
+          await exportM20Pdf(mage, pdfFormat, themeId);
           setStatus('PDF gerado.');
         } catch (error) { setStatus((error as Error).message); }
         finally { setPdfBusy(false); }

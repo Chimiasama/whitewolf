@@ -80,6 +80,8 @@ export interface ThemePalette {
   description: string;
   illustrated: boolean;
   titleFont: string;
+  bodyFont?: string;
+  numFont?: string;
   light: ThemeModePalette;
   dark: ThemeModePalette;
   stickers?: {
@@ -1351,6 +1353,8 @@ export function applyThemeToDocument(themeId: ThemeId, colorMode: ColorMode): vo
     '--badge-bg': mode.badgeBg,
     '--badge-border': mode.badgeBorder,
     '--title-font': palette.titleFont,
+    '--body-font': palette.bodyFont ?? 'Inter, sans-serif',
+    '--num-font': palette.numFont ?? palette.bodyFont ?? 'Inter, sans-serif',
     '--bg-image': mode.bgImage ? `url("${mode.bgImage}")` : 'none',
     '--bg-overlay': mode.bgOverlay,
     '--sticker-opacity': String(mode.stickerOpacity),

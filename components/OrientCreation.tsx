@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import { PdfFormatSelect } from './PdfFormatSelect';
 import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicIdentityField } from './ClassicIdentityField';
@@ -14,6 +15,7 @@ const fixedTraits = Object.entries(nativeTraits).flatMap(([kind, entries]) =>
   Object.entries(entries).map(([name, cost]) => ({ kind: kind as OrientTrait['kind'], name, cost })));
 
 export function OrientCreation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
+  const { resolved: themeId } = useTheme();
   const [c, setCharacter] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -27,7 +29,7 @@ export function OrientCreation({ storageKey, onBack }: { storageKey: string; onB
     setPdfState('exporting');
     try {
       const { exportOrientPdf } = await import('../lib/characterPdf');
-      await exportOrientPdf(c, pdfFormat);
+      await exportOrientPdf(c, pdfFormat, themeId);
       setPdfState('idle');
     } catch {
       setPdfState('error');

@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import { PdfFormatSelect } from './PdfFormatSelect';
 import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicSpecialtyField } from './ClassicSpecialtyField';
@@ -18,6 +19,7 @@ const sources = { race: 'Raça', auspice: 'Augúrio', tribe: 'Tribo' };
 const none = { value: '', label: 'Escolha uma opção' };
 
 export function W2Creation({ edition = 'w2', storageKey, onBack }: { edition?: GarouEdition; storageKey: string; onBack: () => void }) {
+  const { resolved: themeId } = useTheme();
   const [c, setCharacter] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -351,7 +353,7 @@ export function W2Creation({ edition = 'w2', storageKey, onBack }: { edition?: G
         setPdfBusy(true);
         try {
           const { exportW2Pdf } = await import('../lib/characterPdf');
-          await exportW2Pdf(c, pdfFormat);
+          await exportW2Pdf(c, pdfFormat, themeId);
         } catch { setStatus('Não foi possível salvar o PDF.'); }
         finally { setPdfBusy(false); }
       }}>Salvar PDF</button>}

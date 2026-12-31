@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import { ClassicIdentityField } from './ClassicIdentityField';
 import React, { useState } from 'react';
 import { ClassicSpecialtyField } from './ClassicSpecialtyField';
@@ -30,6 +31,7 @@ function setRating(ratings: Record<string, number>, name: string, value: number)
 }
 
 export function WraithCreation({ edition, storageKey, onBack }: { edition: WraithEdition; storageKey: string; onBack: () => void }) {
+  const { resolved: themeId } = useTheme();
   const [c, setCharacter] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -288,7 +290,7 @@ export function WraithCreation({ edition, storageKey, onBack }: { edition: Wrait
     setPdfBusy(true);
     try {
       const { exportWraithPdf } = await import('../lib/characterPdf');
-      await exportWraithPdf(c, pdfFormat);
+      await exportWraithPdf(c, pdfFormat, themeId);
     } catch { setStatus('Não foi possível exportar o PDF.'); }
     finally { setPdfBusy(false); }
   }

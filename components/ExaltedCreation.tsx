@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import { solarSorcerySpells, solarSorcerySpells2e } from '../data/exaltedSorcery';
 import React, { useState } from 'react';
 import { ClassicHeader, ClassicRating, SheetIdentity, SheetTraitColumns, classicButton as button, classicField as field } from './ClassicSheetUI';
@@ -17,6 +18,7 @@ import {
 const steps = ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Encantos e Intimidades', 'Revisão'];
 
 export function ExaltedCreation({ edition, storageKey, onBack }: { edition: ExaltedEdition; storageKey: string; onBack: () => void }) {
+  const { resolved: themeId } = useTheme();
   const [c, setCharacter] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -112,7 +114,7 @@ export function ExaltedCreation({ edition, storageKey, onBack }: { edition: Exal
     setBusy(true);
     try {
       const { exportExaltedPdf } = await import('../lib/characterPdf');
-      await exportExaltedPdf(c, format);
+      await exportExaltedPdf(c, format, themeId);
     } catch { setStatus('Não foi possível exportar o PDF.'); }
     finally { setBusy(false); }
   }

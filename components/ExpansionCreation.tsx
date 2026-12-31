@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import type { IdentitySetting } from '../lib/classicIdentity';
 import { ClassicIdentityField } from './ClassicIdentityField';
 import { historicalReference } from '../data/historicalReferences';
@@ -64,6 +65,7 @@ export function ExpansionCreation(props: CreationProps) {
 }
 
 function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & {book:Awaited<ReturnType<typeof loadExpansionBook>>}) {
+  const { resolved: themeId } = useTheme();
   const [c,setCharacter] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -492,7 +494,7 @@ function ExpansionEditor({ edition, storageKey, onBack, book }: CreationProps & 
     setPdfBusy(true);
     try {
       const { exportExpansionPdf } = await import('../lib/characterPdf');
-      await exportExpansionPdf(c,pdfFormat);
+      await exportExpansionPdf(c,pdfFormat,themeId);
     } catch { setStatus('Não foi possível exportar o PDF.'); }
     finally { setPdfBusy(false); }
   }

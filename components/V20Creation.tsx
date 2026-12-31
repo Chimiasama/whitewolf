@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import { camarillaCombinations } from '../data/camarillaCombinations';
 import { dhampirFlaws, dhampirQualities, revisedThinBloodArchetypes, revisedThinBloodFlaws, revisedThinBloodQualities, revisedThinBloodReference } from '../data/revisedThinBlood';
 import { earlySabbatClans, earlySabbatTraits } from '../data/earlySabbat';
@@ -36,6 +37,7 @@ const identityFields = [['player', 'Jogador'], ['chronicle', 'Crônica'], ['sire
 const steps = ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Pontos de bônus', 'Revisão'];
 
 export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
+  const { resolved: themeId } = useTheme();
   const { locale } = useI18n();
   const edition = vampireSaveEdition(storageKey);
   const label = vampireEditionLabel(edition);
@@ -590,7 +592,7 @@ export function V20Creation({ storageKey, onBack }: { storageKey: string; onBack
         setPdfStatus('');
         try {
           const { exportV20Pdf } = await import('../lib/characterPdf');
-          await exportV20Pdf(character, pdfFormat);
+          await exportV20Pdf(character, pdfFormat, themeId);
           setPdfStatus(`PDF ${label} gerado.`);
         } catch (failure) {
           setPdfStatus((failure as Error).message);

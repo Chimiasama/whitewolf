@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import React, { useState } from 'react';
 import {
   c20Abilities,
@@ -76,6 +77,7 @@ const steps = [
 const priorityLabels = ['Primária', 'Secundária', 'Terciária'];
 
 export function C20Creation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
+  const { resolved: themeId } = useTheme();
   const [c, setC] = useState<C20Character>(() => {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -298,7 +300,7 @@ export function C20Creation({ storageKey, onBack }: { storageKey: string; onBack
     setPdfBusy(true);
     try {
       const { exportC20Pdf } = await import('../lib/characterPdf');
-      await exportC20Pdf(c, pdfFormat);
+      await exportC20Pdf(c, pdfFormat, themeId);
       setStatus('PDF gerado.');
     } catch (error) {
       setStatus((error as Error).message);

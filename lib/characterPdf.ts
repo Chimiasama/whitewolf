@@ -37,7 +37,7 @@ import {aAttributeList,aSkillList,fnGetClanDetails,fnGetTribeDetails,fnGetAuspic
 import {W5_GIFTS} from '../data/w5';
 import {getBookReferences} from './bookReferences';
 import {characterDamage,lunaFormHealth,trackCapacity,trackRemaining} from './damage';
-import {drawThemedHeadingRule,loadPdfThemeImages,paintPdfPage,pdfThemeColors} from './pdfTheme';
+import {drawThemedHeadingRule,loadPdfThemeImages,mixRgb,paintPdfPage,pdfThemeColors,type PdfThemeImages} from './pdfTheme';
 import type {ThemeId} from './themePalette';
 
 type Translate=(key:string)=>string;
@@ -63,13 +63,87 @@ const sheetColors = {
  changeling: [36, 91, 104], fighter: [132, 69, 37],
 } satisfies Record<string, SheetColor>;
 
+type PdfRenderCtx = {
+ themeId: ThemeId;
+ images: PdfThemeImages;
+ primary: SheetColor;
+ secondary: SheetColor;
+ ink: SheetColor;
+ muted: SheetColor;
+ line: SheetColor;
+ panelFill: SheetColor;
+ headerBg: SheetColor;
+ headerInk: SheetColor;
+ zebraBg: SheetColor;
+ newPage: () => void;
+};
+
+const pdfContexts = new WeakMap<jsPDF, PdfRenderCtx>();
+
+async function initPdfTheme(doc: jsPDF, themeId: ThemeId, fallbackColor: SheetColor): Promise<PdfRenderCtx> {
+ const images = themeId === 'limpo' ? {} : await loadPdfThemeImages(themeId);
+ const themed = themeId !== 'limpo';
+ const c = pdfThemeColors(themeId);
+ const primary: SheetColor = themed ? c.primary : fallbackColor;
+ const secondary: SheetColor = themed ? c.secondary : [157, 127, 137];
+ const ink: SheetColor = themed ? c.ink : [25, 25, 25];
+ const muted: SheetColor = themed ? c.muted : [92, 88, 86];
+ const line: SheetColor = themed ? c.line : [206, 200, 198];
+ const panelFill: SheetColor = themed ? c.panelFill : [250, 248, 246];
+ const ctx: PdfRenderCtx = {
+  themeId,
+  images,
+  primary,
+  secondary,
+  ink,
+  muted,
+  line,
+  panelFill,
+  headerBg: themed ? mixRgb(panelFill, primary, 0.1) : [242, 235, 233],
+  headerInk: themed ? mixRgb(ink, primary, 0.35) : [73, 53, 66],
+  zebraBg: themed ? mixRgb(panelFill, line, 0.16) : [250, 248, 246],
+  newPage: () => {
+   doc.addPage();
+   if (themed) paintPdfPage(doc, themeId, images, false);
+  },
+ };
+ pdfContexts.set(doc, ctx);
+ if (themed) paintPdfPage(doc, themeId, images, true);
+ doc.addFileToVFS('DejaVuSans.ttf', await font());
+ doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
+ doc.setFont('Reference');
+ return ctx;
+}
+
+function getPdfCtx(doc: jsPDF): PdfRenderCtx | undefined {
+ return pdfContexts.get(doc);
+}
+
+function addThemedPage(doc: jsPDF): void {
+ const ctx = getPdfCtx(doc);
+ if (ctx) {
+  ctx.newPage();
+  return;
+ }
+ doc.addPage();
+}
+
 function sheetFooter(doc: jsPDF, name: string, color: SheetColor) {
+ const ctx = getPdfCtx(doc);
+ const themed = Boolean(ctx && ctx.themeId !== 'limpo');
  const pages = doc.getNumberOfPages();
  for (let page = 1; page <= pages; page++) {
   doc.setPage(page);
-  doc.setDrawColor(...color);
-  doc.setLineWidth(.25);
-  doc.line(18, 282, 192, 282);
+  if (themed && ctx) {
+   doc.setFillColor(...ctx.panelFill);
+   doc.setDrawColor(...ctx.line);
+   doc.setLineWidth(.2);
+   doc.roundedRect(16, 282.5, 178, 8, 1.2, 1.2, 'FD');
+  } else {
+   doc.setDrawColor(...color);
+   doc.setLineWidth(.25);
+   doc.line(18, 282, 192, 282);
+  }
   doc.setTextColor(...color);
   doc.setFontSize(8);
   doc.text(doc.splitTextToSize(name ? `WHITEWOLF  /  ${name}` : 'WHITEWOLF', 138)[0], 18, 288);
@@ -78,19 +152,29 @@ function sheetFooter(doc: jsPDF, name: string, color: SheetColor) {
  return pages;
 }
 
-function sheetHeading(doc: jsPDF, title: string, y: number, color: SheetColor, themeId: ThemeId = 'limpo') {
+function sheetHeading(doc: jsPDF, title: string, y: number, color: SheetColor, themeId?: ThemeId) {
+ const ctx = getPdfCtx(doc);
+ const activeTheme = themeId ?? ctx?.themeId ?? 'limpo';
+ const ink = ctx?.ink ?? [25, 25, 25];
  doc.setFontSize(10.5);
  const lines = doc.splitTextToSize(title, 174) as string[];
- if (y + lines.length * 6 + 9 > 276) { doc.addPage(); y = 20; }
+ if (y + lines.length * 6 + 9 > 276) { addThemedPage(doc); y = 20; }
  doc.setTextColor(...color);
  lines.forEach((line, index) => doc.text(line, 18, y + index * 6));
  y += (lines.length - 1) * 6;
- drawThemedHeadingRule(doc, y, themeId, 18, 192);
- doc.setTextColor(25, 25, 25);
+ drawThemedHeadingRule(doc, y, activeTheme, 18, 192);
+ doc.setTextColor(...ink);
  return y + 7;
 }
 
 function pdfColumns(doc: jsPDF, start: number, columns: readonly SheetColumn[], format: PdfRatingFormat = 'dots', availableWidth = 174): number {
+ const ctx = getPdfCtx(doc);
+ const headerBg = ctx?.headerBg ?? [242, 235, 233];
+ const headerInk = ctx?.headerInk ?? [73, 53, 66];
+ const zebraBg = ctx?.zebraBg ?? [250, 248, 246];
+ const ink = ctx?.ink ?? [25, 25, 25];
+ const dotStroke = ctx && ctx.themeId !== 'limpo' ? ctx.secondary : [157, 127, 137];
+ const dotFill = ctx && ctx.themeId !== 'limpo' ? ctx.primary : [115, 66, 83];
  const width = (availableWidth - (columns.length - 1) * 5) / columns.length;
  doc.setFontSize(9);
  const dotSpacing = 2.3;
@@ -121,19 +205,19 @@ function pdfColumns(doc: jsPDF, start: number, columns: readonly SheetColumn[], 
  const tallest = Math.max(0, ...entries.map(rows => rows.length));
  let y = start;
  for (let row = 0; row < Math.max(1, tallest); row++) {
-  if (y + 11 > 276) { doc.addPage(); y = 20; }
+  if (y + 11 > 276) { addThemedPage(doc); y = 20; }
   if (row === 0 || y === 20) {
    columns.forEach(({ title }, index) => {
     if (!title) return;
-    doc.setFillColor(242, 235, 233);
+    doc.setFillColor(headerBg[0], headerBg[1], headerBg[2]);
     doc.roundedRect(18 + index * (width + 5), y - 4, width, 6, 1, 1, 'F');
-    doc.setTextColor(73, 53, 66);
+    doc.setTextColor(headerInk[0], headerInk[1], headerInk[2]);
     doc.text(title, 20 + index * (width + 5), y);
    });
    if (columns.some(column => column.title)) y += 6;
   }
-  if (row % 2 === 0 && tallest > 1) { doc.setFillColor(250, 248, 246); doc.rect(18, y - 3.25, availableWidth, 4, 'F'); }
-  doc.setTextColor(25, 25, 25);
+  if (row % 2 === 0 && tallest > 1) { doc.setFillColor(zebraBg[0], zebraBg[1], zebraBg[2]); doc.rect(18, y - 3.25, availableWidth, 4, 'F'); }
+  doc.setTextColor(ink[0], ink[1], ink[2]);
   entries.forEach((lines, index) => {
    const entry = lines[row];
    if (!entry) return;
@@ -153,8 +237,8 @@ function pdfColumns(doc: jsPDF, start: number, columns: readonly SheetColumn[], 
     doc.text(String(rating), right, y, { align: 'right' });
     return;
    }
-   doc.setDrawColor(157, 127, 137);
-   doc.setFillColor(115, 66, 83);
+   doc.setDrawColor(dotStroke[0], dotStroke[1], dotStroke[2]);
+   doc.setFillColor(dotFill[0], dotFill[1], dotFill[2]);
    doc.setLineWidth(.17);
    for (let dot = 0; dot < scale; dot++) {
     doc.circle(right - (scale - dot - .5) * dotSpacing, y - 1.1, .66, dot < rating ? 'F' : 'S');
@@ -182,6 +266,10 @@ function sheetBox(doc: jsPDF, x: number, y: number, mark: TrackMark = '') {
 }
 
 function pdfTracks(doc: jsPDF, y: number, tracks: readonly SheetTrack[], color: SheetColor, columns = 2) {
+ const ctx = getPdfCtx(doc);
+ const cardFill = ctx?.panelFill ?? [249, 245, 242];
+ const cardBorder = ctx && ctx.themeId !== 'limpo' ? ctx.line : undefined;
+ const ink = ctx?.ink ?? [25, 25, 25];
  const width = (174 - (columns - 1) * 4) / columns;
  const pitch = 4.2;
  const perLine = Math.floor((width - 8) / pitch);
@@ -196,11 +284,17 @@ function pdfTracks(doc: jsPDF, y: number, tracks: readonly SheetTrack[], color: 
   });
   const captionHeight = Math.max(...row.map(item => item.lines.length)) * 4;
   const height = 6.5 + captionHeight + Math.max(...row.map(item => item.dotLines + item.boxLines)) * pitch;
-  if (y + height > 276) { doc.addPage(); y = 20; }
+  if (y + height > 276) { addThemedPage(doc); y = 20; }
   row.forEach(({ track, lines, dotLines }, index) => {
    const x = 18 + index * (width + 4);
-   doc.setFillColor(249, 245, 242);
-   doc.roundedRect(x, y - 4, width, height, 1.5, 1.5, 'F');
+   doc.setFillColor(cardFill[0], cardFill[1], cardFill[2]);
+   if (cardBorder) {
+    doc.setDrawColor(cardBorder[0], cardBorder[1], cardBorder[2]);
+    doc.setLineWidth(.2);
+    doc.roundedRect(x, y - 4, width, height, 1.5, 1.5, 'FD');
+   } else {
+    doc.roundedRect(x, y - 4, width, height, 1.5, 1.5, 'F');
+   }
    doc.setTextColor(...color);
    doc.text(lines, x + 4, y + 1);
    doc.setDrawColor(...color);
@@ -221,7 +315,7 @@ function pdfTracks(doc: jsPDF, y: number, tracks: readonly SheetTrack[], color: 
   });
   y += height + 2;
  }
- doc.setTextColor(25, 25, 25);
+ doc.setTextColor(ink[0], ink[1], ink[2]);
  return y;
 }
 
@@ -231,11 +325,13 @@ const permanentTrack = (label: string, rating: number, scale = 10, current = rat
 });
 
 function pdfWounds(doc: jsPDF, y: number, levels: readonly { label: string; penalty?: number; mark?: TrackMark }[], color: SheetColor) {
+ const ctx = getPdfCtx(doc);
+ const ink = ctx?.ink ?? [25, 25, 25];
  const width = 174 / levels.length;
  doc.setFontSize(8);
  const labels = levels.map(({ label }) => doc.splitTextToSize(label, width - 1.5) as string[]);
  const labelHeight = Math.max(...labels.map(lines => lines.length)) * 3.5;
- if (y + labelHeight + 14 > 276) { doc.addPage(); y = 20; }
+ if (y + labelHeight + 14 > 276) { addThemedPage(doc); y = 20; }
  doc.setDrawColor(...color);
  doc.setTextColor(...color);
  doc.setLineWidth(.23);
@@ -245,7 +341,7 @@ function pdfWounds(doc: jsPDF, y: number, levels: readonly { label: string; pena
   sheetBox(doc, x - 1.75, y + labelHeight, mark);
   if (penalty) doc.text(`−${penalty}`, x, y + labelHeight + 7.5, { align: 'center' });
  });
- doc.setTextColor(25, 25, 25);
+ doc.setTextColor(ink[0], ink[1], ink[2]);
  return y + labelHeight + 12;
 }
 
@@ -285,21 +381,19 @@ function pdfTraits(doc: jsPDF, y: number, format: PdfRatingFormat, groups: Recor
 
 export async function buildCharacterPdf(c:Character,t:Translate,locale:'pt'|'en'='pt', format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo'){
  const doc=new jsPDF({unit:'mm',format:'a4',compress:true});
- const pdfImages = themeId === 'limpo' ? {} : await loadPdfThemeImages(themeId);
- if (themeId !== 'limpo') paintPdfPage(doc, themeId, pdfImages, true);
- doc.addFileToVFS('DejaVuSans.ttf',await font());doc.addFont('DejaVuSans.ttf','Reference','normal');doc.setFont('Reference');
- doc.setProperties({title:`Ficha - ${c.name||'Personagem'}`,subject:'Ficha de personagem e referências',creator:'Whitewolf'});
  const wolf=c.gameType===GameType.Werewolf,clans=fnGetClanDetails(t),tribes=fnGetTribeDetails(t),auspices=fnGetAuspiceDetails(t),disciplines=fnGetDisciplineDetails(t);
+ const ctx = await initPdfTheme(doc, themeId, wolf ? sheetColors.werewolf : sheetColors.vampire);
+ doc.setProperties({title:`Ficha - ${c.name||'Personagem'}`,subject:'Ficha de personagem e referências',creator:'Whitewolf'});
  const warnings:string[]=[];let y=20;
- const color: SheetColor = themeId === 'limpo' ? (wolf ? sheetColors.werewolf : sheetColors.vampire) : pdfThemeColors(themeId).primary;
- const newPage=()=>{doc.addPage();if(themeId!=='limpo')paintPdfPage(doc,themeId,pdfImages,false);y=20;};
+ const color: SheetColor = ctx.primary;
+ const newPage=()=>{ctx.newPage();y=20;};
  const room=(height:number)=>{if(y+height>276)newPage();};
- const line=(text:string,size=10)=>{doc.setFontSize(size);doc.setTextColor(25,25,25);const rows=doc.splitTextToSize(String(text).replace(/\t/g,'  '),174) as string[];for(const row of rows){room(size*.45+1);doc.text(row,18,y);y+=size*.45+1;}y+=1;};
+ const line=(text:string,size=10)=>{doc.setFontSize(size);doc.setTextColor(...ctx.ink);const rows=doc.splitTextToSize(String(text).replace(/\t/g,'  '),174) as string[];for(const row of rows){room(size*.45+1);doc.text(row,18,y);y+=size*.45+1;}y+=1;};
  const heading=(text:string)=>{y=sheetHeading(doc,text,y+3,color,themeId);};
  const field=(name:string,value:unknown)=>{if(value!==undefined&&value!==null&&String(value).trim())line(`${name}: ${value}`);};
  const fields=(values:object|undefined)=>{for(const [key,value] of Object.entries(values||{}))if(key!=='id')field(labels[key]||key,value);};
  const sources=(title:string,sourceKey?:string)=>{for(const ref of getBookReferences(title,sourceKey,c.gameType||GameType.Vampire))if(ref.pages)line(`${ref.book} - p. ${ref.pages}${ref.pagination==='pdf'?' do PDF':''}${ref.language==='pt-BR'?' (pt-BR)':' (inglês)'}`,8);};
- const grid=(items:{name:string;value:number}[],columns=3)=>{const rows=Math.ceil(items.length/columns),width=174/columns;room(rows*6+3);doc.setFontSize(9);doc.setTextColor(25,25,25);for(let col=0;col<columns;col++)for(let row=0;row<rows;row++){const item=items[col*rows+row];if(item)doc.text(`${item.name}: ${item.value}`,18+col*width,y+row*6);}y+=rows*6+3;};
+ const grid=(items:{name:string;value:number}[],columns=3)=>{const rows=Math.ceil(items.length/columns),width=174/columns;room(rows*6+3);doc.setFontSize(9);doc.setTextColor(...ctx.ink);for(let col=0;col<columns;col++)for(let row=0;row<rows;row++){const item=items[col*rows+row];if(item)doc.text(`${item.name}: ${item.value}`,18+col*width,y+row*6);}y+=rows*6+3;};
  const identity: Parameters<typeof pdfIdentity>[2] = [
   [wolf ? 'Tribo' : 'Clã', wolf ? (c.tribe ? tribes[c.tribe]?.name : undefined) : (c.clan ? clans[c.clan]?.name : undefined)],
   [wolf ? 'Mentor' : 'Senhor', wolf ? c.mentor : c.sire],
@@ -419,20 +513,20 @@ export async function exportCharacterPdf(c:Character,t:Translate,locale:'pt'|'en
  return {...pdf,fileName};
 }
 
-export async function exportV20Pdf(character: V20Character, format: PdfRatingFormat = 'dots') {
+export async function exportV20Pdf(character: V20Character, format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const edition = character.edition === 'v20' ? '20º Aniversário' : vampireEditionLabel(character.edition);
  const title = character.edition === 'medieval' ? 'Vampiro: A Idade das Trevas' : character.edition === 'ebony' ? 'Vampiros do Reino de Ébano' : character.edition === 'ghoul' ? 'Carniçais: Vício Fatal — 3ª edição' : `Vampiro: A Máscara — ${edition}`;
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
+ const ctx = await initPdfTheme(doc, themeId, sheetColors.vampire);
+ const color = ctx.primary;
  doc.setProperties({ title: `Ficha ${edition} - ${character.name}`, subject: title });
  let y = 20;
  function print(value: string, size = 10) {
   if (size >= 13) { y = sheetHeading(doc, value, y + 2, color); return; }
   doc.setFontSize(size);
+  doc.setTextColor(...ctx.ink);
   for (const row of doc.splitTextToSize(value, 174) as string[]) {
-   if (y > 276) { doc.addPage(); y = 20; }
+   if (y > 276) { addThemedPage(doc); y = 20; }
    doc.text(row, 18, y);
    y += size * .45 + 1;
   }
@@ -442,7 +536,6 @@ export async function exportV20Pdf(character: V20Character, format: PdfRatingFor
  const bloodUse = revisedBloodUse(character);
  const generationFlaw = revisedThinBloodGenerationFlaw(character);
  const maxWillpower = ratings['Força de Vontade']['Força de Vontade'];
- const color = sheetColors.vampire;
  y = pdfHeader(doc, character.name, color, [
   [character.edition === 'ghoul' || character.dhampir ? 'Tipo ou família' : character.edition === 'ebony' ? 'Legado' : 'Clã', character.dhampir ? 'Dhampir' : character.customLineage.name || character.clan], [character.edition === 'ghoul' ? 'Dominador' : 'Senhor', character.sire], ['Conceito', character.concept], ['Clã de origem',character.osirisOrigin],
   [character.edition === 'ghoul' || character.dhampirGhoul ? 'Geração da fonte de vitae' : 'Geração', character.dhampir && !character.dhampirGhoul ? '' : `${generation}ª`], ['Natureza', character.nature], ['Comportamento', character.demeanor], ['Moralidade', character.morality],
@@ -486,7 +579,7 @@ export async function exportV20Pdf(character: V20Character, format: PdfRatingFor
  })), color);
  print(character.edition === 'v1' || character.edition === 'v2' ? '/ Normal    ✱ Agravado' : '/ Contusão    × Letal    ✱ Agravado', 8);
  if (character.notes || vampireClanWeakness(character) || character.qualities.length || character.flaws.length || generationFlaw || Object.keys(character.magic).length || character.learnedRituals.length || powers.length || history.length) {
-  doc.addPage(); y = 20;
+  addThemedPage(doc); y = 20;
   print('Detalhes e evolução', 13);
  }
  const weakness = vampireClanWeakness(character);
@@ -516,24 +609,23 @@ export async function exportV20Pdf(character: V20Character, format: PdfRatingFor
 }
 
 
-export async function exportM20Pdf(mage: Mage, format: PdfRatingFormat = 'dots') {
+export async function exportM20Pdf(mage: Mage, format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
+ const ctx = await initPdfTheme(doc, themeId, sheetColors.mage);
+ const color = ctx.primary;
  doc.setProperties({ title: `Ficha - ${mage.name}`, subject: ascensionTitles[mage.edition] });
  let y = 20;
  function print(value: string, size = 10) {
   if (size >= 13) { y = sheetHeading(doc, value, y + 2, color); return; }
   doc.setFontSize(size);
+  doc.setTextColor(...ctx.ink);
   for (const row of doc.splitTextToSize(value, 174) as string[]) {
-   if (y > 276) { doc.addPage(); y = 20; }
+   if (y > 276) { addThemedPage(doc); y = 20; }
    doc.text(row, 18, y);
    y += size * .45 + 1;
   }
  }
  const { ratings, xp, history } = advancement(mage);
- const color = sheetColors.mage;
  y = pdfHeader(doc, mage.name, color, [
   ['Conceito', mage.concept], ['Facção', mage.faction], ['Afiliação', mage.group], ['Essência', mage.essence],
   ['Afinidade', sphereLabel(mage, mage.affinity)], ['Natureza', mage.nature], ['Comportamento', mage.demeanor], ['Paradoxo inicial', 0],
@@ -565,7 +657,7 @@ export async function exportM20Pdf(mage: Mage, format: PdfRatingFormat = 'dots')
  const wounds = healthLevels.map((label, index) => ({ label, penalty: woundPenalties[index + 1] }));
  if (mageExtraWound(mage)) wounds.unshift({ label: healthLevels[0], penalty: 0 });
  y = pdfWounds(doc, y, wounds, color);
- doc.addPage(); y = 20;
+ addThemedPage(doc); y = 20;
  print('Foco e detalhes da crônica', 13);
  print(`Paradigma: ${mage.paradigm}`);
  if (mage.edition === 'm20') {
@@ -585,25 +677,24 @@ export async function exportM20Pdf(mage: Mage, format: PdfRatingFormat = 'dots')
 }
 
 
-export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt', format: PdfRatingFormat = 'dots') {
+export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt', format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
+ const ctx = await initPdfTheme(doc, themeId, sheetColors.fighter);
+ const color = ctx.primary;
  doc.setProperties({ title: `Ficha SF20 - ${fighter.name}`, subject: 'Street Fighter RPG — 20 Anos' });
  let y = 20;
  function print(value: string, size = 10) {
   if (size >= 13) { y = sheetHeading(doc, value, y + 2, color); return; }
   doc.setFontSize(size);
+  doc.setTextColor(...ctx.ink);
   for (const line of doc.splitTextToSize(value, 174) as string[]) {
-   if (y > 276) { doc.addPage(); y = 20; }
+   if (y > 276) { addThemedPage(doc); y = 20; }
    doc.text(line, 18, y);
    y += size * .45 + 1;
   }
  }
  const result = sfXp(fighter);
  const cards = sfCards(fighter, result);
- const color = sheetColors.fighter;
  y = pdfHeader(doc, fighter.name, color, [
   ['Conceito', fighter.concept], ['Estilo', sfPortuguese(fighter.style, locale)], ['Origem', fighter.origin], ['Elemento', fighter.element],
   ['Jogador', fighter.player], ['Escola', fighter.school], ['Equipe', fighter.team],
@@ -629,7 +720,7 @@ export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt'
   { label: 'Saúde', value: String(result.ratings.health.health), boxes: { capacity: result.ratings.health.health } },
  ], color, 3);
  if (fighter.natural.length || fighter.implants.length || fighter.notes || result.combos.length || result.history.length) {
-  doc.addPage(); y = 20;
+  addThemedPage(doc); y = 20;
   print('Detalhes do lutador', 13);
  }
  if (fighter.natural.length) print(`Habilidades naturais: ${fighter.natural.join(', ')}`);
@@ -641,11 +732,11 @@ export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt'
  }
  print(`Experiência · ${result.xp} disponíveis`, 13);
  for (const entry of result.history) print(`${sfPortuguese(entry.name, locale)} · ${entry.points > 0 ? '+' : ''}${entry.points} XP`);
- doc.addPage();
+ addThemedPage(doc);
  y = 20;
  print('Cartas de combate', 17);
  for (const card of cards) {
-  if (y > 252) { doc.addPage(); y = 20; }
+  if (y > 252) { addThemedPage(doc); y = 20; }
   print(`${sfPortuguese(card.name, locale)} · p. ${card.page}`, 12);
   print(`Velocidade ${card.speed} · Dano ${card.damage} · Movimento ${card.movement}`);
   print(`Custo em jogo: ${card.cost}`);
@@ -655,27 +746,26 @@ export async function exportSF20Pdf(fighter: Fighter, locale: 'pt' | 'en' = 'pt'
  return deliverPdf(doc.output('blob'), fighter.name, 'sf20-ficha');
 }
 
-export async function exportOtherClassicPdf(character: OtherCharacter, format: PdfRatingFormat = 'dots') {
+export async function exportOtherClassicPdf(character: OtherCharacter, format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const title = otherTitles[character.edition];
  const label = (name: string) => usesDarkness1(character) && (character.edition === 'darkness1' || name !== 'Lacaios') ? darkness1Label(name) : name;
  const changeling = isChangeling(character);
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
+ const forsaken = isForsakenEdition(character.edition);
+ const ctx = await initPdfTheme(doc, themeId, forsaken ? sheetColors.werewolf : changeling ? sheetColors.changeling : sheetColors.vampire);
+ const color = ctx.primary;
  doc.setProperties({ title: `Ficha - ${character.name}`, subject: title });
  let y = 20;
  function print(text: string, size = 10) {
   if (size >= 13) { y = sheetHeading(doc, text, y + 2, color); return; }
   doc.setFontSize(size);
+  doc.setTextColor(...ctx.ink);
   for (const row of doc.splitTextToSize(text, 174) as string[]) {
-   if (y > 276) { doc.addPage(); y = 20; }
+   if (y > 276) { addThemedPage(doc); y = 20; }
    doc.text(row, 18, y);
    y += size * .45 + 1;
   }
  }
- const forsaken = isForsakenEdition(character.edition);
- const color = forsaken ? sheetColors.werewolf : changeling ? sheetColors.changeling : sheetColors.vampire;
  y = pdfHeader(doc, character.name, color, [
   ['Conceito', character.concept], [changeling ? 'Kith' : forsaken ? character.edition === 'forsaken2' ? 'Auspício' : 'Augúrio' : 'Clã', character.lineage],
   [changeling ? 'Corte' : forsaken ? 'Tribo' : 'Facção', character.faction], ['Aparência', character.seeming], ['Casa', character.house],
@@ -804,13 +894,11 @@ export async function exportOtherClassicPdf(character: OtherCharacter, format: P
 }
 
 
-export async function exportOrientPdf(character: OrientCharacter, format: PdfRatingFormat = 'dots') {
+export async function exportOrientPdf(character: OrientCharacter, format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
+ const ctx = await initPdfTheme(doc, themeId, sheetColors.vampire);
+ const color = ctx.primary;
  doc.setProperties({ title: `Ficha - ${character.name}`, subject: orientTitle, creator: 'Whitewolf' });
- const color = sheetColors.vampire;
  let y = pdfHeader(doc, character.name, color, [
   ['Conceito', character.concept], ['Corte', character.court], ['Wu', character.wu],
   ['Direção', character.direction], ['Darma', character.dharma], ['Nível de Darma', 1],
@@ -857,15 +945,13 @@ export async function exportOrientPdf(character: OrientCharacter, format: PdfRat
  return deliverPdf(doc.output('blob'), character.name, 'oriente-ficha');
 }
 
-export async function exportW2Pdf(character: W2Character, format: PdfRatingFormat = 'dots') {
+export async function exportW2Pdf(character: W2Character, format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const { backgrounds: w2Backgrounds, gifts: w2Gifts, groups: w2Groups } = garouRules(character.edition);
  const title = garouTitles[character.edition];
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
+ const ctx = await initPdfTheme(doc, themeId, sheetColors.werewolf);
+ const color = ctx.primary;
  doc.setProperties({ title: `Ficha - ${character.name}`, subject: title });
- const color = sheetColors.werewolf;
  let y = pdfHeader(doc, character.name, color, [
   ['Conceito', character.concept], ['Raça', character.race], ['Augúrio', character.auspice], ['Tribo', character.tribe],
   ['Gênero', character.gender], ['Matilha', character.pack], ['Aparência', character.appearance], ['Posto', '1 · Cliath'],
@@ -899,11 +985,11 @@ export async function exportW2Pdf(character: W2Character, format: PdfRatingForma
  const deformities = [...character.deformities, character.customDeformity].filter(Boolean);
  if (deformities.length) y = pdfIdentity(doc, y, [['Deformidades', deformities.join(', ')]]);
  if (character.notes) {
-  doc.addPage();
+  addThemedPage(doc);
   y = sheetHeading(doc, 'Anotações', 20, color);
   doc.setFontSize(10);
   for (const row of doc.splitTextToSize(character.notes, 174) as string[]) {
-   if (y > 276) { doc.addPage(); y = 20; }
+   if (y > 276) { addThemedPage(doc); y = 20; }
    doc.text(row, 18, y);
    y += 5.5;
   }
@@ -912,14 +998,12 @@ export async function exportW2Pdf(character: W2Character, format: PdfRatingForma
  return deliverPdf(doc.output('blob'), character.name, `${character.edition}-ficha`);
 }
 
-export async function exportWraithPdf(character: import('./wraith').Wraith, format: PdfRatingFormat = 'dots') {
+export async function exportWraithPdf(character: import('./wraith').Wraith, format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const { arcLabel, wraithGroups, wraithKnownArts, wraithPathos, wraithXp } = await import('./wraith');
  const { wraithTitles } = await import('./wraithEditions');
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
- const color = sheetColors.mage;
+ const ctx = await initPdfTheme(doc, themeId, sheetColors.mage);
+ const color = ctx.primary;
  const title = wraithTitles[character.edition];
  const progress = wraithXp(character);
  doc.setProperties({ title: `Ficha - ${character.name}`, subject: title });
@@ -959,7 +1043,7 @@ export async function exportWraithPdf(character: import('./wraith').Wraith, form
  y = sheetHeading(doc, `Experiência · ${progress.balance} disponíveis`, y, color);
  y = pdfColumns(doc, y, [{ rows: progress.history.map(entry => `${entry.label} · ${entry.delta > 0 ? '+' : ''}${entry.delta} XP`) }]);
  if (character.life || character.death || character.regret || character.notes) {
-  doc.addPage();
+  addThemedPage(doc);
   y = sheetHeading(doc, 'História e anotações', 20, color);
   y = pdfIdentity(doc, y, [['Vida', character.life], ['Morte', character.death], ['Arrependimento', character.regret]]);
   if (character.notes) pdfColumns(doc, y, [{ rows: [character.notes] }]);
@@ -968,14 +1052,12 @@ export async function exportWraithPdf(character: import('./wraith').Wraith, form
  return deliverPdf(doc.output('blob'), character.name, `${character.edition}-ficha`);
 }
 
-export async function exportExpansionPdf(character: import('./expansions').ExpansionCharacter, format: PdfRatingFormat = 'dots') {
+export async function exportExpansionPdf(character: import('./expansions').ExpansionCharacter, format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const { expansionAttributes, expansionSkills, expansionDerived, expansionLabel, expansionValue, expansionSpecialties, chosenExpansionPowers, traitNames, expansionPowerName, prometheanBestowments } = await import('./expansions');
  const { expansionTitles } = await import('./expansionEditions');
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
- const color = sheetColors.mage;
+ const ctx = await initPdfTheme(doc, themeId, sheetColors.mage);
+ const color = ctx.primary;
  const title = expansionTitles[character.edition];
  const label = (name: string) => expansionLabel(character.edition,name);
  const specialties = expansionSpecialties(character);
@@ -1031,7 +1113,7 @@ export async function exportExpansionPdf(character: import('./expansions').Expan
   character.notes,
  ].filter(Boolean);
  if (notes.length) {
-  doc.addPage();
+  addThemedPage(doc);
   y = sheetHeading(doc,'Anotações',20,color);
   pdfColumns(doc,y,[{ rows:notes }]);
  }
@@ -1039,14 +1121,12 @@ export async function exportExpansionPdf(character: import('./expansions').Expan
  return deliverPdf(doc.output('blob'),character.name,`${character.edition}-ficha`);
 }
 
-export async function exportDarkMagePdf(c: import('./darkMage').DarkMage, format: PdfRatingFormat = 'dots') {
+export async function exportDarkMagePdf(c: import('./darkMage').DarkMage, format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const { darkMageTitle, darkMageAttributes, darkMageSkills, darkMageNames, darkMageRating, darkMageAura, darkMageQuintessence } = await import('./darkMage');
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
+ const ctx = await initPdfTheme(doc, themeId, sheetColors.mage);
+ const color = ctx.primary;
  doc.setProperties({ title: c.name, subject: darkMageTitle });
- const color = sheetColors.mage;
  let y = pdfHeader(doc, c.name, color, [['Jogador', c.player], ['Conceito', c.concept], ['Sociedade', c.society], ['Natureza', c.nature], ['Comportamento', c.demeanor], ['Idade', c.age]]);
  for (const [group, title, groups] of [['attributes', 'Atributos', darkMageAttributes], ['skills', 'Habilidades', darkMageSkills]] as const) {
   y = sheetHeading(doc, title, y, color);
@@ -1066,14 +1146,12 @@ export async function exportDarkMagePdf(c: import('./darkMage').DarkMage, format
  return deliverPdf(doc.output('blob'), c.name, 'darkMage-ficha');
 }
 
-export async function exportExaltedPdf(c: import('./exalted').ExaltedCharacter, format: PdfRatingFormat = 'dots') {
+export async function exportExaltedPdf(c: import('./exalted').ExaltedCharacter, format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const { exaltedTitles, exaltedAttributes, exaltedSkills, exaltedVirtues, isSolar2, solarDiscount, solarRating, solarSecondary, solarWounds, solarExcellencies } = await import('./exalted');
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
+ const ctx = await initPdfTheme(doc, themeId, sheetColors.mage);
+ const color = ctx.primary;
  doc.setProperties({ title: c.name, subject: exaltedTitles[c.edition] });
- const color = sheetColors.mage;
  const second = isSolar2(c), skills = solarSkillNames(c), stats = solarSecondary(c);
  let y = pdfHeader(doc, c.name, color, [['Jogador', c.player], ['Casta', c.caste], ['Conceito', c.concept], ['Motivação', c.motivation], ['Habilidade Superna', c.supernal]]);
  y = pdfTraits(doc, sheetHeading(doc, 'Atributos', y, color), format, exaltedAttributes, label => ({ label, value: solarRating(c, 'attributes', label) }));
@@ -1104,15 +1182,13 @@ export async function exportExaltedPdf(c: import('./exalted').ExaltedCharacter, 
  return deliverPdf(doc.output('blob'), c.name, `${c.edition}-ficha`);
 }
 
-export async function exportC20Pdf(c: import('./c20').C20Character, format: PdfRatingFormat = 'dots') {
+export async function exportC20Pdf(c: import('./c20').C20Character, format: PdfRatingFormat = 'dots', themeId: ThemeId = 'limpo') {
  const { C20_TITLE, c20AbilityDisplay, c20Advancement, c20HealthTrack, c20MaxFor, c20SeemingTempers } = await import('./c20');
  const { c20Abilities, c20Arts, c20Attributes, c20Backgrounds, c20FindHouse, c20FindKith, c20Legacies, c20Realms, c20Seemings } = await import('../data/c20');
  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
- doc.addFileToVFS('DejaVuSans.ttf', await font());
- doc.addFont('DejaVuSans.ttf', 'Reference', 'normal');
- doc.setFont('Reference');
+ const ctx = await initPdfTheme(doc, themeId, sheetColors.mage);
+ const color = ctx.primary;
  doc.setProperties({ title: `Ficha - ${c.name || 'Changeling'}`, subject: C20_TITLE });
- const color = sheetColors.mage;
  const { ratings, xp, history } = c20Advancement(c);
  const kith = c20FindKith(c.kith);
  const house = c20FindHouse(c.house);
@@ -1151,7 +1227,7 @@ export async function exportC20Pdf(c: import('./c20').C20Character, format: PdfR
  ], color, 3);
  y = pdfWounds(doc, sheetHeading(doc, 'Vitalidade', y, color), c20HealthTrack(c).map(lvl => ({ label: lvl.label, penalty: lvl.penalty })), color);
  if (kith || house || c.merits.length || c.flaws.length || c.notes || history.length) {
-  doc.addPage();
+  addThemedPage(doc);
   y = 20;
   if (kith) {
    y = pdfColumns(doc, sheetHeading(doc, `Heranças e Fraqueza — ${kith.name}`, y, color), [{

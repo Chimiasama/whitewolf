@@ -1,3 +1,4 @@
+import { useTheme } from '../lib/theme';
 import { PdfFormatSelect } from './PdfFormatSelect';
 import type { PdfRatingFormat } from '../lib/characterPdf';
 import { ClassicIdentityField } from './ClassicIdentityField';
@@ -17,6 +18,7 @@ import {
 const steps = ['Conceito', 'Atributos', 'Habilidades', 'Vantagens', 'Bônus e Renome', 'Manobras e Combos', 'Revisão'];
 
 export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBack: () => void }) {
+  const { resolved: themeId } = useTheme();
   const { locale } = useI18n();
   const localText = (text: string) => sfPortuguese(text, locale);
   const moveLabel = (move: Maneuver) => localText(maneuverLabel(move));
@@ -393,7 +395,7 @@ export function SF20Creation({ storageKey, onBack }: { storageKey: string; onBac
       {fighter.complete && <PdfFormatSelect value={pdfFormat} onChange={setPdfFormat} disabled={pdfBusy} />}
       {fighter.complete && <button className={button} type="button" disabled={pdfBusy} onClick={async () => {
         setPdfBusy(true);
-        try { const { exportSF20Pdf } = await import('../lib/characterPdf'); await exportSF20Pdf(fighter, locale, pdfFormat); setStatus('PDF SF20 gerado.'); }
+        try { const { exportSF20Pdf } = await import('../lib/characterPdf'); await exportSF20Pdf(fighter, locale, pdfFormat, themeId); setStatus('PDF SF20 gerado.'); }
         catch (error) { setStatus((error as Error).message); }
         finally { setPdfBusy(false); }
       }}>Salvar PDF SF20</button>}

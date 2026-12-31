@@ -307,15 +307,15 @@ Theme: Dark Ages Illuminated Vellum — pale aged cream vellum, deep vermilion c
 ## 7. Plano de Execução em Ondas (Onda 0 → Onda 4)
 
 ### Onda 0 — Fundação Técnica (zero arte nova, destrava qualidade imediata)
-- [ ] Unificar paginação do PDF em `lib/characterPdf.ts`: criar helper `ensurePage(doc, y, themeId, pdfImages)` e substituir todas as chamadas diretas a `doc.addPage()` para que páginas extras **sempre** recebam `paintPdfPage(..., false)`.
-- [ ] Passar `themeId` opcional para os **11 exportadores clássicos** restantes (`exportV20Pdf`, `exportM20Pdf`, `exportSF20Pdf`, `exportOtherClassicPdf`, `exportOrientPdf`, `exportW2Pdf`, `exportWraithPdf`, `exportExpansionPdf`, `exportDarkMagePdf`, `exportExaltedPdf`, `exportC20Pdf`) usando o mesmo seletor `Tema do PDF` de `PdfButton.tsx`.
-- [ ] Substituir RGBs hard-coded em `pdfColumns` (`lib/characterPdf.ts:128,135,156,157`) pelos tokens de `pdfThemeColors(themeId)` (`panelFill`, `line`, `primary`, `secondary`).
-- [ ] Adicionar **faixa protetora `roundedRect`** em `sheetFooter` (`lib/characterPdf.ts:66–79`) quando houver arte de fundo no PDF.
-- [ ] Corrigir `index.css:348` para usar `font-family: var(--title-font)` em vez de `Cinzel` hard-coded; preparar `--body-font` e `--num-font`.
-- [ ] Corrigir `.ww-home-hero` (`index.css:949`) para não cortar os stickers negativos da `StartScreen` (mover `ThemeCornerStickers` para um wrapper sem `overflow: hidden`).
-- [ ] Remover a moldura dupla redundante quando o tema já usa `frame-card` 9-slice ou arte pintada (`index.css:337–346` × `435–444`).
-- [ ] Definir estratégia única de não-duplicação de stickers (`showCorners` por tela, espelhando `Forja-2024`).
-- [ ] Decidir destino do asset órfão `src/assets/images/gothic_background_1782838973165.jpg` e dos `.webp` de sticker órfãos em `public/themes/vampire/` e `public/themes/werewolf/`.
+- [x] Unificar paginação do PDF em `lib/characterPdf.ts`: helper `initPdfTheme` + `addThemedPage` (`WeakMap<jsPDF, PdfRenderCtx>`) substituiu todas as chamadas diretas a `doc.addPage()` nos 12 exportadores para que páginas extras **sempre** recebam `paintPdfPage(..., false)`.
+- [x] Passar `themeId` opcional para os **11 exportadores clássicos** restantes (`exportV20Pdf`, `exportM20Pdf`, `exportSF20Pdf`, `exportOtherClassicPdf`, `exportOrientPdf`, `exportW2Pdf`, `exportWraithPdf`, `exportExpansionPdf`, `exportDarkMagePdf`, `exportExaltedPdf`, `exportC20Pdf`) e conectar `useTheme().resolved` nos 11 criadores correspondentes.
+- [x] Substituir RGBs hard-coded em `pdfColumns` e `pdfTracks` pelos tokens derivados de `pdfThemeColors(themeId)` (`panelFill`, `line`, `primary`, `secondary`, `mixRgb`).
+- [x] Adicionar **faixa protetora `roundedRect`** em `sheetFooter` quando houver tema ilustrado/arte de fundo no PDF.
+- [x] Corrigir `index.css` para usar `font-family: var(--title-font)` em vez de `Cinzel` hard-coded e preparar `--body-font` e `--num-font` em `lib/themePalette.ts` e `index.css`.
+- [x] Corrigir `.ww-home-hero` envolvendo-o em `.ww-home-hero-wrap.theme-frame-host` em `StartScreen.tsx` para não cortar os stickers negativos da hero.
+- [x] Remover a moldura dupla redundante quando o tema já usa `frame-card` 9-slice (`vampire` e `werewolf`).
+- [x] Definir regra anti-duplicação de stickers aninhados (`.theme-frame-host .theme-frame-host > .theme-sticker { display: none; }`).
+- [x] Remover os 4 `.webp` de sticker Pillow órfãos em `public/themes/{vampire,werewolf}/` (96 arquivos restantes em `public/themes/`). A arte finalizada órfã `src/assets/images/gothic_background_1782838973165.jpg` (não entra em `dist/` nem no APK por não ser importada) foi **preservada** como candidata para otimização WebP na Onda 2.
 
 ### Onda 1 — Tipografia Offline & Contadores Temáticos
 - [ ] Instalar `@fontsource` OFL selecionadas (começando pelas essenciais dos flagships: `cormorant-garamond`, `playfair-display`, `crimson-pro`, `lora`, `special-elite`, `ibm-plex-sans`, `ibm-plex-mono`, `im-fell-english-sc`), importando apenas pesos necessários (`latin`, e `latin-ext` se necessário).

@@ -65,12 +65,23 @@ export function paintPdfPage(
   doc.rect(0, 0, 210, 297, 'F');
 }
 
+export function mixRgb(a: RgbColor, b: RgbColor, t: number): [number, number, number] {
+  const k = Math.max(0, Math.min(1, t));
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * k),
+    Math.round(a[1] + (b[1] - a[1]) * k),
+    Math.round(a[2] + (b[2] - a[2]) * k),
+  ];
+}
+
 export function pdfThemeColors(themeId: ThemeId): {
   primary: [number, number, number];
   secondary: [number, number, number];
   ink: [number, number, number];
   muted: [number, number, number];
   line: [number, number, number];
+  panelFill: [number, number, number];
+  fallbackBg: [number, number, number];
   ornament:
     | 'none'
     | 'gothic'
@@ -97,6 +108,8 @@ export function pdfThemeColors(themeId: ThemeId): {
     ink: tuple(pdf.ink),
     muted: tuple(pdf.muted),
     line: tuple(pdf.line),
+    panelFill: tuple(pdf.panelFill),
+    fallbackBg: tuple(pdf.fallbackBg),
     ornament: pdf.ornament,
   };
 }

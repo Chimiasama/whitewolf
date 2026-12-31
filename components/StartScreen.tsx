@@ -360,13 +360,15 @@ export function StartScreen({
         <span className="ww-home-brand">Whitewolf</span>
         <div className="max-w-xs"><ThemeControl/></div>
       </div>
-      <section className="ww-home-hero theme-frame-host theme-card" aria-labelledby="home-title">
+      <div className="ww-home-hero-wrap theme-frame-host">
         <ThemeCornerStickers />
-        <div className="ww-hero-copy">
-          <h1 id="home-title"><span>Personagens do</span> <span>Mundo das Trevas</span></h1>
-          <p>Crie e exporte sua ficha.</p>
-        </div>
-      </section>
+        <section className="ww-home-hero theme-card" aria-labelledby="home-title">
+          <div className="ww-hero-copy">
+            <h1 id="home-title"><span>Personagens do</span> <span>Mundo das Trevas</span></h1>
+            <p>Crie e exporte sua ficha.</p>
+          </div>
+        </section>
+      </div>
       {!mode ? (
         <div className="ww-home-actions grid gap-4 sm:grid-cols-2">
           <button

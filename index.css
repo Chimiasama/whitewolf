@@ -211,6 +211,8 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   --badge-bg: #202b38;
   --badge-border: #7f9ebf;
   --title-font: Inter, sans-serif;
+  --body-font: Inter, sans-serif;
+  --num-font: Inter, sans-serif;
   --bg-image: none;
   --bg-overlay: none;
   --sticker-opacity: 0;
@@ -223,6 +225,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 [data-theme] body {
   background-color: var(--app-bg);
   color: var(--ink);
+  font-family: var(--body-font);
   transition: background-color 0.25s ease, color 0.2s ease;
 }
 
@@ -334,7 +337,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 [data-theme="limpo"] .gothic-ornament { display: none; }
 
 /* Illustrated themes: double-framed cards, ornate headers, subtle inner glow */
-[data-theme]:not([data-theme="limpo"]) :is(.ww-card, .theme-card) {
+[data-theme]:not([data-theme="limpo"]):not([data-theme="vampire"]):not([data-theme="werewolf"]) :is(.ww-card, .theme-card) {
   border-width: 1px;
   border-color: var(--line-strong) !important;
   box-shadow:
@@ -345,7 +348,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
     var(--theme-glow);
 }
 
-[data-theme]:not([data-theme="limpo"]) :is(h1, h2) { font-family: Cinzel, serif; }
+[data-theme]:not([data-theme="limpo"]) :is(h1, h2) { font-family: var(--title-font); }
 
 [data-theme="vampire"] .clean-creation header {
   border-bottom: 2px solid var(--accent-fill);
@@ -441,6 +444,13 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   border-image-width: 14px;
   border-image-repeat: round;
   background-clip: padding-box;
+  box-shadow: var(--theme-shadow);
+}
+[data-theme="vampire"] .ww-card:not(.theme-card),
+[data-theme="werewolf"] .ww-card:not(.theme-card) {
+  border-width: 1px;
+  border-color: var(--line-strong) !important;
+  box-shadow: var(--theme-shadow), var(--theme-glow);
 }
 
 /* Heraldic shield / crest highlight badge (e.g. Defesa / Moralidade / Vontade) */
@@ -490,7 +500,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 }
 .theme-crest-value {
   color: #fff6f2;
-  font-family: var(--title-font);
+  font-family: var(--num-font, var(--title-font));
 }
 
 /* Thematic list bullet marker (uses bullet.svg when defined) */
@@ -520,6 +530,12 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 .theme-frame-host {
   position: relative;
   isolation: isolate;
+}
+.theme-frame-host .theme-frame-host > .theme-sticker {
+  display: none;
+}
+.ww-home-hero-wrap {
+  overflow: visible;
 }
 .theme-frame-padded {
   padding-top: 1.75rem;
@@ -939,7 +955,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   gap: .85rem;
   padding: .4rem 0 1.25rem;
 }
-.ww-home-brand { font-family: Cinzel, Georgia, serif; color: var(--ink, #fff2e7); font-weight: 700; letter-spacing: .16em; }
+.ww-home-brand { font-family: var(--title-font, Cinzel, Georgia, serif); color: var(--ink, #fff2e7); font-weight: 700; letter-spacing: .16em; }
 .ww-home-hero {
   position: relative;
   display: grid;
@@ -952,7 +968,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   background: linear-gradient(90deg, #160f16d6, #160f1630 70%), url('/art/whitewolf-city.webp') center / cover, #21121b;
 }
 .ww-hero-copy { padding: clamp(1.3rem, 5vw, 4rem); color: #fff2e7; text-shadow: 0 2px 12px #160e17; }
-.ww-hero-copy h1 { font-family: Cinzel, Georgia, serif; font-size: clamp(1.65rem, 4.6vw, 3.55rem); line-height: 1.08; text-wrap: balance; }
+.ww-hero-copy h1 { font-family: var(--title-font, Cinzel, Georgia, serif); font-size: clamp(1.65rem, 4.6vw, 3.55rem); line-height: 1.08; text-wrap: balance; }
 .ww-hero-copy h1 > span { display: block; }
 .ww-hero-copy p { margin-top: 1rem; max-width: 31ch; color: #f7e2d9; }
 .ww-home-actions, .ww-game-picker, .ww-home-library { margin-top: 1.25rem; }
