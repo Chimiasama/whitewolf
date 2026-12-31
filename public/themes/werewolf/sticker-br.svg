@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="wbBark" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#5c4632"/>
+      <stop offset="50%" stop-color="#36281c"/>
+      <stop offset="100%" stop-color="#1e1812"/>
+    </linearGradient>
+    <linearGradient id="wbMoss" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#87c294"/>
+      <stop offset="55%" stop-color="#3b7a57"/>
+      <stop offset="100%" stop-color="#1d4430"/>
+    </linearGradient>
+    <linearGradient id="wbSilver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef8f2"/>
+      <stop offset="55%" stop-color="#a8d4bc"/>
+      <stop offset="100%" stop-color="#5d8c74"/>
+    </linearGradient>
+    <filter id="wbDrop" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="-1" dy="2" stdDeviation="2.2" flood-color="#07130d" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <g transform="translate(256,256) scale(-1,-1)" filter="url(#wbDrop)">
+    <path d="M18 198 C22 142 22 86 38 48 C56 22 128 20 198 18 C166 32 120 30 78 44 C52 52 44 68 38 104 C33 136 28 168 18 198Z" fill="url(#wbBark)" stroke="#231a12" stroke-width="1.8" stroke-linejoin="round"/>
+    <g fill="url(#wbMoss)" stroke="#1b3a29" stroke-width="0.9">
+      <path d="M68 36 C82 22 98 18 112 24 C98 28 84 34 68 36Z"/>
+      <path d="M104 28 C118 16 134 14 148 20 C134 24 118 28 104 28Z"/>
+      <path d="M138 26 C152 16 168 16 180 22 C166 25 152 27 138 26Z"/>
+      <path d="M36 68 C22 82 18 98 24 112 C28 98 34 84 36 68Z"/>
+      <path d="M28 104 C16 118 14 134 20 148 C24 134 28 118 28 104Z"/>
+      <path d="M26 138 C16 152 16 168 22 180 C25 166 27 152 26 138Z"/>
+    </g>
+    <circle cx="50" cy="46" r="10" fill="#5aa170"/>
+    <circle cx="64" cy="40" r="8" fill="#70b884"/>
+    <circle cx="42" cy="62" r="8" fill="#4f9465"/>
+    <!-- Medallion with howling wolf / claw emblem (unflipped so upright) -->
+    <g transform="translate(58,58) scale(-1,-1)">
+      <circle cx="0" cy="0" r="20" fill="#172c22" stroke="url(#wbSilver)" stroke-width="1.8"/>
+      <path d="M-8 10 L-5 2 L-2 6 L0 -4 L4 -10 L6 -5 L10 -6 L8 0 L10 10 Z" fill="url(#wbSilver)" opacity="0.92"/>
+      <circle cx="0" cy="0" r="16" stroke="#70b884" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.7"/>
+    </g>
+    <circle cx="96" cy="50" r="2.2" fill="#c7f0d4"/>
+    <circle cx="48" cy="96" r="2.2" fill="#c7f0d4"/>
+    <circle cx="84" cy="68" r="1.4" fill="#e6fbf0"/>
+  </g>
+</svg>

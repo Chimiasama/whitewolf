@@ -7,7 +7,7 @@ import {BookSources} from "../lib/bookReferences";
 import {AdvantageReference} from './AdvantageReference';
 import {PdfButton} from './PdfButton';
 import {SheetThemeControl} from '../lib/theme';
-import {ThemeCornerStickers} from './ui/ThemeDecorations';
+import {ThemeCornerStickers, ThemeShieldBadge} from './ui/ThemeDecorations';
 import {useQuickRoll} from '../lib/rollContext';
 import {lunaFormHealth, trackCapacity, trackRemaining} from '../lib/damage';
 import {HelpLabel} from './HelpLabel';
@@ -500,7 +500,7 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
                                     {aSelectedPowerIds.map(sPid => {
                                         const oPower = oDisciplineDetail.powers.find(p => p.id === sPid);
                                         return oPower ? (
-                                            <li key={sPid} className="text-xs text-gray-400">
+                                            <li key={sPid} className="theme-bullet-item text-xs text-gray-400">
                                                 <span className={`${sThemeAccentClass} font-bold`}>{fnT('compendium.lvl')} {oPower.level}:</span> {oPower.name}
                                                 {oPower.amalgam && (
                                                     <span className="ml-2 opacity-70 italic">
@@ -520,6 +520,21 @@ export const CharacterSheet: React.FC<CharacterSheetProps> = ({
         </Card>
         <Card className="text-left" variant={bIsWerewolf ? 'werewolf' : 'vampire'}>
             <h3 className={`${sThemeColorClass} font-bold text-lg mb-4 border-b border-gray-700 pb-1`}>{fnT('characterSheet.vitals')}</h3>
+
+            <div className="mb-5 flex flex-wrap justify-center gap-3">
+                <ThemeShieldBadge
+                    label={fnT('characterSheet.health')}
+                    value={`${trackRemaining(oCharacter, 'health')}/${trackCapacity(oCharacter, 'health')}`}
+                />
+                <ThemeShieldBadge
+                    label={fnT('characterSheet.willpower')}
+                    value={`${trackRemaining(oCharacter, 'willpower')}/${trackCapacity(oCharacter, 'willpower')}`}
+                />
+                <ThemeShieldBadge
+                    label={bIsWerewolf ? fnT('characterSheet.rage') : fnT('characterSheet.humanity')}
+                    value={bIsWerewolf ? (oCharacter.rage || 0) : oCharacter.humanity}
+                />
+            </div>
             
             <div className="mb-6">
                  <div className="flex justify-between items-center mb-2">

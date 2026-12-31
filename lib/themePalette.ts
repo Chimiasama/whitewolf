@@ -85,9 +85,17 @@ export interface ThemePalette {
   stickers?: {
     tl: string;
     br: string;
+    tr?: string;
+    bl?: string;
     altTl: string;
     altBr: string;
+    altTr?: string;
+    altBl?: string;
   };
+  crest?: string;
+  frameCard?: string;
+  frameStat?: string;
+  bullet?: string;
   pdf: ThemePdfConfig;
 }
 
@@ -212,11 +220,14 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
       stickerOpacity: 0.72,
     },
     stickers: {
-      tl: asset('themes/vampire/sticker-tl.webp'),
-      br: asset('themes/vampire/sticker-br.webp'),
-      altTl: 'Ornamento gótico de rosa carmesim',
-      altBr: 'Ornamento gótico de morcego dourado',
+      tl: asset('themes/vampire/sticker-tl.svg'),
+      br: asset('themes/vampire/sticker-br.svg'),
+      altTl: 'Ornamento gótico de ferro forjado e rosa carmesim',
+      altBr: 'Ornamento gótico de morcego e espinhos',
     },
+    crest: asset('themes/vampire/crest.svg'),
+    frameCard: asset('themes/vampire/frame-card.svg'),
+    bullet: asset('themes/vampire/bullet.svg'),
     pdf: {
       page1Bg: asset('themes/vampire/pdf-p1.jpg'),
       extraBg: asset('themes/vampire/pdf-extra.jpg'),
@@ -285,11 +296,14 @@ export const THEME_REGISTRY: Record<ThemeId, ThemePalette> = {
       stickerOpacity: 0.72,
     },
     stickers: {
-      tl: asset('themes/werewolf/sticker-tl.webp'),
-      br: asset('themes/werewolf/sticker-br.webp'),
-      altTl: 'Ornamento de lua crescente e pinho',
-      altBr: 'Medalhão de lobo uivando e samambaias',
+      tl: asset('themes/werewolf/sticker-tl.svg'),
+      br: asset('themes/werewolf/sticker-br.svg'),
+      altTl: 'Ornamento de raízes, musgo e lua crescente prateada',
+      altBr: 'Medalhão de lobo em madeira, musgo e samambaias',
     },
+    crest: asset('themes/werewolf/crest.svg'),
+    frameCard: asset('themes/werewolf/frame-card.svg'),
+    bullet: asset('themes/werewolf/bullet.svg'),
     pdf: {
       page1Bg: asset('themes/werewolf/pdf-p1.jpg'),
       extraBg: asset('themes/werewolf/pdf-extra.jpg'),
@@ -1340,6 +1354,10 @@ export function applyThemeToDocument(themeId: ThemeId, colorMode: ColorMode): vo
     '--bg-image': mode.bgImage ? `url("${mode.bgImage}")` : 'none',
     '--bg-overlay': mode.bgOverlay,
     '--sticker-opacity': String(mode.stickerOpacity),
+    '--frame-card-image': palette.frameCard ? `url("${palette.frameCard}")` : 'none',
+    '--frame-stat-image': palette.frameStat ? `url("${palette.frameStat}")` : 'none',
+    '--crest-image': palette.crest ? `url("${palette.crest}")` : 'none',
+    '--bullet-image': palette.bullet ? `url("${palette.bullet}")` : 'none',
   };
   for (const [k, v] of Object.entries(vars)) {
     root.style.setProperty(k, v);

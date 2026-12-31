@@ -214,6 +214,10 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   --bg-image: none;
   --bg-overlay: none;
   --sticker-opacity: 0;
+  --frame-card-image: none;
+  --frame-stat-image: none;
+  --crest-image: none;
+  --bullet-image: none;
 }
 
 [data-theme] body {
@@ -427,6 +431,18 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 [data-theme="mage"] .theme-stat-box { border-radius: 0.25rem; }
 [data-theme="changeling"] .theme-stat-box { border-radius: 0.8rem 0.35rem 0.8rem 0.35rem; }
 
+/* Optional 9-slice frame overlay for illustrated themes with frame-card assets */
+[data-theme="vampire"] .theme-card,
+[data-theme="werewolf"] .theme-card {
+  border-style: solid;
+  border-width: 10px;
+  border-image-source: var(--frame-card-image);
+  border-image-slice: 48;
+  border-image-width: 14px;
+  border-image-repeat: round;
+  background-clip: padding-box;
+}
+
 /* Heraldic shield / crest highlight badge (e.g. Defesa / Moralidade / Vontade) */
 .theme-shield-badge {
   position: relative;
@@ -443,9 +459,61 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   color: var(--ink);
   text-align: center;
 }
-[data-theme]:not([data-theme="limpo"]) .theme-shield-badge {
+[data-theme]:not([data-theme="limpo"]) .theme-shield-badge:not(.has-crest) {
   border-radius: 0.45rem 0.45rem 50% 50% / 0.45rem 0.45rem 42% 42%;
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--badge-border) 28%, transparent), var(--theme-shadow);
+}
+.theme-shield-badge.has-crest {
+  min-width: 6.25rem;
+  min-height: 6.5rem;
+  padding: 0.75rem 0.9rem 1.2rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  isolation: isolate;
+}
+.theme-crest-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.theme-crest-content {
+  position: relative;
+  z-index: 1;
+  color: #f6ede8;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+.theme-crest-value {
+  color: #fff6f2;
+  font-family: var(--title-font);
+}
+
+/* Thematic list bullet marker (uses bullet.svg when defined) */
+[data-theme="vampire"] .theme-bullet-item,
+[data-theme="werewolf"] .theme-bullet-item {
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+[data-theme="vampire"] .theme-bullet-item::before,
+[data-theme="werewolf"] .theme-bullet-item::before {
+  content: "";
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.1rem;
+  vertical-align: -0.15rem;
+  background-image: var(--bullet-image);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  flex-shrink: 0;
 }
 
 /* Corner stickers: strictly non-interactive, outer corners with reserved space */
@@ -479,6 +547,18 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   width: 3.75rem;
   height: 3.75rem;
 }
+.theme-sticker-tr {
+  top: -0.5rem;
+  right: -0.5rem;
+  width: 3.75rem;
+  height: 3.75rem;
+}
+.theme-sticker-bl {
+  bottom: -0.5rem;
+  left: -0.5rem;
+  width: 3.75rem;
+  height: 3.75rem;
+}
 .theme-sticker-br {
   bottom: -0.5rem;
   right: -0.5rem;
@@ -487,6 +567,8 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 }
 @media (min-width: 640px) {
   .theme-sticker-tl,
+  .theme-sticker-tr,
+  .theme-sticker-bl,
   .theme-sticker-br {
     width: 4.75rem;
     height: 4.75rem;

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="wcWood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6e533a"/>
+      <stop offset="50%" stop-color="#3c2d1f"/>
+      <stop offset="100%" stop-color="#1e1711"/>
+    </linearGradient>
+    <linearGradient id="wcSilver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dff4e8"/>
+      <stop offset="55%" stop-color="#8ec7a8"/>
+      <stop offset="100%" stop-color="#3c6e56"/>
+    </linearGradient>
+    <radialGradient id="wcFace" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#224536"/>
+      <stop offset="58%" stop-color="#12281f"/>
+      <stop offset="100%" stop-color="#091510"/>
+    </radialGradient>
+    <filter id="wcShadow" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#04100b" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+  <g filter="url(#wcShadow)">
+    <!-- Outer carved oak shield -->
+    <path d="M128 20 C164 36 192 40 212 38 C216 116 198 184 128 240 C58 184 40 116 44 38 C64 40 92 36 128 20Z" fill="url(#wcWood)" stroke="url(#wcSilver)" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Moss clusters hugging top shoulders -->
+    <g fill="#599e6e">
+      <circle cx="56" cy="44" r="9"/>
+      <circle cx="68" cy="39" r="7"/>
+      <circle cx="48" cy="56" r="6"/>
+      <circle cx="200" cy="44" r="9"/>
+      <circle cx="188" cy="39" r="7"/>
+      <circle cx="208" cy="56" r="6"/>
+    </g>
+    <g fill="#84c496" opacity="0.72">
+      <circle cx="54" cy="42" r="4"/>
+      <circle cx="198" cy="42" r="4"/>
+    </g>
+    <!-- Forest stone inner rim -->
+    <path d="M128 34 C159 48 183 51 198 49 C202 116 186 176 128 225 C70 176 54 116 58 49 C73 51 97 48 128 34Z" fill="#234838" stroke="#98dfb8" stroke-width="1.8"/>
+    <!-- Smooth dark slate-green face for crisp vector stat text -->
+    <path d="M128 45 C154 57 175 60 188 58 C190 116 177 168 128 213 C79 168 66 116 68 58 C81 60 102 57 128 45Z" fill="url(#wcFace)" stroke="#70b884" stroke-width="1.6"/>
+    <!-- Subtle silver crescent mark at very top -->
+    <path d="M128 25 A6 6 0 1 0 133 34 A4.5 4.5 0 1 1 128 25Z" fill="#e6f8ee"/>
+    <!-- Subtle bottom root accent -->
+    <path d="M114 218 C122 224 128 228 128 234 C128 228 134 224 142 218" stroke="#98dfb8" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="vIron" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c2f36"/>
+      <stop offset="48%" stop-color="#1e151a"/>
+      <stop offset="100%" stop-color="#100a0e"/>
+    </linearGradient>
+    <linearGradient id="vBrass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5c17d"/>
+      <stop offset="50%" stop-color="#a8793e"/>
+      <stop offset="100%" stop-color="#5c3c1b"/>
+    </linearGradient>
+    <radialGradient id="vRose" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#d9385a"/>
+      <stop offset="45%" stop-color="#8b1e3f"/>
+      <stop offset="100%" stop-color="#3d0b1a"/>
+    </radialGradient>
+    <filter id="vDrop" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2.2" flood-color="#0a0306" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#vDrop)">
+    <!-- Outer forged-iron gothic L-bracket -->
+    <path d="M18 196 C18 130 22 68 38 38 C68 22 130 18 196 18 C176 28 148 31 118 33 C76 36 48 48 40 72 C34 90 31 142 18 196Z" fill="url(#vIron)" stroke="url(#vBrass)" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Inner filigree scroll -->
+    <path d="M36 168 C36 112 42 74 62 56 C82 38 118 34 168 34" stroke="url(#vBrass)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M46 138 C46 98 52 72 68 58 C84 44 108 42 138 42" stroke="#8b1e3f" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round" opacity="0.8"/>
+    <!-- Secondary gothic flourish curls -->
+    <path d="M72 44 C82 54 96 52 102 42 C108 32 100 22 90 25" stroke="url(#vBrass)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M44 74 C54 84 52 98 42 104 C32 110 22 102 25 92" stroke="url(#vBrass)" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Thorns -->
+    <path d="M128 32 L134 22 L139 32 Z" fill="url(#vIron)" stroke="url(#vBrass)" stroke-width="1.1"/>
+    <path d="M158 30 L166 22 L168 31 Z" fill="url(#vIron)" stroke="url(#vBrass)" stroke-width="1.1"/>
+    <path d="M32 128 L22 134 L32 139 Z" fill="url(#vIron)" stroke="url(#vBrass)" stroke-width="1.1"/>
+    <path d="M30 158 L22 166 L31 168 Z" fill="url(#vIron)" stroke="url(#vBrass)" stroke-width="1.1"/>
+    <!-- Finial diamond tips -->
+    <path d="M196 18 L210 18 L202 24 Z" fill="url(#vBrass)"/>
+    <path d="M18 196 L18 210 L24 202 Z" fill="url(#vBrass)"/>
+    <!-- Corner dried gothic leaves -->
+    <path d="M52 54 C68 58 80 70 76 80 C66 76 56 68 52 54Z" fill="#2c171e" stroke="#6d483a" stroke-width="1.2"/>
+    <path d="M54 52 C58 68 70 80 80 76 C76 66 68 56 54 52Z" fill="#3a1c26" stroke="#7c523f" stroke-width="1.2"/>
+    <!-- Crimson gothic rose cluster at apex -->
+    <g transform="translate(52,52)">
+      <path d="M0 -20 C12 -22 22 -12 20 0 C22 12 12 22 0 20 C-12 22 -22 12 -20 0 C-22 -12 -12 -22 0 -20Z" fill="#4f0e21" stroke="#b8844c" stroke-width="1.4"/>
+      <path d="M0 -15 C9 -14 15 -7 13 2 C14 10 6 15 -2 13 C-10 14 -16 6 -13 -3 C-12 -11 -6 -15 0 -15Z" fill="url(#vRose)"/>
+      <path d="M-8 -4 C-3 -10 7 -9 8 -1 C9 7 1 11 -5 7 C-9 4 -9 -2 -4 -4 C1 -6 4 -2 2 2" stroke="#f0a8b6" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>
+      <circle cx="0" cy="0" r="2.2" fill="#2c0712"/>
+    </g>
+    <!-- Small gothic bat silhouette perched near curve -->
+    <g transform="translate(106,52) rotate(-18) scale(0.8)">
+      <path d="M0 -4 L3 -8 L4 -3 C9 -8 18 -10 26 -6 C21 -2 18 2 18 6 C14 3 11 4 9 7 C6 3 4 4 2 7 L0 9 L-2 7 C-4 4 -6 3 -9 7 C-11 4 -14 3 -18 6 C-18 2 -21 -2 -26 -6 C-18 -10 -9 -8 -4 -3 L-3 -8 Z" fill="#1b1116" stroke="#c28b4d" stroke-width="1"/>
+      <circle cx="-1.5" cy="-1.5" r="0.8" fill="#f08b9d"/>
+      <circle cx="1.5" cy="-1.5" r="0.8" fill="#f08b9d"/>
+    </g>
+    <!-- Tiny antique brass studs -->
+    <circle cx="38" cy="38" r="2.2" fill="url(#vBrass)"/>
+    <circle cx="88" cy="30" r="1.8" fill="url(#vBrass)"/>
+    <circle cx="30" cy="88" r="1.8" fill="url(#vBrass)"/>
+  </g>
+</svg>
