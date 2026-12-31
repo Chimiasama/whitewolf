@@ -98,7 +98,19 @@ export function pdfThemeColors(themeId: ThemeId): {
     | 'fracture'
     | 'lotus'
     | 'imperial'
-    | 'arena';
+    | 'arena'
+    | 'neoclassical'
+    | 'ashchain'
+    | 'stencil'
+    | 'dossier'
+    | 'hermetic'
+    | 'abyss'
+    | 'artnouveau'
+    | 'sewer'
+    | 'fracturedmoon'
+    | 'gaslight'
+    | 'illuminated'
+    | 'blinds';
 } {
   const { pdf } = getThemePalette(themeId);
   const tuple = (c: RgbColor): [number, number, number] => [c[0], c[1], c[2]];
@@ -326,6 +338,63 @@ export function drawThemedHeadingRule(
     doc.line(xLeft, y + 2.8, xLeft + 2, y + 2);
     doc.line(xRight, y + 1.2, xRight - 2, y + 2);
     doc.line(xRight, y + 2.8, xRight - 2, y + 2);
+    return;
+  }
+  if (c.ornament === 'neoclassical' || c.ornament === 'illuminated' || c.ornament === 'gaslight') {
+    const mid = (xLeft + xRight) / 2;
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.34);
+    doc.line(xLeft + 2, y + 1.8, xRight - 2, y + 1.8);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.22);
+    doc.line(xLeft + 5, y + 2.9, xRight - 5, y + 2.9);
+    doc.setFillColor(...c.secondary);
+    doc.circle(mid, y + 1.8, 0.9, 'F');
+    doc.circle(xLeft + 1, y + 1.8, 0.6, 'F');
+    doc.circle(xRight - 1, y + 1.8, 0.6, 'F');
+    return;
+  }
+  if (c.ornament === 'dossier' || c.ornament === 'blinds') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.3);
+    doc.line(xLeft, y + 2, xRight, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.2);
+    doc.line(xLeft, y + 2.9, xLeft + 18, y + 2.9);
+    doc.line(xRight - 18, y + 2.9, xRight, y + 2.9);
+    return;
+  }
+  if (c.ornament === 'ashchain' || c.ornament === 'sewer') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.34);
+    doc.line(xLeft + 3, y + 2, xRight - 3, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.24);
+    for (const dx of [xLeft + 1.5, xRight - 1.5]) {
+      doc.rect(dx - 1, y + 1.1, 2, 1.8, 'S');
+    }
+    return;
+  }
+  if (c.ornament === 'stencil') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.36);
+    doc.line(xLeft, y + 2, xRight, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.28);
+    doc.line(xLeft + 4, y + 3, xLeft + 14, y + 3);
+    doc.line(xLeft + 17, y + 3, xLeft + 24, y + 3);
+    doc.line(xRight - 14, y + 3, xRight - 4, y + 3);
+    return;
+  }
+  if (c.ornament === 'hermetic' || c.ornament === 'abyss' || c.ornament === 'artnouveau' || c.ornament === 'fracturedmoon') {
+    const mid = (xLeft + xRight) / 2;
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.3);
+    doc.line(xLeft + 2, y + 2, mid - 2.8, y + 2);
+    doc.line(mid + 2.8, y + 2, xRight - 2, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.24);
+    doc.circle(mid, y + 2, 1.2, 'S');
     return;
   }
   doc.setDrawColor(...c.line);

@@ -1,16 +1,17 @@
 # Documento Mestre — Alinhamento Visual, Temas Ilustrados & Fichas PDF Pintadas (Whitewolf)
 
-> **Status:** Roadmap Oficial Consolidado — **Onda 0 concluída** (`d75faa6`). Próxima etapa: **Onda 1** (Tipografia offline & contadores temáticos) ou **Onda 2** (5 temas flagships).  
+> **Status:** Roadmap Oficial Consolidado — **Onda 0** (`d75faa6`), **Onda 1** (`14917e2`) e **toda a fundação de código dos 28 temas** concluídas. O que resta agora depende exclusivamente de **cota de geração de imagem** (artes pintadas A4, 4 cantos RGBA, `crest.webp` e ilustrações de conteúdo).  
 > **Escopo:** Elevar o app **Whitewolf Character Creator** (*Vampiro: A Máscara*, *Lobisomem*, *Mago*, *Changeling*, *Wraith*, *Caçador*, *Demônio* e demais linhas do Mundo das Trevas / Crônicas das Trevas) ao padrão de **acabamento editorial, suntuosidade, tipografia e PDF A4 pintado** do **`Forja-2024`** — indo além, com identidade 100% voltada para horror pessoal, gótico-punk e ocultismo.
 
 | Onda | Descrição | Status | Commit / Verificação |
 | :-: | --- | --- | --- |
 | **Doc** | Auditoria real dos 2 repos, catálogo de 20 temas, riscos e prompts | ✅ Concluída | `f1686f3` |
 | **Onda 0** | Fundação técnica (12 PDFs tematizados, `addThemedPage`, rodapé protegido, `var(--title-font)`, wrapper hero, 9-slice limpa, remoção de 4 órfãos) | ✅ Concluída | `d75faa6` · `lint` ✅ · `build` ✅ · 13/13 Playwright ✅ |
-| **Onda 1** | Tipografia offline (`@fontsource` OFL + PT-BR) e contadores temáticos em V5/W5 | ⏳ Pendente | — |
-| **Onda 2** | 5 temas flagships (`vampire`, `camarilla`, `werewolf`, `mage`, `inquisition`) | ⏳ Pendente | — |
-| **Onda 3** | Expansão para catálogo completo de 20 temas (+ 8 extras opcionais) | ⏳ Pendente | — |
-| **Onda 4** | Artes de conteúdo (clãs, tribos, tradições, molduras, selos de cera) | ⏳ Pendente | — |
+| **Onda 1** | Tipografia offline (`@fontsource` OFL + PT-BR) e contadores temáticos (`data-marker` / `.theme-dot`) | ✅ Concluída | `14917e2` · `lint` ✅ · `build` ✅ · 13/13 Playwright ✅ |
+| **Código Onda 2/3** | Otimização `vampire/bg-dark.webp` (611 KB → **26 KB**), registro completo dos **28 temas** (`limpo` + 19 oficiais + 8 legados), 12 novos ornamentos vetoriais de PDF e variante CSS `mage` Tecnocracia | ✅ Concluída | `lint` ✅ · `build` ✅ · 13/13 Playwright ✅ |
+| **Onda 2 (Artes)** | 5 temas flagships (`vampire`, `camarilla`, `werewolf`, `mage`, `inquisition`) — A4 pintado + 4 cantos RGBA | ⏳ Aguardando cota de imagem | — |
+| **Onda 3 (Artes)** | Artes pintadas para o restante do catálogo de 20 temas (+ 8 extras opcionais) | ⏳ Aguardando cota de imagem | — |
+| **Onda 4 (Artes)** | Artes de conteúdo (clãs, tribos, tradições, molduras, selos de cera) | ⏳ Aguardando cota de imagem | — |
 
 ---
 

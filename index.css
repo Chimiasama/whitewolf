@@ -414,6 +414,34 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   border-bottom: 2px solid var(--accent-fill);
   background-image: linear-gradient(110deg, color-mix(in srgb, var(--accent-fill) 18%, transparent), color-mix(in srgb, var(--focus) 14%, transparent) 66%);
 }
+:is([data-theme="camarilla"], [data-theme="darkages"], [data-theme="victorian"]) .clean-creation header {
+  border-bottom: 2px solid var(--focus);
+  background-image: linear-gradient(110deg, color-mix(in srgb, var(--accent-fill) 16%, transparent), color-mix(in srgb, var(--focus) 12%, transparent) 68%);
+}
+:is([data-theme="sabbat"], [data-theme="anarch"], [data-theme="inquisition"], [data-theme="noir"]) .clean-creation header {
+  border-bottom: 2px solid var(--accent-fill);
+  background-image: linear-gradient(120deg, color-mix(in srgb, var(--accent-fill) 16%, transparent), transparent 64%);
+}
+:is([data-theme="tremere"], [data-theme="lasombra"], [data-theme="toreador"], [data-theme="nosferatu"], [data-theme="malkavian"]) .clean-creation header {
+  border-bottom: 2px solid var(--line-strong);
+  background-image: radial-gradient(ellipse at 14% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 56%);
+}
+
+/* Optional lightweight Tecnocracia CSS sub-variant for Mage */
+[data-theme="mage"][data-mage-variant="tecnocracia"] {
+  --accent: #38bdf8;
+  --accent-fill: #0284c7;
+  --line-strong: #38bdf8;
+  --focus: #22d3ee;
+  --title-font: "IBM Plex Mono", monospace;
+  --num-font: "IBM Plex Mono", monospace;
+}
+[data-theme="mage"][data-mode="light"][data-mage-variant="tecnocracia"] {
+  --accent: #0369a1;
+  --accent-fill: #0369a1;
+  --line-strong: #0284c7;
+  --focus: #0891b2;
+}
 
 /* Themed stat / attribute boxes */
 .theme-stat-box {
