@@ -13,7 +13,7 @@ async function resources(page) {
     .getByRole("button", { name: "Vínculos e recursos", exact: false })
     .click();
 }
-test("sistema de temas em 2 eixos (claro/escuro + 11 temas), persistência e mobile sem overflow", async ({
+test("sistema de temas em 2 eixos (claro/escuro + 16 temas), persistência e mobile sem overflow", async ({
   page,
 }, info) => {
   await page.goto("/");
@@ -23,7 +23,7 @@ test("sistema de temas em 2 eixos (claro/escuro + 11 temas), persistência e mob
   await expect(page.locator(".theme-sticker")).toHaveCount(0);
 
   const select = page.getByLabel("Tema visual");
-  expect(await select.locator("option").count()).toBe(11);
+  expect(await select.locator("option").count()).toBe(16);
 
   // Switch between themes and color modes independently
   for (const theme of [
@@ -37,6 +37,11 @@ test("sistema de temas em 2 eixos (claro/escuro + 11 temas), persistência e mob
     "promethean",
     "mummy",
     "hunter",
+    "beast",
+    "deviant",
+    "exalted",
+    "orient",
+    "streetfighter",
     "limpo",
   ] as const) {
     await select.selectOption(theme);
@@ -55,10 +60,10 @@ test("sistema de temas em 2 eixos (claro/escuro + 11 temas), persistência e mob
   await expect(page.locator("html")).toHaveAttribute("data-theme", "vampire");
   await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
 
-  // Theme explorer modal shows all 11 themes with Claro/Escuro previews
+  // Theme explorer modal shows all 16 themes with Claro/Escuro previews
   await page.getByRole("button", { name: "Explorar temas ilustrados" }).click();
   const modal = page.getByRole("dialog");
-  await expect(modal.getByRole("radio")).toHaveCount(11);
+  await expect(modal.getByRole("radio")).toHaveCount(16);
   await modal.getByRole("radio", { name: "Lobisomem", exact: false }).check();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "werewolf");
   await page.keyboard.press("Escape");

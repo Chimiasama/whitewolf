@@ -330,18 +330,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
 [data-theme="limpo"] .gothic-ornament { display: none; }
 
 /* Illustrated themes: double-framed cards, ornate headers, subtle inner glow */
-:is(
-  [data-theme="vampire"],
-  [data-theme="werewolf"],
-  [data-theme="mage"],
-  [data-theme="changeling"],
-  [data-theme="wraith"],
-  [data-theme="geist"],
-  [data-theme="demon"],
-  [data-theme="promethean"],
-  [data-theme="mummy"],
-  [data-theme="hunter"]
-) :is(.ww-card, .theme-card) {
+[data-theme]:not([data-theme="limpo"]) :is(.ww-card, .theme-card) {
   border-width: 1px;
   border-color: var(--line-strong) !important;
   box-shadow:
@@ -352,18 +341,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
     var(--theme-glow);
 }
 
-:is(
-  [data-theme="vampire"],
-  [data-theme="werewolf"],
-  [data-theme="mage"],
-  [data-theme="changeling"],
-  [data-theme="wraith"],
-  [data-theme="geist"],
-  [data-theme="demon"],
-  [data-theme="promethean"],
-  [data-theme="mummy"],
-  [data-theme="hunter"]
-) :is(h1, h2) { font-family: Cinzel, serif; }
+[data-theme]:not([data-theme="limpo"]) :is(h1, h2) { font-family: Cinzel, serif; }
 
 [data-theme="vampire"] .clean-creation header {
   border-bottom: 2px solid var(--accent-fill);
@@ -409,6 +387,26 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   border-bottom: 2px solid var(--accent-fill);
   background-image: linear-gradient(180deg, color-mix(in srgb, var(--focus) 12%, transparent), transparent 82%);
 }
+[data-theme="beast"] .clean-creation header {
+  border-bottom: 2px solid var(--accent-fill);
+  background-image: radial-gradient(ellipse at 18% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 58%);
+}
+[data-theme="deviant"] .clean-creation header {
+  border-bottom: 2px solid var(--accent-fill);
+  background-image: linear-gradient(115deg, color-mix(in srgb, var(--accent) 15%, transparent), color-mix(in srgb, var(--focus) 10%, transparent) 65%);
+}
+[data-theme="exalted"] .clean-creation header {
+  border-bottom: 2px solid var(--accent-fill);
+  background-image: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%);
+}
+[data-theme="orient"] .clean-creation header {
+  border-bottom: 2px solid var(--accent-fill);
+  background-image: linear-gradient(110deg, color-mix(in srgb, var(--accent-fill) 18%, transparent), transparent 66%);
+}
+[data-theme="streetfighter"] .clean-creation header {
+  border-bottom: 2px solid var(--accent-fill);
+  background-image: linear-gradient(110deg, color-mix(in srgb, var(--accent-fill) 18%, transparent), color-mix(in srgb, var(--focus) 14%, transparent) 66%);
+}
 
 /* Themed stat / attribute boxes */
 .theme-stat-box {
@@ -417,48 +415,17 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   border-radius: 0.65rem;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-[data-theme="vampire"] .theme-stat-box {
-  border-radius: 0.35rem;
-  border-color: var(--line-strong);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
-    0 2px 8px rgba(0, 0, 0, 0.14);
-}
-[data-theme="werewolf"] .theme-stat-box {
-  border-radius: 0.75rem 0.25rem 0.75rem 0.25rem;
-  border-color: var(--line-strong);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
-    0 2px 8px rgba(0, 0, 0, 0.12);
-}
-[data-theme="mage"] .theme-stat-box {
-  border-radius: 0.25rem;
-  border-color: var(--line-strong);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--focus) 24%, transparent),
-    0 2px 10px rgba(32, 24, 72, 0.14);
-}
-[data-theme="changeling"] .theme-stat-box {
-  border-radius: 0.8rem 0.35rem 0.8rem 0.35rem;
-  border-color: var(--line-strong);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent),
-    0 2px 8px rgba(18, 52, 52, 0.13);
-}
-[data-theme="wraith"] .theme-stat-box {
-  border-radius: 0.45rem;
-  border-color: var(--line-strong);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent),
-    0 2px 8px rgba(8, 16, 28, 0.16);
-}
-:is([data-theme="geist"], [data-theme="demon"], [data-theme="promethean"], [data-theme="mummy"], [data-theme="hunter"]) .theme-stat-box {
+[data-theme]:not([data-theme="limpo"]) .theme-stat-box {
   border-radius: 0.4rem;
   border-color: var(--line-strong);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
     0 2px 8px rgba(0, 0, 0, 0.14);
 }
+[data-theme="vampire"] .theme-stat-box { border-radius: 0.35rem; }
+[data-theme="werewolf"] .theme-stat-box { border-radius: 0.75rem 0.25rem 0.75rem 0.25rem; }
+[data-theme="mage"] .theme-stat-box { border-radius: 0.25rem; }
+[data-theme="changeling"] .theme-stat-box { border-radius: 0.8rem 0.35rem 0.8rem 0.35rem; }
 
 /* Heraldic shield / crest highlight badge (e.g. Defesa / Moralidade / Vontade) */
 .theme-shield-badge {
@@ -476,18 +443,7 @@ p, li, label, input, textarea, select, button { line-height: 1.55; }
   color: var(--ink);
   text-align: center;
 }
-:is(
-  [data-theme="vampire"],
-  [data-theme="werewolf"],
-  [data-theme="mage"],
-  [data-theme="changeling"],
-  [data-theme="wraith"],
-  [data-theme="geist"],
-  [data-theme="demon"],
-  [data-theme="promethean"],
-  [data-theme="mummy"],
-  [data-theme="hunter"]
-) .theme-shield-badge {
+[data-theme]:not([data-theme="limpo"]) .theme-shield-badge {
   border-radius: 0.45rem 0.45rem 50% 50% / 0.45rem 0.45rem 42% 42%;
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--badge-border) 28%, transparent), var(--theme-shadow);
 }

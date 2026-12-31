@@ -71,7 +71,23 @@ export function pdfThemeColors(themeId: ThemeId): {
   ink: [number, number, number];
   muted: [number, number, number];
   line: [number, number, number];
-  ornament: 'none' | 'gothic' | 'woodland' | 'arcane' | 'fae' | 'stygian' | 'sepulchral' | 'infernal' | 'alchemical' | 'solar' | 'vigil';
+  ornament:
+    | 'none'
+    | 'gothic'
+    | 'woodland'
+    | 'arcane'
+    | 'fae'
+    | 'stygian'
+    | 'sepulchral'
+    | 'infernal'
+    | 'alchemical'
+    | 'solar'
+    | 'vigil'
+    | 'primal'
+    | 'fracture'
+    | 'lotus'
+    | 'imperial'
+    | 'arena';
 } {
   const { pdf } = getThemePalette(themeId);
   const tuple = (c: RgbColor): [number, number, number] => [c[0], c[1], c[2]];
@@ -233,6 +249,70 @@ export function drawThemedHeadingRule(
       doc.line(dx - 1, y + 2, dx + 1, y + 2);
       doc.line(dx, y + 0.9, dx, y + 3.1);
     }
+    return;
+  }
+  if (c.ornament === 'primal') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.38);
+    doc.line(xLeft + 3, y + 2, xRight - 3, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.26);
+    for (const dx of [xLeft + 1.2, xRight - 1.2]) {
+      doc.line(dx - 0.8, y + 0.9, dx + 0.8, y + 3.1);
+      doc.line(dx + 0.2, y + 0.9, dx + 1.6, y + 2.6);
+    }
+    return;
+  }
+  if (c.ornament === 'fracture') {
+    const mid = (xLeft + xRight) / 2;
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.32);
+    doc.line(xLeft, y + 2, mid - 3, y + 2);
+    doc.line(mid + 3, y + 2, xRight, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.28);
+    doc.line(mid - 3, y + 2, mid - 1, y + 1.1);
+    doc.line(mid - 1, y + 1.1, mid + 1, y + 2.9);
+    doc.line(mid + 1, y + 2.9, mid + 3, y + 2);
+    return;
+  }
+  if (c.ornament === 'lotus') {
+    const mid = (xLeft + xRight) / 2;
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.32);
+    doc.line(xLeft + 2, y + 2, mid - 3, y + 2);
+    doc.line(mid + 3, y + 2, xRight - 2, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.22);
+    doc.line(xLeft + 6, y + 3, xRight - 6, y + 3);
+    doc.setFillColor(...c.primary);
+    doc.circle(mid, y + 2, 1.0, 'F');
+    doc.circle(xLeft + 1, y + 2, 0.7, 'F');
+    doc.circle(xRight - 1, y + 2, 0.7, 'F');
+    return;
+  }
+  if (c.ornament === 'imperial') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.34);
+    doc.line(xLeft + 3, y + 2, xRight - 3, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.24);
+    doc.line(xLeft + 4, y + 3.1, xRight - 4, y + 3.1);
+    doc.setFillColor(...c.secondary);
+    doc.rect(xLeft, y + 1.2, 1.6, 1.6, 'F');
+    doc.rect(xRight - 1.6, y + 1.2, 1.6, 1.6, 'F');
+    return;
+  }
+  if (c.ornament === 'arena') {
+    doc.setDrawColor(...c.primary);
+    doc.setLineWidth(0.38);
+    doc.line(xLeft + 3, y + 2, xRight - 3, y + 2);
+    doc.setDrawColor(...c.secondary);
+    doc.setLineWidth(0.30);
+    doc.line(xLeft, y + 1.2, xLeft + 2, y + 2);
+    doc.line(xLeft, y + 2.8, xLeft + 2, y + 2);
+    doc.line(xRight, y + 1.2, xRight - 2, y + 2);
+    doc.line(xRight, y + 2.8, xRight - 2, y + 2);
     return;
   }
   doc.setDrawColor(...c.line);
