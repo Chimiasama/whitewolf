@@ -1,8 +1,16 @@
 # Documento Mestre — Alinhamento Visual, Temas Ilustrados & Fichas PDF Pintadas (Whitewolf)
 
-> **Status:** Roadmap Oficial Consolidado (substitui a versão anterior deste guia, que estava desatualizada).  
-> **Escopo:** Elevar o app **Whitewolf Character Creator** (*Vampiro: A Máscara*, *Lobisomem*, *Mago*, *Changeling*, *Wraith*, *Caçador*, *Demônio* e demais linhas do Mundo das Trevas / Crônicas das Trevas) ao padrão de **acabamento editorial, suntuosidade, tipografia e PDF A4 pintado** do **`Forja-2024`** — indo além, com identidade 100% voltada para horror pessoal, gótico-punk e ocultismo.  
-> **Regra desta etapa:** Nenhuma alteração de código de produção ou regras foi feita ainda. Este documento guia as Ondas 0 → 4.
+> **Status:** Roadmap Oficial Consolidado — **Onda 0 concluída** (`d75faa6`). Próxima etapa: **Onda 1** (Tipografia offline & contadores temáticos) ou **Onda 2** (5 temas flagships).  
+> **Escopo:** Elevar o app **Whitewolf Character Creator** (*Vampiro: A Máscara*, *Lobisomem*, *Mago*, *Changeling*, *Wraith*, *Caçador*, *Demônio* e demais linhas do Mundo das Trevas / Crônicas das Trevas) ao padrão de **acabamento editorial, suntuosidade, tipografia e PDF A4 pintado** do **`Forja-2024`** — indo além, com identidade 100% voltada para horror pessoal, gótico-punk e ocultismo.
+
+| Onda | Descrição | Status | Commit / Verificação |
+| :-: | --- | --- | --- |
+| **Doc** | Auditoria real dos 2 repos, catálogo de 20 temas, riscos e prompts | ✅ Concluída | `f1686f3` |
+| **Onda 0** | Fundação técnica (12 PDFs tematizados, `addThemedPage`, rodapé protegido, `var(--title-font)`, wrapper hero, 9-slice limpa, remoção de 4 órfãos) | ✅ Concluída | `d75faa6` · `lint` ✅ · `build` ✅ · 13/13 Playwright ✅ |
+| **Onda 1** | Tipografia offline (`@fontsource` OFL + PT-BR) e contadores temáticos em V5/W5 | ⏳ Pendente | — |
+| **Onda 2** | 5 temas flagships (`vampire`, `camarilla`, `werewolf`, `mage`, `inquisition`) | ⏳ Pendente | — |
+| **Onda 3** | Expansão para catálogo completo de 20 temas (+ 8 extras opcionais) | ⏳ Pendente | — |
+| **Onda 4** | Artes de conteúdo (clãs, tribos, tradições, molduras, selos de cera) | ⏳ Pendente | — |
 
 ---
 
@@ -37,16 +45,16 @@
 - **`whitewolf/public/art/vampire.webp` e `whitewolf/public/art/whitewolf-city.webp`:** **artes finalizadas lindas**, prontas para continuar sendo usadas no app (hero, headers e drawers).
 - **`whitewolf/src/assets/images/gothic_background_1782838973165.jpg` (`625 KB`, `1376×768`):** arcos góticos de pedra com névoa esmeralda/carmesim — **arte finalizada órfã**, não referenciada em nenhum arquivo do repositório (pode ser otimizada em WebP e aproveitada como base atmosférica de `vampire`/`nosferatu` ou removida para economizar espaço).
 
-### 1.4 Bugs e lacunas técnicas reais encontrados no `whitewolf`
-1. **11 de 12 exportadores de PDF ignoram o tema e o fundo A4:** apenas `exportCharacterPdf` / `buildCharacterPdf` (`lib/characterPdf.ts:286,416`, V5/W5) recebe `themeId`. Os demais (`exportV20Pdf`, `exportM20Pdf`, `exportSF20Pdf`, `exportOtherClassicPdf`, `exportOrientPdf`, `exportW2Pdf`, `exportWraithPdf`, `exportExpansionPdf`, `exportDarkMagePdf`, `exportExaltedPdf`, `exportC20Pdf`, linhas `422–1187`) usam `sheetColors.*` fixo sem `paintPdfPage` nem `drawThemedHeadingRule`.
-2. **Páginas extras perdem o fundo pintado:** `lib/characterPdf.ts` chama `doc.addPage()` diretamente (linhas `84`, `124`, `199`, `238` e nos outros exportadores `435–1154`) sem invocar `paintPdfPage(doc, themeId, pdfImages, false)`. Apenas o helper local `newPage()` na linha `295` pinta o fundo.
-3. **Cores vinho/bege hard-coded em `pdfColumns`:** linhas `128` (`242, 235, 233`), `135` (`250, 248, 246`), `156` (`157, 127, 137`) e `157` (`115, 66, 83`) não respeitam `pdfThemeColors(themeId)`.
-4. **Rodapé sem faixa protetora no PDF:** `sheetFooter` (`lib/characterPdf.ts:66–79`) escreve texto direto em `y = 282..288` sem um `roundedRect` semitransparente/sólido em `panelFill`, o que perde contraste sobre bordas pintadas.
-5. **Adesivos cortados na Home:** `index.css:949` define `.ww-home-hero { overflow: hidden; }`, recortando os stickers com offset negativo usados em `components/StartScreen.tsx:363–364`.
-6. **Molduras redundantes em `vampire` e `werewolf`:** `index.css:337–346` (sombra dupla) + `index.css:435–444` (`border-image-source` 9-slice) atuam ao mesmo tempo no mesmo card.
-7. **Fonte de título travada em `Cinzel`:** `index.css:348` força `[data-theme]:not([data-theme="limpo"]) :is(h1, h2) { font-family: Cinzel, serif; }`, anulando a propriedade `titleFont` (`--title-font`) definida em `lib/themePalette.ts`.
-8. **Assets órfãos / contagem desatualizada:** o guia antigo falava em 90 arquivos em `public/themes/`, mas após o commit `a85ff34` são **100 arquivos** (13 temas × 6 + `vampire` e `werewolf` × 11, incluindo `sticker-tl.webp`/`sticker-br.webp` que ficaram sem referência quando `themePalette.ts` apontou para `.svg`). E `src/assets/images/gothic_background_1782838973165.jpg` não é usado em nenhum lugar.
-9. **Contadores/bolinhas não seguem o tema na ficha V5/W5:** `components/ClassicSheetUI.tsx` já possui `.classic-markers` (`dot`, `blood`, `spark`, `box`), mas a ficha principal (`CharacterSheet.tsx`) ainda não troca automaticamente o formato dos contadores conforme o tema.
+### 1.4 Bugs e lacunas técnicas reais encontrados no `whitewolf` *(histórico da auditoria × status pós-Onda 0)*
+1. ✅ **Resolvido na Onda 0 (`d75faa6`) — 11 de 12 exportadores de PDF ignoravam o tema e o fundo A4:** todos os 12 exportadores em `lib/characterPdf.ts` agora aceitam `themeId: ThemeId = 'limpo'` e recebem `useTheme().resolved` dos criadores correspondentes.
+2. ✅ **Resolvido na Onda 0 (`d75faa6`) — Páginas extras perdiam o fundo pintado:** criado `initPdfTheme` + `addThemedPage` (`WeakMap<jsPDF, PdfRenderCtx>`); todas as chamadas diretas a `doc.addPage()` foram substituídas para pintar o fundo em toda página extra.
+3. ✅ **Resolvido na Onda 0 (`d75faa6`) — Cores vinho/bege hard-coded em `pdfColumns`/`pdfTracks`:** substituídas por tokens derivados de `pdfThemeColors(themeId)` (`panelFill`, `line`, `primary`, `secondary`, `mixRgb`).
+4. ✅ **Resolvido na Onda 0 (`d75faa6`) — Rodapé sem faixa protetora no PDF:** `sheetFooter` agora desenha `roundedRect` em `panelFill` com borda `line` sempre que o tema é ilustrado.
+5. ✅ **Resolvido na Onda 0 (`d75faa6`) — Adesivos cortados na Home:** `StartScreen.tsx` passou a envolver `.ww-home-hero` em `.ww-home-hero-wrap.theme-frame-host` sem `overflow: hidden`.
+6. ✅ **Resolvido na Onda 0 (`d75faa6`) — Molduras redundantes em `vampire` e `werewolf`:** removida a `box-shadow` dupla interna dos cards que já usam `border-image-source` 9-slice.
+7. ✅ **Resolvido na Onda 0 (`d75faa6`) — Fonte de título travada em `Cinzel`:** `index.css` passou a respeitar `var(--title-font)` (e já emite `--body-font` e `--num-font` em `lib/themePalette.ts`).
+8. ✅ **Resolvido na Onda 0 (`d75faa6`) — Assets órfãos / contagem desatualizada:** removidos os 4 `.webp` de sticker Pillow órfãos em `public/themes/{vampire,werewolf}/` (de 100 para **96 arquivos** em `public/themes/`). A arte finalizada órfã `src/assets/images/gothic_background_1782838973165.jpg` (não entra em `dist/` nem no APK) foi preservada para otimização WebP na Onda 2.
+9. ⏳ **Pendente (Onda 1) — Contadores/bolinhas não seguem o tema na ficha V5/W5:** `components/ClassicSheetUI.tsx` já possui `.classic-markers` (`dot`, `blood`, `spark`, `box`), mas a ficha principal (`CharacterSheet.tsx`) ainda não troca automaticamente o formato dos contadores conforme o tema.
 
 ---
 
