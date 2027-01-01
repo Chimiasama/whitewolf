@@ -24,12 +24,22 @@ jobs:
           cache: 'npm'
 
       - name: Install Dependencies
-        run: npm ci
-
-      - name: Build Web App & Sync Capacitor
+        id: dependencies
         run: |
-          npm run build
-          npx cap sync android
+          set -o pipefail
+          npm ci 2>&1 | tee "$RUNNER_TEMP/dependencies.log"
+
+      - name: Build Web App
+        id: web_build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/web-build.log"
+
+      - name: Sync Capacitor
+        id: capacitor_sync
+        run: |
+          set -o pipefail
+          npx cap sync android 2>&1 | tee "$RUNNER_TEMP/capacitor-sync.log"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v6.3.0
@@ -42,12 +52,32 @@ jobs:
         uses: android-actions/setup-android@v4.0.4
 
       - name: Build Android Debug APK
+        id: android_build
         run: |
+          set -o pipefail
           cd android
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug 2>&1 | tee "$RUNNER_TEMP/android-build.log"
 
       - name: Upload APK Artifact
+        id: apk_artifact
         uses: actions/upload-artifact@v7.0.2
         with:
           name: Whitewolf-Debug-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 3
+      - name: Summarize Android build results
+        if: always()
+        env:
+          DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          WEB_BUILD_OUTCOME: ${{ steps.web_build.outcome }}
+          CAPACITOR_SYNC_OUTCOME: ${{ steps.capacitor_sync.outcome }}
+          ANDROID_BUILD_OUTCOME: ${{ steps.android_build.outcome }}
+          ARTIFACT_OUTCOME: ${{ steps.apk_artifact.outcome }}
+        run: |
+          python3 .github/scripts/summarize-workflow-failures.py "Android APK build" \
+            --task "Install dependencies" "$DEPENDENCIES_OUTCOME" "$RUNNER_TEMP/dependencies.log" \
+            --task "Build web app" "$WEB_BUILD_OUTCOME" "$RUNNER_TEMP/web-build.log" \
+            --task "Sync Capacitor" "$CAPACITOR_SYNC_OUTCOME" "$RUNNER_TEMP/capacitor-sync.log" \
+            --task "Build Android APK" "$ANDROID_BUILD_OUTCOME" "$RUNNER_TEMP/android-build.log" \
+            --task "Upload APK artifact" "$ARTIFACT_OUTCOME" "" \
+            >> "$GITHUB_STEP_SUMMARY"
