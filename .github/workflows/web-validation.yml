@@ -14,13 +14,53 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-      - run: google-chrome --version
-      - run: npm test -- --workers=2
+      - name: Install dependencies
+        id: dependencies
+        run: |
+          set -o pipefail
+          npm ci 2>&1 | tee "$RUNNER_TEMP/dependencies.log"
+      - name: Run lint
+        id: lint
+        run: |
+          set -o pipefail
+          npm run lint 2>&1 | tee "$RUNNER_TEMP/lint.log"
+      - name: Build web app
+        id: build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: Check Chrome version
+        id: chrome_version
+        run: |
+          set -o pipefail
+          google-chrome --version 2>&1 | tee "$RUNNER_TEMP/chrome-version.log"
+      - name: Run tests
+        id: tests
+        run: |
+          set -o pipefail
+          npm test -- --workers=2 2>&1 | tee "$RUNNER_TEMP/tests.log"
       - uses: actions/upload-artifact@v7.0.2
+        id: test_artifact
         if: failure()
         with:
           name: web-test-results
           path: test-results/
+          retention-days: 3
+      - name: Summarize validation results
+        if: always()
+        env:
+          DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          LINT_OUTCOME: ${{ steps.lint.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          CHROME_OUTCOME: ${{ steps.chrome_version.outcome }}
+          TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          ARTIFACT_OUTCOME: ${{ steps.test_artifact.outcome }}
+        run: |
+          python3 .github/scripts/summarize-workflow-failures.py "Web validation" \
+            --task "Install dependencies" "$DEPENDENCIES_OUTCOME" "$RUNNER_TEMP/dependencies.log" \
+            --task "Lint" "$LINT_OUTCOME" "$RUNNER_TEMP/lint.log" \
+            --task "Build" "$BUILD_OUTCOME" "$RUNNER_TEMP/build.log" \
+            --task "Chrome version" "$CHROME_OUTCOME" "$RUNNER_TEMP/chrome-version.log" \
+            --task "Tests" "$TESTS_OUTCOME" "$RUNNER_TEMP/tests.log" \
+            --task "Upload test results" "$ARTIFACT_OUTCOME" "" \
+            >> "$GITHUB_STEP_SUMMARY"
